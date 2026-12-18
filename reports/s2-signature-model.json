@@ -1,0 +1,183 @@
+{
+  "attack_game": {
+    "ECDLP_recovery": "public Q -> exact scalar t via the chosen solver; verify [t]P == Q",
+    "ECDSA_public_key_only": "Q alone determines t; no signing transcript is required for forgery once recovery succeeds. A transcript is only needed if k is to be derived from a known relation instead.",
+    "ECDSA_transcript_to_forgery": "if transcript (m,z,R=(rr,_),s) is available, t=(s*k-z)*rr^{-1} mod r if k is known; once t is recovered, any target hash z' is forged by choosing k', R'=[k']P, rr'=x_R' mod r, s'=(k')^{-1}(z'+t*rr') mod r; verify u1=z'/s', u2=rr'/s', [u1]P+[u2]Q has x-coordinate rr' mod r",
+    "EdDSA_chain": "A=[a]B public; signature (R,S), k=H(R||A||M) mod L, S=(rng+k*a) mod L, verify [S]B=R+[k]A; recovered a forges any M' by choosing rng', R'=[rng']B, k'=H(R'||A||M'), S'=(rng'+k'*a) mod L",
+    "nonce_assumptions": "ECDSA needs a nonzero nonce k not exposing hash differences; EdDSA needs hash-domain separation/standard A||R||M encoding and L-order clamping as applicable; no nonce reuse is needed once signing scalar is known",
+    "public_inputs": [
+      "prime p",
+      "curve E/Fp",
+      "base point P of prime order r",
+      "public key Q=[t]P",
+      "hash H"
+    ],
+    "verification": "one public-key validity check is required after ECDLP recovery; one target-signature verification is required for a forgery attempt"
+  },
+  "cost_accounting": {
+    "online": "target-message scalar + hash + two EC mult/add verification; no secret nonce reuse required",
+    "preprocessing": "curve/key parsing and public-key validity; ECDLP precomputation is included only in solver ledger and must be reported separately",
+    "stage_ECDSA_after_t": "choose k' nonzero (1 field sample), RR'=[k']P (O(log r) EC adds), x mod r, s'=(k')^{-1}(z'+t rr') mod r (1 scalar inverse + 2 scalar muls), 1 verification (2 EC mult + add)",
+    "stage_EdDSA_after_a": "choose rng' (1 sample), R'=[rng']B (O(log r) EC adds), k'=H(R'||A||M') (1 hash), S'=(rng'+k' a) mod L (1 scalar mul + add), 1 verification (2 EC mult + add)",
+    "unmeasured_terms": [
+      "solver preprocessing and memory at target p",
+      "hash compression cost in field ops",
+      "point decompression/encoding and constant-time concerns",
+      "machine bit costs; no 256-bit extrapolation"
+    ]
+  },
+  "crossover_formula": "draft L_p[1/2,c]=exp(c sqrt(ln p ln ln p)) bit ops (unknown c); rho expected group ops=sqrt(pi*p/2); strict unit equivalence is NOT proved because draft is bit ops and rho is group ops, and the draft's a=81 exponent/constants are unverified.",
+  "crossover_scan": [
+    {
+      "c": 0.5,
+      "first_bits_where_draft_lt_rho_in_scan": 16
+    },
+    {
+      "c": 1.0,
+      "first_bits_where_draft_lt_rho_in_scan": 16
+    },
+    {
+      "c": 2.0,
+      "first_bits_where_draft_lt_rho_in_scan": 96
+    },
+    {
+      "c": 4.0,
+      "first_bits_where_draft_lt_rho_in_scan": 547
+    },
+    {
+      "c": 8.0,
+      "first_bits_where_draft_lt_rho_in_scan": null
+    }
+  ],
+  "crossover_table": [
+    {
+      "bits": 64,
+      "draft_beats_rho_c0.5": true,
+      "draft_beats_rho_c1.0": true,
+      "draft_beats_rho_c2.0": false,
+      "draft_beats_rho_c4.0": false,
+      "draft_beats_rho_c8.0": false,
+      "log_draft_cost": {
+        "0.5": 6.4852703085922165,
+        "1.0": 12.970540617184433,
+        "2.0": 25.941081234368866,
+        "4.0": 51.88216246873773,
+        "8.0": 103.76432493747546
+      },
+      "log_rho_ops": 22.406501130562976
+    },
+    {
+      "bits": 128,
+      "draft_beats_rho_c0.5": true,
+      "draft_beats_rho_c1.0": true,
+      "draft_beats_rho_c2.0": true,
+      "draft_beats_rho_c4.0": false,
+      "draft_beats_rho_c8.0": false,
+      "log_draft_cost": {
+        "0.5": 9.974565574319415,
+        "1.0": 19.94913114863883,
+        "2.0": 39.89826229727766,
+        "4.0": 79.79652459455532,
+        "8.0": 159.59304918911064
+      },
+      "log_rho_ops": 44.587210908481225
+    },
+    {
+      "bits": 256,
+      "draft_beats_rho_c0.5": true,
+      "draft_beats_rho_c1.0": true,
+      "draft_beats_rho_c2.0": true,
+      "draft_beats_rho_c4.0": false,
+      "draft_beats_rho_c8.0": false,
+      "log_draft_cost": {
+        "0.5": 15.156942623219265,
+        "1.0": 30.31388524643853,
+        "2.0": 60.62777049287706,
+        "4.0": 121.25554098575412,
+        "8.0": 242.51108197150825
+      },
+      "log_rho_ops": 88.94863046431773
+    },
+    {
+      "bits": 384,
+      "draft_beats_rho_c0.5": true,
+      "draft_beats_rho_c1.0": true,
+      "draft_beats_rho_c2.0": true,
+      "draft_beats_rho_c4.0": false,
+      "draft_beats_rho_c8.0": false,
+      "log_draft_cost": {
+        "0.5": 19.276407242777367,
+        "1.0": 38.552814485554734,
+        "2.0": 77.10562897110947,
+        "4.0": 154.21125794221894,
+        "8.0": 308.42251588443787
+      },
+      "log_rho_ops": 133.31005002015422
+    },
+    {
+      "bits": 512,
+      "draft_beats_rho_c0.5": true,
+      "draft_beats_rho_c1.0": true,
+      "draft_beats_rho_c2.0": true,
+      "draft_beats_rho_c4.0": false,
+      "draft_beats_rho_c8.0": false,
+      "log_draft_cost": {
+        "0.5": 22.824631544641672,
+        "1.0": 45.649263089283345,
+        "2.0": 91.29852617856669,
+        "4.0": 182.59705235713338,
+        "8.0": 365.19410471426676
+      },
+      "log_rho_ops": 177.67146957599073
+    },
+    {
+      "bits": 1024,
+      "draft_beats_rho_c0.5": true,
+      "draft_beats_rho_c1.0": true,
+      "draft_beats_rho_c2.0": true,
+      "draft_beats_rho_c4.0": true,
+      "draft_beats_rho_c8.0": false,
+      "log_draft_cost": {
+        "0.5": 34.13097686648249,
+        "1.0": 68.26195373296498,
+        "2.0": 136.52390746592997,
+        "4.0": 273.04781493185993,
+        "8.0": 546.0956298637199
+      },
+      "log_rho_ops": 355.1171477993367
+    }
+  ],
+  "instance": {
+    "A": 0,
+    "B": 2,
+    "ECDSA_signature": [
+      12,
+      6
+    ],
+    "EdDSA_group_equation_checked": true,
+    "P": [
+      4,
+      3
+    ],
+    "Q": [
+      8,
+      1
+    ],
+    "forgery": [
+      12,
+      9
+    ],
+    "forgery_verifies": true,
+    "p": 19,
+    "r": 13,
+    "t_from_transcript": 7,
+    "t_true": 7
+  },
+  "limits": [
+    "small-prime algebra checks are not a signature-break claim for deployed curves",
+    "r~p proxy only for prime-order curves",
+    "ECDSA transcript attack with unknown k still needs nonce recovery/discrete-log relation; public Q recovery bypasses it",
+    "EdDSA equation check is a generic group analogue, not Ed25519 RFC8032 end-to-end encoding"
+  ],
+  "status": "Supported, not verified: exact small-instance signature equations and conditional crossover; no 256-bit solver claim"
+}
