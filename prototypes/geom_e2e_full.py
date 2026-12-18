@@ -93,32 +93,6 @@ def _basis_cols(q):
     return [q, _qmul(q, (0, 1, 0, 0)), _qmul(q, (0, 0, 1, 0)), _qmul(q, (0, 0, 0, 1))]
 
 
-def _find_plane_from_public_Q(p, A, B, P, Q, r):
-    """Public scalar search over small F_r planes; returns (t, q, cols).
-
-    This is deterministic and does not receive a secret t.  For the target
-    gate, the result is also the independent scalar verification.
-    """
-    uv, best_q, best_cols = None, None, None
-    found = []
-    uv_global = base.quat_basis(r)[0]
-    u, v = uv_global
-    for tt in range(1, r):
-        qs = _short_vectors(r, tt, u, v)
-        if not qs:
-            continue
-        q = qs[0]
-        # Check whether this plane is the target plane: the integral vector
-        # q itself or its right-unit multiples have row ratio tt; verify Q.
-        if _ec_mul(p, A, tt, P) == Q:
-            found.append((tt, q, _basis_cols(q)))
-            if len(found) == 1:
-                best_q = q
-                best_cols = _basis_cols(q)
-    if len(found) != 1:
-        raise ValueError(f"public plane recovery expected 1 hit, got {len(found)}")
-    return found[0]
-
 
 def _e3_basis(F, A, B):
     E3 = base.find_E3_points(F, A, B)
@@ -152,10 +126,6 @@ def solve_public(p, A, B, P, Q, r, *, negative_nonisotropic=False, negative_mu=F
 
     # Direct-enumeration oracle: map public subgroup points to indices mod r.
     # This avoids ever scanning over a candidate secret scalar.
-    point_to_idx = {None: 0}
-    cur = None
-    for j in range(1, r):
-        cur = base.ec_add(F, A, cur, (P[0][0], P[1][0], 0, 0) if False else None)
     # Use Fp point table for P (affine Fp points embedded in F2).
     point_to_idx = {None: 0}
     def fp_add(X, Y):
@@ -183,6 +153,9 @@ def solve_public(p, A, B, P, Q, r, *, negative_nonisotropic=False, negative_mu=F
         # [ac]P + [bc]Q as a point, for public coefficients ac,bc mod r
         return fp_add(fp_mul(ac % r, Ppt), fp_mul(bc % r, Qpt))
 
+    # quat_basis(r) returns the affine coefficients of the right-ideal
+    # generators v(t)=av+t*bv, w(t)=aw+t*bw.  Using public P and Q gives
+    # v_i P + bv_i Q = (av_i + t bv_i) P without ever receiving t.
     uv, av, bv, aw, bw = base.quat_basis(r)
     vmod = []
     wmod = []
