@@ -12,7 +12,7 @@
 |---|---|---|
 | S1.1 | **Verified (declared finite candidate checks only)** | clean `git archive 1f41cb9` replay: 37/37 checks, 6 baseline lines, FLINT/pure-Python parity, p=7/D=4, 20 phase matrices, large-p r=7 dim2/cutoff8, Y-mark + corrupt-mu negative checks; r=11/13 large-p and asymptotic claims remain open. |
 | S1.2 | **Blocked / not Verified** | Track 2 committed `f0517ca` replays invariants only (rankTo=16, 65 zeros, 32 simple, 4 ratio groups); uncommitted full draft misses t in 8/12 trials on p=19 and lacks isolated >=60-scalar `[t_hat]P=Q`, B_j norm and negative tests. |
-| S1.3 | **Verified (declared finite candidate checks only); asymptotic Supported, not verified** | clean `git archive 74e15dd` replay: audit rc=0, 13.039 s, 127,436 KiB; pytest 5 passed in 8.58 s; 80 residues, 24 boxes, 309 half-lattice points, SMT/Z3 and SymPy; p_threshold SMT and p=7/B=2 scope caveats recorded below. |
+| S1.3 | **Verified (declared finite candidate checks only); asymptotic Supported, not verified** | clean `git archive 753e118` replay: audit rc=0, 12.230 s, 126,944 KiB; pytest 5 passed in 7.56 s; 80 residues, 25 boxes, 309 half-lattice points, SMT/Z3 and SymPy; p_threshold fixed for fixed-B query; p=7/B=2 scope caveats below. |
 
 - **Blockers:** S1.2 peer commit and 60-scalar isolated receipt; full S1.1 large-prime r=11/13/full-derivative coverage; an independent formal proof of Deligne–Rapoport VII Cor. 3.12 (Section 3) and the abelian-variety/injectivity steps (Sections 7, 8.1); missing Mathlib4, `nanoda_lib`, `lean4export`, `lean4checker` for second-kernel Lean replay; external Zywina URL returned HTTP 404.
 - **Referee:** @sable-proof, task `s1-proof-referee`, commit containing this report in O-W `work/36`.
