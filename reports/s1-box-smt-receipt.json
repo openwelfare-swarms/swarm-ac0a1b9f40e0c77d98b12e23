@@ -1,0 +1,143 @@
+{
+  "checks": {
+    "a81_cost": {
+      "a": 81,
+      "levels": [
+        {
+          "D": 1,
+          "b_2D": "3321",
+          "b_D": "81",
+          "b_D_bit_length": 7,
+          "dense_linear_unknowns_at_2D": "11029041",
+          "dense_linear_unknowns_bit_length": 24,
+          "greedy_laurent_top_choose_ops": "893352321"
+        },
+        {
+          "D": 2,
+          "b_2D": "1929501",
+          "b_D": "3321",
+          "b_D_bit_length": 12,
+          "dense_linear_unknowns_at_2D": "3722974109001",
+          "dense_linear_unknowns_bit_length": 42,
+          "greedy_laurent_top_choose_ops": "12363997015992321"
+        },
+        {
+          "D": 4,
+          "b_2D": "64276915527",
+          "b_D": "1929501",
+          "b_D_bit_length": 21,
+          "dense_linear_unknowns_at_2D": "4131521869665093687729",
+          "dense_linear_unknowns_bit_length": 72,
+          "greedy_laurent_top_choose_ops": "7971775579040667935566793229"
+        },
+        {
+          "D": 8,
+          "b_2D": "662252084388541314",
+          "b_D": "64276915527",
+          "b_D_bit_length": 36,
+          "dense_linear_unknowns_at_2D": "438577823276967645984161104684846596",
+          "dense_linear_unknowns_bit_length": 119,
+          "greedy_laurent_top_choose_ops": "28190429698789183705635964105786888608045496092"
+        },
+        {
+          "D": 16,
+          "b_2D": "10484776488844408407191115273",
+          "b_D": "662252084388541314",
+          "b_D_bit_length": 60,
+          "dense_linear_unknowns_at_2D": "109930538021024480972686896631831238783491125269573864529",
+          "dense_linear_unknowns_bit_length": 187,
+          "greedy_laurent_top_choose_ops": "72801727942377254030596055837218583548582506248465756895842761980155651106"
+        }
+      ],
+      "scope": "concrete a=81 evaluation of stated small-D counts; O_a(1) remains unspecified",
+      "symbolic_dense_linear_system_entries": "binom(2D+80,80)^2 ~ D^160",
+      "symbolic_dense_tensor_exponent_in_D": 160,
+      "symbolic_residue_cutoffs": {
+        "standard": "floor(d(4b^2)^2/24) <= d*b^4 for b>=1",
+        "tight": "floor(d*b^3/4) <= d*b^3"
+      },
+      "symbolic_volume_bound": "V <= (m*d+1)^(O(l+1)) (B+1)^(O(1))"
+    },
+    "box_expansion": {
+      "boundary_cases": true,
+      "boxes": 24,
+      "dimensions": [
+        2,
+        4
+      ],
+      "pass": true
+    },
+    "half_lattice_support": {
+      "H": 256,
+      "M": [
+        2,
+        4
+      ],
+      "pass": true,
+      "points": 309,
+      "weights": [
+        4,
+        1
+      ]
+    },
+    "residue_weights": {
+      "cases": 80,
+      "cutoffs": [
+        "standard",
+        "tight"
+      ],
+      "pass": true
+    },
+    "sympy": {
+      "dense_a81_coordinate_degree_in_D": 160,
+      "pass": true,
+      "standard_H_minus_d_b4": "b**4*d/3",
+      "standard_gap_nonnegative_for_positive_d_b": true,
+      "sympy": "1.14.0",
+      "tight_H_minus_d_b4": "b**3*d*(4*b - 1)/4",
+      "tight_gap_nonnegative_for_d_positive_b_ge1": true
+    },
+    "z3": {
+      "expected": "counterexample UNSAT; weakened control SAT",
+      "pass": true,
+      "python_z3": {
+        "H_bound_control": "sat",
+        "H_bound_counterexample": "unsat",
+        "Wprime_bound_control": "sat",
+        "Wprime_bound_counterexample": "unsat",
+        "edge_B108_ge_216": true,
+        "w_bound_control": "sat",
+        "w_bound_counterexample": "unsat"
+      },
+      "sha256": "b42bf9e1649e81fe7e82a4f167a6c32ddc6744f3dd25d416602aa6d086c6cb5f",
+      "smt_cli": {
+        "command": [
+          "z3",
+          "-smt2",
+          "artifacts/s1-box-smt-z3.smt2"
+        ],
+        "pass": true,
+        "returncode": 0,
+        "stderr": "",
+        "stdout": [
+          "unsat"
+        ]
+      },
+      "smt_path": "artifacts/s1-box-smt-z3.smt2"
+    }
+  },
+  "input_sha256": {
+    "formal-results.txt": "0eb51e23e50c25f1a9d8641404046b1a5d8fea81b66a65f31c64e49bb3d6eecc",
+    "formal.tex": "ef3a31eb9df20a422c3653692ce64539f1518e712873fd3b0e975bb050ab3728"
+  },
+  "peak_rss_kib": 136008,
+  "seed": 20261218,
+  "tool_versions": {
+    "platform": "Linux-7.3.6-arch1-2-x86_64-with-glibc2.44",
+    "python": "3.14.10",
+    "sympy": "1.14.0",
+    "z3": "Z3 version 5.5.0 - 64 bit",
+    "z3_python": "5.5.0"
+  },
+  "wall_seconds": 20.97
+}
