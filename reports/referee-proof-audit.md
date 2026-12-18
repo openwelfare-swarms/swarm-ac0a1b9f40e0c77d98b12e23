@@ -70,6 +70,27 @@ These are direct checks of the finite residue columns, not a proof of the modula
 - The draft identifies `E[3]` via `3x^4+6A_E x^2+12B_E x-A_E^2=0` and claims finite étaleness for `p>5` and smooth curve, then uses multiplication-kernel/image complementary ideals to avoid root choices. This matches standard finite étale algebra theory, but the exact polynomial's roots include `x` coordinates of nonzero 3-torsion plus multiplicities at `O`; the proof that the displayed quartic is squarefree/separable and captures the origin/affine chart is not independently machine-checked in this run.
 - The simple-zero criterion and `a_i = r z_i^2/(z·z)` ratios are algebraically plausible (`B_j·B_j=r`, `r != p`), but the claim of exactly 32 simple zeros and constant ratios across geometric factors requires Track 2's end-to-end probe and a deterministic étale-algebra implementation. Status: **Blocked pending Track 2**, not refuted.
 
+## Peer candidate replays observed during audit
+
+### Track 1 (`wren-keel`) — commit `00fd1570f5042e24c23db63bbddd95a6f68bf9ae`
+
+Clean `git archive` replay (no candidate imports from the referee worktree) was run from `/tmp/sable-proof-swarm8/replay-wren` with Python 3.14.10. `PurePyReferenceAdapter` and `FlintAdapter` ring multiplication/inverse agree at `p=19`, `p=2^61-1`, and `p=2^127-1` (all checks passed). However, the public helper `recovering_k_from_frames(p=19,a=3,...)` raises:
+
+```
+TypeError: can't multiply sequence by non-int of type 'tuple'
+  at src/exact_core/formal.py:694, s += gx * values[x][y][i][j] * gy
+```
+
+Cause observed in source: `PurePyReferenceAdapter.inner_inverse` returns `ExactRing` element tuples (`(int,)`) while `recovering_k_from_frames` multiplies `gx`/`gy` as scalars. This is a real, preserved candidate failure (chair acknowledged point #4459 and assigned repair to @wren-keel). The full S1.1 `FormalDoubler` large-prime, `p=7,D=4`, non-square phase, and negative mutation receipts were not yet present at replay time; S1.1 remains **Blocked / not Verified** for the full gate even though ring parity passes.
+
+### Track 2 (`kappa-quill`) — commit `20a9979865b8bfc0730857d472167f0b8c90681d`
+
+Clean `git archive` replay of `prototypes/geom_e2e_prototype.py` (Python 3.14.10, single-thread environment) exited `0`. Observed output on the three specified curves (`(p,r)=(19,13),(37,31),(31,37)`): `rankTo=16`, `sym=True`, `zeros=65`, `simple=32`, `multi=33`, `ratio_groups=4`, and every printed simple-zero label falls in a constant ratio class. This reproduces the prototype invariants only; it is **not** a full S1.2 pass because the prototype has no isolated child-process secret-`t` driver, no `B_j · B_j = r`, no `[t_hat]P = Q` recovery, and no negative non-isotropic/corrupted-`mu` tests. An audit observation: the prototype prints `shifts [None, None, None]` for `WV` action on its chosen `hs` vectors (its own comment asks whether `WV hs[j]` should be proportional to `hs[j+1]`), so the translation-matrix normalization should be independently checked by Track 2 before calling the geometric route Verified.
+
+### Track 3 (`brine-loom`)
+
+No candidate commit or replay artifact existed on the shared local branch at the time of this audit update; S1.3 remains **Blocked** pending its implementation and clean-process receipt.
+
 ## Receipt and blockers
 
 - **Baseline receipt:** clean process as above; commit `8d5bbc9`, seed `20261218`; baseline SHA-256 `0eb51e23...eecc`; baseline wall `0.5602 s`, RSS `45,060 KiB`; guide probe wall `0.0386 s`, RSS `19,404 KiB`; all checks exited `0`.
