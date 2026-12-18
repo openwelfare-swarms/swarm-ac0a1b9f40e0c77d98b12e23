@@ -23,6 +23,7 @@ CURVES = [
     {"name": "p61_E3rat_r7", "p": 61, "A": 0, "B": 5, "P": (14, 2), "r": 7},
     {"name": "p37_E3rat_r5", "p": 37, "A": 2, "B": 14, "P": (24, 14), "r": 5},
     {"name": "p43_E3rat_r5", "p": 43, "A": 3, "B": 13, "P": (15, 6), "r": 5},
+    {"name": "p11_rdiv_pminus1_r5", "p": 11, "A": 1, "B": 7, "P": (7, 7), "r": 5},
 ]
 
 
@@ -84,7 +85,10 @@ def main():
                 "B": curve["B"], "P": list(curve["P"]), "Q": list(Q), "r": curve["r"],
                 "t": t, "parent_eq": parent_eq, **{k: out[k] for k in (
                     "zeros", "simple", "multi", "ratio_groups", "B_zero_ok", "norm_ok",
-                    "shift_ok", "ratio_cols", "t_hat", "eq_ok", "ok", "ops", "wall_seconds")},
+                    "shift_ok", "ratio_cols", "t_hat", "eq_ok", "ok", "ops", "wall_seconds",
+                    "rank_To", "To_symmetric", "K_bad_pairs", "derivative_bad_pairs",
+                    "derivative_pairs_checked", "etale_psi3_squarefree", "etale_x_roots_Fp2",
+                    "etale_geometric_points", "etale_rational_points", "frame_y")},
             }
             trials.append(trial)
             if not (out["ok"] and out["eq_ok"]):
@@ -107,7 +111,10 @@ def main():
         "both_fail_cleanly": (noniso_out["ok"] is False and mu_out["ok"] is False),
     }
 
-    passed = sum(1 for x in trials if x["ok"] and x["eq_ok"] and x["parent_eq"] and x["B_zero_ok"] and x["norm_ok"])
+    passed = sum(1 for x in trials if x["ok"] and x["eq_ok"] and x["parent_eq"] and x["B_zero_ok"] and x["norm_ok"]
+                 and x["rank_To"] == 16 and x["To_symmetric"] and x["K_bad_pairs"] == 0
+                 and x["derivative_bad_pairs"] == 0 and x["etale_psi3_squarefree"]
+                 and x["etale_x_roots_Fp2"] == 4 and x["etale_geometric_points"] == 9)
     total = len(trials)
     receipt = {
         "gate": "S1.2",
