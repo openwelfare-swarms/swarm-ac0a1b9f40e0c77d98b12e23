@@ -18,7 +18,7 @@ def oracle(j, h, D):
 fd = FormalDoubler(p, len(C[0]), r, (1, 1, 2), (2, 3, 5), (4, 1, -2),
                    oracle, pl, None)
 res = fd.run(20)
-assert sum(len(v) for v in res.values()) == 324
+assert fd.seen_vectors == 324
 assert fd.vanishing_unmarked_minima == 0
 
 # Adapter parity and exact arbitrary-bit arithmetic.
