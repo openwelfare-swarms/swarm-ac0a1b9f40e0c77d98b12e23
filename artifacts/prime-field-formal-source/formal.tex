@@ -1,0 +1,1659 @@
+% Research manuscript, 16 December 2026. See FORMAL.md for the build.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext}
+\usepackage{amsmath}
+\usepackage{newtxmath}
+\usepackage[scaled=0.98]{sourcesans}
+\usepackage{microtype,booktabs,array,tabularx,enumitem,xcolor,titlesec,needspace}
+\usepackage[left=0.96in,right=0.96in,top=0.92in,bottom=0.93in,headheight=22pt,footskip=28pt]{geometry}
+\definecolor{ink}{HTML}{132F45}
+\definecolor{water}{HTML}{006D68}
+\definecolor{texttone}{HTML}{152637}
+\definecolor{rust}{HTML}{984522}
+\definecolor{muted}{HTML}{52697A}
+\definecolor{pale}{HTML}{E6F1F0}
+\usepackage[unicode=true,colorlinks,linkcolor=water,citecolor=water,urlcolor=water,bookmarksnumbered=true,bookmarksopen=false]{hyperref}
+\usepackage{bookmark}
+\usepackage{fancyhdr}
+\hypersetup{pdftitle={Formal theta doubling over large prime fields},pdfsubject={An exact characteristic-p method for summing periodic affine frames},pdfauthor={Codex research draft}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{pale}\leaders\hrule height 1pt\hfill}}
+\fancyhead[L]{\sffamily\small\color{muted}Discrete logarithms \hspace{5pt}/\hspace{5pt} Prime fields}
+\fancyhead[R]{\sffamily\small\bfseries\color{water}RESEARCH DRAFT}
+\fancyfoot[L]{\sffamily\small\color{muted}16 December 2026}
+\fancyfoot[R]{\sffamily\bfseries\color{water}\thepage}
+\fancypagestyle{intro}{\fancyhead{}\renewcommand{\headrule}{\relax}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.8pt plus 0.9pt minus 0.6pt}
+\setlist{leftmargin=1.7em,topsep=2.5pt,itemsep=3pt,parsep=0.9pt,partopsep=0pt}
+\setlist[itemize]{label={\color{water}\small\textbullet}}
+\setlist[enumerate]{label={\sffamily\bfseries\color{water}\arabic*.}}
+\setlength{\emergencystretch}{1.8em}
+\clubpenalty=7400\widowpenalty=7400\displaywidowpenalty=7400
+\allowdisplaybreaks[1]
+\raggedbottom
+\titleformat{\section}{\sffamily\bfseries\fontsize{18.4}{20.7}\selectfont\color{ink}}{\textcolor{water}{\thesection}}{0.6em}{}
+\titleformat{\subsection}{\sffamily\bfseries\fontsize{13.2}{15}\selectfont\color{water}}{\thesubsection}{0.7em}{}
+\titleformat{\paragraph}[runin]{\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{18pt plus 1pt minus 1pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 1pt minus 1pt}{2pt}
+\titlespacing*{\paragraph}{0pt}{4pt plus 1pt minus 1pt}{0.45em}
+\newcommand{\Zp}{Zhang~\cite{zhang}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\ind}{\mathbf{1}}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\partlabel}[1]{{\sffamily\bfseries\small\color{water}\MakeUppercase{#1}}}
+\newcommand{\newchapter}[1]{\clearpage\input{#1}}
+\setcounter{tocdepth}{2}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\TT}{\mathcal T}
+\begin{document}
+\color{texttone}
+
+\thispagestyle{intro}
+\pdfbookmark[1]{Result and scope}{main}
+\partlabel{Prime fields \quad / \quad Research draft}\par
+\vspace{8pt}
+{\sffamily\bfseries\color{ink}\fontsize{27}{29.4}\selectfont
+Formal theta doubling over\\large prime fields\par}
+\vspace{6pt}
+{\sffamily\color{water}\fontsize{14}{16.7}\selectfont
+An exact summation algorithm using the addition law itself\par}
+\vspace{10pt}
+
+An elliptic curve point can be given by a vector of projective
+coordinates. Keeping the scale of this vector gives more structure.
+For a coherent choice of scales, a fixed polynomial $K$ produces
+the tensor product of the vectors at the sum and the difference.
+This lets us double a formal theta series directly over the input field.
+
+\medskip
+\begin{minipage}{\linewidth}
+{\color{water}\hrule height 1pt}\vspace{6pt}
+\textbf{Proposed result.}
+Let $p>5$ be prime and $P\in E(\F_p)$ have known prime order
+$r>3$ different from $p$. Given $Q=[t]P$, the geometric construction
+of~\cite{seq} together with the algorithm below gives a deterministic
+classical bit bound
+\[
+           L_p[1/2,O(1)]=
+               \exp\!\big(O(\sqrt{\log p\log\log p})\big).
+\]
+The long computations are three vector sums in characteristic $p$.
+Each sum includes the value and four first derivatives.
+For a curve of prime order, point counting supplies $r$.
+No GRH is used.
+\vspace{6pt}{\color{water}\hrule height 1pt}
+\end{minipage}
+
+\paragraph{Which steps change.}
+This route needs no lift to a number field, simultaneous reduction
+at auxiliary primes, recovery of the equations of the intermediate
+abelian variety, or numerical approximation of Gaussian sums.
+The tensor and the initial frames suffice.
+It retains the geometric reduction of~\cite{seq}.
+For the interval step it adapts the residue and short-box ideas
+in~\cite[Sections 6 and 9]{zhang}. We prove the required
+finite-field version here. The analytic properties of classical
+modular forms enter only in the proof that a finite linear
+system is consistent.
+
+\paragraph{Scope.}
+The earlier result in~\cite{seq} proposes the explicit leading
+coefficient $2$. This note makes no such claim for formal
+doubling. The exponents hidden in its polynomial costs can be very
+large. Section~\ref{fieldapp} gives the connection to the
+elliptic curve problem. Section~\ref{formalcheck} describes
+exact tests of the new recurrence. They cover small instances,
+with no claim of priority or independent proof verification.
+
+\newpage
+\section{A summation problem over the ground field}\label{setupformal}
+Let $k=\F_p$ with $p$ odd. We use either $R=k$ or a square-zero
+extension
+\[
+       R=k\oplus I,\qquad I=\bigoplus_{i=1}^c k\varepsilon_i,
+                       \qquad I^2=0 ,
+\]
+where $c$ is fixed. An element is a unit precisely when its
+reduction in $k$ is nonzero. A vector is called primitive if
+one entry is a unit. We consider maps
+\[
+                 F:\Z^s\longrightarrow R^a
+\]
+with a fixed number $a$ of components. We require three properties.
+\begin{enumerate}
+\item Every $F(x)$ is primitive. It can be evaluated in polynomial
+time in the input and the bit length of $x$.
+\item There is a known odd period $N$ in every direction, meaning
+$F(x+Ny)=F(x)$ for all $x,y$.
+\item A known $a$-by-$a$ matrix of bihomogeneous polynomials $K$ of bidegree
+$(2,2)$ satisfies
+\begin{equation}\label{Fadd}
+                 F(x+y)\otimes F(x-y)=K(F(x),F(y)).
+\end{equation}
+The two vector arguments are columns and the tensor on the left
+is their outer product, with no conjugation.
+\end{enumerate}
+We include $\log N$, $s$, all the fixed presentations and
+$\log p$ in the input length. The evaluation assumption is
+only needed for the minimum coefficients in the recursion.
+An odd period allows us to define
+\[
+                  F(x/2)=F\big(((N+1)/2)x\big)
+                               \quad(x\in\Z^s).
+\]
+This extension agrees with the original map on integers and
+satisfies \eqref{Fadd} on $(\tfrac12\Z)^s$.
+
+\paragraph{One-index theorem.}
+Under these hypotheses, with $s$ bounded and $N$ of bit length
+polynomial in $\log p$, the sum
+\begin{equation}\label{formal-sum}
+                    \sum_{i=0}^{r-1} F(u+i v)
+\end{equation}
+for $1\le r\le4p$ and $u,v\in\Z^s$ of polynomial bit size
+can be computed in $L_p[1/2,O(1)]$ deterministic bit operations,
+assuming the input and evaluation costs otherwise have polynomial
+bounds in $\log p$ for polynomial-size indices.
+
+An important point is that this is a sum of \emph{vectors}.
+A change of scale that depends on the index generally changes
+the result. The elliptic application uses coherent frames so that
+\eqref{Fadd} is an exact equality. The summation algorithm
+requires no other equations for their projective images.
+
+\section{Doubling and the cancellation problem}\label{fdoub}
+
+Start with a formal variable $T$ that records a weighted
+squared length. The coefficient of $T^k$ in an unmarked series
+can be zero even when it receives several nonzero contributions.
+Over a finite field there is no positivity argument for choosing
+a square root. We use an extra Laurent variable $Y$ to distinguish
+a single shortest term in each translate of the lattice.
+
+\subsection{Raising the degree of the coordinates}
+
+For a positive integer $D$ write
+\[
+      V_D(c)=(c^\nu)_{|\nu|=D},\qquad
+      b_D=\binom{D+a-1}{a-1}.
+\]
+These are the $b_D$ distinct monomials of degree $D$, in any
+fixed order. We need a linear map $\mathcal K_D$ with
+\begin{equation}\label{Kraise}
+ V_D(F(x+y))\otimes V_D(F(x-y))
+   =\mathcal K_D\big(V_{2D}(F(x))\otimes V_{2D}(F(y))\big).
+\end{equation}
+For a pair of output monomials, list their $D$ indices with
+repetition and pair the lists in order. Multiply the corresponding
+$D$ entries of $K$. The result is a polynomial of bidegree
+$(2D,2D)$. Its coefficients give the desired row by
+\eqref{Fadd}. This construction requires no symmetrizing division
+by $D!$, including when $p\le D$.
+
+The number of coordinates at a level is polynomial in $D$
+because $a$ is fixed. Ordinary polynomial arithmetic constructs
+the full map in $D^{O_a(1)}$ ring operations. Repeated tensor
+factors have to be collected into monomials for this bound.
+
+\subsection{The formal tables}
+Take $m$ integer variables, an integral linear map $M:\Z^m\to\Z^s$,
+positive integer weights $w_i$, and any additional list of
+homogeneous integral quadratic forms $Q_j$ and integral linear forms
+$L_j$. Write $\mathbf X,\mathbf Z$ for separate lists of Laurent
+variables and put $\mathbf X^{Q(y)}=\prod_j X_j^{Q_j(y)}$,
+with the same convention for the linear forms. Let
+\[
+  \mathcal C_\delta=\Z^m+\delta/2,\quad
+  \mathcal N(y)=\sum_{i=1}^m w_i y_i^2,\quad
+  \mu_\delta=\sum_{i=1}^m w_i\delta_i,\qquad
+                    \delta\in\{0,1\}^m .
+\]
+Here $\mu_\delta$ is the minimum of $\mathcal N(2x)$ for
+$x\in\mathcal C_\delta$. Use the column series
+\begin{equation}\label{Fseries}
+ U_{D,\delta}=
+ \sum_{x\in\mathcal C_\delta}
+   T^{\mathcal N(2x)-\mu_\delta}
+   \mathbf X^{Q(2x)}\mathbf Z^{L(2x)}
+               Y^{\sum_i 2x_i}\,V_D(F(Mx)).
+\end{equation}
+Every coefficient in $T$ has finite support in the other variables
+since all $w_i$ are positive. We display arguments in the order
+$(T,\mathbf X,\mathbf Z,Y)$. A square of a tuple means squaring
+all its entries.
+
+
+\paragraph{Duplication identity.}
+Write $\oplus$ for componentwise addition modulo two.
+Then
+\begin{align}
+ U_{D,\delta}\otimes U_{D,\delta}
+   &=\sum_{\gamma\in\{0,1\}^m}T^{e(\delta,\gamma)}
+       \mathcal K_D\big(
+            U_{2D,\delta\oplus\gamma}
+                  (T^2,\mathbf X^2,\mathbf Z^2,Y^2)
+           \nonumber\\[-1mm]
+   &\hspace{46mm}\otimes
+            U_{2D,\gamma}(T^2,\mathbf X^2,\mathbf1,1)\big),
+              \label{Fdouble}\\
+ e(\delta,\gamma)&=
+          2(\mu_{\delta\oplus\gamma}+\mu_\gamma-\mu_\delta)
+                        \ge0 .\nonumber
+\end{align}
+Indeed for $x,y\in\mathcal C_\delta$ put $u=(x+y)/2$,
+$v=(x-y)/2$. The resulting pairs are the disjoint union
+of $\mathcal C_{\delta\oplus\gamma}\times\mathcal C_\gamma$
+by the parity of the difference of the integer parts.
+Conversely $x=u+v,\ y=u-v$. Each quadratic follows the
+parallelogram identity and the linear weights depend on
+$x+y=2u$ alone. Formula~\eqref{Kraise} gives the vector
+part. The shift in $T$ is nonnegative coordinate by coordinate.
+This is the half-lattice change of variables used also in
+ordinary Gaussian doubling~\cite[Appendix A]{zhang}.
+The new entries have twice the degree in the frame coordinates.
+
+\subsection{Which square root to take}
+
+Write $U=U_{D,\delta}=\sum_{j\ge0}U_jT^j$ in this subsection.
+We can compute $U_0$ explicitly using the at most $2^m$ shortest
+vectors $2x_i=\pm\delta_i$. Exactly one of them has
+$\sum 2x_i=\sum\delta_i$. In particular the highest power of
+$Y$ in $U_0$ has as its vector coefficient a single Laurent
+monomial in $\mathbf X,\mathbf Z$ times $V_D(F(M\delta/2))$.
+Choose a component $a_0$ of $U_0$ with unit coefficient there.
+This is possible since a pure $D$th power of a unit is a unit.
+
+Multiplication by $a_0$ is injective in the Laurent polynomial
+ring over $R$. Compare the highest powers of $Y$. Their
+product has coefficient given by multiplication by a unit
+and a Laurent monomial. This argument also applies in the
+presence of the square-zero variables. It is the reason to
+retain the mark until after extracting the square root.
+
+Suppose \eqref{Fdouble} has been computed through $T^H$.
+At order $j>0$ subtract
+$\sum_{0<i<j}U_i\otimes U_{j-i}$, using the previously found
+coefficients. The remainder is
+\begin{equation}\label{Frec}
+                  U_0\otimes U_j+U_j\otimes U_0 .
+\end{equation}
+The entry with both indices at the chosen component determines
+that component of $U_j$ by exact division by $2a_0$. The
+other entries in the same row then determine every component
+by exact division by $a_0$. For a direct time bound one may
+solve for all coefficients of $U_j$ in a prescribed support
+box by linear algebra over $k$, using a fixed $k$-basis of $R$.
+There is a solution by \eqref{Fseries}, and it is unique by
+injectivity and $p\ne2$. No root extraction or test for a
+quadratic nonresidue is required.
+
+The evaluation at $\mathbf Z=\mathbf1,Y=1$ on the right of
+\eqref{Fdouble} takes place only after the marked tables of
+the next level are known. An unmarked leading coefficient can
+vanish without affecting the recursion.
+
+\paragraph{Cost of the tables.}
+To compute every $U_{1,\delta}$ through order $H$, use one table
+per mask at each level $D=1,2,4,\ldots$ with precision
+$\lfloor H/D\rfloor$. All right-hand sides reuse the same
+tables at the next level. At $D>H$ the minimum vectors suffice.
+This gives at most $4^m$ pairs of masks per level. In particular
+there is no branching to the power of the number of levels.
+
+Suppose that for all masks and all $x$ with
+$\mathcal N(2x)-\mu_\delta\le H$, the exponents of
+$\mathbf X,\mathbf Z,Y$ have individual absolute bounds
+$R_1,\ldots,R_b$. Use upper bounds at least one. Let
+\[
+                  V=\prod_{j=1}^b(2R_j+1).
+\]
+Assume these bounds are supplied or can be found within
+the time below. Products, substitutions and \eqref{Frec}
+enlarge each side by at most an absolute constant $C\ge1$.
+The enlarged volume is at most $C^b V\le V^{1+\log_3 C}$,
+since $V\ge3^b$. In the box application of Section~\ref{fbox},
+the number of Laurent variables is $b\le2l+4=O(\log n)$,
+so $C^b V=n^{O(1)}V$. If $\mathcal I$ bounds
+the remaining input size, including the weight and form
+coefficients, the cost is
+\begin{equation}\label{Fcost}
+                 2^{O(m)}(1+H+V+\mathcal I)^{O_a(1)}
+\end{equation}
+bit operations, including the evaluations of the shortest
+terms. This bound assumes a fixed polynomial evaluation cost
+in $\mathcal I+m$ and a fixed number of square-zero parameters.
+It uses ordinary dense arithmetic. Adding together the desired
+entries of $U_{1,0}$ gives any sum weighted by a supplied
+function of the recorded exponents. At that mask a homogeneous
+quadratic in the integer input is recorded at four times its
+value, and a linear form at twice its value.
+
+\paragraph{Example of a direct application.}
+To sum across $\sum x_i^2\le H_0$ use $w_i=1$, $H=4H_0$.
+A fixed number of quadratic or linear forms of polynomial
+magnitude in $H_0+m$ gives a bound
+$2^{O(m)}(H_0+\mathcal I+m)^{O_a(1)}$.
+One can include any weights tabulated on these forms.
+In particular no change in field is needed to insert a
+quadratic exponent of an element of $k^\times$ with small
+integer coefficients. The following optional variant allows arbitrary scalar
+phases over the ground field.
+
+\paragraph{An arbitrary quadratic phase.}
+Fix units $g_{ij}\in k^\times$ for $i\le j$ and put
+$G(y)=\prod_{i\le j}g_{ij}^{y_i y_j}$. To give the integral
+summand weight $G(x)$, use the following rule. For $D\ge4$
+multiply the summand by $G(2x)^{D/4}$. For $D=2$ and mask
+$\delta$ use
+\[
+      \prod_{i\le j} g_{ij}^{((2x_i)(2x_j)-\delta_i\delta_j)/2}.
+\]
+The integer exponents account for all but a common square
+root of $G(\delta)$. In computing the tensor square of
+this $D=2$ table from $D=4$, divide the right-hand side
+by $G(\delta)$. At $D=1$ compute only the integral mask.
+In its tensor square both children have the same mask
+$\gamma$, so multiply their contribution by $G(\gamma)$.
+The parallelogram identity proves both corrections, or one
+may check them after adjoining square roots and cancelling
+the common factors. No extension is required in the
+algorithm. The initial tag and the bit estimate are unchanged.
+
+
+\section{A finite-field identity for simultaneous residues}
+\label{fres}
+We next put intervals into a form suitable for
+\eqref{Fcost}. We first give a variant of the simultaneous
+residue identity in~\cite[Lemma 6.1]{zhang}. Here one integer
+per coordinate is enough. We accept a fourth power of the
+modulus in the length bound. This simplifies the interval
+recursion and still suffices for an unspecified constant.
+
+Let $d\ge2$ be even, $b\ge2$ an integer and $p$ an odd prime
+not dividing $b$. For $z\in(\Z/b\Z)^d$ put
+\[
+   a_j(z)=\#\{u\in\Z^d:u\equiv z\bmod b,\ \|u\|^2=j\},
+   \qquad N_0=4b^2,\quad
+   H_b=\left\lfloor dN_0^2/24\right\rfloor.
+\]
+There are common coefficients $c_0,\ldots,c_{H_b}$ in $k$ with
+\begin{equation}\label{Fweights}
+              \sum_{j=0}^{H_b} c_j a_j(z)=1
+                         \quad\text{for all }z.
+\end{equation}
+We can find them deterministically in
+$(b+d+\log p)^{O(1)}$ bit operations.
+The proof below uses the invariance of the minimum valuation
+of a modular form at good primes, as in Appendix A of~\cite{seq}.
+
+\subsection{A common transformation law}
+For the proof only, write $e(u)=\exp(2\pi i u)$ and
+$q=e(\tau)$ with $\Im\tau>0$. Use the lattice
+$b\Z^d$ with inner product twice the ordinary dot product.
+Its discriminant group and quadratic form are
+\[
+ \mathcal D=(\tfrac1{2b}\Z^d)/(b\Z^d),\qquad
+ q_{\mathcal D}(u)=u\cdot u\bmod1,\qquad
+ \beta(u,v)=2u\cdot v\bmod1 .
+\]
+Both the quadratic form and the pairing have values in
+$\frac1{N_0}\Z/\Z$, and $N_0\mathcal D=0$.
+For $\delta\in\mathcal D$ use
+$\theta_\delta=\sum_{x\in b\Z^d+\delta}q^{x\cdot x}$.
+For the integral classes $z$ these have coefficients $a_j(z)$.
+Let $h=d/2$. With the usual weight-$h$ slash action, the
+theta column transforms under $T_0:\tau\mapsto\tau+1$
+and $S_0:\tau\mapsto-1/\tau$ by the matrices
+\[
+ U_T e_\delta=e(q_{\mathcal D}(\delta))e_\delta,\qquad
+ U_S e_\delta=
+      \frac{(-i)^h}{\sqrt{|\mathcal D|}}
+          \sum_\gamma e(-\beta(\gamma,\delta))e_\gamma .
+\]
+Here $e_\delta$ denotes a basis vector.
+The first identity follows directly from the summand.
+The second follows by taking the Fourier transform of the
+Gaussian on the translated lattice and applying Poisson
+summation. The sign in the pairing can be reversed on the
+theta column because $\theta_\delta=\theta_{-\delta}$.
+In particular the constant coefficient of every
+$\theta_z|_h S_0$ is $(-i)^h/\sqrt{|\mathcal D|}$.
+This is a unit above $p$ since $\sqrt{|\mathcal D|}=(2b^2)^h$.
+
+For clarity we verify the transformation subgroup.
+Use shifts $X_a e_v=e_{v+a}$ and multipliers
+$Z_a e_v=e(\beta(a,v))e_v$ on the discriminant group.
+Conjugating
+\[
+          e(ij q_{\mathcal D}(a))\,X_{ia}Z_{ja}
+\]
+by $U_T,U_S$ changes the index pair $(i,j)$ into
+$(i,i+j)$ and $(j,-i)$ respectively, by substitution.
+Consequently a word for a matrix congruent to $I$ modulo
+$N_0$ commutes with all shifts and multipliers. In fact the
+action on index columns is conjugation of the original
+two-by-two matrix by the matrix that interchanges the coordinates.
+Any commuting operator is scalar, since the pairing separates
+the basis labels and the shifts are transitive on them.
+
+The subgroup $\Gamma_1(N_0)$ consists of matrices reducing to
+a power of $T_0$ modulo $N_0$. Each such word therefore acts
+as one scalar times a power of $U_T$. That power fixes the
+integral components. Moreover $U_T^{N_0}=U_S^4=1$, so
+taking determinants shows that each scalar raised to
+$N_0|\mathcal D|$ is one. In particular, for
+$u=12N_0|\mathcal D|$ and any integer linear combination
+$F_0=\sum_z m_z\theta_z$, the power $F_0^u$ is a holomorphic
+modular form of weight $hu$ on $\Gamma_1(N_0)$.
+Holomorphy at every cusp and integrality away from $N_0$
+follow from the displayed transformations. All coefficients
+are in $\Z[\zeta_{N_0},1/N_0]$.
+
+\subsection{The finite vanishing test and the algorithm}
+
+Suppose the coefficients of $F_0$ through $H_b$ vanish modulo
+$p$ but $\sum_z m_z\ne0$ modulo $p$. At any prime above $p$
+the expansion of $F_0^u|_{hu} S_0$ has constant term a unit.
+By Deligne--Rapoport, VII, Corollary 3.12, in the form used
+in the proof of~\cite[Proposition 4.4]{zywina}, the minimum
+coefficient valuation for a form of full level $N_0$ is
+unchanged by a slash operator in $\mathrm{SL}_2(\Z)$ away
+from primes dividing $N_0$. Apply this to $F_0^u$.
+Every translate has nonzero reduction.
+
+Take the product of these translates over
+$\Gamma_1(N_0)\backslash\mathrm{SL}_2(\Z)$, including the
+identity. The power $F_0^u$ is strictly invariant under
+$\Gamma_1(N_0)$ for the weight-$hu$ slash action, and $hu$
+is even, so $-I$ acts trivially. Right multiplication therefore
+permutes the factors without any character or sign.
+The number $I_0$ of factors is at most $N_0^2$,
+by the bottom row modulo $N_0$. Their product is a
+level-one form of weight $12s_0=hu I_0$ with nonzero
+reduction, because the ring of series in $q^{1/N_0}$ over
+the residue field is a domain. Its order at infinity on
+reduction is at least $u(H_b+1)>s_0$ by the identity factor.
+This is impossible. In weight $12s_0$ the level-one forms
+$\Delta^j E_4^{3(s_0-j)}$ for $0\le j\le s_0$ have integral
+expansions starting at $q^j$ with leading coefficient one.
+They form a basis by the level-one valence formula.
+Matching the first $s_0+1$ coefficients successively forces
+every basis coefficient to vanish on reduction.
+
+We have proved that every linear relation modulo $p$ between
+the truncated columns $(a_0(z),\ldots,a_{H_b}(z))$ also holds
+between their desired values $1$. The linear functional exists,
+giving \eqref{Fweights}. No modular forms are needed to find it.
+
+For each residue $a\bmod b$ form the univariate polynomial
+$\sum_{x\equiv a\bmod b,\,x^2\le H_b}T^{x^2}$.
+Start with the pair $(1,1)$. At each step multiply the
+polynomial in each retained pair by each of the $b$ polynomials
+modulo $T^{H_b+1}$, leaving the second component unchanged,
+then retain a basis of the span of the resulting pairs.
+These transitions are linear, so after $d$ steps the retained
+pairs span the desired graph. There are at most $H_b+2$
+pairs kept after each step. Solve for the coefficients of the
+functional on this basis by ordinary linear algebra over $k$.
+This proves the stated cost.
+
+\paragraph{A smaller optional cutoff.}
+For the same one-variable residues we can replace $H_b$ by
+$\lfloor d b^3/4\rfloor$. Use
+$\Gamma_0(4b^2)\cap\Gamma_1(b)$ in the product argument.
+For a word representing $\left(\begin{smallmatrix}a&u'\\c&d'\end{smallmatrix}\right)$
+in this group, the conjugation rule sends $Z_{h'}$ to $Z_{ah'}$,
+as $c=0\bmod 4b^2$. Hence the word takes $e_0$ to $\lambda e_0$.
+Conjugating $X_\delta$ now shows it takes $e_\delta$ to
+$\lambda e(d'u' q_{\mathcal D}(\delta))e_{d'\delta}$.
+For integral $\delta$ this is $\lambda e_\delta$.
+The permutation and phases have determinant of order dividing
+$N_0$, so the same power $u$ kills the scalar.
+Counting primitive bottom rows up to units gives the index bound
+\[
+  4b^2\prod_{\ell\mid 4b^2,\ \ell\ \mathrm{prime}}(1+1/\ell)
+                   \,\varphi(b)\le 6b^3.
+\]
+This proves the smaller bound by the same proof. We keep
+the original cutoff in the estimates below for simplicity.
+
+
+\section{Intervals as a short list of quadratic conditions}
+\label{fbox}
+
+Take a box of $d$ integer intervals $[A_i,B_i)\subseteq[0,B)$
+with $d$ even. Suppose $p$ is larger than
+$2+\lceil\max(2B,216)^{1/3}\rceil$.
+For now attach any summand $f(x)$ to a vector $x$ in this
+box and extend it arbitrarily to the initial ball used below.
+In the application we use the same frame formula everywhere.
+We give a weighted expression over $k$ for the sum on the box.
+The argument adapts the short-box recursion
+of~\cite[Section 9.1]{zhang}. The extra point needed in this
+setting is a single positive diagonal form that keeps the
+total table size small at every mask, including those
+introduced by formal doubling.
+
+\subsection{Shrinking all signs at once}
+
+First keep the ball $\|x\|^2\le dB^2$. Write
+$H(y)=\ind_{\{y\ge0\}}$. Use
+$H(x_i-A_i)-H(x_i-B_i)$ in each coordinate.
+In each expanded term put $y=x-a$, with $a_i$ the selected
+endpoint. The term has its original sign, the ball condition
+on $x=y+a$, and the factor $\prod_i H(y_i)$.
+Initially $\|y\|^2\le dW^2$ with $W=2B$.
+
+For one step assume $\|y\|^2\le dW^2$, $W\ge2$.
+Set $b=\lceil W^{1/3}\rceil$.
+Insert the following identity, which is \eqref{Fweights}
+for the residue of $y$.
+\[
+       1=\sum_{\substack{w\in\Z^d\\R=\|y-bw\|^2\le H_b}}c_R .
+\]
+Here $H_b\le d b^4$. Thus
+$\|w\|\le\sqrt d\,(W/b+b)\le3\sqrt d\,W^{2/3}$.
+Use the expansion
+\[
+   \prod_i H(y_i)=
+        \sum_{J\subseteq\{1,\ldots,d\}}
+        \left(\prod_{\textstyle i\,\notin\,J} H(w_i)\right)
+        \left(\prod_{\textstyle i\,\in\,J}
+                      \big(H(y_i)-H(w_i)\big)\right).
+\]
+Each index outside $J$ contributes $H(w_i)$.
+Only indices in $J$ contribute differences.
+Whenever the product is nonzero,
+$|y_i|\le|y_i-bw_i|$ for $i\in J$.
+\emph{Before} separating the differences put in the further
+quadratic condition $\sum_{i\in J} y_i^2\le H_b$.
+This does not change the value. Now expand the differences.
+For each of the at most $3^d$ terms the new arguments $y'_i$
+are $w_i$ or, only when $i\in J$, possibly $y_i$. In all terms,
+including ones that previously cancelled, we have
+\[
+                \|y'\|^2\le H_b+\|w\|^2
+                           \le25d W^{4/3}.
+\]
+Here $b\le2W^{1/3}$. Take $W'=\lceil5 W^{2/3}\rceil$.
+The bound $W'\le6W^{2/3}$ ensures that all $W$ in the
+recursion are at most $\max(2B,216)$.
+
+Apply this step $l$ times, with $l$ the first index such that
+$(2/3)^l\lceil\log_2(2B)\rceil\le1$. Denote the successive
+bounds by $W_j$, starting at $W_0=2B$.
+Then $W_l\le2\cdot6^3$ and
+\begin{equation}\label{Wlength}
+   l=O(1+\log\log(B+3)),\qquad
+       \sum_{j=0}^l \log(2W_j)=O(1+\log B).
+\end{equation}
+The final product of signs is determined by enumerating all
+nonnegative $v\in\Z^d$ with $\|v\|^2\le d W_l^2$ and imposing
+$\|y^{(l)}-v\|^2=0$ for each. The list has size at most
+\[
+        e^{\pi d}\sum_{v\in\Z^d}\exp(-\pi\|v\|^2/W_l^2)
+                  \le \big(e^\pi(1+W_l)\big)^d.
+\]
+The inequality follows from comparison of a decreasing
+Gaussian with its integral on the positive half-axis.
+Enumeration by partial squared length has polynomial overhead
+per entry since each feasible prefix extends by zeroes.
+
+Thus this part has at most $2^{O(d(l+1))}$ terms.
+For a fixed term there are $d(l+1)$ free integer variables,
+the initial $y^{(0)}$ and the newly introduced vectors
+$w^{(0)},\ldots,w^{(l-1)}$. The $y^{(j)}$ are selections from
+these variables. There are at most $2l+2$ quadratic tests,
+with a weight on one test per step. This is an equality
+of sums over $k$ and also over $R$.
+
+\subsection{One diagonal length for the formal series}
+\label{fdiag}
+
+Introduce one extra variable $z_*$ and impose $z_*=1$ with
+a linear mark. Replace $a$ in the initial ball and $v$ in
+the terminal condition by $a z_*$ and $v z_*$.
+All tests are now homogeneous quadratics $Q_j$ and
+$m=1+d(l+1)$. The original argument of $f$ is
+$x=y^{(0)}+a z_*$. In particular a summand of the form
+$F(u+M'x)$ is $F(Mz)$ for an integral linear map in the full
+list $z$ of $m$ variables.
+
+A point satisfying all the tests has
+$\|y^{(j)}\|\le\sqrt d\,W_j$ and
+$\|w^{(j)}\|\le\sqrt d\,W_{j+1}$.
+Give every scalar variable a bound $M_i$ as follows.
+For each occurrence in $y^{(j)}$ record $W_j$ and for
+$w^{(j)}$ record $W_{j+1}$, even if that variable is dropped
+from the next list of signs. Take the \emph{least} recorded
+bound and round up to the next power of two, allowing equality.
+Put $M_*=1$ and $M_0'=\max_i M_i$.
+The initial variables and every new variable receive at least
+one bound. In particular $M_0'=O(B+1)$.
+
+Use \eqref{Fseries} with the diagonal weights and cutoff
+\begin{equation}\label{Fnorm}
+          w_i=(M_0'/M_i)^2,\qquad H=4md(M_0')^2 .
+\end{equation}
+All weights are positive integers. Every contributing integer
+point has $|z_i|\le\sqrt d\,M_i$ and hence
+$\mathcal N(2z)\le H$. We can discard other points by their
+recorded exponents after the table has been computed.
+
+We must also bound the support on the nonintegral masks.
+For any $z\in\mathcal C_\delta$ with
+$\mathcal N(2z)-\mu_\delta\le H$ we have
+\[
+     \mathcal N(2z)\le H+m(M_0')^2,\qquad
+                       |2z_i|\le\sqrt{5md}\,M_i .
+\]
+It follows that each of the two labels for step $j$ has
+magnitude at most $(md)^{O(1)}(2W_j)^{O(1)}$.
+Indeed the individual entries used at that step are bounded
+by the displayed estimate with $M_i\le2W_j$ or
+$M_i\le2W_{j+1}$ and $b_j\le2W_j^{1/3}$.
+The initial, terminal, linear and shortest-term labels
+have magnitude $(md(B+1))^{O(1)}$. By \eqref{Wlength},
+\begin{equation}\label{Fvol}
+     V\le (md+1)^{O(l+1)}(B+1)^{O(1)} .
+\end{equation}
+This is the reason for recording later occurrences of an
+earlier variable. Bounding every quadratic using the initial
+radius could charge a factor polynomial in $B$ at each step.
+
+\subsection{The bit bound}
+
+Put $n=4+\lceil\log_2 p\rceil$ and choose
+\[
+      B=2^{\lceil\sqrt{n\log_2 n}\rceil},\qquad
+      d=\text{least even integer at least }\log_B(4p).
+\]
+The bound on $p$ for the moduli holds for all sufficiently
+large primes. Use direct computation for bounded exceptions.
+Write $0\le i<r$ in radix $B$. By the first digit differing
+from the endpoint, the domain is a disjoint union of at
+most $d+1$ boxes of the above type. If $r=B^d$ the entire
+box is allowed. In each box the argument $u+i v$ of
+\eqref{formal-sum} has the integral affine form used above.
+
+We have $d=O(\sqrt{n/\log n})$, $l=O(\log n)$ and
+$m=O(\sqrt{n\log n})$. The number of terms,
+the cutoffs and the support volumes in \eqref{Fcost}
+all have logarithm $O(\sqrt{n\log n})$.
+All linear maps and quadratic labels have descriptions of
+polynomial bit length in $n$. Finding the common weights
+also has the required cost by Section~\ref{fres}.
+This proves the one-index theorem.
+
+
+\clearpage
+\section{Applying the algorithm to elliptic curves}\label{fieldapp}
+
+We give the geometric steps here to specify the data actually
+required by formal doubling. The construction of the plane,
+the intermediate quotient and the gradient test are from
+our companion draft~\cite{seq}, reproduced here with changes
+for this summation method. This part does not use any of its
+estimates on heights, model lifting or numerical precision.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Stage & Data computed\\
+\midrule
+Input & Three compatible frames on $E^4$ in directions
+encoding $P,Q$, and their common infinitesimal translations.\\
+Sums 1 and 2 & Origin and first point on an intermediate
+abelian fourfold, with the four first variations.\\
+Addition & A normalized tensor from the origin and the
+actions of the three-torsion.\\
+Sum 3 & A column with 81 entries, each carrying a value and
+four first derivatives.\\
+Output & One shortest lattice vector from a simple zero,
+then a bounded list of integers to verify.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Coherent affine frames}\label{affine-fast}
+Let $k$ be a field and $X\subset\mathbb P^{a-1}_k$ an abelian
+variety with identity $0$. A \emph{frame} at a point is a nonzero
+vector representing its projective coordinates. It is an element
+of the corresponding fibre of $\TT=\OO_X(-1)$.
+Fix a frame $F_0$ at the identity. It gives a rigidification,
+that is, an identification of that fibre with the ground field.
+
+We require a vector of bihomogeneous polynomials $K$ of
+bidegree $(2,2)$ in two blocks of $a$ variables. On every pair
+of geometric points it is a nonzero rank-one tensor with projective
+factors $x+y,x-y$ in that order. Normalize it by
+\[
+                     K(F_0,F_0)=F_0\otimes F_0.
+\]
+It gives a rigidified isomorphism
+$\TT_x^2\otimes\TT_y^2\simeq\TT_{x+y}\otimes\TT_{x-y}$
+on $X^2$. Here powers refer to tensor powers of line bundles.
+Putting $x=0$ gives symmetry of $\TT$.
+
+Choose points $R_i$, $1\le i\le s$, frames $F_i$ at $R_i$ and
+frames $F_{ij}$ at $R_i+R_j$ for $i<j$. They may be chosen
+independently, including when some points coincide. For
+$z\in\Z^s$, put
+\[
+    A_i(z)=2z_i^2-z_i\sum_j z_j,\qquad A_{ij}(z)=z_i z_j .
+\]
+The theorem of the cube gives the rigidified isomorphism
+\begin{equation}\label{aff-cube}
+ \bigotimes_i\TT_{R_i}^{A_i(z)}
+    \otimes\bigotimes_{i<j}\TT_{R_i+R_j}^{A_{ij}(z)}
+            \ \simeq\ \TT_{\sum_i z_i R_i}.
+\end{equation}
+Indeed the ratio $\TT_{x+y}\TT_x^{-1}\TT_y^{-1}$ is additive in
+each variable by the cube theorem, and $[n]^*\TT=\TT^{n^2}$
+by symmetry. Expanding gives exactly the displayed exponents.
+Use the chosen frames on the left to define $F(z)$ on the right,
+with negative powers taken in the dual. We have $F(0)=F_0$.
+
+All these identities are first identities of rigidified bundles
+on powers of $X$. Two isomorphisms with the same source and
+target coincide, since an invertible regular function on a
+proper geometrically integral variety with a rational point
+is constant. It follows that
+\begin{equation}\label{aff-K}
+        K(F(u),F(v))=F(u+v)\otimes F(u-v).
+\end{equation}
+It also follows that replacing the points by integer combinations
+with columns $m_i$, and taking frames $F(m_i)$ and $F(m_i+m_j)$,
+gives the vector $F(\sum_i z_i m_i)$. One way to see the
+exponents agree is that each homogeneous quadratic $q$ satisfies
+\[
+ q\!\left(\sum_i z_i m_i\right)
+   =\sum_i A_i(z)q(m_i)+\sum_{i<j}A_{ij}(z)q(m_i+m_j).
+\]
+This proof permits arbitrary relations among the $R_i$.
+
+
+\subsection{Evaluating an individual frame}\label{aff-sq}
+We only need $s\le2$. We know all $F(\delta)$ for
+$\delta\in\{0,1\}^s$. For a negative index in one coordinate
+use $K(F_0,F(e_i))$ and divide by the known first factor.
+Similarly $K(F(e_1),F(e_2))$ with its known first factor
+gives the difference, and inversion gives the remaining
+frames in $\{-1,0,1\}^s$. Division by a primitive vector means
+taking a slice at any unit coordinate and dividing by it.
+
+For $\|z\|_\infty\ge2$ choose $\delta\in\{0,1\}^s$ congruent
+to $z$ modulo two. With $u=(z+\delta)/2$ and $v=(z-\delta)/2$
+we have
+\[
+         K(F(u),F(v))=F(z)\otimes F(\delta).
+\]
+Both arguments have maximum norm at most $\lceil\|z\|_\infty/2\rceil$.
+At recursion depth $j$ only indices within distance one of
+$z/2^j$ in maximum norm occur. Storing repeated values gives
+polynomial cost in the bit length of $z$. This also works in
+the ring $R$ of Section~\ref{setupformal} by choosing slices
+using the reduction to $k$. All the bundle identities above
+are identities of morphisms, so they hold on these
+infinitesimal points as well.
+
+\subsection{An odd period for first variations}\label{fodd}
+Suppose the frames reduce to a system periodic modulo an
+odd integer $r$. Suppose also that the underlying reduced
+points have order dividing $r$. In the ring $R$, the kernel of
+reduction on the points of a fixed abelian variety is a
+tangent vector space with coefficients in $I$. This follows
+by linearizing addition at the identity, using $I^2=0$.
+In particular $p$ kills this kernel. At every index
+$h=pr\,u$, the underlying point is therefore zero and
+$F(h)=\lambda F_0$ with $\lambda\in1+I$.
+For any index $z$, also write $F(z+h)=\rho F(z)$.
+The reduction gives $\rho\in1+I$.
+Applying the two-input form of \eqref{aff-cube} to $z,h$
+gives
+\[
+                F(z+jh)=\lambda^{j^2-j}\rho^j F(z).
+\]
+Both scalars have $p$th power one. Hence the period
+$N=p^2 r$ works for all first variations. It is odd and
+has $O(\log p)$ bits in our application. In particular the
+half indices in \eqref{Fseries} require only the ordinary
+integral evaluation just described.
+
+
+\section{An unknown plane with known point coordinates}\label{four-level}
+
+Use a short Weierstrass model $E:y^2=x^3+A_Ex+B_E$ over $\F_p$
+with $p>5$. We assume $G=\langle P\rangle$ has prime order
+$r>3$, $r\ne p$, and $Q=[t]P$. Hasse's bound gives
+$r\le(\sqrt p+1)^2<4p$, as required for all three sums.
+All constructions involving a
+quotient of degree divisible by $r$ in the geometric
+argument serve to prove identities. The algorithm never constructs
+those isogenies.
+
+\subsection{A right ideal of quaternions}
+Let $\mathcal R=\Z+\Z\mathbf i+\Z\mathbf j+\Z\mathbf k$
+be the Lipschitz quaternions with
+$\mathbf i^2=\mathbf j^2=-1$ and
+$\mathbf k=\mathbf i\mathbf j=-\mathbf j\mathbf i$.
+Conjugation changes the signs of the last three coordinates,
+and the norm $q\bar q$ is the sum of the four squares.
+Over $\F_r$ take
+\[
+ \mathbf i=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ \mathbf j=\begin{pmatrix}u&v\\v&-u\end{pmatrix},
+ \qquad u^2+v^2=-1.
+\]
+The four basis matrices are independent and the determinant
+equals the quaternion norm. The following deterministic choices suffice. For
+$r\equiv1\bmod4$ take $v=0$ and compute $u=\sqrt{-1}$ by
+Schoof's polynomial-time algorithm for a fixed radicand~\cite{sqrt}.
+For $r\equiv3\bmod4$, work in
+$\F_r[i]$ with $i^2=-1$, starting at $i$ of norm one.
+Repeatedly take a square root until its norm is $-1$.
+For an element $c+di$ of norm one with $d\ne0$, exactly one
+of $(c+1)/2,(c-1)/2$ is a square since their product is
+$-d^2/4$. For its square root $x$ take exponent $(r+1)/4$.
+Then $x+(d/2x)i$ squares to the required element.
+Its norm is $1$ or $-1$. At each step the order doubles
+from a power of two at least four, so the imaginary part
+does not vanish and the process must leave the norm-one
+group of order $r+1$ in $O(\log r)$ steps.
+The final real and imaginary parts give $u,v$.
+
+In this model use the plane
+\begin{equation}\label{planeinput}
+       L_t=\left\{\begin{pmatrix}s&h\\ts&th\end{pmatrix}
+                              :s,h\in\F_r\right\}.
+\end{equation}
+We also use planes $L=aL_t$ where $a$ is a known invertible
+quaternion modulo $r$. Each is a right ideal and is totally
+isotropic for the ordinary dot product on $\F_r^4$, since
+the determinant vanishes identically. Thus $L=L^\perp$.
+Write $v,w$ for the basis given by $(s,h)=(1,0),(0,1)$
+after taking quaternion coordinates. The points
+\[
+               vP=([v_i]P)_{i=1}^4,\qquad wP=([w_i]P)_{i=1}^4
+\]
+are explicit, since each coordinate is a known linear expression
+in $P,Q$. We only use $v,w$ through these points and the known
+linear expressions.
+
+Put $\Lambda=\{z\in\Z^4:z\bmod r\in L\}$. Its index is $r^2$.
+After dividing the dot product by $r$ we get an integral
+unimodular lattice. In dimensions one through four an open
+ball of radius $\sqrt2$ has volume strictly greater than $2^d$
+in dimension $d$. Minkowski's theorem gives a vector of squared
+length one in the rescaled lattice. Splitting it off orthogonally
+and repeating gives an integral matrix $B$ with
+\begin{equation}\label{basis}
+       \Lambda=B\Z^4,\qquad B^{\mathsf t}B=BB^{\mathsf t}=rI_4 .
+\end{equation}
+In fact any $q\in\Lambda$ of norm $r$ gives the basis
+$(q,q\mathbf i,q\mathbf j,q\mathbf k)$. All columns are in
+the right ideal and their determinant has magnitude $r^2$.
+The shortest vectors are exactly these columns and their negatives.
+
+\subsection{Periodic coordinates and their computation}
+Write $\mathcal L=\OO_E([O])$. Use the cubic embedding by
+$\mathcal L^3$ with sections represented by $1,x,y$ and
+frame $g(O)=(0,0,1)$ at the origin. For $T\ne O$ put
+$g(T)=(1,x(T),y(T))$. A frame is in the dual fibre, so that
+its entries are evaluations of the sections. This agrees with
+the parameter $x/y$ at $O$. Here and below we use the following
+standard facts. The cube of an ample bundle on an abelian
+variety gives a projectively normal embedding~\cite{caucci}.
+Its degree-two products therefore span all sections of the
+square of that cube. For any such symmetric embedding the
+product of the coordinate sections at $x+y,x-y$ is a section
+of the exterior product of the squared bundles by the square
+identity. It is represented by a biquadratic $K$ as in
+Section~\ref{affine-fast}. The sections have no common zero.
+
+On the elliptic curve $K$ can be found by linear algebra of
+bounded size. Write general biquadratics. Impose proportionality
+to $g(T+U)\otimes g(T-U)$ on a dense open set using the
+rational chord formulas, clearing denominators and equating
+coefficients modulo the two cubic equations. Crossing against
+the true tensor then vanishes on all of $E^2$. The ratio is
+regular because the true tensor never vanishes, so it is constant.
+Normalize by the value at the origin. Tensoring the four
+formulas gives $K$ on $X_0=E^4$ in the product embedding
+with the tensor factors ordered by the two outputs.
+Its equations are the Segre equations and the conditions that
+each nonzero one-factor slice belongs to the cubic. On each
+chart with a specified nonzero coordinate these give exactly
+the product scheme.
+
+Choose a frame at $P$ over an algebraic closure, and transport
+it to every $[j]P$ by the power $j^2$ in \eqref{aff-cube}.
+One can make the transported frame $c([j]P)$ periodic in $j$
+with period $r$. To see this, for any starting frame write
+$a_j$ for the ratio at indices $j+r$ and $j$.
+Equation~\eqref{aff-K} gives $a_{j+1}a_{j-1}=a_j^2$, whence
+$a_j=a_0 u^j$. Inversion gives $a_{-r}=a_0^{-1}$, so $u^r=a_0^2$.
+Rescale the starting frame by $\lambda$ with
+$\lambda^r=a_0^{-1}u^{(r-1)/2}$.
+The new ratio $a_j\lambda^{r^2+2rj}$ is one.
+The remaining freedom is multiplication of $c([j]P)$ by
+$\xi^{j^2}$ for $\xi^r=1$, since $\gcd(r^2,2r)=r$.
+Periodic frames are compatible with all integer combinations
+of points of $G$, by \eqref{aff-cube}.
+
+Write $c(T)=\lambda_T g(T)$, with $\lambda_O=1$.
+For $T\in G$, take $g(T)$ as initial frame in the one-point
+calculation of Section~\ref{aff-sq}. Let $\nu_m(T)$ be the
+ratio of its output at $m$ to $g([m]T)$. Then
+\[
+      \lambda_T^{r^2}=\nu_r(T)^{-1},\qquad
+      \lambda_T^{(r+1)^2-1}=\nu_{r+1}(T)^{-1}.
+\]
+The exponents have greatest common divisor $r$, so we know
+$\lambda_T^r$ in $\F_p$ by B\'ezout. This suffices even when
+$r\mid p-1$.
+
+Indeed let $F_g(a,b)$ be the two-point output for the frames
+$g(P),g(Q),g(P+Q)$. Formula~\eqref{aff-cube} gives
+\[
+ c([a]P+[b]Q)=
+   \lambda_P^{a^2-ab}\lambda_Q^{b^2-ab}\lambda_{P+Q}^{ab}F_g(a,b).
+\]
+This holds also at $O$. For any of $v,w,v+w$, write the four
+formal coordinates as $a_i+t b_i$ modulo $r$.
+Their squared norm vanishes as a polynomial in $t$ by the
+determinant in \eqref{planeinput}, also after left multiplication
+by a known quaternion. Hence $a\cdot a=a\cdot b=b\cdot b=0$
+modulo $r$. In the product of the four frames all three
+exponents are multiples of $r$. We have thus computed the
+three exact frames
+\begin{equation}\label{in-frames}
+ c^\otimes(vP),\quad c^\otimes(wP),\quad c^\otimes((v+w)P),
+ \qquad c^\otimes(T_1,\ldots,T_4)=\bigotimes_i c(T_i)
+\end{equation}
+over $\F_p$ in deterministic polynomial time in $\log p$.
+This step needs no choice of an $r$th root.
+
+\subsection{The two vectors to be computed}
+The expression of interest is the 81-entry column
+\begin{equation}\label{seq-b}
+       D_L=\sum_{j\bmod r} b_j,\qquad
+       b_j=\sum_{h\bmod r}c^\otimes\big((hv+jw)P\big).
+\end{equation}
+For any fixed $j$ the inner sum is of type \eqref{formal-sum}
+on $E^4$ with the three frames in \eqref{in-frames}.
+We will use $b_0,b_1$ and their first derivatives under a
+common translation.
+The next section proves that the outer sum is itself of type
+\eqref{formal-sum} on another variety. We then show how $D_L$
+recovers the lattice.
+
+
+
+\section{Why the first sum gives new coordinates}\label{seq-lines}
+
+The same construction will handle a line and the full plane.
+For a line it provides the group on which to take the second
+sum. For the full plane it explains the observable zero pattern.
+
+\subsection{An intermediate quotient}
+Keep $X_0=E^4$, with the product bundle $\mathcal L_X$ of the
+degree-one origin bundles. Work first over the algebraic closure.
+Write
+\[
+ E'=E/G,\quad \phi:E\longrightarrow E',\quad
+ Y=(E')^4,\quad f=\widehat\phi^{\,4}:Y\longrightarrow X_0 ,
+\]
+where the exponent means a product of four maps. Give $Y$ the
+corresponding product bundle $\mathcal L_Y$. Rigidify all
+bundles at zero. We have
+$\mathcal D=f^*\mathcal L_X\simeq\mathcal L_Y^r$, because the
+points in $\ker\widehat\phi$ sum to zero and their divisor is
+therefore linearly equivalent to $r[O]$ on $E'$.
+
+We recall the descent facts used below~\cite{av}. The theta
+group of a line bundle consists of translations together with
+linear lifts to the fibres. For $\mathcal D$ the translations
+form $Y[r]$, with commutator the product of identical perfect
+alternating pairings on $E'[r]$. On an isotropic subgroup the
+central extension splits over the algebraic closure. For
+example one can choose commuting lifts of a basis and rescale
+their powers to one. A splitting is exactly the data required
+to descend the bundle to the quotient.
+For odd order there is a unique splitting compatible with
+inversion. Indeed conjugation by the rigidified inversion
+isomorphism, together with negating the argument, gives another
+splitting. The ratio is a character. Changing the original
+splitting by a character changes the ratio by the inverse
+square of that character. Squaring is bijective here.
+Uniqueness gives compatibility with restriction, tensor
+powers and Galois action. We use this splitting throughout.
+
+Take $P'\in E'[r]$ with $\widehat\phi P'=P$, and let $U'$
+generate $\ker\widehat\phi$. Such a $P'$ exists since the
+image of $E'[r]$ under $\widehat\phi$ is $\ker\phi$.
+For $S=\langle v\rangle$ or $S=L$ set
+\[
+       H=S P',\qquad C=S^\perp U',\qquad J=C+H\subset Y[r].
+\]
+In this notation $S P'$ means all four-tuples $zP'$ for
+$z\in S$. We have $C=\ker f\cap H^\perp$ under the commutator
+pairing, by bilinearity on each coordinate. Thus $J$ is
+isotropic of order $r^4$. Replacing $P'$ by $P'+aU'$ does
+not change $J$, because $S\subset S^\perp$. The same holds
+for the class of $wP'$ modulo $J$, since $w\in S^\perp$.
+It follows that
+\[
+            q:Y\longrightarrow A_S=Y/J
+\]
+and the indicated class are defined over $\F_p$.
+Descend $\mathcal D$ by the symmetric splitting on $J$ to
+a symmetric bundle $\Theta_S$. It is ample, and
+$\chi(\Theta_S)=\chi(\mathcal D)/\deg q=r^4/r^4=1$
+by Riemann--Roch, so it is principal.
+
+For $d=3$ let $D_{S,d}$ be the trace on sections
+defined by
+\begin{equation}\label{seq-trace}
+        q^*D_{S,d}(s)=\sum_{h\in H} T_h(f^*s),
+                   \qquad s\in H^0(X_0,\mathcal L_X^d).
+\end{equation}
+Here $T_h$ evaluates at the translate and carries the fibre
+back using the chosen lift on $\mathcal D^d$.
+The pullback $f^*s$ is invariant under the canonical splitting
+on $\ker f$, which is symmetric. The translates are invariant
+under $C$ and the sum is invariant under $H$. Thus it descends
+to a section of $\Theta_S^d$. It is independent of the choice
+of $P'$, since it sums a $C$-invariant section over $J/C$.
+In particular the trace is defined over the ground field.
+
+The summands for different $h$ lie in distinct character
+spaces for the lifted $\ker f$. Their characters are given, up
+to a common convention of inversion, by pairing with $h$ and
+raising to $d$. They are distinct since $(d,r)=1$ and
+$H\cap(\ker f)^\perp=0$. Thus the term $h=0$ proves
+injectivity. By vanishing and Riemann--Roch for ample bundles
+on an abelian variety both spaces have dimension $d^4$.
+Consequently $D_{S,d}$ is an isomorphism.
+
+\subsection{Why the vector scales agree}\label{seq-frames}
+On a single factor pull the periodic frames $c$ back along
+$\widehat\phi$ to $\langle P'\rangle$. Compare them with the
+frames given there by descending $\widehat\phi^*\mathcal L^3$
+through the quotient by $\langle P'\rangle$ and pulling back
+the frame at the quotient origin. Both systems are periodic
+and compatible with the power isomorphisms, the latter by
+functoriality of rigidified pullback. Their ratio at $[j]P'$
+is therefore $\xi^{j^2}$ with $\xi^r=1$. It is the same
+$\xi$ in each factor. For $u\in L$ the product ratio is
+$\xi^{u\cdot u}=1$.
+
+The product descent frames are carried to one another by
+translation in $H$. Indeed the splitting there is the
+restriction of the symmetric product splitting on
+$\langle P'\rangle^4$. For $S=\langle v\rangle$, apply
+\eqref{seq-trace} at $jwP'$. In the basis given by tracing the
+81 product sections of $\mathcal L_X^3$, we obtain precisely
+$b_j$ in \eqref{seq-b}. These are frames at $[j]W$ on
+$A=A_{\langle v\rangle}$ for $W=q(wP')$. They are nonzero
+because $\Theta_{\langle v\rangle}^3$ is very ample, and
+$W$ has order $r$ since $w$ is independent of $v$.
+Their scales satisfy \eqref{aff-K} by the power isomorphisms
+pulled back along $q$. In particular $b_1$ as initial frame
+and $b_0$ at zero generate the entire sequence in
+Section~\ref{affine-fast}.
+
+For $S=L$ the same calculation at zero is $D_L$ in the
+corresponding traced basis.
+
+\subsection{Translation at level three}\label{seq-three}
+Let $Z\in X_0[3]$. There is a unique $Z_Y\in Y[3]$ above it
+under $f$, and we identify $Z$ with $q(Z_Y)\in A_S[3]$.
+On a symmetric cube of a principal bundle, a translation by
+a point of order three has a canonical lift. Use the
+symmetric splitting on its cyclic subgroup.
+The lifts on $X_0,A_S$ pull back to the same lift at $Z_Y$
+by uniqueness. It commutes with the lifts used in the trace,
+since their commutators have orders dividing both $3$ and
+$r$. Thus $D_{S,3}$ intertwines all these translations. It also intertwines inversion,
+since inversion sends $h$ to $-h$ in the trace and the
+splitting is symmetric.
+
+For explicit matrices, write $J_0$ for inversion on sections,
+normalized at the origin. If $T$ is any lift of translation by
+$Z$, with $T^3=dI$ and $(J_0TJ_0)T=cI$, then $c^3=d^2$
+and the normalized lift is $(c/d)T$. On $E$, in the rational
+basis $1,x,y$, a lift acts by sending $s(z)$ to
+$h_Z(z)s(z+Z)$, with
+$\operatorname{div} h_Z=3[-Z]-3[O]$. Use the tangent line at
+$-Z$ for $Z\ne O$, and one for $Z=O$. Inversion is represented
+up to a scalar by $\operatorname{diag}(1,1,-1)$.
+The action on product sections is the tensor product.
+With the convention of applying the lift to the column of
+coordinate sections, these matrices carry a projective vector
+at $x$ to one at $x+Z$. By the intertwining just proved,
+they do the same in the traced basis. All these calculations
+use at most a bounded extension of $\F_p$.
+
+
+
+\section{The addition law from the origin alone}\label{ainterp}
+Put $A=A_{\langle v\rangle}$ and $M=\Theta_{\langle v\rangle}$.
+The coordinates just obtained are sections of $M^3$.
+We first show that $b_0$ and the known three-torsion
+actions give a normalized tensor on $A$. This is all the group data that formal doubling needs.
+
+\subsection{Injectivity on torsion}
+
+Work over the algebraic closure in this lemma.
+\textbf{Lemma.} Write \(V_D=H^0(A,M^D)\). Let \(D\) be a positive integer, \(n\) prime to the
+characteristic, and \(D<n^2\). Evaluation on \(A[n]\) is injective on
+\(V_D\). This conclusion holds in every dimension.
+
+\textit{Proof.}
+For \(\xi\in\operatorname{Pic}^0(A)\), the space of sections of
+\([n]^*(M\otimes\xi)\) decomposes under translations by \(A[n]\)
+as the direct sum
+\[
+          \bigoplus_{\eta\in\operatorname{Pic}^0(A)[n]}
+                   H^0(A,M\otimes\xi\otimes\eta).
+\]
+Indeed \([n]\) is a finite \'etale torsor. Its direct image of the
+structure sheaf splits into character lines by the idempotents
+of the group algebra. Each line pulls back to the trivial bundle.
+They are distinct, since a nontrivial character line is nontrivial
+as a bundle by constancy of global functions on the cover, and
+multiplication identifies tensor products with the corresponding
+product characters. Their $n$th powers are trivial, so they belong to
+$\operatorname{Pic}^0(A)$ by torsion-freeness of the
+N\'eron--Severi group. They give all the indicated \(n\)-torsion
+bundles by counting. Apply the projection formula.
+
+Each summand is one-dimensional. For generic \(\xi\) its section
+is nonzero at zero, simultaneously for every \(\eta\). Indeed the
+principal polarization identifies the twists with translates of
+\(M\), and we need only avoid finitely many translates of the theta
+divisor. Thus evaluation on the fiber over zero is injective on
+the direct sum, since each character line maps nontrivially to
+the corresponding character of the regular representation.
+
+If \(s\in V_D\) vanished on \(A[n]\), multiply it by any nonzero
+section of \(M^{n^2-D}\otimes[n]^*\xi\) for such a \(\xi\).
+This section exists since its bundle is ample on an abelian
+variety. By symmetry \([n]^*M\simeq M^{n^2}\), so the product
+belongs to the space just treated and vanishes there. As \(A\)
+is integral, \(s=0\). The generic twist is used only in this
+proof and need never be constructed. \(\square\)
+
+
+
+\subsection{An explicit matrix formula}\label{compact}
+For background on theta addition see~\cite{lr}. The following
+formula uses only $b_0$ and the three-torsion actions.
+
+Let $U,V$ be a basis of $E[3]$ and $W_U,W_V$ their normalized
+translation operators. Use the three sections
+$h_j=W_V^j h_0$ with $h_0=x-x(U)$, $j\bmod3$.
+They are the eigenbasis of Section~\ref{level-geom} up to
+reversing the two nonzero labels and rescaling. Use the
+corresponding traced product basis indexed by
+$H_3=\F_3^4$. Write the new origin column as $o$.
+Inversion fixes the product of the four $h_0$ sections since
+each has eigenvalue $-1$ for rigidified inversion. It sends a
+label $k$ to $-k$ by symmetry of the lifts, so $o_{-k}=o_k$.
+
+For any vector $c$ in this basis put
+\[
+       T_c(k,h)=c_{k+h}c_{k-h},\qquad k,h\in H_3 .
+\]
+In particular $T_o$ is symmetric. Take any matrix $G$ with
+$T_o G T_o=T_o$, computable by elimination. The tensor is
+given by
+\begin{equation}\label{riemann}
+        K(c,d)_{k+l,k-l}
+                     =\big(T_c G T_d^{\mathsf t}\big)_{k,l}.
+\end{equation}
+The change $(k,l)\mapsto(k+l,k-l)$ is bijective.
+The formula is used on frames of $A$ and determines a
+biquadratic on the ambient coordinates.
+
+To prove it, represent the point of $A[3]$ labelled by
+$aU+bV$ by the normalized translation of $o$. Its entries are
+\[
+           c_k=\zeta^{a\cdot(k+b/2)} o_{k+b}
+\]
+for a fixed primitive cube root $\zeta$. Indeed $U$ acts by
+the diagonal characters, $V$ by shifts, and the factor
+$\zeta^{a\cdot b/2}$ makes inversion conjugate the matrix
+to its inverse with cube one. These representatives satisfy
+the square identity exactly. To see this, pull the lifts for
+a pair of points $(S+T,S-T)$ back by $(x,y)\mapsto(x+y,x-y)$.
+Under the rigidified square isomorphism they coincide with
+the tensor squares of the lifts for $(S,T)$ on the two factors.
+Both lifts of the translation by $(S,T)$ have cube one and
+are compatible with inversion. Use uniqueness and evaluate
+at the origin.
+
+For this $c$, $T_c(k,h)=\zeta^{2a\cdot(k+b/2)}T_o(k+b,h)$.
+For a second pair $a',b'$ giving $d$, the right side of
+\eqref{riemann} is therefore
+\[
+   \zeta^{2a\cdot(k+b/2)+2a'\cdot(l+b'/2)}
+                     T_o(k+b,l+b').
+\]
+This is exactly the product of the translated origin entries
+with labels $k+l,k-l$ at the sum and difference of the points.
+The two biquadratics agree on $A[3]\times A[3]$, hence
+everywhere by the injectivity lemma for $6<3^2$.
+
+In fact $T_o$ has rank 16. In the matrix of degree-two
+evaluations on $A[3]$, use the column labels $(k+h,k-h)$,
+keeping repeated monomials. For each fixed $b$, Fourier
+inversion in $a$ isolates one row $k$ of $T_c$ at a time.
+As $b$ varies these rows span the row space of $T_o$ in each
+of the 81 separate blocks. Thus the evaluation rank equals
+$81\operatorname{rank}(T_o)$. It is also $6^4$ by projective
+normality, Riemann--Roch and the injectivity lemma.
+This proves the claim.
+
+
+\section{Moving the input by a tangent vector}\label{motion}
+
+We will differentiate all terms with respect to the same
+translation. The scale of a vector matters. In particular,
+choosing a projective representative independently after each
+translation could change the derivative of a sum.
+
+
+We use $R=\F_p\oplus\bigoplus_{i=1}^4\F_p\varepsilon_i$
+with all products $\varepsilon_i\varepsilon_j=0$.
+We describe one component with parameter $\epsilon$.
+Doing this for all four at once uses the same operations
+in $R$, since all the formulas agree at $\epsilon=0$ and
+their first-order parts are independent.
+\subsection{Periodic scales for a translated plane}\label{moving-frame}
+
+Let $X_0=E^4$ as before. Take a tangent point $Z$ at zero,
+meaning a point over the dual numbers reducing to zero, and
+a frame $F_Z$ reducing to the chosen origin frame. We use
+the four coordinate directions given by the same parameter
+$x/y$ at $O$ in every factor. On a moving factor one may take
+$(0,\epsilon,1)$, since in the chart with last coordinate one
+the first coordinate vanishes to order three. On an affine
+factor with coordinates $(x,y)$ the corresponding first variation
+is $-(2y,3x^2+A_E)$. Indeed $dx/(2y)$ is invariant and equals
+$-d(x/y)$ at $O$, and the displayed vector extends to $y=0$.
+Write $V_0=vP$, $V_1=wP$, and use successively
+\[
+                      T=V_0,\quad V_1,\quad V_0+V_1 .
+\]
+The unshifted frame $F_T$ is known from \eqref{in-frames}.
+We now specify $F_{Z+T}$, reducing to $F_T$.
+
+Provisionally take any frame at $Z+T$ with that reduction.
+Use the two input frames at $Z,T$ and this pair frame in
+\eqref{aff-cube}. At index $(1,r)$ the output is $\delta F_Z$,
+where $\delta=1+\epsilon d$ since the unshifted sequence
+is periodic. Replacing the pair frame by $\mu$ times itself
+multiplies that output by $\mu^r$. The unique correction
+reducing to one and making the output $F_Z$ is
+\[
+                      \mu=1-\epsilon d/r .
+\]
+All these operations take polynomial time in $\log p$ by
+Section~\ref{aff-sq}. They only use $r\ne p$.
+
+\paragraph{Why the three choices agree.}
+Work over an algebraic closure with dual numbers adjoined.
+Lift $Z$ uniquely at zero to $Z_Y$ under $f$.
+This is possible because $f$ is \'etale. Use the symmetric
+splitting for $J_L=LP'+LU'$ in Section~\ref{seq-lines}.
+It transports the pulled-back frame at $Z_Y$ to all
+$Z_Y+uP'$ with $u\in L$. Write $F_Z(u)$ for the resulting
+frames of $X_0$ at $Z+uP$. They reduce to the specified
+unshifted ones by Section~\ref{seq-frames}.
+
+These frames obey the cube identities with a base point
+$Z_Y$ and directions $vP',wP'$.
+Indeed, on the quotient by $J_L$ both directions map to zero.
+There the identity frames and the given base frame have
+constant outputs for every index with first entry one.
+Pullback preserves the rigidified cube isomorphisms.
+It follows in particular that each of the three pair frames
+has the prescribed reduction and $r$-step value. Uniqueness
+of the correction proves that the computations just given
+find the transported frames. This also proves agreement over
+the ground field.
+
+\subsection{The two stages with a common translation}\label{shifted-b}
+
+For $j=0,1$ calculate
+\[
+         b_j(Z)=\sum_{h\bmod r} F_Z(hv+jw).
+\]
+For $j=0$ the base, direction and pair frames are
+$F_Z,F_{V_0},F_{Z+V_0}$. For $j=1$ they are
+$F_{Z+V_1},F_{V_0},F_{Z+V_0+V_1}$. Thus each is a
+two-input sum covered by the one-index theorem and Section~\ref{fodd}.
+
+The symmetric splitting on $J_L$ agrees on its intersection
+with $J_{\langle v\rangle}$ with the splitting for that line.
+In particular the translates by $vP'$ used in the first
+sum are exactly those in \eqref{seq-trace}. Hence $b_j(Z)$
+is the traced frame on $A$ at
+\[
+                        q(Z_Y)+[j]W.
+\]
+The cube identities there hold with base $b_0(Z)$, direction
+$b_1=b_1(0)$ and pair $b_1(Z)$, again by rigidified pullback
+along $q$. For instance, to choose the base on $Y$ use the
+pulled-back frame at $Z_Y$ and for the direction use the
+unshifted descent frame at $wP'$. These push to the three
+indicated frames by the trace calculation. This proves the
+identities including all first-order scalars.
+Since $q$ and $f$ are \'etale, the projective tangent vectors
+from the four $b_0(Z)$ form a basis at the origin of $A$.
+
+
+The reduction of each first sum is periodic in the two
+indices by Section~\ref{four-level}. For the second stage
+the base reduces to the origin with frame $b_0$ and
+the pair frame reduces to $b_1$. Thus the reduced
+two-input system is independent of its first index
+and periodic in its second by Section~\ref{seq-frames}.
+In all cases the reduced points are killed by $r$.
+Section~\ref{fodd} applies.
+
+Use the tensor of Section~\ref{compact} on $A$.
+One more application of the one-index theorem gives
+\begin{equation}\label{shifted-D}
+           D_L(Z)=\sum_{j\bmod r} b_j(Z)
+                 =\sum_{u\in L} F_Z(u).
+\end{equation}
+This is the third and final vector sum. We know $b_0$,
+$b_1$, $b_0(Z)$ and $b_1(Z)$ from the first two.
+The second stage has no calls to the first stage in its
+recursion. In particular it needs neither the defining
+equations of $A$ nor any lift of $A$.
+
+
+\section{Reading the plane from the table}\label{level-geom}
+
+\subsection{A zero criterion in finite characteristic}
+Fix an ordered basis $U,V$ of $E[3]$. The three sections of
+$\mathcal L^3$ with zero divisors
+\[
+             \sum_{a\bmod3}[jV+aU],\qquad j\in\F_3,
+\]
+exist and are unique up to scalar, since each triple sums to
+$O$. Use $h_0=x-x(U)$ and $h_{\pm1}=y-\ell_{\pm1}(x)$,
+where $y=\ell_j(x)$ is the line through $jV,jV+U,jV-U$.
+These sections are eigenvectors for the symmetric lift of
+translation by $U$, since it preserves their zero divisors.
+The $j=0$ character is trivial by inversion, which preserves
+its line and inverts the translation. Translation by $V$
+permutes the three lines and multiplies the eigenvalue by
+a primitive cube root by perfectness of the commutator.
+Their eigenvalues are therefore $\zeta^j$ for a common primitive
+cube root $\zeta$, and they form a basis. Change the basis of
+$D_L$ to the products of these three sections. Call the entries
+$D_L(k)$ for $k\in\F_3^4$.
+
+\textbf{Proposition.}
+With $B$ as in \eqref{basis} we have
+\begin{equation}\label{level-zero}
+       D_L(k)=0
+       \quad\Longleftrightarrow\quad
+       (B^{\mathsf t}k)_j=0\pmod3\quad\text{for some }j.
+\end{equation}
+
+\textit{Proof.}
+Take $S=L$ in Section~\ref{seq-lines}.
+We can use $B^{\mathsf t}:Y\to Y$ as the quotient $q$.
+Indeed $\ker(B^{\mathsf t}\bmod r)=L^\perp=L$.
+As $BB^{\mathsf t}=rI_4$, the full kernel is killed by
+$r$ and is exactly $LP'+LU'=J$. The pullback of
+$\mathcal L_Y$ by this map is $\mathcal L_Y^r$ by the
+cube formula. The diagonal powers are $r$ and the mixed
+powers vanish by orthogonality. By symmetry and uniqueness
+of the splitting we can thus identify the descended bundle
+with $\mathcal L_Y$.
+
+Identify $U$ with the unique point $U_3'\in E'[3]$ over $U$
+under $\widehat\phi$. Choose the corresponding $V_3'$.
+On $E'$ the analogous eigenvalues are $(\zeta')^j$ for a
+primitive cube root $\zeta'$. Under the intertwining of
+Section~\ref{seq-three}, translation by $aU$ on $X_0$ corresponds
+to translation by $(B^{\mathsf t}a)U_3'$ on $Y$.
+The image by $D_{L,3}$ of the source product section with label
+$k$ is nonzero and lies on the target product line with label
+$m$ determined by
+\[
+          \zeta^{a^{\mathsf t}k}
+                 =(\zeta')^{a^{\mathsf t}Bm}
+                  \qquad\text{for all }a\in\F_3^4.
+\]
+Indeed the product lines give all distinct characters.
+Thus $m$ is a common nonzero multiple of
+$B^{-1}k=r^{-1}B^{\mathsf t}k$ modulo three.
+A target product section vanishes at the origin precisely
+when some label is zero. Apply Section~\ref{seq-frames}
+at zero to get \eqref{level-zero}. \hfill$\square$
+
+
+\subsection{One simple zero gives an integral vector}\label{direct-line}
+Apply the same basis change to all four first variations of
+\eqref{shifted-D}. Denote by $\nabla D_L(k)$ the resulting row
+of four derivatives at $Z=0$ for label $k$, viewed as a column.
+Write $B_j$ for column $j$ of $B$ and put $u=B^{\mathsf t}k$
+modulo three. Then
+\[
+\begin{array}{ll}
+  \#\{i:u_i=0\}\ge2
+       &\Longrightarrow\quad \nabla D_L(k)=0,\\[2pt]
+  \{i:u_i=0\}=\{j\}
+       &\Longrightarrow\quad \nabla D_L(k)\in\overline{\F}_p^\times B_j.
+\end{array}
+\]
+Indeed \eqref{shifted-D} evaluates the traced sections at
+$B^{\mathsf t}Z_Y$ with a common local frame. The target
+section of label $m$ is a nonzero scalar times the product
+of four sections on $E'$. Its vanishing factors have simple
+zeros since their three points are distinct. With two or more
+such factors the derivative vanishes. With exactly one,
+the derivative is nonzero in that factor only. The map
+$Z\mapsto Z_Y$ has the same nonzero scalar differential on
+each coordinate, because $f$ is the product of four copies
+of the same \'etale isogeny. The chain rule gives the stated
+column. The derivative of any change in the common frame
+multiplies a zero value and drops out.
+
+There are $4\cdot2^3=32$ simple zeros. For any one of them
+take $z=\nabla D_L(k)$. We have $z\cdot z\ne0$ since
+$B_j\cdot B_j=r$ and $r\ne p$. Thus the four quantities
+\begin{equation}\label{column-squares}
+             a_i=r\,z_i^2/(z\cdot z)\in\F_p
+\end{equation}
+are the reductions of the four \emph{integer} coordinate
+squares of $B_j$. The zero and simple-zero tests, the column
+line and all four ratios are independent of the ordered
+three-torsion basis. Only the common scalar multiplying
+$B_j$ can vary. Section~\ref{detinput} gives a deterministic
+calculation of the ratios.
+
+The interval $[0,r]$ has length less than $2p$ by Hasse's
+bound for $p>5$. For each coordinate try the ordinary
+representative of $a_i$ in $[0,p)$ and that representative
+plus $p$ if it is at most $r$. Keep perfect squares in
+$[0,r]$ and try both signs of their integer roots. This
+gives at most $4^4$ candidates. Retain vectors of norm $r$.
+For the original plane $L=L_t$, the quaternion matrix
+of the desired vector modulo $r$ has a nonzero first row
+and second row equal to $t$ times its first row. Indeed the
+vector belongs to $L_t$ and is nonzero modulo $r$ by its
+norm. Each candidate with nonzero first row therefore gives
+at most one scalar to try. Verify it by $[t]P=Q$.
+
+This completes the geometric reduction with one plane.
+Its new inputs to the first stage are the common tangent
+translations. All long sums have one index. No discrete
+logarithm is used to test a candidate beyond the stated
+scalar multiplication.
+
+\subsection{Working with all torsion labels at once}\label{detinput}
+The scalar calculation in Section~\ref{four-level} is already
+deterministic. We need the three-torsion fields only
+for fixed algebraic tests or linear systems over $\F_p$.
+We can use finite \'etale algebras instead of choosing roots.
+
+For $E[3]$ use the origin
+and the affine algebra given by the curve and
+\[
+            3x^4+6A_E x^2+12B_E x-A_E^2=0 .
+\]
+They are finite \'etale since $p>5$ and the curve is smooth.
+Take tensor products for independent labels, including pairs
+of tuples when needed. For ordered bases $U,V$ of $E[3]$
+keep the nonzero pairs with $x(U)-x(V)$ invertible. This
+excludes exactly the dependent pairs of nonzero points.
+
+For precision, a test on a label may require a split into
+two cases. For any element $a$ of a finite \'etale algebra
+$\mathcal A$, the kernel and image of multiplication by $a$
+are complementary ideals. In geometric coordinates they are
+the factors where $a=0$ and where $a$ is a unit, respectively.
+Linear algebra computes both, their identity elements and the
+inverse on the second ideal. Thus all group operations and
+matrix calculations, including choices of nonzero coordinates,
+can be performed on these pieces. Their total dimensions are
+bounded by constants. This also handles division into charts
+when a translated point is at the origin.
+
+Vanishing on all geometric labels is equality to zero in
+this reduced algebra. Compute \eqref{riemann} in the algebra of
+ordered three-torsion bases, and change back to the original
+coordinates. Each resulting tensor agrees on $A^2$ with the
+normalized tensor. Apply any $\F_p$-linear functional sending
+one to one to its coefficients. The result still agrees on
+$A^2$, because the true restricted tensor is defined over
+$\F_p$. The agreement on the variety also applies to the four first variations.
+
+The zero and simple-zero tests in Section~\ref{direct-line}
+are independent of the ordered basis. Choose a label with a
+zero value and a nonzero gradient. Its four ratios
+\eqref{column-squares} are constant on all geometric factors.
+Read these constants by a linear functional as above. All three sums use only the ring $R$ over the prime field.
+For $r=\#E(\F_p)$ we can determine the order by point
+counting~\cite{schoof}.
+
+
+
+\section{Checks and scope of the bound}\label{formalcheck}
+
+\paragraph{Tests of formal doubling.}
+The script in the source archive uses a cubic elliptic
+embedding with three coordinates. It computes periodic
+frames by division polynomials and their first variations
+by the slope form of elliptic addition. A small evaluation
+matrix determines the initial tensor $K$ on each orbit.
+It obtains the higher tensor maps by polynomial interpolation
+on triangular grids. It then executes \eqref{Fdouble} in
+the ring of dual numbers, starting at the shortest terms.
+The tests include diagonal weights of unequal sizes,
+a quadratic scalar phase with cross terms, and the extra
+Laurent variable $Y$. After every step they compare the
+complete coefficient vectors, including the derivatives,
+with direct lattice enumeration.
+
+\begin{center}
+\begin{tabular}{@{}rrcrrr@{}}
+\toprule
+$p$ & $r$ & Curve & Variables & Cutoff & Nonzero vectors\\
+\midrule
+19&13&$y^2=x^3+2$&3&20&324\\
+31&37&$y^2=x^3+3x+11$&2&28&97\\
+37&31&$y^2=x^3+5x+11$&3&18&219\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All $640$ nonzero coefficient vectors agreed, as did their
+supports. On the last example one unmarked minimum vector
+vanished in the residue field. The tagged reconstruction
+still produced the correct coefficients. The phase in these
+tests is given directly on half indices as a power with
+exponent $D Q(2x)$, so this part tests the parallelogram
+substitution.
+
+\paragraph{Tests of the interval step.}
+A separate check solves \eqref{Fweights} on all residue pairs
+for moduli $3,4,5$ in characteristics $19,31,37$, respectively.
+All $50$ classes give weight one. It then checks one complete
+shrinking step with its extra quadratic conditions for all
+pairs of input integers in $[-14,14]$, $[-26,26]$ and
+$[-38,38]$ in the three cases. All $9{,}579$ sign pairs agree.
+
+\paragraph{Limits of these checks.}
+The script does not implement the large-dimensional interval
+expansion, the full 81-coordinate formal calculation or the
+optional general correction for quadratic phases.
+The companion draft~\cite{seq} checks the two-stage geometric
+identities separately, including first variations and the
+gradient test. All examples use small finite fields.
+
+\paragraph{Where the time is spent.}
+Three quantities control the proof. The recursion for intervals
+introduces $O(d\log\log B)$ scalar variables. The positive
+diagonal length bounds the support of the Laurent polynomials
+by \eqref{Fvol}. Finally, the number of coordinates at degree
+$D$ is polynomial in $D$ for fixed $a$.
+In particular \eqref{Fcost} allows an exponent that depends on
+the fixed 81 coordinates. Even the number of monomials used by
+the direct proof can be prohibitive. The result is an exact
+asymptotic algorithm with no benchmark claim.
+
+\clearpage
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{3pt}
+\bibitem{seq} \emph{Two successive sums for discrete logarithms
+over large prime fields}. Companion research draft, 16 December
+2026. The present note gives a separate arithmetic argument
+and includes the geometric steps needed for it.
+\bibitem{zywina} D. Zywina.
+\href{https://pi.math.cornell.edu/~zywina/papers/lowgonality.pdf#page=16}
+{Classification of modular curves with low gonality}.
+See the proof of Proposition 4.4 for the valuation statement
+of Deligne--Rapoport.
+\bibitem{zhang} K. Zhang. \href{https://github.com/kzoacn/math/releases/tag/ec-dlog-sqrt12-v1}{Elliptic Curve Discrete Logarithms in $L[1/2]$ Time}. Preprint, version 1, 16 December 2026. See Theorem 1.2, Sections 3--10 and Appendix A. \href{https://github.com/kzoacn/math/tree/main/preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026}{source with proof guide}.
+\bibitem{av} G. van der Geer and B. Moonen.
+\emph{Abelian varieties}, draft chapters
+\href{https://www.math.ru.nl/~bmoonen/BookAV/LineBund.pdf}{II}
+on rigidified bundles and the cube theorem,
+\href{https://www.math.ru.nl/~bmoonen/BookAV/ThetaGr.pdf}{VIII}
+on theta groups and descent, and
+\href{https://www.math.ru.nl/~bmoonen/BookAV/CohomLB.pdf}{IX}
+on cohomology and Riemann--Roch.
+\bibitem{lr} D. Lubicz and D. Robert.
+\href{https://eprint.iacr.org/2014/493}{Arithmetic on abelian
+and Kummer varieties}. See the discussion of theta coordinates,
+Riemann relations and affine lifts for background.
+\bibitem{caucci} F. Caucci.
+\href{https://arxiv.org/abs/1902.07774}{The basepoint-freeness
+threshold and syzygies of abelian varieties}.
+Algebra \& Number Theory 14 (2020), 947--960.
+See Corollary 1.2, applied with power three and property $(N_0)$.
+\bibitem{sqrt} R. Schoof.
+\href{https://pages.cs.wisc.edu/~cs812-1/Schoof85.pdf}{Elliptic
+curves over finite fields and the computation of square roots mod $p$}.
+Mathematics of Computation 44 (1985), 483--494.
+\bibitem{schoof} R. Schoof. \href{https://reneschoof.github.io/ctg.pdf}{Counting points on elliptic curves over finite fields}. Journal de Th\'eorie des Nombres de Bordeaux 7 (1995), 219--254.
+\end{thebibliography}
+\end{document}

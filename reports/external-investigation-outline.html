@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>External Investigation Outline — Burkett Formal Theta-Doubling ECDLP Swarm</title>
+<style>
+  :root {
+    --bg: #f6f8fa;
+    --surface: #ffffff;
+    --ink: #13283c;
+    --muted: #4b6174;
+    --accent: #006d68;
+    --accent-soft: #e4f2f0;
+    --warn: #8c4215;
+    --warn-soft: #fdf0e6;
+    --border: #d5e0e8;
+    --code-bg: #eef3f7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  header {
+    background: var(--ink);
+    color: #fff;
+    padding: 1.5rem 1.25rem;
+    border-bottom: 4px solid var(--accent);
+  }
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 1.25rem;
+  }
+  header .wrap { padding-top: 0; padding-bottom: 0; }
+  h1 { margin: 0 0 0.35rem; font-size: 1.55rem; line-height: 1.25; }
+  .subtitle { color: #c7d9e8; font-size: 0.95rem; margin: 0; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.85rem; }
+  .pill {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: #1f3c56;
+    color: #e6f4f2;
+  }
+  .pill.cond { background: var(--warn); color: #fff; }
+  .pill.ok { background: var(--accent); color: #fff; }
+  section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.15rem 1.25rem;
+    margin-bottom: 1.1rem;
+  }
+  h2 {
+    margin: 0 0 0.65rem;
+    font-size: 1.15rem;
+    color: var(--ink);
+    border-bottom: 2px solid var(--accent-soft);
+    padding-bottom: 0.3rem;
+  }
+  h3 { margin: 0.85rem 0 0.35rem; font-size: 1rem; color: var(--accent); }
+  p { margin: 0.4rem 0; }
+  ul { margin: 0.35rem 0 0.35rem 1.2rem; padding: 0; }
+  li { margin: 0.25rem 0; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 0.85rem;
+  }
+  .card {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.85rem;
+    background: #fbfdff;
+  }
+  .card.warn { background: var(--warn-soft); border-color: #ebc9ad; }
+  .card.proposed { border-left: 4px solid var(--accent); }
+  .card.preserved { border-left: 4px solid #3c6e91; }
+  .tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+    background: var(--code-bg);
+    color: var(--muted);
+    margin-right: 0.3rem;
+  }
+  .tag.obs { background: #dceef8; color: #12486b; }
+  .tag.src { background: #e8e6fa; color: #3d2c8d; }
+  .tag.inf { background: var(--warn-soft); color: var(--warn); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    margin-top: 0.4rem;
+  }
+  th, td {
+    text-align: left;
+    padding: 0.5rem 0.6rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th { background: var(--accent-soft); color: var(--ink); font-weight: 600; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.84em;
+    background: var(--code-bg);
+    padding: 0.1rem 0.3rem;
+    border-radius: 3px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .diagram {
+    overflow-x: auto;
+    background: #fbfdff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.75rem;
+  }
+  .links-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.82rem;
+    padding: 0.75rem 1rem 1.75rem;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>External Investigation Outline: Burkett Formal Theta-Doubling ECDLP Swarm</h1>
+    <p class="subtitle">One-minute decision view for auditing, verifying/refuting, and improving <code>Prime-field-formal.pdf</code> (<code>clanker-vs-the-curve</code> @ <code>0b7fffa1</code>)</p>
+    <div class="pill-row">
+      <span class="pill cond">Readiness: Conditional</span>
+      <span class="pill ok">Research-Only Blueprint</span>
+      <span class="pill">Target: DavidBurkett/clanker-vs-the-curve @ 0b7fffa1</span>
+      <span class="pill">Host: Arch Linux / 8 CPU / 7.7 GiB RAM</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section>
+    <h2>1. Decision Brief &amp; Readiness</h2>
+    <div class="grid">
+      <div class="card proposed">
+        <h3>Recommendation</h3>
+        <p>Equip the swarm with a 5-layer stack: <strong>FLINT / python-flint + FFLAS-FFPACK</strong> (exact F<sub>p</sub> MPoly, dual rings, dense LA), <strong>SageMath + msolve + fplll</strong> (arithmetic-geometry &amp; modular-form oracle), <strong>Lean 4 + Mathlib4 + Nanoda</strong> (independent multi-kernel proof audit modeled on <code>kzoacn/math</code>), <strong>Z3 + cvc5 (theory/ff)</strong> (inequality &amp; bounded counterexample checks), and <strong>pytest + Hypothesis + hyperfine</strong> (mutation-tested reproducible harnesses).</p>
+      </div>
+      <div class="card warn">
+        <h3>Decisive Trade-Off &amp; Assumptions</h3>
+        <p><span class="tag obs">Observed</span> <code>check_formal.py</code> only tests a 3-coord proxy with overflow-prone <code>numpy.int64</code> and a grid interpolation that breaks at <code>2d &ge; p</code>. No executable code exists for the 81-coord 3-stage pipeline or multi-step box recursion.</p>
+        <p><span class="tag inf">Inference</span> Validate end-to-end correctness on small primes <em>before</em> investing in C++ optimization of <code>b_D = C(D+80, 80)</code> or full Lean formalization.</p>
+      </div>
+      <div class="card warn">
+        <h3>Readiness Blockers (Conditional)</h3>
+        <ul>
+          <li><span class="tag obs">Observed</span> Host currently lacks <code>python-flint</code>, <code>numpy</code>, <code>sage</code>, <code>z3</code>, <code>cvc5</code>, <code>lean</code>, <code>pytest</code>, and <code>hyperfine</code>.</li>
+          <li><span class="tag obs">Observed</span> Original path <code>/tmp/clanker-curve.1Sv3Q4/repo</code> was absent; work anchored on local clone <code>artifacts/clanker-vs-the-curve-upstream</code>.</li>
+          <li><span class="tag obs">Observed</span> 7.7 GiB RAM constrains full Mathlib4 builds (use prebuilt oleans + <code>--jobs 1</code> or larger node).</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:0.75rem;" class="links-bar">
+      <span>Authoritative artifacts:</span>
+      <a href="external-investigation.md">Full Markdown Blueprint</a>
+      <a href="tool-skill-matrix.md">Tool &amp; Skill Matrix</a>
+      <a href="first-slice-plan.md">First-Slice Plan</a>
+      <a href="../AGENTS.draft.md">Draft Swarm AGENTS.md</a>
+    </p>
+  </section>
+
+  <section>
+    <h2>2. Proposed Module Architecture (Preserved vs. Proposed)</h2>
+    <div class="diagram">
+      <svg viewBox="0 0 960 320" width="100%" role="img" aria-label="Module architecture diagram">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#006d68"/>
+          </marker>
+        </defs>
+        <rect x="20" y="16" width="270" height="72" rx="6" fill="#eef5fa" stroke="#3c6e91" stroke-width="2"/>
+        <text x="34" y="38" font-size="13" font-weight="700" fill="#13283c">PRESERVED: Upstream Snapshot</text>
+        <text x="34" y="56" font-size="11" fill="#4b6174">clanker-vs-the-curve @ 0b7fffa1 (RO)</text>
+        <text x="34" y="73" font-size="11" fill="#4b6174">formal.tex + formal-results.txt baseline</text>
+
+        <rect x="330" y="16" width="610" height="72" rx="6" fill="#e4f2f0" stroke="#006d68" stroke-width="2"/>
+        <text x="346" y="38" font-size="13" font-weight="700" fill="#13283c">PROPOSED Module 6: ExperimentRunner &amp; Verification Harness</text>
+        <text x="346" y="56" font-size="11" fill="#13283c">Isolated child processes (zero t-leakage), positive + deliberate-mistake negative suites,</text>
+        <text x="346" y="73" font-size="11" fill="#13283c">pinned threads, RSS/time caps (watch.py), SHA-256 verification receipts</text>
+
+        <rect x="20" y="118" width="450" height="76" rx="6" fill="#ffffff" stroke="#006d68" stroke-width="2"/>
+        <text x="34" y="140" font-size="13" font-weight="700" fill="#13283c">PROPOSED Module 1: ExactRing (Seam)</text>
+        <text x="34" y="158" font-size="11" fill="#4b6174">F_p, DualRing(p,c), shifted Laurent MPoly, exact inner_inverse (AGA=A)</text>
+        <text x="34" y="176" font-size="11" font-weight="600" fill="#006d68">Adapters: FLINT (python-flint/C) | SageMath | Pure-Python Reference</text>
+
+        <rect x="490" y="118" width="450" height="76" rx="6" fill="#ffffff" stroke="#006d68" stroke-width="2"/>
+        <text x="504" y="140" font-size="13" font-weight="700" fill="#13283c">PROPOSED Module 5: ProofAudit</text>
+        <text x="504" y="158" font-size="11" fill="#4b6174">Lean 4 + Audit.lean (collectAxioms) + Expected/Links + Nanoda replay</text>
+        <text x="504" y="176" font-size="11" font-weight="600" fill="#006d68">SMT: Z3 (Sec. 4 bounds) | cvc5 theory/ff (bounded counterexamples)</text>
+
+        <rect x="20" y="224" width="295" height="80" rx="6" fill="#ffffff" stroke="#006d68" stroke-width="2"/>
+        <text x="34" y="246" font-size="13" font-weight="700" fill="#13283c">Module 2: FormalDoubler</text>
+        <text x="34" y="264" font-size="11" fill="#4b6174">Y-marked dual-number sqrt, K_D Seam:</text>
+        <text x="34" y="280" font-size="11" fill="#006d68">DensePolyLift | FactorizedTensorLift</text>
+        <text x="34" y="295" font-size="11" fill="#4b6174">+ Sec. 2.3 arbitrary quadratic phases</text>
+
+        <rect x="332" y="224" width="295" height="80" rx="6" fill="#ffffff" stroke="#006d68" stroke-width="2"/>
+        <text x="346" y="246" font-size="13" font-weight="700" fill="#13283c">Module 3: BoxResidue</text>
+        <text x="346" y="264" font-size="11" fill="#4b6174">Sec. 3.2 univariate-DP residue weights</text>
+        <text x="346" y="280" font-size="11" fill="#006d68">Cutoffs: d(4b^2)^2/24 &amp; d*b^3/4</text>
+        <text x="346" y="295" font-size="11" fill="#4b6174">Sec. 4 l-step box + diagonal weights</text>
+
+        <rect x="645" y="224" width="295" height="80" rx="6" fill="#ffffff" stroke="#006d68" stroke-width="2"/>
+        <text x="659" y="246" font-size="13" font-weight="700" fill="#13283c">Module 4: CurveGeometry</text>
+        <text x="659" y="264" font-size="11" fill="#4b6174">Quaternion plane, coherent frames,</text>
+        <text x="659" y="280" font-size="11" fill="#006d68">b0/b1 -&gt; rank-16 K -&gt; DL(Z) -&gt; t</text>
+        <text x="659" y="295" font-size="11" fill="#8c4215">Strict invariant: t NEVER enters solver</text>
+
+        <line x1="290" y1="52" x2="328" y2="52" stroke="#3c6e91" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+        <line x1="450" y1="88" x2="350" y2="116" stroke="#006d68" stroke-width="1.8" marker-end="url(#arrow)"/>
+        <line x1="690" y1="88" x2="690" y2="116" stroke="#006d68" stroke-width="1.8" marker-end="url(#arrow)"/>
+        <line x1="170" y1="194" x2="170" y2="222" stroke="#006d68" stroke-width="1.8" marker-end="url(#arrow)"/>
+        <line x1="280" y1="194" x2="450" y2="222" stroke="#006d68" stroke-width="1.8" marker-end="url(#arrow)"/>
+        <line x1="380" y1="194" x2="760" y2="222" stroke="#006d68" stroke-width="1.8" marker-end="url(#arrow)"/>
+      </svg>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Key Decisions, Alternatives &amp; Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Decision Axis</th>
+          <th>Recommended Choice</th>
+          <th>Rejected / Secondary Alternative</th>
+          <th>Decisive Evidence &amp; Reversal Trigger</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Exact Arithmetic &amp; Polynomials</strong></td>
+          <td><a href="https://github.com/flintlib/flint/tree/47cfcea9a83321df209941d24016b7aef43c7440">FLINT</a> (<code>python-flint</code>) + <a href="https://github.com/linbox-team/fflas-ffpack/tree/06aec3f8d69e95effcaae8ceb75be41c50623804">FFLAS-FFPACK</a></td>
+          <td>NumPy <code>int64</code> (baseline — rejected); Oscar.jl/Nemo.jl (secondary)</td>
+          <td><span class="tag obs">Observed</span> <code>check_formal.py</code> overflows 64-bit signed ints for <code>p &gtrsim; 2^25</code>. Reverse to Python 3.12 venv or C++ if <code>python-flint</code> lacks Python 3.14 wheels.</td>
+        </tr>
+        <tr>
+          <td><strong>Geometry &amp; Modular Oracle</strong></td>
+          <td><a href="https://github.com/sagemath/sage/tree/6a8ccf05caaac271b2da4cbd3f5403535e0292e6">SageMath</a> + <a href="https://github.com/algebraic-solving/msolve/tree/3dd0868d41beb86658aed4801d62a210fd092b14">msolve</a> + <a href="https://github.com/fplll/fplll/tree/a48096bbd19792eed4267025f924b5095f079e29">fplll</a></td>
+          <td>Magma (proprietary); PARI/GP alone (weak on ideals/étale algebras)</td>
+          <td><span class="tag obs">Observed</span> Needed to check Sec. 3 modular forms on &Gamma;<sub>1</sub>(4b&sup2;) and Sec. 10.3 E[3] étale algebras independently.</td>
+        </tr>
+        <tr>
+          <td><strong>Formal Proof &amp; SMT</strong></td>
+          <td>Lean 4 + <a href="https://github.com/leanprover-community/mathlib4/tree/d5740e5bf84437b7abb3b9fab7f06410a2076985">Mathlib4</a> + <a href="https://github.com/ammkrn/nanoda_lib/tree/7aa17cf6d5aca6a298db935f5a317076db2d1e25">Nanoda</a> (<a href="https://github.com/kzoacn/math/tree/2497f9b3a12b89fcedf0568245486fd770fc0ed3">kzoacn/math</a> kit) + Z3 + <a href="https://github.com/cvc5/cvc5/tree/bfb3997b019fa8c69423a18e9d87b0ad8a078c8e">cvc5</a></td>
+          <td>Formalizing Deligne–Rapoport &amp; theta descent from scratch first; informal prose review only</td>
+          <td><span class="tag src">Source</span> AI drafts require kernel/SMT auditing, but quarantining deep AG lemmas as explicit theorem parameters avoids months-long stalls.</td>
+        </tr>
+        <tr>
+          <td><strong>81-Coord Bottleneck</strong></td>
+          <td>Factorized <code>K_E<sup>&otimes;4</sup></code> / rank-16 <code>K</code> + greedy top-<code>Y</code> Laurent division; test level-2 (<a href="https://github.com/Pierrick-Dartois/Theta_dim4/tree/4770b24a61e6aa15da4cac1b9d82fd7b9a05f459">Theta_dim4</a>) compression</td>
+          <td>Naive dense <code>K_D</code> matrix of size <code>b_D&sup2; &times; b<sub>2D</sub>&sup2;</code></td>
+          <td><span class="tag obs">Observed</span> At <code>a=81</code>, <code>b_2 = 3,321</code> and <code>b_4 &approx; 1.93&times;10^6</code>; dense matrix construction is infeasible even at tiny cutoffs.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>4. Established Mathematics vs. Unverified Draft Claims</h2>
+    <div class="grid">
+      <div class="card preserved">
+        <h3>Established Foundations <span class="tag src">Source</span></h3>
+        <ul>
+          <li>Theorem of the cube, Mumford theta groups, symmetric odd-order splittings (van der Geer &amp; Moonen).</li>
+          <li>Projective normality of L&sup3; (Caucci 2020); Riemann theta relations &amp; affine lifts (Lubicz &amp; Robert 2014).</li>
+          <li>Schoof point counting (1995) &amp; fixed-radicand square roots (1985); Minkowski 4D unimodular lattice bases.</li>
+          <li>Deligne–Rapoport minimum valuation invariance away from level primes (Zywina Prop. 4.4).</li>
+        </ul>
+      </div>
+      <div class="card warn">
+        <h3>Speculative / Unverified Claims <span class="tag inf">Audit Required</span></h3>
+        <ul>
+          <li><strong>All Dec 2026 classical L<sub>p</sub>[1/2, c] ECDLP preprints</strong> (<code>clanker-vs-the-curve</code> &amp; <code>kzoacn/math</code>) lack independent human peer review.</li>
+          <li>Char-p simultaneous residue identity &amp; tighter <code>d*b^3/4</code> cutoff (Sec. 3) — tested only for <code>d=2, b&isin;{3,4,5}</code>.</li>
+          <li>Single diagonal weight <code>w_i=(M'_0/M_i)&sup2;</code> volume bound (Sec. 4) — untested for <code>l &ge; 2</code>.</li>
+          <li>Full 81-coord 3-stage pipeline + E[3] étale algebra (Sec. 6–10) — zero executable code in repo.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>5. First-Slice Outcome &amp; Validation Gates</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Gate</th>
+          <th>Observable Acceptance Criterion</th>
+          <th>Consequence of Failure</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>S1.1: Exact Core &amp; Mutations</strong></td>
+          <td>Reproduces all 6 lines of <code>formal-results.txt</code>; passes exact tests at <code>p=2^61-1, 2^127-1</code>, <code>p=7, D=4</code>, and non-square phases; <strong>negative tests fail</strong> when <code>Y</code>-mark or <code>&mu;</code> is broken.</td>
+          <td>Blocks all downstream experiments until exact arithmetic or recurrence mismatch is diagnosed.</td>
+        </tr>
+        <tr>
+          <td><strong>S1.2: 81-Coord E2E Geometry</strong></td>
+          <td>Recovers exact <code>t</code> (<code>[t]P=Q</code>) on 60/60 fresh trials across 6 curves (<code>r&equiv;1,3 mod 4</code>, <code>r|p-1</code>, rational &amp; irrational E[3] étale algebra) in isolated child processes with <strong>zero t-leakage</strong>; <code>rank(T_o)=16</code> and 32 simple zeros confirmed.</td>
+          <td>Exposes either an implementation bug or a fatal gap in Sec. 6–10 geometric reduction; halts Phase 2 optimization.</td>
+        </tr>
+        <tr>
+          <td><strong>S1.3: Multi-Step Box &amp; Proof Audit</strong></td>
+          <td>Univariate-DP residue solver passes both cutoffs; <code>l&ge;2</code> box recursion matches brute force on 20+ 2D/4D boxes; Z3 audits Sec. 4 inequalities; referee issues concrete exponent for <code>O_a(1)</code> and Sec. 3 modular-form verdict.</td>
+          <td>Pinpoints exact flawed bound/lemma; pivots swarm to repair or formal refutation.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+
+<footer>
+  Self-contained HTML outline (inline CSS/SVG, zero external scripts/fonts). Authoritative detail in <a href="external-investigation.md">external-investigation.md</a>. Visual browser rendering unverified (no browser binary on host).
+</footer>
+</body>
+</html>

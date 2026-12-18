@@ -1,0 +1,6 @@
+p=19 r=13 dimension=3 levels through D=4 coefficient vectors=324 vanishing unmarked minima=0
+p=31 r=37 dimension=2 levels through D=4 coefficient vectors=97 vanishing unmarked minima=0
+p=37 r=31 dimension=3 levels through D=4 coefficient vectors=219 vanishing unmarked minima=1
+p=19 modulus=3 residue classes=9 rank=3 sign pairs=841
+p=31 modulus=4 residue classes=16 rank=6 sign pairs=2809
+p=37 modulus=5 residue classes=25 rank=6 sign pairs=5929
