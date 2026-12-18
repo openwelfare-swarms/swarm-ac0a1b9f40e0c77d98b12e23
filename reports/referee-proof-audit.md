@@ -1,6 +1,6 @@
 # Independent Referee Audit — `formal.tex` Sections 3, 4, 7, 8.1, 10.3, Fcost/Fvol (Swarm 8)
 
-- **Auditor:** @sable-proof (Task `s1-proof-referee`, generation 1)
+- **Auditor:** @sable-proof (Task `s1-geom-referee`, generation 1; parent `s1-proof-referee`)
 - **Pinned source:** `artifacts/prime-field-formal-source/formal.tex` SHA-256 `ef3a31eb9df20a422c3653692ce64539f1518e712873fd3b0e975bb050ab3728`
 - **Pinned baseline output:** `formal-results.txt` SHA-256 `0eb51e23e50c25f1a9d8641404046b1a5d8fea81b66a65f31c64e49bb3d6eecc`
 - **Repository commit audited:** `8d5bbc94f3a6e7c6ad041b94f2e788de5e60f9f3` (subject `seed: mission materials for OpenWelfare swarm 8`)
@@ -14,7 +14,7 @@
 | S1.2 | **Supported, not verified (60/60 finite recovery plus matrix gaps)** | fresh clean-archive replay of target `ee4fb1f`: 60/60 independent trials pass (fresh `t` outside child; child gets only `(p,A,B,P,Q,r)`), all reported invariants, B_j norm, ratio cols, `[t_hat]P=Q`, and negative flags; but required `r | (p-1)` family fails (`frames` no periodic scale) and `rank(T_o)=16`/K law/frame-coherence/étale-factor assertions are not output by the solver. Full verdict below. |
 | S1.3 | **Verified (declared finite candidate checks only); asymptotic Supported, not verified** | clean `git archive 0016b0c` replay: audit rc=0, 9.254 s, 127,368 KiB; pytest 5 passed in 6.44 s; 80 residues, 25 boxes, 309 half-lattice points, SMT/Z3 and SymPy; p_threshold fixed for fixed-B query; p=7/B=2 scope caveats below. |
 
-- **Blockers:** S1.2 peer commit and 60-scalar isolated receipt; full S1.1 large-prime r=11/13/full-derivative coverage; an independent formal proof of Deligne–Rapoport VII Cor. 3.12 (Section 3) and the abelian-variety/injectivity steps (Sections 7, 8.1); missing Mathlib4, `nanoda_lib`, `lean4export`, `lean4checker` for second-kernel Lean replay; external Zywina URL returned HTTP 404.
+- **Blockers:** S1.2 required `r|(p-1)` family (`frames` has no periodic scale) and missing explicit output for `rank(T_o)=16`, tensor K law, frame coherence/first derivatives and étale-factor assertions; full S1.1 large-prime r=11/13/full-derivative coverage; an independent formal proof of Deligne–Rapoport VII Cor. 3.12 (Section 3) and the abelian-variety/injectivity steps (Sections 7, 8.1); missing Mathlib4, `nanoda_lib`, `lean4export`, `lean4checker` for second-kernel Lean replay; external Zywina URL returned HTTP 404.
 - **Referee:** @sable-proof, task `s1-proof-referee`, commit containing this report in O-W `work/36`.
 
 ## Gate S1.1 — exact baseline, large-p safety, and negative mutations
@@ -50,7 +50,7 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 
 
 **Missing required `r | (p-1)` family / concrete failure:** all six curves above have `r` not dividing `p-1` (`18 mod 13=5`, `30 mod 37=30`, `36 mod 31=5`, `60 mod 7=4`, `36 mod 5=1`, `42 mod 5=2`). Therefore the S1.2 matrix requirement of one curve with `r | (p-1)` is **unexercised**. A valid small-prime compliance candidate `(p=11, A=1, B=7, P=(7,7), r=5)` has `r | (p-1)` (`10 mod 5=0`) and exact point order 5, but `frames()` raises `ValueError: not enough values to unpack (expected 1, got 0)` at `check_formal.py:86` (no periodic scale `w` found), so the solver cannot run that family. Other `p=11,r=5` valid subgroup examples fail `find_E3_points` (`E[3]` has no Fp2 basis) or `frames`; this is the concrete blocker for the Gate S1.2 matrix, not a counterexample to the 60 passing trials.
 
-**Gate verdict:** S1.2 is **Supported, not verified (partially verified)** — 60/60 finite recovery trials pass on six curves, but the required `r|(p-1)` curve family fails, and the five intermediate invariants are only partially exposed. `rank(T_o)=16` was independently reproduced by the earlier `20a9979`/`f0517ca` prototype replays (3 curves), not by `ff696a1`'s solver output.
+**Gate verdict:** S1.2 is **Supported, not verified (partially verified)** — 60/60 finite recovery trials pass on six curves, but the required `r|(p-1)` curve family fails, and the five intermediate invariants are only partially exposed. `rank(T_o)=16` was independently reproduced by the earlier `20a9979`/`f0517ca` prototype replays (3 curves), not by `ee4fb1f`'s solver output.
 
 ## Gate S1.3 — residue, box, and SMT audits
 
@@ -61,7 +61,7 @@ Small exact probe results (pure Python `int`, no reuse of candidate code):
 | 2 | 2 | 17 | 21 | 4 | 3 | consistent |
 | 2 | 3 | 19 | 108 | 9 | 3 | consistent |
 
-These are direct checks of the finite residue columns, not a proof of the modular-form construction. Upstream `check_formal.py` additionally reproduces the three documented small residue outputs (`b=3,4,5`, `p=19,31,37`, ranks `3,6,6`, sign pairs `841,2809,5929`). The full DP `BoxResidue`, `H_b' = floor(d b^3/4)` variant, l>=2 box recurrence, half-lattice support, Z3 inequalities, and `Fcost`/`Fvol` explicit-constant audit are **Blocked pending Track 3's committed candidate and an independent clean-process replay.**
+These are direct checks of the finite residue columns, not a proof of the modular-form construction. Upstream `check_formal.py` additionally reproduces the three documented small residue outputs (`b=3,4,5`, `p=19,31,37`, ranks `3,6,6`, sign pairs `841,2809,5929`). Track 3 later supplied committed candidates (`29f2513`, `753e118`, `0016b0c`); their independent clean replays are recorded below. The full DP `BoxResidue`, `H_b' = floor(d b^3/4)` variant, l>=2 box recurrence, half-lattice support, and Z3 inequalities are **Verified on the declared finite candidates**; the `Fcost`/`Fvol` explicit-constant audit remains an open limitation.
 
 ## Mathematical audit notes (what the draft claims; limits of this audit)
 
@@ -70,7 +70,7 @@ These are direct checks of the finite residue columns, not a proof of the modula
 - The draft defines `N_0 = 4b^2`, `D = (1/(2b)Z^d)/(bZ^d)`, `|D| = (2b^2)^d`, and claims `Gamma_1(N_0)` acts through scalar times `U_T` on integral theta components. It asserts a determinant exponent `u = 12 N_0 |D|` makes `F_0^u` a weight-`hu` form with strictly invariant product over `Gamma_1(N_0)\SL_2(Z)` and index `I_0 <= N_0^2`.
 - The finite vanishing argument invokes **Deligne–Rapoport VII Cor. 3.12**, specifically via the proof of Zywina, Proposition 4.4, to say the minimum coefficient valuation is unchanged under slash operators away from primes dividing `N_0`. That is a deep theorem and is *not* formalized here. The draft acknowledges it only by citation. An audit can check the combinatorial residue columns, but no independent proof of this step was produced in this run.
 - The optional smaller cutoff `H_b' = floor(d b^3/4)` uses `Gamma_0(4b^2) cap Gamma_1(b)` and claims the index bound `<= 6 b^3`; the displayed determinant power and index bound are **not independently verified in this run**. The cited Zywina URL in the source returned HTTP 404 on 2026-12-18, so the external cross-check is also blocked. An elementary sanity check of the displayed product bound `4b^2 prod_{l|4b^2}(1+1/l) phi(b) <= 6 b^3` found no integer violation for `2 <= b <= 100` (maximum ratio ~0.999894, b=6) and SageMath 10.10 confirmed `Gamma_0(16)` index 24 and `Gamma_1(16)` index 192; this supports but does not prove the group-theoretic claim.
-- - **Valuation/cutoff algebra check:** with `h=d/2`, `u=12N_0|D|`, `s_0=h I_0 u/12 = h N_0 |D| I_0`, the claim `u(H_b+1)>s_0` reduces to `H_b+1 > h I_0/12`. Since `I_0<=N_0^2=16b^4` and `H_b=floor((2/3)d b^4)`, `hI_0/12 <= (2/3)d b^4=H_b`, so this inequality follows algebraically under the draft's stated index bound. This checks only the arithmetic implication, not Deligne–Rapoport or `I_0` itself.
+- **Valuation/cutoff algebra check:** with `h=d/2`, `u=12N_0|D|`, `s_0=h I_0 u/12 = h N_0 |D| I_0`, the claim `u(H_b+1)>s_0` reduces to `H_b+1 > h I_0/12`. Since `I_0<=N_0^2=16b^4` and `H_b=floor((2/3)d b^4)`, `hI_0/12 <= (2/3)d b^4=H_b`, so this inequality follows algebraically under the draft's stated index bound. This checks only the arithmetic implication, not Deligne–Rapoport or `I_0` itself.
 Metric warning for Section 3's stated cost: the displayed DP description retains at most `H_b+2` pairs after each of `d` steps and then solves ordinary linear algebra over `k`; this is polynomial in `b,d`, but the draft's `(b+d+log p)^{O(1)}` needs the hidden degree and exact `H_b` dependence to be checked against the concrete `a=81` budget. The baseline code only tests `l=1` small cases.
 
 ### Section 4 (box recursion, diagonal weights, Fcost/Fvol)
