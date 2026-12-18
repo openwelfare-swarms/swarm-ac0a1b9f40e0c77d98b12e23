@@ -168,18 +168,19 @@ def matvec(F,A,v):
 def matscale(F,A,c): return [[F.mul(c,x) for x in row] for row in A]
 
 def quat_basis(r):
-    if r%4==1:
-        u=next(x for x in range(1,r) if x*x%r==r-1); v=0
+    if r % 4 == 1:
+        u = next(x for x in range(1, r) if x * x % r == r - 1)
+        v = 0
     else:
-        u,v=next((u,v) for u in range(r) for v in range(r) if (u*u+v*v)%r==r-1)
-    inv2=inverse(2,r)
-    # v coefficients: q0=(1+t)/2, q1=-t/2, q2=(u(t-1)-v t)/2, q3=(v(t-1)+u t)/2
-    av=((inv2)%r, 0, (-u*inv2)%r, (-v*inv2)%r)
-    bv=(inv2%r, (-inv2)%r, ((u-v)*inv2)%r, ((v+u)*inv2)%r)
-    # w coefficients: q0=t/2, q1=(1-t)/2, q2=(u t+v(1+t))/2, q3=(v t-u(1+t))/2
-    aw=(0, inv2%r, (v*inv2)%r, (-u*inv2)%r)
-    bw=(inv2%r, (-inv2)%r, ((u+v)*inv2)%r, ((v-u)*inv2)%r)
-    return (u,v),av,bv,aw,bw
+        u, v = next((u, v) for u in range(r) for v in range(r) if (u * u + v * v) % r == r - 1)
+    inv2 = inverse(2, r)
+    # L_t = [[s,h],[t s,t h]] in the quaternion matrix [[a,b],[c,d]].
+    # a=(s+u h+v k)/2 etc. Parameterize v,w as affine functions of t.
+    av = (inv2 % r, 0, (-u * inv2) % r, (-v * inv2) % r)
+    bv = (0, (-inv2) % r, (-v * inv2) % r, (u * inv2) % r)
+    aw = (0, inv2 % r, (-v * inv2) % r, (u * inv2) % r)
+    bw = (inv2 % r, 0, (u * inv2) % r, (v * inv2) % r)
+    return (u, v), av, bv, aw, bw
 
 def norm_W(F,A,B,Z):
     M=compute_W(F,A,B,Z)
