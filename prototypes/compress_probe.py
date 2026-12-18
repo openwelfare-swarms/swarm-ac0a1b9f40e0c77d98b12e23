@@ -8,7 +8,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(ROOT / "artifacts/prime-field-formal-source")]
 import geom_e2e_prototype as base  # noqa: E402
-import geom_e2e_full as full  # noqa: E402
+import geom_e2e_full_93 as full  # noqa: E402
+import geom_e2e_prototype as base  # noqa: E402
 
 P, A, B, R = 19, 0, 2, 13
 F = base.make_F2(P)
@@ -16,7 +17,7 @@ U, V = full._e3_basis(F, A, B)
 WV = base.norm_W(F, A, B, V)
 h0 = [F.sub(F.zero(), U[0]), F.one(), F.zero()]
 hs = [h0, base.matvec(F, WV, h0), base.matvec(F, WV, base.matvec(F, WV, h0))]
-C, dC = full.frames(P, A, B, (4, 3), R)
+y, C, dC = full._frames_y(P, A, B, (4, 3), R)
 labels = list(product(range(3), repeat=4))
 uv, av, bv, aw, bw = base.quat_basis(R)
 t = 7
@@ -45,13 +46,17 @@ def solve_optimized(negmu=False):
     for h in range(R):
         for j in range(R):
             us = [(h * vmod[i] + j * wmod[i]) % R for i in range(4)]
+            sm = sum(x * x for x in us)
+            # same fac/y scaling as geom_e2e_full_93 (t=7 plane is isotropic)
+            y0 = y
+            fac = pow(y0, 3 * (sm // R), P)
             sets = [[ev(C[ui], hs[k]) for k in range(3)] for ui in us]
             dsets = [[ev(dC[ui], hs[k]) for k in range(3)] for ui in us]
             p01 = outer2(sets[0], sets[1])
             p23 = outer2(sets[2], sets[3])
             base4 = outer2(p01, p23)
             for k in range(81):
-                D[k] = F.add(D[k], base4[k])
+                D[k] = F.add(D[k], F.scale(fac, base4[k]))
             for dd in range(4):
                 ddat = dsets[dd]
                 if dd == 0:
@@ -67,7 +72,7 @@ def solve_optimized(negmu=False):
                     # scrambled term in the naive negative_mu loop.
                     der = [F.scale(16, x) for x in der]
                 for k in range(81):
-                    dD[k][dd] = F.add(dD[k][dd], der[k])
+                    dD[k][dd] = F.add(dD[k][dd], F.scale(fac, der[k]))
     return D, dD
 
 
@@ -77,6 +82,10 @@ def solve_naive(negmu=False):
     for h in range(R):
         for j in range(R):
             us = [(h * vmod[i] + j * wmod[i]) % R for i in range(4)]
+            sm = sum(x * x for x in us)
+            # same fac/y scaling as geom_e2e_full_93 (t=7 plane is isotropic)
+            y0 = y
+            fac = pow(y0, 3 * (sm // R), P)
             sets = [[ev(C[ui], hs[k]) for k in range(3)] for ui in us]
             dsets = [[ev(dC[ui], hs[k]) for k in range(3)] for ui in us]
             for k, lab in enumerate(labels):
@@ -89,9 +98,9 @@ def solve_naive(negmu=False):
                         if negmu and dd == 0:
                             term = F.scale(2, term)
                         pd[dd] = F.mul(pd[dd], term)
-                D[k] = F.add(D[k], pr)
+                D[k] = F.add(D[k], F.scale(fac, pr))
                 for dd in range(4):
-                    dD[k][dd] = F.add(dD[k][dd], pd[dd])
+                    dD[k][dd] = F.add(dD[k][dd], F.scale(fac, pd[dd]))
     return D, dD
 
 
