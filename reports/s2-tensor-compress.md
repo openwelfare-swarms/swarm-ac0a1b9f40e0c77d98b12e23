@@ -19,11 +19,17 @@ its derivative vector. On `E: y^2=x^3+2`, `P=(4,3)` order `r=13`,
 - Per `(h,j)` pair, multiplications fall from `81*4*(1+4)=1620` to
   `459` (`9+9+81` value plus `4*(9+81)` derivatives): **3.529x** on the D_L
   factor-product term. Adds stay `405` per pair.
-- At the measured candidate wrapper counts (`F2_mul=291,670`,
-  including `273,780` D_L factor muls and `12,168` evaluation muls),
-  replacing the factor loop gives `291,670 - 273,780 + 77,571 = 95,461`
-  F2 multiplications, **3.055x** total-wrapper projection. The exact
-  projection is conditional on the unchanged residual `5,722` wrapper muls.
+- At the earlier 291,670-mul scaffold, replacing the factor loop projects
+  `291,670 - 273,780 + 77,571 = 95,461` F2 muls (**3.055x** projection;
+  conditional on the unchanged residual).
+- Full `solve_public` comparison on the current `93d31dd` scaffold
+  (which includes `_solve_K`, 81x81 rank, etale, K-law and derivative
+  assertions): **312,981 -> 116,071 F2 multiplications (2.696x)**; all
+  observable outputs agree (`zeros=65`, `simple=32`, `multi=33`,
+  `ratio_groups=4`, `rank_To=16`, `K_bad_pairs=0`, `derivative_bad_pairs=0`,
+  `etale_*` unchanged, `t_hat=7`, `eq_ok=true`, `ok=true`). The K solve
+  dominates wall time (~0.3 s of ~0.44 s) and is unchanged by this D_L
+  optimization; this is a D_L-algebra win only.
 
 This is genuine exact algebraic compression (multi-linearity of the four
 factor product, with pair-prefix reuse), but it is a **~3x** finite-instance
@@ -51,7 +57,8 @@ source /home/majorplayer/Projects/owf-curve-setup/env.sh
 OMP_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python prototypes/compress_probe.py
 ```
 
-Probe: `prototypes/compress_probe.py`; seed `20261218`; input prototypes are
-pinned copies from `work/kappa-quill` commit `ee4fb1f` used for the local
-equality comparison. Script exits 0 and prints JSON with equality flags,
+Probes: `prototypes/compress_probe.py` and `prototypes/compress_solve_public.py`;
+the full comparison runs against pinned `93d31dd` copies in
+`prototypes/geom_e2e_full_93.py` (K/rank/etale assertions retained). Seed
+`20261218`; local equality comparison only, no 100x claim. Script exits 0 and prints JSON with equality flags,
 counts, and wall time.
