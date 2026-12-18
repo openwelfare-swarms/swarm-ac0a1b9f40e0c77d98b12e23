@@ -60,12 +60,21 @@
     },
     "box_expansion": {
       "boundary_cases": true,
-      "boxes": 24,
+      "boxes": 25,
       "dimensions": [
         2,
         4
       ],
-      "pass": true
+      "out_of_hypothesis_evidence": {
+        "B": 2,
+        "p": 7
+      },
+      "pass": true,
+      "valid_p_case": {
+        "B": 2,
+        "p": 11,
+        "threshold": 8
+      }
     },
     "half_lattice_support": {
       "H": 256,
@@ -134,7 +143,7 @@
           "pass": true,
           "path": "artifacts/s1-box-smt-p_threshold.smt2",
           "returncode": 0,
-          "sha256": "a1a4ef8cdcf68bb6a2a0eb954b24c08098eaaf89584dd8bcbca5063576ed202b",
+          "sha256": "12b146e4f247b9cfcb596e3afb2154f5ba5145af627500cdd89d0a126841f2d0",
           "stderr": "",
           "stdout": [
             "unsat"
@@ -144,7 +153,7 @@
           "pass": true,
           "path": "artifacts/s1-box-smt-p_threshold_control.smt2",
           "returncode": 0,
-          "sha256": "f30e3792d6443e76f6f69bb3c38f531ca6a44b44898c5a1547d5e7e852506e58",
+          "sha256": "f0e2f1ca24176983537ed5f2c2bbaea1877696e89c922d877e6ccb78ac9cbc00",
           "stderr": "",
           "stdout": [
             "sat"
@@ -167,7 +176,7 @@
     "formal-results.txt": "0eb51e23e50c25f1a9d8641404046b1a5d8fea81b66a65f31c64e49bb3d6eecc",
     "formal.tex": "ef3a31eb9df20a422c3653692ce64539f1518e712873fd3b0e975bb050ab3728"
   },
-  "peak_rss_kib": 127348,
+  "peak_rss_kib": 127208,
   "seed": 20261218,
   "tool_versions": {
     "platform": "Linux-7.3.6-arch1-2-x86_64-with-glibc2.44",
@@ -176,5 +185,5 @@
     "z3": "Z3 version 5.5.0 - 64 bit",
     "z3_python": "5.5.0"
   },
-  "wall_seconds": 11.455
+  "wall_seconds": 9.822
 }

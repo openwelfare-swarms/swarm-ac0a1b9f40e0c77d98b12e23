@@ -51,6 +51,8 @@ def test_box_expansion_matches_brute_force():
         ([(0, 2), (0, 2)], 2, 7),
         ([(0, 1), (0, 1)], 2, 7),
         ([(0, 1), (1, 2)], 2, 7),
+        # Valid Section 4 domain for B=2: p > 2 + ceil(max(4,216)^(1/3))=8.
+        ([(0, 2), (0, 2)], 2, 11),
     ]
     for _ in range(20):
         B = rng.choice([2, 3, 4])

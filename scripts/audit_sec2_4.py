@@ -88,30 +88,31 @@ def z3_check() -> dict:
 (check-sat)
 """,
         "p_threshold_control": """(set-logic QF_NIA)
-(declare-const p Int)
 (declare-const B Int)
+(declare-const m Int)
 (declare-const c Int)
-(assert (= c 6))
-(assert (= B 108))
-; weakened claim: p > 2 + c - 1 is satisfiable (p=8)
-(assert (= p 8))
+(declare-const p Int)
+(assert (= B 2))
+; m = max(2B, 216), c = ceil(m^(1/3)).
+(assert (= m (ite (>= (* 2 B) 216) (* 2 B) 216)))
+(assert (and (< (* (- c 1) (- c 1) (- c 1)) m) (<= m (* c c c))))
+; Weakened control: allow the out-of-domain value p=7 (valid domain is p>8).
+(assert (>= p 7))
 (assert (<= p (+ 2 c)))
 (check-sat)
 """,
         "p_threshold": """(set-logic QF_NIA)
-(declare-const p Int)
 (declare-const B Int)
+(declare-const m Int)
 (declare-const c Int)
-(assert (>= p 7))
-(assert (>= B 1))
-; Counterexample search: p <= 2 + ceil(max(2B,216)^(1/3)).
-; Encode c=ceil(m^(1/3)) by (c-1)^3 < m <= c^3, m>=216 and m>=2B.
-(assert (or (and (>= (* 2 B) 216) (>= (* 2 B) (* c c c)) (< (* 2 B) (* c c c)))
-            (and (< (* 2 B) 216) (>= 216 (* c c c)) (< 216 (* (+ c 1) (+ c 1) (+ c 1)))
-                 (<= (* c c c) 216))))
-; force the counterexample inequality p <= 2+c and p>=3+c is impossible
+(declare-const p Int)
+; Section 4 box B=2: the valid domain requires p > 2 + ceil(max(4,216)^(1/3)).
+(assert (= B 2))
+(assert (= m (ite (>= (* 2 B) 216) (* 2 B) 216)))
+(assert (and (< (* (- c 1) (- c 1) (- c 1)) m) (<= m (* c c c))))
+; Counterexample search inside the valid domain p>=11 (first prime > 8).
+(assert (>= p 11))
 (assert (<= p (+ 2 c)))
-(assert (>= p (+ 3 c)))
 (check-sat)
 """,
     }
@@ -337,6 +338,10 @@ def main() -> int:
         ([(0, 2), (0, 2)], 2, 7),
         ([(0, 1), (0, 1)], 2, 7),
         ([(1, 2), (1, 2)], 2, 7),
+        # Valid-p Section 4 case: for B=2 the hypothesis is p > 8, so
+        # p=11 is the least valid prime. The p=7 cases above remain finite
+        # out-of-hypothesis evidence only.
+        ([(0, 2), (0, 2)], 2, 11),
     ]
     primes = (7, 11, 13, 17)
     for _ in range(20):
@@ -357,6 +362,8 @@ def main() -> int:
         "boxes": box_count,
         "dimensions": [2, 4],
         "boundary_cases": True,
+        "valid_p_case": {"B": 2, "p": 11, "threshold": 8},
+        "out_of_hypothesis_evidence": {"B": 2, "p": 7},
     }
 
     # 3. Half-lattice support: direct enumeration for diagonal weights.

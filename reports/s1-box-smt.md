@@ -29,7 +29,7 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 
 
 - Residue weights: 80 cases (2 modes x d in {2,4} x b in {2,3,4,5} x five primes
   `{7,11,13,17,19}` with `p` not dividing `2b`), all exact identities pass.
-- Box expansion vs brute force: 24 boxes, 2D and 4D, including `A_i=0`, `B_i=B`, and
+- Box expansion vs brute force: 25 boxes, 2D and 4D, including `A_i=0`, `B_i=B`, and
   width-1 cases; all sums agree exactly modulo p. Full pytest suite `5 passed` in `7.41 s`.
 - Half-lattice support: 309 enumerated points for 2D diagonal weights `(4,1)` with
   `M=(2,4)`, `H=256`; `|2z_i| <= sqrt(5md) M_i` holds on all points, and the tightened
@@ -37,9 +37,14 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 
 - Standalone SMT-LIB files for each claim (`artifacts/s1-box-smt-w_bound.smt2`,
   `H_bound`, `Wprime_bound`, `p_threshold`, plus `p_threshold_control`) are each
   checked separately with Z3 CLI 5.5.0: counterexample queries UNSAT, control SAT.
+  The non-vacuous `p_threshold.smt2` directly encodes `p <= 2+c` with
+  `c=ceil(max(2B,216)^(1/3))` over the valid domain `p>=11` at B=2 (UNSAT);
+  `p_threshold_control.smt2` allows the out-of-hypothesis point `p=7,B=2` and is SAT.
   Python-Z3 performs all weakened SAT controls; a real negative half-lattice
   `bound_factor_sq=10` failure is asserted (not output-only).
-  `p > 2 + ceil(max(2B,216)^(1/3))` edge check at B=108 (`+ceil(216^(1/3))=6`) passes.
+- Valid-p Section 4 box case added: `B=2,p=11` (hypothesis requires p>8) matches
+  brute force exactly. The `p=7,B=2` cases remain finite out-of-hypothesis evidence
+  only (equality holds, but p=7 does not meet the stated Section 4 domain).
 - SymPy 1.14.0: verifies `d b^4 - floor standard = b^4 d/3` (up to floor) and tight
   gap positivity for b>=2, and computes `deg_D binom(2D+80,80)^2 = 160`.
 - Upstream preservation: `check_formal.py` output diff against all 6 lines of
@@ -63,8 +68,8 @@ From `reports/s1-box-smt-receipt.json` (all values exact integers):
 
 All claims are exact integer/finite-field Python arithmetic (`int`, no `numpy.int64`).
 The receipt has `seed=20261218`, input hashes `formal.tex=ef3a31eb...`,
-`formal-results.txt=0eb51e23...`, peak RSS `127,348 KiB`, wall time `11.46 s` on the stated
+`formal-results.txt=0eb51e23...`, peak RSS `127,208 KiB`, wall time `9.82 s` on the stated
 host. No cryptographic 256-bit or practical-cost claim is made. SageMath, Mathlib4 and
 Lean are not used and are not claimed. Remaining risk: the Python `expand_indicator` is
-exponential for large dimensions; the 24-box probe is a finite exact check, not a proof
+exponential for large dimensions; the 25-box probe is a finite exact check, not a proof
 of the asymptotic `2^{O(d(l+1))}` term count or the modular-form theorem in Section 3.

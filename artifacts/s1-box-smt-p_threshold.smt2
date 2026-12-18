@@ -1,15 +1,13 @@
 (set-logic QF_NIA)
-(declare-const p Int)
 (declare-const B Int)
+(declare-const m Int)
 (declare-const c Int)
-(assert (>= p 7))
-(assert (>= B 1))
-; Counterexample search: p <= 2 + ceil(max(2B,216)^(1/3)).
-; Encode c=ceil(m^(1/3)) by (c-1)^3 < m <= c^3, m>=216 and m>=2B.
-(assert (or (and (>= (* 2 B) 216) (>= (* 2 B) (* c c c)) (< (* 2 B) (* c c c)))
-            (and (< (* 2 B) 216) (>= 216 (* c c c)) (< 216 (* (+ c 1) (+ c 1) (+ c 1)))
-                 (<= (* c c c) 216))))
-; force the counterexample inequality p <= 2+c and p>=3+c is impossible
+(declare-const p Int)
+; Section 4 box B=2: the valid domain requires p > 2 + ceil(max(4,216)^(1/3)).
+(assert (= B 2))
+(assert (= m (ite (>= (* 2 B) 216) (* 2 B) 216)))
+(assert (and (< (* (- c 1) (- c 1) (- c 1)) m) (<= m (* c c c))))
+; Counterexample search inside the valid domain p>=11 (first prime > 8).
+(assert (>= p 11))
 (assert (<= p (+ 2 c)))
-(assert (>= p (+ 3 c)))
 (check-sat)
