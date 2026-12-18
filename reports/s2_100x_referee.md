@@ -21,7 +21,7 @@ For any claimed speedup at the specified instance, we freeze the following accou
 Fresh `git archive a8c165c`; script `scripts/cost_ledger_probe.py` SHA-256 `01d3e3f57debd51bacf0a0e7ff35936efa0a1517b50d2f293efebd380b5a3a8b`; clean replay against fresh `ee4fb1f` archive:
 - exit `0`; wall `0.601 s`; peak RSS `39,828 KiB`; replay stdout SHA-256 `47958ba0630aa4b4f75abfaeb4061bb28c1388f8abeb3cabce26eecf760d86aa`.
 - Candidate primitive counts reproduced exactly: `F2_add=79,331`, `F2_sub=3,675`, `F2_mul=291,670`, `F2_inv=857`, `F2_scale=1,611`, `ec_add=718`, `ec_mul=0`; candidate result `t_hat=7`, `eq_ok=true`, `norm_ok=true`, `B_zero_ok=true`.
-- Replayed JSON reproduces all source-loop counters and `upstream_proven_matrix_counts`; only wall/RSS fields differ. Reported `512`-bit? No: reported exact scalar count fields are same.
+- Replayed JSON reproduces all source-loop counters and `upstream_proven_matrix_counts`; only wall/RSS fields differ. Reported scalar count fields are identical.
 - **Task mismatch is real:** in the ledger itself, upstream validates formal tables while candidate runs end-to-end recovery. Therefore the ledger supports **no cross-route 100x ratio**; it is an instance-level accounting artifact only.
 
 ### Wren `ec60bdd`/`cb20383` attack
