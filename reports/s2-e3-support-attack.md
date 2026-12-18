@@ -49,6 +49,32 @@ different algorithm determines the zero/simple-zero support before the sums.
 The existing pair-prefix D_L compression (459 vs 1,620 muls per pair) is an
 exact ~3.53x multiplication win and remains the best verified compression.
 
+### Pre-sum support / alternate coordinate-basis test
+
+If a pre-sum support oracle were available (e.g. B known before D_L), only the
+16 nonzero D labels need value accumulation and only the 65 zero D labels need
+gradient checks: `16 + 4*65 = 276` label-adds per pair instead of `405`,
+a **31.9%** add reduction (still below 75%). For an invertible 4x4 `B^T`
+over F3, every ordered coordinate basis has four independent linear forms; a
+label is nonzero iff all four forms are nonzero, so exactly `2^4=16` labels
+are unavoidable and `65` zeros is the maximum possible. Alternate coordinate
+bases therefore cannot beat the 65-zero / 16-nonzero support bound (random
+GL4(F3) spot checks confirm 65; occasional rank-deficient test matrices give
+69 zeros only when the rows are dependent, not valid coordinate changes).
+Hence the >75% D_L-add target remains refuted even granting pre-sum support.
+
+### Full solve_public integration
+
+`prototypes/e3_full_integration_probe.py` substitutes the algebraic E[3]
+finder into the complete 93d31dd `solve_public` path. All observable outputs
+remain equal (`zeros=65`, `simple=32`, `multi=33`, `ratios=4`, `rank_To=16`,
+`K_bad=0`, `der_bad=0`, `etale` unchanged, `ok=true`). Full-wrapper counts
+drop `mul 294,478 -> 287,460`, `add 80,180 -> 77,320`, `sub 7,016 -> 112`,
+`inv 1,532 -> 148`, `scale 29,839 -> 27,717`; wall `0.673 s -> 0.533 s`
+(1.26x), with mul ratio only 1.024x because D_L/K dominate. The algebraic E3
+finder itself avoids 3,509 brute F2 muls. Full-route wall is
+machine-dependent; no asymptotic claim.
+
 ## Reproduction
 
 ```
@@ -56,5 +82,6 @@ source /home/majorplayer/Projects/owf-curve-setup/env.sh
 OMP_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python prototypes/e3_support_probe.py
 ```
 
-Probe: `prototypes/e3_support_probe.py`; seed `20261218`; exits 0 and prints
-exact E3/support JSON. Baseline `93d31dd` scaffold retained; no upstream edits.
+Probes: `prototypes/e3_support_probe.py` and `prototypes/e3_full_integration_probe.py`;
+seed `20261218`; both exit 0 and print exact JSON. Baseline `93d31dd` scaffold
+retained; no upstream edits.
