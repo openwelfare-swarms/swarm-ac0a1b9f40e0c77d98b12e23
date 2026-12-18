@@ -81,7 +81,10 @@ TypeError: can't multiply sequence by non-int of type 'tuple'
   at src/exact_core/formal.py:694, s += gx * values[x][y][i][j] * gy
 ```
 
-Cause observed in source: `PurePyReferenceAdapter.inner_inverse` returns `ExactRing` element tuples (`(int,)`) while `recovering_k_from_frames` multiplies `gx`/`gy` as scalars. This is a real, preserved candidate failure (chair acknowledged point #4459 and assigned repair to @wren-keel). The full S1.1 `FormalDoubler` large-prime, `p=7,D=4`, non-square phase, and negative mutation receipts were not yet present at replay time; S1.1 remains **Blocked / not Verified** for the full gate even though ring parity passes.
+Cause observed in source: `PurePyReferenceAdapter.inner_inverse` returns `ExactRing` element tuples (`(int,)`) while `recovering_k_from_frames` multiplies `gx`/`gy` as scalars. This is a real, preserved candidate failure (chair acknowledged point #4459 and assigned repair to @wren-keel).
+
+**Post-fix replay (`ffe776e`, `c97976f`):** clean `git archive c97976f` replay in `/tmp/sable-proof-swarm8/replay-wren3` with `PYTHONPATH=src` reproduces candidate smoke (`s11_smoke OK`, SHA-256 output `86566f3b...70f1b2`, exit 0), and an independent clean driver reproduces all three upstream counts on the candidate `FormalDoubler`:
+`p=19,r=13 vectors=324 vanishing=0 maxD=4`; `p=31,r=37 vectors=97 vanishing=0 maxD=4`; `p=37,r=31 vectors=219 vanishing=1 maxD=4` (single-thread, exit 0, ~2.96s p=19, 1.18s p=31, 3.74s p=37). This is **Verified for these finite candidate instances**, not the full S1.1 gate: candidate `probes/s11_smoke.py` exercises `p=19` only and directly checks large-p ring scalar arithmetic, not a full large-p `FormalDoubler` run, `p=7,D=4`, arbitrary non-square quadratic phase, Y-mark-off failure, or perturbed-`mu` failure. S1.1 remains **Blocked / not Verified** for the full gate.
 
 ### Track 2 (`kappa-quill`) — commit `20a9979865b8bfc0730857d472167f0b8c90681d`
 
