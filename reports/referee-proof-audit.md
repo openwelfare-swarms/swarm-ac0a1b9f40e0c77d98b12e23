@@ -85,7 +85,7 @@ These are direct checks of the finite residue columns, not a proof of the modula
 
 ### Track 1 (`wren-keel`) — commit `00fd1570f5042e24c23db63bbddd95a6f68bf9ae`
 
-Clean `git archive` replay (no candidate imports from the referee worktree) was run from `/tmp/sable-proof-swarm8/replay-wren` with Python 3.14.10. `PurePyReferenceAdapter` and `FlintAdapter` ring multiplication/inverse agree at `p=19`, `p=2^61-1`, and `p=2^127-1` (all checks passed). However, the public helper `recovering_k_from_frames(p=19,a=3,...)` raises:
+Clean `git archive` replay (no candidate imports from the referee worktree) was run from `/tmp/sable-proof-swarm8/replay-wren` with Python 3.14.10 (scratch path; not a committed artifact). `PurePyReferenceAdapter` and `FlintAdapter` ring multiplication/inverse agree at `p=19`, `p=2^61-1`, and `p=2^127-1` (all checks passed). However, the public helper `recovering_k_from_frames(p=19,a=3,...)` raises:
 
 ```
 TypeError: can't multiply sequence by non-int of type 'tuple'
