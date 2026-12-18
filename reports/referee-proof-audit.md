@@ -68,7 +68,7 @@ These are direct checks of the finite residue columns, not a proof of the modula
 ### Section 10.3 (finite étale algebra over F_p and simple zeros)
 
 - The draft identifies `E[3]` via `3x^4+6A_E x^2+12B_E x-A_E^2=0` and claims finite étaleness for `p>5` and smooth curve, then uses multiplication-kernel/image complementary ideals to avoid root choices. This matches standard finite étale algebra theory, but the exact polynomial's roots include `x` coordinates of nonzero 3-torsion plus multiplicities at `O`; the proof that the displayed quartic is squarefree/separable and captures the origin/affine chart is not independently machine-checked in this run.
-- The simple-zero criterion and `a_i = r z_i^2/(z·z)` ratios are algebraically plausible (`B_j·B_j=r`, `r != p`), but the claim of exactly 32 simple zeros and constant ratios across geometric factors requires Track 2's end-to-end probe and a deterministic étale-algebra implementation. Status: **Blocked pending Track 2**, not refuted.
+- The simple-zero criterion and `a_i = r z_i^2/(z·z)` ratios are algebraically plausible (`B_j·B_j=r`, `r != p`), but the claim of exactly 32 simple zeros and constant ratios across geometric factors requires Track 2's end-to-end probe and a deterministic étale-algebra implementation. Status: **Blocked pending Track 2**, not refuted. A SymPy 1.14.0 check of the displayed division polynomial `3x^4+6A x^2+12B x-A^2` gives discriminant `-6912(4A^3+27B^2)^2`, so it is squarefree whenever the curve discriminant `-16(4A^3+27B^2)` is nonzero, including `p>5`; this verifies separability of the displayed quartic, not all étale-algebra implementation semantics.
 
 ## Peer candidate replays observed during audit
 
