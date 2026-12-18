@@ -1,0 +1,254 @@
+{
+  "candidate": {
+    "exact_output_match": true,
+    "lines": [
+      "p=19 r=13 dimension=3 levels through D=4 coefficient vectors=324 vanishing unmarked minima=0",
+      "p=31 r=37 dimension=2 levels through D=4 coefficient vectors=97 vanishing unmarked minima=0",
+      "p=37 r=31 dimension=3 levels through D=4 coefficient vectors=219 vanishing unmarked minima=1",
+      "p=19 modulus=3 residue classes=9 rank=3 sign pairs=841",
+      "p=31 modulus=4 residue classes=16 rank=6 sign pairs=2809",
+      "p=37 modulus=5 residue classes=25 rank=6 sign pairs=5929"
+    ],
+    "peak_rss_kib": 51324,
+    "ring_sha256": "0b27eddef100f41b917d2bbcbe843081feb3da0062c23f9e875ba4eaf9d95076",
+    "source_commit": "8ead4ec",
+    "source_sha256": "707c1ab1d4f3fc8c3f6dabd37f427f6d4e53ed0a3528c9ca178e8165f1d6dd92",
+    "wall_seconds": 6.444009500002721
+  },
+  "candidate_scalar_operation_counts_measured_by_FpVal_wrapper": {
+    "19": {
+      "add": 15241011,
+      "inv": 62,
+      "mod": 2213860,
+      "mul": 16627990,
+      "pow": 101,
+      "sub": 113546
+    },
+    "31": {
+      "add": 9193219,
+      "inv": 122,
+      "mod": 956281,
+      "mul": 9380886,
+      "pow": 293,
+      "sub": 26588
+    },
+    "37": {
+      "add": 36884137,
+      "inv": 116,
+      "mod": 1962446,
+      "mul": 37749728,
+      "pow": 247,
+      "sub": 61754
+    },
+    "note": "Python scalar wrapper counts for candidate FormalDoubler; upstream is NumPy vectorized, so these are NOT directly homogeneous with upstream loop counters."
+  },
+  "identical_instances": {
+    "checks": [
+      [
+        19,
+        0,
+        2,
+        [
+          4,
+          3
+        ],
+        13,
+        [
+          1,
+          1,
+          2
+        ],
+        2,
+        [
+          4,
+          1,
+          -2
+        ],
+        20
+      ],
+      [
+        31,
+        3,
+        11,
+        [
+          2,
+          5
+        ],
+        37,
+        [
+          1,
+          2
+        ],
+        7,
+        [
+          3,
+          -1
+        ],
+        28
+      ],
+      [
+        37,
+        5,
+        11,
+        [
+          0,
+          14
+        ],
+        31,
+        [
+          2,
+          1,
+          3
+        ],
+        3,
+        [
+          4,
+          0,
+          2
+        ],
+        18
+      ]
+    ],
+    "residues": [
+      [
+        3,
+        19,
+        14
+      ],
+      [
+        4,
+        31,
+        26
+      ],
+      [
+        5,
+        37,
+        38
+      ]
+    ]
+  },
+  "operation_model": "Wall seconds and process RSS measured with OMP/OPENBLAS=1; upstream is NumPy int64 vectorized, candidate pure-Python arbitrary precision. The six-line output is exact-equal; runtime ratio is environment-correlated and is not a primitive-bit ratio or asymptotic claim.",
+  "output_lines_sha256": "32706ed27f62185503ba26bf62b2a8ddeca845763aa30e664b0bca373afc4f2a",
+  "peak_rss_ratio_upstream_over_candidate": 1.0,
+  "same_output_lines": true,
+  "same_task": true,
+  "status": "Verified for six-line same-task output equality and runtime ratio; Supported, not verified for primitive-cost-normalized ratio.",
+  "task": "A: six-line formal-doubling/verification parity (Sections 2-4)",
+  "task_B_ecdlp_comparison": {
+    "bridge": "check_formal.py validates formal tables on E[3] frames; it does not receive Q or recover t. Candidate 9a6d318/93d31dd solves ECDLP recovery; no same-task upstream ratio exists without a new upstream implementation.",
+    "candidate_only_ratios_not_upstream": {
+      "add_ratio_93d31dd": 1.0071249003617635,
+      "baseline_mul": 312981,
+      "compressed_mul": 116071,
+      "mul_ratio_93d31dd": 2.696461648473779
+    },
+    "upstream_has_ecdlp_solver": false
+  },
+  "unmeasured_terms": [
+    "machine bit cost per primitive",
+    "exact per-table byte allocation (RSS only)",
+    "NumPy vs Python dispatch",
+    "candidate FormalDoubler source lives at commit 8ead4ec; Fp operations not individually normalized",
+    "upstream and candidate primitive counters are reported separately, not as one unverified ratio"
+  ],
+  "upstream": {
+    "exact_output_match": true,
+    "lines": [
+      "p=19 r=13 dimension=3 levels through D=4 coefficient vectors=324 vanishing unmarked minima=0",
+      "p=31 r=37 dimension=2 levels through D=4 coefficient vectors=97 vanishing unmarked minima=0",
+      "p=37 r=31 dimension=3 levels through D=4 coefficient vectors=219 vanishing unmarked minima=1",
+      "p=19 modulus=3 residue classes=9 rank=3 sign pairs=841",
+      "p=31 modulus=4 residue classes=16 rank=6 sign pairs=2809",
+      "p=37 modulus=5 residue classes=25 rank=6 sign pairs=5929"
+    ],
+    "peak_rss_kib": 51324,
+    "per_curve_source_counts": {
+      "19": {
+        "source_loop_counts": {
+          "D1_build_termwise": 2674,
+          "D1_mask_pairs": 64,
+          "D1_nonzero_mask": 8,
+          "D1_seen": 198,
+          "D2_build_termwise": 650,
+          "D2_mask_pairs": 64,
+          "D2_nonzero_mask": 8,
+          "D2_seen": 82,
+          "D4_build_termwise": 223,
+          "D4_mask_pairs": 64,
+          "D4_nonzero_mask": 8,
+          "D4_seen": 44,
+          "build_termwise": 3547,
+          "direct_candidates": 1019,
+          "direct_included": 639,
+          "phase_pow": 639,
+          "raw_eval": 639,
+          "reduce_outer_products": 1056,
+          "reduce_value": 264,
+          "sqrt_X_pairs": 28162,
+          "sqrt_leading_pairs": 1284,
+          "sqrt_orders": 280
+        },
+        "wall_seconds": 0.21111550001660362
+      },
+      "31": {
+        "source_loop_counts": {
+          "D1_build_termwise": 492,
+          "D1_mask_pairs": 16,
+          "D1_nonzero_mask": 4,
+          "D1_seen": 56,
+          "D2_build_termwise": 120,
+          "D2_mask_pairs": 16,
+          "D2_nonzero_mask": 4,
+          "D2_seen": 27,
+          "D4_build_termwise": 39,
+          "D4_mask_pairs": 16,
+          "D4_nonzero_mask": 4,
+          "D4_seen": 14,
+          "build_termwise": 651,
+          "direct_candidates": 175,
+          "direct_included": 147,
+          "phase_pow": 147,
+          "raw_eval": 147,
+          "reduce_outer_products": 292,
+          "reduce_value": 73,
+          "sqrt_X_pairs": 10052,
+          "sqrt_leading_pairs": 282,
+          "sqrt_orders": 196
+        },
+        "wall_seconds": 0.060319700016407296
+      },
+      "37": {
+        "source_loop_counts": {
+          "D1_build_termwise": 1097,
+          "D1_mask_pairs": 64,
+          "D1_nonzero_mask": 8,
+          "D1_seen": 124,
+          "D2_build_termwise": 461,
+          "D2_mask_pairs": 64,
+          "D2_nonzero_mask": 8,
+          "D2_seen": 60,
+          "D4_build_termwise": 161,
+          "D4_mask_pairs": 64,
+          "D4_nonzero_mask": 8,
+          "D4_seen": 35,
+          "build_termwise": 1719,
+          "direct_candidates": 637,
+          "direct_included": 405,
+          "phase_pow": 405,
+          "raw_eval": 405,
+          "reduce_outer_products": 636,
+          "reduce_value": 159,
+          "sqrt_X_pairs": 12126,
+          "sqrt_leading_pairs": 782,
+          "sqrt_orders": 248
+        },
+        "wall_seconds": 0.11307990000932477
+      }
+    },
+    "source_sha256": "39043baa746db8a3e0921603735b1e6fe252eb78a9cf14ccff4b992d1ebf1cd7",
+    "upstream_commit": "0b7fffa1c49b961a9c1b328b8a5c92d3425865b440ce9e628eafc12ed1e8726b",
+    "wall_seconds": 0.4867214999976568
+  },
+  "wall_ratio_candidate_over_upstream": 13.239623686304682,
+  "wall_ratio_upstream_over_candidate": 0.07553084768069496
+}
