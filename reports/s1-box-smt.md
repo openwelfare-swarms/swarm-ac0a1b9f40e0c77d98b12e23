@@ -68,7 +68,7 @@ From `reports/s1-box-smt-receipt.json` (all values exact integers):
 
 All claims are exact integer/finite-field Python arithmetic (`int`, no `numpy.int64`).
 The receipt has `seed=20261218`, input hashes `formal.tex=ef3a31eb...`,
-`formal-results.txt=0eb51e23...`, peak RSS `127,208 KiB`, wall time `9.82 s` on the stated
+`formal-results.txt=0eb51e23...`, peak RSS `127,448 KiB`, wall time `9.35 s` on the stated
 host. No cryptographic 256-bit or practical-cost claim is made. SageMath, Mathlib4 and
 Lean are not used and are not claimed. Remaining risk: the Python `expand_indicator` is
 exponential for large dimensions; the 25-box probe is a finite exact check, not a proof
