@@ -58,7 +58,7 @@ With `a=81`, `b_D=binom(D+80,80)` and `b_{2D}=binom(2D+80,80)`:
 - greedy top-`Y` Laurent elimination: `b_D b_{2D}^2 = O(D^240)` multiplications.
 
 Exact small-`D` values are in `reports/s2-asymptotic-ledger.json`
-(e.g. `D=1: b_D=81, b_2D=3321, b_2D^2=11,029,041, K_D entries=72,384,563,361`;
+(e.g. `D=1: b_D=81, b_2D=3321, b_2D^2=11,029,041, K_D entries=72,361,538,001`;
 `D=4: b_D=1,929,501, b_2D=64,276,915,527`). These are concrete counts,
 not the draft's hidden `O_a(1)` exponent.
 
