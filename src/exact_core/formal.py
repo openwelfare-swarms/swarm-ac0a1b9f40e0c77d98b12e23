@@ -373,10 +373,52 @@ def elliptic_frames(p: int, a: int, b: int, P: tuple[int, int], r: int):
             s = (p - 1) // r
             roots = []
             if gcd(r, s) == 1:
-                roots.append(pow(z, inv_mod(r, s), p))
+                base = pow(z, inv_mod(r, s), p)
+                # All r-th roots differ by an r-th root of unity.  Find a
+                # generator of that small subgroup without scanning F_p^*.
+                zeta = None
+                for g in range(2, min(p, 200)):
+                    cand_zeta = pow(g, s, p)
+                    if cand_zeta != 1:
+                        zeta = cand_zeta
+                        break
+                if zeta is not None:
+                    cur = 1
+                    for _ in range(r):
+                        roots.append(base * cur % p)
+                        cur = cur * zeta % p
             else:
-                # Small-prime fallback: scan F_p^* (only used for tiny p).
-                roots = [t for t in range(1, p) if pow(t, r, p) == z]
+                # r^2 | p-1: obtain one root and adjust by the small
+                # r^2-root-of-unity subgroup (r is 7 or 11 here).
+                # Use exponent inverse modulo M=(p-1)/r^2 and brute the
+                # at-most-r^2 adjustment; this keeps the cost O(r^2 log p).
+                M = (p - 1) // (r * r)
+                e = inv_mod(r, M) if M > 1 and gcd(r, M) == 1 else None
+                if e is not None:
+                    u = pow(z, e, p)
+                    # find zeta generator of order r^2 subgroup
+                    zeta = None
+                    for g in range(2, min(p, 500)):
+                        cg = pow(g, M, p)
+                        if pow(cg, r * r, p) == 1 and cg != 1:
+                            zeta = cg
+                            break
+                    if zeta is not None:
+                        # u^r = z * (z^M)^k; multiply u by an r^2-root
+                        # of unity alpha with alpha^r cancelling the factor.
+                        target = inv_mod(pow(z, M, p), p)
+                        # Solve alpha^r = target^k by brute over r^2 roots.
+                        # Actually u^r / z = (z^M)^k; we need alpha^r = (u^r/z)^-1.
+                        ratio = pow(u, r, p) * inv_mod(z, p) % p
+                        alpha_cur = 1
+                        roots = []
+                        for _ in range(r * r):
+                            if pow(alpha_cur, r, p) * ratio % p == 1:
+                                roots.append(u * alpha_cur % p)
+                            alpha_cur = alpha_cur * zeta % p
+                else:
+                    # rare fallback for tiny p
+                    roots = [t for t in range(1, p) if pow(t, r, p) == z]
         for cand in roots:
             if all((psi(i + r) * pow(cand, (i + r) ** 2, p)
                     - psi(i) * pow(cand, i * i, p)) % p == 0 for i in range(1, r)):
@@ -461,6 +503,9 @@ class FormalDoubler:
         self.frame_oracle = frame_oracle  # (j, h, D) -> (vals, ders)
         self.K = K
         self.phase = phase
+        # Optional diagnostic seam: 0 means exact mu, 1 perturbs the
+        # dual-number correction mu = 1 - eps*d/r (Section 9.1).
+        self.mu_corruption = 0
         self.y_mark = y_mark
         self.ring = ring or PurePyReferenceAdapter(self.p)
         self.inv2r = inv_mod(2, self.r)
@@ -475,6 +520,9 @@ class FormalDoubler:
     def mu(self, mask):
         return sum(v * w for v, w in zip(mask, self.W))
 
+    def mu_dual(self, d: int):
+        return section91_mu_dual(d, self.r, self.p, corrupt=self.mu_corruption)
+
     def raw(self, u, D):
         p = self.p
         j = sum(x * y for x, y in zip(self.n, u)) * self.inv2r % self.r
@@ -486,7 +534,9 @@ class FormalDoubler:
         if self.phase is None:
             return 1
         if D == 1:
-            return 1
+            # Only the integral mask is evaluated at D=1; then u=2x is even
+            # and G(2x)^{1/4}=G(x), an integer exponent.
+            return self.phase.pow_quadratic([v // 2 for v in u], 1)
         if D == 2:
             return self.phase.D2_term(u, mask)
         if D % 4 == 0:
@@ -587,7 +637,10 @@ class FormalDoubler:
 
     def _build(self, D, limit):
         p = self.p
-        masks = self.masks()
+        # check_formal.py always evaluates every parity mask at every build
+        # level (including D=1), and only the mask-0 result is the requested
+        # integral sum.  Counter parity masks are needed for valid recursion.
+        masks = self.masks() if (self.phase is None or D > 1) else [tuple(0 for _ in range(self.m))]
         if limit < 4:
             return {mask: self.direct(mask, D, 0) for mask in masks}
         high = self._build(2 * D, limit // 2)
@@ -596,7 +649,7 @@ class FormalDoubler:
         bD = len(labels(self.a, D))
         for mask in masks:
             square = {}
-            for c in masks:
+            for c in self.masks():
                 a_mask = tuple(s ^ t for s, t in zip(c, mask))
                 sh = 2 * (self.mu(c) + self.mu(a_mask) - self.mu(mask))
                 if sh > limit:
