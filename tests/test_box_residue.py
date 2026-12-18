@@ -83,13 +83,11 @@ def test_half_lattice_support():
     masks = [(0, 0), (1, 0), (1, 1)]
     count, ok = check_half_lattice_support(weights, M, 2, H, masks)
     assert count > 0 and ok
-    # Negative mutation: tightening the first coordinate bound below the
-    # actual half-lattice width must fail on this instance.
-    bad_M = list(M)
-    bad_M[0] = 1
-    bad_weights = tuple((max(M) // x) ** 2 for x in bad_M)
-    # The first coordinate weight is 4 and the cutoff allows u_0=2, whose
-    # squared magnitude is 4 > 5*m*d*1^2 = 20? It remains within 20; check
-    # the actual emitted point and force a stricter synthetic bound.
-    assert any(abs(u[0]) > 1 for _, u, _ in half_lattice_points(weights, H, masks))
+    # Real negative mutation: force a strictly smaller support constant
+    # (bound_factor_sq=10) and require check_half_lattice_support itself to
+    # report the boundary violation on the same enumerator output.
+    bad_ok = check_half_lattice_support(
+        weights, M, 2, H, masks, bound_factor_sq=10
+    )[1]
+    assert not bad_ok
 

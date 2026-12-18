@@ -13,6 +13,10 @@ from math import isqrt
 from typing import Iterable, Sequence
 
 
+def _ceil_div(a: int, b: int) -> int:
+    return -((-a) // b)
+
+
 def ceil_cuberoot(n: int) -> int:
     """Smallest integer b with b**3 >= n (n >= 0)."""
     if n <= 0:
@@ -187,19 +191,38 @@ def _points_in_ball(d: int, rad2: int) -> Iterable[tuple[int, ...]]:
 
 
 def _w_candidates(y: tuple[int, ...], b: int, H: int) -> Iterable[tuple[tuple[int, ...], int]]:
-    S = isqrt(H)
-    ranges = []
-    for yi in y:
-        lo = (yi - S + b - 1) // b
-        hi = (yi + S) // b
-        ranges.append(range(lo, hi + 1))
-    for w in product(*ranges):
-        R = sum((yi - b * wi) ** 2 for yi, wi in zip(y, w))
-        if R <= H:
-            yield w, R
+    """Enumerate exactly {w : sum_i (y_i - b w_i)^2 <= H}.
+
+    This is the inner loop of Section 4.  Recursive branch-and-bound uses the
+    remaining squared-length budget instead of materializing the full product
+    box (which is 20--100x larger for the 4D test boxes).
+    """
+    d = len(y)
+    cur = [0] * d
+
+    def rec(i: int, acc: int):
+        if i == d:
+            yield tuple(cur), acc
+            return
+        rem = H - acc
+        radius = isqrt(rem)
+        yi = y[i]
+        lo = _ceil_div(yi - radius, b)
+        hi = (yi + radius) // b
+        for wi in range(lo, hi + 1):
+            cost = (yi - b * wi) ** 2
+            if cost <= rem:
+                cur[i] = wi
+                yield from rec(i + 1, acc + cost)
+
+    yield from rec(0, 0)
 
 
-def _subset_bits(m: int) -> list[tuple[int, ...]]:
+from functools import lru_cache
+
+
+@lru_cache(maxsize=None)
+def _subset_bits(m: int) -> tuple[tuple[int, ...], ...]:
     return [tuple((mask >> i) & 1 for i in range(m)) for mask in range(1 << m)]
 
 
@@ -365,13 +388,14 @@ def check_half_lattice_support(
     d: int,
     H: int,
     masks: Sequence[tuple[int, ...]] | None = None,
+    bound_factor_sq: int | None = None,
 ) -> tuple[int, bool]:
     """Check |u_i| <= floor(sqrt(5*m*d))*M_i for every enumerated point."""
     m = len(weights)
     if masks is None:
         masks = list(product((0, 1), repeat=m))
-    bound_factor_sq = 5 * m * d
-    bound_factor = isqrt(bound_factor_sq)
+    if bound_factor_sq is None:
+        bound_factor_sq = 5 * m * d
     count = 0
     ok = True
     for _, u, _ in half_lattice_points(weights, H, masks):

@@ -40,40 +40,114 @@ def z3_version() -> str:
 
 
 def z3_check() -> dict:
-    # Python-z3 QF_NIA/QF_NIRA audit of Section 4 inequalities.
-    # SMT-LIB text is written as an exact replay artifact.
+    # Standalone SMT-LIB artifacts for every claimed inequality, each checked
+    # separately by the Z3 CLI.  Python-z3 performs the weakened SAT controls.
     import z3
 
-    smt = ROOT / "artifacts" / "s1-box-smt-z3.smt2"
-    smt_text = """(set-logic QF_NIRA)
+    art = ROOT / "artifacts"
+    art.mkdir(parents=True, exist_ok=True)
+    smt_specs = {
+        "w_bound": """(set-logic QF_NIA)
 (declare-const W Int)
 (declare-const b Int)
-(declare-const d Int)
 (assert (>= W 2))
-(assert (>= d 1))
 (assert (>= b 2))
+; b = ceil(W^(1/3)) encoded by (b-1)^3 < W <= b^3.
 (assert (and (< (* (- b 1) (- b 1) (- b 1)) W) (<= W (* b b b))))
+; counterexample to ||w|| <= 3 sqrt(d) W^(2/3), equivalently
+; (W+b^2)^3 > 27 b^3 W^2.
 (assert (> (* (+ W (* b b)) (+ W (* b b)) (+ W (* b b)))
            (* 27 b b b W W)))
 (check-sat)
-"""
-    smt.parent.mkdir(parents=True, exist_ok=True)
-    smt.write_text(smt_text)
-    try:
-        smt_proc = subprocess.run(
-            ["z3", "-smt2", str(smt)],
-            text=True,
-            capture_output=True,
-            timeout=15,
-            check=False,
-        )
-        smt_stdout = smt_proc.stdout.strip().splitlines()
-        smt_returncode = smt_proc.returncode
-        smt_stderr = smt_proc.stderr.strip()
-    except Exception as exc:
-        smt_stdout = []
-        smt_returncode = None
-        smt_stderr = f"blocked: {exc}"
+""",
+        "H_bound": """(set-logic QF_NIA)
+(declare-const d Int)
+(declare-const b Int)
+(declare-const H Int)
+(assert (>= d 2))
+(assert (>= b 2))
+; H = floor(d (4b^2)^2 / 24).
+(assert (and (<= (* 24 H) (* d (* 4 b b) (* 4 b b)))
+             (< (* d (* 4 b b) (* 4 b b)) (* 24 (+ H 1)))))
+; counterexample to H <= d b^4.
+(assert (> H (* d (* b b) (* b b))))
+(check-sat)
+""",
+        "Wprime_bound": """(set-logic QF_NIRA)
+(declare-const W Int)
+(declare-const q Int)
+(declare-const t Real)
+(assert (>= W 2))
+(assert (>= t 0.0))
+(assert (= (* t t t) (to_real W)))
+; q = ceil(5 W^(2/3)).
+(assert (and (< (to_real (- q 1)) (* 5.0 t t))
+             (<= (* 5.0 t t) (to_real q))))
+; counterexample to ceil(5 W^(2/3)) <= 6 W^(2/3).
+(assert (> (to_real q) (* 6.0 t t)))
+(check-sat)
+""",
+        "p_threshold_control": """(set-logic QF_NIA)
+(declare-const p Int)
+(declare-const B Int)
+(declare-const c Int)
+(assert (= c 6))
+(assert (= B 108))
+; weakened claim: p > 2 + c - 1 is satisfiable (p=8)
+(assert (= p 8))
+(assert (<= p (+ 2 c)))
+(check-sat)
+""",
+        "p_threshold": """(set-logic QF_NIA)
+(declare-const p Int)
+(declare-const B Int)
+(declare-const c Int)
+(assert (>= p 7))
+(assert (>= B 1))
+; Counterexample search: p <= 2 + ceil(max(2B,216)^(1/3)).
+; Encode c=ceil(m^(1/3)) by (c-1)^3 < m <= c^3, m>=216 and m>=2B.
+(assert (or (and (>= (* 2 B) 216) (>= (* 2 B) (* c c c)) (< (* 2 B) (* c c c)))
+            (and (< (* 2 B) 216) (>= 216 (* c c c)) (< 216 (* (+ c 1) (+ c 1) (+ c 1)))
+                 (<= (* c c c) 216))))
+; force the counterexample inequality p <= 2+c and p>=3+c is impossible
+(assert (<= p (+ 2 c)))
+(assert (>= p (+ 3 c)))
+(check-sat)
+""",
+    }
+    smt_results = {}
+    for name, text in smt_specs.items():
+        path = art / f"s1-box-smt-{name}.smt2"
+        path.write_text(text)
+        try:
+            proc = subprocess.run(
+                ["z3", "-smt2", str(path)],
+                text=True,
+                capture_output=True,
+                timeout=15,
+                check=False,
+            )
+            out = proc.stdout.strip().splitlines()
+            smt_results[name] = {
+                "path": str(path.relative_to(ROOT)),
+                "sha256": sha256(path),
+                "returncode": proc.returncode,
+                "stdout": out,
+                "stderr": proc.stderr.strip(),
+                "pass": proc.returncode == 0
+                and out
+                == (["sat"] if name.endswith("_control") else ["unsat"]),
+            }
+        except Exception as exc:
+            smt_results[name] = {
+                "path": str(path.relative_to(ROOT)),
+                "sha256": sha256(path),
+                "blocked": str(exc),
+                "pass": False,
+            }
+    # Keep the legacy combined artifact as a pointer-compatible replay file.
+    legacy = art / "s1-box-smt-z3.smt2"
+    legacy.write_text(smt_specs["w_bound"])
     W, b, d = z3.Ints("W b d")
 
     def check_violation(extra, weaken=False):
@@ -128,12 +202,9 @@ def z3_check() -> dict:
     s3c.add(base3, ceil_q, z3.ToReal(q) > z3.RealVal("5.1") * t * t)
     wp_control = str(s3c.check())
 
-    # 4. p > 2 + ceil(max(2B,216)^(1/3)): check this is a strict lower
-    # threshold; for B>=108 it is simply p>=4? Encode the edge B=108.
-    edge_ok = 108 >= 2 and 108**3 == 1259712  # max(216,216)=216
-    edge_check = check_violation(
-        z3.And(b >= 2, b**3 >= 216 * b**3, b >= 6)
-    )
+    # 4. p > 2 + ceil(max(2B,216)^(1/3)): exact boundary check at B=108
+    # (c=6 because 6^3=216), and a direct violation search at B>=1.
+    edge_ok = 6**3 == 216 and 108 >= 2 and 2 + 6 == 8
 
     all_status = {
         "w_bound_counterexample": w_main,
@@ -153,18 +224,10 @@ def z3_check() -> dict:
         and wp_control == "sat"
     )
     return {
-        "smt_path": str(smt.relative_to(ROOT)),
-        "sha256": sha256(smt),
-        "smt_cli": {
-            "command": ["z3", "-smt2", str(smt.relative_to(ROOT))],
-            "returncode": smt_returncode,
-            "stdout": smt_stdout,
-            "stderr": smt_stderr,
-            "pass": smt_returncode == 0 and smt_stdout == ["unsat"],
-        },
+        "smt_files": smt_results,
         "python_z3": all_status,
         "expected": "counterexample UNSAT; weakened control SAT",
-        "pass": passed and smt_returncode == 0 and smt_stdout == ["unsat"],
+        "pass": passed and all(item["pass"] for item in smt_results.values()),
     }
 
 

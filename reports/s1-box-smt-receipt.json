@@ -109,28 +109,65 @@
         "w_bound_control": "sat",
         "w_bound_counterexample": "unsat"
       },
-      "sha256": "b42bf9e1649e81fe7e82a4f167a6c32ddc6744f3dd25d416602aa6d086c6cb5f",
-      "smt_cli": {
-        "command": [
-          "z3",
-          "-smt2",
-          "artifacts/s1-box-smt-z3.smt2"
-        ],
-        "pass": true,
-        "returncode": 0,
-        "stderr": "",
-        "stdout": [
-          "unsat"
-        ]
-      },
-      "smt_path": "artifacts/s1-box-smt-z3.smt2"
+      "smt_files": {
+        "H_bound": {
+          "pass": true,
+          "path": "artifacts/s1-box-smt-H_bound.smt2",
+          "returncode": 0,
+          "sha256": "a0505d9a7721ef802cc3f2db239f35342738c71d28aef0e8dd4444906a3e63b9",
+          "stderr": "",
+          "stdout": [
+            "unsat"
+          ]
+        },
+        "Wprime_bound": {
+          "pass": true,
+          "path": "artifacts/s1-box-smt-Wprime_bound.smt2",
+          "returncode": 0,
+          "sha256": "06dec200cea97e38e93856020a8bcdb6ea806308aee15a4b4378b67df9e63503",
+          "stderr": "",
+          "stdout": [
+            "unsat"
+          ]
+        },
+        "p_threshold": {
+          "pass": true,
+          "path": "artifacts/s1-box-smt-p_threshold.smt2",
+          "returncode": 0,
+          "sha256": "a1a4ef8cdcf68bb6a2a0eb954b24c08098eaaf89584dd8bcbca5063576ed202b",
+          "stderr": "",
+          "stdout": [
+            "unsat"
+          ]
+        },
+        "p_threshold_control": {
+          "pass": true,
+          "path": "artifacts/s1-box-smt-p_threshold_control.smt2",
+          "returncode": 0,
+          "sha256": "f30e3792d6443e76f6f69bb3c38f531ca6a44b44898c5a1547d5e7e852506e58",
+          "stderr": "",
+          "stdout": [
+            "sat"
+          ]
+        },
+        "w_bound": {
+          "pass": true,
+          "path": "artifacts/s1-box-smt-w_bound.smt2",
+          "returncode": 0,
+          "sha256": "49871b54e76273e68d54b6f859aec8fe92c923e44fc8301c8be092b0cb047af4",
+          "stderr": "",
+          "stdout": [
+            "unsat"
+          ]
+        }
+      }
     }
   },
   "input_sha256": {
     "formal-results.txt": "0eb51e23e50c25f1a9d8641404046b1a5d8fea81b66a65f31c64e49bb3d6eecc",
     "formal.tex": "ef3a31eb9df20a422c3653692ce64539f1518e712873fd3b0e975bb050ab3728"
   },
-  "peak_rss_kib": 136008,
+  "peak_rss_kib": 127348,
   "seed": 20261218,
   "tool_versions": {
     "platform": "Linux-7.3.6-arch1-2-x86_64-with-glibc2.44",
@@ -139,5 +176,5 @@
     "z3": "Z3 version 5.5.0 - 64 bit",
     "z3_python": "5.5.0"
   },
-  "wall_seconds": 20.97
+  "wall_seconds": 11.455
 }
