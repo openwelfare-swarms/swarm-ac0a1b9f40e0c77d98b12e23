@@ -1,0 +1,40 @@
+{
+  "D_equal": true,
+  "dD_equal": true,
+  "instance": {
+    "A": 0,
+    "B": 2,
+    "P": [
+      4,
+      3
+    ],
+    "Q": [
+      8,
+      1
+    ],
+    "p": 19,
+    "r": 13,
+    "t": 7
+  },
+  "labels_digest": "b1dc56ea2ae511c320495b0507bde0e771ee8dff732e3f2e738834542a9487f4",
+  "negmu_D_equal": true,
+  "negmu_dD_equal": true,
+  "operation_counts_per_hj_pair": {
+    "naive_adds": 405,
+    "naive_factor_muls": 1620,
+    "optimized_adds": 405,
+    "optimized_pair_prefix_muls": 459,
+    "speedup_DL_muls": 3.5294117647058822
+  },
+  "ratio_groups": 4,
+  "scope": "exact equality on p=19/r=13, fixed t=7, 81 labels \u00d7 4 first variations; no asymptotic or 100x claim",
+  "seed": 20261218,
+  "simple": 32,
+  "total_projected_wrapper_muls": {
+    "baseline": 291670,
+    "optimized": 95461,
+    "speedup": 3.055383874042803
+  },
+  "wall_seconds": 0.2756783000077121,
+  "zeros": 65
+}
