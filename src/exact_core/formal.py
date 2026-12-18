@@ -465,6 +465,9 @@ class FormalDoubler:
         self.ring = ring or PurePyReferenceAdapter(self.p)
         self.inv2r = inv_mod(2, self.r)
         self.inv2p = inv_mod(2, self.p)
+        self.seen_vectors = 0
+        self.vanishing_unmarked_minima = 0
+        self.max_degree_built = 0
 
     def masks(self):
         return list(product((0, 1), repeat=self.m))
@@ -584,7 +587,7 @@ class FormalDoubler:
 
     def _build(self, D, limit):
         p = self.p
-        masks = self.masks() if D > 1 else [tuple(0 for _ in range(self.m))]
+        masks = self.masks()
         if limit < 4:
             return {mask: self.direct(mask, D, 0) for mask in masks}
         high = self._build(2 * D, limit // 2)
@@ -593,11 +596,8 @@ class FormalDoubler:
         bD = len(labels(self.a, D))
         for mask in masks:
             square = {}
-            for c in masks if D > 1 else list(product((0, 1), repeat=self.m)):
-                # At D=1, parent mask is 0 and child masks c and a are equal.
+            for c in masks:
                 a_mask = tuple(s ^ t for s, t in zip(c, mask))
-                if D == 1 and c != a_mask:
-                    continue
                 sh = 2 * (self.mu(c) + self.mu(a_mask) - self.mu(mask))
                 if sh > limit:
                     continue
@@ -647,37 +647,41 @@ class FormalDoubler:
                         raise ExactRingError(
                             f"coefficient mismatch at p={p}, D={D}, mask={mask}, key={k}")
             out[mask] = tab
+            self.seen_vectors += len(tab)
+            v0 = [0] * len(labels(self.a, D))
+            for (ti, tj), V in tab.items():
+                if ti == 0:
+                    for idx0, x in enumerate(V[0]):
+                        v0[idx0] = (v0[idx0] + x) % p
+            self.vanishing_unmarked_minima += int(not any(v0))
+        self.max_degree_built = max(self.max_degree_built, D)
         return out
 
     def run(self, cutoff: int = 4):
         return self.build(1, cutoff)
 
 
-def recovering_k_from_frames(p: int, a: int, K: PolynomialLift, frames):
-    """Utility: recover K from frame orbit (check_formal.get_tensor)."""
+def recovering_k_from_frames(p: int, frames):
+    """Recover the bidegree-(2,2) tensor K from a frame orbit.
+
+    Accepts (C, dC) where every C[j] has `a` coordinates.  G rows returned
+    from ExactRing.inner_inverse are single-component tuples; convert at the
+    seam so this routine works identically with PurePy and FLINT adapters.
+    """
     C, dC = frames
+    a = len(C[0])
     r = len(C)
     zero = [0] * a
     S = [monomials(x, zero, 2, p)[0] for x in C]
     ring = PurePyReferenceAdapter(p)
     G, rank = ring.inner_inverse(S)
-    if rank != len(labels(a, 2)):
-        raise ExactRingError("frame evaluation matrix rank < b_2")
-    idx = list(range(r))
-    aa = [C[(i + j) % r] for i in idx for j in idx]
-    bb = [C[(i - j) % r] for i in idx for j in idx]
-    # values[i][j] matrix over outputs for each (i,j)
-    values = []
-    for i in range(r):
-        row = []
-        for j in range(r):
-            ax = aa[i * r + j]
-            bx = bb[i * r + j]
-            mat = [[ax[u] * bx[v] % p for v in range(a)] for u in range(a)]
-            row.append(mat)
-        values.append(row)
-    # K = G @ values @ G^T, where G is b2 x r and values is r x r matrices.
     b2 = len(labels(a, 2))
+    if rank != b2:
+        raise ExactRingError("frame evaluation matrix rank < b_2")
+    Gint = [[int(v[0]) % p for v in row] for row in G]
+    values = [[[[C[(i + j) % r][u] * C[(i - j) % r][v] % p
+                  for v in range(a)] for u in range(a)]
+               for j in range(r)] for i in range(r)]
     Kout = [[[[0] * b2 for _ in range(b2)] for _ in range(a)] for _ in range(a)]
     for i in range(a):
         for j in range(a):
@@ -685,13 +689,12 @@ def recovering_k_from_frames(p: int, a: int, K: PolynomialLift, frames):
                 for n in range(b2):
                     s = 0
                     for x in range(r):
-                        gx = G[m][x]
+                        gx = Gint[m][x]
                         if not gx:
                             continue
                         for y in range(r):
-                            gy = G[n][y]
+                            gy = Gint[n][y]
                             if gy:
                                 s += gx * values[x][y][i][j] * gy
                     Kout[i][j][m][n] = s % p
-    # Note: orientation follows check_formal.get_tensor: K[i][j][m][n].
     return Kout
