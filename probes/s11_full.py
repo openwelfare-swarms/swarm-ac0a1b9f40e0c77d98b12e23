@@ -113,7 +113,16 @@ large_curves = {
 for (p, r), (a, b, P) in large_curves.items():
     fd = make_fd(p, a, b, P, r, (1,), (1,), (1,))
     fd.run(4)
-    checks.append((f"large_p_{p.bit_length()-1}_{r}", fd.seen_vectors))
+    checks.append((f"large_p_cutoff4_{p.bit_length()-1}_{r}", fd.seen_vectors))
+    # Widened finite coverage: dim=2, cutoff 8 with and without a non-square
+    # quadratic phase; runs in <0.1 s at both large primes.
+    fd2 = make_fd(p, a, b, P, r, (1, 1), (2, 3), (4, 1))
+    fd2.run(8)
+    checks.append((f"large_p_dim2_cutoff8_{p.bit_length()-1}_{r}", fd2.seen_vectors))
+    phase = QuadraticPhase(p, [[3, 2], [2, 5]])
+    fd3 = make_fd(p, a, b, P, r, (1, 1), (2, 3), (4, 1), phase=phase)
+    fd3.run(8)
+    checks.append((f"large_p_phase_dim2_cutoff8_{p.bit_length()-1}_{r}", fd3.seen_vectors))
 
 # Mandatory negative mutation 1: disabling Y-mark must fail on p=37,r=31.
 neg_y_failed = False
