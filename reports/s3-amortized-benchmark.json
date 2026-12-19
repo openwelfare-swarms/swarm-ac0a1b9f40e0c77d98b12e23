@@ -1,0 +1,464 @@
+{
+  "cold_cli": [
+    {
+      "cmd": [
+        "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+        "/tmp/sable-proof-swarm8/amort-b4c4cf6/prototypes/structure_solver.py",
+        "--p",
+        "19",
+        "--A",
+        "0",
+        "--B",
+        "2",
+        "--P",
+        "4",
+        "3",
+        "--Q",
+        "4",
+        "3",
+        "--r",
+        "13"
+      ],
+      "fixture": "p19_r13",
+      "rc": 0,
+      "sample": 0,
+      "stdout_sha256": "3a9a6ea57199d24ec20c8385677b83de7407c333aecbb3246261f4e7a527d26c",
+      "wall_s": 0.22021629998926073
+    },
+    {
+      "cmd": [
+        "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+        "/tmp/sable-proof-swarm8/amort-b4c4cf6/prototypes/structure_solver.py",
+        "--p",
+        "19",
+        "--A",
+        "0",
+        "--B",
+        "2",
+        "--P",
+        "4",
+        "3",
+        "--Q",
+        "4",
+        "3",
+        "--r",
+        "13"
+      ],
+      "fixture": "p19_r13",
+      "rc": 0,
+      "sample": 1,
+      "stdout_sha256": "852ede7805d2d2549a77d7d43b8ed1ae2be6232d805b43ed5899522f8d863284",
+      "wall_s": 0.23072880000108853
+    },
+    {
+      "cmd": [
+        "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+        "/tmp/sable-proof-swarm8/amort-b4c4cf6/prototypes/structure_solver.py",
+        "--p",
+        "19",
+        "--A",
+        "0",
+        "--B",
+        "2",
+        "--P",
+        "4",
+        "3",
+        "--Q",
+        "4",
+        "3",
+        "--r",
+        "13"
+      ],
+      "fixture": "p19_r13",
+      "rc": 0,
+      "sample": 2,
+      "stdout_sha256": "82be54c797ca2c17a94800baa4ed74dc46ae2c171ff80436f88d1f6dec1cc8d3",
+      "wall_s": 0.17575160000706092
+    },
+    {
+      "cmd": [
+        "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+        "/tmp/sable-proof-swarm8/amort-b4c4cf6/prototypes/structure_solver.py",
+        "--p",
+        "31",
+        "--A",
+        "3",
+        "--B",
+        "11",
+        "--P",
+        "2",
+        "5",
+        "--Q",
+        "2",
+        "5",
+        "--r",
+        "37"
+      ],
+      "fixture": "p31_r37",
+      "rc": 0,
+      "sample": 0,
+      "stdout_sha256": "9617b5cd514341ee4c49afc19a02a94f10649f9479d51af80ece15fbbd7e09d1",
+      "wall_s": 0.32166670000879094
+    },
+    {
+      "cmd": [
+        "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+        "/tmp/sable-proof-swarm8/amort-b4c4cf6/prototypes/structure_solver.py",
+        "--p",
+        "31",
+        "--A",
+        "3",
+        "--B",
+        "11",
+        "--P",
+        "2",
+        "5",
+        "--Q",
+        "2",
+        "5",
+        "--r",
+        "37"
+      ],
+      "fixture": "p31_r37",
+      "rc": 0,
+      "sample": 1,
+      "stdout_sha256": "72396bfb3a386efbabd81017ad10b11dfb3be602a96c371a205527ad6bf8ece5",
+      "wall_s": 0.20393119999789633
+    },
+    {
+      "cmd": [
+        "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+        "/tmp/sable-proof-swarm8/amort-b4c4cf6/prototypes/structure_solver.py",
+        "--p",
+        "31",
+        "--A",
+        "3",
+        "--B",
+        "11",
+        "--P",
+        "2",
+        "5",
+        "--Q",
+        "2",
+        "5",
+        "--r",
+        "37"
+      ],
+      "fixture": "p31_r37",
+      "rc": 0,
+      "sample": 2,
+      "stdout_sha256": "98d865c269e9a9334207f8e5240e5ad28c3a9c76f6147624045224d47bb2d1f8",
+      "wall_s": 0.21013769999262877
+    },
+    {
+      "cmd": [
+        "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+        "/tmp/sable-proof-swarm8/amort-b4c4cf6/prototypes/structure_solver.py",
+        "--p",
+        "37",
+        "--A",
+        "5",
+        "--B",
+        "11",
+        "--P",
+        "0",
+        "14",
+        "--Q",
+        "0",
+        "14",
+        "--r",
+        "31"
+      ],
+      "fixture": "p37_r31",
+      "rc": 0,
+      "sample": 0,
+      "stdout_sha256": "f4255dc4c954f0701d078c7196119ab1d8d931f2a9e208034904177f6b04cf74",
+      "wall_s": 0.2094816000026185
+    },
+    {
+      "cmd": [
+        "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+        "/tmp/sable-proof-swarm8/amort-b4c4cf6/prototypes/structure_solver.py",
+        "--p",
+        "37",
+        "--A",
+        "5",
+        "--B",
+        "11",
+        "--P",
+        "0",
+        "14",
+        "--Q",
+        "0",
+        "14",
+        "--r",
+        "31"
+      ],
+      "fixture": "p37_r31",
+      "rc": 0,
+      "sample": 1,
+      "stdout_sha256": "43cbc378aa561d2a33098f4669d1ebe0fdef401e86dc11ba7a1b24bf12ee971f",
+      "wall_s": 0.19387259997893125
+    },
+    {
+      "cmd": [
+        "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+        "/tmp/sable-proof-swarm8/amort-b4c4cf6/prototypes/structure_solver.py",
+        "--p",
+        "37",
+        "--A",
+        "5",
+        "--B",
+        "11",
+        "--P",
+        "0",
+        "14",
+        "--Q",
+        "0",
+        "14",
+        "--r",
+        "31"
+      ],
+      "fixture": "p37_r31",
+      "rc": 0,
+      "sample": 2,
+      "stdout_sha256": "2bbe58bf392e01c492138280476b2c87c8003cbd23aef3d0dead5b1b874430c3",
+      "wall_s": 0.18812599999364465
+    }
+  ],
+  "cold_cli_mean_s": 0.21710138888576896,
+  "compare_samples_per_rung": 25,
+  "fixtures": [
+    {
+      "comparison": {
+        "baseline_full": {
+          "ok": 25,
+          "same_instances": true,
+          "stats": {
+            "max_s": 0.4914083000039682,
+            "mean_s": 0.43449266799842007,
+            "median_s": 0.4334977999969851,
+            "min_s": 0.3464364999963436,
+            "n": 25,
+            "p50_s": 0.4334977999969851,
+            "p95_s": 0.48576079998747446,
+            "p99_s": 0.4914083000039682
+          },
+          "total": 25
+        },
+        "ladder_full": {
+          "ok": 25,
+          "same_instances": true,
+          "stats": {
+            "max_s": 0.06667130001005717,
+            "mean_s": 0.05695421599899419,
+            "median_s": 0.0578580999863334,
+            "min_s": 0.04896280000684783,
+            "n": 25,
+            "p50_s": 0.0578580999863334,
+            "p95_s": 0.06347940000705421,
+            "p99_s": 0.06667130001005717
+          },
+          "total": 25
+        },
+        "structural_full": {
+          "ok": 25,
+          "same_instances": true,
+          "stats": {
+            "max_s": 0.15028580001671799,
+            "mean_s": 0.06072739200317301,
+            "median_s": 0.055595100013306364,
+            "min_s": 0.0488173000048846,
+            "n": 25,
+            "p50_s": 0.055595100013306364,
+            "p95_s": 0.067052500002319,
+            "p99_s": 0.15028580001671799
+          },
+          "total": 25
+        }
+      },
+      "key_bits_ceil": 4,
+      "log2_r": 3.700439718141092,
+      "log2_sqrt_r": 1.850219859070546,
+      "minimal": {
+        "fails": [],
+        "ok": 10000,
+        "stats": {
+          "max_s": 0.004795599990757182,
+          "mean_s": 0.0009316800902044633,
+          "median_s": 0.0008973000076366588,
+          "min_s": 0.0005702000053133816,
+          "n": 10000,
+          "p50_s": 0.0008972999930847436,
+          "p95_s": 0.00133940001251176,
+          "p99_s": 0.0017293000128120184
+        },
+        "throughput_per_s": 1073.3297947587819,
+        "total": 10000
+      },
+      "name": "p19_r13",
+      "p": 19,
+      "p_bits": 5,
+      "r": 13,
+      "r_bits": 4,
+      "sqrt_r": 3.605551275463989
+    },
+    {
+      "comparison": {
+        "baseline_full": {
+          "ok": 25,
+          "same_instances": true,
+          "stats": {
+            "max_s": 2.1408781000063755,
+            "mean_s": 1.749873620000435,
+            "median_s": 1.7638366000028327,
+            "min_s": 1.3725527999922633,
+            "n": 25,
+            "p50_s": 1.7638366000028327,
+            "p95_s": 1.9988873999973293,
+            "p99_s": 2.1408781000063755
+          },
+          "total": 25
+        },
+        "ladder_full": {
+          "ok": 25,
+          "same_instances": true,
+          "stats": {
+            "max_s": 0.16933330000028946,
+            "mean_s": 0.13069709999603218,
+            "median_s": 0.12414800000260584,
+            "min_s": 0.09993500000564381,
+            "n": 25,
+            "p50_s": 0.12414800000260584,
+            "p95_s": 0.16885529999854043,
+            "p99_s": 0.16933330000028946
+          },
+          "total": 25
+        },
+        "structural_full": {
+          "ok": 25,
+          "same_instances": true,
+          "stats": {
+            "max_s": 4.506933299999218,
+            "mean_s": 0.369024752000114,
+            "median_s": 0.19789959999616258,
+            "min_s": 0.15705750000779517,
+            "n": 25,
+            "p50_s": 0.19789959999616258,
+            "p95_s": 0.2394534999912139,
+            "p99_s": 4.506933299999218
+          },
+          "total": 25
+        }
+      },
+      "key_bits_ceil": 6,
+      "log2_r": 5.20945336562895,
+      "log2_sqrt_r": 2.6047266828144746,
+      "minimal": {
+        "fails": [],
+        "ok": 10000,
+        "stats": {
+          "max_s": 0.1536881999927573,
+          "mean_s": 0.0029143374798906736,
+          "median_s": 0.0029018999921390787,
+          "min_s": 0.001404300011927262,
+          "n": 10000,
+          "p50_s": 0.0029018000059295446,
+          "p95_s": 0.003773200005525723,
+          "p99_s": 0.007569899986265227
+        },
+        "throughput_per_s": 343.13115996350336,
+        "total": 10000
+      },
+      "name": "p31_r37",
+      "p": 31,
+      "p_bits": 5,
+      "r": 37,
+      "r_bits": 6,
+      "sqrt_r": 6.082762530298219
+    },
+    {
+      "comparison": {
+        "baseline_full": {
+          "ok": 25,
+          "same_instances": true,
+          "stats": {
+            "max_s": 1.1237493000226095,
+            "mean_s": 1.0032905519998168,
+            "median_s": 0.9866543000098318,
+            "min_s": 0.9400332999939565,
+            "n": 25,
+            "p50_s": 0.9866543000098318,
+            "p95_s": 1.079481199994916,
+            "p99_s": 1.1237493000226095
+          },
+          "total": 25
+        },
+        "ladder_full": {
+          "ok": 25,
+          "same_instances": true,
+          "stats": {
+            "max_s": 0.10411500002373941,
+            "mean_s": 0.1003847480006516,
+            "median_s": 0.10154579998925328,
+            "min_s": 0.08748719998402521,
+            "n": 25,
+            "p50_s": 0.10154579998925328,
+            "p95_s": 0.10389030000078492,
+            "p99_s": 0.10411500002373941
+          },
+          "total": 25
+        },
+        "structural_full": {
+          "ok": 25,
+          "same_instances": true,
+          "stats": {
+            "max_s": 0.134813300013775,
+            "mean_s": 0.1094082120002713,
+            "median_s": 0.10931550001259893,
+            "min_s": 0.0881400000071153,
+            "n": 25,
+            "p50_s": 0.10931550001259893,
+            "p95_s": 0.12774090000311844,
+            "p99_s": 0.134813300013775
+          },
+          "total": 25
+        }
+      },
+      "key_bits_ceil": 5,
+      "log2_r": 4.954196310386875,
+      "log2_sqrt_r": 2.4770981551934375,
+      "minimal": {
+        "fails": [],
+        "ok": 10000,
+        "stats": {
+          "max_s": 0.012595799984410405,
+          "mean_s": 0.0014385248201171635,
+          "median_s": 0.0013655000075232238,
+          "min_s": 0.0012570999970193952,
+          "n": 10000,
+          "p50_s": 0.0013655000075232238,
+          "p95_s": 0.0018798999954015017,
+          "p99_s": 0.0026592000212986022
+        },
+        "throughput_per_s": 695.1565840334636,
+        "total": 10000
+      },
+      "name": "p37_r31",
+      "p": 37,
+      "p_bits": 6,
+      "r": 31,
+      "r_bits": 5,
+      "sqrt_r": 5.5677643628300215
+    }
+  ],
+  "gate": "s3-amortized-benchmark",
+  "max_verified_field_bits": 6,
+  "max_verified_order_bits": 6,
+  "operation_model": "one solver call in warm process; elapsed wall includes Python/FLINT/NumPy internals; public tuple only; parent verifies [t_hat]P=Q",
+  "peak_rss_kib": 53988,
+  "samples_per_rung": 10000,
+  "script_sha256": "895932623fa8c54053bc0bdc75dc7b9a9ee07f9f43d528ce851d4164abd9b803",
+  "seed": 20261219,
+  "solver": "prototypes/structural_probe.py:minimal_plane_lattice_route"
+}
