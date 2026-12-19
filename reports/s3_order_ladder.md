@@ -3,7 +3,7 @@
 - **Status:** \`Verified matched-prime-order ladder\`; **largest verified matched order = 32 bits** (\`p=2148484381\`, \`r=2148560233\`, both 32 bits). No 64/128/256-bit recovery claim; no 256-bit claim.
 - **Probe:** \`scripts/s3_order_ladder.py\`; isolated public-input child \`prototypes/order_solver.py\`; exact route \`prototypes/order_ladder_route.py\` (BSGS plane indices + exact HNF/LLL norm-r extraction); fixture validation \`scripts/validate_order_ladder_curves.sage\`.
 - **Curve construction:** SageMath 10.10, short Weierstrass \`y^2=x^3+2\`, prime group order \`r\` of the same bit length as \`p\`. All six curves 8,16,32,64,128,256 bits are validated with \`r=#E(F_p)\`, prime and matching bit length.
-- **Budget:** 60 min / 3 GiB RSS. Actual run: 4.2 s, peak child RSS 89,952 KiB.
+- **Budget:** 60 min / 3 GiB RSS. Actual run: 4.05 s, peak child RSS 90,004 KiB.
 - **Operation model:** parent generates fresh \`t\` outside; isolated child receives only \`(p,A,B,P,Q,r)\`; exact Fp arithmetic; BSGS finds the eight plane points' P-indices (O(sqrt r) memory/time), exact HNF+LLL finds norm-r vector, columns give orthogonal quaternion \`B\`; parent independently checks \`[t_hat]P=Q\`.
 
 ## Matched p/r ladder
@@ -34,4 +34,4 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 
 sage scripts/validate_order_ladder_curves.sage
 ```
 
-Artifact: \`reports/s3-order-ladder.json\` (SHA-256 \`fde12e43e55b82bec21b0b0e3f3ef00e7702ba3723dfd3bab28b8796a16b1bd7\`).
+Artifact: \`reports/s3-order-ladder.json\` (SHA-256 \`017b138264ea14c23667901dc30451975183a443cf9fecf17a0256ba2207cc36\`).

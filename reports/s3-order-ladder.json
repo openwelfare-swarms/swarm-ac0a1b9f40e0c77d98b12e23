@@ -17,12 +17,12 @@
   "max_verified_r_bits": 32,
   "operation_model": "isolated public-input child; exact BSGS plane indices + exact HNF/LLL norm-r B extraction; exact Fp arithmetic; no secret t passed",
   "passed": 3,
-  "peak_child_rss_kib": 89952,
+  "peak_child_rss_kib": 90004,
   "rungs": [
     {
       "Q": [
-        31,
-        66
+        91,
+        101
       ],
       "basis_norms": [
         163,
@@ -47,21 +47,21 @@
         "ratio_groups": 4,
         "simple": 32,
         "status": "pass",
-        "t_hat": 20,
-        "wall_seconds": 1.9051855999859981,
+        "t_hat": 141,
+        "wall_seconds": 1.730634099978488,
         "zeros": 65
       },
-      "lll_steps": 21,
+      "lll_steps": 16,
       "log2_r": 7.348728154231077,
       "norm_candidates": 4,
       "orth_ok": true,
       "p_bits": 8,
       "parent_eq": true,
       "q": [
-        -11,
-        -1,
-        5,
-        4
+        -12,
+        3,
+        3,
+        1
       ],
       "q_in_plane": true,
       "r_bits": 8,
@@ -80,14 +80,14 @@
       },
       "sqrt_r_generic_security_bits": 3.6743640771155386,
       "status": "pass",
-      "t": 20,
-      "t_hat": 20,
-      "wall_seconds": 0.0096052999724634
+      "t": 141,
+      "t_hat": 141,
+      "wall_seconds": 0.006027500028721988
     },
     {
       "Q": [
-        18797,
-        32028
+        19703,
+        19534
       ],
       "basis_norms": [
         33349,
@@ -98,17 +98,17 @@
       "bsgs_baby_steps_required": 183,
       "checks_ok": true,
       "eq_ok": true,
-      "lll_steps": 34,
+      "lll_steps": 31,
       "log2_r": 15.025355881089117,
       "norm_candidates": 4,
       "orth_ok": true,
       "p_bits": 16,
       "parent_eq": true,
       "q": [
-        -170,
-        -11,
-        22,
-        62
+        -174,
+        36,
+        16,
+        39
       ],
       "q_in_plane": true,
       "r_bits": 16,
@@ -127,14 +127,14 @@
       },
       "sqrt_r_generic_security_bits": 7.512677940544559,
       "status": "pass",
-      "t": 25557,
-      "t_hat": 25557,
-      "wall_seconds": 0.01112540002213791
+      "t": 26922,
+      "t_hat": 26922,
+      "wall_seconds": 0.008496300026308745
     },
     {
       "Q": [
-        1649711871,
-        382536786
+        720636247,
+        1265541081
       ],
       "basis_norms": [
         2148560233,
@@ -145,17 +145,17 @@
       "bsgs_baby_steps_required": 46353,
       "checks_ok": true,
       "eq_ok": true,
-      "lll_steps": 82,
+      "lll_steps": 58,
       "log2_r": 31.000723076354028,
       "norm_candidates": 4,
       "orth_ok": true,
       "p_bits": 32,
       "parent_eq": true,
       "q": [
-        -34956,
-        12489,
-        23810,
-        14274
+        -45528,
+        3848,
+        7437,
+        -2376
       ],
       "q_in_plane": true,
       "r_bits": 32,
@@ -174,14 +174,14 @@
       },
       "sqrt_r_generic_security_bits": 15.500361538177014,
       "status": "pass",
-      "t": 2026429246,
-      "t_hat": 2026429246,
-      "wall_seconds": 0.980800100020133
+      "t": 1824902019,
+      "t_hat": 1824902019,
+      "wall_seconds": 0.9500070000067353
     },
     {
       "Q": [
-        2393472514494396193,
-        571682750276711671
+        3718389614703796716,
+        7738211002002658631
       ],
       "bsgs_baby_steps_required": 3037000502,
       "log2_r": 63.00000000099044,
@@ -204,15 +204,15 @@
       },
       "sqrt_r_generic_security_bits": 31.50000000049522,
       "status": "budget_obstruction",
-      "t": 7929213529857524423,
+      "t": 6284202341613765087,
       "wall_seconds": 0.0
     }
   ],
-  "seed": 73916367517967389507492953364733974609,
+  "seed": 338616801854903090685522822387690876257,
   "solver": "prototypes/order_solver.py",
   "solver_sha256": "08fdbb5f79db95dbd169850b852ea90e55a1e8533757d53789f3d38789bf0b34",
   "status": "Verified matched-prime-order ladder",
   "stopped": "budget_obstruction_at_64bit",
   "total": 4,
-  "wall_seconds": 4.206707399978768
+  "wall_seconds": 4.050939799984917
 }
