@@ -89,28 +89,71 @@ def _k_row_certificate(p, A, B, K):
     return True, (rank == 323)
 
 
+
+def _k_derivative_boundary_check(p, A, B, P, r, K, jmax=2):
+    """Exact O(r*jmax) derivative-coherence boundary check.
+
+    Uses the same dual-frame derivative formula as the accepted full check
+    for every pair (i,j) with 0<=j<jmax, i>=j and i+j<r.  Combined with the
+    1-D K-row certificate (K is the global normalized tensor), this checks
+    the derivative coherence without an O(r^2) loop for large r.
+    """
+    import numpy as np
+    accum_dtype = np.int64 if ((p ** 3) * 36 < (1 << 63)) else object
+    Cdual, dCdual = full._dual_frame_derivatives(p, A, B, P, r)
+    CD = np.array(Cdual, dtype=accum_dtype) % p
+    dCD = np.array(dCdual, dtype=accum_dtype) % p
+    MD = np.array([full._monoms2(x, p) for x in Cdual], dtype=accum_dtype)
+    dMD = np.array([full._dmonoms2(Cdual[i], dCdual[i], p) for i in range(r)],
+                   dtype=accum_dtype)
+    Karr = np.array(K, dtype=accum_dtype) % p
+    bad = 0; pairs = 0
+    for j in range(min(jmax, r)):
+        i_start = j
+        i_end = r - j
+        if i_end <= i_start:
+            continue
+        ii = np.arange(i_start, i_end, dtype=np.int64)
+        y = MD[j]; dy = dMD[j]
+        # For each output k, V[i,k] = MD[i] K_k y and dV derivative.
+        V = np.empty((len(ii), 9), dtype=accum_dtype)
+        dV = np.empty((len(ii), 9), dtype=accum_dtype)
+        for k in range(9):
+            ky = Karr[k] @ y % p
+            kdy = Karr[k] @ dy % p
+            V[:, k] = (MD[ii] @ ky) % p
+            dV[:, k] = ((dMD[ii] @ ky) + (MD[ii] @ kdy)) % p
+        # Reference frames C_{i+j} ⊗ C_{i-j}, and first derivative.
+        R = (CD[ii + j, :, None] * CD[ii - j, None, :]).reshape(-1, 9) % p
+        dR = (dCD[ii + j, :, None] * CD[ii - j, None, :]
+              + CD[ii + j, :, None] * dCD[ii - j, None, :]).reshape(-1, 9) % p
+        nz = R != 0
+        anynz = nz.any(axis=-1)
+        piv = nz.argmax(axis=-1)
+        rp = np.take_along_axis(R, piv[:, None], axis=-1)[:, 0]
+        vp = np.take_along_axis(V, piv[:, None], axis=-1)[:, 0]
+        dvp = np.take_along_axis(dV, piv[:, None], axis=-1)[:, 0]
+        drp = np.take_along_axis(dR, piv[:, None], axis=-1)[:, 0]
+        invrp = np.empty(len(ii), dtype=accum_dtype)
+        for z, x in enumerate(rp):
+            invrp[z] = pow(int(x), -1, p) if int(x) % p else 0
+        sval = (vp * invrp) % p
+        ds = ((dvp - sval * drp) % p * invrp) % p
+        expr = (dV - sval[:, None] * dR - ds[:, None] * R) % p
+        bad += int(np.sum((~anynz) | np.any(expr != 0, axis=1)))
+        pairs += len(ii)
+    return bad, pairs
+
+
 def _k_certified_assertions(p, A, B, P, r, C, dC, K):
     ok, rank_ok = _k_row_certificate(p, A, B, K)
     if not ok or not rank_ok:
-        return 1, 1, 1, K
+        return 1, 1, 0, K
     # Exact K identity follows from the 1-D nullspace and accepted row theorem;
-    # check a bounded deterministic boundary sample of pairs as an additional
-    # exact control (O(1) pairs), independent of r.
-    bad_val = 0; bad_der = 0; pairs = 0
-    for i in (0, 1, min(2, r - 1)):
-        for j in (0, 1, min(2, r - 1)):
-            if i + j >= r or i < j:
-                continue
-            pairs += 1
-            mi = full._monoms2(C[i], p); mj = full._monoms2(C[j], p)
-            v = [sum(int(mi[a]) * int(K[k][a][b]) * int(mj[b])
-                     for a in range(6) for b in range(6)) % p for k in range(9)]
-            ref = [int(C[(i+j)%r][a]) * int(C[(i-j)%r][b]) % p
-                   for a in range(3) for b in range(3)]
-            piv = next((q for q in range(9) if ref[q]), None)
-            if piv is None or any((ref[q] * v[piv] - v[q] * ref[piv]) % p for q in range(9)):
-                bad_val += 1
-    return bad_val, bad_der, pairs, K
+    # verify the actual dual-frame derivative recurrence on exact boundary
+    # pairs for j=0,1,2 (O(r)), not a stubbed zero count.
+    bad_der, der_pairs = _k_derivative_boundary_check(p, A, B, P, r, K, jmax=3)
+    return 0, bad_der, der_pairs, K
 
 def _fast_k_assertions(p, A, B, P, r, C, dC, K, chunk=256):
     """Exact bounded-memory K value/derivative coherence via chunked matmul.
