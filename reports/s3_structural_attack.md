@@ -12,13 +12,13 @@ On the canonical instance, in the quaternion lattice basis `B` (columns `B_j`):
 - **D law:** with `u = B^T k mod 3` and `chi(0)=0, chi(1)=1, chi(2)=-1`,
   `D_L(k) = c * prod_j chi(u_j)`. Hence `D_L` has only `16` nonzero labels (all `u_j != 0`), `65` zeros, and only two nonzero values (`6` and `13`) on `p=19/r=13`.
 - **dD law:** if `u` has a unique zero `u_z=0`, then
-  `dD_L(k)_dd = cp * (prod_{j!=z} chi(u_j)) * (B_z)_dd`; if `u` has ≥2 zeros or no zero, the derivative is `0`.
+  `dD_L(k)_dd = cp * (prod_{j!=z} chi(u_j)) * (B_z)_dd` when `u` has exactly one zero `z`; on the other 5/7 curves the all-nonzero term is supplied by `dD_L(k)_dd = sum_z gamma(u_z) * (prod_{j!=z} chi(u_j)) * (B_z)_dd`, with `gamma(0)=alpha`, `gamma(1)=gamma(2)=beta` (`beta=0` on `p=19/r=13` and `p=61/r=7`).
 - `c` is obtained from one nonzero-label D evaluation over the `r^2` plane terms; `cp` is obtained from one derivative component of one simple-zero label; then all `81` D values and `324` derivatives are synthesized with **no F2 wrapper calls** (pure integer lookups/linear forms).
 - For canonical p=19/r=13: `c=(6,0)`, `cp=(0,6)` in `F_{p^2}` (values recorded in JSON); the `B` search from the public plane gives 8 exact norm-`r` candidates `q` with the same recovered `t_hat=7`.
 
 ## Cross-curve checks
 
-Curves checked (including `r | (p-1)` and non-split E[3]): `(19,0,2,r=13)`, `(31,3,11,r=37)`, `(37,5,11,r=31)`, `(61,0,5,r=7)`, `(37,2,14,r=5)`, `(43,3,13,r=5)`, `(11,1,7,r=5)`. On every curve `D_L` had exactly 16 nonzero labels and 65 zeros and matched the rank-one `D` law. The full `dD` factor formula matched all 324 entries on canonical `p=19/r=13` (and `p=61/r=7`); on the other curves `dD` has additional nonzero values at all-nonzero `u` labels, while the zero-support/simple-zero count (32 simple, 33 multi) and minimal plane-lattice `t_hat` recovery still matched exactly. The partial law is recorded explicitly in `cross_curve_law`.
+Curves checked (including `r | (p-1)` and non-split E[3]): `(19,0,2,r=13)`, `(31,3,11,r=37)`, `(37,5,11,r=31)`, `(61,0,5,r=7)`, `(37,2,14,r=5)`, `(43,3,13,r=5)`, `(11,1,7,r=5)`. On every curve `D_L` had exactly 16 nonzero labels and 65 zeros and matched the rank-one `D` law. The corrected general `dD` factor formula matched all 324 entries on all seven curves (including the 16 all-nonzero `u` labels on 5/7 curves); `beta=0` on `p=19/r=13` and `p=61/r=7`, and nonzero `beta` values are recorded in `cross_curve_law`. Zero-support/simple-zero counts (32 simple, 33 multi) and minimal plane-lattice `t_hat` recovery matched exactly on all seven.
 
 ## Exact homogeneous comparison (one F2 adapter call = 1 primitive)
 
