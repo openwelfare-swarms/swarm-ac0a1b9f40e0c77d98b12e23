@@ -162,6 +162,40 @@
     "sub_baseline_over_integrated": 2.3046308350381253,
     "wall_baseline_over_integrated": 1.7290254772130784
   },
+  "receipt_reconciliation": {
+    "cause": "report table copied earlier pre-freeze timing; JSON final replay authoritative; primitive counts identical",
+    "json_authoritative_wall_seconds": {
+      "baseline": 0.7190518999996129,
+      "integrated": 0.4158711999771185,
+      "ratio": 1.7290254772130784
+    },
+    "k_stage_5839356e": {
+      "limits": [
+        "full large-p curve K open",
+        "p^2 point enumeration open"
+      ],
+      "p19": {
+        "equal": true,
+        "rank": 323,
+        "rows_built": 328,
+        "wall_ratio": 16.4362186959191
+      },
+      "p31": {
+        "equal": true,
+        "rank": 323,
+        "rows_built": 328,
+        "wall_ratio": 29.365775270839205
+      },
+      "p37": {
+        "equal": true,
+        "rank": 323,
+        "rows_built": 328,
+        "wall_ratio": 46.25377679636569
+      },
+      "scope": "K-stage only; no whole-route/256-bit claim"
+    },
+    "report_wall_previous": "0.514 -> 0.342 s (1.501x) from earlier run"
+  },
   "seed": 20261218,
   "status": "Verified finite canonical instance; no 256-bit/asymptotic claim"
 }
