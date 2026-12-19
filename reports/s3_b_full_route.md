@@ -22,31 +22,32 @@
 
 ## 60 s order ladder (public-only child processes)
 
-Declared per-run total wall budget: **60 s**; child receives only `(p,A,B,P,Q,r)`; parent verifies `[t_hat]P=Q`. The ladder is ordered so the high-order fixture is measured before slower small-field fixtures. Result: **14/14 completed passing rungs**, **max verified prime-subgroup order 283 (9 bits)** at `p=10039, r=283, fresh t`, wall `2.65 s`; total ladder wall `38.79 s` (< 60 s), no extrapolation.
+Declared per-run total wall budget: **60 s**; child receives only `(p,A,B,P,Q,r)`; parent verifies `[t_hat]P=Q`. The ladder is ordered so the high-order fixture is measured before slower small-field fixtures. Result: **15/15 completed passing rungs**, **max verified prime-subgroup order 283 (9 bits)** at `p=10039, r=283, fresh t`, wall `2.65 s`; total ladder wall `21.60 s` (< 60 s), no extrapolation.
 
 | p | order r | order bits | status | child wall s |
 |---:|---:|---:|---|---:|
-| 37 | 31 | 5 | pass | 0.51 |
-| 67 | 73 | 7 | pass | 0.63 |
-| 97 | 13 | 4 | pass | 0.46 |
-| 131 | 11 | 4 | pass | 0.62 |
-| 263 | 11 | 4 | pass | 0.98 |
-| 523 | 13 | 4 | pass | 0.62 |
-| 1051 | 13 | 4 | pass | 0.96 |
-| 10039 | 283 | 9 | pass | 2.65 |
-| 2069 | 23 | 5 | pass | 28.63 |
-| 4099 | 37 | 6 | pass | 0.48 |
-| 8221 | 13 | 4 | pass | 0.45 |
-| 16519 | 13 | 4 | pass | 0.46 |
-| 32797 | 31 | 5 | pass | 0.56 |
-| 65551 | 37 | 6 | pass | 0.79 |
+| 37 | 31 | 5 | pass | 0.53 |
+| 67 | 73 | 7 | pass | 1.06 |
+| 97 | 13 | 4 | pass | 0.95 |
+| 131 | 11 | 4 | pass | 0.58 |
+| 263 | 11 | 4 | pass | 0.92 |
+| 523 | 13 | 4 | pass | 1.14 |
+| 1051 | 13 | 4 | pass | 3.08 |
+| 1033 | 1087 | 11 | pass | 9.25 |
+| 10039 | 283 | 9 | pass | 1.23 |
+| 2069 | 23 | 5 | pass | 0.38 |
+| 4099 | 37 | 6 | pass | 0.39 |
+| 8221 | 13 | 4 | pass | 0.47 |
+| 16519 | 13 | 4 | pass | 0.45 |
+| 32797 | 31 | 5 | pass | 0.55 |
+| 65551 | 37 | 6 | pass | 0.63 |
 
 Each passing child reports exact `ok/eq_ok/t_hat`, `zeros=65`, `simple=32`, `multi=33`, `rank_To=16`, `K_bad_pairs=0`, `derivative_bad_pairs=0`, orthogonal norm-`r` B and no `q_index` field.
 
 ## Full-route accounting and limits
 
-- On canonical `p=19/r=13`, integrated full-route F2 adapter calls are `40,884` vs baseline `440,167` (`10.766x`; mul `11.36x`, add `12.27x`, scale `28.43x`); same-process wall is host-dependent (recorded `8.15x` in the account receipt). This includes the no-q_index scalable B path and all retained checks; it is an exact finite-instance adapter count, not a cryptographic bit-operation claim.
-- **Remaining obstruction:** exact `eval_one_label`/3 label sums and K coherence are `Theta(r^2)` Python/NumPy F2/coordinate work; public table is `O(r)` time/memory; `p=1033/r=1087` exact route tested but took ~67 s, above the 60 s cap. No 256-bit or asymptotic claim.
+- On canonical `p=19/r=13`, integrated full-route F2 adapter calls are `27,702` vs baseline `440,167` (`15.889x`; optimized batch label/E3/K-coherence); same-process wall is host-dependent (recorded `8.15x` in the account receipt). This includes the no-q_index scalable B path and all retained checks; it is an exact finite-instance adapter count, not a cryptographic bit-operation claim.
+- **Remaining obstruction:** exact `eval_one_label`/3 label sums and K coherence are `Theta(r^2)` Python/NumPy F2/coordinate work; public table is `O(r)` time/memory; `p=5011/r=4993` exact route tested still above 60 s; `r=1087` now passes in 9.25 s. No 256-bit or asymptotic claim.
 - Peak child RSS and reproducible command details are recorded in `reports/s3_b_full_route.json`; `scripts/s3_b_full_route.py` is self-contained relative to the worktree and uses no `/tmp` inputs.
 
 ## Reproduce

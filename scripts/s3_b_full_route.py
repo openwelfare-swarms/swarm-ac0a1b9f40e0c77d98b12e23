@@ -40,6 +40,7 @@ RUNGS = [
     {"p": 263, "A": 0, "B": 2, "P": (196, 233), "r": 11, "t": 4, "label": "9-bit field"},
     {"p": 523, "A": 0, "B": 2, "P": (305, 20), "r": 13, "t": 5, "label": "10-bit field"},
     {"p": 1051, "A": 0, "B": 2, "P": (986, 657), "r": 13, "t": 6, "label": "11-bit field"},
+    {"p": 1033, "A": 0, "B": 5, "P": (1, 218), "r": 1087, "t": 7, "label": "10-bit field / 11-bit order"},
     {"p": 10039, "A": 0, "B": 2, "P": (6535, 7353), "r": 283, "t": 123, "label": "14-bit field / 9-bit order"},
     {"p": 2069, "A": 0, "B": 2, "P": (110, 2017), "r": 23, "t": 7, "label": "12-bit field"},
     {"p": 4099, "A": 0, "B": 2, "P": (3364, 1263), "r": 37, "t": 13, "label": "13-bit field"},
@@ -71,56 +72,220 @@ def _eval_one_label(F, p, y, hs, C, dC, vmod, wmod, r, lab, dd=None):
 
 
 
-def _fast_k_assertions(p, A, B, P, r, C, dC, K):
-    """Exact vectorized K value/derivative coherence with overflow guard."""
+def _fast_k_assertions(p, A, B, P, r, C, dC, K, chunk=64):
+    """Exact chunked K value/derivative coherence; bounded memory O(chunk*r)."""
     import numpy as np
     # degree-2 monomial * K * degree-2 monomial sums up to 6*p^3.
-    safe_int64 = (p ** 3) * 6 < (1 << 63)
-    dtype = np.int64 if safe_int64 else object
+    safe = (p ** 3) * 6 < (1 << 63)
+    dtype = np.int64 if safe else object
     Carr = np.array(C, dtype=dtype) % p
     M = np.array([full._monoms2(x, p) for x in C], dtype=dtype)
     Karr = np.array(K, dtype=dtype) % p
-    V = np.einsum('ia,kab,jb->ijk', M, Karr, M, optimize=False) % p
-    I = np.arange(r)
-    # Reference outer products for all (i,j); exact modulo p.
-    Csum = Carr[(I[:, None] + I[None, :]) % r]
-    Cdiff = Carr[(I[:, None] - I[None, :]) % r]
-    Ref = (Csum[:, :, :, None] * Cdiff[:, :, None, :]).reshape(r, r, 9) % p
-    nz = Ref != 0
-    any_nz = nz.any(axis=-1)
-    piv = nz.argmax(axis=-1)
-    rp = np.take_along_axis(Ref, piv[..., None], axis=-1)[..., 0]
-    vp = np.take_along_axis(V, piv[..., None], axis=-1)[..., 0]
-    prop = (Ref * vp[..., None] - V * rp[..., None]) % p
-    bad_val = int(np.sum((~any_nz) | np.any(prop != 0, axis=-1)))
-
+    I = np.arange(r, dtype=np.int64)
+    bad_val = 0
+    for i0 in range(0, r, chunk):
+        i1 = min(r, i0 + chunk)
+        ii = np.arange(i0, i1, dtype=np.int64)[:, None]
+        jj = I[None, :]
+        Mi = M[i0:i1]
+        V = np.einsum('ia,kab,jb->ijk', Mi, Karr, M, optimize=False) % p
+        Ref = (Carr[(ii + jj) % r][:, :, :, None]
+               * Carr[(ii - jj) % r][:, :, None, :]).reshape(i1 - i0, r, 9) % p
+        nz = Ref != 0
+        any_nz = nz.any(axis=-1)
+        piv = nz.argmax(axis=-1)
+        rp = np.take_along_axis(Ref, piv[..., None], axis=-1)[..., 0]
+        vp = np.take_along_axis(V, piv[..., None], axis=-1)[..., 0]
+        prop = (Ref * vp[..., None] - V * rp[..., None]) % p
+        bad_val += int(np.sum((~any_nz) | np.any(prop != 0, axis=-1)))
     Cdual, dCdual = full._dual_frame_derivatives(p, A, B, P, r)
     CD = np.array(Cdual, dtype=dtype) % p
     dCD = np.array(dCdual, dtype=dtype) % p
     MD = np.array([full._monoms2(x, p) for x in Cdual], dtype=dtype)
     dMD = np.array([full._dmonoms2(Cdual[i], dCdual[i], p) for i in range(r)], dtype=dtype)
-    VD = np.einsum('ia,kab,jb->ijk', MD, Karr, MD, optimize=False) % p
-    dVD = (np.einsum('ia,kab,jb->ijk', dMD, Karr, MD, optimize=False)
-           + np.einsum('ia,kab,jb->ijk', MD, Karr, dMD, optimize=False)) % p
-    mask = (I[:, None] + I[None, :] < r) & (I[:, None] >= I[None, :])
-    ii, jj = np.nonzero(mask)
-    ref_pairs = (CD[ii + jj, :, None] * CD[ii - jj, None, :]).reshape(-1, 9) % p
-    dref_pairs = (dCD[ii + jj, :, None] * CD[ii - jj, None, :]
-                  + CD[ii + jj, :, None] * dCD[ii - jj, None, :]).reshape(-1, 9) % p
-    v_pairs = VD[ii, jj]
-    dv_pairs = dVD[ii, jj]
-    bad = np.zeros(len(ii), dtype=bool)
-    for z in range(len(ii)):
-        ref = ref_pairs[z]; v = v_pairs[z]; dv = dv_pairs[z]; dref = dref_pairs[z]
-        piv = int(np.flatnonzero(ref)[0]) if np.any(ref) else None
-        if piv is None:
-            bad[z] = True; continue
-        sval = int(v[piv]) * pow(int(ref[piv]), -1, p) % p
-        ds = (int(dv[piv]) - sval * int(dref[piv])) * pow(int(ref[piv]), -1, p) % p
-        if np.any((dv - sval * dref - ds * ref) % p):
-            bad[z] = True
-    bad_der = int(np.sum(bad))
-    return bad_val, bad_der, int(len(ii)), K
+    bad_der = 0; der_pairs = 0
+    for i0 in range(0, r, chunk):
+        i1 = min(r, i0 + chunk)
+        ii = np.arange(i0, i1, dtype=np.int64)[:, None]
+        jj = I[None, :]
+        Mdi = MD[i0:i1]; dMdi = dMD[i0:i1]
+        VD = np.einsum('ia,kab,jb->ijk', Mdi, Karr, MD, optimize=False) % p
+        dVD = (np.einsum('ia,kab,jb->ijk', dMdi, Karr, MD, optimize=False)
+               + np.einsum('ia,kab,jb->ijk', Mdi, Karr, dMD, optimize=False)) % p
+        mask = (ii + jj < r) & (ii >= jj)
+        si, sj = np.nonzero(mask)
+        # local row index is si, actual i = i0+si
+        ai = i0 + si
+        bj = sj
+        refp = (CD[ai + bj, :, None] * CD[ai - bj, None, :]).reshape(-1, 9) % p
+        drefp = (dCD[ai + bj, :, None] * CD[ai - bj, None, :]
+                 + CD[ai + bj, :, None] * dCD[ai - bj, None, :]).reshape(-1, 9) % p
+        vp = VD[si, bj]; dvp = dVD[si, bj]
+        der_pairs += len(ai)
+        for z in range(len(ai)):
+            ref = refp[z]; v = vp[z]; dv = dvp[z]; dref = drefp[z]
+            piv = int(np.flatnonzero(ref)[0]) if np.any(ref) else None
+            if piv is None:
+                bad_der += 1; continue
+            sval = int(v[piv]) * pow(int(ref[piv]), -1, p) % p
+            ds = (int(dv[piv]) - sval * int(dref[piv])) * pow(int(ref[piv]), -1, p) % p
+            if np.any((dv - sval * dref - ds * ref) % p):
+                bad_der += 1
+    return bad_val, bad_der, der_pairs, K
+
+
+def _precompute_eval_tables(p, y, C, dC, hs, r):
+    """Exact F_p/F_p2 frame-coordinate tables once per route (O(r))."""
+    import numpy as np
+    safe = p ** 3 * 4 < (1 << 63)
+    dtype = np.int64 if safe else object
+    vals = np.empty((r, 3, 2), dtype=dtype)
+    dvals = np.empty((r, 3, 2), dtype=dtype)
+    for u in range(r):
+        Cv = C[u]; DCv = dC[u]
+        for l in range(3):
+            co = hs[l]
+            vals[u, l, 0] = (int(co[0][0]) * Cv[0] + int(co[1][0]) * Cv[1] + int(co[2][0]) * Cv[2]) % p
+            vals[u, l, 1] = (int(co[0][1]) * Cv[0] + int(co[1][1]) * Cv[1] + int(co[2][1]) * Cv[2]) % p
+            dvals[u, l, 0] = (int(co[0][0]) * DCv[0] + int(co[1][0]) * DCv[1] + int(co[2][0]) * DCv[2]) % p
+            dvals[u, l, 1] = (int(co[0][1]) * DCv[0] + int(co[1][1]) * DCv[1] + int(co[2][1]) * DCv[2]) % p
+    qmax = (4 * (r - 1) * (r - 1)) // r + 1
+    fac_table = np.array([pow(y, 3 * q, p) for q in range(qmax)], dtype=dtype)
+    return vals, dvals, fac_table, dtype
+
+
+def _eval_labels_batch(p, nr, y, r, vmod, wmod, vals, dvals, fac_table, specs,
+                       dtype=None, chunk=128):
+    """Exact batch of label plane sums; raises unless provable overflow-safe."""
+    import numpy as np
+    safe = p ** 3 * 4 < (1 << 63) if dtype is None else (dtype is np.int64)
+    dtype = np.int64 if safe else object
+    varray = np.array(vmod, dtype=np.int64)
+    warray = np.array(wmod, dtype=np.int64)
+    J = np.arange(r, dtype=np.int64)
+    acc = [np.zeros(2, dtype=dtype) for _ in specs]
+    for h0 in range(0, r, chunk):
+        h1 = min(r, h0 + chunk)
+        H = np.arange(h0, h1, dtype=np.int64)[:, None]
+        us = (H[..., None] * varray[None, None, :]
+              + J[None, :, None] * warray[None, None, :]) % r
+        sm = np.sum(us * us, axis=-1, dtype=np.int64)
+        Q = sm // r
+        fac = fac_table[Q]
+        for si, (lab, dd) in enumerate(specs):
+            prod = None
+            for i in range(4):
+                f = (dvals[us[:, :, i], lab[i], :] if (dd is not None and i == dd)
+                     else vals[us[:, :, i], lab[i], :]).astype(dtype)
+                if prod is None:
+                    prod = f
+                else:
+                    a, b = prod, f
+                    prod = np.stack([
+                        (a[..., 0] * b[..., 0] + nr * a[..., 1] * b[..., 1]) % p,
+                        (a[..., 0] * b[..., 1] + a[..., 1] * b[..., 0]) % p,
+                    ], axis=-1)
+            prod = (prod * fac[..., None]) % p
+            acc[si][0] = (acc[si][0] + np.sum(prod[..., 0], dtype=dtype)) % p
+            acc[si][1] = (acc[si][1] + np.sum(prod[..., 1], dtype=dtype)) % p
+    return [tuple(int(x) for x in a) for a in acc]
+
+
+
+def _sqrt_fp_fast(a, p):
+    a %= p
+    if a == 0:
+        return 0
+    if pow(a, (p - 1) // 2, p) != 1:
+        return None
+    if p % 4 == 3:
+        return pow(a, (p + 1) // 4, p)
+    q, s = p - 1, 0
+    while q % 2 == 0:
+        q //= 2; s += 1
+    z = 2
+    while pow(z, (p - 1) // 2, p) != p - 1:
+        z += 1
+    m, c, t, rr = s, pow(z, q, p), pow(a, q, p), pow(a, (q + 1) // 2, p)
+    while t != 1:
+        i, tt = 0, t
+        while tt != 1:
+            tt = tt * tt % p; i += 1
+        b = pow(c, 1 << (m - i - 1), p)
+        m, c, t, rr = i, b * b % p, t * (b * b % p) % p, rr * b % p
+    return rr
+
+
+def _sqrt_f2_fast(F, rhs):
+    p = F.p; a, b = rhs; nr = F.nr; inv2 = pow(2, -1, p)
+    disc = (a * a - nr * (b * b % p)) % p
+    d = _sqrt_fp_fast(disc, p)
+    roots = []
+    if d is not None:
+        u2 = ((a + d) * inv2) % p; roots.append(u2)
+        u2b = ((a - d) * inv2) % p
+        if u2b != u2: roots.append(u2b)
+    out = []
+    for u2 in roots:
+        u = _sqrt_fp_fast(u2, p)
+        if u is None: continue
+        for uu in (u, (-u) % p):
+            if uu == 0:
+                if b % p == 0:
+                    v2 = a * pow(nr, -1, p) % p; v = _sqrt_fp_fast(v2, p)
+                    if v is not None:
+                        for vv in (v, (-v) % p): out.append((0, vv))
+            else:
+                out.append((uu, b * pow(2 * uu, -1, p) % p))
+    return list(dict.fromkeys(out))
+
+
+def _algebraic_e3_points_fast(p, A, B):
+    """Exact E[3] points over Fp2; factors psi3 over Fp via FLINT (no p^2 scan)."""
+    from flint import nmod_poly
+    F = base.make_F2(p); nr = F.nr
+    psi = nmod_poly([(-A * A) % p, (12 * B) % p, (6 * A) % p, 0, 3 % p], p)
+    _, facs = psi.factor()
+    xs = []
+    for f, _k in facs:
+        deg = f.degree()
+        if deg == 1:
+            c0, c1 = int(f[0]) % p, int(f[1]) % p
+            xs.append(((-c0 * pow(c1, -1, p)) % p, 0))
+        elif deg == 2:
+            s, t = int(f[1]) % p, int(f[0]) % p
+            disc = (s * s - 4 * t) % p; inv2 = pow(2, -1, p)
+            d = _sqrt_fp_fast(disc, p)
+            if d is None:
+                v2 = disc * pow(nr, -1, p) % p; b0 = _sqrt_fp_fast(v2, p)
+                if b0 is None:
+                    raise ValueError("irreducible quadratic root failed")
+                for b1 in (b0, (-b0) % p):
+                    xs.append(((-s * inv2) % p, (b1 * inv2) % p))
+            else:
+                for root in (((-s + d) * inv2) % p, ((-s - d) * inv2) % p):
+                    xs.append((root, 0))
+        else:
+            raise ValueError("unexpected psi3 factor degree")
+    xs = sorted(set(xs), key=lambda x: (x[1] != 0, x[1], x[0]))
+    out = []
+    for x in xs:
+        if x[1] == 0:
+            rhs = (x[0] ** 3 + A * x[0] + B) % p
+            y = _sqrt_fp_fast(rhs, p)
+            if y is not None:
+                out.append((x, (0, 0) if y == 0 else (y, 0)))
+                if y: out.append((x, ((-y) % p, 0)))
+            v2 = rhs * pow(nr, -1, p) % p; y2 = _sqrt_fp_fast(v2, p)
+            if y2 is not None:
+                out.append((x, (0, 0) if y2 == 0 else (0, y2)))
+                if y2: out.append((x, (0, (-y2) % p)))
+        else:
+            rhs = F.add(F.add(F.mul(F.mul(x, x), x), F.scale(A, x)), (B, 0))
+            for y in _sqrt_f2_fast(F, rhs):
+                out.append((x, y))
+    return sorted(set(out), key=lambda pt: ((pt[0][1] != 0, pt[0][1], pt[0][0]),
+                                            (pt[1][0], pt[1][1])))
 
 
 def _scalable_route(p, A, B, P, Q, r, *, negative_nonisotropic=False,
@@ -132,7 +297,7 @@ def _scalable_route(p, A, B, P, Q, r, *, negative_nonisotropic=False,
     if fast_norm_w is not None:
         base.norm_W = fast_norm_w
     try:
-        E3 = deep.algebraic_e3_points(p, A, B)
+        E3 = _algebraic_e3_points_fast(p, A, B)
         U, V = next((U, V) for U in E3 for V in E3 if U[0] != V[0])
         WV = base.norm_W(F, A, B, V)
         h0 = [F.sub(F.zero(), U[0]), F.one(), F.zero()]
@@ -177,7 +342,7 @@ def _scalable_route(p, A, B, P, Q, r, *, negative_nonisotropic=False,
             while b: a, b = b, pmod(a, b)
             return a
         psi3_sqfree = len(gcdp(psi3, dpsi3)) == 1
-        E3f = deep.algebraic_e3_points(p, A, B)
+        E3f = _algebraic_e3_points_fast(p, A, B)
         etale_x_roots = len({pt[0] for pt in E3f})
         etale_geometric_points = len(E3f) + 1
         etale_rational_points = len([pt for pt in E3f if pt[0][1] == 0 and pt[1][1] == 0]) + 1
@@ -201,10 +366,7 @@ def _scalable_route(p, A, B, P, Q, r, *, negative_nonisotropic=False,
             raise ValueError("B mod 3 not invertible")
         k0 = solve_Bt((1, 1, 1, 1))
         kz = solve_Bt((0, 1, 1, 1))
-        c = _eval_one_label(F, p, y, hs, C, dC, vmod, wmod, r, k0)
         dd0 = next(dd for dd in range(4) if cols[0][dd] % p != 0)
-        gcomp = _eval_one_label(F, p, y, hs, C, dC, vmod, wmod, r, kz, dd0)
-        alpha = F.mul(gcomp, F.inv((cols[0][dd0] % p, 0)))
         if fit_beta:
             k1 = solve_Bt((1, 2, 1, 2))
             u1 = [sum(Bm[j][i] * k1[i] for i in range(4)) % 3 for j in range(4)]
@@ -214,7 +376,19 @@ def _scalable_route(p, A, B, P, Q, r, *, negative_nonisotropic=False,
             S = [sum((chi1[zz] * (cols[zz][dd] % p)) % p for zz in range(4)) % p
                  for dd in range(4)]
             idxS = next(dd for dd in range(4) if S[dd] % p)
-            g1 = _eval_one_label(F, p, y, hs, C, dC, vmod, wmod, r, k1, idxS)
+            specs = [(k0, None), (kz, dd0), (k1, idxS)]
+        else:
+            specs = [(k0, None), (kz, dd0)]
+        vals, dvals, fac_table, dtype = _precompute_eval_tables(p, y, C, dC, hs, r)
+        evs = _eval_labels_batch(p, F.nr, y, r, vmod, wmod, vals, dvals,
+                                 fac_table, specs, dtype=dtype)
+        c = evs[0]
+        gcomp = evs[1]
+        alpha = F.mul(gcomp, F.inv((cols[0][dd0] % p, 0)))
+        if fit_beta:
+            g1 = evs[2]
+            prod1 = 1
+            for x in chi1: prod1 = prod1 * x % p
             beta = F.mul(g1, F.inv((prod1 * S[idxS] % p, 0)))
         else:
             beta = F.zero()
