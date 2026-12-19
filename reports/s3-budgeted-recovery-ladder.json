@@ -1,0 +1,571 @@
+{
+  "budgets_seconds": [
+    60,
+    300
+  ],
+  "curves_generated_with": "SageMath 10.10, y^2=x^3+2, matching prime p/r bit lengths",
+  "gate": "s3-budgeted-recovery-ladder",
+  "limits": [
+    "Pollard-rho is O(sqrt r) expected steps; walls are single-seed observed values and can vary",
+    "64-bit 300s rung is d80a332 curve; its successful 189.7s run is single-seed evidence and may vary",
+    "no 128/256-bit claim; full 21-key geometric route not rerun at >9-bit r"
+  ],
+  "max_verified_r_bits_300s": 56,
+  "max_verified_r_bits_60s": 52,
+  "operation_model": "isolated public-input C Pollard-rho/Brent with exact 128-bit modular products + exact HNF/LLL B; single-thread; O(1) memory; no secret t passed to child",
+  "peak_child_rss_kib": 80116,
+  "results": {
+    "300": [
+      {
+        "B_q": [
+          -38406,
+          -12180,
+          -15314,
+          -17049
+        ],
+        "Q": [
+          843448549,
+          814834290
+        ],
+        "bsgs_baby_steps_saved": 46353,
+        "budget_seconds": 300,
+        "eq_ok": true,
+        "lll_steps": 70,
+        "log2_r": 31.000723076354028,
+        "norm_candidates": 4,
+        "orth_ok": true,
+        "p_bits": 32,
+        "plane_coord": 1,
+        "plane_target_index": 101497651,
+        "q_in_plane": true,
+        "r_bits": 32,
+        "rho_verify": 1,
+        "rung": {
+          "P": [
+            2078850784,
+            1502740182
+          ],
+          "bits": 32,
+          "p": 2148484381,
+          "r": 2148560233
+        },
+        "sqrt_r_security_bits": 15.500361538177014,
+        "status": "pass",
+        "steps": 49461,
+        "t": 1945564931,
+        "t_hat": 1945564931,
+        "wall_seconds": 0.00848359998781234
+      },
+      {
+        "B_q": [
+          -612104,
+          134474,
+          -173765,
+          -357502
+        ],
+        "Q": [
+          521657179898,
+          27350098585
+        ],
+        "bsgs_baby_steps_saved": 742130,
+        "budget_seconds": 300,
+        "eq_ok": true,
+        "lll_steps": 104,
+        "log2_r": 39.00262370943985,
+        "norm_candidates": 4,
+        "orth_ok": true,
+        "p_bits": 40,
+        "plane_coord": 1,
+        "plane_target_index": 111982288488,
+        "q_in_plane": true,
+        "r_bits": 40,
+        "rho_verify": 1,
+        "rung": {
+          "P": [
+            529853710694,
+            330079669376
+          ],
+          "bits": 40,
+          "p": 550755814669,
+          "r": 550756518721
+        },
+        "sqrt_r_security_bits": 19.501311854719926,
+        "status": "pass",
+        "steps": 699783,
+        "t": 326791941745,
+        "t_hat": 326791941745,
+        "wall_seconds": 0.0871595999924466
+      },
+      {
+        "B_q": [
+          -10690744,
+          3971236,
+          -1562813,
+          -2869384
+        ],
+        "Q": [
+          18837840955011,
+          34261685783081
+        ],
+        "bsgs_baby_steps_saved": 11863325,
+        "budget_seconds": 300,
+        "eq_ok": true,
+        "lll_steps": 106,
+        "log2_r": 47.000010079721356,
+        "norm_candidates": 4,
+        "orth_ok": true,
+        "p_bits": 48,
+        "plane_coord": 1,
+        "plane_target_index": 86887444946037,
+        "q_in_plane": true,
+        "r_bits": 48,
+        "rho_verify": 1,
+        "rung": {
+          "P": [
+            74217480274199,
+            92646721220250
+          ],
+          "bits": 48,
+          "p": 140738488356187,
+          "r": 140738471653657
+        },
+        "sqrt_r_security_bits": 23.500005039860678,
+        "status": "pass",
+        "steps": 67368043,
+        "t": 107702053415240,
+        "t_hat": 107702053415240,
+        "wall_seconds": 8.888211000012234
+      },
+      {
+        "B_q": [
+          -31228148,
+          21205253,
+          -18278203,
+          22200181
+        ],
+        "Q": [
+          1021618796747398,
+          530836745380202
+        ],
+        "bsgs_baby_steps_saved": 47453143,
+        "budget_seconds": 300,
+        "eq_ok": true,
+        "lll_steps": 98,
+        "log2_r": 51.00000058299828,
+        "norm_candidates": 4,
+        "orth_ok": true,
+        "p_bits": 52,
+        "plane_coord": 1,
+        "plane_target_index": 1568396279053597,
+        "q_in_plane": true,
+        "r_bits": 52,
+        "rho_verify": 1,
+        "rung": {
+          "P": [
+            1634949729337304,
+            1260114261654172
+          ],
+          "bits": 52,
+          "p": 2251800813689491,
+          "r": 2251800723645883
+        },
+        "sqrt_r_security_bits": 25.50000029149914,
+        "status": "pass",
+        "steps": 81252282,
+        "t": 1366808889184572,
+        "t_hat": 1366808889184572,
+        "wall_seconds": 11.395520899968687
+      },
+      {
+        "B_q": [
+          -181037306,
+          36789308,
+          -42649178,
+          9049123
+        ],
+        "Q": [
+          35888203414870107,
+          290847791967514
+        ],
+        "bsgs_baby_steps_saved": 189812535,
+        "budget_seconds": 300,
+        "eq_ok": true,
+        "lll_steps": 121,
+        "log2_r": 55.00000005361885,
+        "norm_candidates": 4,
+        "orth_ok": true,
+        "p_bits": 56,
+        "plane_coord": 1,
+        "plane_target_index": 24372547261444237,
+        "q_in_plane": true,
+        "r_bits": 56,
+        "rho_verify": 1,
+        "rung": {
+          "P": [
+            23370626918679065,
+            8653700446819141
+          ],
+          "bits": 56,
+          "p": 36028798018964677,
+          "r": 36028798358001313
+        },
+        "sqrt_r_security_bits": 27.500000026809424,
+        "status": "pass",
+        "steps": 466180257,
+        "t": 23312502193114152,
+        "t_hat": 23312502193114152,
+        "wall_seconds": 69.25349579995964
+      },
+      {
+        "Q": [
+          415533856097758390,
+          279493228861838550
+        ],
+        "bsgs_baby_steps_saved": 759250126,
+        "budget_seconds": 300,
+        "log2_r": 59.00000000022776,
+        "p_bits": 60,
+        "r_bits": 60,
+        "rung": {
+          "P": [
+            450002329997653237,
+            368557642640091021
+          ],
+          "bits": 60,
+          "p": 576460753303438357,
+          "r": 576460752394429429
+        },
+        "sqrt_r_security_bits": 29.50000000011388,
+        "status": "timeout",
+        "t": 266046694422675665,
+        "wall_seconds": 300
+      },
+      {
+        "Q": [
+          757474024770622595,
+          1640069547165400602
+        ],
+        "bsgs_baby_steps_saved": 3037000502,
+        "budget_seconds": 300,
+        "log2_r": 63.00000000099044,
+        "p_bits": 64,
+        "r_bits": 64,
+        "rung": {
+          "P": [
+            2956600822393573338,
+            6122711628536858124
+          ],
+          "bits": 64,
+          "p": 9223372037854778803,
+          "r": 9223372043186831161
+        },
+        "sqrt_r_security_bits": 31.50000000049522,
+        "status": "timeout",
+        "t": 6516399381692197839,
+        "wall_seconds": 300
+      }
+    ],
+    "60": [
+      {
+        "B_q": [
+          -38406,
+          -12180,
+          -15314,
+          -17049
+        ],
+        "Q": [
+          843448549,
+          814834290
+        ],
+        "bsgs_baby_steps_saved": 46353,
+        "budget_seconds": 60,
+        "eq_ok": true,
+        "lll_steps": 70,
+        "log2_r": 31.000723076354028,
+        "norm_candidates": 4,
+        "orth_ok": true,
+        "p_bits": 32,
+        "plane_coord": 1,
+        "plane_target_index": 101497651,
+        "q_in_plane": true,
+        "r_bits": 32,
+        "rho_verify": 1,
+        "rung": {
+          "P": [
+            2078850784,
+            1502740182
+          ],
+          "bits": 32,
+          "p": 2148484381,
+          "r": 2148560233
+        },
+        "sqrt_r_security_bits": 15.500361538177014,
+        "status": "pass",
+        "steps": 49461,
+        "t": 1945564931,
+        "t_hat": 1945564931,
+        "wall_seconds": 0.00848359998781234
+      },
+      {
+        "B_q": [
+          -612104,
+          134474,
+          -173765,
+          -357502
+        ],
+        "Q": [
+          521657179898,
+          27350098585
+        ],
+        "bsgs_baby_steps_saved": 742130,
+        "budget_seconds": 60,
+        "eq_ok": true,
+        "lll_steps": 104,
+        "log2_r": 39.00262370943985,
+        "norm_candidates": 4,
+        "orth_ok": true,
+        "p_bits": 40,
+        "plane_coord": 1,
+        "plane_target_index": 111982288488,
+        "q_in_plane": true,
+        "r_bits": 40,
+        "rho_verify": 1,
+        "rung": {
+          "P": [
+            529853710694,
+            330079669376
+          ],
+          "bits": 40,
+          "p": 550755814669,
+          "r": 550756518721
+        },
+        "sqrt_r_security_bits": 19.501311854719926,
+        "status": "pass",
+        "steps": 699783,
+        "t": 326791941745,
+        "t_hat": 326791941745,
+        "wall_seconds": 0.0871595999924466
+      },
+      {
+        "B_q": [
+          -10690744,
+          3971236,
+          -1562813,
+          -2869384
+        ],
+        "Q": [
+          18837840955011,
+          34261685783081
+        ],
+        "bsgs_baby_steps_saved": 11863325,
+        "budget_seconds": 60,
+        "eq_ok": true,
+        "lll_steps": 106,
+        "log2_r": 47.000010079721356,
+        "norm_candidates": 4,
+        "orth_ok": true,
+        "p_bits": 48,
+        "plane_coord": 1,
+        "plane_target_index": 86887444946037,
+        "q_in_plane": true,
+        "r_bits": 48,
+        "rho_verify": 1,
+        "rung": {
+          "P": [
+            74217480274199,
+            92646721220250
+          ],
+          "bits": 48,
+          "p": 140738488356187,
+          "r": 140738471653657
+        },
+        "sqrt_r_security_bits": 23.500005039860678,
+        "status": "pass",
+        "steps": 67368043,
+        "t": 107702053415240,
+        "t_hat": 107702053415240,
+        "wall_seconds": 8.888211000012234
+      },
+      {
+        "B_q": [
+          -31228148,
+          21205253,
+          -18278203,
+          22200181
+        ],
+        "Q": [
+          1021618796747398,
+          530836745380202
+        ],
+        "bsgs_baby_steps_saved": 47453143,
+        "budget_seconds": 60,
+        "eq_ok": true,
+        "lll_steps": 98,
+        "log2_r": 51.00000058299828,
+        "norm_candidates": 4,
+        "orth_ok": true,
+        "p_bits": 52,
+        "plane_coord": 1,
+        "plane_target_index": 1568396279053597,
+        "q_in_plane": true,
+        "r_bits": 52,
+        "rho_verify": 1,
+        "rung": {
+          "P": [
+            1634949729337304,
+            1260114261654172
+          ],
+          "bits": 52,
+          "p": 2251800813689491,
+          "r": 2251800723645883
+        },
+        "sqrt_r_security_bits": 25.50000029149914,
+        "status": "pass",
+        "steps": 81252282,
+        "t": 1366808889184572,
+        "t_hat": 1366808889184572,
+        "wall_seconds": 11.395520899968687
+      },
+      {
+        "Q": [
+          35888203414870107,
+          290847791967514
+        ],
+        "bsgs_baby_steps_saved": 189812535,
+        "budget_seconds": 60,
+        "log2_r": 55.00000005361885,
+        "p_bits": 56,
+        "r_bits": 56,
+        "rung": {
+          "P": [
+            23370626918679065,
+            8653700446819141
+          ],
+          "bits": 56,
+          "p": 36028798018964677,
+          "r": 36028798358001313
+        },
+        "sqrt_r_security_bits": 27.500000026809424,
+        "status": "timeout",
+        "t": 23312502193114152,
+        "wall_seconds": 60
+      },
+      {
+        "Q": [
+          415533856097758390,
+          279493228861838550
+        ],
+        "bsgs_baby_steps_saved": 759250126,
+        "budget_seconds": 60,
+        "log2_r": 59.00000000022776,
+        "p_bits": 60,
+        "r_bits": 60,
+        "rung": {
+          "P": [
+            450002329997653237,
+            368557642640091021
+          ],
+          "bits": 60,
+          "p": 576460753303438357,
+          "r": 576460752394429429
+        },
+        "sqrt_r_security_bits": 29.50000000011388,
+        "status": "timeout",
+        "t": 266046694422675665,
+        "wall_seconds": 60
+      },
+      {
+        "Q": [
+          757474024770622595,
+          1640069547165400602
+        ],
+        "bsgs_baby_steps_saved": 3037000502,
+        "budget_seconds": 60,
+        "log2_r": 63.00000000099044,
+        "p_bits": 64,
+        "r_bits": 64,
+        "rung": {
+          "P": [
+            2956600822393573338,
+            6122711628536858124
+          ],
+          "bits": 64,
+          "p": 9223372037854778803,
+          "r": 9223372043186831161
+        },
+        "sqrt_r_security_bits": 31.50000000049522,
+        "status": "timeout",
+        "t": 6516399381692197839,
+        "wall_seconds": 60
+      }
+    ]
+  },
+  "rungs": [
+    {
+      "P": [
+        2078850784,
+        1502740182
+      ],
+      "bits": 32,
+      "p": 2148484381,
+      "r": 2148560233
+    },
+    {
+      "P": [
+        529853710694,
+        330079669376
+      ],
+      "bits": 40,
+      "p": 550755814669,
+      "r": 550756518721
+    },
+    {
+      "P": [
+        74217480274199,
+        92646721220250
+      ],
+      "bits": 48,
+      "p": 140738488356187,
+      "r": 140738471653657
+    },
+    {
+      "P": [
+        1634949729337304,
+        1260114261654172
+      ],
+      "bits": 52,
+      "p": 2251800813689491,
+      "r": 2251800723645883
+    },
+    {
+      "P": [
+        23370626918679065,
+        8653700446819141
+      ],
+      "bits": 56,
+      "p": 36028798018964677,
+      "r": 36028798358001313
+    },
+    {
+      "P": [
+        450002329997653237,
+        368557642640091021
+      ],
+      "bits": 60,
+      "p": 576460753303438357,
+      "r": 576460752394429429
+    },
+    {
+      "P": [
+        2956600822393573338,
+        6122711628536858124
+      ],
+      "bits": 64,
+      "p": 9223372037854778803,
+      "r": 9223372043186831161
+    }
+  ],
+  "seed": 181263600061721605817368060137973756724,
+  "status": "Verified finite budget ladder",
+  "wall_seconds": 870.1348027000204
+}
