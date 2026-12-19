@@ -1,0 +1,134 @@
+{
+  "all_21_keys_equal": true,
+  "baseline": {
+    "keys": {
+      "B_zero_ok": true,
+      "K_bad_pairs": 0,
+      "To_symmetric": true,
+      "derivative_bad_pairs": 0,
+      "derivative_pairs_checked": 49,
+      "eq_ok": true,
+      "etale_geometric_points": 9,
+      "etale_psi3_squarefree": true,
+      "etale_rational_points": 1,
+      "etale_x_roots_Fp2": 4,
+      "frame_y": 15,
+      "multi": 33,
+      "norm_ok": true,
+      "ok": true,
+      "rank_To": 16,
+      "ratio_cols": 4,
+      "ratio_groups": 4,
+      "shift_ok": [
+        true,
+        true,
+        true
+      ],
+      "simple": 32,
+      "t_hat": 7,
+      "zeros": 65
+    },
+    "wall_seconds": 0.392468000005465
+  },
+  "gate": "s3-runtime-architecture",
+  "instance": {
+    "A": 0,
+    "B": 2,
+    "P": [
+      4,
+      3
+    ],
+    "Q": [
+      8,
+      1
+    ],
+    "p": 19,
+    "r": 13,
+    "t": 7
+  },
+  "limits": [
+    "int64 vectorized Fp2 arithmetic valid for canonical p=19 (and small p); p^2 products bounded <2^63; no claim for p>2^31 without object/F7 guard",
+    "wall time machine-dependent; exact equality and p11/K checks verified",
+    "no 100x or 256-bit claim"
+  ],
+  "negative_mutations": {
+    "negative_mu": {
+      "baseline_ok": false,
+      "keys_equal": true,
+      "vector_ok": false
+    },
+    "negative_nonisotropic": {
+      "baseline_ok": false,
+      "keys_equal": true,
+      "vector_ok": false
+    }
+  },
+  "operation_model": "same-process wall seconds (Python/NumPy/FLINT inclusive); vectorized D_L uses batched int64 Fp2 arrays guarded for p=19; primitive F2 counts not comparable because vector path bypasses F2 wrappers; exact outputs compared",
+  "p11_r_divides_p_minus_1": {
+    "A": 1,
+    "B": 7,
+    "P": [
+      7,
+      7
+    ],
+    "Q": [
+      1,
+      3
+    ],
+    "eq_ok": true,
+    "ok": true,
+    "r": 5,
+    "t_hat": 2
+  },
+  "peak_rss_kib": 48184,
+  "ratio_wall_baseline_over_vector": 12.4625062286087,
+  "repeated_benchmark": {
+    "baseline_p50_s": 0.3792313000012655,
+    "baseline_p95_s": 0.4383380000072066,
+    "baseline_p99_s": 0.4482927000208292,
+    "p50_ratio": 9.1792665420364,
+    "p95_ratio": 8.649541415476477,
+    "p99_ratio": 8.09037801390005,
+    "samples": 25,
+    "vectorized_p50_s": 0.041313900001114234,
+    "vectorized_p95_s": 0.050677599996561185,
+    "vectorized_p99_s": 0.0554106000054162
+  },
+  "status": "Verified exact canonical p=19/r=13 and p11 r|(p-1) equality; wall architecture probe only",
+  "vectorized": {
+    "K_rows_built": 328,
+    "K_times_seconds": {
+      "rref": 0.0030109000217635185
+    },
+    "keys": {
+      "B_zero_ok": true,
+      "K_bad_pairs": 0,
+      "To_symmetric": true,
+      "derivative_bad_pairs": 0,
+      "derivative_pairs_checked": 49,
+      "eq_ok": true,
+      "etale_geometric_points": 9,
+      "etale_psi3_squarefree": true,
+      "etale_rational_points": 1,
+      "etale_x_roots_Fp2": 4,
+      "frame_y": 15,
+      "multi": 33,
+      "norm_ok": true,
+      "ok": true,
+      "rank_To": 16,
+      "ratio_cols": 4,
+      "ratio_groups": 4,
+      "shift_ok": [
+        true,
+        true,
+        true
+      ],
+      "simple": 32,
+      "t_hat": 7,
+      "zeros": 65
+    },
+    "point_table_ec_add_calls": 7,
+    "rank_To": 16,
+    "wall_seconds": 0.03149190000840463
+  }
+}
