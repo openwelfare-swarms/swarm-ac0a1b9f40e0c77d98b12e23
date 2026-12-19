@@ -1,0 +1,129 @@
+{
+  "all_checks_ok": true,
+  "artifact_sha256": "0dece8b0e010d2e61ca4621fa5a403d33a53d8725fc596cba24e0eabaf63cd27",
+  "barrier_evidence": "p, r, trace=p+1-r, omega, lambda are unchanged across sampled fresh t; the only gain is three automorphism orbits in rho (constant sqrt(3)), leaving Omega(sqrt r) group operations. MOV embedding degrees are not small for the 16/64-bit fixtures up to 200000 search.",
+  "gate": "s3-nongeneric-structure-attack",
+  "implications": {
+    "100x": "Non-generic j=0 CM gives at most a constant sqrt(3) improvement, not a 100x or sub-sqrt-r reduction; finite wrapper ratios remain wrapper counts.",
+    "256bit": "No sub-sqrt exact index formula demonstrated; generic rho remains ~2^128 group ops for 256-bit prime order unless a pairing/MOV-friendly curve or index calculus is supplied."
+  },
+  "negative_controls": {
+    "all_fail_as_expected": true
+  },
+  "operation_model": "exact Fp arithmetic; CM map one Fp multiplication; lambda via one modular sqrt; GLV rho expected Theta(sqrt(r/3)); generic-group lower bound sqrt(r)",
+  "peak_rss_kib": 81668,
+  "public_relation": "For A=0 (j=0), phi(x,y)=(omega*x,y) is a known order-3 endomorphism and phi(Q)=[lambda]Q for lambda^2+lambda+1=0 mod r, independent of t; it supplies no new equation for t.",
+  "rows": [
+    {
+      "cm_endomorphism": {
+        "j_invariant_zero": true,
+        "lambda_eigenvalue_mod_r": 3,
+        "lambda_poly_zero": true,
+        "omega_cube_root_unity": 11,
+        "p_mod3": 1,
+        "phi_P_equals_lambda_P": true,
+        "phi_Q_equals_lambda_Q": true,
+        "phi_orbit_size_on_generator": 3,
+        "r_mod3": 1
+      },
+      "curve": "p19_r13",
+      "embedding_degree_found": 12,
+      "embedding_degree_search_limit": 200000,
+      "endomorphism_glv_constant_speedup": "sqrt(3) (~1.732x) only; not sub-sqrt",
+      "generic_sqrt_r": 3.605551275463989,
+      "glv_rho_expected_group_ops_sqrt_r_over_sqrt3": 2.0816659994661326,
+      "log2_r": 3.700439718141092,
+      "negative_wrong_lambda_fails": true,
+      "negative_wrong_omega_fails": true,
+      "p_bits": 5,
+      "phi_Q_lambda_Q_for_all_sampled_t": true,
+      "public_algebra_t_independent": true,
+      "r_bits": 4,
+      "sampled_t_count": 6
+    },
+    {
+      "cm_endomorphism": {
+        "j_invariant_zero": true,
+        "lambda_eigenvalue_mod_r": 9,
+        "lambda_poly_zero": true,
+        "omega_cube_root_unity": 61,
+        "p_mod3": 1,
+        "phi_P_equals_lambda_P": true,
+        "phi_Q_equals_lambda_Q": true,
+        "phi_orbit_size_on_generator": 3,
+        "r_mod3": 1
+      },
+      "curve": "p97_r13",
+      "embedding_degree_found": 12,
+      "embedding_degree_search_limit": 200000,
+      "endomorphism_glv_constant_speedup": "sqrt(3) (~1.732x) only; not sub-sqrt",
+      "generic_sqrt_r": 3.605551275463989,
+      "glv_rho_expected_group_ops_sqrt_r_over_sqrt3": 2.0816659994661326,
+      "log2_r": 3.700439718141092,
+      "negative_wrong_lambda_fails": true,
+      "negative_wrong_omega_fails": true,
+      "p_bits": 7,
+      "phi_Q_lambda_Q_for_all_sampled_t": true,
+      "public_algebra_t_independent": true,
+      "r_bits": 4,
+      "sampled_t_count": 7
+    },
+    {
+      "cm_endomorphism": {
+        "j_invariant_zero": true,
+        "lambda_eigenvalue_mod_r": 1197,
+        "lambda_poly_zero": true,
+        "omega_cube_root_unity": 12603,
+        "p_mod3": 1,
+        "phi_P_equals_lambda_P": true,
+        "phi_Q_equals_lambda_Q": true,
+        "phi_orbit_size_on_generator": 3,
+        "r_mod3": 1
+      },
+      "curve": "p33211_r33349",
+      "embedding_degree_found": 8337,
+      "embedding_degree_search_limit": 200000,
+      "endomorphism_glv_constant_speedup": "sqrt(3) (~1.732x) only; not sub-sqrt",
+      "generic_sqrt_r": 182.61708572858126,
+      "glv_rho_expected_group_ops_sqrt_r_over_sqrt3": 105.43402360402136,
+      "log2_r": 15.025355881089117,
+      "negative_wrong_lambda_fails": true,
+      "negative_wrong_omega_fails": true,
+      "p_bits": 16,
+      "phi_Q_lambda_Q_for_all_sampled_t": true,
+      "public_algebra_t_independent": true,
+      "r_bits": 16,
+      "sampled_t_count": 9
+    },
+    {
+      "cm_endomorphism": {
+        "j_invariant_zero": true,
+        "lambda_eigenvalue_mod_r": 9171119278720122049,
+        "lambda_poly_zero": true,
+        "omega_cube_root_unity": 7181899306619065248,
+        "p_mod3": 1,
+        "phi_P_equals_lambda_P": true,
+        "phi_Q_equals_lambda_Q": true,
+        "phi_orbit_size_on_generator": 3,
+        "r_mod3": 1
+      },
+      "curve": "p64_r64",
+      "embedding_degree_found": null,
+      "embedding_degree_search_limit": 200000,
+      "endomorphism_glv_constant_speedup": "sqrt(3) (~1.732x) only; not sub-sqrt",
+      "generic_sqrt_r": 3037000501.0185347,
+      "glv_rho_expected_group_ops_sqrt_r_over_sqrt3": 1753413056.7920794,
+      "log2_r": 63.00000000099044,
+      "negative_wrong_lambda_fails": true,
+      "negative_wrong_omega_fails": true,
+      "p_bits": 64,
+      "phi_Q_lambda_Q_for_all_sampled_t": true,
+      "public_algebra_t_independent": true,
+      "r_bits": 64,
+      "sampled_t_count": 9
+    }
+  ],
+  "seed": 20261219,
+  "status": "Verified exact j=0 CM endomorphism relation; constant sqrt(3) speedup only; no sub-sqrt exact algebraic index formula found",
+  "wall_seconds": 0.05445680004777387
+}
