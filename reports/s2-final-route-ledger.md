@@ -30,8 +30,8 @@ with the same wrapper; all 21 observable keys are equal (`all_21_equal=true`).
 
 | route | F2 mul | F2 add | F2 sub | F2 inv | F2 scale | total F2 | wall (s) |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| canonical baseline `93d31dd` | 312,981 | 82,126 | 12,392 | 1,565 | 31,103 | 440,167 | 0.421 |
-| integrated + point-table | 102,249 | 44,885 | 5,377 | 164 | 32,757 | 185,432 | 0.232 |
+| canonical baseline `93d31dd` | 312,981 | 82,126 | 12,392 | 1,565 | 31,103 | 440,167 | 0.465 |
+| integrated + point-table | 102,249 | 44,885 | 5,377 | 164 | 32,757 | 185,432 | 0.257 |
 | ratio baseline/final | **3.061x** | **1.830x** | 2.305x | 9.543x | 0.950x | **2.374x** | **1.811x** |
 
 The ratio is `3.061x` F2 multiplication, `1.830x` F2 addition, `2.374x`
