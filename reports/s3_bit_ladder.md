@@ -43,4 +43,4 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 
   /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python scripts/s3_bit_ladder.py
 ```
 
-Artifact: \`reports/s3-bit-ladder.json\` (SHA-256 \`083f7227788898ade0ca4dc2f3534c6cc61612a01707b707d0af1bdf2bb7873b\`).
+Artifact: \`reports/s3-bit-ladder.json\` (SHA-256 \`28fd177f158d676393faabf63dbebb0906887eb575bc4681c0aa26ed15139655\`).
