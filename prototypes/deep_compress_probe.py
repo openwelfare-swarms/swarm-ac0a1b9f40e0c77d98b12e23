@@ -57,6 +57,8 @@ def algebraic_e3_points(p, A, B):
                 x = (a, b)
                 if poly_eval(x) == (0, 0):
                     xs.append(x)
+            if len(xs) >= 4:
+                break
         xs = list(dict.fromkeys(xs))
     out = []
     for x in xs:
@@ -80,24 +82,72 @@ def algebraic_e3_points(p, A, B):
     return list(dict.fromkeys(out))
 
 
+def _sqrt_mod(a, p):
+    a %= p
+    if a == 0:
+        return 0
+    if pow(a, (p - 1) // 2, p) != 1:
+        return None
+    if p % 4 == 3:
+        return pow(a, (p + 1) // 4, p)
+    q = p - 1
+    s = 0
+    while q % 2 == 0:
+        q //= 2
+        s += 1
+    z = 2
+    while pow(z, (p - 1) // 2, p) != p - 1:
+        z += 1
+    m = s
+    c = pow(z, q, p)
+    t = pow(a, q, p)
+    r = pow(a, (q + 1) // 2, p)
+    while t != 1:
+        i = 0
+        tt = t
+        while tt != 1:
+            tt = tt * tt % p
+            i += 1
+        b = pow(c, 1 << (m - i - 1), p)
+        m = i
+        c = b * b % p
+        t = t * c % p
+        r = r * b % p
+    return r
+
+
 def _points(p, A, B):
+    """Exact O(p log p) point list via modular square roots (no p^2 scan)."""
     pts = [None]
     for x in range(p):
         rhs = (x**3 + A * x + B) % p
-        for y in range(p):
-            if y * y % p == rhs:
-                pts.append((x, y))
+        y = _sqrt_mod(rhs, p)
+        if y is not None:
+            pts.append((x, y))
+            if y != 0:
+                pts.append((x, (-y) % p))
     return pts
 
 
 def build_k_rows_fast(p, A, B, row_limit=328, seed=7):
+    """Build sparse K rows with exact O(p log p) point list and bounded pair sampling.
+
+    For small point sets (n^2 <= 10^6) enumerate all pairs deterministically;
+    for larger p, sample pairs directly without materializing n^2 pairs.
+    """
     pts = _points(p, A, B)
-    pairs = [(T, U) for T in pts for U in pts]
-    random.Random(seed).shuffle(pairs)
     def frame(T):
         return [0, 0, 1] if T is None else [1, T[0] % p, T[1] % p]
     rows = []
-    for T, U in pairs:
+    if len(pts) * len(pts) <= 1_000_000:
+        pairs = [(T, U) for T in pts for U in pts]
+        random.Random(seed).shuffle(pairs)
+        pair_iter = iter(pairs)
+    else:
+        rng = random.Random(seed)
+        pair_iter = ((pts[rng.randrange(len(pts))], pts[rng.randrange(len(pts))])
+                     for _ in range(row_limit * 20))
+    for T, U in pair_iter:
         if len(rows) >= row_limit:
             break
         negU = None if U is None else (U[0], (-U[1]) % p)
@@ -193,13 +243,26 @@ def plane_lattice_basis(p, A, P, Q, r):
     wmod = [(aw[i] + bw[i] * qidx) % r for i in range(4)]
     planeset = {tuple((a * vmod[i] + b * wmod[i]) % r for i in range(4))
                 for a in range(r) for b in range(r)}
-    L = math.isqrt(r) + 2
+    L = math.isqrt(r)
+    by_sum = {}
+    for a in range(-L, L + 1):
+        for b in range(-L, L + 1):
+            sm = a * a + b * b
+            if sm <= r:
+                by_sum.setdefault(sm, []).append((a, b))
+    qvecs = []
+    for sm, first in by_sum.items():
+        rem = r - sm
+        if rem not in by_sum:
+            continue
+        for a, b in first:
+            for c, d in by_sum[rem]:
+                q = (a, b, c, d)
+                if tuple(x % r for x in q) in planeset:
+                    qvecs.append(q)
+    qvecs = sorted(set(qvecs))
     found = []
-    for q in product(range(-L, L + 1), repeat=4):
-        if sum(x * x for x in q) != r:
-            continue
-        if tuple(x % r for x in q) not in planeset:
-            continue
+    for q in qvecs:
         cols = full._basis_cols(q)
         dot = [[sum(cols[a][i] * cols[b][i] for i in range(4)) for b in range(4)]
                for a in range(4)]

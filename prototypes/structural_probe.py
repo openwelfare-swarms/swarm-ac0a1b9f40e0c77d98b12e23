@@ -64,7 +64,7 @@ def eval_one_label(F, p, y, hs, C, dC, vmod, wmod, r, lab, dd=None):
 
 
 def solve_structural(p, A, B, P, Q, r, *, negative_nonisotropic=False,
-                     negative_mu=False, use_deep_gate=False):
+                     negative_mu=False, use_deep_gate=False, fit_beta=False):
     """Full structural solve.  With use_deep_gate=False, D/dD are synthesized."""
     t0 = time.perf_counter()
     F = base.make_F2(p)
@@ -145,13 +145,26 @@ def solve_structural(p, A, B, P, Q, r, *, negative_nonisotropic=False,
         raise ValueError("B mod 3 not invertible")
     k0 = solve_Bt((1, 1, 1, 1))
     kz = solve_Bt((0, 1, 1, 1))
-    # Evaluate one nonzero D label and one simple-zero derivative component.
-    c = eval_one_label(F, p, y, hs, C, dC, vmod, wmod, r, k0)  # prod chi(1,1,1,1)=1
+    c = eval_one_label(F, p, y, hs, C, dC, vmod, wmod, r, k0)
     z = 0
     dd0 = next(dd for dd in range(4) if cols[z][dd] % p != 0)
     gcomp = eval_one_label(F, p, y, hs, C, dC, vmod, wmod, r, kz, dd0)
-    cp = F.mul(gcomp, F.inv((cols[z][dd0] % p, 0)))
-    D, dD = deep.analytic_dl(p, cols, c, cp)
+    alpha = F.mul(gcomp, F.inv((cols[z][dd0] % p, 0)))
+    if fit_beta:
+        k1 = solve_Bt((1, 2, 1, 2))
+        u1 = [sum(Bm[j][i] * k1[i] for i in range(4)) % 3 for j in range(4)]
+        chi1 = [1 if x == 1 else -1 if x == 2 else 0 for x in u1]
+        prod1 = 1
+        for x in chi1:
+            prod1 = prod1 * x % p
+        S = [sum((chi1[zz] * (cols[zz][dd] % p)) % p for zz in range(4)) % p
+             for dd in range(4)]
+        idxS = next(dd for dd in range(4) if S[dd] % p)
+        g1 = eval_one_label(F, p, y, hs, C, dC, vmod, wmod, r, k1, idxS)
+        beta = F.mul(g1, F.inv((prod1 * S[idxS] % p, 0)))
+    else:
+        beta = F.zero()
+    D, dD = deep.analytic_dl(p, cols, c, alpha, beta)
     if negative_mu:
         for k in range(81):
             dD[k][0] = F.scale(16, dD[k][0])
@@ -233,7 +246,7 @@ def solve_structural(p, A, B, P, Q, r, *, negative_nonisotropic=False,
         "K_rank_flint": krank, "K_rows_built": krows, "K_times_seconds": ktimes,
         "point_table_ec_add_calls": ec_adds, "point_table_q_index": qidx,
         "ok": ok, "wall_seconds": time.perf_counter() - t0,
-        "_K": K, "_D": D, "_dD": dD, "_c": c, "_cp": cp,
+        "_K": K, "_D": D, "_dD": dD, "_c": c, "_alpha": alpha, "_beta": beta,
     }
 
 
@@ -378,7 +391,8 @@ def main():
         "structural_law": {
             "D_formula": "D(k)=c*prod_j chi((B^T k)_j), chi(0)=0, chi(1)=1, chi(2)=-1",
             "dD_formula": "dD(k)_dd=cp*(prod_{j!=z}chi(u_j))*B_{z,dd} for simple zero u_z=0; else 0",
-            "c": list(struct_res["_c"]), "cp": list(struct_res["_cp"]),
+            "c": list(struct_res["_c"]), "alpha": list(struct_res["_alpha"]),
+            "beta": list(struct_res["_beta"]),
             "B_first_q": [-2, -2, -2, -1],
             "number_of_B_candidates": 8,
         },
