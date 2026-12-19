@@ -30,12 +30,12 @@ with the same wrapper; all 21 observable keys are equal (`all_21_equal=true`).
 
 | route | F2 mul | F2 add | F2 sub | F2 inv | F2 scale | total F2 | wall (s) |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| canonical baseline `93d31dd` | 312,981 | 82,126 | 12,392 | 1,565 | 31,103 | 440,167 | 0.443 |
-| integrated + point-table | 102,249 | 44,885 | 5,377 | 164 | 32,757 | 185,432 | 0.256 |
-| ratio baseline/final | **3.061x** | **1.830x** | 2.305x | 9.543x | 0.950x | **2.374x** | **1.729x** |
+| canonical baseline `93d31dd` | 312,981 | 82,126 | 12,392 | 1,565 | 31,103 | 440,167 | 0.421 |
+| integrated + point-table | 102,249 | 44,885 | 5,377 | 164 | 32,757 | 185,432 | 0.232 |
+| ratio baseline/final | **3.061x** | **1.830x** | 2.305x | 9.543x | 0.950x | **2.374x** | **1.811x** |
 
 The ratio is `3.061x` F2 multiplication, `1.830x` F2 addition, `2.374x`
-all-five F2 primitive total, and `1.729x` wall on this recorded run. Scale
+all-five F2 primitive total, and `1.811x` wall on the recorded JSON run (machine-dependent). Scale
 calls increase (31,103→32,757); this is not a uniform improvement in every
 primitive class. Point-table substitution changes elliptic `ec_add` calls
 `112→7` (`16x`), reported separately because that stage is outside the F2
