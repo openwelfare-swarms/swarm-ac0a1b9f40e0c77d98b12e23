@@ -1,0 +1,218 @@
+{
+  "budget": {
+    "rss_kib": 3145728,
+    "wall_seconds": 3600
+  },
+  "curves_generated_with": "SageMath 10.10; A=0,B=2; p=next_prime(2^(bits-1)+10^9), increment p until EllipticCurve.order() is prime of matching bit length",
+  "gate": "s3-order-ladder",
+  "limits": [
+    "matched prime-order verification/recovery only; not full 21-key geometric route at 16/32 bits",
+    "full structural 21-key route additionally passed at 8-bit matched p/r=139/163",
+    "BSGS is O(sqrt r) time/memory; 64-bit requires ~3.037e9 baby steps and exceeds declared 3 GiB/60 min budget",
+    "no 64/128/256-bit recovery claim; curves at those sizes are constructed/validated but recovery stops at budget obstruction",
+    "sqrt-r security bits reported as 0.5 log2(r), not a 256-bit/security claim"
+  ],
+  "max_verified_order_bits": 32,
+  "max_verified_p_bits": 32,
+  "max_verified_r_bits": 32,
+  "operation_model": "isolated public-input child; exact BSGS plane indices + exact HNF/LLL norm-r B extraction; exact Fp arithmetic; no secret t passed",
+  "passed": 3,
+  "peak_child_rss_kib": 89952,
+  "rungs": [
+    {
+      "Q": [
+        31,
+        66
+      ],
+      "basis_norms": [
+        163,
+        163,
+        163,
+        163
+      ],
+      "bsgs_baby_steps_required": 13,
+      "checks_ok": true,
+      "eq_ok": true,
+      "full_structural": {
+        "B_zero_ok": true,
+        "K_bad_pairs": 0,
+        "derivative_bad_pairs": 0,
+        "eq_ok": true,
+        "etale_geometric_points": 9,
+        "etale_x_roots_Fp2": 4,
+        "multi": 33,
+        "norm_ok": true,
+        "ok": true,
+        "rank_To": 16,
+        "ratio_groups": 4,
+        "simple": 32,
+        "status": "pass",
+        "t_hat": 20,
+        "wall_seconds": 1.9051855999859981,
+        "zeros": 65
+      },
+      "lll_steps": 21,
+      "log2_r": 7.348728154231077,
+      "norm_candidates": 4,
+      "orth_ok": true,
+      "p_bits": 8,
+      "parent_eq": true,
+      "q": [
+        -11,
+        -1,
+        5,
+        4
+      ],
+      "q_in_plane": true,
+      "r_bits": 8,
+      "rung": {
+        "A": 0,
+        "B": 2,
+        "P": [
+          85,
+          5
+        ],
+        "bits": 8,
+        "expected_p_bits": 8,
+        "expected_r_bits": 8,
+        "p": 139,
+        "r": 163
+      },
+      "sqrt_r_generic_security_bits": 3.6743640771155386,
+      "status": "pass",
+      "t": 20,
+      "t_hat": 20,
+      "wall_seconds": 0.0096052999724634
+    },
+    {
+      "Q": [
+        18797,
+        32028
+      ],
+      "basis_norms": [
+        33349,
+        33349,
+        33349,
+        33349
+      ],
+      "bsgs_baby_steps_required": 183,
+      "checks_ok": true,
+      "eq_ok": true,
+      "lll_steps": 34,
+      "log2_r": 15.025355881089117,
+      "norm_candidates": 4,
+      "orth_ok": true,
+      "p_bits": 16,
+      "parent_eq": true,
+      "q": [
+        -170,
+        -11,
+        22,
+        62
+      ],
+      "q_in_plane": true,
+      "r_bits": 16,
+      "rung": {
+        "A": 0,
+        "B": 2,
+        "P": [
+          3588,
+          22968
+        ],
+        "bits": 16,
+        "expected_p_bits": 16,
+        "expected_r_bits": 16,
+        "p": 33211,
+        "r": 33349
+      },
+      "sqrt_r_generic_security_bits": 7.512677940544559,
+      "status": "pass",
+      "t": 25557,
+      "t_hat": 25557,
+      "wall_seconds": 0.01112540002213791
+    },
+    {
+      "Q": [
+        1649711871,
+        382536786
+      ],
+      "basis_norms": [
+        2148560233,
+        2148560233,
+        2148560233,
+        2148560233
+      ],
+      "bsgs_baby_steps_required": 46353,
+      "checks_ok": true,
+      "eq_ok": true,
+      "lll_steps": 82,
+      "log2_r": 31.000723076354028,
+      "norm_candidates": 4,
+      "orth_ok": true,
+      "p_bits": 32,
+      "parent_eq": true,
+      "q": [
+        -34956,
+        12489,
+        23810,
+        14274
+      ],
+      "q_in_plane": true,
+      "r_bits": 32,
+      "rung": {
+        "A": 0,
+        "B": 2,
+        "P": [
+          2078850784,
+          1502740182
+        ],
+        "bits": 32,
+        "expected_p_bits": 32,
+        "expected_r_bits": 32,
+        "p": 2148484381,
+        "r": 2148560233
+      },
+      "sqrt_r_generic_security_bits": 15.500361538177014,
+      "status": "pass",
+      "t": 2026429246,
+      "t_hat": 2026429246,
+      "wall_seconds": 0.980800100020133
+    },
+    {
+      "Q": [
+        2393472514494396193,
+        571682750276711671
+      ],
+      "bsgs_baby_steps_required": 3037000502,
+      "log2_r": 63.00000000099044,
+      "p_bits": 64,
+      "parent_eq": false,
+      "r_bits": 64,
+      "reason": "sqrt(r) BSGS baby steps exceed declared 3 GiB/60 min budget (cap precheck 10M steps)",
+      "rung": {
+        "A": 0,
+        "B": 2,
+        "P": [
+          2956600822393573338,
+          6122711628536858124
+        ],
+        "bits": 64,
+        "expected_p_bits": 64,
+        "expected_r_bits": 64,
+        "p": 9223372037854778803,
+        "r": 9223372043186831161
+      },
+      "sqrt_r_generic_security_bits": 31.50000000049522,
+      "status": "budget_obstruction",
+      "t": 7929213529857524423,
+      "wall_seconds": 0.0
+    }
+  ],
+  "seed": 73916367517967389507492953364733974609,
+  "solver": "prototypes/order_solver.py",
+  "solver_sha256": "08fdbb5f79db95dbd169850b852ea90e55a1e8533757d53789f3d38789bf0b34",
+  "status": "Verified matched-prime-order ladder",
+  "stopped": "budget_obstruction_at_64bit",
+  "total": 4,
+  "wall_seconds": 4.206707399978768
+}
