@@ -1,0 +1,430 @@
+{
+  "canonical": {
+    "B_cols": [
+      [
+        -2,
+        -2,
+        -2,
+        -1
+      ],
+      [
+        2,
+        -2,
+        -1,
+        2
+      ],
+      [
+        2,
+        1,
+        -2,
+        -2
+      ],
+      [
+        1,
+        -2,
+        2,
+        -2
+      ]
+    ],
+    "D_dD_law_exact": true,
+    "K_exact": true,
+    "all_21_equal": true,
+    "baseline_keys": {
+      "B_zero_ok": true,
+      "K_bad_pairs": 0,
+      "To_symmetric": true,
+      "derivative_bad_pairs": 0,
+      "derivative_pairs_checked": 49,
+      "eq_ok": true,
+      "etale_geometric_points": 9,
+      "etale_psi3_squarefree": true,
+      "etale_rational_points": 1,
+      "etale_x_roots_Fp2": 4,
+      "frame_y": 15,
+      "multi": 33,
+      "norm_ok": true,
+      "ok": true,
+      "rank_To": 16,
+      "ratio_cols": 4,
+      "ratio_groups": 4,
+      "shift_ok": [
+        true,
+        true,
+        true
+      ],
+      "simple": 32,
+      "t_hat": 7,
+      "zeros": 65
+    },
+    "basis": [
+      [
+        2,
+        2,
+        2,
+        1
+      ],
+      [
+        1,
+        -2,
+        2,
+        -2
+      ],
+      [
+        2,
+        -2,
+        -1,
+        2
+      ],
+      [
+        -2,
+        -1,
+        2,
+        2
+      ]
+    ],
+    "basis_norms": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "ec_add_calls_total": 57,
+    "ec_adds_table": 12,
+    "lll_steps": 17,
+    "negative_mu_ok": false,
+    "negative_nonisotropic_ok": false,
+    "orth_ok": true,
+    "plane_mods": {
+      "vmod": [
+        7,
+        3,
+        4,
+        11
+      ],
+      "wmod": [
+        10,
+        7,
+        11,
+        9
+      ]
+    },
+    "plane_mods_match": true,
+    "q": [
+      -2,
+      -2,
+      -2,
+      -1
+    ],
+    "q_in_plane": true,
+    "q_plane_witness": [
+      1,
+      3
+    ],
+    "structural_counts": {
+      "multi": 33,
+      "ratio_groups": 4,
+      "simple": 32,
+      "zeros": 65
+    },
+    "t_hat": 7,
+    "wall_seconds": 0.00911640000413172
+  },
+  "complexity": {
+    "B_extraction": "basis row norm-r check plus exact fixed-dimensional enumeration fallback; polynomial in log r after table",
+    "limit": "public point table remains O(r); no sublinear or 256-bit claim",
+    "plane_lattice": "HNF+LLL on rank 4, O(log r) bit size, fixed dimension; exact integer/Fraction arithmetic",
+    "table": "r-1 EC additions, O(r) memory; direct linear combinations O(log r) point ops each"
+  },
+  "cross_curve": [
+    {
+      "A": 0,
+      "B": 2,
+      "D_nonzero": 16,
+      "D_zero": 65,
+      "basis_rows_norm_r": [
+        13,
+        13,
+        13,
+        13
+      ],
+      "ec_adds_table": 12,
+      "eq_ok": true,
+      "law_counts": {
+        "multi": 33,
+        "nonzero_D": 16,
+        "simple": 32,
+        "zeros": 65
+      },
+      "law_exact": true,
+      "lll_steps": 17,
+      "norm_ok": true,
+      "p": 19,
+      "plane_witness": [
+        1,
+        3
+      ],
+      "q_in_plane": true,
+      "r": 13,
+      "t": 7,
+      "t_hat": 7,
+      "wall_seconds": 0.007004599989159033
+    },
+    {
+      "A": 3,
+      "B": 11,
+      "D_nonzero": 16,
+      "D_zero": 65,
+      "basis_rows_norm_r": [
+        37,
+        37,
+        37,
+        37
+      ],
+      "ec_adds_table": 36,
+      "eq_ok": true,
+      "law_counts": {
+        "multi": 33,
+        "nonzero_D": 16,
+        "simple": 32,
+        "zeros": 65
+      },
+      "law_exact": true,
+      "lll_steps": 17,
+      "norm_ok": true,
+      "p": 31,
+      "plane_witness": [
+        9,
+        4
+      ],
+      "q_in_plane": true,
+      "r": 37,
+      "t": 5,
+      "t_hat": 5,
+      "wall_seconds": 0.007099400012521073
+    },
+    {
+      "A": 5,
+      "B": 11,
+      "D_nonzero": 16,
+      "D_zero": 65,
+      "basis_rows_norm_r": [
+        31,
+        31,
+        31,
+        31
+      ],
+      "ec_adds_table": 30,
+      "eq_ok": true,
+      "law_counts": {
+        "multi": 33,
+        "nonzero_D": 16,
+        "simple": 32,
+        "zeros": 65
+      },
+      "law_exact": true,
+      "lll_steps": 15,
+      "norm_ok": true,
+      "p": 37,
+      "plane_witness": [
+        28,
+        4
+      ],
+      "q_in_plane": true,
+      "r": 31,
+      "t": 7,
+      "t_hat": 7,
+      "wall_seconds": 0.007935899979202077
+    },
+    {
+      "A": 0,
+      "B": 5,
+      "D_nonzero": 16,
+      "D_zero": 65,
+      "basis_rows_norm_r": [
+        7,
+        7,
+        7,
+        7
+      ],
+      "ec_adds_table": 6,
+      "eq_ok": true,
+      "law_counts": {
+        "multi": 33,
+        "nonzero_D": 16,
+        "simple": 32,
+        "zeros": 65
+      },
+      "law_exact": true,
+      "lll_steps": 13,
+      "norm_ok": true,
+      "p": 61,
+      "plane_witness": [
+        3,
+        0
+      ],
+      "q_in_plane": true,
+      "r": 7,
+      "t": 3,
+      "t_hat": 3,
+      "wall_seconds": 0.006096600001910701
+    },
+    {
+      "A": 2,
+      "B": 14,
+      "D_nonzero": 16,
+      "D_zero": 65,
+      "basis_rows_norm_r": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "ec_adds_table": 4,
+      "eq_ok": true,
+      "law_counts": {
+        "multi": 33,
+        "nonzero_D": 16,
+        "simple": 32,
+        "zeros": 65
+      },
+      "law_exact": true,
+      "lll_steps": 6,
+      "norm_ok": true,
+      "p": 37,
+      "plane_witness": [
+        3,
+        4
+      ],
+      "q_in_plane": true,
+      "r": 5,
+      "t": 2,
+      "t_hat": 2,
+      "wall_seconds": 0.0029352999990805984
+    },
+    {
+      "A": 3,
+      "B": 13,
+      "D_nonzero": 16,
+      "D_zero": 65,
+      "basis_rows_norm_r": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "ec_adds_table": 4,
+      "eq_ok": true,
+      "law_counts": {
+        "multi": 33,
+        "nonzero_D": 16,
+        "simple": 32,
+        "zeros": 65
+      },
+      "law_exact": true,
+      "lll_steps": 6,
+      "norm_ok": true,
+      "p": 43,
+      "plane_witness": [
+        3,
+        1
+      ],
+      "q_in_plane": true,
+      "r": 5,
+      "t": 3,
+      "t_hat": 3,
+      "wall_seconds": 0.004241699993144721
+    },
+    {
+      "A": 1,
+      "B": 7,
+      "D_nonzero": 16,
+      "D_zero": 65,
+      "basis_rows_norm_r": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "ec_adds_table": 4,
+      "eq_ok": true,
+      "law_counts": {
+        "multi": 33,
+        "nonzero_D": 16,
+        "simple": 32,
+        "zeros": 65
+      },
+      "law_exact": true,
+      "lll_steps": 6,
+      "norm_ok": true,
+      "p": 11,
+      "plane_witness": [
+        3,
+        4
+      ],
+      "q_in_plane": true,
+      "r": 5,
+      "t": 2,
+      "t_hat": 2,
+      "wall_seconds": 0.002883700013626367
+    },
+    {
+      "A": 0,
+      "B": 2,
+      "D_nonzero": 16,
+      "D_zero": 65,
+      "basis_rows_norm_r": [
+        73,
+        73,
+        73,
+        73
+      ],
+      "ec_adds_table": 72,
+      "eq_ok": true,
+      "law_counts": {
+        "multi": 33,
+        "nonzero_D": 16,
+        "simple": 32,
+        "zeros": 65
+      },
+      "law_exact": true,
+      "lll_steps": 18,
+      "norm_ok": true,
+      "p": 67,
+      "plane_witness": [
+        12,
+        40
+      ],
+      "q_in_plane": true,
+      "r": 73,
+      "t": 3,
+      "t_hat": 3,
+      "wall_seconds": 0.01125709997722879
+    }
+  ],
+  "gate": "s3-scalable-b",
+  "instance": {
+    "A": 0,
+    "B": 2,
+    "P": [
+      4,
+      3
+    ],
+    "Q": [
+      8,
+      1
+    ],
+    "p": 19,
+    "r": 13,
+    "t": 7
+  },
+  "limits": [
+    "small-prime exhaustive fixtures only; no 256-bit claim",
+    "public O(r) P table retained; no sublinear-table claim",
+    "K/To/etale stages retained from accepted baseline; this is B extraction only",
+    "wall is machine-dependent single-process timing"
+  ],
+  "operation_model": "exact integer/Fraction lattice arithmetic; EC additions total counted; point table r entries; no q_index=t search",
+  "peak_rss_kib": 85480,
+  "status": "Verified exact general-r B extraction on 8 small curves; exact canonical D/dD law and 21-key baseline agreement",
+  "wall_seconds": 7.3984751000243705
+}

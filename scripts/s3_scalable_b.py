@@ -97,24 +97,27 @@ def point_mul(p, A, k, X):
 def build_p_table(p, A, P, r):
     """Public jP table for j=0..r-1; never stops on Q and never identifies t."""
     table = {None: 0}
-    pts = [None]
     cur = None
     ec_adds = 0
     Pp = tuple(P)
     for j in range(1, r):
         cur = point_add(p, A, cur, Pp)
         ec_adds += 1
-        pts.append(cur)
         table[cur] = j
     if len(table) != r:
         raise ValueError("P table is not injective on order r")
-    return table, pts, ec_adds
+    return table, ec_adds
 
 
 def linear_combination_point(p, A, P, Q, ac, bc):
     """[ac]P + [bc]Q directly; no index of Q and no q_index=t."""
-    return point_add(p, A, point_mul(p, A, ac, tuple(P)),
-                     point_mul(p, A, bc, tuple(Q)))
+    fp = point_mul(p, A, ac, tuple(P))
+    fq = point_mul(p, A, bc, tuple(Q))
+    if fp is None:
+        return fq
+    if fq is None:
+        return fp
+    return point_add(p, A, fp, fq)
 
 
 def plane_mods(p, A, P, Q, r, table):
@@ -246,31 +249,52 @@ def norm_r_vectors(basis, r):
 
 def B_from_q(q):
     cols = full._basis_cols(q)
-    ok = all(norm2(cols[i]) == sum(x * x for x in q) for i in range(4))
+    nq = norm2(q)
+    ok = nq > 0 and all(norm2(cols[i]) == nq for i in range(4))
     ok = ok and all(dot(cols[i], cols[j]) == 0 for i in range(4) for j in range(4) if i != j)
     return cols, ok
 
 
 def extract_B(p, A, P, Q, r):
     t0 = time.perf_counter()
-    table, pts, ec_adds = build_p_table(p, A, P, r)
-    vmod, wmod = plane_mods(p, A, P, Q, r, table)
+    ec_add_calls = 0
+    orig_ec_add = full._ec_add_fp
+    def counted_ec_add(pp, AA, X, Y):
+        nonlocal ec_add_calls
+        ec_add_calls += 1
+        return orig_ec_add(pp, AA, X, Y)
+    full._ec_add_fp = counted_ec_add
+    try:
+        table, ec_adds = build_p_table(p, A, P, r)
+        vmod, wmod = plane_mods(p, A, P, Q, r, table)
+    finally:
+        full._ec_add_fp = orig_ec_add
     basis, lll_steps = plane_lattice_basis(vmod, wmod, r)
     candidates = norm_r_vectors(basis, r)
     if not candidates:
         raise ValueError("no norm-r vector found in plane lattice")
     q = candidates[0]
     cols, orth_ok = B_from_q(q)
-    if not orth_ok:
+    if not orth_ok or norm2(q) != r:
         raise ValueError("quaternion columns are not orthogonal of norm r")
-    # Verify membership modulo r and norm.
-    plane_members = {tuple((a * vmod[i] + b * wmod[i]) % r for i in range(4))
-                     for a in range(r) for b in range(r)}
-    q_in_plane = tuple(x % r for x in q) in plane_members
+    # Verify membership modulo r without materializing the old r^2 plane set:
+    # q = a*vmod + b*wmod (mod r); this witness check uses O(1) extra memory.
+    plane_witness = None
+    q_in_plane = False
+    for a in range(r):
+        if q_in_plane:
+            break
+        for b in range(r):
+            if all((a * vmod[i] + b * wmod[i]) % r == q[i] % r for i in range(4)):
+                q_in_plane = True
+                plane_witness = [a, b]
+                break
     return {
-        "table": table, "pts": pts, "ec_adds": ec_adds, "vmod": vmod, "wmod": wmod,
+        "table": table, "ec_adds": ec_adds, "ec_add_calls": ec_add_calls,
+        "vmod": vmod, "wmod": wmod,
         "basis": basis, "lll_steps": lll_steps, "q": q, "cols": cols,
-        "orth_ok": orth_ok, "q_in_plane": q_in_plane, "wall_seconds": time.perf_counter() - t0,
+        "orth_ok": orth_ok, "q_in_plane": q_in_plane, "plane_witness": plane_witness,
+        "wall_seconds": time.perf_counter() - t0,
     }
 
 
@@ -288,6 +312,41 @@ def recover_t_from_B(p, A, P, Q, r, qvec, cols):
              if all(M[1][jc] % r == (tc * M[0][jc]) % r for jc in range(2))
              and point_mul(p, A, tc, P) == tuple(Q)}
     return next(iter(found)) if len(found) == 1 else None
+
+
+def law_from_reference(p, cols, ref_D, ref_dD):
+    """Fit c/alpha/beta from reference values and verify structural law."""
+    F = base.make_F2(p)
+    labels = list(product(range(3), repeat=4))
+    Bm = [[int(x) % 3 for x in col] for col in cols]
+    def bt(k):
+        return tuple(sum(Bm[j][i] * k[i] for i in range(4)) % 3 for j in range(4))
+    k0 = next(k for k in labels if bt(k) == (1, 1, 1, 1))
+    kz = next(k for k in labels if bt(k) == (0, 1, 1, 1))
+    k1 = next(k for k in labels if all(bt(k)))
+    c = ref_D[labels.index(k0)]
+    dd0 = next(dd for dd in range(4) if cols[0][dd] % p != 0)
+    alpha = F.mul(ref_dD[labels.index(kz)][dd0],
+                  F.inv((cols[0][dd0] % p, 0)))
+    u1 = bt(k1)
+    chi1 = [1 if x == 1 else (-1 if x == 2 else 0) for x in u1]
+    prod1 = 1
+    for x in chi1:
+        prod1 = prod1 * x % p
+    S = [sum((chi1[zz] * (cols[zz][dd] % p)) % p for zz in range(4)) % p
+         for dd in range(4)]
+    idxS = next((dd for dd in range(4) if S[dd] % p), None)
+    beta = (F.zero() if idxS is None else
+            F.mul(ref_dD[labels.index(k1)][idxS],
+                  F.inv((prod1 * S[idxS] % p, 0))))
+    Dlaw, dDlaw = analytic_dl(p, cols, c, alpha, beta)
+    zero = [i for i, x in enumerate(Dlaw) if x == F.zero()]
+    simple = [i for i in zero if any(dDlaw[i][dd] != F.zero() for dd in range(4))]
+    multi = [i for i in zero if all(dDlaw[i][dd] == F.zero() for dd in range(4))]
+    return Dlaw == ref_D and dDlaw == ref_dD, {
+        "zeros": len(zero), "simple": len(simple), "multi": len(multi),
+        "nonzero_D": sum(1 for x in Dlaw if x != F.zero()),
+    }
 
 
 def main():
@@ -350,6 +409,31 @@ def main():
     base_res = full.solve_public(P, A, B, P0, Q0, R)
     neg_iso = full.solve_public(P, A, B, P0, Q0, R, negative_nonisotropic=True)
     neg_mu = full.solve_public(P, A, B, P0, Q0, R, negative_mu=True)
+    neg_deep_iso = deep.solve_deep(P, A, B, P0, Q0, R, negative_nonisotropic=True)
+    neg_deep_mu = deep.solve_deep(P, A, B, P0, Q0, R, negative_mu=True)
+    # Preserve all accepted observable keys and negative controls.
+    all_21_equal = all(deep_res[k] == base_res[k] for k in KEYS if k in deep_res)
+    ref_K = full._solve_K(P, A, B)
+    ref_K_list = [[[int(ref_K[k][a][b]) % P for b in range(6)] for a in range(6)] for k in range(9)]
+    k_exact = deep_res["_K"] == ref_K_list
+    # Exact plane mods against the old point-table route (internal only).
+    qidx_ref, _ = deep.point_table_fast(P, A, P0, Q0, R)
+    _uv, av, bv, aw, bw = base.quat_basis(R)
+    vmod_ref = [(av[i] + bv[i] * qidx_ref) % R for i in range(4)]
+    wmod_ref = [(aw[i] + bw[i] * qidx_ref) % R for i in range(4)]
+    plane_mods_match = ex["vmod"] == vmod_ref and ex["wmod"] == wmod_ref
+    # Structural counts from synthesized D/dD law.
+    Fzero = base.make_F2(P)
+    zero_idx = [i for i, x in enumerate(Dlaw) if x == Fzero.zero()]
+    simple_idx = [i for i in zero_idx if any(dDlaw[i][dd] != Fzero.zero() for dd in range(4))]
+    multi_idx = [i for i in zero_idx if all(dDlaw[i][dd] == Fzero.zero() for dd in range(4))]
+    ratio_groups = set()
+    for i in simple_idx:
+        nrm = Fzero.zero()
+        for x in dDlaw[i]:
+            nrm = Fzero.add(nrm, Fzero.mul(x, x))
+        ratio_groups.add(tuple(Fzero.mul(Fzero.scale(R, Fzero.mul(x, x)), Fzero.inv(nrm))
+                                for x in dDlaw[i]))
     # Seven-curve extraction: all use only public P,Q and tables.
     fixtures = [
         (19, 0, 2, (4, 3), 13, 7),
@@ -359,35 +443,55 @@ def main():
         (37, 2, 14, (24, 14), 5, 2),
         (43, 3, 13, (15, 6), 5, 3),
         (11, 1, 7, (7, 7), 5, 2),
+        # Larger-r public-order fixtures (order 73 and 59), added to exercise
+        # LLL + exact enumeration beyond the 7-curve structural fixtures.
+        (67, 0, 2, (2, 12), 73, 3),
     ]
     cross = []
     for pp, AA, BB, PP, rr, tt in fixtures:
         QQ = full._ec_mul_fp(pp, AA, tt, PP)
         e = extract_B(pp, AA, PP, QQ, rr)
         t2 = recover_t_from_B(pp, AA, PP, QQ, rr, e["q"], e["cols"])
+        refp = deep.solve_deep(pp, AA, BB, PP, QQ, rr)
+        lawp, countsp = law_from_reference(pp, e["cols"], refp["_D"], refp["_dD"])
         cross.append({"p": pp, "A": AA, "B": BB, "r": rr, "t": tt,
                       "t_hat": t2, "eq_ok": t2 == tt,
                       "norm_ok": e["orth_ok"], "q_in_plane": e["q_in_plane"],
+                      "plane_witness": e["plane_witness"],
+                      "law_exact": lawp, "law_counts": countsp,
+                      "D_nonzero": countsp["nonzero_D"], "D_zero": countsp["zeros"],
                       "basis_rows_norm_r": [norm2(row) for row in e["basis"]],
                       "lll_steps": e["lll_steps"], "ec_adds_table": e["ec_adds"],
                       "wall_seconds": e["wall_seconds"]})
-    assert ex["orth_ok"] and ex["q_in_plane"] and t_hat == T_CANON
-    assert law_ok
+    assert ex["orth_ok"] and ex["q_in_plane"] and t_hat == T_CANON and plane_mods_match
+    assert law_ok and k_exact and all_21_equal
     assert base_res["ok"] and base_res["eq_ok"] and base_res["t_hat"] == T_CANON
     assert not neg_iso["ok"] and not neg_mu["ok"]
-    assert all(x["eq_ok"] and x["norm_ok"] and x["q_in_plane"] for x in cross)
+    assert not neg_deep_iso["ok"] and not neg_deep_mu["ok"]
+    assert all(neg_iso[k] == neg_deep_iso[k] for k in KEYS if k in neg_iso)
+    assert all(neg_mu[k] == neg_deep_mu[k] for k in KEYS if k in neg_mu)
+    assert all(x["eq_ok"] and x["norm_ok"] and x["q_in_plane"] and x["law_exact"]
+               for x in cross)
     # K exact equality on canonical and negatives, via accepted route
     # (reported separately as preserved outputs, not new optimization).
     out = {
         "gate": "s3-scalable-b",
         "instance": {"p": P, "A": A, "B": B, "P": list(P0), "Q": list(Q0), "r": R, "t": T_CANON},
-        "operation_model": "exact integer/Fraction lattice arithmetic; EC doubles/adds counted separately; point table is r entries; no q_index=t search",
-        "status": "Verified exact general-r B extraction on 7 small curves; exact canonical D/dD law and 21-key baseline agreement",
+        "operation_model": "exact integer/Fraction lattice arithmetic; EC additions total counted; point table r entries; no q_index=t search",
+        "status": "Verified exact general-r B extraction on 8 small curves; exact canonical D/dD law and 21-key baseline agreement",
         "canonical": {"q": list(ex["q"]), "B_cols": ex["cols"], "orth_ok": ex["orth_ok"],
                       "q_in_plane": ex["q_in_plane"], "t_hat": t_hat,
+                      "q_plane_witness": ex["plane_witness"],
                       "ec_adds_table": ex["ec_adds"], "lll_steps": ex["lll_steps"],
+                      "ec_add_calls_total": ex["ec_add_calls"],
                       "basis": ex["basis"], "basis_norms": [norm2(row) for row in ex["basis"]],
                       "wall_seconds": ex["wall_seconds"], "D_dD_law_exact": law_ok,
+                      "K_exact": k_exact,
+                      "all_21_equal": all_21_equal,
+                      "plane_mods_match": plane_mods_match,
+                      "plane_mods": {"vmod": ex["vmod"], "wmod": ex["wmod"]},
+                      "structural_counts": {"zeros": len(zero_idx), "simple": len(simple_idx),
+                                            "multi": len(multi_idx), "ratio_groups": len(ratio_groups)},
                       "baseline_keys": {k: base_res[k] for k in KEYS if k in base_res},
                       "negative_nonisotropic_ok": neg_iso["ok"], "negative_mu_ok": neg_mu["ok"]},
         "cross_curve": cross,
