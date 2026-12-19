@@ -1,0 +1,31 @@
+{
+  "app_name": "owf-s3-bit-ladder",
+  "image": "python:3.14-slim",
+  "python_packages": [
+    "python-flint==0.9.0",
+    "numpy==2.5.5",
+    "sympy==1.14.0"
+  ],
+  "gpu": null,
+  "cpu": 1.0,
+  "memory_mib": 1024,
+  "timeout_seconds": 60,
+  "concurrency_per_rung": 1,
+  "inside_environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "RAYON_NUM_THREADS": "1",
+    "LEAN_NUM_THREADS": "1",
+    "PYTHONPATH": "/app:/app/prototypes:/app/artifacts/prime-field-formal-source"
+  },
+  "smoke_rung": {
+    "p": 37,
+    "A": 5,
+    "B": 11,
+    "P": [0, 14],
+    "r": 31,
+    "label": "6-bit field (smoke)"
+  },
+  "scale_policy": "smoke only (1 CPU, 1 GiB, 60 s); full matched p/r ladder requires explicit chair approval",
+  "warm_benchmark_contract": "timer covers only the in-process solver call; t is generated outside the solver; parent independently verifies [t_hat]P=Q; report warm median/p95/p99 separately from cold CLI"
+}

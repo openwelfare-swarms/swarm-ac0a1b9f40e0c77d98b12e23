@@ -1,0 +1,1069 @@
+{
+  "budget": {
+    "rss_kib": 3145728,
+    "wall_seconds": 4500
+  },
+  "gate": "s3-bit-ladder",
+  "limits": [
+    "one fresh random scalar per rung; finite ladder only",
+    "no 256-bit or asymptotic claim",
+    "field bits and prime-subgroup order/key bits reported separately",
+    "p=2069 and p=4099 timings include p^2 K-row point enumeration"
+  ],
+  "max_verified_field_bits": 20,
+  "max_verified_key_bits": 9,
+  "max_verified_order_bits": 9,
+  "operation_model": "isolated child processes; exact Fp/Fp2 arithmetic; structural D/dD route + accepted fast K/rowgen; parent verifies [t_hat]P=Q",
+  "passed": 16,
+  "peak_child_rss_kib": 112608,
+  "python": "3.14.10 (main, Nov  4 2026, 18:21:50) [GCC 16.2.1 20260810]",
+  "rungs": [
+    {
+      "A": 5,
+      "B": 11,
+      "B_zero_ok": true,
+      "K_bad_pairs": 0,
+      "K_rank_flint": 323,
+      "K_rows_built": 328,
+      "K_times_seconds": {
+        "rowgen": 0.0025720999983604997,
+        "rref": 0.014338100008899346,
+        "total": 0.0263637000171002
+      },
+      "P": [
+        0,
+        14
+      ],
+      "Q": [
+        35,
+        20
+      ],
+      "To_symmetric": true,
+      "checks_ok": true,
+      "derivative_bad_pairs": 0,
+      "derivative_pairs_checked": 256,
+      "eq_ok": true,
+      "etale_geometric_points": 9,
+      "etale_psi3_squarefree": true,
+      "etale_rational_points": 1,
+      "etale_x_roots_Fp2": 4,
+      "frame_y": 14,
+      "multi": 33,
+      "norm_ok": true,
+      "ok": true,
+      "p": 37,
+      "parent_eq": true,
+      "point_table_ec_add_calls": 21,
+      "point_table_q_index": 21,
+      "r": 31,
+      "rank_To": 16,
+      "ratio_cols": 4,
+      "ratio_groups": 4,
+      "rung": {
+        "A": 5,
+        "B": 11,
+        "P": [
+          0,
+          14
+        ],
+        "label": "6-bit field",
+        "p": 37,
+        "r": 31,
+        "t": 12
+      },
+      "shift_ok": [
+        true,
+        true,
+        true
+      ],
+      "simple": 32,
+      "status": "pass",
+      "t": 21,
+      "t_hat": 21,
+      "wall_seconds": 0.1691739999805577,
+      "zeros": 65
+    },
+    {
+      "A": 0,
+      "B": 2,
+      "B_zero_ok": true,
+      "K_bad_pairs": 0,
+      "K_rank_flint": 323,
+      "K_rows_built": 328,
+      "K_times_seconds": {
+        "rowgen": 0.007320200005779043,
+        "rref": 0.01220679999096319,
+        "total": 0.019318099977681413
+      },
+      "P": [
+        39,
+        32
+      ],
+      "Q": [
+        51,
+        32
+      ],
+      "To_symmetric": true,
+      "checks_ok": true,
+      "derivative_bad_pairs": 0,
+      "derivative_pairs_checked": 49,
+      "eq_ok": true,
+      "etale_geometric_points": 9,
+      "etale_psi3_squarefree": true,
+      "etale_rational_points": 9,
+      "etale_x_roots_Fp2": 4,
+      "frame_y": 11,
+      "multi": 33,
+      "norm_ok": true,
+      "ok": true,
+      "p": 97,
+      "parent_eq": true,
+      "point_table_ec_add_calls": 9,
+      "point_table_q_index": 9,
+      "r": 13,
+      "rank_To": 16,
+      "ratio_cols": 4,
+      "ratio_groups": 4,
+      "rung": {
+        "A": 0,
+        "B": 2,
+        "P": [
+          39,
+          32
+        ],
+        "label": "7-bit field",
+        "p": 97,
+        "r": 13,
+        "t": 5
+      },
+      "shift_ok": [
+        true,
+        true,
+        true
+      ],
+      "simple": 32,
+      "status": "pass",
+      "t": 9,
+      "t_hat": 9,
+      "wall_seconds": 0.06399090000195429,
+      "zeros": 65
+    },
+    {
+      "A": 0,
+      "B": 2,
+      "B_zero_ok": true,
+      "K_bad_pairs": 0,
+      "K_rank_flint": 323,
+      "K_rows_built": 328,
+      "K_times_seconds": {
+        "rowgen": 0.009457900014240295,
+        "rref": 0.017989400017540902,
+        "total": 0.0274529000162147
+      },
+      "P": [
+        86,
+        70
+      ],
+      "Q": [
+        88,
+        55
+      ],
+      "To_symmetric": true,
+      "checks_ok": true,
+      "derivative_bad_pairs": 0,
+      "derivative_pairs_checked": 36,
+      "eq_ok": true,
+      "etale_geometric_points": 9,
+      "etale_psi3_squarefree": true,
+      "etale_rational_points": 3,
+      "etale_x_roots_Fp2": 4,
+      "frame_y": 7,
+      "multi": 33,
+      "norm_ok": true,
+      "ok": true,
+      "p": 131,
+      "parent_eq": true,
+      "point_table_ec_add_calls": 3,
+      "point_table_q_index": 3,
+      "r": 11,
+      "rank_To": 16,
+      "ratio_cols": 4,
+      "ratio_groups": 4,
+      "rung": {
+        "A": 0,
+        "B": 2,
+        "P": [
+          86,
+          70
+        ],
+        "label": "8-bit field",
+        "p": 131,
+        "r": 11,
+        "t": 3
+      },
+      "shift_ok": [
+        true,
+        true,
+        true
+      ],
+      "simple": 32,
+      "status": "pass",
+      "t": 3,
+      "t_hat": 3,
+      "wall_seconds": 0.18109960001311265,
+      "zeros": 65
+    },
+    {
+      "A": 0,
+      "B": 2,
+      "B_zero_ok": true,
+      "K_bad_pairs": 0,
+      "K_rank_flint": 323,
+      "K_rows_built": 328,
+      "K_times_seconds": {
+        "rowgen": 0.020758500002557412,
+        "rref": 0.013994999986607581,
+        "total": 0.025734899973031133
+      },
+      "P": [
+        196,
+        233
+      ],
+      "Q": [
+        169,
+        32
+      ],
+      "To_symmetric": true,
+      "checks_ok": true,
+      "derivative_bad_pairs": 0,
+      "derivative_pairs_checked": 36,
+      "eq_ok": true,
+      "etale_geometric_points": 9,
+      "etale_psi3_squarefree": true,
+      "etale_rational_points": 3,
+      "etale_x_roots_Fp2": 4,
+      "frame_y": 83,
+      "multi": 33,
+      "norm_ok": true,
+      "ok": true,
+      "p": 263,
+      "parent_eq": true,
+      "point_table_ec_add_calls": 2,
+      "point_table_q_index": 2,
+      "r": 11,
+      "rank_To": 16,
+      "ratio_cols": 4,
+      "ratio_groups": 4,
+      "rung": {
+        "A": 0,
+        "B": 2,
+        "P": [
+          196,
+          233
+        ],
+        "label": "9-bit field",
+        "p": 263,
+        "r": 11,
+        "t": 4
+      },
+      "shift_ok": [
+        true,
+        true,
+        true
+      ],
+      "simple": 32,
+      "status": "pass",
+      "t": 2,
+      "t_hat": 2,
+      "wall_seconds": 0.42735099999117665,
+      "zeros": 65
+    },
+    {
+      "A": 0,
+      "B": 2,
+      "B_zero_ok": true,
+      "K_bad_pairs": 0,
+      "K_rank_flint": 323,
+      "K_rows_built": 328,
+      "K_times_seconds": {
+        "rowgen": 0.10135360001004301,
+        "rref": 0.012956999999005347,
+        "total": 0.020385700016049668
+      },
+      "P": [
+        305,
+        20
+      ],
+      "Q": [
+        386,
+        401
+      ],
+      "To_symmetric": true,
+      "checks_ok": true,
+      "derivative_bad_pairs": 0,
+      "derivative_pairs_checked": 49,
+      "eq_ok": true,
+      "etale_geometric_points": 9,
+      "etale_psi3_squarefree": true,
+      "etale_rational_points": 1,
+      "etale_x_roots_Fp2": 4,
+      "frame_y": 472,
+      "multi": 33,
+      "norm_ok": true,
+      "ok": true,
+      "p": 523,
+      "parent_eq": true,
+      "point_table_ec_add_calls": 7,
+      "point_table_q_index": 7,
+      "r": 13,
+      "rank_To": 16,
+      "ratio_cols": 4,
+      "ratio_groups": 4,
+      "rung": {
+        "A": 0,
+        "B": 2,
+        "P": [
+          305,
+          20
+        ],
+        "label": "10-bit field",
+        "p": 523,
+        "r": 13,
+        "t": 5
+      },
+      "shift_ok": [
+        true,
+        true,
+        true
+      ],
+      "simple": 32,
+      "status": "pass",
+      "t": 7,
+      "t_hat": 7,
+      "wall_seconds": 0.16497650000383146,
+      "zeros": 65
+    },
+    {
+      "A": 0,
+      "B": 2,
+      "B_zero_ok": true,
+      "K_bad_pairs": 0,
+      "K_rank_flint": 323,
+      "K_rows_built": 328,
+      "K_times_seconds": {
+        "rowgen": 0.5147667999844998,
+        "rref": 0.020051300001796335,
+        "total": 0.03543260000878945
+      },
+      "P": [
+        986,
+        657
+      ],
+      "Q": [
+        155,
+        882
+      ],
+      "To_symmetric": true,
+      "checks_ok": true,
+      "derivative_bad_pairs": 0,
+      "derivative_pairs_checked": 49,
+      "eq_ok": true,
+      "etale_geometric_points": 9,
+      "etale_psi3_squarefree": true,
+      "etale_rational_points": 1,
+      "etale_x_roots_Fp2": 4,
+      "frame_y": 887,
+      "multi": 33,
+      "norm_ok": true,
+      "ok": true,
+      "p": 1051,
+      "parent_eq": true,
+      "point_table_ec_add_calls": 7,
+      "point_table_q_index": 7,
+      "r": 13,
+      "rank_To": 16,
+      "ratio_cols": 4,
+      "ratio_groups": 4,
+      "rung": {
+        "A": 0,
+        "B": 2,
+        "P": [
+          986,
+          657
+        ],
+        "label": "11-bit field",
+        "p": 1051,
+        "r": 13,
+        "t": 6
+      },
+      "shift_ok": [
+        true,
+        true,
+        true
+      ],
+      "simple": 32,
+      "status": "pass",
+      "t": 7,
+      "t_hat": 7,
+      "wall_seconds": 0.6032393999921624,
+      "zeros": 65
+    },
+    {
+      "A": 0,
+      "B": 2,
+      "B_zero_ok": true,
+      "K_bad_pairs": 0,
+      "K_rank_flint": 323,
+      "K_rows_built": 328,
+      "K_times_seconds": {
+        "rowgen": 0.008774299989454448,
+        "rref": 0.025751399982254952,
+        "total": 0.035628699988592416
+      },
+      "P": [
+        110,
+        2017
+      ],
+      "Q": [
+        1243,
+        159
+      ],
+      "To_symmetric": true,
+      "checks_ok": true,
+      "derivative_bad_pairs": 0,
+      "derivative_pairs_checked": 144,
+      "eq_ok": true,
+      "etale_geometric_points": 9,
+      "etale_psi3_squarefree": true,
+      "etale_rational_points": 3,
+      "etale_x_roots_Fp2": 4,
+      "frame_y": 246,
+      "multi": 33,
+      "norm_ok": true,
+      "ok": true,
+      "p": 2069,
+      "parent_eq": true,
+      "point_table_ec_add_calls": 12,
+      "point_table_q_index": 12,
+      "r": 23,
+      "rank_To": 16,
+      "ratio_cols": 4,
+      "ratio_groups": 4,
+      "rung": {
+        "A": 0,
+        "B": 2,
+        "P": [
+          110,
+          2017
+        ],
+        "label": "12-bit field",
+        "p": 2069,
+        "r": 23,
+        "t": 7
+      },
+      "shift_ok": [
+        true,
+        true,
+        true
+      ],
+      "simple": 32,
+      "status": "pass",
+      "t": 12,
+      "t_hat": 12,
+      "wall_seconds": 30.9590562999947,
+      "zeros": 65
+    },
+    {
+      "A": 0,
+      "B": 2,
+      "B_zero_ok": true,
+      "K_bad_pairs": 0,
+      "K_rank_flint": 323,
+      "K_rows_built": 328,
+      "K_times_seconds": {
+        "rowgen": 0.007345999998506159,
+        "rref": 0.021117800002684817,
+        "total": 0.04582850000588223
+      },
+      "P": [
+        3364,
+        1263
+      ],
+      "Q": [
+        3364,
+        1263
+      ],
+      "To_symmetric": true,
+      "checks_ok": true,
+      "derivative_bad_pairs": 0,
+      "derivative_pairs_checked": 361,
+      "eq_ok": true,
+      "etale_geometric_points": 9,
+      "etale_psi3_squarefree": true,
+      "etale_rational_points": 1,
+      "etale_x_roots_Fp2": 4,
+      "frame_y": 978,
+      "multi": 33,
+      "norm_ok": true,
+      "ok": true,
+      "p": 4099,
+      "parent_eq": true,
+      "point_table_ec_add_calls": 1,
+      "point_table_q_index": 1,
+      "r": 37,
+      "rank_To": 16,
+      "ratio_cols": 4,
+      "ratio_groups": 4,
+      "rung": {
+        "A": 0,
+        "B": 2,
+        "P": [
+          3364,
+          1263
+        ],
+        "label": "13-bit field",
+        "p": 4099,
+        "r": 37,
+        "t": 13
+      },
+      "shift_ok": [
+        true,
+        true,
+        true
+      ],
+      "simple": 32,
+      "status": "pass",
+      "t": 1,
+      "t_hat": 1,
+      "wall_seconds": 0.2407394000038039,
+      "zeros": 65
+    },
+    {
+      "A": 0,
+      "B": 2,
+      "B_zero_ok": true,
+      "K_bad_pairs": 0,
+      "K_rank_flint": 323,
+      "K_rows_built": 328,
+      "K_times_seconds": {
+        "rowgen": 0.02322989999083802,
+        "rref": 0.016064100025687367,
+        "total": 0.028968700004043058
+      },
+      "P": [
+        5208,
+        2064
+      ],
+      "Q": [
+        4895,
+        2266
+      ],
+      "To_symmetric": true,
+      "checks_ok": true,
+      "derivative_bad_pairs": 0,
+      "derivative_pairs_checked": 49,
+      "eq_ok": true,
+      "etale_geometric_points": 9,
+      "etale_psi3_squarefree": true,
+      "etale_rational_points": 1,
+      "etale_x_roots_Fp2": 4,
+      "frame_y": 2833,
+      "multi": 33,
+      "norm_ok": true,
+      "ok": true,
+      "p": 8221,
+      "parent_eq": true,
+      "point_table_ec_add_calls": 11,
+      "point_table_q_index": 11,
+      "r": 13,
+      "rank_To": 16,
+      "ratio_cols": 4,
+      "ratio_groups": 4,
+      "rung": {
+        "A": 0,
+        "B": 2,
+        "P": [
+          5208,
+          2064
+        ],
+        "label": "14-bit field",
+        "p": 8221,
+        "r": 13,
+        "t": 5
+      },
+      "shift_ok": [
+        true,
+        true,
+        true
+      ],
+      "simple": 32,
+      "status": "pass",
+      "t": 11,
+      "t_hat": 11,
+      "wall_seconds": 0.13314429999445565,
+      "zeros": 65
+    },
+    {
+      "A": 0,
+      "B": 2,
+      "B_zero_ok": true,
+      "K_bad_pairs": 0,
+      "K_rank_flint": 323,
+      "K_rows_built": 328,
+      "K_times_seconds": {
+        "rowgen": 0.02341840000008233,
+        "rref": 0.030104999983450398,
+        "total": 0.052079099987167865
+      },
+      "P": [
+        4784,
+        14192
+      ],
+      "Q": [
+        1934,
+        14192
+      ],
+      "To_symmetric": true,
+      "checks_ok": true,
+      "derivative_bad_pairs": 0,
+      "derivative_pairs_checked": 49,
+      "eq_ok": true,
+      "etale_geometric_points": 9,
+      "etale_psi3_squarefree": true,
+      "etale_rational_points": 9,
+      "etale_x_roots_Fp2": 4,
+      "frame_y": 10351,
+      "multi": 33,
+      "norm_ok": true,
+      "ok": true,
+      "p": 16519,
+      "parent_eq": true,
+      "point_table_ec_add_calls": 9,
+      "point_table_q_index": 9,
+      "r": 13,
+      "rank_To": 16,
+      "ratio_cols": 4,
+      "ratio_groups": 4,
+      "rung": {
+        "A": 0,
+        "B": 2,
+        "P": [
+          4784,
+          14192
+        ],
+        "label": "15-bit field",
+        "p": 16519,
+        "r": 13,
+        "t": 5
+      },
+      "shift_ok": [
+        true,
+        true,
+        true
+      ],
+      "simple": 32,
+      "status": "pass",
+      "t": 9,
+      "t_hat": 9,
+      "wall_seconds": 0.18670699998619966,
+      "zeros": 65
+    },
+    {
+      "A": 0,
+      "B": 2,
+      "B_zero_ok": true,
+      "K_bad_pairs": 0,
+      "K_rank_flint": 323,
+      "K_rows_built": 328,
+      "K_times_seconds": {
+        "rowgen": 0.10148310000658967,
+        "rref": 0.01999450000585057,
+        "total": 0.036061399994650856
+      },
+      "P": [
+        32389,
+        11787
+      ],
+      "Q": [
+        32389,
+        21010
+      ],
+      "To_symmetric": true,
+      "checks_ok": true,
+      "derivative_bad_pairs": 0,
+      "derivative_pairs_checked": 256,
+      "eq_ok": true,
+      "etale_geometric_points": 9,
+      "etale_psi3_squarefree": true,
+      "etale_rational_points": 1,
+      "etale_x_roots_Fp2": 4,
+      "frame_y": 31551,
+      "multi": 33,
+      "norm_ok": true,
+      "ok": true,
+      "p": 32797,
+      "parent_eq": true,
+      "point_table_ec_add_calls": 30,
+      "point_table_q_index": 30,
+      "r": 31,
+      "rank_To": 16,
+      "ratio_cols": 4,
+      "ratio_groups": 4,
+      "rung": {
+        "A": 0,
+        "B": 2,
+        "P": [
+          32389,
+          11787
+        ],
+        "label": "16-bit field",
+        "p": 32797,
+        "r": 31,
+        "t": 7
+      },
+      "shift_ok": [
+        true,
+        true,
+        true
+      ],
+      "simple": 32,
+      "status": "pass",
+      "t": 30,
+      "t_hat": 30,
+      "wall_seconds": 0.3875996000133455,
+      "zeros": 65
+    },
+    {
+      "A": 0,
+      "B": 2,
+      "B_zero_ok": true,
+      "K_bad_pairs": 0,
+      "K_rank_flint": 323,
+      "K_rows_built": 328,
+      "K_times_seconds": {
+        "rowgen": 0.10519529998418875,
+        "rref": 0.03334749999339692,
+        "total": 0.04509430000325665
+      },
+      "P": [
+        23727,
+        19571
+      ],
+      "Q": [
+        50968,
+        54678
+      ],
+      "To_symmetric": true,
+      "checks_ok": true,
+      "derivative_bad_pairs": 0,
+      "derivative_pairs_checked": 361,
+      "eq_ok": true,
+      "etale_geometric_points": 9,
+      "etale_psi3_squarefree": true,
+      "etale_rational_points": 9,
+      "etale_x_roots_Fp2": 4,
+      "frame_y": 46528,
+      "multi": 33,
+      "norm_ok": true,
+      "ok": true,
+      "p": 65551,
+      "parent_eq": true,
+      "point_table_ec_add_calls": 2,
+      "point_table_q_index": 2,
+      "r": 37,
+      "rank_To": 16,
+      "ratio_cols": 4,
+      "ratio_groups": 4,
+      "rung": {
+        "A": 0,
+        "B": 2,
+        "P": [
+          23727,
+          19571
+        ],
+        "label": "17-bit field",
+        "p": 65551,
+        "r": 37,
+        "t": 13
+      },
+      "shift_ok": [
+        true,
+        true,
+        true
+      ],
+      "simple": 32,
+      "status": "pass",
+      "t": 2,
+      "t_hat": 2,
+      "wall_seconds": 0.5355535999988206,
+      "zeros": 65
+    },
+    {
+      "A": 0,
+      "B": 2,
+      "B_zero_ok": true,
+      "K_bad_pairs": 0,
+      "K_rank_flint": 323,
+      "K_rows_built": 328,
+      "K_times_seconds": {
+        "rowgen": 0.1777684000262525,
+        "rref": 0.015159200003836304,
+        "total": 0.0322341000137385
+      },
+      "P": [
+        126311,
+        79014
+      ],
+      "Q": [
+        27233,
+        46814
+      ],
+      "To_symmetric": true,
+      "checks_ok": true,
+      "derivative_bad_pairs": 0,
+      "derivative_pairs_checked": 49,
+      "eq_ok": true,
+      "etale_geometric_points": 9,
+      "etale_psi3_squarefree": true,
+      "etale_rational_points": 1,
+      "etale_x_roots_Fp2": 4,
+      "frame_y": 123866,
+      "multi": 33,
+      "norm_ok": true,
+      "ok": true,
+      "p": 131203,
+      "parent_eq": true,
+      "point_table_ec_add_calls": 2,
+      "point_table_q_index": 2,
+      "r": 13,
+      "rank_To": 16,
+      "ratio_cols": 4,
+      "ratio_groups": 4,
+      "rung": {
+        "A": 0,
+        "B": 2,
+        "P": [
+          126311,
+          79014
+        ],
+        "label": "18-bit field",
+        "p": 131203,
+        "r": 13,
+        "t": 5
+      },
+      "shift_ok": [
+        true,
+        true,
+        true
+      ],
+      "simple": 32,
+      "status": "pass",
+      "t": 2,
+      "t_hat": 2,
+      "wall_seconds": 0.6096638000162784,
+      "zeros": 65
+    },
+    {
+      "A": 0,
+      "B": 2,
+      "B_zero_ok": true,
+      "K_bad_pairs": 0,
+      "K_rank_flint": 323,
+      "K_rows_built": 328,
+      "K_times_seconds": {
+        "rowgen": 0.5640650000132155,
+        "rref": 0.020969599980162457,
+        "total": 0.03136569997877814
+      },
+      "P": [
+        166533,
+        52915
+      ],
+      "Q": [
+        151392,
+        29133
+      ],
+      "To_symmetric": true,
+      "checks_ok": true,
+      "derivative_bad_pairs": 0,
+      "derivative_pairs_checked": 100,
+      "eq_ok": true,
+      "etale_geometric_points": 9,
+      "etale_psi3_squarefree": true,
+      "etale_rational_points": 9,
+      "etale_x_roots_Fp2": 4,
+      "frame_y": 206871,
+      "multi": 33,
+      "norm_ok": true,
+      "ok": true,
+      "p": 262351,
+      "parent_eq": true,
+      "point_table_ec_add_calls": 13,
+      "point_table_q_index": 13,
+      "r": 19,
+      "rank_To": 16,
+      "ratio_cols": 4,
+      "ratio_groups": 4,
+      "rung": {
+        "A": 0,
+        "B": 2,
+        "P": [
+          166533,
+          52915
+        ],
+        "label": "19-bit field",
+        "p": 262351,
+        "r": 19,
+        "t": 7
+      },
+      "shift_ok": [
+        true,
+        true,
+        true
+      ],
+      "simple": 32,
+      "status": "pass",
+      "t": 13,
+      "t_hat": 13,
+      "wall_seconds": 1.4231489999801852,
+      "zeros": 65
+    },
+    {
+      "A": 0,
+      "B": 2,
+      "B_zero_ok": true,
+      "K_bad_pairs": 0,
+      "K_rank_flint": 323,
+      "K_rows_built": 328,
+      "K_times_seconds": {
+        "rowgen": 1.0021886000176892,
+        "rref": 0.018652400001883507,
+        "total": 0.038054500008001924
+      },
+      "P": [
+        130,
+        1651
+      ],
+      "Q": [
+        130,
+        1651
+      ],
+      "To_symmetric": true,
+      "checks_ok": true,
+      "derivative_bad_pairs": 0,
+      "derivative_pairs_checked": 256,
+      "eq_ok": true,
+      "etale_geometric_points": 9,
+      "etale_psi3_squarefree": true,
+      "etale_rational_points": 9,
+      "etale_x_roots_Fp2": 4,
+      "frame_y": 310876,
+      "multi": 33,
+      "norm_ok": true,
+      "ok": true,
+      "p": 528799,
+      "parent_eq": true,
+      "point_table_ec_add_calls": 1,
+      "point_table_q_index": 1,
+      "r": 31,
+      "rank_To": 16,
+      "ratio_cols": 4,
+      "ratio_groups": 4,
+      "rung": {
+        "A": 0,
+        "B": 2,
+        "P": [
+          130,
+          1651
+        ],
+        "label": "20-bit field",
+        "p": 528799,
+        "r": 31,
+        "t": 7
+      },
+      "shift_ok": [
+        true,
+        true,
+        true
+      ],
+      "simple": 32,
+      "status": "pass",
+      "t": 1,
+      "t_hat": 1,
+      "wall_seconds": 2.7332261000119615,
+      "zeros": 65
+    },
+    {
+      "A": 0,
+      "B": 2,
+      "B_zero_ok": true,
+      "K_bad_pairs": 0,
+      "K_rank_flint": 323,
+      "K_rows_built": 328,
+      "K_times_seconds": {
+        "rowgen": 0.01856289998977445,
+        "rref": 0.0332238000119105,
+        "total": 0.047794199985219166
+      },
+      "P": [
+        6535,
+        7353
+      ],
+      "Q": [
+        5615,
+        6503
+      ],
+      "To_symmetric": true,
+      "checks_ok": true,
+      "derivative_bad_pairs": 0,
+      "derivative_pairs_checked": 20164,
+      "eq_ok": true,
+      "etale_geometric_points": 9,
+      "etale_psi3_squarefree": true,
+      "etale_rational_points": 9,
+      "etale_x_roots_Fp2": 4,
+      "frame_y": 8348,
+      "multi": 33,
+      "norm_ok": true,
+      "ok": true,
+      "p": 10039,
+      "parent_eq": true,
+      "point_table_ec_add_calls": 48,
+      "point_table_q_index": 48,
+      "r": 283,
+      "rank_To": 16,
+      "ratio_cols": 4,
+      "ratio_groups": 4,
+      "rung": {
+        "A": 0,
+        "B": 2,
+        "P": [
+          6535,
+          7353
+        ],
+        "label": "14-bit field / 9-bit order",
+        "p": 10039,
+        "r": 283,
+        "t": 123
+      },
+      "shift_ok": [
+        true,
+        true,
+        true
+      ],
+      "simple": 32,
+      "status": "pass",
+      "t": 48,
+      "t_hat": 48,
+      "wall_seconds": 8.924763799994253,
+      "zeros": 65
+    }
+  ],
+  "seed": 148794862982419190818539863517075214816,
+  "solver": "prototypes/structure_solver.py",
+  "solver_sha256": "37fdca683c2e3ec2f5cdcef8790c79e8c5357a93f64c6c8e285d557b551d72bd",
+  "status": "Verified finite ladder",
+  "stopped": null,
+  "total": 16,
+  "wall_seconds": 49.686805999983335
+}

@@ -1,0 +1,149 @@
+{
+  "cold_child": {
+    "checks": {
+      "B_zero_ok": true,
+      "K_bad_pairs_0": true,
+      "derivative_bad_pairs_0": true,
+      "eq_ok": true,
+      "etale_geometric_9": true,
+      "etale_psi3_squarefree": true,
+      "etale_x_roots_4": true,
+      "multi_33": true,
+      "norm_ok": true,
+      "ok": true,
+      "parent_eq": true,
+      "rank_To_16": true,
+      "ratio_groups_4": true,
+      "simple_32": true,
+      "t_hat_matches_t": true,
+      "zeros_65": true
+    },
+    "command": [
+      "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+      "/home/majorplayer/Projects/owf-curve-research-worktrees/brine-loom/prototypes/structure_solver.py",
+      "--p",
+      "37",
+      "--A",
+      "5",
+      "--B",
+      "11",
+      "--P",
+      "0",
+      "14",
+      "--Q",
+      "21",
+      "4",
+      "--r",
+      "31"
+    ],
+    "ok": true,
+    "returncode": 0,
+    "stderr_tail": "",
+    "wall_seconds": 0.31919929999276064
+  },
+  "gate": "s3-modal-runner",
+  "input_sha256": {
+    "prototypes/deep_compress_probe.py": "a0f166583d843682b12117ff18fdcbca7c6f50c87cd2c444732d48d2db30c350",
+    "prototypes/ladder_route.py": "31340a81b3099aab3bb7142bb9e505db34e7ef4521e83e49c45ab416db6b88a5",
+    "prototypes/structural_probe.py": "9d5eae136959b7b5fb047e000fde339fa84854ad7a9dc3b601ea799b6a18a0d3",
+    "prototypes/structure_solver.py": "37fdca683c2e3ec2f5cdcef8790c79e8c5357a93f64c6c8e285d557b551d72bd",
+    "scripts/s3_bit_ladder.py": "e834cf82d5841c6b7478d4c2e7c0a6381a9c61560f2929147d58605a74545c07"
+  },
+  "instance": {
+    "A": 5,
+    "B": 11,
+    "P": [
+      0,
+      14
+    ],
+    "Q": [
+      21,
+      4
+    ],
+    "label": "6-bit field (smoke)",
+    "p": 37,
+    "r": 31,
+    "t_generated_outside": 19
+  },
+  "limits": [
+    "finite p=37/r=31 smoke rung only; no large-p/256-bit/asymptotic claim",
+    "modal smoke not executed because modal tooling/auth is absent; exact blocker recorded",
+    "warm timer is in-process solver call only; no >=10k full benchmark performed here",
+    "no Modal spend occurred"
+  ],
+  "modal": {
+    "available": false,
+    "blocker": "modal CLI not on PATH and Python package 'modal' not installed in /home/majorplayer/Projects/owf-curve-setup/.venv; no MODAL_TOKEN_ID/MODAL_TOKEN_SECRET or ~/.modal config present",
+    "plan": {
+      "app_name": "owf-s3-bit-ladder",
+      "concurrency_per_rung": 1,
+      "cpu": 1.0,
+      "gpu": null,
+      "image": "python:3.14-slim",
+      "inside_environment": {
+        "LEAN_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONPATH": "/app:/app/prototypes:/app/artifacts/prime-field-formal-source",
+        "RAYON_NUM_THREADS": "1"
+      },
+      "memory_mib": 1024,
+      "python_packages": [
+        "python-flint==0.9.0",
+        "numpy==2.5.5",
+        "sympy==1.14.0"
+      ],
+      "scale_policy": "smoke only (1 CPU, 1 GiB, 60 s); full matched p/r ladder requires explicit chair approval",
+      "smoke_rung": {
+        "A": 5,
+        "B": 11,
+        "P": [
+          0,
+          14
+        ],
+        "label": "6-bit field (smoke)",
+        "p": 37,
+        "r": 31
+      },
+      "timeout_seconds": 60,
+      "warm_benchmark_contract": "timer covers only the in-process solver call; t is generated outside the solver; parent independently verifies [t_hat]P=Q; report warm median/p95/p99 separately from cold CLI"
+    }
+  },
+  "mode": "local-smoke",
+  "operation_model": "warm in-process exact solver call; timer excludes t generation, Q computation, verification and imports; cold process reported separately",
+  "peak_rss_kib": 52268,
+  "python": "3.14.10 (main, Nov  4 2026, 18:21:50) [GCC 16.2.1 20260810]",
+  "reproduce": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python scripts/s3_modal_runner.py --mode local",
+  "seed": 20261219,
+  "status": "Verified local warm smoke; Modal CLI/auth unavailable (exact blocker recorded)",
+  "warm_in_process": {
+    "checks": {
+      "B_zero_ok": true,
+      "K_bad_pairs_0": true,
+      "derivative_bad_pairs_0": true,
+      "eq_ok": true,
+      "etale_geometric_9": true,
+      "etale_psi3_squarefree": true,
+      "etale_x_roots_4": true,
+      "multi_33": true,
+      "norm_ok": true,
+      "ok": true,
+      "parent_eq": true,
+      "rank_To_16": true,
+      "ratio_groups_4": true,
+      "simple_32": true,
+      "t_hat_matches_t": true,
+      "zeros_65": true
+    },
+    "first_call_wall_seconds": 0.1633160999917891,
+    "median_wall_seconds": 0.15691719998721965,
+    "ok": true,
+    "solver_calls": 3,
+    "timer_scope": "solver call only (ladder_route.solve_public_ladder; imports outside)",
+    "wall_seconds": [
+      0.13862369998241775,
+      0.15691719998721965,
+      0.16355579998344183
+    ]
+  }
+}
