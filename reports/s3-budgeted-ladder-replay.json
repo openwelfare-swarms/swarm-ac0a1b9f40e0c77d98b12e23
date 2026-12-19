@@ -1,0 +1,327 @@
+{
+  "budget_replay": {
+    "all_passing_invariants": true,
+    "max_verified_r_bits_300s": 60,
+    "max_verified_r_bits_60s": 56,
+    "original_claimed_max_300s": 56,
+    "original_claimed_max_60s": 52,
+    "peak_child_rss_kib": 85252,
+    "per_rung": {
+      "32": {
+        "300": {
+          "budget_seconds": 300,
+          "eq_ok": true,
+          "lll_steps": 56,
+          "norm_candidates": 4,
+          "orth_ok": true,
+          "q_in_plane": true,
+          "rho_verify": 1,
+          "status": "pass",
+          "steps": 28027,
+          "wall_seconds": 0.0066989000188186765
+        },
+        "60": {
+          "budget_seconds": 60,
+          "eq_ok": true,
+          "lll_steps": 56,
+          "norm_candidates": 4,
+          "orth_ok": true,
+          "q_in_plane": true,
+          "rho_verify": 1,
+          "status": "pass",
+          "steps": 28027,
+          "wall_seconds": 0.0066989000188186765
+        }
+      },
+      "40": {
+        "300": {
+          "budget_seconds": 300,
+          "eq_ok": true,
+          "lll_steps": 79,
+          "norm_candidates": 4,
+          "orth_ok": true,
+          "q_in_plane": true,
+          "rho_verify": 1,
+          "status": "pass",
+          "steps": 1999559,
+          "wall_seconds": 0.23286340001504868
+        },
+        "60": {
+          "budget_seconds": 60,
+          "eq_ok": true,
+          "lll_steps": 79,
+          "norm_candidates": 4,
+          "orth_ok": true,
+          "q_in_plane": true,
+          "rho_verify": 1,
+          "status": "pass",
+          "steps": 1999559,
+          "wall_seconds": 0.23286340001504868
+        }
+      },
+      "48": {
+        "300": {
+          "budget_seconds": 300,
+          "eq_ok": true,
+          "lll_steps": 92,
+          "norm_candidates": 4,
+          "orth_ok": true,
+          "q_in_plane": true,
+          "rho_verify": 1,
+          "status": "pass",
+          "steps": 18677385,
+          "wall_seconds": 2.4841415000264533
+        },
+        "60": {
+          "budget_seconds": 60,
+          "eq_ok": true,
+          "lll_steps": 92,
+          "norm_candidates": 4,
+          "orth_ok": true,
+          "q_in_plane": true,
+          "rho_verify": 1,
+          "status": "pass",
+          "steps": 18677385,
+          "wall_seconds": 2.4841415000264533
+        }
+      },
+      "52": {
+        "300": {
+          "budget_seconds": 300,
+          "eq_ok": true,
+          "lll_steps": 109,
+          "norm_candidates": 4,
+          "orth_ok": true,
+          "q_in_plane": true,
+          "rho_verify": 1,
+          "status": "pass",
+          "steps": 60775604,
+          "wall_seconds": 8.431330199993681
+        },
+        "60": {
+          "budget_seconds": 60,
+          "eq_ok": true,
+          "lll_steps": 109,
+          "norm_candidates": 4,
+          "orth_ok": true,
+          "q_in_plane": true,
+          "rho_verify": 1,
+          "status": "pass",
+          "steps": 60775604,
+          "wall_seconds": 8.431330199993681
+        }
+      },
+      "56": {
+        "300": {
+          "budget_seconds": 300,
+          "eq_ok": true,
+          "lll_steps": 115,
+          "norm_candidates": 4,
+          "orth_ok": true,
+          "q_in_plane": true,
+          "rho_verify": 1,
+          "status": "pass",
+          "steps": 174945337,
+          "wall_seconds": 25.70932319998974
+        },
+        "60": {
+          "budget_seconds": 60,
+          "eq_ok": true,
+          "lll_steps": 115,
+          "norm_candidates": 4,
+          "orth_ok": true,
+          "q_in_plane": true,
+          "rho_verify": 1,
+          "status": "pass",
+          "steps": 174945337,
+          "wall_seconds": 25.70932319998974
+        }
+      },
+      "60": {
+        "300": {
+          "budget_seconds": 300,
+          "eq_ok": true,
+          "lll_steps": 126,
+          "norm_candidates": 4,
+          "orth_ok": true,
+          "q_in_plane": true,
+          "rho_verify": 1,
+          "status": "pass",
+          "steps": 1633504628,
+          "wall_seconds": 259.1138361999765
+        },
+        "60": {
+          "budget_seconds": 60,
+          "status": "timeout",
+          "steps": null,
+          "wall_seconds": 60
+        }
+      },
+      "64": {
+        "300": {
+          "budget_seconds": 300,
+          "status": "timeout",
+          "steps": null,
+          "wall_seconds": 300
+        },
+        "60": {
+          "budget_seconds": 60,
+          "status": "timeout",
+          "steps": null,
+          "wall_seconds": 60
+        }
+      }
+    },
+    "seed": 241679048425006649173656532546188318434,
+    "variance_note": "Fresh seed changed scalar/Q per rung. 56-bit passed under 60s, 60-bit passed under 300s, 64-bit timed out under 300s. Original 0bdadde observed 52b at 60s and 56b at 300s; boundaries are stochastic O(sqrt r) observations.",
+    "wall_seconds": 716.3582902999478
+  },
+  "commands": [
+    "git archive 0bdadde | tar -x -C /tmp/replay_budget",
+    "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python /tmp/replay_budget/scripts/s3_budgeted_recovery_ladder.py",
+    "git archive 44d13e7 | tar -x -C /tmp/replay_64",
+    "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python /tmp/replay_64/prototypes/rho64_route.py --p 9223372037854778803 --A 0 --P 2956600822393573338 6122711628536858124 --Q 4020367408607334044 2958899958361699228 --r 9223372043186831161",
+    "sage -c <inline validation of all 7 budget ladder fixtures: E.order()==r, p/r prime, equal bit lengths, rP=O, P!=O>"
+  ],
+  "component_64bit_replay": {
+    "deterministic_field_differences": {},
+    "deterministic_fields_equal_to_44d13e7": true,
+    "fresh_output": {
+      "A": 0,
+      "B_cols": [
+        [
+          -2634730822,
+          355117169,
+          464350246,
+          1392780020
+        ],
+        [
+          -355117169,
+          -2634730822,
+          1392780020,
+          -464350246
+        ],
+        [
+          -464350246,
+          -1392780020,
+          -2634730822,
+          355117169
+        ],
+        [
+          -1392780020,
+          464350246,
+          -355117169,
+          -2634730822
+        ]
+      ],
+      "B_q": [
+        -2634730822,
+        355117169,
+        464350246,
+        1392780020
+      ],
+      "P": [
+        2956600822393573338,
+        6122711628536858124
+      ],
+      "Q": [
+        4020367408607334044,
+        2958899958361699228
+      ],
+      "bsgs_memory_replaced": "O(1) Brent/Pollard-rho",
+      "eq_ok": true,
+      "lll_steps": 127,
+      "max_steps": 3000000000,
+      "norm_candidates": 4,
+      "orth_ok": true,
+      "p": 9223372037854778803,
+      "plane_coord": 1,
+      "plane_target": [
+        4656112155809982237,
+        895765259512365407
+      ],
+      "plane_target_index": 4611686021592798297,
+      "q_in_plane": true,
+      "r": 9223372043186831161,
+      "rho_child_rss_kib": 82116,
+      "rho_child_rss_source": "resource.getrusage(RUSAGE_CHILDREN).ru_maxrss",
+      "rho_seed": 22,
+      "rho_steps": 1138695161,
+      "rho_throughput_steps_per_second": 6008483.228152502,
+      "rho_verify": 1,
+      "rho_wall_seconds": 189.51457759999903,
+      "t_from_B_ok": true,
+      "t_hat": 1234567
+    },
+    "negative_check_method": "parent EC arithmetic and orthogonal-column norm/dot check",
+    "negative_checks": {
+      "perturbed_B_fails_orth": true,
+      "wrong_Q_plus_P_fails": true,
+      "wrong_t_fails": true
+    },
+    "observed_child_rss_kib": 82116,
+    "observed_throughput_steps_per_second": 6008483.228152502,
+    "observed_wall_seconds": 189.51457759999903,
+    "receipt_44d13e7_child_rss_kib": 78428,
+    "receipt_44d13e7_throughput_steps_per_second": 5973669.437854382,
+    "receipt_44d13e7_wall_seconds": 190.6190445999964,
+    "repo_local_binary_exists_fresh_archive": true,
+    "repo_local_binary_sha256": "2a82b69b87693a4ed42bb4350e585ce3d5db921df2c84cfa1acf54ad69b3b72c"
+  },
+  "curve_validation": {
+    "all_pass": true,
+    "bits": [
+      32,
+      40,
+      48,
+      52,
+      56,
+      60,
+      64
+    ],
+    "fixtures_checked": 7,
+    "sage_version": "10.10"
+  },
+  "fresh_output_sha256": {
+    "replay_64bit_json": "59bf59afd0300679e5b35c61bd986f17d7231904eb9d05cbf4467d1454a02ef8",
+    "replay_budget_console_txt": "84ef702c4a6e4a4d00f82dbcb6bf5dcc81ebc0a99f482c792444939faec2e50b",
+    "replay_budget_receipt_json": "2439669f08038ad9ad73507faef8e4d0c00d14a9cfdd116048545aebd42620d1"
+  },
+  "gate": "s3-budgeted-ladder-replay",
+  "input_hashes": {
+    "0bdadde_git_archive_sha256": "3f2b244e2d5396a2f9c4accd48e01f5b925331808dd05f6842f5f65c4ce6e32e",
+    "44d13e7_git_archive_sha256": "9a62d08afa5aeb7ec6ff48483fd1b7c516d658499bf6503329692a48ffe8fa53"
+  },
+  "limits": [
+    "Fresh scalar per rung means Q/t differ from 0bdadde; deterministic fields in component 64-bit replay compared with seed 22 only.",
+    "Wall, throughput, RSS and stochastic O(sqrt r) ladder ceilings vary with seed/machine load.",
+    "No 100x/asymptotic/256-bit claim; full 21-key geometric route not rerun above 9-bit r.",
+    "64-bit component replay reproduces routing/HNF/LLL/B and [t_hat]P=Q; full 21-key invariants are not rerun at 64-bit."
+  ],
+  "replayed_commits": {
+    "budget_ladder": "0bdaddee0c5bd3c180c2e07b0fe887adf9d8b48c",
+    "correction_note": "d52651c78d8d869a3f0e2ce3da4168528cfc6bd7",
+    "receipt_fix": "44d13e7866eed861870787662b964357a5b95fc9"
+  },
+  "source_sha256": {
+    "prototypes/rho64_route.py_44d13e7": "a82b964ab837c5c05e24e5c5f6a72ba1d18f20b3d51633881ca84e4b2f3ee7b4",
+    "prototypes/rho64_solver.c_0bdadde": "a1690387bdc5eca69e4f4f2c24ee629b62243f4a987e31b8c7ed891317fe028e",
+    "reports/s3-64bit-attack.json_44d13e7": "5a4874326d5f260254ecc0475e4935ebc18dd0cf6a2d6aaf681991cbed976c53",
+    "reports/s3-budgeted-recovery-ladder.json_0bdadde": "6e50e93b09a822f8927d222bca09b83db90f9018968174968e6f8f9af4201062",
+    "scripts/s3_budgeted_recovery_ladder.py_0bdadde": "711909c2f4c0eb52fa908497f0ec2370ec38406495818965c5f0d5b1b4f81772"
+  },
+  "status": "Verified fresh-archive replay; budget ceilings are single-seed observations, not hard thresholds",
+  "tool_versions": {
+    "gcc": "gcc (GCC) 16.2.1 20260810",
+    "python": "Python 3.14.10",
+    "sage": "10.10"
+  },
+  "verdicts": {
+    "64bit_corrected_throughput_RSS_and_repo_local_binary": "PASS",
+    "64bit_deterministic_recovery_fields": "PASS equal to 44d13e7",
+    "budget_ceiling_as_hard_threshold": "REFUTED; stochastic O(sqrt r) variance",
+    "budget_claimed_52b_60s_56b_300s": "SUPPORTED (single-seed original; replay reached 56b/60s and 60b/300s)",
+    "budget_script_fresh_archive_replay": "PASS",
+    "negative_checks": "PASS fail as required"
+  }
+}
