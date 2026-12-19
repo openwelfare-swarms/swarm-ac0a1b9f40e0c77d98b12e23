@@ -299,13 +299,28 @@ def cross_curve_law_check():
         k0 = next(k for k in labels if bt(k) == (1, 1, 1, 1))
         kz = next(k for k in labels if bt(k) == (0, 1, 1, 1))
         c = ref["_D"][labels.index(k0)]
+        F = deep.base.make_F2(p)
         z = 0
         dd0 = next(dd for dd in range(4) if cols[z][dd] % p != 0)
-        cp = deep.base.make_F2(p).mul(
-            ref["_dD"][labels.index(kz)][dd0],
-            deep.base.make_F2(p).inv((cols[z][dd0] % p, 0)),
-        )
-        Dlaw, dDlaw = deep.analytic_dl(p, cols, c, cp)
+        cp = F.mul(ref["_dD"][labels.index(kz)][dd0],
+                   F.inv((cols[z][dd0] % p, 0)))
+        # beta is the nonzero-label derivative scalar; fit it from one
+        # all-nonzero u label using the corrected factor law.
+        k1 = next(k for k in labels if all(bt(k)))
+        u1 = bt(k1)
+        chi1 = [1 if x == 1 else -1 if x == 2 else 0 for x in u1]
+        prod1 = 1
+        for x in chi1:
+            prod1 = prod1 * x % p
+        S = [sum((chi1[zz] * (cols[zz][dd] % p)) % p for zz in range(4)) % p
+             for dd in range(4)]
+        idxS = next((dd for dd in range(4) if S[dd] % p), None)
+        if idxS is None:
+            beta = F.zero()
+        else:
+            beta = F.mul(ref["_dD"][labels.index(k1)][idxS],
+                         F.inv((prod1 * S[idxS] % p, 0)))
+        Dlaw, dDlaw = deep.analytic_dl(p, cols, c, cp, beta)
         law_ok = (Dlaw == ref["_D"] and dDlaw == ref["_dD"])
         minres = minimal_plane_lattice_route(p, A, B, P, Q, r)
         out.append({"p": p, "A": A, "B": B, "r": r, "t": t,
@@ -313,7 +328,8 @@ def cross_curve_law_check():
                     "nonzero_D": sum(1 for x in ref["_D"] if x != (0, 0)),
                     "zero_D": sum(1 for x in ref["_D"] if x == (0, 0)),
                     "minimal_route_t_ok": bool(minres["eq_ok"] and minres["t_hat"] == t),
-                    "plane_B_candidates": minres["norm_candidates"]})
+                    "plane_B_candidates": minres["norm_candidates"],
+                    "alpha": list(cp), "beta": list(beta)})
     return out
 
 

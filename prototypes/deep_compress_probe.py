@@ -209,13 +209,14 @@ def plane_lattice_basis(p, A, P, Q, r):
     return qidx, ec_adds, vmod, wmod, found
 
 
-def analytic_dl(p, Bmat, c, cp):
-    """Structural D_L/dD_L law from a quaternion column matrix B and two scalars.
+def analytic_dl(p, Bmat, c, alpha, beta=(0, 0)):
+    """Structural D_L/dD_L law from quaternion column matrix B and scalars.
 
     For u = B^T k mod 3 and chi(0)=0, chi(1)=1, chi(2)=-1:
-    D(k) = c * prod_j chi(u_j);
-    at a simple zero u_z=0:
-      dD(k)_dd = cp * (prod_{j!=z} chi(u_j)) * (B_z)_dd in F_p.
+      D(k) = c * prod_j chi(u_j).
+      dD(k)_dd = sum_{z=0}^3 gamma(u_z) * prod_{j!=z} chi(u_j) * (B_z)_dd,
+    where gamma(0)=alpha and gamma(1)=gamma(2)=beta.  Setting beta=0 gives
+    the canonical p=19/r=13 simple-zero-only law.
     """
     F = base.make_F2(p)
     labels = list(product(range(3), repeat=4))
@@ -229,16 +230,28 @@ def analytic_dl(p, Bmat, c, cp):
         prod = 1
         for x in chi:
             prod = prod * x % p
-        D[idx] = tuple(F.scale(prod, c))
-        zs = [j for j, x in enumerate(chi) if x == 0]
-        if len(zs) == 1:
-            z = zs[0]
-            other = 1
-            for j, x in enumerate(chi):
-                if j != z:
-                    other = other * x % p
+        D[idx] = F.scale(prod, c)
+        if beta == (0, 0):
+            zs = [j for j, x in enumerate(chi) if x == 0]
+            if len(zs) == 1:
+                z = zs[0]
+                other = 1
+                for j, x in enumerate(chi):
+                    if j != z:
+                        other = other * x % p
+                for dd in range(4):
+                    dD[idx][dd] = F.mul(F.scale(other, alpha), (Bp[z][dd], 0))
+        else:
             for dd in range(4):
-                dD[idx][dd] = F.mul(F.scale(other, cp), (Bp[z][dd], 0))
+                acc = F.zero()
+                for z in range(4):
+                    other = 1
+                    for j in range(4):
+                        if j != z:
+                            other = other * chi[j] % p
+                    gam = alpha if chi[z] == 0 else beta
+                    acc = F.add(acc, F.mul(F.scale(other, gam), (Bp[z][dd], 0)))
+                dD[idx][dd] = acc
     return D, dD
 
 

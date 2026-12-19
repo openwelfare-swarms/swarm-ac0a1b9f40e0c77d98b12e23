@@ -10,6 +10,14 @@
       "A": 0,
       "B": 2,
       "D_dD_law_exact": true,
+      "alpha": [
+        0,
+        6
+      ],
+      "beta": [
+        0,
+        0
+      ],
       "minimal_route_t_ok": true,
       "nonzero_D": 16,
       "p": 19,
@@ -21,7 +29,15 @@
     {
       "A": 3,
       "B": 11,
-      "D_dD_law_exact": false,
+      "D_dD_law_exact": true,
+      "alpha": [
+        0,
+        15
+      ],
+      "beta": [
+        0,
+        19
+      ],
       "minimal_route_t_ok": true,
       "nonzero_D": 16,
       "p": 31,
@@ -33,7 +49,15 @@
     {
       "A": 5,
       "B": 11,
-      "D_dD_law_exact": false,
+      "D_dD_law_exact": true,
+      "alpha": [
+        0,
+        35
+      ],
+      "beta": [
+        0,
+        33
+      ],
       "minimal_route_t_ok": true,
       "nonzero_D": 16,
       "p": 37,
@@ -46,6 +70,14 @@
       "A": 0,
       "B": 5,
       "D_dD_law_exact": true,
+      "alpha": [
+        44,
+        0
+      ],
+      "beta": [
+        0,
+        0
+      ],
       "minimal_route_t_ok": true,
       "nonzero_D": 16,
       "p": 61,
@@ -57,7 +89,15 @@
     {
       "A": 2,
       "B": 14,
-      "D_dD_law_exact": false,
+      "D_dD_law_exact": true,
+      "alpha": [
+        29,
+        0
+      ],
+      "beta": [
+        23,
+        0
+      ],
       "minimal_route_t_ok": true,
       "nonzero_D": 16,
       "p": 37,
@@ -69,7 +109,15 @@
     {
       "A": 3,
       "B": 13,
-      "D_dD_law_exact": false,
+      "D_dD_law_exact": true,
+      "alpha": [
+        8,
+        0
+      ],
+      "beta": [
+        32,
+        0
+      ],
       "minimal_route_t_ok": true,
       "nonzero_D": 16,
       "p": 43,
@@ -81,7 +129,15 @@
     {
       "A": 1,
       "B": 7,
-      "D_dD_law_exact": false,
+      "D_dD_law_exact": true,
+      "alpha": [
+        0,
+        7
+      ],
+      "beta": [
+        0,
+        10
+      ],
       "minimal_route_t_ok": true,
       "nonzero_D": 16,
       "p": 11,
@@ -126,7 +182,7 @@
       "t_hat": 7,
       "zeros": 65
     },
-    "wall_seconds": 0.14049960000556894
+    "wall_seconds": 0.167940900020767
   },
   "deep_negative_mu_counts": {
     "add": 44885,
@@ -201,10 +257,10 @@
         9
       ]
     },
-    "wall_seconds": 0.005340000003343448
+    "wall_seconds": 0.0039530999783892184
   },
   "operation_model": "homogeneous F2 adapter calls (mul/add/sub/inv/scale); each call=1 declared primitive; wall separate",
-  "peak_rss_kib": 48500,
+  "peak_rss_kib": 49148,
   "ratios_struct_over_deep": {
     "add": 8.681818181818182,
     "inv": 0.9939393939393939,
@@ -251,7 +307,7 @@
       "t_hat": 7,
       "zeros": 65
     },
-    "wall_seconds": 0.047311399976024404
+    "wall_seconds": 0.07554760001949035
   },
   "structural_law": {
     "B_first_q": [
@@ -286,5 +342,5 @@
     "scale": 1671,
     "sub": 182150
   },
-  "wall_ratio_struct_over_deep": 2.9696775000690896
+  "wall_ratio_struct_over_deep": 2.222981272435396
 }
