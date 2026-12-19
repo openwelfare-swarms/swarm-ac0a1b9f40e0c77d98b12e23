@@ -1,0 +1,142 @@
+{
+  "ancestry": {
+    "accepted_parent": "baec4e3",
+    "base_is_ancestor": true,
+    "head_adds": [
+      "reports/s3_r2_bottleneck_replay.json",
+      "reports/s3_r2_bottleneck_replay.md"
+    ],
+    "merge_base_commit": "ee65077d"
+  },
+  "base": "ee65077d312069d3e45f11fbc0c30afc287a33aa",
+  "blockers": [
+    "Host-dependent ladder wall; 13.64s replay vs committed 21.60s",
+    "No 100x/asymptotic/256-bit claim",
+    "Public O(r) table and Theta(r^2) label/K work retained"
+  ],
+  "gate": "s3-final-ballot-audit",
+  "head": "4db063b8dc1576adcc02ea3759137819d7f728f1",
+  "parent": "baec4e376a845b4f3aa6029a4764654264b58c9b",
+  "proof": [
+    {
+      "after": "4db063b: all_21_equal=true; D_dD_exact_vs_deep=true; K_exact_vs_deep=true; t_hat=7; eq_ok/ok=true; no_q_index=true; negative_nonisotropic deep ok=false zeros=9; negative_mu deep ok=false zeros=65",
+      "before": "main ee65077d baseline full route F2 440,167 (21-key baseline); candidate absent",
+      "command": "python scripts/s3_b_full_route.py",
+      "criterion": "Final head 4db063b is main-descending and preserves main files while integrating accepted 87f1183+834c398 full route; canonical p19/r13 21/21 keys, D/dD/K exact, t_hat=7, no_q_index, negatives fail",
+      "kind": "behavior"
+    },
+    {
+      "after": "4db063b route F2 27,702 = 15.889358x (mul 19,444/add 2,128/sub 5,377/inv 166/scale 587); no 100x/asymptotic/256-bit claim",
+      "before": "main baseline F2 total 440,167",
+      "command": "python scripts/s3_b_full_route_account.py",
+      "criterion": "Same-task F2 accounting for integrated no-q_index full route",
+      "kind": "performance"
+    },
+    {
+      "after": "4db063b: 15/15 pass in 13.64s (wrapper 14.09s); max_order=1087 (11 bits) at p=1033; all t_hat==t/parent [t_hat]P=Q and point_table_q_index=null; peak child RSS 156,772 KiB",
+      "before": "main has no no-q_index scalable-B child ladder",
+      "command": "python scripts/s3_b_full_route.py --ladder --seconds 60",
+      "criterion": "Fresh archive 60s public-child ladder reaches verified 11-bit order with exact recovery",
+      "kind": "performance"
+    },
+    {
+      "after": "4db063b has 0 main-only missing files, 15 head-only files, 119/120 common blobs unchanged (deep_compress_probe.py intentionally resolved to accepted 68c838...); elapsed wall, deep negative metadata, direct deep D/dD true; canonical/account/ladder replay exact",
+      "before": "fixed head 729469e had receipt defects; 87f1183 omitted 55 main files relative to ee65077d",
+      "command": "git diff --name-status ee65077d 4db063b; python scripts/s3_b_full_route.py; python scripts/s3_b_full_route_account.py",
+      "criterion": "Receipt fixes and all main files/tree integrity",
+      "kind": "behavior"
+    },
+    {
+      "after": "O(r) public table and Theta(r^2) label/K coherence remain; finite p19/r13 + ladder to r=1087 only; no upstream push/100x/256-bit claim",
+      "before": "insufficient merge proof/receipt reconciliation",
+      "command": "read reports/s3-final-ballot-audit.{md,json}",
+      "criterion": "All limits and provenance recorded in vote-ready proof",
+      "kind": "cost"
+    }
+  ],
+  "recommendation": "YES",
+  "replay": {
+    "account": {
+      "D_dD_exact_vs_deep": true,
+      "all_21_equal": true,
+      "baseline_f2_total": 440167,
+      "cmd": [
+        "python",
+        "scripts/s3_b_full_route_account.py"
+      ],
+      "f2_ratio": 15.889358169085265,
+      "no_q_index": true,
+      "rc": 0,
+      "route_f2_total": 27702,
+      "rss_kib": 87588,
+      "stdout_sha256": "44f4b79b996b6837fbc841f312aefa48f06090866a19dff77dba902a54c95ba9",
+      "wrapper_wall_s": 1.043805799970869
+    },
+    "canonical": {
+      "D_dD_exact_vs_deep": true,
+      "K_exact_vs_deep": true,
+      "all_21_equal": true,
+      "cmd": [
+        "python",
+        "scripts/s3_b_full_route.py"
+      ],
+      "eq_ok": true,
+      "negative_mu": {
+        "ok": false,
+        "t_hat": null,
+        "zeros": 65
+      },
+      "negative_nonisotropic": {
+        "ok": false,
+        "t_hat": null,
+        "zeros": 9
+      },
+      "no_q_index": true,
+      "ok": true,
+      "rc": 0,
+      "rss_kib": 91416,
+      "stdout_sha256": "c978f8e14a17cd73a8588588245ba8c7d16e6a1a6fa97b213dd70be0e7953db3",
+      "t_hat": 7,
+      "wrapper_wall_s": 1.4716872000135481
+    },
+    "ladder": {
+      "all_parent_eq": true,
+      "all_q_index_null": true,
+      "cmd": [
+        "python",
+        "scripts/s3_b_full_route.py",
+        "--ladder",
+        "--seconds",
+        "60"
+      ],
+      "ladder_wall_s": 13.643541100027505,
+      "max_order": 1087,
+      "max_order_bits": 11,
+      "passed": 15,
+      "rc": 0,
+      "rss_kib": 156772,
+      "stdout_sha256": "b858fcf77f4def77bee77573c5f027218646459a4ad9a52cdc133a6116db7203",
+      "total": 15,
+      "wrapper_wall_s": 14.09396279999055
+    }
+  },
+  "source_hashes": {
+    "scripts/s3_b_full_route.py": "fc2e1e147256d6808d73f811acd9e566b81bab56fc540ccc7a8c222caf27c98e"
+  },
+  "status": "Verified finite; YES vote-ready",
+  "tree": "3503d0677b39e39ad862853960affc4a1d0975bb",
+  "tree_audit": {
+    "all_55_present_in_4db": true,
+    "base_files": 120,
+    "common_blobs_changed": [
+      "prototypes/deep_compress_probe.py"
+    ],
+    "common_blobs_unchanged": 119,
+    "deep_blob_head": "68c838e53f67b4b651c79343bb52fa26adfbb4d6",
+    "deep_blob_main": "7b38722cbaa0252aee5e34ab99692dd6ab98482d",
+    "head_files": 135,
+    "head_only_files": 15,
+    "main_files_missing_in_87": 55,
+    "missing_main_files": 0
+  }
+}
