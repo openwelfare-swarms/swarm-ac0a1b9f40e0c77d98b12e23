@@ -1,0 +1,121 @@
+{
+  "committed_vs_replay": {
+    "committed_rho_seed": 22,
+    "committed_rho_steps": 1138695161,
+    "committed_rho_wall": 189.66274470003555,
+    "replay_direct_wall": 188.79492149996804,
+    "replay_rho_seed": 22,
+    "replay_rho_steps": 1138695161,
+    "replay_route_rho_wall": 194.49013680004282
+  },
+  "direct_c_replay": {
+    "binary_sha256": "2a82b69b87693a4ed42bb4350e585ce3d5db921df2c84cfa1acf54ad69b3b72c",
+    "command": "gcc -O3 -march=native <archive>/prototypes/rho64_solver.c -o /tmp/rho64_solver_replay; /tmp/rho64_solver_replay p r Px Py Tx Ty 3000000000 22",
+    "note": "direct run uses freshly compiled archive binary; output matches committed steps/s/verify exactly",
+    "ok": true,
+    "peak_child_rss_kib": 14948,
+    "rc": 0,
+    "stdout": "found=1 s=4611686021592798297 steps=1138695161 verify=1",
+    "wall_seconds": 188.79492149996804
+  },
+  "discrepancies": [
+    "Reported throughput 2.6e8 steps/s is arithmetically wrong: 1,138,695,161 steps / 189.66 s = 6.00e6 steps/s (~43x lower). Steps and wall themselves reproduce.",
+    "Report says Python wrapper printed process RSS in receipt separately, but committed JSON has no RSS/peak_rss_kib field. Direct short /proc VmHWM sample is 1,648 KiB; O(1) claim is supported by no allocated table, but exact full-run RSS is not in receipt.",
+    "rho64_route.py hardcodes /tmp/rho64_solver and reuses it if present; fresh archive route replay used an existing binary with identical SHA-256 to fresh compiled replay binary (2a82b69b...); a clean host compiles if absent. This is a portability caveat, not a correctness failure.",
+    "Route report wall/rho_wall vary by run: committed 189.66s, direct 188.79s, route 194.49s; expected host variance."
+  ],
+  "gate": "s3-64bit-attack-verify",
+  "limits": [
+    "plane-target generic Pollard-rho recovery, O(sqrt r) time/O(1) memory; not full 21-key/D_L/K route at 64-bit and not subexponential/128/256-bit",
+    "no q_index table in recovery; plane target DLP is generic DLP, not a new subexponential attack"
+  ],
+  "operation_model": "public-only child inputs (p,r,P,Tv) to exact 128-bit modular arithmetic C Brent/rho; O(1) memory; Python post-index verifies HNF+LLL B and [t_hat]P=Q; parent verifies [t_hat]P=Q; no t passed to solver",
+  "pass_fail": {
+    "O1_memory_claim": "Supported (no table allocated; 16-entry increment table only); VmHWM short direct sample 1,648 KiB",
+    "curve_prime_and_matched_order_64bit": true,
+    "hnf_lll_orth_plane_t_from_B": true,
+    "no_secret_t_to_solver": true,
+    "public_plane_target_reconstructed_and_index_exact": true,
+    "recovered_t_hat_and_PQ": true,
+    "rho_steps_exact": true,
+    "wall_and_rss_recorded": "partial: direct wall 188.795s, route wall 195.049s; receipt JSON lacks RSS field as noted"
+  },
+  "replay_output_sha256": {
+    "direct_stdout": "6e6045c84a860dc6b4402d348e62e783d748490a1835f4d1b3c623546281c5c8",
+    "route_stdout": "58e0e33eb81f57e045b0f9eaa5780f04ac0c18ec1c829bedddc6b493dcc784f0",
+    "sage_stdout": "8720c39112c2d5b68b6a64a2d6565bc6a734fe86a10601cd0df5cedb10706ed6"
+  },
+  "reproduce": [
+    "git archive d80a332 | tar -x -C /tmp/brine-rho64-replay-1797718128",
+    "sage /tmp/validate_64.sage",
+    "gcc -O3 -march=native prototypes/rho64_solver.c -o /tmp/rho64_solver_replay",
+    "/tmp/rho64_solver_replay 9223372037854778803 9223372043186831161 2956600822393573338 6122711628536858124 4656112155809982237 895765259512365407 3000000000 22",
+    "python prototypes/rho64_route.py --p 9223372037854778803 --A 0 --P 2956600822393573338 6122711628536858124 --Q 4020367408607334044 2958899958361699228 --r 9223372043186831161"
+  ],
+  "route_replay": {
+    "B_cols": [
+      [
+        -2634730822,
+        355117169,
+        464350246,
+        1392780020
+      ],
+      [
+        -355117169,
+        -2634730822,
+        1392780020,
+        -464350246
+      ],
+      [
+        -464350246,
+        -1392780020,
+        -2634730822,
+        355117169
+      ],
+      [
+        -1392780020,
+        464350246,
+        -355117169,
+        -2634730822
+      ]
+    ],
+    "B_q": [
+      -2634730822,
+      355117169,
+      464350246,
+      1392780020
+    ],
+    "command": "python prototypes/rho64_route.py --p ... --A 0 --P ... --Q ... --r ...",
+    "eq_ok": true,
+    "lll_steps": 127,
+    "non_timing_fields_equal_to_committed": true,
+    "norm_candidates": 4,
+    "ok": true,
+    "orth_ok": true,
+    "plane_target": [
+      4656112155809982237,
+      895765259512365407
+    ],
+    "plane_target_index": 4611686021592798297,
+    "q_in_plane": true,
+    "rho_steps": 1138695161,
+    "rho_wall_seconds": 194.49013680004282,
+    "t_from_B_ok": true,
+    "t_hat": 1234567,
+    "wall_seconds": 195.049
+  },
+  "sage_curve_validation": {
+    "command": "sage /tmp/validate_64.sage (fresh independent Sage script using p,r,P; no candidate imports)",
+    "ok": true,
+    "seconds": 1.165,
+    "stdout": "p_prime True N_eq_r True r_prime True\np_bits 64 r_bits 64 P_r_O True P_nonzero True\nN 9223372043186831161\n"
+  },
+  "source_sha256": {
+    "prototypes/rho64_route.py": "a00ad9493923697f770b86bc11f697f2c650c0e65b6115537962aac8580dd9ad",
+    "prototypes/rho64_solver.c": "a1690387bdc5eca69e4f4f2c24ee629b62243f4a987e31b8c7ed891317fe028e",
+    "reports/s3-64bit-attack.json": "e29a96a2f6f7bc723ff9f94ff29a2ea41f3a03e6a994abfdc367ce0c5e7e820c"
+  },
+  "status": "Verified exact 64-bit matched-order plane-target Pollard-rho recovery; finite claims pass; one non-blocking wall/rate arithmetic discrepancy and missing RSS receipt field noted",
+  "target_commit": "d80a332",
+  "target_commit_full": "d80a332cddcc9148f79ddc53bf12b214e3e29340"
+}
