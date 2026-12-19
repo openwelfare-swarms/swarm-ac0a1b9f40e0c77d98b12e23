@@ -324,7 +324,7 @@ def main():
             "integrated_stack.py": hashlib.sha256(raw_integrated.encode()).hexdigest(),
             "unified_route.py": unified_info["sha256"],
         },
-        "reproduce": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python scripts/s2_homogeneous_total.py /tmp/final231",
+        "reproduce": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python scripts/s2_homogeneous_total.py",
     }
     print(json.dumps(out, indent=2, sort_keys=True))
 

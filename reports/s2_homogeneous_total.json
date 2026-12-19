@@ -52,10 +52,10 @@
       "zeros": 65
     },
     "stage_seconds": {
-      "E3_brute": 0.004087199980858713,
-      "K_solve": 0.27990749999298714,
-      "frames": 9.690001024864614e-05,
-      "residual_inclusive": 0.12562860001344234
+      "E3_brute": 0.003476600017165765,
+      "K_solve": 0.2616849000041839,
+      "frames": 7.589999586343765e-05,
+      "residual_inclusive": 0.11629569999058731
     },
     "tables": {
       "K_rows_before_rref": {
@@ -69,7 +69,7 @@
         "word_bytes_lower_bound": 624
       }
     },
-    "wall_seconds": 0.5603569999802858
+    "wall_seconds": 0.4930260000110138
   },
   "candidate_archive": "/home/majorplayer/Projects/owf-curve-research-worktrees/wren-keel",
   "candidate_file_sha256": {
@@ -142,13 +142,13 @@
       "zeros": 65
     },
     "stage_seconds": {
-      "E3_algebraic": 7.470001582987607e-05,
-      "K_checks": 0.00851769998553209,
-      "K_solve_5839356": 0.014885400014463812,
-      "frames": 7.870001718401909e-05,
-      "residual_inclusive": 0.05575609995867126
+      "E3_algebraic": 6.849996862001717e-05,
+      "K_checks": 0.007262299972353503,
+      "K_solve_5839356": 0.016461600025650114,
+      "frames": 0.00013530001160688698,
+      "residual_inclusive": 0.04881910001859069
     },
-    "stage_wall_seconds_total": 0.07931259999168105,
+    "stage_wall_seconds_total": 0.07274679999682121,
     "t_hat_P_eq_Q": true,
     "tables": {
       "D_81": {
@@ -186,7 +186,7 @@
         "word_bytes_lower_bound": 624
       }
     },
-    "wall_seconds": 0.13695529999677092
+    "wall_seconds": 0.12246019998565316
   },
   "gate": "s2-homogeneous-total",
   "homogeneous_unit": "one wall-second in the same pinned single-thread process, inclusive of Python/NumPy/FLINT internals; primitive counts and word/bit tables are reported alongside as exact/declared components",
@@ -253,16 +253,16 @@
       "final_ok": false
     }
   },
-  "peak_rss_kib": 52820,
+  "peak_rss_kib": 52520,
   "ratios": {
-    "K_wall_baseline_over_final": 18.804163792777302,
+    "K_wall_baseline_over_final": 15.896686810299853,
     "f2_all_five_baseline_over_final": 2.3737380818844644,
     "f2_mul_baseline_over_final": 3.060968811430919,
     "point_table_ec_add_baseline_over_final": 16.0,
-    "stage_wall_baseline_over_final": 5.165890413887725,
-    "wall_baseline_over_final": 4.091532054571803
+    "stage_wall_baseline_over_final": 5.2446719309230385,
+    "wall_baseline_over_final": 4.026010083837641
   },
-  "reproduce": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python scripts/s2_homogeneous_total.py /tmp/final231",
+  "reproduce": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python scripts/s2_homogeneous_total.py",
   "seed": 20261218,
   "status": "Verified exact canonical finite instance; wall is the homogeneous denominator; no 100x/256-bit claim",
   "unmeasured_terms": [
