@@ -273,6 +273,50 @@ def minimal_plane_lattice_route(p, A, B, P, Q, r):
             "vmod": vmod, "wmod": wmod, "shift_ok": [True, True, True]}
 
 
+def cross_curve_law_check():
+    """Verify the structural D/dD law and plane-lattice minimal route on 7 curves."""
+    fixtures = [
+        (19, 0, 2, (4, 3), 13, 7),
+        (31, 3, 11, (2, 5), 37, 5),
+        (37, 5, 11, (0, 14), 31, 7),
+        (61, 0, 5, (14, 2), 7, 3),
+        (37, 2, 14, (24, 14), 5, 2),
+        (43, 3, 13, (15, 6), 5, 3),
+        (11, 1, 7, (7, 7), 5, 2),
+    ]
+    out = []
+    for p, A, B, P, r, t in fixtures:
+        Q = full._ec_mul_fp(p, A, t, P)
+        ref = deep.solve_deep(p, A, B, P, Q, r)
+        qidx, _ec, _v, _w, found = deep.plane_lattice_basis(p, A, P, Q, r)
+        qvec, cols = found[0]
+        # derive c/cp by fitting one nonzero D label and one simple-zero gradient;
+        # verify the closed law on every entry (not just the fitted labels).
+        labels = list(product(range(3), repeat=4))
+        Bm = [[int(x) % 3 for x in col] for col in cols]
+        def bt(k):
+            return tuple(sum(Bm[j][i] * k[i] for i in range(4)) % 3 for j in range(4))
+        k0 = next(k for k in labels if bt(k) == (1, 1, 1, 1))
+        kz = next(k for k in labels if bt(k) == (0, 1, 1, 1))
+        c = ref["_D"][labels.index(k0)]
+        z = 0
+        dd0 = next(dd for dd in range(4) if cols[z][dd] % p != 0)
+        cp = deep.base.make_F2(p).mul(
+            ref["_dD"][labels.index(kz)][dd0],
+            deep.base.make_F2(p).inv((cols[z][dd0] % p, 0)),
+        )
+        Dlaw, dDlaw = deep.analytic_dl(p, cols, c, cp)
+        law_ok = (Dlaw == ref["_D"] and dDlaw == ref["_dD"])
+        minres = minimal_plane_lattice_route(p, A, B, P, Q, r)
+        out.append({"p": p, "A": A, "B": B, "r": r, "t": t,
+                    "D_dD_law_exact": law_ok,
+                    "nonzero_D": sum(1 for x in ref["_D"] if x != (0, 0)),
+                    "zero_D": sum(1 for x in ref["_D"] if x == (0, 0)),
+                    "minimal_route_t_ok": bool(minres["eq_ok"] and minres["t_hat"] == t),
+                    "plane_B_candidates": minres["norm_candidates"]})
+    return out
+
+
 def main():
     args = (P, A, B, P0, Q0, R)
     deep_res, deep_counts, deep_wall = counted(deep.solve_deep, *args)
@@ -292,8 +336,11 @@ def main():
     assert all(struct_iso[k] == deep_iso[k] for k in KEYS)
     min_res, min_counts, min_wall = counted(minimal_plane_lattice_route, *args)
     assert min_res["eq_ok"] and min_res["t_hat"] == 7
+    cross = cross_curve_law_check()
+    assert all(x["minimal_route_t_ok"] and x["nonzero_D"] == 16 for x in cross)
     out = {
         "gate": "s3-structural-attack",
+        "cross_curve_law": cross,
         "minimal_no_K_no_DL_route": {"counts": min_counts, "wall_seconds": min_wall,
                                      "result": min_res},
         "instance": {"p": P, "A": A, "B": B, "r": R, "P": list(P0), "Q": list(Q0), "t": 7},

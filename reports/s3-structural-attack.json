@@ -5,6 +5,92 @@
   "all_five_ratio_minimal_over_deep": 75.7147766323024,
   "all_five_ratio_struct_over_93d31dd": 12.063335891251919,
   "all_five_ratio_struct_over_deep": 4.2268965139223855,
+  "cross_curve_law": [
+    {
+      "A": 0,
+      "B": 2,
+      "D_dD_law_exact": true,
+      "minimal_route_t_ok": true,
+      "nonzero_D": 16,
+      "p": 19,
+      "plane_B_candidates": 8,
+      "r": 13,
+      "t": 7,
+      "zero_D": 65
+    },
+    {
+      "A": 3,
+      "B": 11,
+      "D_dD_law_exact": false,
+      "minimal_route_t_ok": true,
+      "nonzero_D": 16,
+      "p": 31,
+      "plane_B_candidates": 8,
+      "r": 37,
+      "t": 5,
+      "zero_D": 65
+    },
+    {
+      "A": 5,
+      "B": 11,
+      "D_dD_law_exact": false,
+      "minimal_route_t_ok": true,
+      "nonzero_D": 16,
+      "p": 37,
+      "plane_B_candidates": 8,
+      "r": 31,
+      "t": 7,
+      "zero_D": 65
+    },
+    {
+      "A": 0,
+      "B": 5,
+      "D_dD_law_exact": true,
+      "minimal_route_t_ok": true,
+      "nonzero_D": 16,
+      "p": 61,
+      "plane_B_candidates": 8,
+      "r": 7,
+      "t": 3,
+      "zero_D": 65
+    },
+    {
+      "A": 2,
+      "B": 14,
+      "D_dD_law_exact": false,
+      "minimal_route_t_ok": true,
+      "nonzero_D": 16,
+      "p": 37,
+      "plane_B_candidates": 8,
+      "r": 5,
+      "t": 2,
+      "zero_D": 65
+    },
+    {
+      "A": 3,
+      "B": 13,
+      "D_dD_law_exact": false,
+      "minimal_route_t_ok": true,
+      "nonzero_D": 16,
+      "p": 43,
+      "plane_B_candidates": 8,
+      "r": 5,
+      "t": 3,
+      "zero_D": 65
+    },
+    {
+      "A": 1,
+      "B": 7,
+      "D_dD_law_exact": false,
+      "minimal_route_t_ok": true,
+      "nonzero_D": 16,
+      "p": 11,
+      "plane_B_candidates": 8,
+      "r": 5,
+      "t": 2,
+      "zero_D": 65
+    }
+  ],
   "deep_candidate": {
     "counts": {
       "add": 44885,
@@ -40,7 +126,7 @@
       "t_hat": 7,
       "zeros": 65
     },
-    "wall_seconds": 0.17551390000153333
+    "wall_seconds": 0.14049960000556894
   },
   "deep_negative_mu_counts": {
     "add": 44885,
@@ -115,10 +201,10 @@
         9
       ]
     },
-    "wall_seconds": 0.0061295999912545085
+    "wall_seconds": 0.005340000003343448
   },
   "operation_model": "homogeneous F2 adapter calls (mul/add/sub/inv/scale); each call=1 declared primitive; wall separate",
-  "peak_rss_kib": 47448,
+  "peak_rss_kib": 48500,
   "ratios_struct_over_deep": {
     "add": 8.681818181818182,
     "inv": 0.9939393939393939,
@@ -165,7 +251,7 @@
       "t_hat": 7,
       "zeros": 65
     },
-    "wall_seconds": 0.07362539999303408
+    "wall_seconds": 0.047311399976024404
   },
   "structural_law": {
     "B_first_q": [
@@ -200,5 +286,5 @@
     "scale": 1671,
     "sub": 182150
   },
-  "wall_ratio_struct_over_deep": 2.383877031814282
+  "wall_ratio_struct_over_deep": 2.9696775000690896
 }
