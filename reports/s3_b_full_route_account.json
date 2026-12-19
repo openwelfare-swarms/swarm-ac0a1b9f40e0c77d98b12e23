@@ -1,0 +1,59 @@
+{
+  "D_dD_exact_vs_deep": true,
+  "add_ratio": 12.274099536691077,
+  "all_21_equal": true,
+  "baseline_f2": {
+    "add": 82126,
+    "inv": 1565,
+    "mul": 312981,
+    "scale": 31103,
+    "sub": 12392
+  },
+  "baseline_f2_total": 440167,
+  "baseline_wall_seconds": 0.5167627999908291,
+  "f2_ratio": 10.766241072302122,
+  "gate": "s3-b-full-route-account",
+  "instance": {
+    "A": 0,
+    "B": 2,
+    "P": [
+      4,
+      3
+    ],
+    "Q": [
+      8,
+      1
+    ],
+    "p": 19,
+    "r": 13,
+    "t": 7
+  },
+  "inv_ratio": 9.427710843373495,
+  "limits": [
+    "finite canonical p=19/r=13 only",
+    "no 100x/asymptotic/256-bit claim",
+    "public O(r) P table retained",
+    "3 label sums and K coherence remain Theta(r^2) F2/coordinate work"
+  ],
+  "mul_ratio": 11.35799825809261,
+  "no_q_index": true,
+  "operation_model": "one exact F2 adapter call (mul/add/sub/inv/scale) per primary unit; same process, same inputs, single thread; wall includes Python/NumPy/FLINT",
+  "peak_rss_kib": 86400,
+  "route_f2": {
+    "add": 6691,
+    "inv": 166,
+    "mul": 27556,
+    "scale": 1094,
+    "sub": 5377
+  },
+  "route_f2_total": 40884,
+  "route_helper_counts": {
+    "K_rank": 323,
+    "K_rows": 328,
+    "point_table_ec_add_calls": 12
+  },
+  "route_wall_seconds": 0.06343020003987476,
+  "scale_ratio": 28.43053016453382,
+  "sub_ratio": 2.3046308350381253,
+  "wall_ratio": 8.146952077495756
+}
