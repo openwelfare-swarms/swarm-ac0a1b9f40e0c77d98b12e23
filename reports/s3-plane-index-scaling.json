@@ -1,0 +1,252 @@
+{
+  "artifact_sha256": "5c4fe5ea1820c296d0d4682b04c1ce65fa7e60d6dc3fbbe5356a65895ec48680",
+  "barrier": {
+    "claim": "Any exact recovery of a nonconstant plane index (bv_i !=0) from public (P,Q) solves the ECDLP; conversely t gives every index. In the generic group model with prime order r, ECDLP requires Omega(sqrt r) group operations (Shoup), so plane-index recovery and hence structural B extraction cannot be sub-sqrt-r in the black-box group model.",
+    "nonconstant_requirement": "At least one coordinate of v or w has nonzero t-coefficient; in the tested fixtures bv or bw has nonzero entries (see rows), so any complete plane basis reveals a nonconstant index.",
+    "operations_after_indices": "HNF+LLL fixed 4D and norm-r enumeration are polylog(r) arithmetic; they cannot remove the index-recovery Omega(sqrt r) term.",
+    "scope": "generic/black-box group lower bound; does not rule out extra algebraic structure of the curve or non-generic index calculus."
+  },
+  "curves": [
+    {
+      "A": 0,
+      "P": [
+        4,
+        3
+      ],
+      "name": "p19_r13",
+      "p": 19,
+      "r": 13,
+      "t": 7
+    },
+    {
+      "A": 3,
+      "P": [
+        2,
+        5
+      ],
+      "name": "p31_r37",
+      "p": 31,
+      "r": 37,
+      "t": 5
+    },
+    {
+      "A": 0,
+      "P": [
+        3588,
+        22968
+      ],
+      "name": "p33211_r33349",
+      "p": 33211,
+      "r": 33349,
+      "t": 25557
+    }
+  ],
+  "exact_equivalence": {
+    "field_ops_after_index": "1 subtraction + 1 multiplication + 1 inversion (inverse precomputable in O(log r))",
+    "forward": "v_i(t)=av_i+bv_i*t mod r, w_i(t)=aw_i+bw_i*t mod r",
+    "index_to_t": "t=(s_i-av_i)*bv_i^{-1} mod r for any i with bv_i !=0 mod r (same for aw/bw)",
+    "t_to_indices": "8 modular affine evaluations = O(log r) bit operations"
+  },
+  "gate": "s3-plane-index-scaling",
+  "implications": {
+    "100x": "Structural B extraction cannot beat generic sqrt(r) by itself; the canonical 12x/100x F2 stage and 216x minimal F2 counts are finite-instance wrapper ratios, not a sub-sqrt 256-bit break.",
+    "256bit": "For a 256-bit prime-order curve sqrt(r) ~ 2^128 group operations; no sub-sqrt exact plane-index formula is demonstrated here. No 100x/asymptotic/256-bit claim."
+  },
+  "negative_controls": {
+    "perturb_plane_index_plus_1_recovers_wrong_t": true,
+    "wrong_plane_coordinate_fails": true
+  },
+  "operation_model": "group operations on cyclic prime-order G; field arithmetic mod r; black-box generic group model for lower bound",
+  "peak_rss_kib": 99668,
+  "rows": [
+    {
+      "aw": [
+        0,
+        7,
+        0,
+        4
+      ],
+      "bsgs": {
+        "giant_steps_worst": 4,
+        "group_ops_order": "Theta(sqrt r)",
+        "m_baby_table": 4,
+        "memory_entries": 4,
+        "total_group_ops_upper": 7
+      },
+      "bv": [
+        0,
+        6,
+        0,
+        4
+      ],
+      "bw": [
+        7,
+        0,
+        4,
+        0
+      ],
+      "coord_recovery_all_ok": true,
+      "curve": {
+        "A": 0,
+        "P": [
+          4,
+          3
+        ],
+        "name": "p19_r13",
+        "p": 19,
+        "r": 13,
+        "t": 7
+      },
+      "injective_on_F_r": true,
+      "log2_r": 3.700439718141092,
+      "negative_perturbed_index_fails": true,
+      "negative_wrong_plane_vector_fails": true,
+      "p_bits": 5,
+      "plane_indices_at_t": {
+        "vmod": [
+          7,
+          3,
+          9,
+          2
+        ],
+        "wmod": [
+          10,
+          7,
+          2,
+          4
+        ]
+      },
+      "q_index_removed": "true (direct linear combination P/Q in scalable-B path)",
+      "r_bits": 4,
+      "sqrt_r_security_bits": 1.850219859070546,
+      "structural_lll_after_indices": "HNF+LLL fixed dimension 4, O(log r) bits; exact enumeration"
+    },
+    {
+      "aw": [
+        0,
+        19,
+        0,
+        3
+      ],
+      "bsgs": {
+        "giant_steps_worst": 6,
+        "group_ops_order": "Theta(sqrt r)",
+        "m_baby_table": 7,
+        "memory_entries": 7,
+        "total_group_ops_upper": 12
+      },
+      "bv": [
+        0,
+        18,
+        0,
+        3
+      ],
+      "bw": [
+        19,
+        0,
+        3,
+        0
+      ],
+      "coord_recovery_all_ok": true,
+      "curve": {
+        "A": 3,
+        "P": [
+          2,
+          5
+        ],
+        "name": "p31_r37",
+        "p": 31,
+        "r": 37,
+        "t": 5
+      },
+      "injective_on_F_r": true,
+      "log2_r": 5.20945336562895,
+      "negative_perturbed_index_fails": true,
+      "negative_wrong_plane_vector_fails": true,
+      "p_bits": 5,
+      "plane_indices_at_t": {
+        "vmod": [
+          19,
+          16,
+          34,
+          15
+        ],
+        "wmod": [
+          21,
+          19,
+          15,
+          3
+        ]
+      },
+      "q_index_removed": "true (direct linear combination P/Q in scalable-B path)",
+      "r_bits": 6,
+      "sqrt_r_security_bits": 2.604726682814475,
+      "structural_lll_after_indices": "HNF+LLL fixed dimension 4, O(log r) bits; exact enumeration"
+    },
+    {
+      "aw": [
+        0,
+        16675,
+        0,
+        8887
+      ],
+      "bsgs": {
+        "giant_steps_worst": 183,
+        "group_ops_order": "Theta(sqrt r)",
+        "m_baby_table": 183,
+        "memory_entries": 183,
+        "total_group_ops_upper": 365
+      },
+      "bv": [
+        0,
+        16674,
+        0,
+        8887
+      ],
+      "bw": [
+        16675,
+        0,
+        8887,
+        0
+      ],
+      "coord_recovery_all_ok": true,
+      "curve": {
+        "A": 0,
+        "P": [
+          3588,
+          22968
+        ],
+        "name": "p33211_r33349",
+        "p": 33211,
+        "r": 33349,
+        "t": 25557
+      },
+      "injective_on_F_r": true,
+      "log2_r": 15.025355881089117,
+      "negative_perturbed_index_fails": true,
+      "negative_wrong_plane_vector_fails": true,
+      "p_bits": 16,
+      "plane_indices_at_t": {
+        "vmod": [
+          16675,
+          3896,
+          24462,
+          18369
+        ],
+        "wmod": [
+          29453,
+          16675,
+          18369,
+          8887
+        ]
+      },
+      "q_index_removed": "true (direct linear combination P/Q in scalable-B path)",
+      "r_bits": 16,
+      "sqrt_r_security_bits": 7.512677940544559,
+      "structural_lll_after_indices": "HNF+LLL fixed dimension 4, O(log r) bits; exact enumeration"
+    }
+  ],
+  "seed": 20261219,
+  "status": "Verified exact affine plane-index equivalence and generic O(sqrt r) barrier on tested curves",
+  "wall_seconds": 0.092168600007426
+}
