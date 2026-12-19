@@ -28,7 +28,7 @@ Ratios:
 - `sub`: `2.3046308350x`
 - `inv`: `9.5426829268x`
 - `scale`: `0.9495069756x` (increase; no uniform all-primitive claim)
-- Compositional all-five primitive total: baseline `440,167` -> integrated `216,832` = **2.0299x** (not stated in the report table, supplied as referee accounting).
+- Compositional all-five primitive total: baseline `440,167` -> integrated `185,432` = **2.373707x** (not stated in the report table, supplied as referee accounting).
 - Replay wall: baseline `0.4210910 s` -> integrated `0.2726683 s` = `1.5443342699x`. The committed JSON wall values are `0.7190519 -> 0.4158712 s` = `1.7290254772x`; both are machine-dependent, and report/JSON now agree at the committed values. Replay confirms why wall cannot be treated as a deterministic primitive count.
 
 ## Report / JSON / commit consistency
