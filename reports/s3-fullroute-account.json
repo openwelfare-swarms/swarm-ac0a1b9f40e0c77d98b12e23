@@ -1,0 +1,379 @@
+{
+  "baseline": {
+    "K_rank": 323,
+    "K_stage": {
+      "cols": 324,
+      "flatnonzero_calls": 736,
+      "pairs_examined": 92,
+      "rank": 323,
+      "row_entries": 238464,
+      "rows_attempted": 736,
+      "rows_rank_increasing": 323
+    },
+    "commit": "93d31dd",
+    "f2": {
+      "add": 82126,
+      "inv": 1565,
+      "mul": 312981,
+      "scale": 31103,
+      "sub": 12392
+    },
+    "f2_total": 440167,
+    "helpers": {
+      "base.compute_W": 2,
+      "base.find_E3_points": 2,
+      "base.make_F2": 1,
+      "base.matmul": 10,
+      "base.matvec": 6,
+      "base.norm_W": 2,
+      "base.quat_basis": 2,
+      "deep.algebraic_e3_points": 0,
+      "deep.analytic_dl": 0,
+      "deep.build_k_rows_fast": 0,
+      "deep.fast_k": 0,
+      "deep.plane_lattice_basis": 0,
+      "deep.point_table_fast": 0,
+      "full._basis_cols": 0,
+      "full._dmonoms2": 0,
+      "full._dual_frame_derivatives": 0,
+      "full._e3_basis": 0,
+      "full._ec_add_fp": 0,
+      "full._ec_mul": 0,
+      "full._ec_mul_fp": 0,
+      "full._frames_y": 0,
+      "full._k_and_frame_assertions": 0,
+      "full._monoms2": 0,
+      "full._qmul": 0,
+      "full._solve_K": 0,
+      "full.inverse": 0,
+      "full93._basis_cols": 64,
+      "full93._dmonoms2": 98,
+      "full93._dual_frame_derivatives": 1,
+      "full93._e3_basis": 1,
+      "full93._ec_add_fp": 529,
+      "full93._ec_mul": 33,
+      "full93._ec_mul_fp": 73,
+      "full93._frames_y": 1,
+      "full93._k_and_frame_assertions": 1,
+      "full93._monoms2": 621,
+      "full93._qmul": 192,
+      "full93._solve_K": 1,
+      "full93.inverse": 554,
+      "np.flatnonzero": 1059,
+      "np.flatnonzero_nonempty": 631,
+      "pow": 16647,
+      "pow_exp_abs_sum": 17380,
+      "pow_exp_minus1": 2597,
+      "pow_exp_nonneg": 14050
+    },
+    "negative_checks": {
+      "negative_mu": {
+        "B_zero_ok": false,
+        "eq_ok": false,
+        "multi": 33,
+        "norm_ok": false,
+        "ok": false,
+        "ratio_groups": 4,
+        "simple": 32,
+        "t_hat": null,
+        "wall_seconds": 0.6639623000228312,
+        "zeros": 65
+      },
+      "negative_nonisotropic": {
+        "B_zero_ok": false,
+        "eq_ok": false,
+        "multi": 1,
+        "norm_ok": false,
+        "ok": false,
+        "ratio_groups": 4,
+        "simple": 8,
+        "t_hat": null,
+        "wall_seconds": 0.7925105000031181,
+        "zeros": 9
+      }
+    },
+    "point_table_stage": {
+      "ec_add_fp": 112,
+      "ec_mul_fp": 28,
+      "vmod": [
+        7,
+        3,
+        4,
+        11
+      ],
+      "wmod": [
+        10,
+        7,
+        11,
+        9
+      ]
+    },
+    "wall_seconds": 0.6809845000097994
+  },
+  "equality": {
+    "all_21_equal": true,
+    "all_21_keys_equal": {
+      "B_zero_ok": true,
+      "K_bad_pairs": true,
+      "To_symmetric": true,
+      "derivative_bad_pairs": true,
+      "derivative_pairs_checked": true,
+      "eq_ok": true,
+      "etale_geometric_points": true,
+      "etale_psi3_squarefree": true,
+      "etale_rational_points": true,
+      "etale_x_roots_Fp2": true,
+      "frame_y": true,
+      "multi": true,
+      "norm_ok": true,
+      "ok": true,
+      "rank_To": true,
+      "ratio_cols": true,
+      "ratio_groups": true,
+      "shift_ok": true,
+      "simple": true,
+      "t_hat": true,
+      "zeros": true
+    },
+    "eq_ok": true,
+    "negative_both_fail": true,
+    "ok": true,
+    "t_hat": 7
+  },
+  "gate": "s3-fullroute-account",
+  "input_sha256": {
+    "prototypes/check_formal.py": "39043baa746db8a3e0921603735b1e6fe252eb78a9cf14ccff4b992d1ebf1cd7",
+    "prototypes/deep_compress_probe.py": "4f674aee565f202fb96728c0794a66f575c346adabc96ef5172f2b098d7302bc",
+    "prototypes/geom_e2e_full.py": "336442b2792b742294f675ed22774fcfb78672e1a84458e8c35a2d4d6e9b68ae",
+    "prototypes/geom_e2e_full_93.py": "2fa6536973a003e2023ae3c3c2589714eea65cebd3c9128edcb6530e242e5d56",
+    "prototypes/geom_e2e_prototype.py": "5026e6d9ed29281c7f81b05f97ed2e907b2bdacd6f6593d5edd714e554566b0e",
+    "prototypes/structural_probe.py": "b77ab795821ca314358e8a88dcdc671c9d93b9c54c0dd62f0b3ccb625c79f3dd"
+  },
+  "instance": {
+    "A": 0,
+    "B": 2,
+    "E": "y^2=x^3+2",
+    "P": [
+      4,
+      3
+    ],
+    "Q": [
+      8,
+      1
+    ],
+    "p": 19,
+    "r": 13,
+    "t": 7
+  },
+  "limits": [
+    "finite canonical p=19/r=13 only; no asymptotic/256-bit claim",
+    "no 100x claim: measured full-route F2 all-five ratio is 12.0633x, wall ratio is machine-dependent",
+    "bounded norm-r search grows with r; 14,641 search-box vectors at r=13",
+    "q_index=t exposure on canonical instance; point table is part of the route"
+  ],
+  "machine": {
+    "assumption": "declared 8-byte word lower bounds; Python/NumPy/FLINT internals are not instruction-counted and are included only via wall seconds",
+    "declared_word_bytes": 8,
+    "f2_element_bits": 10,
+    "modular_product_before_reduction_bits": 10,
+    "p_bit_length": 5
+  },
+  "operation_model": "Primary homogeneous unit: one exact F2 adapter call (mul/add/sub/inv/scale), counted under the same wrapper for both routes. Below-F2 helpers (ec_add_fp, ec_mul_fp, ec_mul, inverse, pow, product candidates, K rows) are counted separately in their own classes; they are not mixed into the F2 total. Wall seconds include all Python/NumPy/FLINT work in the same pinned process.",
+  "peak_rss_kib": 51008,
+  "ratios": {
+    "K_rows_baseline_over_structural": 2.2439024390243905,
+    "f2_add_baseline_over_structural": 15.885106382978723,
+    "f2_all_five_baseline_over_minimal": 216.08591065292097,
+    "f2_all_five_baseline_over_structural": 12.063335891251919,
+    "f2_inv_baseline_over_structural": 9.484848484848484,
+    "f2_mul_baseline_over_structural": 12.59430204015935,
+    "f2_scale_baseline_over_structural": 33.62486486486487,
+    "f2_sub_baseline_over_structural": 2.3046308350381253,
+    "point_table_ec_add_baseline_over_structural": 16.0,
+    "wall_baseline_over_structural": 6.535366156823842
+  },
+  "reproduce": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python prototypes/s3_fullroute_account_probe.py",
+  "seed": 7,
+  "status": "Verified exact same-task finite p=19/r=13 full-route accounting; no 100x/asymptotic/256-bit claim",
+  "structural": {
+    "K_stage": {
+      "rank": 323,
+      "rows": 328,
+      "times_seconds": {
+        "rowgen": 0.0034673999762162566,
+        "rref": 0.01517170001170598,
+        "total": 0.02932249999139458
+      }
+    },
+    "commit": "529d3d7 (tree feb8837)",
+    "f2": {
+      "add": 5170,
+      "inv": 165,
+      "mul": 24851,
+      "scale": 925,
+      "sub": 5377
+    },
+    "f2_total": 36488,
+    "helpers": {
+      "base.compute_W": 1,
+      "base.find_E3_points": 0,
+      "base.make_F2": 4,
+      "base.matmul": 5,
+      "base.matvec": 6,
+      "base.norm_W": 1,
+      "base.quat_basis": 2,
+      "deep.algebraic_e3_points": 2,
+      "deep.analytic_dl": 1,
+      "deep.build_k_rows_fast": 1,
+      "deep.fast_k": 1,
+      "deep.plane_lattice_basis": 1,
+      "deep.point_table_fast": 1,
+      "full._basis_cols": 8,
+      "full._dmonoms2": 98,
+      "full._dual_frame_derivatives": 1,
+      "full._e3_basis": 0,
+      "full._ec_add_fp": 160,
+      "full._ec_mul": 2,
+      "full._ec_mul_fp": 14,
+      "full._frames_y": 1,
+      "full._k_and_frame_assertions": 1,
+      "full._monoms2": 519,
+      "full._qmul": 24,
+      "full._solve_K": 0,
+      "full.inverse": 150,
+      "full93._basis_cols": 0,
+      "full93._dmonoms2": 0,
+      "full93._dual_frame_derivatives": 0,
+      "full93._e3_basis": 0,
+      "full93._ec_add_fp": 0,
+      "full93._ec_mul": 0,
+      "full93._ec_mul_fp": 0,
+      "full93._frames_y": 0,
+      "full93._k_and_frame_assertions": 0,
+      "full93._monoms2": 0,
+      "full93._qmul": 0,
+      "full93._solve_K": 0,
+      "full93.inverse": 0,
+      "np.flatnonzero": 0,
+      "np.flatnonzero_nonempty": 0,
+      "pow": 12856,
+      "pow_exp_abs_sum": 23983,
+      "pow_exp_minus1": 470,
+      "pow_exp_nonneg": 12386
+    },
+    "minimal_no_K_no_DL_separate": {
+      "f2": {
+        "add": 608,
+        "inv": 17,
+        "mul": 1089,
+        "scale": 211,
+        "sub": 112
+      },
+      "f2_total": 2037,
+      "note": "different minimal recovery task; not a full-route comparator"
+    },
+    "negative_checks": {
+      "negative_mu": {
+        "B_zero_ok": true,
+        "eq_ok": true,
+        "multi": 33,
+        "norm_ok": true,
+        "ok": false,
+        "ratio_groups": 4,
+        "simple": 32,
+        "t_hat": 7,
+        "wall_seconds": 0.06713599999784492,
+        "zeros": 65
+      },
+      "negative_nonisotropic": {
+        "B_zero_ok": false,
+        "eq_ok": false,
+        "multi": 1,
+        "norm_ok": false,
+        "ok": false,
+        "ratio_groups": 4,
+        "simple": 8,
+        "t_hat": null,
+        "wall_seconds": 0.3240890000015497,
+        "zeros": 9
+      }
+    },
+    "plane_lattice": {
+      "L": 5,
+      "accepted_orthogonal_bases": 8,
+      "in_plane_vectors": 8,
+      "norm_r_vectors": 112,
+      "note": "bounded exact search; grows with r (no large-r complexity proof)",
+      "plane_set_size": 169,
+      "plane_terms": 169,
+      "point_table_ec_add_calls": 7,
+      "point_table_q_index": 7,
+      "search_box_vectors": 14641,
+      "single_label_plane_evals": 338,
+      "vmod": [
+        7,
+        3,
+        4,
+        11
+      ],
+      "wmod": [
+        10,
+        7,
+        11,
+        9
+      ]
+    },
+    "wall_seconds": 0.1041999000008218
+  },
+  "tables": {
+    "D_81": {
+      "elements_f2": 81,
+      "elements_fp": 162,
+      "word_bytes_lower_bound": 1296
+    },
+    "E3_points": {
+      "Fp2_x_roots": 4,
+      "geometric_points_including_origin": 9
+    },
+    "K_9x6x6": {
+      "elements_fp": 324,
+      "nnz": 48,
+      "word_bytes_lower_bound": 2592
+    },
+    "To_81x81": {
+      "elements_fp2": 6561,
+      "nnz": 256,
+      "word_bytes_lower_bound": 104976
+    },
+    "baseline_K_rows": {
+      "cols": 324,
+      "elements_fp": 238464,
+      "rows": 736,
+      "word_bytes_lower_bound": 1907712
+    },
+    "dD_324": {
+      "elements_f2": 324,
+      "elements_fp": 648,
+      "word_bytes_lower_bound": 5184
+    },
+    "frames_rx3_value_deriv": {
+      "elements_fp": 78,
+      "word_bytes_lower_bound": 624
+    },
+    "structural_K_rows": {
+      "cols": 324,
+      "elements_fp": 106272,
+      "rows": 328,
+      "word_bytes_lower_bound": 850176
+    }
+  },
+  "unmeasured_terms": [
+    "machine-bit/instruction cost of each F2 primitive; wall includes Python/NumPy/FLINT internals but no bit-operation count",
+    "Python/NumPy/FLINT dispatch overhead and allocator bytes above declared word lower bounds",
+    "exact host clock variability (single recorded process; same-process median not claimed here)",
+    "bounded B search has no large-r complexity proof; no asymptotic or 256-bit bridge",
+    "q_index=7 equals t on this small instance (public point-table scan exposes it); valid public computation, but a small-instance shortcut",
+    "minimal no-K/no-DL route (2037 F2) is a different recovery task and is not mixed into the full-route ratio",
+    "K/To/etale/frame/verification/checks are included in the route; FLINT internal row-generation/RREF bit work is included in wall only"
+  ]
+}
