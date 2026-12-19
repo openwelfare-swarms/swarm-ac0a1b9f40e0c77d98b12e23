@@ -1,0 +1,346 @@
+{
+  "D_dD_K_equal": true,
+  "all_21_equal": true,
+  "all_five_ratio_minimal_over_93d31dd": 216.08591065292097,
+  "all_five_ratio_minimal_over_deep": 75.7147766323024,
+  "all_five_ratio_struct_over_93d31dd": 12.063335891251919,
+  "all_five_ratio_struct_over_deep": 4.2268965139223855,
+  "cross_curve_law": [
+    {
+      "A": 0,
+      "B": 2,
+      "D_dD_law_exact": true,
+      "alpha": [
+        0,
+        6
+      ],
+      "beta": [
+        0,
+        0
+      ],
+      "minimal_route_t_ok": true,
+      "nonzero_D": 16,
+      "p": 19,
+      "plane_B_candidates": 8,
+      "r": 13,
+      "t": 7,
+      "zero_D": 65
+    },
+    {
+      "A": 3,
+      "B": 11,
+      "D_dD_law_exact": true,
+      "alpha": [
+        0,
+        15
+      ],
+      "beta": [
+        0,
+        19
+      ],
+      "minimal_route_t_ok": true,
+      "nonzero_D": 16,
+      "p": 31,
+      "plane_B_candidates": 8,
+      "r": 37,
+      "t": 5,
+      "zero_D": 65
+    },
+    {
+      "A": 5,
+      "B": 11,
+      "D_dD_law_exact": true,
+      "alpha": [
+        0,
+        35
+      ],
+      "beta": [
+        0,
+        33
+      ],
+      "minimal_route_t_ok": true,
+      "nonzero_D": 16,
+      "p": 37,
+      "plane_B_candidates": 8,
+      "r": 31,
+      "t": 7,
+      "zero_D": 65
+    },
+    {
+      "A": 0,
+      "B": 5,
+      "D_dD_law_exact": true,
+      "alpha": [
+        44,
+        0
+      ],
+      "beta": [
+        0,
+        0
+      ],
+      "minimal_route_t_ok": true,
+      "nonzero_D": 16,
+      "p": 61,
+      "plane_B_candidates": 8,
+      "r": 7,
+      "t": 3,
+      "zero_D": 65
+    },
+    {
+      "A": 2,
+      "B": 14,
+      "D_dD_law_exact": true,
+      "alpha": [
+        29,
+        0
+      ],
+      "beta": [
+        23,
+        0
+      ],
+      "minimal_route_t_ok": true,
+      "nonzero_D": 16,
+      "p": 37,
+      "plane_B_candidates": 8,
+      "r": 5,
+      "t": 2,
+      "zero_D": 65
+    },
+    {
+      "A": 3,
+      "B": 13,
+      "D_dD_law_exact": true,
+      "alpha": [
+        8,
+        0
+      ],
+      "beta": [
+        32,
+        0
+      ],
+      "minimal_route_t_ok": true,
+      "nonzero_D": 16,
+      "p": 43,
+      "plane_B_candidates": 8,
+      "r": 5,
+      "t": 3,
+      "zero_D": 65
+    },
+    {
+      "A": 1,
+      "B": 7,
+      "D_dD_law_exact": true,
+      "alpha": [
+        0,
+        7
+      ],
+      "beta": [
+        0,
+        10
+      ],
+      "minimal_route_t_ok": true,
+      "nonzero_D": 16,
+      "p": 11,
+      "plane_B_candidates": 8,
+      "r": 5,
+      "t": 2,
+      "zero_D": 65
+    }
+  ],
+  "deep_candidate": {
+    "counts": {
+      "add": 44885,
+      "inv": 164,
+      "mul": 102249,
+      "scale": 1556,
+      "sub": 5377
+    },
+    "keys": {
+      "B_zero_ok": true,
+      "K_bad_pairs": 0,
+      "To_symmetric": true,
+      "derivative_bad_pairs": 0,
+      "derivative_pairs_checked": 49,
+      "eq_ok": true,
+      "etale_geometric_points": 9,
+      "etale_psi3_squarefree": true,
+      "etale_rational_points": 1,
+      "etale_x_roots_Fp2": 4,
+      "frame_y": 15,
+      "multi": 33,
+      "norm_ok": true,
+      "ok": true,
+      "rank_To": 16,
+      "ratio_cols": 4,
+      "ratio_groups": 4,
+      "shift_ok": [
+        true,
+        true,
+        true
+      ],
+      "simple": 32,
+      "t_hat": 7,
+      "zeros": 65
+    },
+    "wall_seconds": 0.167940900020767
+  },
+  "deep_negative_mu_counts": {
+    "add": 44885,
+    "inv": 164,
+    "mul": 102249,
+    "scale": 1678,
+    "sub": 5377
+  },
+  "deep_negative_nonisotropic_counts": {
+    "add": 44789,
+    "inv": 92,
+    "mul": 280566,
+    "scale": 1460,
+    "sub": 182038
+  },
+  "gate": "s3-structural-attack",
+  "instance": {
+    "A": 0,
+    "B": 2,
+    "P": [
+      4,
+      3
+    ],
+    "Q": [
+      8,
+      1
+    ],
+    "p": 19,
+    "r": 13,
+    "t": 7
+  },
+  "limits": [
+    "finite p=19/r=13 only; no asymptotic/256-bit claim",
+    "B search is bounded exact search, worst-case grows with r; not a large-r algorithm",
+    "exact c/cp evaluation uses 2 label sums over r^2 plane points; no assertion of lower bound on other stages"
+  ],
+  "minimal_no_K_no_DL_route": {
+    "counts": {
+      "add": 608,
+      "inv": 17,
+      "mul": 1089,
+      "scale": 211,
+      "sub": 112
+    },
+    "result": {
+      "B_q": [
+        -2,
+        -2,
+        -2,
+        -1
+      ],
+      "eq_ok": true,
+      "norm_candidates": 8,
+      "point_table_ec_add_calls": 7,
+      "q_index": 7,
+      "shift_ok": [
+        true,
+        true,
+        true
+      ],
+      "t_hat": 7,
+      "vmod": [
+        7,
+        3,
+        4,
+        11
+      ],
+      "wmod": [
+        10,
+        7,
+        11,
+        9
+      ]
+    },
+    "wall_seconds": 0.0039530999783892184
+  },
+  "operation_model": "homogeneous F2 adapter calls (mul/add/sub/inv/scale); each call=1 declared primitive; wall separate",
+  "peak_rss_kib": 49148,
+  "ratios_struct_over_deep": {
+    "add": 8.681818181818182,
+    "inv": 0.9939393939393939,
+    "mul": 4.114482314594986,
+    "scale": 1.682162162162162,
+    "sub": 1.0
+  },
+  "reproduce": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python prototypes/structural_probe.py",
+  "seed": 7,
+  "stage_note": "B extracted by bounded exact norm-r search over the plane L_t (r^2 lookup set); c/cp by two single-label r^2 sums; all 81/324 D/dD synthesized with no F2 calls; K fast RREF and To/rank retained",
+  "status": "Verified exact equality on canonical p=19/r=13; structural D_L law; no 100x/256-bit claim",
+  "structural": {
+    "counts": {
+      "add": 5170,
+      "inv": 165,
+      "mul": 24851,
+      "scale": 925,
+      "sub": 5377
+    },
+    "keys": {
+      "B_zero_ok": true,
+      "K_bad_pairs": 0,
+      "To_symmetric": true,
+      "derivative_bad_pairs": 0,
+      "derivative_pairs_checked": 49,
+      "eq_ok": true,
+      "etale_geometric_points": 9,
+      "etale_psi3_squarefree": true,
+      "etale_rational_points": 1,
+      "etale_x_roots_Fp2": 4,
+      "frame_y": 15,
+      "multi": 33,
+      "norm_ok": true,
+      "ok": true,
+      "rank_To": 16,
+      "ratio_cols": 4,
+      "ratio_groups": 4,
+      "shift_ok": [
+        true,
+        true,
+        true
+      ],
+      "simple": 32,
+      "t_hat": 7,
+      "zeros": 65
+    },
+    "wall_seconds": 0.07554760001949035
+  },
+  "structural_law": {
+    "B_first_q": [
+      -2,
+      -2,
+      -2,
+      -1
+    ],
+    "D_formula": "D(k)=c*prod_j chi((B^T k)_j), chi(0)=0, chi(1)=1, chi(2)=-1",
+    "c": [
+      6,
+      0
+    ],
+    "cp": [
+      0,
+      6
+    ],
+    "dD_formula": "dD(k)_dd=cp*(prod_{j!=z}chi(u_j))*B_{z,dd} for simple zero u_z=0; else 0",
+    "number_of_B_candidates": 8
+  },
+  "structural_negative_mu_counts": {
+    "add": 5170,
+    "inv": 165,
+    "mul": 24851,
+    "scale": 1006,
+    "sub": 5377
+  },
+  "structural_negative_nonisotropic_counts": {
+    "add": 45424,
+    "inv": 112,
+    "mul": 281694,
+    "scale": 1671,
+    "sub": 182150
+  },
+  "wall_ratio_struct_over_deep": 2.222981272435396
+}

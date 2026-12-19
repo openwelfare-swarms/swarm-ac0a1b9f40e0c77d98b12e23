@@ -1,0 +1,122 @@
+{
+  "canonical_instance": {
+    "A": 0,
+    "B": 2,
+    "P": [
+      4,
+      3
+    ],
+    "Q": [
+      8,
+      1
+    ],
+    "p": 19,
+    "r": 13,
+    "t": 7
+  },
+  "components": {
+    "deep_compress_probe": {
+      "counts": {
+        "add": 44885,
+        "inv": 164,
+        "mul": 102249,
+        "scale": 1556,
+        "sub": 5377
+      },
+      "wall_seconds": 0.12371980000170879
+    },
+    "minimal_no_K_no_DL_route": {
+      "counts": {
+        "add": 608,
+        "inv": 17,
+        "mul": 1089,
+        "scale": 211,
+        "sub": 112
+      },
+      "result": {
+        "B_q": [
+          -2,
+          -2,
+          -2,
+          -1
+        ],
+        "eq_ok": true,
+        "norm_candidates": 8,
+        "point_table_ec_add_calls": 7,
+        "q_index": 7,
+        "shift_ok": [
+          true,
+          true,
+          true
+        ],
+        "t_hat": 7,
+        "vmod": [
+          7,
+          3,
+          4,
+          11
+        ],
+        "wmod": [
+          10,
+          7,
+          11,
+          9
+        ]
+      },
+      "wall_seconds": 0.0038766000070609152
+    },
+    "structural_route": {
+      "counts": {
+        "add": 5170,
+        "inv": 165,
+        "mul": 24851,
+        "scale": 925,
+        "sub": 5377
+      },
+      "wall_seconds": 0.046441399987088516
+    }
+  },
+  "equality": {
+    "D_dD_K_exact_equal_structural_vs_deep": true,
+    "K_bad_pairs": 0,
+    "all_21_keys_equal": true,
+    "derivative_bad_pairs": 0,
+    "eq_ok": true,
+    "multi": 33,
+    "ok": true,
+    "rank_To": 16,
+    "ratio_groups": 4,
+    "simple": 32,
+    "t_hat": 7,
+    "zeros": 65
+  },
+  "gate": "s3-structural-stack",
+  "input_sha256": {
+    "prototypes/deep_compress_probe.py": "4f674aee565f202fb96728c0794a66f575c346adabc96ef5172f2b098d7302bc",
+    "prototypes/structural_probe.py": "b77ab795821ca314358e8a88dcdc671c9d93b9c54c0dd62f0b3ccb625c79f3dd",
+    "scripts/s3_runtime_architecture.py": "3460a6d5f9bb16f4b676ae43305cc43ac8b11126bec8796f6628595594497106"
+  },
+  "limits": [
+    "finite canonical p=19/r=13 only; no asymptotic/256-bit claim",
+    "plane_lattice_basis uses bounded exact norm-r search and a point-table scan that exposes q_index=7 on this small instance",
+    "F2 counts are adapter-boundary counts; Python/FLINT/NumPy dispatch and machine bits are separate/unmeasured",
+    "runtime vectorization is small-p int64 guarded and host-dependent"
+  ],
+  "peak_rss_kib": 51692,
+  "ratios": {
+    "minimal_over_baseline_all_five": 216.08591065292097,
+    "minimal_over_deep_all_five": 75.7147766323024,
+    "structural_over_baseline_all_five": 12.063335891251919,
+    "structural_over_deep_all_five": 4.2268965139223855,
+    "structural_over_deep_mul": 4.114482314594986,
+    "wall_struct_over_deep": 2.6639980714643605
+  },
+  "reproduce": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python prototypes/structural_stack_probe.py",
+  "runtimes": {
+    "runtime_probe_script": "scripts/s3_runtime_architecture.py",
+    "runtime_report": "reports/s3_runtime_architecture.json",
+    "runtime_status": "Verified exact equality; p50 ~9.18x in committed run, host-dependent, no consistent >=10x whole-route claim"
+  },
+  "seed": 7,
+  "status": "Verified exact stacked structural finite route on canonical p=19/r=13; no 100x/256-bit claim"
+}
