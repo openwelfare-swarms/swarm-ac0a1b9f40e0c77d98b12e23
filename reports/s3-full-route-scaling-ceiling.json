@@ -1,0 +1,744 @@
+{
+  "curves_sage": [
+    [
+      8,
+      139,
+      163,
+      41,
+      37
+    ],
+    [
+      10,
+      541,
+      571,
+      333,
+      25
+    ],
+    [
+      11,
+      1213,
+      1231,
+      325,
+      254
+    ],
+    [
+      12,
+      2053,
+      2137,
+      1931,
+      1838
+    ],
+    [
+      15,
+      16477,
+      16693,
+      14928,
+      11036
+    ],
+    [
+      16,
+      33211,
+      33349,
+      6940,
+      16394
+    ],
+    [
+      13,
+      4219,
+      4219,
+      85,
+      899
+    ]
+  ],
+  "gate": "s3-full-route-scaling-ceiling",
+  "rows": [
+    {
+      "B_extract": {
+        "basis": [
+          [
+            -7,
+            8,
+            -7,
+            1
+          ],
+          [
+            -1,
+            -7,
+            -8,
+            -7
+          ],
+          [
+            8,
+            7,
+            -1,
+            -7
+          ],
+          [
+            -7,
+            1,
+            7,
+            -8
+          ]
+        ],
+        "ec_add_calls_total": 288,
+        "lll_steps": 16,
+        "plane_witness": [
+          119,
+          4
+        ],
+        "q": [
+          -8,
+          -7,
+          1,
+          7
+        ],
+        "q_in_plane": true
+      },
+      "bits": 8,
+      "budget_s": 60,
+      "eq_ok": true,
+      "error": "",
+      "idx": 0,
+      "keys": {
+        "B_zero_ok": true,
+        "K_bad_pairs": 0,
+        "derivative_bad_pairs": 0,
+        "eq_ok": true,
+        "etale_geometric_points": 9,
+        "etale_psi3_squarefree": true,
+        "etale_x_roots_Fp2": 4,
+        "multi": 33,
+        "norm_ok": true,
+        "ok": true,
+        "point_table_q_index": null,
+        "rank_To": 16,
+        "ratio_groups": 4,
+        "shift_ok": [
+          true,
+          true,
+          true
+        ],
+        "simple": 32,
+        "t_hat": 7,
+        "zeros": 65
+      },
+      "ok": true,
+      "p": 139,
+      "parent_eq": true,
+      "peak_rss_kib": 102024,
+      "r": 163,
+      "rc": 0,
+      "t_hat": 7,
+      "timeout": false,
+      "wall_s": 1.075334399996791
+    },
+    {
+      "B_extract": {
+        "basis": [
+          [
+            -7,
+            8,
+            -7,
+            1
+          ],
+          [
+            -1,
+            -7,
+            -8,
+            -7
+          ],
+          [
+            8,
+            7,
+            -1,
+            -7
+          ],
+          [
+            -7,
+            1,
+            7,
+            -8
+          ]
+        ],
+        "ec_add_calls_total": 288,
+        "lll_steps": 16,
+        "plane_witness": [
+          119,
+          4
+        ],
+        "q": [
+          -8,
+          -7,
+          1,
+          7
+        ],
+        "q_in_plane": true
+      },
+      "bits": 8,
+      "budget_s": 300,
+      "eq_ok": true,
+      "error": "",
+      "idx": 0,
+      "keys": {
+        "B_zero_ok": true,
+        "K_bad_pairs": 0,
+        "derivative_bad_pairs": 0,
+        "eq_ok": true,
+        "etale_geometric_points": 9,
+        "etale_psi3_squarefree": true,
+        "etale_x_roots_Fp2": 4,
+        "multi": 33,
+        "norm_ok": true,
+        "ok": true,
+        "point_table_q_index": null,
+        "rank_To": 16,
+        "ratio_groups": 4,
+        "shift_ok": [
+          true,
+          true,
+          true
+        ],
+        "simple": 32,
+        "t_hat": 7,
+        "zeros": 65
+      },
+      "ok": true,
+      "p": 139,
+      "parent_eq": true,
+      "peak_rss_kib": 102160,
+      "r": 163,
+      "rc": 0,
+      "t_hat": 7,
+      "timeout": false,
+      "wall_s": 1.029811599990353
+    },
+    {
+      "B_extract": {
+        "basis": [
+          [
+            5,
+            -17,
+            -16,
+            1
+          ],
+          [
+            1,
+            16,
+            -17,
+            -5
+          ],
+          [
+            -17,
+            -5,
+            -1,
+            -16
+          ],
+          [
+            16,
+            -1,
+            5,
+            -17
+          ]
+        ],
+        "ec_add_calls_total": 736,
+        "lll_steps": 23,
+        "plane_witness": [
+          389,
+          429
+        ],
+        "q": [
+          -17,
+          -5,
+          -1,
+          -16
+        ],
+        "q_in_plane": true
+      },
+      "bits": 10,
+      "budget_s": 60,
+      "eq_ok": true,
+      "error": "",
+      "idx": 1,
+      "keys": {
+        "B_zero_ok": true,
+        "K_bad_pairs": 0,
+        "derivative_bad_pairs": 0,
+        "eq_ok": true,
+        "etale_geometric_points": 9,
+        "etale_psi3_squarefree": true,
+        "etale_x_roots_Fp2": 4,
+        "multi": 33,
+        "norm_ok": true,
+        "ok": true,
+        "point_table_q_index": null,
+        "rank_To": 16,
+        "ratio_groups": 4,
+        "shift_ok": [
+          true,
+          true,
+          true
+        ],
+        "simple": 32,
+        "t_hat": 7,
+        "zeros": 65
+      },
+      "ok": true,
+      "p": 541,
+      "parent_eq": true,
+      "peak_rss_kib": 308828,
+      "r": 571,
+      "rc": 0,
+      "t_hat": 7,
+      "timeout": false,
+      "wall_s": 10.049240300024394
+    },
+    {
+      "B_extract": {
+        "basis": [
+          [
+            5,
+            -17,
+            -16,
+            1
+          ],
+          [
+            1,
+            16,
+            -17,
+            -5
+          ],
+          [
+            -17,
+            -5,
+            -1,
+            -16
+          ],
+          [
+            16,
+            -1,
+            5,
+            -17
+          ]
+        ],
+        "ec_add_calls_total": 736,
+        "lll_steps": 23,
+        "plane_witness": [
+          389,
+          429
+        ],
+        "q": [
+          -17,
+          -5,
+          -1,
+          -16
+        ],
+        "q_in_plane": true
+      },
+      "bits": 10,
+      "budget_s": 300,
+      "eq_ok": true,
+      "error": "",
+      "idx": 1,
+      "keys": {
+        "B_zero_ok": true,
+        "K_bad_pairs": 0,
+        "derivative_bad_pairs": 0,
+        "eq_ok": true,
+        "etale_geometric_points": 9,
+        "etale_psi3_squarefree": true,
+        "etale_x_roots_Fp2": 4,
+        "multi": 33,
+        "norm_ok": true,
+        "ok": true,
+        "point_table_q_index": null,
+        "rank_To": 16,
+        "ratio_groups": 4,
+        "shift_ok": [
+          true,
+          true,
+          true
+        ],
+        "simple": 32,
+        "t_hat": 7,
+        "zeros": 65
+      },
+      "ok": true,
+      "p": 541,
+      "parent_eq": true,
+      "peak_rss_kib": 308792,
+      "r": 571,
+      "rc": 0,
+      "t_hat": 7,
+      "timeout": false,
+      "wall_s": 10.602050800051074
+    },
+    {
+      "B_extract": {
+        "basis": [
+          [
+            26,
+            23,
+            5,
+            1
+          ],
+          [
+            -23,
+            26,
+            1,
+            -5
+          ],
+          [
+            -1,
+            5,
+            -23,
+            26
+          ],
+          [
+            5,
+            1,
+            -26,
+            -23
+          ]
+        ],
+        "ec_add_calls_total": 1374,
+        "lll_steps": 26,
+        "plane_witness": [
+          744,
+          238
+        ],
+        "q": [
+          -26,
+          -23,
+          -5,
+          -1
+        ],
+        "q_in_plane": true
+      },
+      "bits": 11,
+      "budget_s": 60,
+      "eq_ok": true,
+      "error": "",
+      "idx": 2,
+      "keys": {
+        "B_zero_ok": true,
+        "K_bad_pairs": 0,
+        "derivative_bad_pairs": 0,
+        "eq_ok": true,
+        "etale_geometric_points": 9,
+        "etale_psi3_squarefree": true,
+        "etale_x_roots_Fp2": 4,
+        "multi": 33,
+        "norm_ok": true,
+        "ok": true,
+        "point_table_q_index": null,
+        "rank_To": 16,
+        "ratio_groups": 4,
+        "shift_ok": [
+          true,
+          true,
+          true
+        ],
+        "simple": 32,
+        "t_hat": 7,
+        "zeros": 65
+      },
+      "ok": true,
+      "p": 1213,
+      "parent_eq": true,
+      "peak_rss_kib": 957228,
+      "r": 1231,
+      "rc": 0,
+      "t_hat": 7,
+      "timeout": false,
+      "wall_s": 43.29917319997912
+    },
+    {
+      "B_extract": {
+        "basis": [
+          [
+            26,
+            23,
+            5,
+            1
+          ],
+          [
+            -23,
+            26,
+            1,
+            -5
+          ],
+          [
+            -1,
+            5,
+            -23,
+            26
+          ],
+          [
+            5,
+            1,
+            -26,
+            -23
+          ]
+        ],
+        "ec_add_calls_total": 1374,
+        "lll_steps": 26,
+        "plane_witness": [
+          744,
+          238
+        ],
+        "q": [
+          -26,
+          -23,
+          -5,
+          -1
+        ],
+        "q_in_plane": true
+      },
+      "bits": 11,
+      "budget_s": 300,
+      "eq_ok": true,
+      "error": "",
+      "idx": 2,
+      "keys": {
+        "B_zero_ok": true,
+        "K_bad_pairs": 0,
+        "derivative_bad_pairs": 0,
+        "eq_ok": true,
+        "etale_geometric_points": 9,
+        "etale_psi3_squarefree": true,
+        "etale_x_roots_Fp2": 4,
+        "multi": 33,
+        "norm_ok": true,
+        "ok": true,
+        "point_table_q_index": null,
+        "rank_To": 16,
+        "ratio_groups": 4,
+        "shift_ok": [
+          true,
+          true,
+          true
+        ],
+        "simple": 32,
+        "t_hat": 7,
+        "zeros": 65
+      },
+      "ok": true,
+      "p": 1213,
+      "parent_eq": true,
+      "peak_rss_kib": 959192,
+      "r": 1231,
+      "rc": 0,
+      "t_hat": 7,
+      "timeout": false,
+      "wall_s": 43.787097099993844
+    },
+    {
+      "B_extract": null,
+      "bits": 12,
+      "budget_s": 60,
+      "eq_ok": null,
+      "error": "",
+      "idx": 3,
+      "keys": null,
+      "ok": null,
+      "p": 2053,
+      "parent_eq": null,
+      "peak_rss_kib": null,
+      "r": 2137,
+      "rc": null,
+      "t_hat": null,
+      "timeout": true,
+      "wall_s": 60.0
+    },
+    {
+      "B_extract": {
+        "basis": [
+          [
+            16,
+            26,
+            34,
+            7
+          ],
+          [
+            7,
+            -34,
+            26,
+            -16
+          ],
+          [
+            -26,
+            16,
+            7,
+            -34
+          ],
+          [
+            34,
+            7,
+            -16,
+            -26
+          ]
+        ],
+        "ec_add_calls_total": 2250,
+        "lll_steps": 32,
+        "plane_witness": [
+          428,
+          845
+        ],
+        "q": [
+          -34,
+          -7,
+          16,
+          26
+        ],
+        "q_in_plane": true
+      },
+      "bits": 12,
+      "budget_s": 300,
+      "eq_ok": true,
+      "error": "",
+      "idx": 3,
+      "keys": {
+        "B_zero_ok": true,
+        "K_bad_pairs": 0,
+        "derivative_bad_pairs": 0,
+        "eq_ok": true,
+        "etale_geometric_points": 9,
+        "etale_psi3_squarefree": true,
+        "etale_x_roots_Fp2": 4,
+        "multi": 33,
+        "norm_ok": true,
+        "ok": true,
+        "point_table_q_index": null,
+        "rank_To": 16,
+        "ratio_groups": 4,
+        "shift_ok": [
+          true,
+          true,
+          true
+        ],
+        "simple": 32,
+        "t_hat": 7,
+        "zeros": 65
+      },
+      "ok": true,
+      "p": 2053,
+      "parent_eq": true,
+      "peak_rss_kib": 2703056,
+      "r": 2137,
+      "rc": 0,
+      "t_hat": 7,
+      "timeout": false,
+      "wall_s": 131.65465899999253
+    },
+    {
+      "B_extract": null,
+      "bits": 15,
+      "budget_s": 60,
+      "eq_ok": null,
+      "error": "home/majorplayer/Projects/owf-curve-setup/.venv/lib/python3.14/site-packages/numpy/_core/einsumfunc.py\", line 1608, in einsum\n    return c_einsum(*operands, **kwargs)\nnumpy._core._exceptions._ArrayMemoryError: Unable to allocate 18.7 GiB for an array with shape (16693, 16693, 9) and data type int64\n",
+      "idx": 4,
+      "keys": null,
+      "ok": null,
+      "p": 16477,
+      "parent_eq": null,
+      "peak_rss_kib": null,
+      "r": 16693,
+      "rc": 1,
+      "t_hat": null,
+      "timeout": false,
+      "wall_s": 1.6171145000262186
+    },
+    {
+      "B_extract": null,
+      "bits": 15,
+      "budget_s": 300,
+      "eq_ok": null,
+      "error": "home/majorplayer/Projects/owf-curve-setup/.venv/lib/python3.14/site-packages/numpy/_core/einsumfunc.py\", line 1608, in einsum\n    return c_einsum(*operands, **kwargs)\nnumpy._core._exceptions._ArrayMemoryError: Unable to allocate 18.7 GiB for an array with shape (16693, 16693, 9) and data type int64\n",
+      "idx": 4,
+      "keys": null,
+      "ok": null,
+      "p": 16477,
+      "parent_eq": null,
+      "peak_rss_kib": null,
+      "r": 16693,
+      "rc": 1,
+      "t_hat": null,
+      "timeout": false,
+      "wall_s": 0.826411200047005
+    },
+    {
+      "B_extract": null,
+      "bits": 16,
+      "budget_s": 60,
+      "eq_ok": null,
+      "error": "home/majorplayer/Projects/owf-curve-setup/.venv/lib/python3.14/site-packages/numpy/_core/einsumfunc.py\", line 1608, in einsum\n    return c_einsum(*operands, **kwargs)\nnumpy._core._exceptions._ArrayMemoryError: Unable to allocate 74.6 GiB for an array with shape (33349, 33349, 9) and data type int64\n",
+      "idx": 5,
+      "keys": null,
+      "ok": null,
+      "p": 33211,
+      "parent_eq": null,
+      "peak_rss_kib": null,
+      "r": 33349,
+      "rc": 1,
+      "t_hat": null,
+      "timeout": false,
+      "wall_s": 1.296239199989941
+    },
+    {
+      "B_extract": null,
+      "bits": 16,
+      "budget_s": 300,
+      "eq_ok": null,
+      "error": "home/majorplayer/Projects/owf-curve-setup/.venv/lib/python3.14/site-packages/numpy/_core/einsumfunc.py\", line 1608, in einsum\n    return c_einsum(*operands, **kwargs)\nnumpy._core._exceptions._ArrayMemoryError: Unable to allocate 74.6 GiB for an array with shape (33349, 33349, 9) and data type int64\n",
+      "idx": 5,
+      "keys": null,
+      "ok": null,
+      "p": 33211,
+      "parent_eq": null,
+      "peak_rss_kib": null,
+      "r": 33349,
+      "rc": 1,
+      "t_hat": null,
+      "timeout": false,
+      "wall_s": 1.2676450000144541
+    },
+    {
+      "B_extract": null,
+      "bits": 13,
+      "budget_s": 60,
+      "eq_ok": null,
+      "error": "rames_y\n    z0 = -increment[-1] * inverse(r, p) % p\n                          ~~~~~~~^^^^^^\n  File \"/tmp/sable-proof-swarm8/broute-87f1183/artifacts/prime-field-formal-source/check_formal.py\", line 14, in inverse\n    return pow(int(x), -1, p)\nValueError: base is not invertible for the given modulus\n",
+      "idx": 5,
+      "keys": null,
+      "ok": null,
+      "p": 4219,
+      "parent_eq": null,
+      "peak_rss_kib": null,
+      "r": 4219,
+      "rc": 1,
+      "t_hat": null,
+      "timeout": false,
+      "wall_s": 28.47206780000124
+    },
+    {
+      "B_extract": null,
+      "bits": 13,
+      "budget_s": 300,
+      "eq_ok": null,
+      "error": "rames_y\n    z0 = -increment[-1] * inverse(r, p) % p\n                          ~~~~~~~^^^^^^\n  File \"/tmp/sable-proof-swarm8/broute-87f1183/artifacts/prime-field-formal-source/check_formal.py\", line 14, in inverse\n    return pow(int(x), -1, p)\nValueError: base is not invertible for the given modulus\n",
+      "idx": 5,
+      "keys": null,
+      "ok": null,
+      "p": 4219,
+      "parent_eq": null,
+      "peak_rss_kib": null,
+      "r": 4219,
+      "rc": 1,
+      "t_hat": null,
+      "timeout": false,
+      "wall_s": 29.16633549996186
+    }
+  ],
+  "seed": 20261220,
+  "target": "87f1183"
+}
