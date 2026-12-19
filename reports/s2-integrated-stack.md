@@ -39,6 +39,16 @@ The integrated stack therefore has **3.061x fewer F2 multiplications** and
 is 1.50x on this host. Scale calls increase slightly (32,757 vs 31,103); no
 claim is made that all primitive classes improve uniformly.
 
+## Accepted K-stage row (separate scope)
+
+`5839356e` (s2-rowgen-attack) is recorded as an accepted K-stage-only row:
+exact K at p=19/31/37, rank 323, rows built 328 (vs natural-order
+736/2080/3000), wall ratios 16.436x/29.366x/46.254x. It is not a
+whole-route or 256-bit claim; full large-p curve K and p^2 point
+enumeration remain open. The integrated canonical stack above uses the
+accepted FLINT K solve; the K-stage row is kept separate from the
+homogeneous whole-route F2 totals.
+
 ## Contract coverage / unaccounted terms
 
 - setup/parsing, curve/point operations and F_p frame construction are
