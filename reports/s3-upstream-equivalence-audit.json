@@ -1,0 +1,186 @@
+{
+  "100x_status": {
+    "100x_overall": "Not established; F2 canonical ratio 15.889x < 100x and finite 11-bit ladder/60s/300s ladders are separate costs; no 100x whole-route or upstream claim",
+    "candidate_internal": "Supported (finite canonical F2 adapter count 15.889x = 440,167/27,702; not 100x; same-task candidate baseline 93d31dd)",
+    "candidate_vs_upstream": "Blocked/absent: pinned upstream check_formal has no ECDLP recovery task, so no same-task upstream ECDLP speedup exists"
+  },
+  "256bit_status": {
+    "asymptotic": "Candidate route retains O(r) public table and Theta(r^2) label/K work; no sub-sqrt claim",
+    "recovery": "Blocked/absent: no 256-bit recovery measured; finite 4db ladder to 11 bits, standalone 64-bit plane-target rho, 60s/300s 52/56-bit generic ladders; generic sqrt-r barrier implies ~2^128 group ops at 256-bit"
+  },
+  "candidate": {
+    "base_main": "ee65077d312069d3e45f11fbc0c30afc287a33aa",
+    "contains_files_status": "4db063b is main-descending; 55/55 main files preserved; deep blob 68c838e5",
+    "head": "4db063b",
+    "head_full": "4db063b8dc1576adcc02ea3759137819d7f728f1",
+    "tree": "3503d0677b39e39ad862853960affc4a1d0975bb"
+  },
+  "commands": [
+    "python check_formal.py (pinned upstream)",
+    "python check_formal.py (4db archive)",
+    "python scripts/s2_upstream_parity.py",
+    "read 4db063b:reports/s3_b_full_route*.json"
+  ],
+  "ecdlp_candidate_claims": {
+    "11bit_finite_status": "4db063b 60s full-route ladder max r=1087 (11 bits; p=1033), verified exact 21 keys/parent eq; strong finite-size, not upstream apples-to-apples",
+    "base_comparator": "candidate-internal 93d31dd baseline, NOT pinned upstream (upstream has no ECDLP recovery solver)",
+    "canonical_p19_r13": {
+      "F2_baseline": 440167,
+      "F2_candidate": 27702,
+      "F2_ratio": 15.889358169085265,
+      "account_DdD_direct_deep": true,
+      "add_ratio": 38.59304511278196,
+      "all_21_equal": true,
+      "mul_ratio": 16.096533635054517,
+      "negative_mu": {
+        "B_zero_ok": false,
+        "eq_ok": false,
+        "multi": 33,
+        "norm_ok": false,
+        "ok": false,
+        "route_eq_ok": true,
+        "route_ok": false,
+        "route_t_hat": 7,
+        "route_zeros": 65,
+        "simple": 32,
+        "t_hat": null,
+        "zeros": 65
+      },
+      "negative_nonisotropic": {
+        "B_zero_ok": false,
+        "eq_ok": false,
+        "multi": 1,
+        "norm_ok": false,
+        "ok": false,
+        "route_eq_ok": true,
+        "route_ok": false,
+        "route_t_hat": 7,
+        "route_zeros": 65,
+        "simple": 8,
+        "t_hat": null,
+        "zeros": 9
+      },
+      "no_q_index": true,
+      "scale_ratio": 52.98637137989778,
+      "t_hat": 7
+    },
+    "finite_60s_ladder_4db": {
+      "max_order": 1087,
+      "max_order_bits": 11,
+      "passed": 15,
+      "peak_child_rss_kib": 156308,
+      "total_rows": 15,
+      "wall_seconds": 21.60484039998846
+    },
+    "separate_swarm_evidence_not_in_4db": [
+      "d80a332 exact 64-bit plane-target Pollard-rho: 1,138,695,161 steps, 188.79s direct/194.49s route, t_hat=1234567, no full 21-key/D_L/K; curve Sage-validated 64/64 bits; reported 2.6e8/s rate erroneous (actual 6.00e6/s); standalone kappa branch, not 4db tree",
+      "0bdadde budgeted generic plane-target ladder: 60s ceiling 52 bits; 300s ceiling 56 bits fresh-seed (d80a332 64-bit 189.7s prior, stochastic variance); standalone kappa branch",
+      "46cb259/a1dff8e barrier: generic Omega(sqrt r) group ops; j=0 CM only constant sqrt(3) speedup; no sub-sqrt formula; standalone kappa branch"
+    ]
+  },
+  "formal_results_reproduction": {
+    "candidate_4db_embedded_script": {
+      "command": "python artifacts/prime-field-formal-source/check_formal.py (cwd fresh 4db063b archive)",
+      "six_lines_exact": true,
+      "stdout_sha256": "0eb51e23e50c25f1a9d8641404046b1a5d8fea81b66a65f31c64e49bb3d6eecc",
+      "wall_seconds": 0.597
+    },
+    "candidate_script_hash_matches_upstream": true,
+    "formal_results_sha256": "0eb51e23e50c25f1a9d8641404046b1a5d8fea81b66a65f31c64e49bb3d6eecc",
+    "pinned_upstream_direct": {
+      "command": "python check_formal.py (cwd pinned upstream prime-field-formal-source)",
+      "six_lines_exact": true,
+      "stdout_sha256": "0eb51e23e50c25f1a9d8641404046b1a5d8fea81b66a65f31c64e49bb3d6eecc",
+      "wall_seconds": 0.691
+    },
+    "six_lines_verbatim": [
+      "p=19 r=13 dimension=3 levels through D=4 coefficient vectors=324 vanishing unmarked minima=0",
+      "p=31 r=37 dimension=2 levels through D=4 coefficient vectors=97 vanishing unmarked minima=0",
+      "p=37 r=31 dimension=3 levels through D=4 coefficient vectors=219 vanishing unmarked minima=1",
+      "p=19 modulus=3 residue classes=9 rank=3 sign pairs=841",
+      "p=31 modulus=4 residue classes=16 rank=6 sign pairs=2809",
+      "p=37 modulus=5 residue classes=25 rank=6 sign pairs=5929"
+    ]
+  },
+  "gate": "s3-upstream-equivalence-audit",
+  "limits": [
+    "No upstream ECDLP solver at pinned commit; candidate ECDLP ratios are candidate-internal",
+    "Finite results only; no asymptotic/256-bit/100x overclaim",
+    "No upstream push"
+  ],
+  "pinned_upstream": {
+    "check_formal_path": "artifacts/prime-field-formal-source/check_formal.py",
+    "check_formal_sha256": "39043baa746db8a3e0921603735b1e6fe252eb78a9cf14ccff4b992d1ebf1cd7",
+    "commit": "0b7fffa1c49b961a9c1b328b8a5c92d3425865b440ce9e628eafc12ed1e8726b",
+    "formal_results_path": "artifacts/prime-field-formal-source/formal-results.txt",
+    "formal_results_sha256": "0eb51e23e50c25f1a9d8641404046b1a5d8fea81b66a65f31c64e49bb3d6eecc",
+    "repo": "DavidBurkett/clanker-vs-the-curve"
+  },
+  "same_task_formal_doubler_parity": {
+    "committed_candidate_over_upstream": 13.2396237,
+    "committed_report_candidate_seconds": 6.4440095,
+    "committed_report_upstream_seconds": 0.4867215,
+    "conclusion": "Exact six-line output parity Verified; candidate pure-Python FormalDoubler is slower than pinned NumPy check_formal (about 13-14x wall), no upstream speedup for formal verification task",
+    "fresh_candidate_over_upstream": 14.464965556837203,
+    "fresh_run_command": "python scripts/s2_upstream_parity.py",
+    "fresh_same_output_lines": true,
+    "fresh_wall_candidate_seconds": 7.046988399990369,
+    "fresh_wall_upstream_seconds": 0.4871763000264764,
+    "operation_model": "same six check/residue instances in one process; upstream NumPy int64 vs candidate pure Python arbitrary precision; wall/RSS only, primitive counts not homogeneous",
+    "recorded_at_4db063b": "reports/s2_upstream_parity.json",
+    "script": "scripts/s2_upstream_parity.py",
+    "unmeasured": [
+      "primitive bit cost",
+      "NumPy vs Python dispatch",
+      "per-table bytes beyond RSS"
+    ]
+  },
+  "status": "Upstream audit complete; six formal lines exact-equal and candidate check_formal identical hash; upstream FormalDoubler parity Verified; ECDLP 100x/256-bit vs upstream Blocked/absent because pinned upstream has no ECDLP solver",
+  "unmeasured_terms": [
+    "machine-bit cost of each F2/Fp primitive for upstream and candidate (wall/RSS only)",
+    "NumPy int64 vectorized upstream vs pure-Python candidate dispatch; not normalized primitive counters",
+    "per-table byte allocation (RSS only; O(r) public P table retained)",
+    "Theta(r^2) label/K coherence and O(p) E3/point preprocessing terms",
+    "full-route costs beyond canonical/ladders, smooth/exceptional curve advantage, q_index path is removed but public P table remains",
+    "64-bit rho stochastic variance and generic plane-target rho cost; no full 21-key 64-bit run",
+    "256-bit behavior, Pollard-rho crossover constants, hash/encoding costs in signature model",
+    "host wall variability and FLINT/NumPy internal dispatch"
+  ],
+  "verdicts": [
+    {
+      "claim": "six formal-results lines reproduce verbatim",
+      "evidence": "direct pinned upstream check_formal.py and 4db check_formal.py both emit exact 0eb51e23... hash; script hashes match 39043baa...",
+      "status": "Verified"
+    },
+    {
+      "claim": "candidate FormalDoubler same-task parity vs upstream check_formal",
+      "evidence": "s2_upstream_parity fresh run same_output_lines=true; candidate 7.05s vs upstream 0.49s (14.46x slower); committed 13.24x; not faster",
+      "status": "Verified output; Supported runtime"
+    },
+    {
+      "claim": "candidate ECDLP canonical F2 improvement 15.889x",
+      "evidence": "4db reports baseline 440,167 -> 27,702; not 100x and not vs upstream",
+      "status": "Verified finite candidate-internal"
+    },
+    {
+      "claim": "candidate finite 11-bit full-route 60s ladder",
+      "evidence": "4db reports 15/15, max r=1087/p=1033, exact 21 keys",
+      "status": "Verified finite"
+    },
+    {
+      "claim": "64-bit plane-target recovery",
+      "evidence": "kappa d80a332 and brine 72a3c69; 1.138b steps/189s, t_hat=1234567, no 128/256",
+      "status": "Verified standalone finite, not full route"
+    },
+    {
+      "claim": "100x total work",
+      "evidence": "15.889x finite F2 <100x; no upstream ECDLP baseline; no 256-bit",
+      "status": "Blocked/not established"
+    },
+    {
+      "claim": "256-bit recovery",
+      "evidence": "no 256-bit run; generic sqrt-r barrier",
+      "status": "Blocked/absent"
+    }
+  ]
+}
