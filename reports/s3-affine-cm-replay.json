@@ -1,0 +1,49 @@
+{
+  "commands": [
+    "git archive 46cb259 | tar -x -C /tmp/replay46; .venv/bin/python /tmp/replay46/prototypes/plane_index_scaling.py",
+    "git archive a1dff8e | tar -x -C /tmp/replaya1; .venv/bin/python /tmp/replaya1/prototypes/nongeneric_structure_probe.py"
+  ],
+  "fresh_archives": {
+    "46cb259": "/tmp/replay46",
+    "a1dff8e": "/tmp/replaya1"
+  },
+  "gate": "s3-affine-cm-replay",
+  "limits": [
+    "replayed from fresh git archives",
+    "no 100x/asymptotic/256-bit claim",
+    "MOV k=12/12/8337/>200k finite search only"
+  ],
+  "peak_rss_kib": {
+    "46cb259": 97256,
+    "a1dff8e": 79716
+  },
+  "replayed_commits": {
+    "46cb259": "46cb259",
+    "a1dff8e": "a1dff8e"
+  },
+  "returncodes": {
+    "46cb259_plane_index_scaling": 0,
+    "a1dff8e_nongeneric_structure_probe": 0
+  },
+  "scope_note": "46cb259 verifies exact affine index<->t equivalence and HNF/LLL after indices; it does not prove a lower bound for all non-black-box algorithms. a1dff8e verifies j=0 CM phi/lambda constant speedup and does not rule out a different non-generic algebraic formula.",
+  "source_hashes": {
+    "nongeneric_structure_probe.py": "a145184c864d1cc4648f1e0d668f92b0d2f897d47334283a78c7b86a4ce73279",
+    "plane_index_scaling.py": "6ac1e570705e4078be5c3e1e130a3b39aa2cdd6b80458bf90c679269855f2197"
+  },
+  "stdout_hashes": {
+    "replay46_out.json": "8f2b8f257cd5fa27cca167e1e6389f45141d33576ede72c116788b376b006825",
+    "replaya1_out.json": "30abf13483e67fba68630e78e6f846b474d25495ef4195d2eeb6ca5a33e741e8"
+  },
+  "verdicts": {
+    "CM_phi_lambda_relation_exact_on_4_curves": "PASS",
+    "MOV_embedding_degrees_12_12_8337_none_gt200k": "PASS (search-bounded for 64-bit; supports k>200k not k=\u221e)",
+    "affine_equivalence_exact_on_3_curves": "PASS",
+    "generic_model_scope_no_sub_sqrt_claim": "SUPPORTED, not verified for non-generic curve-specific index calculus; is a black-box generic-group lower bound",
+    "lambda_public_invariant_across_sampled_t": "PASS",
+    "negative_controls_fail_as_required": "PASS"
+  },
+  "wall_seconds": {
+    "46cb259": 0.05325070000253618,
+    "a1dff8e": 0.058854700007941574
+  }
+}
