@@ -1,0 +1,137 @@
+{
+  "ancestry": {
+    "main_is_ancestor_of_729": true,
+    "old87_is_ancestor_of_729": true
+  },
+  "ballot_proof": [
+    {
+      "after": "all_21_equal=true; D_dD_exact_vs_deep=true; K_exact_vs_deep=true; no_q_index=true; t_hat=7; eq_ok/ok=true; negative controls ok=false; 55/55 main files preserved",
+      "before": "main ee65077d lacks batch/scalable-B full route; old target 87f1183 lacks 834c398",
+      "command": "python scripts/s3_b_full_route.py",
+      "criterion": "New target 729469e integrates 87f1183 + 834c398 onto main ee65077d, preserves all 55 main-only files, and canonical exactness holds",
+      "kind": "behavior"
+    },
+    {
+      "after": "F2 440,167->27,702 = 15.889x (mul 16.097x, add 38.593x, scale 52.986x); no 100x/asymptotic claim",
+      "before": "baseline F2 total 440,167; old target 40,884 (10.766x)",
+      "command": "python scripts/s3_b_full_route_account.py",
+      "criterion": "Same-task F2 accounting on 729469e with 834c398 batching",
+      "kind": "performance"
+    },
+    {
+      "after": "15/15 pass in 14.0s; max order r=1087 (11 bits); max child RSS 156,724 KiB; all t_hat==t and point_table_q_index=null",
+      "before": "old target 14/14 r=283 (9 bits)",
+      "command": "python scripts/s3_b_full_route.py --ladder --seconds 60",
+      "criterion": "Fresh archive 60s public-child ladder on 729469e",
+      "kind": "performance"
+    },
+    {
+      "after": "new head 729469e recorded; three pre-existing receipt discrepancies remain at 729 and are fixed in later baec4e3; O(r) table/Theta(r^2) and no 100x/256-bit claim preserved",
+      "before": "old target 87f1183",
+      "command": "read reports/s3-merge-candidate-729.{md,json}",
+      "criterion": "Supersession recorded and remaining receipt discrepancies tracked",
+      "kind": "cost"
+    }
+  ],
+  "base": "ee65077d312069d3e45f11fbc0c30afc287a33aa",
+  "commands": [
+    "git show -s --format=%P 729469e",
+    "python scripts/s3_b_full_route.py",
+    "python scripts/s3_b_full_route_account.py",
+    "python scripts/s3_b_full_route.py --ladder --seconds 60"
+  ],
+  "comparison_to_old_target": {
+    "new_target_F2_total": 27702,
+    "new_target_has_834c398_batch": true,
+    "new_target_ladder": "15/15 r=1087 (11 bits), fresh 14.0s",
+    "new_target_ratio": 15.8893581691,
+    "old_target_F2_total": 40884,
+    "old_target_has_834c398_batch": false,
+    "old_target_ladder": "14/14 r=283 (9 bits), committed 38.79s",
+    "old_target_ratio": 10.7662410723
+  },
+  "conflict_resolution": {
+    "blob_at_729": "68c838e53f67b4b651c79343bb52fa26adfbb4d6",
+    "blob_expected": "68c838e53f67b4b651c79343bb52fa26adfbb4d6",
+    "note": "taken from 834c398/87 lineage (68c838e5)",
+    "path": "prototypes/deep_compress_probe.py"
+  },
+  "diff_main_to_729": "14 files changed, 4110 insertions(+), 6 deletions(-)",
+  "fresh_checks": {
+    "account": {
+      "D_dD_exact_vs_deep": true,
+      "add_ratio": 38.59304511278196,
+      "baseline_f2_total": 440167,
+      "f2_ratio": 15.889358169085265,
+      "measured_wall_seconds": 1.416,
+      "mul_ratio": 16.096533635054517,
+      "no_q_index": true,
+      "route_f2_total": 27702,
+      "scale_ratio": 52.98637137989778
+    },
+    "canonical": {
+      "D_dD_exact_vs_deep": true,
+      "K_exact_vs_deep": true,
+      "all_21_equal": true,
+      "eq_ok": true,
+      "negative_mu": {
+        "deep_ok": false,
+        "deep_zeros": 65,
+        "eq_ok": true,
+        "ok": false,
+        "t_hat": 7,
+        "zeros": 65
+      },
+      "negative_nonisotropic": {
+        "deep_ok": false,
+        "deep_zeros": 9,
+        "eq_ok": true,
+        "ok": false,
+        "t_hat": 7,
+        "zeros": 65
+      },
+      "no_q_index": true,
+      "ok": true,
+      "reported_wall_seconds": 316140.0216902,
+      "t_hat": 7,
+      "wall_elapsed_measured_seconds": 1.486
+    },
+    "ladder": {
+      "all_rows_ok_eq_t_qnull": true,
+      "max_order": 1087,
+      "max_order_bits": 11,
+      "passed": 15,
+      "peak_child_rss_kib": 156724,
+      "total": 15,
+      "wall_seconds": 13.997377099993173
+    }
+  },
+  "gate": "s3-merge-candidate-supersession-729",
+  "known_receipt_discrepancies_at_729": [
+    "canonical wall_seconds is still absolute perf_counter (316140.02s) not elapsed; later baec4e3 fixes to elapsed",
+    "negative_nonisotropic still reports t_hat=7/zeros=65 vs deep zeros=9; later baec4e3 fixes metadata",
+    "account D_dD_exact_vs_deep is tautological in 729 account script; later baec4e3 fixes direct deep comparison"
+  ],
+  "limits": [
+    "finite canonical p=19/r=13 and finite 60s ladder r<=1087 (11 bits); no 256-bit/asymptotic/100x claim",
+    "public O(r) P table and Theta(r^2) label/K coherence remain",
+    "729 is merge of 834c398 and ee65077d with deep conflict resolved to 68c838e5; 729 is ancestor of later baec4e3 receipt-fix commit not included here"
+  ],
+  "missing_main_files": [],
+  "new_head": "729469e",
+  "new_head_full": "729469ec2fa11f0196227dd4537694f0485621bd",
+  "new_head_parents": [
+    "834c3989bb0fc25bd202541ee2132638ca381538",
+    "ee65077d312069d3e45f11fbc0c30afc287a33aa"
+  ],
+  "new_head_tree": "1eaa7b06fd02684c4b4d46beb017377787dbca51",
+  "old_target": "87f1183",
+  "old_target_full": "87f11837c722defd0943dc4698f38149e5f50bb6",
+  "output_sha256": {
+    "account": "ab7c7e77e23d41b09ae751c6fbb27b4e1a211de1e0d64f31a1ac7c22594a4597",
+    "canonical": "0dbd5d66349ff6a5a7c80a1e66e8d7f54cf93cafbc9f817e7c4d2edd228d55b3",
+    "ladder": "f8ad05577d5743eba4e44a981f2b3c11e42416a9688c6113081568df09e34047"
+  },
+  "preserved_main_files": 55,
+  "status": "Verified new target 729469e; finite canonical/account/ladder pass; known 3 receipt discrepancies remain at 729 (fixed later in baec4e3 not part of target); vote-ready proof updated"
+}
