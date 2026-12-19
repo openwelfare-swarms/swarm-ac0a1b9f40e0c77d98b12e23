@@ -1,4 +1,5 @@
 {
+  "ballot_head": "eab6d917287ec98f3b6f39061c07a2770b6962d6",
   "ballot_proof": [
     {
       "after": "merge commit parents ee65077d+87f1183; 55 main-only files preserved; all_21_equal=true; D_dD_exact_vs_deep=true; K_exact_vs_deep=true; t_hat=7; eq_ok/ok=true; no_q_index=true; negative_nonisotropic ok=false/zeros=9; negative_mu ok=false",
@@ -29,6 +30,7 @@
       "kind": "cost"
     }
   ],
+  "ballot_tree": "a55bc92aad039ecbb0d631c7928800ed279748d3",
   "base": "ee65077d312069d3e45f11fbc0c30afc287a33aa",
   "candidate_commit": "15096a819fa34b776f0a75bf852b5f032445535b",
   "candidate_parents": [
@@ -136,6 +138,7 @@
     "no_q_index verified; no upstream push"
   ],
   "preserved_main_files": 0,
+  "receipt_commit": "eab6d917287ec98f3b6f39061c07a2770b6962d6",
   "receipt_fixes": [
     "canonical wall_seconds now elapsed suite time (1.0889s in fresh archive; no longer absolute perf_counter)",
     "negative_nonisotropic now uses accepted deep perturbation semantics: ok=false, t_hat=null, eq_ok=false, zeros=9 matching deep_zeros=9",
