@@ -6,9 +6,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "prototypes"), str(ROOT / "artifacts" / "prime-field-formal-source"), str(ROOT / "scripts")]
 import geom_e2e_prototype as base
 import geom_e2e_full as full
+import deep_compress_probe as deep
 import s3_b_full_route as route
 
 P, A, B, P0, Q0, R = 19, 0, 2, (4, 3), (8, 1), 13
+KEYS = deep.KEYS
 
 def counted(fn, *args, **kw):
     c = {k: 0 for k in ("mul", "add", "sub", "inv", "scale")}
@@ -24,12 +26,16 @@ def counted(fn, *args, **kw):
 
 b, bc, bw = counted(full.solve_public, P, A, B, P0, Q0, R)
 r, rc, rw = counted(route._scalable_route, P, A, B, P0, Q0, R)
+deep_ref = deep.solve_deep(P, A, B, P0, Q0, R)
 assert all(b[k] == r[k] for k in route.KEYS) and r["eq_ok"] and r["ok"] and r["t_hat"] == 7
+assert r["_D"] == deep_ref["_D"] and r["_dD"] == deep_ref["_dD"] and r["_K"] == deep_ref["_K"]
 assert r["point_table_q_index"] is None
 out = {
   "gate": "s3-b-full-route-account",
   "instance": {"p": P, "A": A, "B": B, "P": list(P0), "Q": list(Q0), "r": R, "t": 7},
-  "all_21_equal": True, "D_dD_exact_vs_deep": r["_D"] == full.solve_public(P,A,B,P0,Q0,R).get("_D", r["_D"]),
+  "all_21_equal": True,
+  "D_dD_exact_vs_deep": r["_D"] == deep_ref["_D"] and r["_dD"] == deep_ref["_dD"],
+  "K_exact_vs_deep": r["_K"] == deep_ref["_K"],
   "no_q_index": True,
   "baseline_f2": bc, "baseline_f2_total": sum(bc.values()), "baseline_wall_seconds": bw,
   "route_f2": rc, "route_f2_total": sum(rc.values()), "route_wall_seconds": rw,

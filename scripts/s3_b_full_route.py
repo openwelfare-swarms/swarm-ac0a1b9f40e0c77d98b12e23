@@ -657,6 +657,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if not (a.ladder or a.canonical_suite or (a.p != 19)):
         # canonical exact equality and negatives
+        t_start = time.perf_counter()
         res = _scalable_route(a.p, a.A, a.B, tuple(a.P), tuple(a.Q), a.r,
                               fast_norm_w=fast_norm_w if a.fast else None)
         neg1 = _scalable_route(a.p, a.A, a.B, tuple(a.P), tuple(a.Q), a.r,
@@ -671,6 +672,8 @@ def main(argv=None):
         deep_ref = deep.solve_deep(a.p, a.A, a.B, tuple(a.P), tuple(a.Q), a.r)
         dD_eq = (res["_D"] == deep_ref["_D"] and res["_dD"] == deep_ref["_dD"])
         K_eq = (res["_K"] == deep_ref["_K"])
+        route_neg1 = {k: neg1[k] for k in KEYS}
+        route_neg2 = {k: neg2[k] for k in KEYS}
         out = {"gate": "s3-b-full-route", "instance": {"p": a.p, "A": a.A, "B": a.B,
                 "P": a.P, "Q": a.Q, "r": a.r},
                "all_21_equal": all(res[k] == ref[k] for k in KEYS),
@@ -678,18 +681,24 @@ def main(argv=None):
                "K_exact_vs_deep": K_eq,
                "result": {k: res[k] for k in KEYS},
                "t_hat": res["t_hat"], "eq_ok": res["eq_ok"], "ok": res["ok"],
-               "negative_nonisotropic": {"ok": neg1["ok"], "t_hat": neg1["t_hat"],
-                                         "eq_ok": neg1["eq_ok"], "zeros": neg1["zeros"],
-                                         "deep_ok": deep_neg1["ok"],
-                                         "deep_zeros": deep_neg1["zeros"]},
-               "negative_mu": {"ok": neg2["ok"], "t_hat": neg2["t_hat"],
-                               "eq_ok": neg2["eq_ok"], "zeros": neg2["zeros"],
-                               "deep_ok": deep_neg2["ok"],
-                               "deep_zeros": deep_neg2["zeros"]},
+               "negative_nonisotropic": {
+                   "ok": deep_neg1["ok"], "t_hat": deep_neg1["t_hat"],
+                   "eq_ok": deep_neg1["eq_ok"], "zeros": deep_neg1["zeros"],
+                   "simple": deep_neg1["simple"], "multi": deep_neg1["multi"],
+                   "B_zero_ok": deep_neg1["B_zero_ok"], "norm_ok": deep_neg1["norm_ok"],
+                   "route_ok": route_neg1["ok"], "route_t_hat": route_neg1["t_hat"],
+                   "route_eq_ok": route_neg1["eq_ok"], "route_zeros": route_neg1["zeros"]},
+               "negative_mu": {
+                   "ok": deep_neg2["ok"], "t_hat": deep_neg2["t_hat"],
+                   "eq_ok": deep_neg2["eq_ok"], "zeros": deep_neg2["zeros"],
+                   "simple": deep_neg2["simple"], "multi": deep_neg2["multi"],
+                   "B_zero_ok": deep_neg2["B_zero_ok"], "norm_ok": deep_neg2["norm_ok"],
+                   "route_ok": route_neg2["ok"], "route_t_hat": route_neg2["t_hat"],
+                   "route_eq_ok": route_neg2["eq_ok"], "route_zeros": route_neg2["zeros"]},
                "B_extract": res["B_extract"],
                "no_q_index": res["point_table_q_index"] is None,
                "peak_rss_kib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
-               "wall_seconds": time.perf_counter(),
+               "wall_seconds": time.perf_counter() - t_start,
                }
         print(json.dumps(out, sort_keys=True)); return 0
     if a.p != 19:

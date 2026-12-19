@@ -61,3 +61,9 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 
 ```
 
 Artifacts: `scripts/s3_b_full_route.py`; `scripts/s3_b_full_route_account.py`; `reports/s3_b_full_route.json`; `reports/s3_b_full_route_canonical.json`; `reports/s3_b_full_route_account.json`.
+
+## Receipt-fix note (s3-b-full-route-receipt-fix)
+
+- Account `D_dD_exact_vs_deep` now compares against a real `deep.solve_deep` reference (`D` and `dD` equal; `K` also equal), not the route's own fallback.
+- Canonical negative metadata now reports accepted deep-harness fields (`negative_nonisotropic: t_hat=null, zeros=9`; `negative_mu: t_hat=null, zeros=65`) and separately records the optimized route's fail flags (`route_ok=false`, `route_t_hat=7`, `route_zeros=65/65`).
+- Canonical `wall_seconds` is now elapsed time from the start of the canonical main invocation, not absolute `perf_counter()`; counts and exact keys are unchanged.
