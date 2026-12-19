@@ -11,7 +11,7 @@
     "sub": 12392
   },
   "baseline_f2_total": 440167,
-  "baseline_wall_seconds": 0.5469828000059351,
+  "baseline_wall_seconds": 0.559738699987065,
   "f2_ratio": 15.889358169085265,
   "gate": "s3-b-full-route-account",
   "instance": {
@@ -39,7 +39,7 @@
   "mul_ratio": 16.096533635054517,
   "no_q_index": true,
   "operation_model": "one exact F2 adapter call (mul/add/sub/inv/scale) per primary unit; same process, same inputs, single thread; wall includes Python/NumPy/FLINT",
-  "peak_rss_kib": 87752,
+  "peak_rss_kib": 93772,
   "route_f2": {
     "add": 2128,
     "inv": 166,
@@ -53,8 +53,8 @@
     "K_rows": 328,
     "point_table_ec_add_calls": 12
   },
-  "route_wall_seconds": 0.06516200001351535,
+  "route_wall_seconds": 0.06519619998289272,
   "scale_ratio": 52.98637137989778,
   "sub_ratio": 2.3046308350381253,
-  "wall_ratio": 8.39419907142943
+  "wall_ratio": 8.585449767531523
 }

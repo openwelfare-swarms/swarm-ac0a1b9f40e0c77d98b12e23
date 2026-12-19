@@ -1,0 +1,25 @@
+{
+  "fixture": "p=2053 A=0 B=2 P=(1931,1838) r=2137 t=7",
+  "hashes": {
+    "scripts/s3_b_full_route.py": "4370be0027dccb9ec6d7c7a08fd78db4ba1a49b1a173cf32fd769beece283c5b"
+  },
+  "limits": [
+    "p15/r16693 no ArrayMemoryError in bounded-memory path but full route >300s in this run; p16/r33349 unmeasured"
+  ],
+  "operation_model": "exact chunked K assertion; float64 BLAS used only when 6*p^3 < 2^53, else int64/object fallback; chunk=256 (O(chunk*r) temp memory)",
+  "peak_rss_kib": 356692,
+  "result": {
+    "K_bad_pairs": 0,
+    "derivative_bad_pairs": 0,
+    "eq_ok": true,
+    "multi": 33,
+    "no_q_index": true,
+    "ok": true,
+    "rank_To": 16,
+    "simple": 32,
+    "t_hat": 7,
+    "zeros": 65
+  },
+  "status": "exact route pass with chunked float64-safe K assertions",
+  "wall_seconds": 8.18
+}
