@@ -5,7 +5,7 @@
 - **Replay target:** `433804c01caa6e158d25180ec0579bd8a6bfc63f` (contains integrated stack `c367d0a`, the exact report/wall reconciliation commits, and the accepted K-stage `5839356e` row)
 - **Clean archive:** `/tmp/sable-proof-swarm8/v2-integrated` (scratch; not committed)
 - **Command:** `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 python prototypes/integration_probe.py`
-- **Exit / metrics:** return code `0`; wall `2.238817 s`; peak child RSS `91,668 KiB`; stdout SHA-256 `3b7ad70b3b0d8855f048406ac9d8e905d16691334a3af74f6d4fb231afed3b6c` (summary; replay's JSON differs from committed JSON in wall fields only, as expected).
+- **Exit / metrics:** return code `0`; wall `2.238817 s`; peak child RSS `91,668 KiB`; stdout SHA-256 `c47098d898724386f88fc2cc1e370f55b9e267df549cd5e32b14e3277528af18` (summary; replay's JSON differs from committed JSON in wall fields only, as expected).
 
 ## Input hashes
 
