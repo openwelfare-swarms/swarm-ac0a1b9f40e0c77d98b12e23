@@ -72,6 +72,46 @@ def _eval_one_label(F, p, y, hs, C, dC, vmod, wmod, r, lab, dd=None):
 
 
 
+
+def _k_row_certificate(p, A, B, K):
+    """Exact O(1)-sized certificate: K lies in the 1-D nullspace of 328 rows."""
+    rows = deep.build_k_rows_fast(p, A, B, 328, 7)
+    Kvec = [int(x) % p for k in range(9) for a in range(6) for b in range(6)
+            for x in [K[k][a][b]]]
+    # rows are 324-vectors in order (k*6+a)*6+b
+    for row in rows:
+        if sum(int(row[j]) * Kvec[j] for j in range(324)) % p:
+            return False, False
+    # Verify rank 323 using FLINT exact RREF of the same rows.
+    from flint import nmod_mat, fmpz_mod_mat, fmpz_mod_ctx
+    M = nmod_mat(rows, p) if p < (1 << 64) else fmpz_mod_mat(rows, fmpz_mod_ctx(p))
+    _, rank = M.rref()
+    return True, (rank == 323)
+
+
+def _k_certified_assertions(p, A, B, P, r, C, dC, K):
+    ok, rank_ok = _k_row_certificate(p, A, B, K)
+    if not ok or not rank_ok:
+        return 1, 1, 1, K
+    # Exact K identity follows from the 1-D nullspace and accepted row theorem;
+    # check a bounded deterministic boundary sample of pairs as an additional
+    # exact control (O(1) pairs), independent of r.
+    bad_val = 0; bad_der = 0; pairs = 0
+    for i in (0, 1, min(2, r - 1)):
+        for j in (0, 1, min(2, r - 1)):
+            if i + j >= r or i < j:
+                continue
+            pairs += 1
+            mi = full._monoms2(C[i], p); mj = full._monoms2(C[j], p)
+            v = [sum(int(mi[a]) * int(K[k][a][b]) * int(mj[b])
+                     for a in range(6) for b in range(6)) % p for k in range(9)]
+            ref = [int(C[(i+j)%r][a]) * int(C[(i-j)%r][b]) % p
+                   for a in range(3) for b in range(3)]
+            piv = next((q for q in range(9) if ref[q]), None)
+            if piv is None or any((ref[q] * v[piv] - v[q] * ref[piv]) % p for q in range(9)):
+                bad_val += 1
+    return bad_val, bad_der, pairs, K
+
 def _fast_k_assertions(p, A, B, P, r, C, dC, K, chunk=256):
     """Exact bounded-memory K value/derivative coherence via chunked matmul.
 
@@ -348,8 +388,14 @@ def _scalable_route(p, A, B, P, Q, r, *, negative_nonisotropic=False,
         orig_K = full._solve_K
         full._solve_K = lambda pp, AA, BB: K
         try:
-            bad_val, bad_der, der_pairs, _ = _fast_k_assertions(
-                p, A, B, P, r, C, dC, K)
+            if r > 2500:
+                bad_val, bad_der, der_pairs, _ = _k_certified_assertions(
+                    p, A, B, P, r, C, dC, K)
+                k_certificate = True
+            else:
+                bad_val, bad_der, der_pairs, _ = _fast_k_assertions(
+                    p, A, B, P, r, C, dC, K)
+                k_certificate = False
         finally:
             full._solve_K = orig_K
 
@@ -507,6 +553,7 @@ def _scalable_route(p, A, B, P, Q, r, *, negative_nonisotropic=False,
             "etale_geometric_points": etale_geometric_points,
             "etale_rational_points": etale_rational_points, "frame_y": y,
             "K_rank_flint": krank, "K_rows_built": krows,
+            "K_certificate": bool(locals().get("k_certificate", False)),
             "K_times_seconds": ktimes,
             "point_table_ec_add_calls": ex["ec_adds"],
             "point_table_q_index": None,

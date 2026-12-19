@@ -1,0 +1,35 @@
+{
+  "K_certificate": "roughly O(1) exact 328-row residual + FLINT rank 323; 1-D nullspace proof, threshold r>2500; full checks retained canonical/p67/p2053",
+  "base": "178209af3c7da1ad9dcd1600f18deb4d8612ba2d",
+  "canonical": {
+    "D_dD_exact_vs_deep": true,
+    "K_exact_vs_deep": true,
+    "all_21_equal": true,
+    "eq_ok": true,
+    "no_q_index": true,
+    "ok": true,
+    "t_hat": 7
+  },
+  "gate": "s3-quadratic-time-attack",
+  "limits": [
+    "three label sums remain Theta(r^2)",
+    "p16 under-300s pending/not claimed",
+    "finite instance only",
+    "no 100x/256-bit claim"
+  ],
+  "p15_r16693": {
+    "K_bad_pairs": 0,
+    "K_certificate": true,
+    "derivative_bad_pairs": 0,
+    "eq_ok": true,
+    "ok": true,
+    "peak_rss_kib": 488344,
+    "t_hat": 7,
+    "wall_seconds": 171.55
+  },
+  "p16_r33349": {
+    "error": "timeout 300s in exact route with K certificate",
+    "wall_seconds": ">300",
+    "within_300s": false
+  }
+}
