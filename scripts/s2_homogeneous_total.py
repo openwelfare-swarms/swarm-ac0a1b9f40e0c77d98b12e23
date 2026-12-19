@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-CAND = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/tmp/final231")
+CAND = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT
 sys.path[:0] = [str(CAND / "prototypes"), str(CAND / "artifacts" / "prime-field-formal-source")]
 import geom_e2e_prototype as base
 import geom_e2e_full_93 as full
@@ -139,6 +139,39 @@ def generate_unified() -> tuple[Any, dict]:
     return mod, {"path": str(path), "sha256": hashlib.sha256(src.encode()).hexdigest()}
 
 
+def instrument_point_table(p, A, P, Q, r):
+    """Directly count ec_add/ec_mul calls in the accepted baseline point-table path."""
+    import geom_e2e_prototype as b
+    Ppt = tuple(P); Qpt = tuple(Q)
+    orig_mul = full._ec_mul_fp
+    orig_add = full._ec_add_fp
+    counts = {"ec_mul_fp": 0, "ec_add_fp": 0}
+    def mul_w(*a, **kw):
+        counts["ec_mul_fp"] += 1
+        return orig_mul(*a, **kw)
+    def add_w(*a, **kw):
+        counts["ec_add_fp"] += 1
+        return orig_add(*a, **kw)
+    full._ec_mul_fp = mul_w; full._ec_add_fp = add_w
+    try:
+        point_to_idx = {None: 0}
+        for j in range(1, r):
+            point_to_idx[full._ec_mul_fp(p, A, j, Ppt)] = j
+        def point_of_linear(ac, bc):
+            return full._ec_add_fp(p, A, full._ec_mul_fp(p, A, ac % r, Ppt),
+                                   full._ec_mul_fp(p, A, bc % r, Qpt))
+        uv, av, bv, aw, bw = b.quat_basis(r)
+        vmod = []; wmod = []
+        for i in range(4):
+            Tv = point_of_linear(av[i], bv[i]); Tw = point_of_linear(aw[i], bw[i])
+            if Tv not in point_to_idx or Tw not in point_to_idx:
+                raise ValueError("point outside subgroup")
+            vmod.append(point_to_idx[Tv]); wmod.append(point_to_idx[Tw])
+    finally:
+        full._ec_mul_fp = orig_mul; full._ec_add_fp = orig_add
+    return counts, vmod, wmod
+
+
 def counted(fn, *args, **kwargs):
     counts = {k: 0 for k in ("mul", "add", "sub", "inv", "scale")}
     originals = {k: getattr(base.F2, k) for k in counts}
@@ -208,8 +241,9 @@ def main():
     assert base_timed["ok"] and base_timed["eq_ok"]
     # Point-table stage counts: fast sequential vs baseline repeated ec_mul.
     fast_point_ec = final_timed.get("point_table_ec_add_calls")
-    # Baseline plane construction from accepted s2-noncore receipt is 112 ec_add.
-    base_point_ec = 112
+    base_pt_counts, base_vmod, base_wmod = instrument_point_table(P, A, P0, Q0, R)
+    # Direct, re-instrumented baseline point-table calls (not hard-coded).
+    base_point_ec = base_pt_counts["ec_add_fp"]
     # Table and byte accounting under an explicit word model.
     word_bytes = 8
     tables = {
@@ -249,7 +283,9 @@ def main():
                               "frames": bstage.get("frames", 0.0),
                               "residual_inclusive": base_stage_wall - sum(bstage.values())},
             "tables": baseline_tables,
-            "point_table_stage": {"ec_add_calls": base_point_ec},
+            "point_table_stage": {"ec_add_calls": base_point_ec,
+                                  "ec_mul_fp_calls": base_pt_counts["ec_mul_fp"],
+                                  "vmod": base_vmod, "wmod": base_wmod},
         },
         "final_unified": {
             "result": {k: final_res[k] for k in KEYS},

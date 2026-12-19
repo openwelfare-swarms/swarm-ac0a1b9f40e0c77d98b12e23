@@ -9,7 +9,20 @@
     },
     "f2_total": 440167,
     "point_table_stage": {
-      "ec_add_calls": 112
+      "ec_add_calls": 112,
+      "ec_mul_fp_calls": 28,
+      "vmod": [
+        7,
+        3,
+        4,
+        11
+      ],
+      "wmod": [
+        10,
+        7,
+        11,
+        9
+      ]
     },
     "result": {
       "B_zero_ok": true,
@@ -39,10 +52,10 @@
       "zeros": 65
     },
     "stage_seconds": {
-      "E3_brute": 0.0036074000236112624,
-      "K_solve": 0.28910790002555586,
-      "frames": 9.479999425821006e-05,
-      "residual_inclusive": 0.10990799995488487
+      "E3_brute": 0.004087199980858713,
+      "K_solve": 0.27990749999298714,
+      "frames": 9.690001024864614e-05,
+      "residual_inclusive": 0.12562860001344234
     },
     "tables": {
       "K_rows_before_rref": {
@@ -56,9 +69,9 @@
         "word_bytes_lower_bound": 624
       }
     },
-    "wall_seconds": 0.5521538000029977
+    "wall_seconds": 0.5603569999802858
   },
-  "candidate_archive": "/tmp/final231",
+  "candidate_archive": "/home/majorplayer/Projects/owf-curve-research-worktrees/wren-keel",
   "candidate_file_sha256": {
     "integrated_stack.py": "ac85e94aa9758e6a071a9b87dd5d9710c58250d7930a13074486d12a916b368e",
     "unified_route.py": "e644ae7aaedc23ea4dc3b99a39b9902a948c7a0c80abc9f85625829d325f2d2f"
@@ -129,13 +142,13 @@
       "zeros": 65
     },
     "stage_seconds": {
-      "E3_algebraic": 5.250002141110599e-05,
-      "K_checks": 0.02313970000250265,
-      "K_solve_5839356": 0.015313400013837963,
-      "frames": 7.750000804662704e-05,
-      "residual_inclusive": 0.047897999960696325
+      "E3_algebraic": 7.470001582987607e-05,
+      "K_checks": 0.00851769998553209,
+      "K_solve_5839356": 0.014885400014463812,
+      "frames": 7.870001718401909e-05,
+      "residual_inclusive": 0.05575609995867126
     },
-    "stage_wall_seconds_total": 0.08648110000649467,
+    "stage_wall_seconds_total": 0.07931259999168105,
     "t_hat_P_eq_Q": true,
     "tables": {
       "D_81": {
@@ -173,7 +186,7 @@
         "word_bytes_lower_bound": 624
       }
     },
-    "wall_seconds": 0.14687190001131967
+    "wall_seconds": 0.13695529999677092
   },
   "gate": "s2-homogeneous-total",
   "homogeneous_unit": "one wall-second in the same pinned single-thread process, inclusive of Python/NumPy/FLINT internals; primitive counts and word/bit tables are reported alongside as exact/declared components",
@@ -240,14 +253,14 @@
       "final_ok": false
     }
   },
-  "peak_rss_kib": 52464,
+  "peak_rss_kib": 52820,
   "ratios": {
-    "K_wall_baseline_over_final": 18.87940625623985,
+    "K_wall_baseline_over_final": 18.804163792777302,
     "f2_all_five_baseline_over_final": 2.3737380818844644,
     "f2_mul_baseline_over_final": 3.060968811430919,
     "point_table_ec_add_baseline_over_final": 16.0,
-    "stage_wall_baseline_over_final": 4.656718057102261,
-    "wall_baseline_over_final": 3.7594243688577755
+    "stage_wall_baseline_over_final": 5.165890413887725,
+    "wall_baseline_over_final": 4.091532054571803
   },
   "reproduce": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python scripts/s2_homogeneous_total.py /tmp/final231",
   "seed": 20261218,
