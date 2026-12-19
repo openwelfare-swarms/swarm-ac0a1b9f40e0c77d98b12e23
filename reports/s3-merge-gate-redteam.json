@@ -1,0 +1,154 @@
+{
+  "ballot_vote_recommendation": "YES to integrate 87f1183 after explicit deep_compress_probe resolution and receipt fixes, with limits preserved; no 256-bit or 100x claim.",
+  "barrier_audit": {
+    "87_consistency": "87 uses public r-entry P table (O(r) memory) for scalable B or public target DLP; full route label sums/K coherence are Theta(r^2); 10.766x is finite F2 adapter count, compatible with barrier, no sub-sqrt claim",
+    "generic_group_barrier": {
+      "claim": "Omega(sqrt r) generic-group group operations for any exact DLP; nonconstant plane index is affine-equivalent to ECDLP; HNF+LLL polylog after indices",
+      "commit": "46cb259",
+      "limit": "no sub-sqrt algebraic formula; no 256-bit claim",
+      "status": "Verified/Supported generic model"
+    },
+    "nongeneric_cm": {
+      "claim": "j=0 CM omega/lambda endomorphism yields constant sqrt(3) speedup only; lambda relations t-independent; MOV embedding degree large on 16/64-bit fixtures",
+      "commit": "a1dff8e",
+      "limit": "not sub-sqrt; no 100x/256-bit",
+      "status": "Verified finite fixtures"
+    }
+  },
+  "base": "ee65077d312069d3e45f11fbc0c30afc287a33aa",
+  "commands": [
+    "git diff --stat ee65077d 87f1183",
+    "git merge-tree $(git merge-base ee65077d 87f1183) ee65077d 87f1183",
+    "python scripts/s3_b_full_route.py",
+    "python scripts/s3_b_full_route_account.py",
+    "python scripts/s3_b_full_route.py --ladder --seconds 60",
+    "python scripts/s3_decisive_random_gate.py (committed b8d27e5 replay reused)"
+  ],
+  "diff": {
+    "candidate_resolution_check": "main tree + 87-only files + 87 deep: canonical all_21_equal true, D_dD exact, K exact, no_q_index true, t_hat7, ok/eq true",
+    "common_files_differing_count": 1,
+    "conflict_kind": "add/add (merge base c670252 lacks deep_compress_probe.py; both sides added differing blobs)",
+    "diff_files_present_in_87_but_absent_at_merge_base": "see merge-tree output: add/add conflict only prototypes/deep_compress_probe.py",
+    "head_blob": "68c838e53f67b4b651c79343bb52fa26adfbb4d6",
+    "head_only_files": [
+      "reports/s3_b_full_route.json",
+      "reports/s3_b_full_route.md",
+      "reports/s3_b_full_route_account.json",
+      "reports/s3_b_full_route_canonical.json",
+      "reports/s3_runtime_architecture.json",
+      "reports/s3_runtime_architecture.md",
+      "reports/s3_scalable_b.json",
+      "reports/s3_scalable_b.md",
+      "scripts/s3_b_full_route.py",
+      "scripts/s3_b_full_route_account.py",
+      "scripts/s3_runtime_architecture.py",
+      "scripts/s3_scalable_b.py"
+    ],
+    "head_only_files_count": 12,
+    "main_blob": "7b38722cbaa0252aee5e34ab99692dd6ab98482d",
+    "main_only_files_count": 55,
+    "only_conflicting_common_file": "prototypes/deep_compress_probe.py",
+    "recommended_resolution": "take 87f1183 blob 68c838e53f67b4b651c79343bb52fa26adfbb4d6 (contains main deep base plus _sqrt_mod/analytic_dl/point scalability changes); verify canonical afterward",
+    "summary_ee65077d_to_87f1183": "68 files changed, 3797 insertions(+), 8746 deletions(-)"
+  },
+  "draft_ballot_proof": [
+    {
+      "after": "all_21_equal=true, D_dD_exact_vs_deep=true, K_exact_vs_deep=true, t_hat=7, eq_ok/ok=true, no_q_index=true; negative_nonisotropic.ok=false, negative_mu.ok=false",
+      "before": "main ee65077d lacks scalable-B no-q_index route (historical 93d31dd F2 440,167)",
+      "command": "python scripts/s3_b_full_route.py",
+      "criterion": "Fresh 87f1183 canonical p19/r13 exact 21 keys/D-dD/K, t_hat=7, [t_hat]P=Q, no_q_index and both negatives fail",
+      "kind": "behavior"
+    },
+    {
+      "after": "F2 total 40,884 (10.766x; mul 11.358x, add 12.274x, scale 28.431x); no 100x/asymptotic claim",
+      "before": "F2 total 440,167 (93d31dd baseline)",
+      "command": "python scripts/s3_b_full_route_account.py",
+      "criterion": "Same-task F2 accounting improves canonical route with no q_index",
+      "kind": "performance"
+    },
+    {
+      "after": "14/14 pass, 57.39s replay (committed 38.79s), max order r=283 (9 bits), all t_hat==t, q_index=null; host-dependent",
+      "before": "not on main; accepted BSGS/scalable route lacks this 60s child ladder",
+      "command": "python scripts/s3_b_full_route.py --ladder --seconds 60",
+      "criterion": "Finite 60s public-child ladder passes with no q_index and exact parent equality",
+      "kind": "performance"
+    },
+    {
+      "after": "b8d27e5 15/15 exact, F2 ratio 8.69->28.56x (slope 5.533 vs log2r); barriers: generic Omega(sqrt r), j=0 CM constant sqrt(3), no sub-sqrt claim",
+      "before": "main has no randomized 15-curve gate or barrier audit",
+      "command": "python scripts/s3_decisive_random_gate.py; read b8d27e5/46cb259/a1dff8e",
+      "criterion": "Randomized gate and generic barrier consistent with claims",
+      "kind": "cost"
+    }
+  ],
+  "fresh_checks": {
+    "account": {
+      "add_ratio": 12.274099536691077,
+      "baseline_f2_total": 440167,
+      "f2_ratio": 10.766241072302122,
+      "mul_ratio": 11.35799825809261,
+      "no_q_index": true,
+      "route_f2_total": 40884,
+      "scale_ratio": 28.43053016453382,
+      "wall_seconds": 1.363
+    },
+    "canonical": {
+      "D_dD_exact_vs_deep": true,
+      "K_exact_vs_deep": true,
+      "all_21_equal": true,
+      "eq_ok": true,
+      "no_q_index": true,
+      "ok": true,
+      "t_hat": 7,
+      "wall_seconds": 1.381
+    },
+    "ladder": {
+      "all_rows_ok_eq_t_qnull": true,
+      "max_order": 283,
+      "max_order_bits": 9,
+      "passed": 14,
+      "peak_child_rss_kib": 152948,
+      "total_rows": 14,
+      "wall_seconds": 57.39
+    },
+    "scaling_check": {
+      "F2_ratio_max": 28.566423009264795,
+      "F2_ratio_min": 8.691563396512404,
+      "all_rows_exact": true,
+      "criteria": {
+        "1_randomized_unseen_curves": true,
+        "2_persistence_with_increasing_r": true,
+        "3_no_smooth_exceptional_or_secret_preprocessing_advantage": true,
+        "4_same_task_same_accounting": true,
+        "5_asymptotic_scaling_not_constant_factor_only": true
+      },
+      "interpretation": "finite ratio grows beyond constant factor; asymptotic Supported-not-verified",
+      "n_rows": 15,
+      "r_range": "31..283",
+      "slope_vs_log2r": 5.533192351390494,
+      "source_commit": "b8d27e5"
+    }
+  },
+  "gate": "s3-merge-gate-redteam",
+  "head": "87f11837c722defd0943dc4698f38149e5f50bb6",
+  "merge_base": "c6702526320e2e1e71e51f3620a4f52ba54dc0d4",
+  "merge_recommendation": "MERGE-READY AFTER ONE EXPLICIT CONFLICT RESOLUTION (take 87f1183 deep_compress_probe.py) and receipt-fix updates; exact behavior/counts pass. Not a clean automatic merge; 55 main-only files must be preserved.",
+  "preserved_behavior_and_limits": [
+    "canonical p=19/r=13 exact 21 keys, D/dD, K, t_hat7, [t_hat]P=Q, both negatives fail",
+    "no q_index in scalable-B full route (point_table_q_index null); public P table retained",
+    "14/14 finite 60s ladder, max order r=283 (9 bits), host-dependent 38.79-57.39s wall and RSS 152,948-154,960 KiB",
+    "F2 adapter total 440,167 -> 40,884 = 10.766x; no full-route cryptographic/100x/sub-sqrt claim",
+    "1,138,695,161-step 64-bit plane-target rho is generic O(sqrt r) time/O(1) memory; not full 21-key route; no 128/256-bit claim"
+  ],
+  "replay_output_sha256": {
+    "account": "7f516c4bc05a27e0924b214761cdf1dd30ecd09e1e94c712a6fa9ffe63f8d0c3",
+    "canonical": "7023c32effc71769be1a26dfe9fb13ac8d29a45586966a27ec3982b155601825",
+    "ladder": "be8bd5b6597a7a536866b3117d5f3e15dcf21d161004784e51b5a5a999df47c3"
+  },
+  "risks_and_required_fixes": [
+    "single add/add merge conflict in prototypes/deep_compress_probe.py; resolution must take 87 blob 68c838e5 (not ambiguous) and retain main 55 files",
+    "87f1183 receipt discrepancies from 4dd1efc remain: account D_dD_exact_vs_deep tautology, canonical negative_nonisotropic failure signature mismatch, canonical wall_seconds absolute perf_counter; chair task s3-b-full-route-receipt-fix exists",
+    "ladder wall/RSS vary under load (38.79-57.39s; all under 60s but close to cap); no fixed-cost guarantee",
+    "O(r) public table and Theta(r^2) label/K coherence remain; generic sqrt-r barrier stands"
+  ]
+}
