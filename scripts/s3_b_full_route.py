@@ -514,12 +514,17 @@ def main(argv=None):
                                "deep_zeros": deep_neg2["zeros"]},
                "B_extract": res["B_extract"],
                "no_q_index": res["point_table_q_index"] is None,
+               "peak_rss_kib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
                "wall_seconds": time.perf_counter(),
                }
         print(json.dumps(out, sort_keys=True)); return 0
     if a.p != 19:
         res = _scalable_route(a.p, a.A, a.B, tuple(a.P), tuple(a.Q), a.r,
                               fast_norm_w=fast_norm_w if a.fast else None)
+        res["peak_rss_kib"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        # Drop large internal objects from ladder row streams; exact checks remain.
+        for k in ("_D", "_dD", "_K", "_c", "_alpha", "_beta"):
+            res.pop(k, None)
         print(json.dumps(res, sort_keys=True)); return 0
     # ladder runner
     seed = int.from_bytes(os.urandom(16), "big")
@@ -554,7 +559,10 @@ def main(argv=None):
            "rows": rows, "passed": len(passed),
            "max_order_bits": max((x["rung"]["r"].bit_length() for x in passed), default=0),
            "max_order": max((x["rung"]["r"] for x in passed), default=0),
-           "peak_child_rss_kib": 0}
+           "peak_child_rss_kib": resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,
+           "operation_model": "isolated child receives only (p,A,B,P,Q,r); exact integer/Fp/Fp2 arithmetic; public r-entry P table; HNF+LLL+Fincke-Pohst B; structural D/dD; fast FLINT K; parent verifies [t_hat]P=Q",
+           "limits": ["finite ladder under 60s total wall", "no 100x/asymptotic/256-bit claim",
+                      "public O(r) P table retained; three label sums and K coherence are Theta(r^2) coordinate/F2 work"]}
     print(json.dumps(out, indent=2, sort_keys=True)); return 0
 
 

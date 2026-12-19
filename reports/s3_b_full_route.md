@@ -22,24 +22,24 @@
 
 ## 60 s order ladder (public-only child processes)
 
-Declared per-run total wall budget: **60 s**; child receives only `(p,A,B,P,Q,r)`; parent verifies `[t_hat]P=Q`. The ladder is ordered so the high-order fixture is measured before slower small-field fixtures. Result: **14/14 completed passing rungs**, **max verified prime-subgroup order 283 (9 bits)** at `p=10039, r=283, fresh t`, wall `2.84 s`; total ladder wall `42.88 s` (< 60 s), no extrapolation.
+Declared per-run total wall budget: **60 s**; child receives only `(p,A,B,P,Q,r)`; parent verifies `[t_hat]P=Q`. The ladder is ordered so the high-order fixture is measured before slower small-field fixtures. Result: **14/14 completed passing rungs**, **max verified prime-subgroup order 283 (9 bits)** at `p=10039, r=283, fresh t`, wall `2.65 s`; total ladder wall `38.79 s` (< 60 s), no extrapolation.
 
 | p | order r | order bits | status | child wall s |
 |---:|---:|---:|---|---:|
-| 37 | 31 | 5 | pass | 0.56 |
-| 67 | 73 | 7 | pass | 0.61 |
-| 97 | 13 | 4 | pass | 0.44 |
-| 131 | 11 | 4 | pass | 0.55 |
-| 263 | 11 | 4 | pass | 1.12 |
-| 523 | 13 | 4 | pass | 0.55 |
+| 37 | 31 | 5 | pass | 0.51 |
+| 67 | 73 | 7 | pass | 0.63 |
+| 97 | 13 | 4 | pass | 0.46 |
+| 131 | 11 | 4 | pass | 0.62 |
+| 263 | 11 | 4 | pass | 0.98 |
+| 523 | 13 | 4 | pass | 0.62 |
 | 1051 | 13 | 4 | pass | 0.96 |
-| 10039 | 283 | 9 | pass | 2.84 |
-| 2069 | 23 | 5 | pass | 31.91 |
-| 4099 | 37 | 6 | pass | 0.62 |
-| 8221 | 13 | 4 | pass | 0.56 |
-| 16519 | 13 | 4 | pass | 0.51 |
-| 32797 | 31 | 5 | pass | 0.75 |
-| 65551 | 37 | 6 | pass | 0.88 |
+| 10039 | 283 | 9 | pass | 2.65 |
+| 2069 | 23 | 5 | pass | 28.63 |
+| 4099 | 37 | 6 | pass | 0.48 |
+| 8221 | 13 | 4 | pass | 0.45 |
+| 16519 | 13 | 4 | pass | 0.46 |
+| 32797 | 31 | 5 | pass | 0.56 |
+| 65551 | 37 | 6 | pass | 0.79 |
 
 Each passing child reports exact `ok/eq_ok/t_hat`, `zeros=65`, `simple=32`, `multi=33`, `rank_To=16`, `K_bad_pairs=0`, `derivative_bad_pairs=0`, orthogonal norm-`r` B and no `q_index` field.
 
