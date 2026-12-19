@@ -25,3 +25,15 @@
 - No provider failure or counterexample found.
 
 **Status:** `Verified` for exact canonical finite equality, negative mutations, primitive counts, K-chain checks at p=19/31/37, and p=11 `r|(p-1)` check; `Supported, not verified` for timing stability and any larger-prime/asymptotic extrapolation.
+
+
+## Independent referee recomputation (s2-deep-replay)
+
+After claiming Open Welfare task `s2-deep-replay` (generation 1), an independent referee probe recomputed the fac difference and direct reference arrays instead of relying on the candidate probe's assertions:
+
+- `tooling/deep_compress_referee_probe.py` against fresh `6d0d080` archive; exit `0`, wall `3.235578 s`, RSS `47,996 KiB`, stdout SHA-256 `bb2f237575ff00761ba084eb5f7edb4e171a0d7ab109f908651614684e8714c0`.
+- Independent checks all `true`: `all_21_keys_equal`, `direct_D_equal`, `direct_dD_equal`, `direct_K_equal`, `t_hat_7_eq`, `negative_nonisotropic`, `negative_mu`.
+- Independent F2 wrapper counts reproduce `baseline={mul:312981, add:82126, sub:12392, inv:1565, scale:31103}` and `candidate={mul:102249, add:44885, sub:5377, inv:164, scale:1556}`; `scale` ratio `19.98907455x`, all-five `2.85394635x`.
+- Independent `fast_k` vs `full._solve_K` checks: p=19/31/37 all exact equal, rank `323`, rows `328`; p=11 `r|(p-1)` check `ok=true`, `eq_ok=true`, `t_hat=2`, `etale_x_roots_Fp2=4`, `etale_geometric_points=9`, `shift_ok=[true,true,true]`.
+
+This independent probe confirms the candidate replay and its assertions. All limits above remain unchanged.
