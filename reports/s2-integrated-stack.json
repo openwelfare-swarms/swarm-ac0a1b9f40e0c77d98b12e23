@@ -1,0 +1,167 @@
+{
+  "baseline": {
+    "commit": "93d31dd",
+    "counts": {
+      "add": 82126,
+      "inv": 1565,
+      "mul": 312981,
+      "scale": 31103,
+      "sub": 12392
+    },
+    "result": {
+      "B_zero_ok": true,
+      "K_bad_pairs": 0,
+      "To_symmetric": true,
+      "derivative_bad_pairs": 0,
+      "derivative_pairs_checked": 49,
+      "eq_ok": true,
+      "etale_geometric_points": 9,
+      "etale_psi3_squarefree": true,
+      "etale_rational_points": 1,
+      "etale_x_roots_Fp2": 4,
+      "frame_y": 15,
+      "multi": 33,
+      "norm_ok": true,
+      "ok": true,
+      "rank_To": 16,
+      "ratio_cols": 4,
+      "ratio_groups": 4,
+      "shift_ok": [
+        true,
+        true,
+        true
+      ],
+      "simple": 32,
+      "t_hat": 7,
+      "zeros": 65
+    },
+    "wall_seconds": 0.7190518999996129
+  },
+  "canonical_instance": {
+    "A": 0,
+    "B": 2,
+    "E": "y^2=x^3+2",
+    "P": [
+      4,
+      3
+    ],
+    "Q": [
+      8,
+      1
+    ],
+    "W": [
+      1,
+      1,
+      2
+    ],
+    "cutoff": 20,
+    "n": [
+      2,
+      3,
+      5
+    ],
+    "p": 19,
+    "r": 13,
+    "shifts": [
+      4,
+      1,
+      -2
+    ],
+    "t": 7
+  },
+  "counted_primitives": "one exact F2 adapter call is one unit (add/sub/mul/inv/scale); Fp/Python/FLINT/NumPy internal work and machine bits are separate/unmeasured below the F2 boundary",
+  "equality": {
+    "B_zero_ok": true,
+    "K_bad_pairs": true,
+    "To_symmetric": true,
+    "derivative_bad_pairs": true,
+    "derivative_pairs_checked": true,
+    "eq_ok": true,
+    "etale_geometric_points": true,
+    "etale_psi3_squarefree": true,
+    "etale_rational_points": true,
+    "etale_x_roots_Fp2": true,
+    "frame_y": true,
+    "multi": true,
+    "norm_ok": true,
+    "ok": true,
+    "rank_To": true,
+    "ratio_cols": true,
+    "ratio_groups": true,
+    "shift_ok": true,
+    "simple": true,
+    "t_hat": true,
+    "zeros": true
+  },
+  "gate": "S2 integrated stack",
+  "inputs_sha256": {
+    "prototypes/geom_e2e_full_93.py": "2fa6536973a003e2023ae3c3c2589714eea65cebd3c9128edcb6530e242e5d56",
+    "prototypes/integrated_stack.py": "ac85e94aa9758e6a071a9b87dd5d9710c58250d7930a13074486d12a916b368e"
+  },
+  "integrated": {
+    "counts": {
+      "add": 44885,
+      "inv": 164,
+      "mul": 102249,
+      "scale": 32757,
+      "sub": 5377
+    },
+    "result": {
+      "B_zero_ok": true,
+      "K_bad_pairs": 0,
+      "To_symmetric": true,
+      "derivative_bad_pairs": 0,
+      "derivative_pairs_checked": 49,
+      "eq_ok": true,
+      "etale_geometric_points": 9,
+      "etale_psi3_squarefree": true,
+      "etale_rational_points": 1,
+      "etale_x_roots_Fp2": 4,
+      "frame_y": 15,
+      "multi": 33,
+      "norm_ok": true,
+      "ok": true,
+      "rank_To": 16,
+      "ratio_cols": 4,
+      "ratio_groups": 4,
+      "shift_ok": [
+        true,
+        true,
+        true
+      ],
+      "simple": 32,
+      "t_hat": 7,
+      "zeros": 65
+    },
+    "stages": [
+      "pair_prefix_D_L",
+      "FLINT_K_RREF",
+      "algebraic_E3",
+      "sign_orbit_D_L"
+    ],
+    "wall_seconds": 0.4158711999771185
+  },
+  "negative_checks": {
+    "corrupted_mu": {
+      "baseline_ok": false,
+      "equal": true,
+      "integrated_ok": false
+    },
+    "nonisotropic": {
+      "baseline_ok": false,
+      "equal": true,
+      "integrated_ok": false
+    }
+  },
+  "peak_rss_kib": 91668,
+  "ratios": {
+    "add_baseline_over_integrated": 1.829698117411162,
+    "inv_baseline_over_integrated": 9.542682926829269,
+    "mul_baseline_over_integrated": 3.060968811430919,
+    "scale_baseline_over_integrated": 0.9495069756082669,
+    "sub_baseline_over_integrated": 2.3046308350381253,
+    "wall_baseline_over_integrated": 1.7290254772130784
+  },
+  "seed": 20261218,
+  "status": "Verified finite canonical instance; no 256-bit/asymptotic claim"
+}
