@@ -1,0 +1,1704 @@
+{
+  "account_replay": {
+    "D_dD_exact_vs_deep": true,
+    "add_ratio": 12.274099536691077,
+    "all_21_equal": true,
+    "baseline_f2": {
+      "add": 82126,
+      "inv": 1565,
+      "mul": 312981,
+      "scale": 31103,
+      "sub": 12392
+    },
+    "baseline_f2_total": 440167,
+    "baseline_wall_seconds": 0.5532862999825738,
+    "f2_ratio": 10.766241072302122,
+    "gate": "s3-b-full-route-account",
+    "instance": {
+      "A": 0,
+      "B": 2,
+      "P": [
+        4,
+        3
+      ],
+      "Q": [
+        8,
+        1
+      ],
+      "p": 19,
+      "r": 13,
+      "t": 7
+    },
+    "inv_ratio": 9.427710843373495,
+    "limits": [
+      "finite canonical p=19/r=13 only",
+      "no 100x/asymptotic/256-bit claim",
+      "public O(r) P table retained",
+      "3 label sums and K coherence remain Theta(r^2) F2/coordinate work"
+    ],
+    "mul_ratio": 11.35799825809261,
+    "no_q_index": true,
+    "operation_model": "one exact F2 adapter call (mul/add/sub/inv/scale) per primary unit; same process, same inputs, single thread; wall includes Python/NumPy/FLINT",
+    "peak_rss_kib": 86472,
+    "route_f2": {
+      "add": 6691,
+      "inv": 166,
+      "mul": 27556,
+      "scale": 1094,
+      "sub": 5377
+    },
+    "route_f2_total": 40884,
+    "route_helper_counts": {
+      "K_rank": 323,
+      "K_rows": 328,
+      "point_table_ec_add_calls": 12
+    },
+    "route_wall_seconds": 0.06449409999186173,
+    "scale_ratio": 28.43053016453382,
+    "sub_ratio": 2.3046308350381253,
+    "wall_ratio": 8.578866904916744
+  },
+  "all_checks_pass": true,
+  "canonical_replay": {
+    "B_extract": {
+      "basis": [
+        [
+          2,
+          2,
+          2,
+          1
+        ],
+        [
+          1,
+          -2,
+          2,
+          -2
+        ],
+        [
+          2,
+          -2,
+          -1,
+          2
+        ],
+        [
+          -2,
+          -1,
+          2,
+          2
+        ]
+      ],
+      "ec_add_calls_total": 57,
+      "lll_steps": 17,
+      "plane_witness": [
+        1,
+        3
+      ],
+      "q": [
+        -2,
+        -2,
+        -2,
+        -1
+      ],
+      "q_in_plane": true
+    },
+    "D_dD_exact_vs_deep": true,
+    "K_exact_vs_deep": true,
+    "all_21_equal": true,
+    "eq_ok": true,
+    "gate": "s3-b-full-route",
+    "instance": {
+      "A": 0,
+      "B": 2,
+      "P": [
+        4,
+        3
+      ],
+      "Q": [
+        8,
+        1
+      ],
+      "p": 19,
+      "r": 13
+    },
+    "negative_mu": {
+      "deep_ok": false,
+      "deep_zeros": 65,
+      "eq_ok": true,
+      "ok": false,
+      "t_hat": 7,
+      "zeros": 65
+    },
+    "negative_nonisotropic": {
+      "deep_ok": false,
+      "deep_zeros": 9,
+      "eq_ok": true,
+      "ok": false,
+      "t_hat": 7,
+      "zeros": 65
+    },
+    "no_q_index": true,
+    "ok": true,
+    "peak_rss_kib": 89912,
+    "result": {
+      "B_zero_ok": true,
+      "K_bad_pairs": 0,
+      "To_symmetric": true,
+      "derivative_bad_pairs": 0,
+      "derivative_pairs_checked": 49,
+      "eq_ok": true,
+      "etale_geometric_points": 9,
+      "etale_psi3_squarefree": true,
+      "etale_rational_points": 1,
+      "etale_x_roots_Fp2": 4,
+      "frame_y": 15,
+      "multi": 33,
+      "norm_ok": true,
+      "ok": true,
+      "rank_To": 16,
+      "ratio_cols": 4,
+      "ratio_groups": 4,
+      "shift_ok": [
+        true,
+        true,
+        true
+      ],
+      "simple": 32,
+      "t_hat": 7,
+      "zeros": 65
+    },
+    "t_hat": 7,
+    "wall_seconds": 314265.2858475
+  },
+  "commands": [
+    "git archive 87f1183 | tar -x -C /tmp/brine-bfull-replay-1797717797",
+    "python scripts/s3_b_full_route.py",
+    "python scripts/s3_b_full_route_account.py",
+    "python scripts/s3_b_full_route.py --ladder --seconds 60"
+  ],
+  "discrepancies": [
+    [
+      "account_report_DdD_tautology",
+      "reports/s3_b_full_route_account.json D_dD_exact_vs_deep is true, but script compares r['_D'] == full.solve_public(...).get('_D', r['_D']); baseline result has no _D on success, so this field is tautological. Independent direct check of route _D/_dD vs deep.solve_deep gives true."
+    ],
+    [
+      "canonical_negative_nonisotropic_output",
+      "canonical report records negative_nonisotropic ok=false, t_hat=7, eq_ok=true, zeros=65 while deep_negative zeros=9; accepted baseline negative_nonisotropic has t_hat=null. The negative fails overall but its reported t/zeros differ from deep/baseline; script's early B extraction/modified vmod path still recovered t. Not a pass/fail failure, but report should state it."
+    ],
+    [
+      "canonical_wall_field",
+      "canonical report wall_seconds is 314065.24 (likely absolute perf_counter since process start, not elapsed); replay wall field similarly 314265.29. This field is not a duration. Other reports use elapsed seconds."
+    ],
+    [
+      "rss_variance",
+      "replay peak RSS 89,912 KiB vs committed 89,812; ladder child RSS 154,872 vs 154,880; expected machine-run variance."
+    ]
+  ],
+  "gate": "s3-b-full-route-replay",
+  "ladder_replay": {
+    "budget_seconds": 60.0,
+    "gate": "s3-b-full-route",
+    "limits": [
+      "finite ladder under 60s total wall",
+      "no 100x/asymptotic/256-bit claim",
+      "public O(r) P table retained; three label sums and K coherence are Theta(r^2) coordinate/F2 work"
+    ],
+    "max_order": 283,
+    "max_order_bits": 9,
+    "operation_model": "isolated child receives only (p,A,B,P,Q,r); exact integer/Fp/Fp2 arithmetic; public r-entry P table; HNF+LLL+Fincke-Pohst B; structural D/dD; fast FLINT K; parent verifies [t_hat]P=Q",
+    "passed": 14,
+    "peak_child_rss_kib": 154872,
+    "rows": [
+      {
+        "A": 5,
+        "B": 11,
+        "B_extract": {
+          "basis": [
+            [
+              -1,
+              2,
+              -5,
+              1
+            ],
+            [
+              1,
+              5,
+              2,
+              1
+            ],
+            [
+              5,
+              -1,
+              -1,
+              2
+            ],
+            [
+              -2,
+              -1,
+              1,
+              5
+            ]
+          ],
+          "ec_add_calls_total": 104,
+          "lll_steps": 15,
+          "plane_witness": [
+            4,
+            22
+          ],
+          "q": [
+            -5,
+            1,
+            1,
+            -2
+          ],
+          "q_in_plane": true
+        },
+        "B_zero_ok": true,
+        "K_bad_pairs": 0,
+        "K_rank_flint": 323,
+        "K_rows_built": 328,
+        "K_times_seconds": {
+          "rowgen": 0.006399300007615238,
+          "rref": 0.013300699996761978,
+          "total": 0.024854900024365634
+        },
+        "P": [
+          0,
+          14
+        ],
+        "Q": [
+          33,
+          36
+        ],
+        "To_symmetric": true,
+        "derivative_bad_pairs": 0,
+        "derivative_pairs_checked": 256,
+        "eq_ok": true,
+        "etale_geometric_points": 9,
+        "etale_psi3_squarefree": true,
+        "etale_rational_points": 1,
+        "etale_x_roots_Fp2": 4,
+        "frame_y": 14,
+        "multi": 33,
+        "norm_ok": true,
+        "ok": true,
+        "p": 37,
+        "peak_rss_kib": 88044,
+        "point_table_ec_add_calls": 30,
+        "point_table_q_index": null,
+        "r": 31,
+        "rank_To": 16,
+        "ratio_cols": 4,
+        "ratio_groups": 4,
+        "rung": {
+          "A": 5,
+          "B": 11,
+          "P": [
+            0,
+            14
+          ],
+          "label": "6-bit field",
+          "p": 37,
+          "r": 31,
+          "t": 12
+        },
+        "shift_ok": [
+          true,
+          true,
+          true
+        ],
+        "simple": 32,
+        "t": 5,
+        "t_hat": 5,
+        "wall_seconds": 0.5461147999740206,
+        "zeros": 65
+      },
+      {
+        "A": 0,
+        "B": 2,
+        "B_extract": {
+          "basis": [
+            [
+              -6,
+              1,
+              -6,
+              0
+            ],
+            [
+              6,
+              0,
+              -6,
+              1
+            ],
+            [
+              0,
+              -6,
+              -1,
+              -6
+            ],
+            [
+              1,
+              6,
+              0,
+              -6
+            ]
+          ],
+          "ec_add_calls_total": 143,
+          "lll_steps": 15,
+          "plane_witness": [
+            10,
+            27
+          ],
+          "q": [
+            -6,
+            0,
+            6,
+            -1
+          ],
+          "q_in_plane": true
+        },
+        "B_zero_ok": true,
+        "K_bad_pairs": 0,
+        "K_rank_flint": 323,
+        "K_rows_built": 328,
+        "K_times_seconds": {
+          "rowgen": 0.007811599993146956,
+          "rref": 0.016115700011141598,
+          "total": 0.02806300000520423
+        },
+        "P": [
+          2,
+          12
+        ],
+        "Q": [
+          40,
+          33
+        ],
+        "To_symmetric": true,
+        "derivative_bad_pairs": 0,
+        "derivative_pairs_checked": 1369,
+        "eq_ok": true,
+        "etale_geometric_points": 9,
+        "etale_psi3_squarefree": true,
+        "etale_rational_points": 1,
+        "etale_x_roots_Fp2": 4,
+        "frame_y": 6,
+        "multi": 33,
+        "norm_ok": true,
+        "ok": true,
+        "p": 67,
+        "peak_rss_kib": 89668,
+        "point_table_ec_add_calls": 72,
+        "point_table_q_index": null,
+        "r": 73,
+        "rank_To": 16,
+        "ratio_cols": 4,
+        "ratio_groups": 4,
+        "rung": {
+          "A": 0,
+          "B": 2,
+          "P": [
+            2,
+            12
+          ],
+          "label": "7-bit order",
+          "p": 67,
+          "r": 73,
+          "t": 3
+        },
+        "shift_ok": [
+          true,
+          true,
+          true
+        ],
+        "simple": 32,
+        "t": 10,
+        "t_hat": 10,
+        "wall_seconds": 0.5762437999946997,
+        "zeros": 65
+      },
+      {
+        "A": 0,
+        "B": 2,
+        "B_extract": {
+          "basis": [
+            [
+              2,
+              2,
+              -2,
+              1
+            ],
+            [
+              -2,
+              1,
+              -2,
+              -2
+            ],
+            [
+              2,
+              -2,
+              -1,
+              -2
+            ],
+            [
+              1,
+              2,
+              2,
+              -2
+            ]
+          ],
+          "ec_add_calls_total": 57,
+          "lll_steps": 17,
+          "plane_witness": [
+            8,
+            3
+          ],
+          "q": [
+            -2,
+            -2,
+            2,
+            -1
+          ],
+          "q_in_plane": true
+        },
+        "B_zero_ok": true,
+        "K_bad_pairs": 0,
+        "K_rank_flint": 323,
+        "K_rows_built": 328,
+        "K_times_seconds": {
+          "rowgen": 0.007803299988154322,
+          "rref": 0.01653909997548908,
+          "total": 0.02610269997967407
+        },
+        "P": [
+          39,
+          32
+        ],
+        "Q": [
+          51,
+          32
+        ],
+        "To_symmetric": true,
+        "derivative_bad_pairs": 0,
+        "derivative_pairs_checked": 49,
+        "eq_ok": true,
+        "etale_geometric_points": 9,
+        "etale_psi3_squarefree": true,
+        "etale_rational_points": 9,
+        "etale_x_roots_Fp2": 4,
+        "frame_y": 11,
+        "multi": 33,
+        "norm_ok": true,
+        "ok": true,
+        "p": 97,
+        "peak_rss_kib": 88932,
+        "point_table_ec_add_calls": 12,
+        "point_table_q_index": null,
+        "r": 13,
+        "rank_To": 16,
+        "ratio_cols": 4,
+        "ratio_groups": 4,
+        "rung": {
+          "A": 0,
+          "B": 2,
+          "P": [
+            39,
+            32
+          ],
+          "label": "7-bit field",
+          "p": 97,
+          "r": 13,
+          "t": 5
+        },
+        "shift_ok": [
+          true,
+          true,
+          true
+        ],
+        "simple": 32,
+        "t": 9,
+        "t_hat": 9,
+        "wall_seconds": 0.4381851000362076,
+        "zeros": 65
+      },
+      {
+        "A": 0,
+        "B": 2,
+        "B_extract": {
+          "basis": [
+            [
+              -1,
+              -1,
+              -3,
+              0
+            ],
+            [
+              0,
+              3,
+              -1,
+              1
+            ],
+            [
+              3,
+              0,
+              -1,
+              -1
+            ],
+            [
+              1,
+              -1,
+              0,
+              3
+            ]
+          ],
+          "ec_add_calls_total": 72,
+          "lll_steps": 13,
+          "plane_witness": [
+            1,
+            2
+          ],
+          "q": [
+            -3,
+            0,
+            1,
+            1
+          ],
+          "q_in_plane": true
+        },
+        "B_zero_ok": true,
+        "K_bad_pairs": 0,
+        "K_rank_flint": 323,
+        "K_rows_built": 328,
+        "K_times_seconds": {
+          "rowgen": 0.011595399992074817,
+          "rref": 0.015805299975909293,
+          "total": 0.02578999998513609
+        },
+        "P": [
+          86,
+          70
+        ],
+        "Q": [
+          97,
+          103
+        ],
+        "To_symmetric": true,
+        "derivative_bad_pairs": 0,
+        "derivative_pairs_checked": 36,
+        "eq_ok": true,
+        "etale_geometric_points": 9,
+        "etale_psi3_squarefree": true,
+        "etale_rational_points": 3,
+        "etale_x_roots_Fp2": 4,
+        "frame_y": 7,
+        "multi": 33,
+        "norm_ok": true,
+        "ok": true,
+        "p": 131,
+        "peak_rss_kib": 89308,
+        "point_table_ec_add_calls": 10,
+        "point_table_q_index": null,
+        "r": 11,
+        "rank_To": 16,
+        "ratio_cols": 4,
+        "ratio_groups": 4,
+        "rung": {
+          "A": 0,
+          "B": 2,
+          "P": [
+            86,
+            70
+          ],
+          "label": "8-bit field",
+          "p": 131,
+          "r": 11,
+          "t": 3
+        },
+        "shift_ok": [
+          true,
+          true,
+          true
+        ],
+        "simple": 32,
+        "t": 2,
+        "t_hat": 2,
+        "wall_seconds": 0.5862402999773622,
+        "zeros": 65
+      },
+      {
+        "A": 0,
+        "B": 2,
+        "B_extract": {
+          "basis": [
+            [
+              3,
+              -1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              -3,
+              1
+            ],
+            [
+              1,
+              3,
+              0,
+              -1
+            ],
+            [
+              0,
+              1,
+              1,
+              3
+            ]
+          ],
+          "ec_add_calls_total": 72,
+          "lll_steps": 10,
+          "plane_witness": [
+            7,
+            9
+          ],
+          "q": [
+            -3,
+            1,
+            -1,
+            0
+          ],
+          "q_in_plane": true
+        },
+        "B_zero_ok": true,
+        "K_bad_pairs": 0,
+        "K_rank_flint": 323,
+        "K_rows_built": 328,
+        "K_times_seconds": {
+          "rowgen": 0.023074900032952428,
+          "rref": 0.01575990003766492,
+          "total": 0.027027800038922578
+        },
+        "P": [
+          196,
+          233
+        ],
+        "Q": [
+          196,
+          233
+        ],
+        "To_symmetric": true,
+        "derivative_bad_pairs": 0,
+        "derivative_pairs_checked": 36,
+        "eq_ok": true,
+        "etale_geometric_points": 9,
+        "etale_psi3_squarefree": true,
+        "etale_rational_points": 3,
+        "etale_x_roots_Fp2": 4,
+        "frame_y": 83,
+        "multi": 33,
+        "norm_ok": true,
+        "ok": true,
+        "p": 263,
+        "peak_rss_kib": 93056,
+        "point_table_ec_add_calls": 10,
+        "point_table_q_index": null,
+        "r": 11,
+        "rank_To": 16,
+        "ratio_cols": 4,
+        "ratio_groups": 4,
+        "rung": {
+          "A": 0,
+          "B": 2,
+          "P": [
+            196,
+            233
+          ],
+          "label": "9-bit field",
+          "p": 263,
+          "r": 11,
+          "t": 4
+        },
+        "shift_ok": [
+          true,
+          true,
+          true
+        ],
+        "simple": 32,
+        "t": 1,
+        "t_hat": 1,
+        "wall_seconds": 0.8604598000529222,
+        "zeros": 65
+      },
+      {
+        "A": 0,
+        "B": 2,
+        "B_extract": {
+          "basis": [
+            [
+              -2,
+              -2,
+              -2,
+              1
+            ],
+            [
+              -2,
+              1,
+              2,
+              2
+            ],
+            [
+              -2,
+              2,
+              -1,
+              -2
+            ],
+            [
+              1,
+              2,
+              -2,
+              2
+            ]
+          ],
+          "ec_add_calls_total": 57,
+          "lll_steps": 17,
+          "plane_witness": [
+            1,
+            6
+          ],
+          "q": [
+            -2,
+            -2,
+            -2,
+            1
+          ],
+          "q_in_plane": true
+        },
+        "B_zero_ok": true,
+        "K_bad_pairs": 0,
+        "K_rank_flint": 323,
+        "K_rows_built": 328,
+        "K_times_seconds": {
+          "rowgen": 0.12458999996306375,
+          "rref": 0.015708499995525926,
+          "total": 0.029887599986977875
+        },
+        "P": [
+          305,
+          20
+        ],
+        "Q": [
+          223,
+          503
+        ],
+        "To_symmetric": true,
+        "derivative_bad_pairs": 0,
+        "derivative_pairs_checked": 49,
+        "eq_ok": true,
+        "etale_geometric_points": 9,
+        "etale_psi3_squarefree": true,
+        "etale_rational_points": 1,
+        "etale_x_roots_Fp2": 4,
+        "frame_y": 472,
+        "multi": 33,
+        "norm_ok": true,
+        "ok": true,
+        "p": 523,
+        "peak_rss_kib": 103456,
+        "point_table_ec_add_calls": 12,
+        "point_table_q_index": null,
+        "r": 13,
+        "rank_To": 16,
+        "ratio_cols": 4,
+        "ratio_groups": 4,
+        "rung": {
+          "A": 0,
+          "B": 2,
+          "P": [
+            305,
+            20
+          ],
+          "label": "10-bit field",
+          "p": 523,
+          "r": 13,
+          "t": 5
+        },
+        "shift_ok": [
+          true,
+          true,
+          true
+        ],
+        "simple": 32,
+        "t": 10,
+        "t_hat": 10,
+        "wall_seconds": 0.583326899970416,
+        "zeros": 65
+      },
+      {
+        "A": 0,
+        "B": 2,
+        "B_extract": {
+          "basis": [
+            [
+              2,
+              2,
+              2,
+              1
+            ],
+            [
+              1,
+              -2,
+              2,
+              -2
+            ],
+            [
+              2,
+              -2,
+              -1,
+              2
+            ],
+            [
+              -2,
+              -1,
+              2,
+              2
+            ]
+          ],
+          "ec_add_calls_total": 57,
+          "lll_steps": 17,
+          "plane_witness": [
+            1,
+            3
+          ],
+          "q": [
+            -2,
+            -2,
+            -2,
+            -1
+          ],
+          "q_in_plane": true
+        },
+        "B_zero_ok": true,
+        "K_bad_pairs": 0,
+        "K_rank_flint": 323,
+        "K_rows_built": 328,
+        "K_times_seconds": {
+          "rowgen": 0.5167788999970071,
+          "rref": 0.01665930001763627,
+          "total": 0.026392499974463135
+        },
+        "P": [
+          986,
+          657
+        ],
+        "Q": [
+          155,
+          882
+        ],
+        "To_symmetric": true,
+        "derivative_bad_pairs": 0,
+        "derivative_pairs_checked": 49,
+        "eq_ok": true,
+        "etale_geometric_points": 9,
+        "etale_psi3_squarefree": true,
+        "etale_rational_points": 1,
+        "etale_x_roots_Fp2": 4,
+        "frame_y": 887,
+        "multi": 33,
+        "norm_ok": true,
+        "ok": true,
+        "p": 1051,
+        "peak_rss_kib": 154872,
+        "point_table_ec_add_calls": 12,
+        "point_table_q_index": null,
+        "r": 13,
+        "rank_To": 16,
+        "ratio_cols": 4,
+        "ratio_groups": 4,
+        "rung": {
+          "A": 0,
+          "B": 2,
+          "P": [
+            986,
+            657
+          ],
+          "label": "11-bit field",
+          "p": 1051,
+          "r": 13,
+          "t": 6
+        },
+        "shift_ok": [
+          true,
+          true,
+          true
+        ],
+        "simple": 32,
+        "t": 7,
+        "t_hat": 7,
+        "wall_seconds": 0.9732167000183836,
+        "zeros": 65
+      },
+      {
+        "A": 0,
+        "B": 2,
+        "B_extract": {
+          "basis": [
+            [
+              5,
+              -11,
+              11,
+              4
+            ],
+            [
+              -4,
+              11,
+              11,
+              5
+            ],
+            [
+              11,
+              5,
+              4,
+              -11
+            ],
+            [
+              -11,
+              -4,
+              5,
+              -11
+            ]
+          ],
+          "ec_add_calls_total": 428,
+          "lll_steps": 21,
+          "plane_witness": [
+            250,
+            42
+          ],
+          "q": [
+            -11,
+            -5,
+            -4,
+            11
+          ],
+          "q_in_plane": true
+        },
+        "B_zero_ok": true,
+        "K_bad_pairs": 0,
+        "K_rank_flint": 323,
+        "K_rows_built": 328,
+        "K_times_seconds": {
+          "rowgen": 0.016206700005568564,
+          "rref": 0.02043279999634251,
+          "total": 0.0319761999999173
+        },
+        "P": [
+          6535,
+          7353
+        ],
+        "Q": [
+          8649,
+          4911
+        ],
+        "To_symmetric": true,
+        "derivative_bad_pairs": 0,
+        "derivative_pairs_checked": 20164,
+        "eq_ok": true,
+        "etale_geometric_points": 9,
+        "etale_psi3_squarefree": true,
+        "etale_rational_points": 9,
+        "etale_x_roots_Fp2": 4,
+        "frame_y": 8348,
+        "multi": 33,
+        "norm_ok": true,
+        "ok": true,
+        "p": 10039,
+        "peak_rss_kib": 137896,
+        "point_table_ec_add_calls": 282,
+        "point_table_q_index": null,
+        "r": 283,
+        "rank_To": 16,
+        "ratio_cols": 4,
+        "ratio_groups": 4,
+        "rung": {
+          "A": 0,
+          "B": 2,
+          "P": [
+            6535,
+            7353
+          ],
+          "label": "14-bit field / 9-bit order",
+          "p": 10039,
+          "r": 283,
+          "t": 123
+        },
+        "shift_ok": [
+          true,
+          true,
+          true
+        ],
+        "simple": 32,
+        "t": 7,
+        "t_hat": 7,
+        "wall_seconds": 2.9630002999911085,
+        "zeros": 65
+      },
+      {
+        "A": 0,
+        "B": 2,
+        "B_extract": {
+          "basis": [
+            [
+              3,
+              -2,
+              -3,
+              1
+            ],
+            [
+              2,
+              3,
+              1,
+              3
+            ],
+            [
+              -1,
+              -3,
+              2,
+              3
+            ],
+            [
+              3,
+              -1,
+              3,
+              -2
+            ]
+          ],
+          "ec_add_calls_total": 93,
+          "lll_steps": 19,
+          "plane_witness": [
+            7,
+            19
+          ],
+          "q": [
+            -3,
+            1,
+            -3,
+            2
+          ],
+          "q_in_plane": true
+        },
+        "B_zero_ok": true,
+        "K_bad_pairs": 0,
+        "K_rank_flint": 323,
+        "K_rows_built": 328,
+        "K_times_seconds": {
+          "rowgen": 0.010647699993569404,
+          "rref": 0.02012770000146702,
+          "total": 0.03141880000475794
+        },
+        "P": [
+          110,
+          2017
+        ],
+        "Q": [
+          321,
+          1261
+        ],
+        "To_symmetric": true,
+        "derivative_bad_pairs": 0,
+        "derivative_pairs_checked": 144,
+        "eq_ok": true,
+        "etale_geometric_points": 9,
+        "etale_psi3_squarefree": true,
+        "etale_rational_points": 3,
+        "etale_x_roots_Fp2": 4,
+        "frame_y": 246,
+        "multi": 33,
+        "norm_ok": true,
+        "ok": true,
+        "p": 2069,
+        "peak_rss_kib": 88616,
+        "point_table_ec_add_calls": 22,
+        "point_table_q_index": null,
+        "r": 23,
+        "rank_To": 16,
+        "ratio_cols": 4,
+        "ratio_groups": 4,
+        "rung": {
+          "A": 0,
+          "B": 2,
+          "P": [
+            110,
+            2017
+          ],
+          "label": "12-bit field",
+          "p": 2069,
+          "r": 23,
+          "t": 7
+        },
+        "shift_ok": [
+          true,
+          true,
+          true
+        ],
+        "simple": 32,
+        "t": 9,
+        "t_hat": 9,
+        "wall_seconds": 28.47002569999313,
+        "zeros": 65
+      },
+      {
+        "A": 0,
+        "B": 2,
+        "B_extract": {
+          "basis": [
+            [
+              -2,
+              -5,
+              -2,
+              2
+            ],
+            [
+              2,
+              2,
+              -5,
+              2
+            ],
+            [
+              5,
+              -2,
+              2,
+              2
+            ],
+            [
+              -2,
+              2,
+              2,
+              5
+            ]
+          ],
+          "ec_add_calls_total": 87,
+          "lll_steps": 16,
+          "plane_witness": [
+            20,
+            14
+          ],
+          "q": [
+            -5,
+            2,
+            -2,
+            -2
+          ],
+          "q_in_plane": true
+        },
+        "B_zero_ok": true,
+        "K_bad_pairs": 0,
+        "K_rank_flint": 323,
+        "K_rows_built": 328,
+        "K_times_seconds": {
+          "rowgen": 0.009830299997702241,
+          "rref": 0.01773469999898225,
+          "total": 0.027506700018420815
+        },
+        "P": [
+          3364,
+          1263
+        ],
+        "Q": [
+          2154,
+          1580
+        ],
+        "To_symmetric": true,
+        "derivative_bad_pairs": 0,
+        "derivative_pairs_checked": 361,
+        "eq_ok": true,
+        "etale_geometric_points": 9,
+        "etale_psi3_squarefree": true,
+        "etale_rational_points": 1,
+        "etale_x_roots_Fp2": 4,
+        "frame_y": 978,
+        "multi": 33,
+        "norm_ok": true,
+        "ok": true,
+        "p": 4099,
+        "peak_rss_kib": 89188,
+        "point_table_ec_add_calls": 36,
+        "point_table_q_index": null,
+        "r": 37,
+        "rank_To": 16,
+        "ratio_cols": 4,
+        "ratio_groups": 4,
+        "rung": {
+          "A": 0,
+          "B": 2,
+          "P": [
+            3364,
+            1263
+          ],
+          "label": "13-bit field",
+          "p": 4099,
+          "r": 37,
+          "t": 13
+        },
+        "shift_ok": [
+          true,
+          true,
+          true
+        ],
+        "simple": 32,
+        "t": 19,
+        "t_hat": 19,
+        "wall_seconds": 0.5485174999921583,
+        "zeros": 65
+      },
+      {
+        "A": 0,
+        "B": 2,
+        "B_extract": {
+          "basis": [
+            [
+              2,
+              2,
+              2,
+              1
+            ],
+            [
+              1,
+              -2,
+              2,
+              -2
+            ],
+            [
+              2,
+              -2,
+              -1,
+              2
+            ],
+            [
+              -2,
+              -1,
+              2,
+              2
+            ]
+          ],
+          "ec_add_calls_total": 57,
+          "lll_steps": 17,
+          "plane_witness": [
+            1,
+            3
+          ],
+          "q": [
+            -2,
+            -2,
+            -2,
+            -1
+          ],
+          "q_in_plane": true
+        },
+        "B_zero_ok": true,
+        "K_bad_pairs": 0,
+        "K_rank_flint": 323,
+        "K_rows_built": 328,
+        "K_times_seconds": {
+          "rowgen": 0.022529700014274567,
+          "rref": 0.015340799989644438,
+          "total": 0.02840249997097999
+        },
+        "P": [
+          5208,
+          2064
+        ],
+        "Q": [
+          2488,
+          2266
+        ],
+        "To_symmetric": true,
+        "derivative_bad_pairs": 0,
+        "derivative_pairs_checked": 49,
+        "eq_ok": true,
+        "etale_geometric_points": 9,
+        "etale_psi3_squarefree": true,
+        "etale_rational_points": 1,
+        "etale_x_roots_Fp2": 4,
+        "frame_y": 2833,
+        "multi": 33,
+        "norm_ok": true,
+        "ok": true,
+        "p": 8221,
+        "peak_rss_kib": 89632,
+        "point_table_ec_add_calls": 12,
+        "point_table_q_index": null,
+        "r": 13,
+        "rank_To": 16,
+        "ratio_cols": 4,
+        "ratio_groups": 4,
+        "rung": {
+          "A": 0,
+          "B": 2,
+          "P": [
+            5208,
+            2064
+          ],
+          "label": "14-bit field",
+          "p": 8221,
+          "r": 13,
+          "t": 5
+        },
+        "shift_ok": [
+          true,
+          true,
+          true
+        ],
+        "simple": 32,
+        "t": 7,
+        "t_hat": 7,
+        "wall_seconds": 0.4944052000064403,
+        "zeros": 65
+      },
+      {
+        "A": 0,
+        "B": 2,
+        "B_extract": {
+          "basis": [
+            [
+              2,
+              2,
+              -2,
+              1
+            ],
+            [
+              -2,
+              1,
+              -2,
+              -2
+            ],
+            [
+              2,
+              -2,
+              -1,
+              -2
+            ],
+            [
+              1,
+              2,
+              2,
+              -2
+            ]
+          ],
+          "ec_add_calls_total": 57,
+          "lll_steps": 17,
+          "plane_witness": [
+            8,
+            3
+          ],
+          "q": [
+            -2,
+            -2,
+            2,
+            -1
+          ],
+          "q_in_plane": true
+        },
+        "B_zero_ok": true,
+        "K_bad_pairs": 0,
+        "K_rank_flint": 323,
+        "K_rows_built": 328,
+        "K_times_seconds": {
+          "rowgen": 0.023226800025440753,
+          "rref": 0.017676000017672777,
+          "total": 0.027795400004833937
+        },
+        "P": [
+          4784,
+          14192
+        ],
+        "Q": [
+          1934,
+          14192
+        ],
+        "To_symmetric": true,
+        "derivative_bad_pairs": 0,
+        "derivative_pairs_checked": 49,
+        "eq_ok": true,
+        "etale_geometric_points": 9,
+        "etale_psi3_squarefree": true,
+        "etale_rational_points": 9,
+        "etale_x_roots_Fp2": 4,
+        "frame_y": 10351,
+        "multi": 33,
+        "norm_ok": true,
+        "ok": true,
+        "p": 16519,
+        "peak_rss_kib": 90532,
+        "point_table_ec_add_calls": 12,
+        "point_table_q_index": null,
+        "r": 13,
+        "rank_To": 16,
+        "ratio_cols": 4,
+        "ratio_groups": 4,
+        "rung": {
+          "A": 0,
+          "B": 2,
+          "P": [
+            4784,
+            14192
+          ],
+          "label": "15-bit field",
+          "p": 16519,
+          "r": 13,
+          "t": 5
+        },
+        "shift_ok": [
+          true,
+          true,
+          true
+        ],
+        "simple": 32,
+        "t": 9,
+        "t_hat": 9,
+        "wall_seconds": 0.4814909999840893,
+        "zeros": 65
+      },
+      {
+        "A": 0,
+        "B": 2,
+        "B_extract": {
+          "basis": [
+            [
+              -2,
+              3,
+              3,
+              -3
+            ],
+            [
+              -3,
+              3,
+              -2,
+              3
+            ],
+            [
+              -3,
+              -2,
+              -3,
+              -3
+            ],
+            [
+              3,
+              3,
+              -3,
+              -2
+            ]
+          ],
+          "ec_add_calls_total": 104,
+          "lll_steps": 15,
+          "plane_witness": [
+            4,
+            28
+          ],
+          "q": [
+            -3,
+            -3,
+            3,
+            2
+          ],
+          "q_in_plane": true
+        },
+        "B_zero_ok": true,
+        "K_bad_pairs": 0,
+        "K_rank_flint": 323,
+        "K_rows_built": 328,
+        "K_times_seconds": {
+          "rowgen": 0.07091619999846444,
+          "rref": 0.016738500038627535,
+          "total": 0.027554400032386184
+        },
+        "P": [
+          32389,
+          11787
+        ],
+        "Q": [
+          12327,
+          18051
+        ],
+        "To_symmetric": true,
+        "derivative_bad_pairs": 0,
+        "derivative_pairs_checked": 256,
+        "eq_ok": true,
+        "etale_geometric_points": 9,
+        "etale_psi3_squarefree": true,
+        "etale_rational_points": 1,
+        "etale_x_roots_Fp2": 4,
+        "frame_y": 31551,
+        "multi": 33,
+        "norm_ok": true,
+        "ok": true,
+        "p": 32797,
+        "peak_rss_kib": 91472,
+        "point_table_ec_add_calls": 30,
+        "point_table_q_index": null,
+        "r": 31,
+        "rank_To": 16,
+        "ratio_cols": 4,
+        "ratio_groups": 4,
+        "rung": {
+          "A": 0,
+          "B": 2,
+          "P": [
+            32389,
+            11787
+          ],
+          "label": "16-bit field",
+          "p": 32797,
+          "r": 31,
+          "t": 7
+        },
+        "shift_ok": [
+          true,
+          true,
+          true
+        ],
+        "simple": 32,
+        "t": 24,
+        "t_hat": 24,
+        "wall_seconds": 0.5965300999814644,
+        "zeros": 65
+      },
+      {
+        "A": 0,
+        "B": 2,
+        "B_extract": {
+          "basis": [
+            [
+              -2,
+              -4,
+              -4,
+              1
+            ],
+            [
+              1,
+              4,
+              -4,
+              2
+            ],
+            [
+              -4,
+              2,
+              -1,
+              -4
+            ],
+            [
+              -4,
+              1,
+              2,
+              4
+            ]
+          ],
+          "ec_add_calls_total": 87,
+          "lll_steps": 15,
+          "plane_witness": [
+            8,
+            14
+          ],
+          "q": [
+            -4,
+            1,
+            2,
+            4
+          ],
+          "q_in_plane": true
+        },
+        "B_zero_ok": true,
+        "K_bad_pairs": 0,
+        "K_rank_flint": 323,
+        "K_rows_built": 328,
+        "K_times_seconds": {
+          "rowgen": 0.09182500001043081,
+          "rref": 0.016320499998982996,
+          "total": 0.02798459999030456
+        },
+        "P": [
+          23727,
+          19571
+        ],
+        "Q": [
+          41242,
+          54678
+        ],
+        "To_symmetric": true,
+        "derivative_bad_pairs": 0,
+        "derivative_pairs_checked": 361,
+        "eq_ok": true,
+        "etale_geometric_points": 9,
+        "etale_psi3_squarefree": true,
+        "etale_rational_points": 9,
+        "etale_x_roots_Fp2": 4,
+        "frame_y": 46528,
+        "multi": 33,
+        "norm_ok": true,
+        "ok": true,
+        "p": 65551,
+        "peak_rss_kib": 93152,
+        "point_table_ec_add_calls": 36,
+        "point_table_q_index": null,
+        "r": 37,
+        "rank_To": 16,
+        "ratio_cols": 4,
+        "ratio_groups": 4,
+        "rung": {
+          "A": 0,
+          "B": 2,
+          "P": [
+            23727,
+            19571
+          ],
+          "label": "17-bit field",
+          "p": 65551,
+          "r": 37,
+          "t": 13
+        },
+        "shift_ok": [
+          true,
+          true,
+          true
+        ],
+        "simple": 32,
+        "t": 20,
+        "t_hat": 20,
+        "wall_seconds": 0.7276086999918334,
+        "zeros": 65
+      }
+    ],
+    "seed": 204247755967151144516214654762635407215,
+    "wall_seconds": 38.851394500001334
+  },
+  "limits": [
+    "finite canonical p=19/r=13 + finite 60s ladder r<=283 (9 bits); no 256-bit/asymptotic/100x claim",
+    "public O(r) P table retained; 3 label sums and K coherence remain Theta(r^2)",
+    "per-run wall/RSS vary"
+  ],
+  "operation_model": "fresh git archive 87f1183 into clean /tmp; exact canonical suite, scalable-B account, and 60s isolated child ladder; same pinned Python 3.14.10 + flint0.9.0/numpy2.5.5/sympy1.14.0; single-thread env",
+  "pass_fail": {
+    "account_f2_40884_ratio_10_766": true,
+    "canonical_21_keys_and_DD_K": true,
+    "ladder_14_of_14_and_max_r283": true,
+    "no_q_index_path": true,
+    "parent_t_hat_eq_Q_all_ladder_rows": true
+  },
+  "replay_output_sha256": {
+    "account_stdout": "7f516c4bc05a27e0924b214761cdf1dd30ecd09e1e94c712a6fa9ffe63f8d0c3",
+    "canonical_stdout": "7023c32effc71769be1a26dfe9fb13ac8d29a45586966a27ec3982b155601825",
+    "ladder_stdout": "71afc2c82f142958fbcdf924c4b9becc6dbab711cd9331a5e8096bbb0802aaca"
+  },
+  "replay_path": "/tmp/brine-bfull-replay-1797717797",
+  "source_sha256": {
+    "prototypes/deep_compress_probe.py": "330e370d610f3cdf119fb55ded3b44364de51a25dd943652e17e9d467977dca6",
+    "scripts/s3_b_full_route.py": "1de6f30c5392bef823007b6a46b3316a75ffb128c701604442427b9d7134107d",
+    "scripts/s3_b_full_route_account.py": "b269ab9111abc8aca5ee0957c7a294d15b60d8463a00b66915d2e76b9b603f6e",
+    "scripts/s3_scalable_b.py": "e7b859b3f1e1fc3a935ef0689a6fa251b2a6d625c0a881d297783652749912ad"
+  },
+  "status": "Verified with non-blocking receipt discrepancies noted (see discrepancies); no 100x/asymptotic/256-bit claim",
+  "target_commit": "87f1183",
+  "target_commit_full": "87f11837c722defd0943dc4698f38149e5f50bb6",
+  "target_report_sha256": {
+    "reports/s3_b_full_route.json": "41f560c2790013af280f3fc0f37df73a4a9ccb1fb473e87f9e7149c5c7e6b9ac",
+    "reports/s3_b_full_route_account.json": "347107ae9f8ea8a8236b01880dbd7966f0ab3744447cb907f47db4c837d4d7f2",
+    "reports/s3_b_full_route_canonical.json": "77fc89d389a5935a8dd94d6c3ff9785e1b60cec22a02cdf71438d30c66322592"
+  }
+}
