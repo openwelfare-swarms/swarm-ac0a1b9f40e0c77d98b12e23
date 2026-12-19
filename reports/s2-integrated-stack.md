@@ -30,13 +30,13 @@ separate/unmeasured for bit operations.
 
 | Stage / route | F2 mul | F2 add | F2 sub | F2 inv | F2 scale | wall (s) |
 |---|---:|---:|---:|---:|---:|---:|
-| baseline `93d31dd` | 312,981 | 82,126 | 12,392 | 1,565 | 31,103 | 0.514 |
-| integrated stack | 102,249 | 44,885 | 5,377 | 164 | 32,757 | 0.342 |
+| baseline `93d31dd` | 312,981 | 82,126 | 12,392 | 1,565 | 31,103 | 0.719 |
+| integrated stack | 102,249 | 44,885 | 5,377 | 164 | 32,757 | 0.416 |
 | ratio | **3.061x** | **1.830x** | 2.305x | 9.543x | 0.949x | **1.729x** |
 
 The integrated stack therefore has **3.061x fewer F2 multiplications** and
 **1.830x fewer F2 additions** than the canonical 93d31dd baseline. Wall ratio
-is 1.50x on this host. Scale calls increase slightly (32,757 vs 31,103); no
+is 1.729x on the recorded JSON run (machine-dependent). Scale calls increase slightly (32,757 vs 31,103); no
 claim is made that all primitive classes improve uniformly.
 
 ## Accepted K-stage row (separate scope)
