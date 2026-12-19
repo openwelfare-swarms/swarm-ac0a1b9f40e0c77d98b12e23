@@ -1,0 +1,198 @@
+{
+  "fcost_fvol": {
+    "Fcost_assumptions": [
+      "m fixed/bounded by 1+d(l+1) in outer application",
+      "fixed number of square-zero parameters c",
+      "fixed polynomial evaluation cost in I+m",
+      "common residue weights and input bounds R_j computable in stated cost",
+      "ordinary dense arithmetic; constants C and volume factors not explicit"
+    ],
+    "Fcost_form": "2^{O(m)} (1+H+V+I)^{O_a(1)} bit operations",
+    "Fcost_missing": "no explicit O_a(1) exponent, constants C/H/V/I, or per-bit operation model",
+    "Fvol": {
+      "Fnorm": "w_i=(M0'/M_i)^2, H=4*m*d*(M0')^2",
+      "formula": "V <= (m*d+1)^{O(l+1)} (B+1)^{O(1)}",
+      "half_lattice": "|2 z_i| <= sqrt(5*m*d)*M_i",
+      "missing": [
+        "explicit constants in O(l+1) and O(1)",
+        "explicit R_j and b bounds",
+        "explicit C^b V substitution across all steps"
+      ]
+    },
+    "a81": {
+      "a": 81,
+      "b_2D_formula": "binom(2D+80,80) = O(D^80)",
+      "b_D_formula": "binom(D+80,80) = O(D^80)",
+      "dense_linear_unknowns_formula": "binom(2D+80,80)^2 = O(D^160)",
+      "greedy_laurent_formula": "b_D * b_2D^2 = O(D^240)",
+      "small_level_table": [
+        {
+          "D": 1,
+          "b_2D": "3321",
+          "b_D": "81",
+          "dense_unknowns": "11029041",
+          "dense_unknowns_bits": 24,
+          "greedy_pivot_products": "893352321",
+          "greedy_pivot_products_bits": 30
+        },
+        {
+          "D": 2,
+          "b_2D": "1929501",
+          "b_D": "3321",
+          "dense_unknowns": "3722974109001",
+          "dense_unknowns_bits": 42,
+          "greedy_pivot_products": "12363997015992321",
+          "greedy_pivot_products_bits": 54
+        },
+        {
+          "D": 4,
+          "b_2D": "64276915527",
+          "b_D": "1929501",
+          "dense_unknowns": "4131521869665093687729",
+          "dense_unknowns_bits": 72,
+          "greedy_pivot_products": "7971775579040667935566793229",
+          "greedy_pivot_products_bits": 93
+        },
+        {
+          "D": 8,
+          "b_2D": "662252084388541314",
+          "b_D": "64276915527",
+          "dense_unknowns": "438577823276967645984161104684846596",
+          "dense_unknowns_bits": 119,
+          "greedy_pivot_products": "28190429698789183705635964105786888608045496092",
+          "greedy_pivot_products_bits": 155
+        },
+        {
+          "D": 16,
+          "b_2D": "10484776488844408407191115273",
+          "b_D": "662252084388541314",
+          "dense_unknowns": "109930538021024480972686896631831238783491125269573864529",
+          "dense_unknowns_bits": 187,
+          "greedy_pivot_products": "72801727942377254030596055837218583548582506248465756895842761980155651106",
+          "greedy_pivot_products_bits": 246
+        },
+        {
+          "D": 32,
+          "b_2D": "611183126073716185075980829608639654603630",
+          "b_D": "10484776488844408407191115273",
+          "dense_unknowns": "373544813597240052868499097854719740205954751916971713911657176774566025052409176900",
+          "dense_unknowns_bits": 278,
+          "greedy_pivot_products": "3916533879134109589071663828704032520391801311936460535650246076008891033680951660269060097112726217450948793700",
+          "greedy_pivot_products_bits": 371
+        }
+      ],
+      "tensor_map_size_formula": "b_2D^2 * b_D^2 = O(D^320)"
+    },
+    "status": "Supported, not verified"
+  },
+  "input_sha256": {
+    "formal-results.txt": "0eb51e23e50c25f1a9d8641404046b1a5d8fea81b66a65f31c64e49bb3d6eecc",
+    "formal.tex": "ef3a31eb9df20a422c3653692ce64539f1518e712873fd3b0e975bb050ab3728"
+  },
+  "missing_tools_hypotheses": {
+    "external_blocker": "Zywina URL HTTP 404; Deligne-Rapoport VII Cor. 3.12 unformalized",
+    "installed": [
+      "Python 3.14.10",
+      "python-flint 0.9.0",
+      "SymPy 1.14.0",
+      "Z3 5.5.0",
+      "SageMath 10.10 CLI",
+      "Lean 4.37.0 CLI"
+    ],
+    "missing": [
+      "Mathlib4",
+      "nanoda_lib",
+      "lean4export",
+      "lean4checker"
+    ]
+  },
+  "peak_rss_kib": 68292,
+  "section3": {
+    "b_index_checks": [
+      {
+        "b": 2,
+        "index": 24,
+        "rhs": "24",
+        "six_b3": 48
+      },
+      {
+        "b": 3,
+        "index": 144,
+        "rhs": "144",
+        "six_b3": 162
+      },
+      {
+        "b": 4,
+        "index": 192,
+        "rhs": "192",
+        "six_b3": 384
+      },
+      {
+        "b": 5,
+        "index": 720,
+        "rhs": "720",
+        "six_b3": 750
+      },
+      {
+        "b": 6,
+        "index": 576,
+        "rhs": "576",
+        "six_b3": 1296
+      },
+      {
+        "b": 7,
+        "index": 2016,
+        "rhs": "2016",
+        "six_b3": 2058
+      },
+      {
+        "b": 8,
+        "index": 1536,
+        "rhs": "1536",
+        "six_b3": 3072
+      },
+      {
+        "b": 9,
+        "index": 3888,
+        "rhs": "3888",
+        "six_b3": 4374
+      },
+      {
+        "b": 10,
+        "index": 2880,
+        "rhs": "2880",
+        "six_b3": 6000
+      }
+    ],
+    "checks": "b=2..100: Gamma0(4b^2) cap Gamma1(b) exact index <= 4b^2 prod(1+1/p) phi(b) <= 6 b^3",
+    "cutoff_checks": "b=2..30, d in {2,4,6,8}: H_b+1 > h*I0/12",
+    "draft_claim": "theta column on Gamma1(N0); u=12*N0*|D|; I0<=N0^2; H_b=floor(d*N0^2/24)",
+    "exact_derived": {
+      "N0": "4 b^2",
+      "cutoff": "H_b = floor((2/3) d b^4)",
+      "discriminant_group_size": "|D|=(2b^2)^d",
+      "index_bound": "I0 <= N0^2 = 16 b^4 (bottom row mod N0)",
+      "u": "12*N0*|D| = 48 b^2 (2 b^2)^d",
+      "valuation_implication": "H_b+1 > h I0/12 <= H_b for I0<=N0^2 and H_b=floor((2/3)d b^4)",
+      "weight": "h*u = 6*d*N0*|D|"
+    },
+    "proved_locally": [
+      "index formula for Gamma0(4b^2) cap Gamma1(b)",
+      "cutoff/index arithmetic"
+    ],
+    "status": "Supported, not verified",
+    "unproved": [
+      "transformation-law determinant exponent u in the draft",
+      "Deligne-Rapoport VII Cor. 3.12 valuation invariance (external theorem)",
+      "level-one basis/order-at-infinity contradiction mechanics",
+      "Zywina Proposition 4.4 URL currently HTTP 404"
+    ]
+  },
+  "seed": 20261218,
+  "tool_versions": {
+    "platform": "Linux-7.3.6-arch1-2-x86_64-with-glibc2.44",
+    "python": "3.14.10",
+    "sympy": "1.14.0"
+  },
+  "wall_seconds": 0.43
+}
