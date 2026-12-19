@@ -1,0 +1,274 @@
+{
+  "baseline_93d31dd": {
+    "f2_counts": {
+      "add": 82126,
+      "inv": 1565,
+      "mul": 312981,
+      "scale": 31103,
+      "sub": 12392
+    },
+    "f2_total": 440167,
+    "point_table_stage": {
+      "ec_add_calls": 112,
+      "ec_mul_fp_calls": 28,
+      "vmod": [
+        7,
+        3,
+        4,
+        11
+      ],
+      "wmod": [
+        10,
+        7,
+        11,
+        9
+      ]
+    },
+    "result": {
+      "B_zero_ok": true,
+      "K_bad_pairs": 0,
+      "To_symmetric": true,
+      "derivative_bad_pairs": 0,
+      "derivative_pairs_checked": 49,
+      "eq_ok": true,
+      "etale_geometric_points": 9,
+      "etale_psi3_squarefree": true,
+      "etale_rational_points": 1,
+      "etale_x_roots_Fp2": 4,
+      "frame_y": 15,
+      "multi": 33,
+      "norm_ok": true,
+      "ok": true,
+      "rank_To": 16,
+      "ratio_cols": 4,
+      "ratio_groups": 4,
+      "shift_ok": [
+        true,
+        true,
+        true
+      ],
+      "simple": 32,
+      "t_hat": 7,
+      "zeros": 65
+    },
+    "stage_seconds": {
+      "E3_brute": 0.003476600017165765,
+      "K_solve": 0.2616849000041839,
+      "frames": 7.589999586343765e-05,
+      "residual_inclusive": 0.11629569999058731
+    },
+    "tables": {
+      "K_rows_before_rref": {
+        "cols": 324,
+        "elements_fp": 438048,
+        "rows": 1352,
+        "word_bytes_lower_bound": 3504384
+      },
+      "frames_rx3_value_deriv": {
+        "elements_fp": 78,
+        "word_bytes_lower_bound": 624
+      }
+    },
+    "wall_seconds": 0.4930260000110138
+  },
+  "candidate_archive": "/home/majorplayer/Projects/owf-curve-research-worktrees/wren-keel",
+  "candidate_file_sha256": {
+    "integrated_stack.py": "ac85e94aa9758e6a071a9b87dd5d9710c58250d7930a13074486d12a916b368e",
+    "unified_route.py": "e644ae7aaedc23ea4dc3b99a39b9902a948c7a0c80abc9f85625829d325f2d2f"
+  },
+  "final_unified": {
+    "K_rows_built": 328,
+    "all_21_equal": true,
+    "exact_21_keys_equal": {
+      "B_zero_ok": true,
+      "K_bad_pairs": true,
+      "To_symmetric": true,
+      "derivative_bad_pairs": true,
+      "derivative_pairs_checked": true,
+      "eq_ok": true,
+      "etale_geometric_points": true,
+      "etale_psi3_squarefree": true,
+      "etale_rational_points": true,
+      "etale_x_roots_Fp2": true,
+      "frame_y": true,
+      "multi": true,
+      "norm_ok": true,
+      "ok": true,
+      "rank_To": true,
+      "ratio_cols": true,
+      "ratio_groups": true,
+      "shift_ok": true,
+      "simple": true,
+      "t_hat": true,
+      "zeros": true
+    },
+    "f2_counts": {
+      "add": 44885,
+      "inv": 164,
+      "mul": 102249,
+      "scale": 32757,
+      "sub": 5377
+    },
+    "f2_total": 185432,
+    "point_table_stage": {
+      "ec_add_calls": 7,
+      "q_index": 7
+    },
+    "result": {
+      "B_zero_ok": true,
+      "K_bad_pairs": 0,
+      "To_symmetric": true,
+      "derivative_bad_pairs": 0,
+      "derivative_pairs_checked": 49,
+      "eq_ok": true,
+      "etale_geometric_points": 9,
+      "etale_psi3_squarefree": true,
+      "etale_rational_points": 1,
+      "etale_x_roots_Fp2": 4,
+      "frame_y": 15,
+      "multi": 33,
+      "norm_ok": true,
+      "ok": true,
+      "rank_To": 16,
+      "ratio_cols": 4,
+      "ratio_groups": 4,
+      "shift_ok": [
+        true,
+        true,
+        true
+      ],
+      "simple": 32,
+      "t_hat": 7,
+      "zeros": 65
+    },
+    "stage_seconds": {
+      "E3_algebraic": 6.849996862001717e-05,
+      "K_checks": 0.007262299972353503,
+      "K_solve_5839356": 0.016461600025650114,
+      "frames": 0.00013530001160688698,
+      "residual_inclusive": 0.04881910001859069
+    },
+    "stage_wall_seconds_total": 0.07274679999682121,
+    "t_hat_P_eq_Q": true,
+    "tables": {
+      "D_81": {
+        "elements_f2": 81,
+        "elements_fp": 162,
+        "word_bytes_lower_bound": 1296
+      },
+      "E3_points": {
+        "Fp2_x_roots": 4,
+        "geometric_points_including_origin": 9
+      },
+      "K_9x6x6": {
+        "elements_fp": 324,
+        "nnz": 48,
+        "word_bytes_lower_bound": 2592
+      },
+      "K_rows_before_rref": {
+        "cols": 324,
+        "elements_fp": 106272,
+        "rows": 328,
+        "word_bytes_lower_bound": 850176
+      },
+      "T_o_81x81": {
+        "elements_fp2": 6561,
+        "nnz": 256,
+        "word_bytes_lower_bound": 104976
+      },
+      "dD_324": {
+        "elements_f2": 324,
+        "elements_fp": 648,
+        "word_bytes_lower_bound": 5184
+      },
+      "frames_rx3_value_deriv": {
+        "elements_fp": 78,
+        "word_bytes_lower_bound": 624
+      }
+    },
+    "wall_seconds": 0.12246019998565316
+  },
+  "gate": "s2-homogeneous-total",
+  "homogeneous_unit": "one wall-second in the same pinned single-thread process, inclusive of Python/NumPy/FLINT internals; primitive counts and word/bit tables are reported alongside as exact/declared components",
+  "instance": {
+    "A": 0,
+    "B": 2,
+    "P": [
+      4,
+      3
+    ],
+    "Q": [
+      8,
+      1
+    ],
+    "p": 19,
+    "r": 13,
+    "t": 7
+  },
+  "machine_bit_table": {
+    "assumption": "bit widths describe exact p=19 representation; Python/FLINT internal bit-operation counts and dispatch are measured only through the homogeneous wall clock, not by instruction count; no bit-cost claim is made.",
+    "declared_word_bytes": 8,
+    "f2_element_bits": 10,
+    "fp_modulus_bits": 5,
+    "modular_product_before_reduction_bits": 10,
+    "p_bit_length": 5
+  },
+  "negative_mutations": {
+    "negative_mu": {
+      "all_21_equal": true,
+      "baseline_counts": {
+        "add": 82126,
+        "inv": 1565,
+        "mul": 312981,
+        "scale": 85859,
+        "sub": 12392
+      },
+      "baseline_ok": false,
+      "final_counts": {
+        "add": 44885,
+        "inv": 164,
+        "mul": 102249,
+        "scale": 32879,
+        "sub": 5377
+      },
+      "final_ok": false
+    },
+    "negative_nonisotropic": {
+      "all_21_equal": true,
+      "baseline_counts": {
+        "add": 82030,
+        "inv": 1493,
+        "mul": 491298,
+        "scale": 31007,
+        "sub": 189053
+      },
+      "baseline_ok": false,
+      "final_counts": {
+        "add": 44789,
+        "inv": 92,
+        "mul": 280566,
+        "scale": 32661,
+        "sub": 182038
+      },
+      "final_ok": false
+    }
+  },
+  "peak_rss_kib": 52520,
+  "ratios": {
+    "K_wall_baseline_over_final": 15.896686810299853,
+    "f2_all_five_baseline_over_final": 2.3737380818844644,
+    "f2_mul_baseline_over_final": 3.060968811430919,
+    "point_table_ec_add_baseline_over_final": 16.0,
+    "stage_wall_baseline_over_final": 5.2446719309230385,
+    "wall_baseline_over_final": 4.026010083837641
+  },
+  "reproduce": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python scripts/s2_homogeneous_total.py",
+  "seed": 20261218,
+  "status": "Verified exact canonical finite instance; wall is the homogeneous denominator; no 100x/256-bit claim",
+  "unmeasured_terms": [
+    "Python/NumPy/FLINT instruction-level bit costs (included in wall denominator, not separately counted)",
+    "per-table allocator bytes beyond declared word lower bounds (peak process RSS recorded)",
+    "host clock variability; ratio is one same-process run and stage times are inclusive",
+    "no large-p/asymptotic/256-bit bridge from this p=19 instance"
+  ]
+}

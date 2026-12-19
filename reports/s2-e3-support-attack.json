@@ -1,0 +1,131 @@
+{
+  "e3": {
+    "algebraic_points": 8,
+    "algebraic_scan_complexity": "O(p) Fp x-roots and O(p) per-root one-axis sqrt, no p^2 F2 square-table scan",
+    "algebraic_unique_x": 4,
+    "brute_F2_mul_for_find_E3_points": 3509,
+    "brute_points": 8,
+    "brute_unique_x": 4,
+    "exact_point_set_equal": true,
+    "x_roots": [
+      0,
+      5,
+      16,
+      17
+    ]
+  },
+  "instance": {
+    "A": 0,
+    "B": 2,
+    "p": 19,
+    "r": 13,
+    "t": 7
+  },
+  "scope": "exact p=19/r=13 E3 and support diagnostics; no asymptotic/100x claim",
+  "seed": 20261218,
+  "support": {
+    "dense_81x81_products": 6561,
+    "o_nonzero_labels": 16,
+    "o_support": [
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        2
+      ],
+      [
+        1,
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        2,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        2,
+        2
+      ],
+      [
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        1,
+        2,
+        2
+      ],
+      [
+        2,
+        2,
+        1,
+        2
+      ],
+      [
+        2,
+        2,
+        2,
+        1
+      ]
+    ],
+    "sparse_fraction_of_dense": 0.03901844231062338,
+    "sparse_support_pairs": 256
+  },
+  "wall_seconds": 0.009050200023921207
+}

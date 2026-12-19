@@ -1,0 +1,172 @@
+{
+  "add_ratio": 1.0071249003617635,
+  "baseline": {
+    "counts": {
+      "add": 82126,
+      "inv": 1565,
+      "mul": 312981,
+      "scale": 31103,
+      "sub": 12392
+    },
+    "result": {
+      "B_zero_ok": true,
+      "K_bad_pairs": 0,
+      "To_symmetric": true,
+      "derivative_bad_pairs": 0,
+      "derivative_pairs_checked": 49,
+      "eq_ok": true,
+      "etale_geometric_points": 9,
+      "etale_psi3_squarefree": true,
+      "etale_rational_points": 1,
+      "etale_x_roots_Fp2": 4,
+      "frame_y": 15,
+      "multi": 33,
+      "norm_ok": true,
+      "ok": true,
+      "rank_To": 16,
+      "ratio_cols": 4,
+      "ratio_groups": 4,
+      "shift_ok": [
+        true,
+        true,
+        true
+      ],
+      "simple": 32,
+      "t_hat": 7,
+      "zeros": 65
+    },
+    "wall_seconds": 0.5337809000047855
+  },
+  "baseline_commit": "93d31dd",
+  "compressed": {
+    "counts": {
+      "add": 81545,
+      "inv": 1548,
+      "mul": 116071,
+      "scale": 71959,
+      "sub": 12281
+    },
+    "result": {
+      "B_zero_ok": true,
+      "K_bad_pairs": 0,
+      "To_symmetric": true,
+      "derivative_bad_pairs": 0,
+      "derivative_pairs_checked": 49,
+      "eq_ok": true,
+      "etale_geometric_points": 9,
+      "etale_psi3_squarefree": true,
+      "etale_rational_points": 1,
+      "etale_x_roots_Fp2": 4,
+      "frame_y": 15,
+      "multi": 33,
+      "norm_ok": true,
+      "ok": true,
+      "rank_To": 16,
+      "ratio_cols": 4,
+      "ratio_groups": 4,
+      "shift_ok": [
+        true,
+        true,
+        true
+      ],
+      "simple": 32,
+      "t_hat": 7,
+      "zeros": 65
+    },
+    "wall_seconds": 0.4126203999912832
+  },
+  "equal": {
+    "B_zero_ok": true,
+    "K_bad_pairs": true,
+    "To_symmetric": true,
+    "derivative_bad_pairs": true,
+    "derivative_pairs_checked": true,
+    "eq_ok": true,
+    "etale_geometric_points": true,
+    "etale_psi3_squarefree": true,
+    "etale_rational_points": true,
+    "etale_x_roots_Fp2": true,
+    "frame_y": true,
+    "multi": true,
+    "norm_ok": true,
+    "ok": true,
+    "rank_To": true,
+    "ratio_cols": true,
+    "ratio_groups": true,
+    "shift_ok": true,
+    "simple": true,
+    "t_hat": true,
+    "zeros": true
+  },
+  "inputs_sha256": {
+    "prototypes/compress_solve_public.py": "3cddc8b6fc68c906dd7b16b5f18c585908a4ccd8e9bbec49dcf44db64965722b",
+    "prototypes/geom_e2e_full_93.py": "2fa6536973a003e2023ae3c3c2589714eea65cebd3c9128edcb6530e242e5d56",
+    "prototypes/geom_e2e_prototype.py": "5026e6d9ed29281c7f81b05f97ed2e907b2bdacd6f6593d5edd714e554566b0e"
+  },
+  "instance": {
+    "A": 0,
+    "B": 2,
+    "P": [
+      4,
+      3
+    ],
+    "Q": [
+      8,
+      1
+    ],
+    "p": 19,
+    "r": 13,
+    "t": 7
+  },
+  "keys_compared": [
+    "zeros",
+    "simple",
+    "multi",
+    "ratio_groups",
+    "B_zero_ok",
+    "norm_ok",
+    "shift_ok",
+    "ratio_cols",
+    "t_hat",
+    "eq_ok",
+    "ok",
+    "rank_To",
+    "To_symmetric",
+    "K_bad_pairs",
+    "derivative_bad_pairs",
+    "derivative_pairs_checked",
+    "etale_psi3_squarefree",
+    "etale_x_roots_Fp2",
+    "etale_geometric_points",
+    "etale_rational_points",
+    "frame_y"
+  ],
+  "mul_ratio": 2.696461648473779,
+  "negative_checks": {
+    "negative_mu": {
+      "baseline_add": 82126,
+      "baseline_mul": 312981,
+      "baseline_ok": false,
+      "baseline_wall": 0.5414686999865808,
+      "compressed_add": 81545,
+      "compressed_mul": 116071,
+      "compressed_ok": false,
+      "compressed_wall": 0.4310778999933973,
+      "equal": true
+    },
+    "negative_nonisotropic": {
+      "baseline_add": 82030,
+      "baseline_mul": 491298,
+      "baseline_ok": false,
+      "baseline_wall": 0.6541719000088051,
+      "compressed_add": 81449,
+      "compressed_mul": 294388,
+      "compressed_ok": false,
+      "compressed_wall": 0.5393031999992672,
+      "equal": true
+    }
+  },
+  "peak_rss_kib": 419224,
+  "seed": 20261218,
+  "status": "Verified for finite p=19/r=13 equality; no 100x or asymptotic claim"
+}

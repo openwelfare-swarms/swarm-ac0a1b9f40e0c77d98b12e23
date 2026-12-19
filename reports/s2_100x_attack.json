@@ -1,0 +1,54 @@
+{
+  "baseline": {
+    "add": 68445,
+    "mul": 273780,
+    "total": 342225,
+    "wall_seconds": 0.13032369999564253
+  },
+  "exact_equality": {
+    "D_equal": true,
+    "all": true,
+    "dD_equal": true
+  },
+  "gap_to_100x": {
+    "absent_factor": 46.96296296296296,
+    "observed_opt_total": 160719,
+    "required_opt_total": 3422.25
+  },
+  "instance": {
+    "A": 0,
+    "B": 2,
+    "P": [
+      4,
+      3
+    ],
+    "Q": [
+      8,
+      1
+    ],
+    "factors": 4,
+    "h_j_pairs": 169,
+    "labels": 81,
+    "p": 19,
+    "r": 13
+  },
+  "operation_model": "F2 primitive calls: every F2.mul is one unit and F2.add is one unit; counts recorded separately; Python time is corroboration only",
+  "optimized": {
+    "add": 68445,
+    "mul": 92274,
+    "total": 160719,
+    "wall_seconds": 0.05232099999557249
+  },
+  "peak_rss_kib": 31084,
+  "ratios": {
+    "mul": 2.967032967032967,
+    "total_mul_plus_add": 2.1293375394321767,
+    "wall_corroboration": 2.490848798888989
+  },
+  "status": "Verified exact equivalence on the declared finite instance; no 100x claim",
+  "unmeasured_terms": [
+    "remaining candidate setup/frame/F2 evaluation costs outside this D_L/dD block",
+    "bit-level machine cost",
+    "per-table memory allocation"
+  ]
+}
