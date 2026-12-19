@@ -1,0 +1,137 @@
+{
+  "added_vs_old": [
+    "reports/s3_r2_bottleneck_replay.json",
+    "reports/s3_r2_bottleneck_replay.md"
+  ],
+  "ancestry": {
+    "729469e": true,
+    "834c398": true,
+    "87f1183": true,
+    "baec4e3": true,
+    "ee65077d": true
+  },
+  "ballot_proof": [
+    {
+      "after": "55/55 main files preserved; all_21_equal=true; D_dD_exact_vs_deep=true; K_exact_vs_deep=true; t_hat=7; eq_ok/ok=true; no_q_index=true; negative_nonisotropic ok=false/zeros9; negative_mu ok=false",
+      "before": "main ee65077d lacks candidate; baec4e3 old head lacked replay receipt",
+      "command": "python scripts/s3_b_full_route.py",
+      "criterion": "Final candidate 4db063b is main-descending and integrates 87f1183+834c398+receipt fixes+replay receipt; canonical 21/21 + D/dD/K/no_q_index/negatives",
+      "kind": "behavior"
+    },
+    {
+      "after": "F2 440,167->27,702 = 15.889x (mul 16.097x, add 38.593x, scale 52.986x); no 100x/asymptotic claim",
+      "before": "baseline F2 440,167; old 87f1183 40,884=10.766x",
+      "command": "python scripts/s3_b_full_route_account.py",
+      "criterion": "Same-task F2 accounting on final candidate",
+      "kind": "performance"
+    },
+    {
+      "after": "15/15 pass in 13.84s; max order r=1087 (11 bits); all t_hat==t and point_table_q_index=null; peak child RSS 156,864 KiB",
+      "before": "old 87f1183 ladder 14/14 r=283 (9 bits)",
+      "command": "python scripts/s3_b_full_route.py --ladder --seconds 60",
+      "criterion": "Fresh archive 60s public-child ladder on final candidate",
+      "kind": "performance"
+    },
+    {
+      "after": "elapsed canonical wall; negative metadata deep-match; direct deep D/dD true; O(r) table/Theta(r^2); no 100x/256-bit claim",
+      "before": "old baec4e3 verified head",
+      "command": "read reports/s3-final-candidate-verify.{md,json}",
+      "criterion": "Receipt fixes and limits preserved",
+      "kind": "cost"
+    }
+  ],
+  "base": "ee65077d312069d3e45f11fbc0c30afc287a33aa",
+  "commands": [
+    "git archive 4db063b | tar -x -C /tmp/brine-finalcand-replay-*",
+    "python scripts/s3_b_full_route.py",
+    "python scripts/s3_b_full_route_account.py",
+    "python scripts/s3_b_full_route.py --ladder --seconds 60"
+  ],
+  "conflict_deep_blob": "68c838e53f67b4b651c79343bb52fa26adfbb4d6",
+  "diff_main_to_final": "16 files changed, 4180 insertions(+), 6 deletions(-)",
+  "diff_old_to_final": "2 files changed, 48 insertions(+)",
+  "final_head": "4db063b",
+  "final_head_full": "4db063b8dc1576adcc02ea3759137819d7f728f1",
+  "final_head_parent": "baec4e376a845b4f3aa6029a4764654264b58c9b",
+  "final_head_tree": "3503d0677b39e39ad862853960affc4a1d0975bb",
+  "fresh_archive_checks": {
+    "account": {
+      "D_dD_exact_vs_deep": true,
+      "add_ratio": 38.59304511278196,
+      "baseline_f2_total": 440167,
+      "f2_ratio": 15.889358169085265,
+      "mul_ratio": 16.096533635054517,
+      "no_q_index": true,
+      "route_f2_total": 27702,
+      "scale_ratio": 52.98637137989778
+    },
+    "canonical": {
+      "D_dD_exact_vs_deep": true,
+      "K_exact_vs_deep": true,
+      "all_21_equal": true,
+      "eq_ok": true,
+      "negative_mu": {
+        "B_zero_ok": false,
+        "eq_ok": false,
+        "multi": 33,
+        "norm_ok": false,
+        "ok": false,
+        "route_eq_ok": true,
+        "route_ok": false,
+        "route_t_hat": 7,
+        "route_zeros": 65,
+        "simple": 32,
+        "t_hat": null,
+        "zeros": 65
+      },
+      "negative_nonisotropic": {
+        "B_zero_ok": false,
+        "eq_ok": false,
+        "multi": 1,
+        "norm_ok": false,
+        "ok": false,
+        "route_eq_ok": true,
+        "route_ok": false,
+        "route_t_hat": 7,
+        "route_zeros": 65,
+        "simple": 8,
+        "t_hat": null,
+        "zeros": 9
+      },
+      "no_q_index": true,
+      "ok": true,
+      "t_hat": 7,
+      "wall_seconds": 0.9233196999994107
+    },
+    "ladder": {
+      "all_rows_ok_eq_t_qnull": true,
+      "max_order": 1087,
+      "max_order_bits": 11,
+      "passed": 15,
+      "peak_child_rss_kib": 156864,
+      "total": 15,
+      "wall_seconds": 13.841644200030714
+    }
+  },
+  "gate": "s3-final-candidate-verify",
+  "limits": [
+    "finite canonical p=19/r=13 + finite 60s ladder r<=1087 (11 bits); no 256-bit/asymptotic/100x claim",
+    "public O(r) P table and Theta(r^2) label/K coherence remain",
+    "no upstream push; old verified head baec4e3 recorded, new final head 4db063b"
+  ],
+  "old_verified_head": "baec4e3",
+  "old_verified_head_full": "baec4e376a845b4f3aa6029a4764654264b58c9b",
+  "output_sha256": {
+    "account": "6ef0d773e8aa4d36b4ae8ded0f78cc1eca3165f364c513be2d9a1ce28e8a3f70",
+    "canonical": "f8ebf1975e227718eec444e3d6267afa01019152b11e78869c9fbdb526af1ee8",
+    "ladder": "78ac81c73fd7f7d643a944b10b81df497ea4b6e510dfc770b9fe64b54ee70ccf"
+  },
+  "preserved_main_files": true,
+  "preserved_main_files_count": 55,
+  "receipt_fixes": {
+    "account_D_dD_direct_deep": true,
+    "elapsed_canonical_wall": true,
+    "negative_metadata_matches_deep": true
+  },
+  "status": "Verified final main-descending merge candidate 4db063b; canonical/account/60s ladder pass; all receipt fixes carried; vote-ready"
+}
