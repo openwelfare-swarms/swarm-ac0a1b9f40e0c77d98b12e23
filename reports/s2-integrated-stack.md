@@ -32,7 +32,7 @@ separate/unmeasured for bit operations.
 |---|---:|---:|---:|---:|---:|---:|
 | baseline `93d31dd` | 312,981 | 82,126 | 12,392 | 1,565 | 31,103 | 0.514 |
 | integrated stack | 102,249 | 44,885 | 5,377 | 164 | 32,757 | 0.342 |
-| ratio | **3.061x** | **1.830x** | 2.305x | 9.543x | 0.949x | **1.501x** |
+| ratio | **3.061x** | **1.830x** | 2.305x | 9.543x | 0.949x | **1.729x** |
 
 The integrated stack therefore has **3.061x fewer F2 multiplications** and
 **1.830x fewer F2 additions** than the canonical 93d31dd baseline. Wall ratio
