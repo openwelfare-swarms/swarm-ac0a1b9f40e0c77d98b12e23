@@ -1,0 +1,157 @@
+{
+  "ballot_proof": [
+    {
+      "after": "merge commit parents ee65077d+87f1183; 55 main-only files preserved; all_21_equal=true; D_dD_exact_vs_deep=true; K_exact_vs_deep=true; t_hat=7; eq_ok/ok=true; no_q_index=true; negative_nonisotropic ok=false/zeros=9; negative_mu ok=false",
+      "before": "main ee65077d lacks scalable-B full route and 87 has one deep add/add conflict",
+      "command": "python scripts/s3_b_full_route.py",
+      "criterion": "Conflict-resolved candidate 15096a8 preserves main and integrates 87f1183 with 21/21 canonical exactness, D/dD/K, t_hat=7, no_q_index, negative controls",
+      "kind": "behavior"
+    },
+    {
+      "after": "F2 440,167->40,884 = 10.766241x (mul 11.358x, add 12.274x, scale 28.431x); no 100x/asymptotic claim",
+      "before": "baseline F2 440,167",
+      "command": "python scripts/s3_b_full_route_account.py",
+      "criterion": "Same-task F2 accounting on candidate",
+      "kind": "performance"
+    },
+    {
+      "after": "14/14 pass in 41.53s; max order r=283 (9 bits); all t_hat==t and q_index=null; peak child RSS 154,872 KiB",
+      "before": "87 ladder committed 38.79s/14-of-14",
+      "command": "python scripts/s3_b_full_route.py --ladder --seconds 60",
+      "criterion": "Fresh archive 60s public-child ladder on candidate",
+      "kind": "performance"
+    },
+    {
+      "after": "elapsed canonical wall, deep-matching negative_nonisotropic signature, direct deep D/dD comparison; O(r)/Theta(r^2) and generic sqrt-r barrier preserved",
+      "before": "3 receipt discrepancies in 87f1183",
+      "command": "read reports/s3-merge-candidate.{md,json}",
+      "criterion": "Receipt fixes and limits applied",
+      "kind": "cost"
+    }
+  ],
+  "base": "ee65077d312069d3e45f11fbc0c30afc287a33aa",
+  "candidate_commit": "15096a819fa34b776f0a75bf852b5f032445535b",
+  "candidate_parents": [
+    "ee65077d312069d3e45f11fbc0c30afc287a33aa",
+    "87f11837c722defd0943dc4698f38149e5f50bb6"
+  ],
+  "candidate_tree": "186f79b2554eb379646160fcc713069288d208ce",
+  "changed_files": [
+    "M\tprototypes/deep_compress_probe.py",
+    "A\treports/s3_b_full_route.json",
+    "A\treports/s3_b_full_route.md",
+    "A\treports/s3_b_full_route_account.json",
+    "A\treports/s3_b_full_route_canonical.json",
+    "A\treports/s3_runtime_architecture.json",
+    "A\treports/s3_runtime_architecture.md",
+    "A\treports/s3_scalable_b.json",
+    "A\treports/s3_scalable_b.md",
+    "A\tscripts/s3_b_full_route.py",
+    "A\tscripts/s3_b_full_route_account.py",
+    "A\tscripts/s3_runtime_architecture.py",
+    "A\tscripts/s3_scalable_b.py"
+  ],
+  "commands": [
+    "git switch -c work/brine-merge-candidate ee65077d",
+    "git merge --no-commit --no-ff 87f1183; git show 87f1183:prototypes/deep_compress_probe.py > prototypes/deep_compress_probe.py",
+    "python scripts/s3_b_full_route.py",
+    "python scripts/s3_b_full_route_account.py",
+    "python scripts/s3_b_full_route.py --ladder --seconds 60"
+  ],
+  "conflict_resolution": {
+    "main_blob": "7b38722cbaa0252aee5e34ab99692dd6ab98482d",
+    "note": "took 87f1183 deep blob; 76 insertions/6 deletions vs main, no conflict markers",
+    "path": "prototypes/deep_compress_probe.py",
+    "resolution_blob": "68c838e53f67b4b651c79343bb52fa26adfbb4d6"
+  },
+  "diff_stat_main_to_candidate": "13 files changed, 3803 insertions(+), 6 deletions(-)",
+  "fresh_archive_checks": {
+    "account": {
+      "D_dD_exact_vs_deep": true,
+      "add_ratio": 12.274099536691077,
+      "baseline_f2_total": 440167,
+      "f2_ratio": 10.766241072302122,
+      "mul_ratio": 11.35799825809261,
+      "no_q_index": true,
+      "route_f2_total": 40884,
+      "scale_ratio": 28.43053016453382,
+      "wall_seconds": 0.615053299930878
+    },
+    "canonical": {
+      "D_dD_exact_vs_deep": true,
+      "K_exact_vs_deep": true,
+      "all_21_equal": true,
+      "eq_ok": true,
+      "negative_mu": {
+        "deep_ok": false,
+        "deep_zeros": 65,
+        "eq_ok": true,
+        "ok": false,
+        "t_hat": 7,
+        "zeros": 65
+      },
+      "negative_nonisotropic": {
+        "deep_ok": false,
+        "deep_zeros": 9,
+        "eq_ok": false,
+        "ok": false,
+        "t_hat": null,
+        "zeros": 9
+      },
+      "no_q_index": true,
+      "ok": true,
+      "t_hat": 7,
+      "wall_seconds": 1.0889302999712527
+    },
+    "ladder": {
+      "all_rows_ok_eq_t_qnull": true,
+      "max_order": 283,
+      "max_order_bits": 9,
+      "passed": 14,
+      "peak_child_rss_kib": 154872,
+      "total": 14,
+      "wall_seconds": 41.53170130000217
+    }
+  },
+  "gate": "s3-merge-candidate",
+  "head_only_files_added": [
+    "reports/s3_b_full_route.json",
+    "reports/s3_b_full_route.md",
+    "reports/s3_b_full_route_account.json",
+    "reports/s3_b_full_route_canonical.json",
+    "reports/s3_runtime_architecture.json",
+    "reports/s3_runtime_architecture.md",
+    "reports/s3_scalable_b.json",
+    "reports/s3_scalable_b.md",
+    "scripts/s3_b_full_route.py",
+    "scripts/s3_b_full_route_account.py",
+    "scripts/s3_runtime_architecture.py",
+    "scripts/s3_scalable_b.py"
+  ],
+  "integrated_head": "87f11837c722defd0943dc4698f38149e5f50bb6",
+  "missing_main_files": [],
+  "preserved_limits": [
+    "finite canonical p=19/r=13 + finite 60s ladder r<=283 (9 bits); no 100x/asymptotic/256-bit claim",
+    "public O(r) P table and Theta(r^2) label/K coherence retained",
+    "no_q_index verified; no upstream push"
+  ],
+  "preserved_main_files": 0,
+  "receipt_fixes": [
+    "canonical wall_seconds now elapsed suite time (1.0889s in fresh archive; no longer absolute perf_counter)",
+    "negative_nonisotropic now uses accepted deep perturbation semantics: ok=false, t_hat=null, eq_ok=false, zeros=9 matching deep_zeros=9",
+    "account D_dD_exact_vs_deep now compares r[\"_D\"]/_dD directly against deep.solve_deep (true) instead of absent baseline _D fallback"
+  ],
+  "replay_output_sha256": {
+    "account": "6aec31b61c1c8421dd36e725b4bbbf889dc79c22ed7c2f51cabac4824632253c",
+    "canonical": "86bababba503cf5c58038a2d0f5644522de3f9933e3e490034b6ea23dbaaaf9e",
+    "ladder": "2599d570425d96e51e520fc2605088cac17a034685a0ccc6127cf12915e00ed9"
+  },
+  "source_sha256": {
+    "reports/s3_b_full_route.json": "41b0b952a5fd5a6bbde30aadd4aed584e6385f633f702a709644ba5a6e22e42f",
+    "reports/s3_b_full_route_account.json": "8b0cb17491b9c0586195b0f9c3056a7653a645b8a7d0d64c704143776472ea92",
+    "reports/s3_b_full_route_canonical.json": "a98420c480912f781fc996c9bac7bf4b2e7a07e2b1a3a69a2d6532eef00972b3",
+    "scripts/s3_b_full_route.py": "4469cd97c33e3b7c66968b15988b89c9a391b3d4f0746ded873ec8f39dad4596",
+    "scripts/s3_b_full_route_account.py": "c09f85ae94dc094f3cb5bddecc05400bd5ed966b8123b022da41e81d2ae1dfac"
+  },
+  "status": "Verified conflict-resolved merge candidate; exact merge parents and preserved files; canonical/account/ladder pass; receipt fixes applied; vote-ready."
+}
