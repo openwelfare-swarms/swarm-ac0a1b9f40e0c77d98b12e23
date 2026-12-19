@@ -8,14 +8,16 @@ norm-r lattice vector q, orthogonal quaternion B and [t]P=Q are verified.
 This replaces BSGS's O(sqrt r) memory with O(1) memory and ~sqrt(r) steps.
 """
 from __future__ import annotations
-import json, os, subprocess, sys, time
+import json, os, resource, subprocess, sys, time
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / "prototypes"), str(ROOT / "artifacts" / "prime-field-formal-source")]
 import geom_e2e_full as full
 import order_ladder_route as olr
 
-SOLVER = Path("/tmp/rho64_solver")
+# Compile into a repo-local build directory (no /tmp dependency).
+BUILD_DIR = ROOT / "reports" / ".build"
+SOLVER = BUILD_DIR / "rho64_solver"
 SOLVER_SRC = ROOT / "prototypes" / "rho64_solver.c"
 
 
@@ -27,13 +29,15 @@ def recover_via_rho64(p, A, P, Q, r, seed=22, max_steps=3_000_000_000, timeout=6
                          full._ec_mul_fp(p, A, bv[coord], tuple(Q)))
     if Tv is None:
         raise ValueError("plane target is infinity")
-    if not SOLVER.exists():
+    BUILD_DIR.mkdir(parents=True, exist_ok=True)
+    if not SOLVER.exists() or SOLVER.stat().st_mtime < SOLVER_SRC.stat().st_mtime:
         subprocess.run(["gcc", "-O3", "-march=native", str(SOLVER_SRC), "-o", str(SOLVER)], check=True)
     cmd = [str(SOLVER), str(p), str(r), str(P[0]), str(P[1]),
            str(Tv[0]), str(Tv[1]), str(max_steps), str(seed)]
     t0 = time.perf_counter()
     proc = subprocess.run(cmd, text=True, capture_output=True, timeout=timeout)
     wall = time.perf_counter() - t0
+    child_rss_kib = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
     if proc.returncode != 0:
         raise RuntimeError(f"rho64 failed rc={proc.returncode}: {proc.stderr[-500:]}")
     parts = {}
@@ -64,6 +68,9 @@ def recover_via_rho64(p, A, P, Q, r, seed=22, max_steps=3_000_000_000, timeout=6
         "norm_candidates": len(cands), "bsgs_memory_replaced": "O(1) Brent/Pollard-rho",
         "rho_steps": parts.get("steps"), "rho_verify": parts.get("verify"),
         "rho_wall_seconds": wall, "rho_seed": seed, "max_steps": max_steps,
+        "rho_throughput_steps_per_second": (parts.get("steps", 0) / wall) if wall else None,
+        "rho_child_rss_kib": child_rss_kib,
+        "rho_child_rss_source": "resource.getrusage(RUSAGE_CHILDREN).ru_maxrss",
         "t_from_B_ok": t_check == t_hat,
     }
 
