@@ -1,9 +1,9 @@
 # S3 scalable B extraction (`s3-scalable-b`)
 
 - **Status:** `Verified` for exact B extraction on eight small-prime fixtures and exact canonical `p=19/r=13` law/key agreement; **no 100x/asymptotic/256-bit claim**.
-- **Code:** `scripts/s3_scalable_b.py`; **receipt:** `reports/s3_scalable_b.json` (SHA-256 `bedea14525a240f6d92ebfcc6c19ce1a7ef01292a0e3c0e53fb3d2c61ade40b1`).
+- **Code:** `scripts/s3_scalable_b.py`; **receipt:** `reports/s3_scalable_b.json` (SHA-256 `feb32cd1dc11bdfa4361fdec25111447e963d845c0f52576f949815ae22448d3`).
 - **Tool versions:** Python 3.14.10, SymPy 1.14.0, python-flint 0.9.0, NumPy 2.5.5.
-- **Seed:** `7` (where K rowgen is invoked). **Peak RSS:** 85,480 KiB. **Wall:** 7.40 s single process (machine-dependent; includes all exact baseline checks).
+- **Seed:** `7` (where K rowgen is invoked). **Peak RSS:** 86,872 KiB. **Wall:** 5.50 s single process (machine-dependent; includes all exact baseline checks).
 
 ## Algorithm (public inputs only: `p,A,B,P,Q,r`)
 

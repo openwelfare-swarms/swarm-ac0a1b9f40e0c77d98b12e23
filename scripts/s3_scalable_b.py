@@ -255,6 +255,21 @@ def B_from_q(q):
     return cols, ok
 
 
+def plane_membership_witness(q, vmod, wmod, r):
+    """Exact O(1) witness (a,b) with a*vmod+b*wmod == q mod r, or None."""
+    for i in range(4):
+        for j in range(i + 1, 4):
+            det = (vmod[i] * wmod[j] - vmod[j] * wmod[i]) % r
+            if det:
+                inv = pow(det, -1, r)
+                a = (q[i] * wmod[j] - q[j] * wmod[i]) * inv % r
+                b = (vmod[i] * q[j] - vmod[j] * q[i]) * inv % r
+                if all((a * vmod[k] + b * wmod[k]) % r == q[k] % r
+                       for k in range(4)):
+                    return [a, b]
+    return None
+
+
 def extract_B(p, A, P, Q, r):
     t0 = time.perf_counter()
     ec_add_calls = 0
@@ -277,18 +292,9 @@ def extract_B(p, A, P, Q, r):
     cols, orth_ok = B_from_q(q)
     if not orth_ok or norm2(q) != r:
         raise ValueError("quaternion columns are not orthogonal of norm r")
-    # Verify membership modulo r without materializing the old r^2 plane set:
-    # q = a*vmod + b*wmod (mod r); this witness check uses O(1) extra memory.
-    plane_witness = None
-    q_in_plane = False
-    for a in range(r):
-        if q_in_plane:
-            break
-        for b in range(r):
-            if all((a * vmod[i] + b * wmod[i]) % r == q[i] % r for i in range(4)):
-                q_in_plane = True
-                plane_witness = [a, b]
-                break
+    # Verify membership modulo r in O(1): solve two coordinates over F_r.
+    plane_witness = plane_membership_witness(q, vmod, wmod, r)
+    q_in_plane = plane_witness is not None
     return {
         "table": table, "ec_adds": ec_adds, "ec_add_calls": ec_add_calls,
         "vmod": vmod, "wmod": wmod,
