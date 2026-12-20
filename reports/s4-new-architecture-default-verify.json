@@ -1,0 +1,1378 @@
+{
+  "advisor_evidence": {
+    "path": "reports/advisor-sable-new-architecture.md",
+    "sha256": "ca19eb919bbecf9c6e303087a0844e6c5a34c63e20f3dcfd2f6739b2a01f91a1"
+  },
+  "archive": {
+    "path": "/tmp/sable_93b4062.yxxGyD",
+    "sha256": {
+      "reports/s4-new-architecture-default.json": "0ec691486dd227bff82cface1a23a69933416b7fb22d261fddc54bc4d5bb9eaa",
+      "reports/s4-new-architecture-default.md": "44f3539cddec3031382c9b73cfce7bfff531ecfa0b9114e5180262b544b12d2d",
+      "scripts/s4_frontier_compose_wren_probe.py": "0401c443d5113e4b346b7c82f899c7fdd40832272a41673e638b61a6726a67eb",
+      "scripts/s4_k4_stream_noquadratic.py": "c631c9cb69ed5c6be449226fa06764300e4b414896b6bc3f3b5986581fe8f56a",
+      "scripts/s4_new_architecture_default.py": "0295135377228a18e1e4997dd5aec892cacd0181bdc33cca07528314d741ae50"
+    }
+  },
+  "candidate_code_commit": "4c5512cbd468973691eb5ccc0bf542ff000feeaf",
+  "candidate_rev": "93b4062",
+  "clean_replay": {
+    "command": [
+      "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+      "scripts/s4_new_architecture_default.py",
+      "--out-json",
+      "/tmp/sable_93b4062.yxxGyD/replay.json"
+    ],
+    "committed_json_sha256": "0ec691486dd227bff82cface1a23a69933416b7fb22d261fddc54bc4d5bb9eaa",
+    "deterministic_non_timing_equal": true,
+    "non_timing_diff_count": 0,
+    "non_timing_diffs": [],
+    "peak_rss_kib": 392720,
+    "replay_json_sha256": "c33f6e1de6208c601a8a8b57dd6f8dba6fb091cd1c5764e1d59f64675596f8ca",
+    "returncode": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "d1a36abf7e52e9a33063d87044866fe39cf1bd0f68335519cd8b2a94b4784cd5",
+    "wall_seconds": 213.23174550000113
+  },
+  "environment": {
+    "LEAN_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "RAYON_NUM_THREADS": "1"
+  },
+  "fifteen_bit": {
+    "A": 0,
+    "B": 2,
+    "P": [
+      14928,
+      11036
+    ],
+    "Q": [
+      13056,
+      11840
+    ],
+    "active_route": {
+      "K_bad_pairs": 0,
+      "K_certificate": true,
+      "K_rank_flint": 323,
+      "K_rows_built": 328,
+      "To_symmetric": true,
+      "derivative_bad_pairs": 0,
+      "derivative_pairs_checked": 6,
+      "eq_ok": true,
+      "forbidden_counters": {
+        "active_legacy_orbit_calls": 0,
+        "active_legacy_stream_calls": 0,
+        "cf_get_tensor": 0,
+        "find_E3_points": 0,
+        "full_box_provider_calls": 0,
+        "full_box_table": 0,
+        "inner_inverse": 0,
+        "meshgrid": 0,
+        "orbit_batches_calls": 0,
+        "orbit_stream_calls": 0,
+        "original_norm_W": 0,
+        "route_label_provider_calls": 0
+      },
+      "forbidden_zero": true,
+      "multi": 33,
+      "negatives": {},
+      "no_q_index": true,
+      "ok": true,
+      "orbit_sizes_reported": {
+        "24": 11610677
+      },
+      "orbit_sizes_true": {
+        "1": 1,
+        "24": 11610677
+      },
+      "peak_rss_kib": 422192,
+      "rank_To": 16,
+      "ratio_groups": 4,
+      "reference_route": {
+        "all_21_keys_match": true,
+        "all_extra_match": true,
+        "eq_ok": true,
+        "extra_match": {
+          "D": true,
+          "K_certificate": true,
+          "alpha": true,
+          "beta": true,
+          "c": true,
+          "dD": true
+        },
+        "keys": {
+          "B_zero_ok": true,
+          "K_bad_pairs": true,
+          "To_symmetric": true,
+          "derivative_bad_pairs": true,
+          "derivative_pairs_checked": true,
+          "eq_ok": true,
+          "etale_geometric_points": true,
+          "etale_psi3_squarefree": true,
+          "etale_rational_points": true,
+          "etale_x_roots_Fp2": true,
+          "frame_y": true,
+          "multi": true,
+          "norm_ok": true,
+          "ok": true,
+          "rank_To": true,
+          "ratio_cols": true,
+          "ratio_groups": true,
+          "shift_ok": true,
+          "simple": true,
+          "t_hat": true,
+          "zeros": true
+        },
+        "ok": true,
+        "t_hat": 7,
+        "wall_seconds": 100.87963879999006
+      },
+      "simple": 32,
+      "stabilizer_negative": {
+        "group_free": true,
+        "representative": null,
+        "stabilizer_size": 1
+      },
+      "support_calls": 1,
+      "support_route_exact": true,
+      "t_hat": 7,
+      "t_hat_P_eq_Q": true,
+      "t_hat_matches_fixture": true,
+      "wall_seconds": 87.36700110003585,
+      "zeros": 65
+    },
+    "name": "p16477_r16693",
+    "p": 16477,
+    "r": 16693,
+    "r2": 278656249,
+    "support_stats": {
+      "direct_grid": null,
+      "direct_grid_matches_line_formula": null,
+      "evaluated_equals_reported": true,
+      "evaluated_equals_unique": true,
+      "evaluated_tensor_entries": 278656251,
+      "evaluated_tensor_entries_reported": 278656251,
+      "group_structure": {
+        "all_determinants_nonzero": true,
+        "closed_under_multiplication": true,
+        "group_free_on_nonzero_vectors": true,
+        "identity_present": true,
+        "nonidentity_eigenvalue_one_count": 0
+      },
+      "independent_eigenvalue_one_present": false,
+      "line_orbit_audit": {
+        "bad_k_divisibility_count": 0,
+        "grid_scan_lines": 16694,
+        "line_orbits": 4175,
+        "line_permutation_mod_r_muls": 1201896,
+        "line_permutation_outputs": 400656,
+        "line_size_histogram": {
+          "2": 3,
+          "4": 4172
+        },
+        "line_stabilizer_k_histogram": {
+          "12": 3,
+          "6": 4172
+        },
+        "lines_partition_exact": true,
+        "nonzero_support_orbits": 11610677,
+        "orbit_size_histogram": {
+          "1": 1,
+          "24": 11610677
+        },
+        "partitioned_lines": 16694,
+        "point_partition_exact": true,
+        "point_partition_total": 278656249,
+        "support_orbits": 11610678
+      },
+      "line_specs_helper_meta": {
+        "cache_keys": 2,
+        "k_sizes_from_candidate_helper": {
+          "12": 3,
+          "6": 4172
+        },
+        "line_orbits": 4175,
+        "line_sizes_from_candidate_helper": {
+          "2": 3,
+          "4": 4172
+        },
+        "nonzero_reps_sum": 11610677,
+        "special_orbits_defined_as_lenK_gt_lenlambdas": 3
+      },
+      "needs_stabilizer_correction": false,
+      "nonzero_orbit_histogram_match": true,
+      "nonzero_orbit_representatives": 11610677,
+      "nonzero_support_orbits": 11610677,
+      "orbit_histogram_match": false,
+      "origin_orbit_omitted_from_reported": true,
+      "origin_required": 3,
+      "provider_wall_seconds": 84.59574489999795,
+      "reported_expanded_equals_unique": true,
+      "reported_orbit_histogram": {
+        "24": 11610677
+      },
+      "reported_orbit_histogram_is_wrong": true,
+      "required_entries_per_orbit_independent": 24,
+      "required_entries_per_orbit_reported": 24,
+      "support_label_work_3_per_orbit": 34832034,
+      "support_label_work_below_r2": true,
+      "support_orbits": 11610678,
+      "support_orbits_independent": 11610678,
+      "support_orbits_match": true,
+      "transform_checks": 1296,
+      "transform_checks_independent": {
+        "checks": 1296,
+        "full_grid": false,
+        "points_checked": 18,
+        "transform_identity_exact": true
+      },
+      "transform_identity_exact_reported": true,
+      "true_nonzero_orbit_histogram": {
+        "24": 11610677
+      },
+      "true_orbit_histogram": {
+        "1": 1,
+        "24": 11610677
+      },
+      "unique_required_tensor_entries": 278656251,
+      "vector_batches": 173
+    },
+    "t": 7,
+    "work_ledger": {
+      "additional_counted_written_muls": 667829,
+      "batch_ff2_elements_match": true,
+      "batch_ff2_expected_elements": 835968744,
+      "batch_ff2_mul_elements": 835968744,
+      "batch_ff2_mul_python_calls": 12456,
+      "batch_tensor_bilinear_fp_muls": 3343874976,
+      "batch_tensor_ff2_elements": 835968744,
+      "batch_tensor_written_muls": 4179843720,
+      "candidate_component_delta": 6,
+      "candidate_omits_scale_accum_fp_muls": 4179843714,
+      "candidate_reconstruction_scalar_fp_muls": 1671937494,
+      "candidate_tensor_entry_fp2_muls": 835968753,
+      "component_scaling_fp_muls": 1671937488,
+      "core_above_r2": true,
+      "core_bilinear_fp_muls": 9195656184,
+      "core_over_r2": 35.999999870808566,
+      "core_written_muls": 10031624928,
+      "counted_written_muls_lower_bound": 10032292757,
+      "derive_transform_calls": 1296,
+      "derive_transform_calls_match": true,
+      "eval_tensor_calls": 2595,
+      "eval_tensor_calls_match": true,
+      "evaluated_tensor_entries": 278656251,
+      "group_order": 24,
+      "kernel_scale_omitted_fp_muls": 4179843720,
+      "lower_bound_above_r2": true,
+      "lower_bound_over_r2": 36.002396475953425,
+      "mul2_calls": 10380,
+      "mul2_calls_match": true,
+      "mul2_expected": 10380,
+      "nonzero_orbits": 11610677,
+      "operation_model": "source-level integer/Fp products in the active contraction kernel; written counts include each `nr * a1 * b1` intermediate product, exclude additions, mod reductions, inversions, O(r) setup helpers and fixed 81-label analytic_dl",
+      "q_required_entries": 24,
+      "r2": 278656249,
+      "scale_accum_fp_muls": 5851781208,
+      "scale_accum_terms": 835968744,
+      "scale_accum_terms_over_support_label_work": 23.999997932937248,
+      "subtract_checks": {
+        "batch_ff2_elements": true,
+        "derive_calls": true,
+        "eval_calls": true,
+        "mul2_calls": true
+      }
+    }
+  },
+  "gate": "s4-new-architecture-default-verify",
+  "peak_rss_kib": 422192,
+  "rows": [
+    {
+      "A": 0,
+      "B": 2,
+      "P": [
+        4,
+        3
+      ],
+      "Q": [
+        8,
+        1
+      ],
+      "active_route": {
+        "K_bad_pairs": 0,
+        "K_certificate": false,
+        "K_rank_flint": 323,
+        "K_rows_built": 328,
+        "To_symmetric": true,
+        "derivative_bad_pairs": 0,
+        "derivative_pairs_checked": 49,
+        "eq_ok": true,
+        "forbidden_counters": {
+          "active_legacy_orbit_calls": 0,
+          "active_legacy_stream_calls": 0,
+          "cf_get_tensor": 0,
+          "find_E3_points": 0,
+          "full_box_provider_calls": 0,
+          "full_box_table": 0,
+          "inner_inverse": 0,
+          "meshgrid": 0,
+          "orbit_batches_calls": 0,
+          "orbit_stream_calls": 0,
+          "original_norm_W": 0,
+          "route_label_provider_calls": 0
+        },
+        "forbidden_zero": true,
+        "multi": 33,
+        "negatives": {
+          "negative_corrupt_transform_scale": {
+            "detected": true
+          },
+          "negative_mu": {
+            "eq_ok": true,
+            "expected_fail": true,
+            "ok": false
+          },
+          "negative_nonisotropic": {
+            "eq_ok": true,
+            "expected_fail": true,
+            "ok": false
+          }
+        },
+        "no_q_index": true,
+        "ok": true,
+        "orbit_sizes_reported": {
+          "72": 5
+        },
+        "orbit_sizes_true": {
+          "1": 1,
+          "24": 4,
+          "72": 1
+        },
+        "peak_rss_kib": 422192,
+        "rank_To": 16,
+        "ratio_groups": 4,
+        "reference_route": {
+          "all_21_keys_match": true,
+          "all_extra_match": true,
+          "eq_ok": true,
+          "extra_match": {
+            "D": true,
+            "K_certificate": true,
+            "alpha": true,
+            "beta": true,
+            "c": true,
+            "dD": true
+          },
+          "keys": {
+            "B_zero_ok": true,
+            "K_bad_pairs": true,
+            "To_symmetric": true,
+            "derivative_bad_pairs": true,
+            "derivative_pairs_checked": true,
+            "eq_ok": true,
+            "etale_geometric_points": true,
+            "etale_psi3_squarefree": true,
+            "etale_rational_points": true,
+            "etale_x_roots_Fp2": true,
+            "frame_y": true,
+            "multi": true,
+            "norm_ok": true,
+            "ok": true,
+            "rank_To": true,
+            "ratio_cols": true,
+            "ratio_groups": true,
+            "shift_ok": true,
+            "simple": true,
+            "t_hat": true,
+            "zeros": true
+          },
+          "ok": true,
+          "t_hat": 7,
+          "wall_seconds": 0.03537959995446727
+        },
+        "simple": 32,
+        "stabilizer_negative": {
+          "corrected_equals_direct": true,
+          "omitting_division_changes_value": true,
+          "orbit_size": 24,
+          "raw_equals_stabilizer_times_direct": true,
+          "representative": [
+            1,
+            2
+          ],
+          "sector": [
+            [
+              2,
+              0,
+              2,
+              1
+            ],
+            0
+          ],
+          "stabilizer_size": 3
+        },
+        "support_calls": 1,
+        "support_route_exact": true,
+        "t_hat": 7,
+        "t_hat_P_eq_Q": true,
+        "t_hat_matches_fixture": true,
+        "wall_seconds": 0.09604759997455403,
+        "zeros": 65
+      },
+      "name": "canonical_p19_r13",
+      "p": 19,
+      "r": 13,
+      "r2": 169,
+      "support_stats": {
+        "direct_grid": {
+          "entries_by_orbit_histogram": {
+            "24": 4,
+            "3": 1,
+            "56": 1
+          },
+          "grid_iterations": 169,
+          "orbit_size_histogram": {
+            "1": 1,
+            "24": 4,
+            "72": 1
+          },
+          "origin_required": 3,
+          "seen_entries": 169,
+          "seen_is_r2": true,
+          "support_orbits": 6,
+          "total_required_entries": 155
+        },
+        "direct_grid_matches_line_formula": true,
+        "evaluated_equals_reported": true,
+        "evaluated_equals_unique": false,
+        "evaluated_tensor_entries": 283,
+        "evaluated_tensor_entries_reported": 283,
+        "group_structure": {
+          "all_determinants_nonzero": true,
+          "closed_under_multiplication": true,
+          "group_free_on_nonzero_vectors": false,
+          "identity_present": true,
+          "nonidentity_eigenvalue_one_count": 16
+        },
+        "independent_eigenvalue_one_present": true,
+        "line_orbit_audit": {
+          "bad_k_divisibility_count": 0,
+          "grid_scan_lines": 14,
+          "line_orbits": 3,
+          "line_permutation_mod_r_muls": 2808,
+          "line_permutation_outputs": 1008,
+          "line_size_histogram": {
+            "4": 2,
+            "6": 1
+          },
+          "line_stabilizer_k_histogram": {
+            "12": 1,
+            "6": 2
+          },
+          "lines_partition_exact": true,
+          "nonzero_support_orbits": 5,
+          "orbit_size_histogram": {
+            "1": 1,
+            "24": 4,
+            "72": 1
+          },
+          "partitioned_lines": 14,
+          "point_partition_exact": true,
+          "point_partition_total": 169,
+          "support_orbits": 6
+        },
+        "line_specs_helper_meta": {
+          "cache_keys": 2,
+          "k_sizes_from_candidate_helper": {
+            "12": 1,
+            "6": 2
+          },
+          "line_orbits": 3,
+          "line_sizes_from_candidate_helper": {
+            "4": 2,
+            "6": 1
+          },
+          "nonzero_reps_sum": 5,
+          "special_orbits_defined_as_lenK_gt_lenlambdas": 1
+        },
+        "needs_stabilizer_correction": true,
+        "nonzero_orbit_histogram_match": false,
+        "nonzero_orbit_representatives": 5,
+        "nonzero_support_orbits": 5,
+        "orbit_histogram_match": false,
+        "origin_orbit_omitted_from_reported": true,
+        "origin_required": 3,
+        "provider_wall_seconds": 0.050700000021606684,
+        "reported_expanded_equals_unique": false,
+        "reported_orbit_histogram": {
+          "72": 5
+        },
+        "reported_orbit_histogram_is_wrong": true,
+        "required_entries_per_orbit_independent": 56,
+        "required_entries_per_orbit_reported": 56,
+        "support_label_work_3_per_orbit": 18,
+        "support_label_work_below_r2": true,
+        "support_orbits": 6,
+        "support_orbits_independent": 6,
+        "support_orbits_match": true,
+        "transform_checks": 3024,
+        "transform_checks_independent": {
+          "checks": 36504,
+          "full_grid": true,
+          "points_checked": 169,
+          "transform_identity_exact": true
+        },
+        "transform_identity_exact_reported": true,
+        "true_nonzero_orbit_histogram": {
+          "24": 4,
+          "72": 1
+        },
+        "true_orbit_histogram": {
+          "1": 1,
+          "24": 4,
+          "72": 1
+        },
+        "unique_required_tensor_entries": 155,
+        "vector_batches": 1
+      },
+      "t": 7,
+      "work_ledger": {
+        "additional_counted_written_muls": 156629,
+        "batch_ff2_elements_match": true,
+        "batch_ff2_expected_elements": 840,
+        "batch_ff2_mul_elements": 840,
+        "batch_ff2_mul_python_calls": 168,
+        "batch_tensor_bilinear_fp_muls": 3360,
+        "batch_tensor_ff2_elements": 840,
+        "batch_tensor_written_muls": 4200,
+        "candidate_component_delta": -1146,
+        "candidate_omits_scale_accum_fp_muls": 6546,
+        "candidate_reconstruction_scalar_fp_muls": 1014,
+        "candidate_tensor_entry_fp2_muls": 849,
+        "component_scaling_fp_muls": 2160,
+        "core_above_r2": true,
+        "core_bilinear_fp_muls": 10920,
+        "core_over_r2": 69.58579881656804,
+        "core_written_muls": 11760,
+        "counted_written_muls_lower_bound": 168389,
+        "derive_transform_calls": 3024,
+        "derive_transform_calls_match": true,
+        "eval_tensor_calls": 6051,
+        "eval_tensor_calls_match": true,
+        "evaluated_tensor_entries": 283,
+        "group_order": 72,
+        "kernel_scale_omitted_fp_muls": 5400,
+        "lower_bound_above_r2": true,
+        "lower_bound_over_r2": 996.3846153846154,
+        "mul2_calls": 24204,
+        "mul2_calls_match": true,
+        "mul2_expected": 24204,
+        "nonzero_orbits": 5,
+        "operation_model": "source-level integer/Fp products in the active contraction kernel; written counts include each `nr * a1 * b1` intermediate product, exclude additions, mod reductions, inversions, O(r) setup helpers and fixed 81-label analytic_dl",
+        "q_required_entries": 56,
+        "r2": 169,
+        "scale_accum_fp_muls": 7560,
+        "scale_accum_terms": 1080,
+        "scale_accum_terms_over_support_label_work": 60.0,
+        "subtract_checks": {
+          "batch_ff2_elements": true,
+          "derive_calls": true,
+          "eval_calls": true,
+          "mul2_calls": true
+        }
+      }
+    },
+    {
+      "A": 5,
+      "B": 11,
+      "P": [
+        0,
+        14
+      ],
+      "Q": [
+        21,
+        33
+      ],
+      "active_route": {
+        "K_bad_pairs": 0,
+        "K_certificate": false,
+        "K_rank_flint": 323,
+        "K_rows_built": 328,
+        "To_symmetric": true,
+        "derivative_bad_pairs": 0,
+        "derivative_pairs_checked": 256,
+        "eq_ok": true,
+        "forbidden_counters": {
+          "active_legacy_orbit_calls": 0,
+          "active_legacy_stream_calls": 0,
+          "cf_get_tensor": 0,
+          "find_E3_points": 0,
+          "full_box_provider_calls": 0,
+          "full_box_table": 0,
+          "inner_inverse": 0,
+          "meshgrid": 0,
+          "orbit_batches_calls": 0,
+          "orbit_stream_calls": 0,
+          "original_norm_W": 0,
+          "route_label_provider_calls": 0
+        },
+        "forbidden_zero": true,
+        "multi": 33,
+        "negatives": {},
+        "no_q_index": true,
+        "ok": true,
+        "orbit_sizes_reported": {
+          "24": 50
+        },
+        "orbit_sizes_true": {
+          "1": 1,
+          "24": 35,
+          "8": 15
+        },
+        "peak_rss_kib": 422192,
+        "rank_To": 16,
+        "ratio_groups": 4,
+        "reference_route": {
+          "all_21_keys_match": true,
+          "all_extra_match": true,
+          "eq_ok": true,
+          "extra_match": {
+            "D": true,
+            "K_certificate": true,
+            "alpha": true,
+            "beta": true,
+            "c": true,
+            "dD": true
+          },
+          "keys": {
+            "B_zero_ok": true,
+            "K_bad_pairs": true,
+            "To_symmetric": true,
+            "derivative_bad_pairs": true,
+            "derivative_pairs_checked": true,
+            "eq_ok": true,
+            "etale_geometric_points": true,
+            "etale_psi3_squarefree": true,
+            "etale_rational_points": true,
+            "etale_x_roots_Fp2": true,
+            "frame_y": true,
+            "multi": true,
+            "norm_ok": true,
+            "ok": true,
+            "rank_To": true,
+            "ratio_cols": true,
+            "ratio_groups": true,
+            "shift_ok": true,
+            "simple": true,
+            "t_hat": true,
+            "zeros": true
+          },
+          "ok": true,
+          "t_hat": 12,
+          "wall_seconds": 0.091012499993667
+        },
+        "simple": 32,
+        "stabilizer_negative": {
+          "corrected_equals_direct": true,
+          "omitting_division_changes_value": true,
+          "orbit_size": 8,
+          "raw_equals_stabilizer_times_direct": true,
+          "representative": [
+            1,
+            7
+          ],
+          "sector": [
+            [
+              2,
+              1,
+              1,
+              2
+            ],
+            null
+          ],
+          "stabilizer_size": 3
+        },
+        "support_calls": 1,
+        "support_route_exact": true,
+        "t_hat": 12,
+        "t_hat_P_eq_Q": true,
+        "t_hat_matches_fixture": true,
+        "wall_seconds": 0.08318539999891073,
+        "zeros": 65
+      },
+      "name": "larger_p37_r31",
+      "p": 37,
+      "r": 31,
+      "r2": 961,
+      "support_stats": {
+        "direct_grid": {
+          "entries_by_orbit_histogram": {
+            "18": 15,
+            "3": 1,
+            "40": 35
+          },
+          "grid_iterations": 961,
+          "orbit_size_histogram": {
+            "1": 1,
+            "24": 35,
+            "8": 15
+          },
+          "origin_required": 3,
+          "seen_entries": 961,
+          "seen_is_r2": true,
+          "support_orbits": 51,
+          "total_required_entries": 1673
+        },
+        "direct_grid_matches_line_formula": true,
+        "evaluated_equals_reported": true,
+        "evaluated_equals_unique": false,
+        "evaluated_tensor_entries": 2003,
+        "evaluated_tensor_entries_reported": 2003,
+        "group_structure": {
+          "all_determinants_nonzero": true,
+          "closed_under_multiplication": true,
+          "group_free_on_nonzero_vectors": false,
+          "identity_present": true,
+          "nonidentity_eigenvalue_one_count": 8
+        },
+        "independent_eigenvalue_one_present": true,
+        "line_orbit_audit": {
+          "bad_k_divisibility_count": 0,
+          "grid_scan_lines": 32,
+          "line_orbits": 4,
+          "line_permutation_mod_r_muls": 2232,
+          "line_permutation_outputs": 768,
+          "line_size_histogram": {
+            "12": 2,
+            "4": 2
+          },
+          "line_stabilizer_k_histogram": {
+            "2": 3,
+            "6": 1
+          },
+          "lines_partition_exact": true,
+          "nonzero_support_orbits": 50,
+          "orbit_size_histogram": {
+            "1": 1,
+            "24": 35,
+            "8": 15
+          },
+          "partitioned_lines": 32,
+          "point_partition_exact": true,
+          "point_partition_total": 961,
+          "support_orbits": 51
+        },
+        "line_specs_helper_meta": {
+          "cache_keys": 2,
+          "k_sizes_from_candidate_helper": {
+            "2": 3,
+            "6": 1
+          },
+          "line_orbits": 4,
+          "line_sizes_from_candidate_helper": {
+            "12": 2,
+            "4": 2
+          },
+          "nonzero_reps_sum": 50,
+          "special_orbits_defined_as_lenK_gt_lenlambdas": 1
+        },
+        "needs_stabilizer_correction": true,
+        "nonzero_orbit_histogram_match": false,
+        "nonzero_orbit_representatives": 50,
+        "nonzero_support_orbits": 50,
+        "orbit_histogram_match": false,
+        "origin_orbit_omitted_from_reported": true,
+        "origin_required": 3,
+        "provider_wall_seconds": 0.02412970003206283,
+        "reported_expanded_equals_unique": false,
+        "reported_orbit_histogram": {
+          "24": 50
+        },
+        "reported_orbit_histogram_is_wrong": true,
+        "required_entries_per_orbit_independent": 40,
+        "required_entries_per_orbit_reported": 40,
+        "support_label_work_3_per_orbit": 153,
+        "support_label_work_below_r2": true,
+        "support_orbits": 51,
+        "support_orbits_independent": 51,
+        "support_orbits_match": true,
+        "transform_checks": 2304,
+        "transform_checks_independent": {
+          "checks": 69192,
+          "full_grid": true,
+          "points_checked": 961,
+          "transform_identity_exact": true
+        },
+        "transform_identity_exact_reported": true,
+        "true_nonzero_orbit_histogram": {
+          "24": 35,
+          "8": 15
+        },
+        "true_orbit_histogram": {
+          "1": 1,
+          "24": 35,
+          "8": 15
+        },
+        "unique_required_tensor_entries": 1673,
+        "vector_batches": 1
+      },
+      "t": 12,
+      "work_ledger": {
+        "additional_counted_written_muls": 119741,
+        "batch_ff2_elements_match": true,
+        "batch_ff2_expected_elements": 6000,
+        "batch_ff2_mul_elements": 6000,
+        "batch_ff2_mul_python_calls": 120,
+        "batch_tensor_bilinear_fp_muls": 24000,
+        "batch_tensor_ff2_elements": 6000,
+        "batch_tensor_written_muls": 30000,
+        "candidate_component_delta": -1434,
+        "candidate_omits_scale_accum_fp_muls": 19434,
+        "candidate_reconstruction_scalar_fp_muls": 5766,
+        "candidate_tensor_entry_fp2_muls": 6009,
+        "component_scaling_fp_muls": 7200,
+        "core_above_r2": true,
+        "core_bilinear_fp_muls": 49200,
+        "core_over_r2": 57.44016649323621,
+        "core_written_muls": 55200,
+        "counted_written_muls_lower_bound": 174941,
+        "derive_transform_calls": 2304,
+        "derive_transform_calls_match": true,
+        "eval_tensor_calls": 4611,
+        "eval_tensor_calls_match": true,
+        "evaluated_tensor_entries": 2003,
+        "group_order": 24,
+        "kernel_scale_omitted_fp_muls": 18000,
+        "lower_bound_above_r2": true,
+        "lower_bound_over_r2": 182.04058272632673,
+        "mul2_calls": 18444,
+        "mul2_calls_match": true,
+        "mul2_expected": 18444,
+        "nonzero_orbits": 50,
+        "operation_model": "source-level integer/Fp products in the active contraction kernel; written counts include each `nr * a1 * b1` intermediate product, exclude additions, mod reductions, inversions, O(r) setup helpers and fixed 81-label analytic_dl",
+        "q_required_entries": 40,
+        "r2": 961,
+        "scale_accum_fp_muls": 25200,
+        "scale_accum_terms": 3600,
+        "scale_accum_terms_over_support_label_work": 23.529411764705884,
+        "subtract_checks": {
+          "batch_ff2_elements": true,
+          "derive_calls": true,
+          "eval_calls": true,
+          "mul2_calls": true
+        }
+      }
+    },
+    {
+      "A": 0,
+      "B": 2,
+      "P": [
+        2,
+        12
+      ],
+      "Q": [
+        25,
+        4
+      ],
+      "active_route": {
+        "K_bad_pairs": 0,
+        "K_certificate": false,
+        "K_rank_flint": 323,
+        "K_rows_built": 328,
+        "To_symmetric": true,
+        "derivative_bad_pairs": 0,
+        "derivative_pairs_checked": 1369,
+        "eq_ok": true,
+        "forbidden_counters": {
+          "active_legacy_orbit_calls": 0,
+          "active_legacy_stream_calls": 0,
+          "cf_get_tensor": 0,
+          "find_E3_points": 0,
+          "full_box_provider_calls": 0,
+          "full_box_table": 0,
+          "inner_inverse": 0,
+          "meshgrid": 0,
+          "orbit_batches_calls": 0,
+          "orbit_stream_calls": 0,
+          "original_norm_W": 0,
+          "route_label_provider_calls": 0
+        },
+        "forbidden_zero": true,
+        "multi": 33,
+        "negatives": {},
+        "no_q_index": true,
+        "ok": true,
+        "orbit_sizes_reported": {
+          "24": 222
+        },
+        "orbit_sizes_true": {
+          "1": 1,
+          "24": 222
+        },
+        "peak_rss_kib": 422192,
+        "rank_To": 16,
+        "ratio_groups": 4,
+        "reference_route": {
+          "all_21_keys_match": true,
+          "all_extra_match": true,
+          "eq_ok": true,
+          "extra_match": {
+            "D": true,
+            "K_certificate": true,
+            "alpha": true,
+            "beta": true,
+            "c": true,
+            "dD": true
+          },
+          "keys": {
+            "B_zero_ok": true,
+            "K_bad_pairs": true,
+            "To_symmetric": true,
+            "derivative_bad_pairs": true,
+            "derivative_pairs_checked": true,
+            "eq_ok": true,
+            "etale_geometric_points": true,
+            "etale_psi3_squarefree": true,
+            "etale_rational_points": true,
+            "etale_x_roots_Fp2": true,
+            "frame_y": true,
+            "multi": true,
+            "norm_ok": true,
+            "ok": true,
+            "rank_To": true,
+            "ratio_cols": true,
+            "ratio_groups": true,
+            "shift_ok": true,
+            "simple": true,
+            "t_hat": true,
+            "zeros": true
+          },
+          "ok": true,
+          "t_hat": 3,
+          "wall_seconds": 0.08589019998908043
+        },
+        "simple": 32,
+        "stabilizer_negative": {
+          "group_free": true,
+          "representative": null,
+          "stabilizer_size": 1
+        },
+        "support_calls": 1,
+        "support_route_exact": true,
+        "t_hat": 3,
+        "t_hat_P_eq_Q": true,
+        "t_hat_matches_fixture": true,
+        "wall_seconds": 0.1380246999906376,
+        "zeros": 65
+      },
+      "name": "larger_p67_r73",
+      "p": 67,
+      "r": 73,
+      "r2": 5329,
+      "support_stats": {
+        "direct_grid": {
+          "entries_by_orbit_histogram": {
+            "24": 222,
+            "3": 1
+          },
+          "grid_iterations": 5329,
+          "orbit_size_histogram": {
+            "1": 1,
+            "24": 222
+          },
+          "origin_required": 3,
+          "seen_entries": 5329,
+          "seen_is_r2": true,
+          "support_orbits": 223,
+          "total_required_entries": 5331
+        },
+        "direct_grid_matches_line_formula": true,
+        "evaluated_equals_reported": true,
+        "evaluated_equals_unique": true,
+        "evaluated_tensor_entries": 5331,
+        "evaluated_tensor_entries_reported": 5331,
+        "group_structure": {
+          "all_determinants_nonzero": true,
+          "closed_under_multiplication": true,
+          "group_free_on_nonzero_vectors": true,
+          "identity_present": true,
+          "nonidentity_eigenvalue_one_count": 0
+        },
+        "independent_eigenvalue_one_present": false,
+        "line_orbit_audit": {
+          "bad_k_divisibility_count": 0,
+          "grid_scan_lines": 74,
+          "line_orbits": 20,
+          "line_permutation_mod_r_muls": 5256,
+          "line_permutation_outputs": 1776,
+          "line_size_histogram": {
+            "2": 3,
+            "4": 17
+          },
+          "line_stabilizer_k_histogram": {
+            "12": 3,
+            "6": 17
+          },
+          "lines_partition_exact": true,
+          "nonzero_support_orbits": 222,
+          "orbit_size_histogram": {
+            "1": 1,
+            "24": 222
+          },
+          "partitioned_lines": 74,
+          "point_partition_exact": true,
+          "point_partition_total": 5329,
+          "support_orbits": 223
+        },
+        "line_specs_helper_meta": {
+          "cache_keys": 2,
+          "k_sizes_from_candidate_helper": {
+            "12": 3,
+            "6": 17
+          },
+          "line_orbits": 20,
+          "line_sizes_from_candidate_helper": {
+            "2": 3,
+            "4": 17
+          },
+          "nonzero_reps_sum": 222,
+          "special_orbits_defined_as_lenK_gt_lenlambdas": 3
+        },
+        "needs_stabilizer_correction": false,
+        "nonzero_orbit_histogram_match": true,
+        "nonzero_orbit_representatives": 222,
+        "nonzero_support_orbits": 222,
+        "orbit_histogram_match": false,
+        "origin_orbit_omitted_from_reported": true,
+        "origin_required": 3,
+        "provider_wall_seconds": 0.04140899999765679,
+        "reported_expanded_equals_unique": true,
+        "reported_orbit_histogram": {
+          "24": 222
+        },
+        "reported_orbit_histogram_is_wrong": true,
+        "required_entries_per_orbit_independent": 24,
+        "required_entries_per_orbit_reported": 24,
+        "support_label_work_3_per_orbit": 669,
+        "support_label_work_below_r2": true,
+        "support_orbits": 223,
+        "support_orbits_independent": 223,
+        "support_orbits_match": true,
+        "transform_checks": 1440,
+        "transform_checks_independent": {
+          "checks": 1440,
+          "full_grid": false,
+          "points_checked": 20,
+          "transform_identity_exact": true
+        },
+        "transform_identity_exact_reported": true,
+        "true_nonzero_orbit_histogram": {
+          "24": 222
+        },
+        "true_orbit_histogram": {
+          "1": 1,
+          "24": 222
+        },
+        "unique_required_tensor_entries": 5331,
+        "vector_batches": 1
+      },
+      "t": 3,
+      "work_ledger": {
+        "additional_counted_written_muls": 76901,
+        "batch_ff2_elements_match": true,
+        "batch_ff2_expected_elements": 15984,
+        "batch_ff2_mul_elements": 15984,
+        "batch_ff2_mul_python_calls": 72,
+        "batch_tensor_bilinear_fp_muls": 63936,
+        "batch_tensor_ff2_elements": 15984,
+        "batch_tensor_written_muls": 79920,
+        "candidate_component_delta": 6,
+        "candidate_omits_scale_accum_fp_muls": 79914,
+        "candidate_reconstruction_scalar_fp_muls": 31974,
+        "candidate_tensor_entry_fp2_muls": 15993,
+        "component_scaling_fp_muls": 31968,
+        "core_above_r2": true,
+        "core_bilinear_fp_muls": 175824,
+        "core_over_r2": 35.99324451116532,
+        "core_written_muls": 191808,
+        "counted_written_muls_lower_bound": 268709,
+        "derive_transform_calls": 1440,
+        "derive_transform_calls_match": true,
+        "eval_tensor_calls": 2883,
+        "eval_tensor_calls_match": true,
+        "evaluated_tensor_entries": 5331,
+        "group_order": 24,
+        "kernel_scale_omitted_fp_muls": 79920,
+        "lower_bound_above_r2": true,
+        "lower_bound_over_r2": 50.423906924376055,
+        "mul2_calls": 11532,
+        "mul2_calls_match": true,
+        "mul2_expected": 11532,
+        "nonzero_orbits": 222,
+        "operation_model": "source-level integer/Fp products in the active contraction kernel; written counts include each `nr * a1 * b1` intermediate product, exclude additions, mod reductions, inversions, O(r) setup helpers and fixed 81-label analytic_dl",
+        "q_required_entries": 24,
+        "r2": 5329,
+        "scale_accum_fp_muls": 111888,
+        "scale_accum_terms": 15984,
+        "scale_accum_terms_over_support_label_work": 23.89237668161435,
+        "subtract_checks": {
+          "batch_ff2_elements": true,
+          "derive_calls": true,
+          "eval_calls": true,
+          "mul2_calls": true
+        }
+      }
+    },
+    {
+      "A": 0,
+      "B": 10,
+      "P": [
+        1,
+        18
+      ],
+      "Q": [
+        299,
+        205
+      ],
+      "active_route": {
+        "K_bad_pairs": 0,
+        "K_certificate": false,
+        "K_rank_flint": 323,
+        "K_rows_built": 328,
+        "To_symmetric": true,
+        "derivative_bad_pairs": 0,
+        "derivative_pairs_checked": 30625,
+        "eq_ok": true,
+        "forbidden_counters": {
+          "active_legacy_orbit_calls": 0,
+          "active_legacy_stream_calls": 0,
+          "cf_get_tensor": 0,
+          "find_E3_points": 0,
+          "full_box_provider_calls": 0,
+          "full_box_table": 0,
+          "inner_inverse": 0,
+          "meshgrid": 0,
+          "orbit_batches_calls": 0,
+          "orbit_stream_calls": 0,
+          "original_norm_W": 0,
+          "route_label_provider_calls": 0
+        },
+        "forbidden_zero": true,
+        "multi": 33,
+        "negatives": {},
+        "no_q_index": true,
+        "ok": true,
+        "orbit_sizes_reported": {
+          "24": 5075
+        },
+        "orbit_sizes_true": {
+          "1": 1,
+          "24": 5075
+        },
+        "peak_rss_kib": 422192,
+        "rank_To": 16,
+        "ratio_groups": 4,
+        "reference_route": {
+          "all_21_keys_match": true,
+          "all_extra_match": true,
+          "eq_ok": true,
+          "extra_match": {
+            "D": true,
+            "K_certificate": true,
+            "alpha": true,
+            "beta": true,
+            "c": true,
+            "dD": true
+          },
+          "keys": {
+            "B_zero_ok": true,
+            "K_bad_pairs": true,
+            "To_symmetric": true,
+            "derivative_bad_pairs": true,
+            "derivative_pairs_checked": true,
+            "eq_ok": true,
+            "etale_geometric_points": true,
+            "etale_psi3_squarefree": true,
+            "etale_rational_points": true,
+            "etale_x_roots_Fp2": true,
+            "frame_y": true,
+            "multi": true,
+            "norm_ok": true,
+            "ok": true,
+            "rank_To": true,
+            "ratio_cols": true,
+            "ratio_groups": true,
+            "shift_ok": true,
+            "simple": true,
+            "t_hat": true,
+            "zeros": true
+          },
+          "ok": true,
+          "t_hat": 17,
+          "wall_seconds": 0.6137952000135556
+        },
+        "simple": 32,
+        "stabilizer_negative": {
+          "group_free": true,
+          "representative": null,
+          "stabilizer_size": 1
+        },
+        "support_calls": 1,
+        "support_route_exact": true,
+        "t_hat": 17,
+        "t_hat_P_eq_Q": true,
+        "t_hat_matches_fixture": true,
+        "wall_seconds": 0.7550227000028826,
+        "zeros": 65
+      },
+      "name": "larger_p313_r349",
+      "p": 313,
+      "r": 349,
+      "r2": 121801,
+      "support_stats": {
+        "direct_grid": null,
+        "direct_grid_matches_line_formula": null,
+        "evaluated_equals_reported": true,
+        "evaluated_equals_unique": true,
+        "evaluated_tensor_entries": 121803,
+        "evaluated_tensor_entries_reported": 121803,
+        "group_structure": {
+          "all_determinants_nonzero": true,
+          "closed_under_multiplication": true,
+          "group_free_on_nonzero_vectors": true,
+          "identity_present": true,
+          "nonidentity_eigenvalue_one_count": 0
+        },
+        "independent_eigenvalue_one_present": false,
+        "line_orbit_audit": {
+          "bad_k_divisibility_count": 0,
+          "grid_scan_lines": 350,
+          "line_orbits": 89,
+          "line_permutation_mod_r_muls": 25128,
+          "line_permutation_outputs": 8400,
+          "line_size_histogram": {
+            "2": 3,
+            "4": 86
+          },
+          "line_stabilizer_k_histogram": {
+            "12": 3,
+            "6": 86
+          },
+          "lines_partition_exact": true,
+          "nonzero_support_orbits": 5075,
+          "orbit_size_histogram": {
+            "1": 1,
+            "24": 5075
+          },
+          "partitioned_lines": 350,
+          "point_partition_exact": true,
+          "point_partition_total": 121801,
+          "support_orbits": 5076
+        },
+        "line_specs_helper_meta": {
+          "cache_keys": 2,
+          "k_sizes_from_candidate_helper": {
+            "12": 3,
+            "6": 86
+          },
+          "line_orbits": 89,
+          "line_sizes_from_candidate_helper": {
+            "2": 3,
+            "4": 86
+          },
+          "nonzero_reps_sum": 5075,
+          "special_orbits_defined_as_lenK_gt_lenlambdas": 3
+        },
+        "needs_stabilizer_correction": false,
+        "nonzero_orbit_histogram_match": true,
+        "nonzero_orbit_representatives": 5075,
+        "nonzero_support_orbits": 5075,
+        "orbit_histogram_match": false,
+        "origin_orbit_omitted_from_reported": true,
+        "origin_required": 3,
+        "provider_wall_seconds": 0.10136219998821616,
+        "reported_expanded_equals_unique": true,
+        "reported_orbit_histogram": {
+          "24": 5075
+        },
+        "reported_orbit_histogram_is_wrong": true,
+        "required_entries_per_orbit_independent": 24,
+        "required_entries_per_orbit_reported": 24,
+        "support_label_work_3_per_orbit": 15228,
+        "support_label_work_below_r2": true,
+        "support_orbits": 5076,
+        "support_orbits_independent": 5076,
+        "support_orbits_match": true,
+        "transform_checks": 1296,
+        "transform_checks_independent": {
+          "checks": 1296,
+          "full_grid": false,
+          "points_checked": 18,
+          "transform_identity_exact": true
+        },
+        "transform_identity_exact_reported": true,
+        "true_nonzero_orbit_histogram": {
+          "24": 5075
+        },
+        "true_orbit_histogram": {
+          "1": 1,
+          "24": 5075
+        },
+        "unique_required_tensor_entries": 121803,
+        "vector_batches": 1
+      },
+      "t": 17,
+      "work_ledger": {
+        "additional_counted_written_muls": 79445,
+        "batch_ff2_elements_match": true,
+        "batch_ff2_expected_elements": 365400,
+        "batch_ff2_mul_elements": 365400,
+        "batch_ff2_mul_python_calls": 72,
+        "batch_tensor_bilinear_fp_muls": 1461600,
+        "batch_tensor_ff2_elements": 365400,
+        "batch_tensor_written_muls": 1827000,
+        "candidate_component_delta": 6,
+        "candidate_omits_scale_accum_fp_muls": 1826994,
+        "candidate_reconstruction_scalar_fp_muls": 730806,
+        "candidate_tensor_entry_fp2_muls": 365409,
+        "component_scaling_fp_muls": 730800,
+        "core_above_r2": true,
+        "core_bilinear_fp_muls": 4019400,
+        "core_over_r2": 35.99970443592417,
+        "core_written_muls": 4384800,
+        "counted_written_muls_lower_bound": 4464245,
+        "derive_transform_calls": 1296,
+        "derive_transform_calls_match": true,
+        "eval_tensor_calls": 2595,
+        "eval_tensor_calls_match": true,
+        "evaluated_tensor_entries": 121803,
+        "group_order": 24,
+        "kernel_scale_omitted_fp_muls": 1827000,
+        "lower_bound_above_r2": true,
+        "lower_bound_over_r2": 36.65195688048538,
+        "mul2_calls": 10380,
+        "mul2_calls_match": true,
+        "mul2_expected": 10380,
+        "nonzero_orbits": 5075,
+        "operation_model": "source-level integer/Fp products in the active contraction kernel; written counts include each `nr * a1 * b1` intermediate product, exclude additions, mod reductions, inversions, O(r) setup helpers and fixed 81-label analytic_dl",
+        "q_required_entries": 24,
+        "r2": 121801,
+        "scale_accum_fp_muls": 2557800,
+        "scale_accum_terms": 365400,
+        "scale_accum_terms_over_support_label_work": 23.995271867612292,
+        "subtract_checks": {
+          "batch_ff2_elements": true,
+          "derive_calls": true,
+          "eval_calls": true,
+          "mul2_calls": true
+        }
+      }
+    }
+  ],
+  "tool_versions": {
+    "numpy": "2.5.5",
+    "python": "3.14.10",
+    "python_flint": "0.9.0"
+  },
+  "wall_seconds": 191.63618410000345
+}
