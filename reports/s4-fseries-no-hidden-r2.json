@@ -1,0 +1,83 @@
+{
+  "candidate": "935cdb6",
+  "fdouble_work": {
+    "20": {
+      "direct_ball": 21,
+      "direct_ball_visits": 25,
+      "direct_calls": 28,
+      "direct_raw": 163,
+      "direct_u_visits": 191,
+      "seen": 101,
+      "square_calls": 3,
+      "square_pair_terms": 1220,
+      "square_root_calls": 12,
+      "square_root_pairs": 6500,
+      "support": 12
+    },
+    "40": {
+      "direct_ball": 37,
+      "direct_ball_visits": 49,
+      "direct_calls": 36,
+      "direct_raw": 309,
+      "direct_u_visits": 369,
+      "seen": 208,
+      "square_calls": 4,
+      "square_pair_terms": 4136,
+      "square_root_calls": 16,
+      "square_root_pairs": 44260,
+      "support": 21
+    }
+  },
+  "gate": "s4-fseries-no-hidden-r2",
+  "limits": [
+    "Fdouble support tests use fixed m=2/H small and frame generation O(r)",
+    "reported full-route parity includes r^2 _eval_one_label comparator work; this is not Fseries-table work",
+    "no Lp/100x/256-bit claim"
+  ],
+  "source_sha256": {
+    "tooling/fseries_no_hidden_r2_probe.py": "1f4ad4ce1a8effd735e904896c89788dd8868724a6b83d8247336279d82a69b9"
+  },
+  "terminal": [
+    {
+      "W_l": 144,
+      "l": 6,
+      "p": 313,
+      "r": 283,
+      "r_squared": 80089,
+      "smaller_than_r2": true,
+      "terminal_count": 32771,
+      "x_loop_iterations": 204
+    },
+    {
+      "W_l": 147,
+      "l": 6,
+      "p": 313,
+      "r": 349,
+      "r_squared": 121801,
+      "smaller_than_r2": true,
+      "terminal_count": 34146,
+      "x_loop_iterations": 208
+    },
+    {
+      "W_l": 149,
+      "l": 7,
+      "p": 1033,
+      "r": 1087,
+      "r_squared": 1181569,
+      "smaller_than_r2": true,
+      "terminal_count": 35080,
+      "x_loop_iterations": 211
+    },
+    {
+      "W_l": 174,
+      "l": 7,
+      "p": 16477,
+      "r": 16693,
+      "r_squared": 278656249,
+      "smaller_than_r2": true,
+      "terminal_count": 47803,
+      "x_loop_iterations": 247
+    }
+  ],
+  "verdict": "No r^2 traversal in exact_fseries_ball or terminal_support for tested m=2/H=20,40; terminal output computed by O(W_l) arithmetic; route parity comparator separately uses r^2 label sums."
+}
