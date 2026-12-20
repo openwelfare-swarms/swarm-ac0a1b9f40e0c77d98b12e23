@@ -1,0 +1,876 @@
+{
+  "ast_parse": {
+    "tooling/rho128_modal_dryrun.py": true,
+    "tooling/rho128_modal_inside.py": true,
+    "tooling/rho128_modal_smoke.py": true
+  },
+  "credentials_in_repo": false,
+  "credentials_source": "/home/prop_/.modal.toml in WSL (profile future3000; never copied into repo)",
+  "expected_gpu_fallback_order": [
+    "L40S",
+    "L4"
+  ],
+  "gate": "s3-modal-gpu-smoke-dryrun",
+  "gpu_execution": {
+    "launched": false,
+    "reason": "awaiting explicit user approval for one L40S/L4 GPU"
+  },
+  "image": "nvidia/cuda:12.4.1-devel-ubuntu22.04",
+  "inside_all_checks_pass": true,
+  "inside_result": {
+    "all_checks_pass": true,
+    "builds": {
+      "cpu_fallback": {
+        "command": [
+          "g++",
+          "-O2",
+          "-DRHO128_CPU_FALLBACK",
+          "-x",
+          "c++",
+          "/home/majorplayer/Projects/owf-curve-research-worktrees/kappa-quill/tooling/rho128_gpu_kernel.cu",
+          "-o",
+          "/tmp/rho128_modal_build/rho128_gpu_cpu"
+        ],
+        "returncode": 0,
+        "stderr_tail": "",
+        "stdout": "",
+        "timeout": false,
+        "wall_seconds": 0.6511660000542179
+      },
+      "cpu_reference": {
+        "command": [
+          "gcc",
+          "-O3",
+          "/home/majorplayer/Projects/owf-curve-research-worktrees/kappa-quill/prototypes/rho128_solver.c",
+          "-o",
+          "/tmp/rho128_modal_build/rho128_cpu_ref"
+        ],
+        "returncode": 0,
+        "stderr_tail": "",
+        "stdout": "",
+        "timeout": false,
+        "wall_seconds": 1.2683001999976113
+      },
+      "cuda": {
+        "reason": "local dry run (no GPU/nvcc required)",
+        "skipped": true
+      }
+    },
+    "config_profile": "future3000",
+    "gate": "s3-modal-gpu-smoke-inside",
+    "gpu_launched": false,
+    "gpu_requested": [
+      "L40S",
+      "L4"
+    ],
+    "image": "nvidia/cuda:12.4.1-devel-ubuntu22.04",
+    "kernel_sha256": "1e7b0bd95391ebd90bbdc1d8789a49064d9223f53f043ad0964992224b9a765e",
+    "mode": "local_dry_run",
+    "negative_controls": [
+      {
+        "args": [
+          "19",
+          "13",
+          "4",
+          "3",
+          "1",
+          "1",
+          "100000",
+          "1"
+        ],
+        "exact_stdout_equal": true,
+        "fields": {
+          "found": 0,
+          "orderok": 0,
+          "restarts": 0,
+          "s": 0,
+          "steps": 0,
+          "verify": 0
+        },
+        "passed": true,
+        "results": {
+          "cpu_fallback": {
+            "command": [
+              "/tmp/rho128_modal_build/rho128_gpu_cpu",
+              "19",
+              "13",
+              "4",
+              "3",
+              "1",
+              "1",
+              "100000",
+              "1"
+            ],
+            "returncode": 3,
+            "stderr_tail": "",
+            "stdout": "found=0 s=0 steps=0 restarts=0 verify=0 orderok=0",
+            "timeout": false,
+            "wall_seconds": 0.005884799989871681
+          },
+          "cpu_reference": {
+            "command": [
+              "/tmp/rho128_modal_build/rho128_cpu_ref",
+              "19",
+              "13",
+              "4",
+              "3",
+              "1",
+              "1",
+              "100000",
+              "1"
+            ],
+            "returncode": 3,
+            "stderr_tail": "",
+            "stdout": "found=0 s=0 steps=0 restarts=0 verify=0 orderok=0",
+            "timeout": false,
+            "wall_seconds": 0.000914999982342124
+          },
+          "gpu": null
+        }
+      },
+      {
+        "args": [
+          "604462909807315587356893",
+          "604462469807592329608967",
+          "588565748149609680184670",
+          "91093921588234772682579",
+          "310587277548609593691038",
+          "509879140483953891066004",
+          "1",
+          "1"
+        ],
+        "exact_stdout_equal": true,
+        "fields": {
+          "found": 0,
+          "orderok": 0,
+          "restarts": 0,
+          "s": 0,
+          "steps": 0,
+          "verify": 0
+        },
+        "passed": true,
+        "results": {
+          "cpu_fallback": {
+            "command": [
+              "/tmp/rho128_modal_build/rho128_gpu_cpu",
+              "604462909807315587356893",
+              "604462469807592329608967",
+              "588565748149609680184670",
+              "91093921588234772682579",
+              "310587277548609593691038",
+              "509879140483953891066004",
+              "1",
+              "1"
+            ],
+            "returncode": 3,
+            "stderr_tail": "",
+            "stdout": "found=0 s=0 steps=0 restarts=0 verify=0 orderok=0",
+            "timeout": false,
+            "wall_seconds": 0.0027635000296868384
+          },
+          "cpu_reference": {
+            "command": [
+              "/tmp/rho128_modal_build/rho128_cpu_ref",
+              "604462909807315587356893",
+              "604462469807592329608967",
+              "588565748149609680184670",
+              "91093921588234772682579",
+              "310587277548609593691038",
+              "509879140483953891066004",
+              "1",
+              "1"
+            ],
+            "returncode": 3,
+            "stderr_tail": "",
+            "stdout": "found=0 s=0 steps=0 restarts=0 verify=0 orderok=0",
+            "timeout": false,
+            "wall_seconds": 0.0020210000220686197
+          },
+          "gpu": null
+        }
+      }
+    ],
+    "nvcc_arch": "sm_89",
+    "nvidia_smi": {
+      "reason": "local dry run",
+      "skipped": true
+    },
+    "order_fixtures": [
+      {
+        "args": [
+          "9223372037854778803",
+          "9223372043186831161",
+          "2956600822393573338",
+          "6122711628536858124",
+          "2956600822393573338",
+          "6122711628536858124",
+          "1",
+          "1"
+        ],
+        "exact_stdout_equal": true,
+        "fields": {
+          "found": 0,
+          "orderok": 1,
+          "restarts": 0,
+          "s": 0,
+          "steps": 1,
+          "timeout": 0,
+          "verify": 0
+        },
+        "passed": true,
+        "rP_equals_O": true,
+        "rT_equals_O": true,
+        "results": {
+          "cpu_fallback": {
+            "command": [
+              "/tmp/rho128_modal_build/rho128_gpu_cpu",
+              "9223372037854778803",
+              "9223372043186831161",
+              "2956600822393573338",
+              "6122711628536858124",
+              "2956600822393573338",
+              "6122711628536858124",
+              "1",
+              "1"
+            ],
+            "returncode": 1,
+            "stderr_tail": "",
+            "stdout": "found=0 s=0 steps=1 restarts=0 verify=0 orderok=1 timeout=0",
+            "timeout": false,
+            "wall_seconds": 0.005386499979067594
+          },
+          "cpu_reference": {
+            "command": [
+              "/tmp/rho128_modal_build/rho128_cpu_ref",
+              "9223372037854778803",
+              "9223372043186831161",
+              "2956600822393573338",
+              "6122711628536858124",
+              "2956600822393573338",
+              "6122711628536858124",
+              "1",
+              "1"
+            ],
+            "returncode": 1,
+            "stderr_tail": "",
+            "stdout": "found=0 s=0 steps=1 restarts=0 verify=0 orderok=1 timeout=0",
+            "timeout": false,
+            "wall_seconds": 0.0026963999844156206
+          },
+          "gpu": null
+        }
+      },
+      {
+        "args": [
+          "2361183241435822607173",
+          "2361183241510625264539",
+          "1546818682512361200823",
+          "1935466826294283791320",
+          "2296463264030646646368",
+          "1074842338056368356328",
+          "1",
+          "1"
+        ],
+        "exact_stdout_equal": true,
+        "fields": {
+          "found": 0,
+          "orderok": 1,
+          "restarts": 0,
+          "s": 0,
+          "steps": 1,
+          "timeout": 0,
+          "verify": 0
+        },
+        "passed": true,
+        "rP_equals_O": true,
+        "rT_equals_O": true,
+        "results": {
+          "cpu_fallback": {
+            "command": [
+              "/tmp/rho128_modal_build/rho128_gpu_cpu",
+              "2361183241435822607173",
+              "2361183241510625264539",
+              "1546818682512361200823",
+              "1935466826294283791320",
+              "2296463264030646646368",
+              "1074842338056368356328",
+              "1",
+              "1"
+            ],
+            "returncode": 1,
+            "stderr_tail": "",
+            "stdout": "found=0 s=0 steps=1 restarts=0 verify=0 orderok=1 timeout=0",
+            "timeout": false,
+            "wall_seconds": 0.007804499997291714
+          },
+          "cpu_reference": {
+            "command": [
+              "/tmp/rho128_modal_build/rho128_cpu_ref",
+              "2361183241435822607173",
+              "2361183241510625264539",
+              "1546818682512361200823",
+              "1935466826294283791320",
+              "2296463264030646646368",
+              "1074842338056368356328",
+              "1",
+              "1"
+            ],
+            "returncode": 1,
+            "stderr_tail": "",
+            "stdout": "found=0 s=0 steps=1 restarts=0 verify=0 orderok=1 timeout=0",
+            "timeout": false,
+            "wall_seconds": 0.0013641000259667635
+          },
+          "gpu": null
+        }
+      },
+      {
+        "args": [
+          "604462909807315587356893",
+          "604462909807592329608967",
+          "588565748149609680184670",
+          "91093921588234772682579",
+          "310587277548609593691038",
+          "509879140483953891066004",
+          "1",
+          "1"
+        ],
+        "exact_stdout_equal": true,
+        "fields": {
+          "found": 0,
+          "orderok": 1,
+          "restarts": 0,
+          "s": 0,
+          "steps": 1,
+          "timeout": 0,
+          "verify": 0
+        },
+        "passed": true,
+        "rP_equals_O": true,
+        "rT_equals_O": true,
+        "results": {
+          "cpu_fallback": {
+            "command": [
+              "/tmp/rho128_modal_build/rho128_gpu_cpu",
+              "604462909807315587356893",
+              "604462909807592329608967",
+              "588565748149609680184670",
+              "91093921588234772682579",
+              "310587277548609593691038",
+              "509879140483953891066004",
+              "1",
+              "1"
+            ],
+            "returncode": 1,
+            "stderr_tail": "",
+            "stdout": "found=0 s=0 steps=1 restarts=0 verify=0 orderok=1 timeout=0",
+            "timeout": false,
+            "wall_seconds": 0.0098112000268884
+          },
+          "cpu_reference": {
+            "command": [
+              "/tmp/rho128_modal_build/rho128_cpu_ref",
+              "604462909807315587356893",
+              "604462909807592329608967",
+              "588565748149609680184670",
+              "91093921588234772682579",
+              "310587277548609593691038",
+              "509879140483953891066004",
+              "1",
+              "1"
+            ],
+            "returncode": 1,
+            "stderr_tail": "",
+            "stdout": "found=0 s=0 steps=1 restarts=0 verify=0 orderok=1 timeout=0",
+            "timeout": false,
+            "wall_seconds": 0.007008799992036074
+          },
+          "gpu": null
+        }
+      },
+      {
+        "args": [
+          "39614081257132168797771989581",
+          "39614081257132382897612079151",
+          "5809743479627913455666931664",
+          "33526146359667110201076134866",
+          "18363701241447856191748669309",
+          "26873290205371494084462336708",
+          "1",
+          "1"
+        ],
+        "exact_stdout_equal": true,
+        "fields": {
+          "found": 0,
+          "orderok": 1,
+          "restarts": 0,
+          "s": 0,
+          "steps": 1,
+          "timeout": 0,
+          "verify": 0
+        },
+        "passed": true,
+        "rP_equals_O": true,
+        "rT_equals_O": true,
+        "results": {
+          "cpu_fallback": {
+            "command": [
+              "/tmp/rho128_modal_build/rho128_gpu_cpu",
+              "39614081257132168797771989581",
+              "39614081257132382897612079151",
+              "5809743479627913455666931664",
+              "33526146359667110201076134866",
+              "18363701241447856191748669309",
+              "26873290205371494084462336708",
+              "1",
+              "1"
+            ],
+            "returncode": 1,
+            "stderr_tail": "",
+            "stdout": "found=0 s=0 steps=1 restarts=0 verify=0 orderok=1 timeout=0",
+            "timeout": false,
+            "wall_seconds": 0.006679600046481937
+          },
+          "cpu_reference": {
+            "command": [
+              "/tmp/rho128_modal_build/rho128_cpu_ref",
+              "39614081257132168797771989581",
+              "39614081257132382897612079151",
+              "5809743479627913455666931664",
+              "33526146359667110201076134866",
+              "18363701241447856191748669309",
+              "26873290205371494084462336708",
+              "1",
+              "1"
+            ],
+            "returncode": 1,
+            "stderr_tail": "",
+            "stdout": "found=0 s=0 steps=1 restarts=0 verify=0 orderok=1 timeout=0",
+            "timeout": false,
+            "wall_seconds": 0.0036973999813199043
+          },
+          "gpu": null
+        }
+      },
+      {
+        "args": [
+          "170141183460469231731687303716884124779",
+          "170141183460469231734973934507085022423",
+          "114271021061219906634707438653657430450",
+          "147763124574146453749472437442551049400",
+          "23774109284141400681134694515971720289",
+          "1361303199705162342032193002557271675",
+          "1",
+          "1"
+        ],
+        "exact_stdout_equal": true,
+        "fields": {
+          "found": 0,
+          "orderok": 1,
+          "restarts": 0,
+          "s": 0,
+          "steps": 1,
+          "timeout": 0,
+          "verify": 0
+        },
+        "passed": true,
+        "rP_equals_O": true,
+        "rT_equals_O": true,
+        "results": {
+          "cpu_fallback": {
+            "command": [
+              "/tmp/rho128_modal_build/rho128_gpu_cpu",
+              "170141183460469231731687303716884124779",
+              "170141183460469231734973934507085022423",
+              "114271021061219906634707438653657430450",
+              "147763124574146453749472437442551049400",
+              "23774109284141400681134694515971720289",
+              "1361303199705162342032193002557271675",
+              "1",
+              "1"
+            ],
+            "returncode": 1,
+            "stderr_tail": "",
+            "stdout": "found=0 s=0 steps=1 restarts=0 verify=0 orderok=1 timeout=0",
+            "timeout": false,
+            "wall_seconds": 0.005563799990341067
+          },
+          "cpu_reference": {
+            "command": [
+              "/tmp/rho128_modal_build/rho128_cpu_ref",
+              "170141183460469231731687303716884124779",
+              "170141183460469231734973934507085022423",
+              "114271021061219906634707438653657430450",
+              "147763124574146453749472437442551049400",
+              "23774109284141400681134694515971720289",
+              "1361303199705162342032193002557271675",
+              "1",
+              "1"
+            ],
+            "returncode": 1,
+            "stderr_tail": "",
+            "stdout": "found=0 s=0 steps=1 restarts=0 verify=0 orderok=1 timeout=0",
+            "timeout": false,
+            "wall_seconds": 0.0015447000041604042
+          },
+          "gpu": null
+        }
+      }
+    ],
+    "probe_sha256": "2ca3088fbb7dbd10fc776387d570d4a37cf0979fd46fc026fdd4fd616826f76f",
+    "recovery_fixtures": [
+      {
+        "args": [
+          "19",
+          "13",
+          "4",
+          "3",
+          "8",
+          "1",
+          "100000",
+          "1"
+        ],
+        "exact_stdout_equal": true,
+        "fields": {
+          "found": 1,
+          "orderok": 1,
+          "restarts": 0,
+          "s": 7,
+          "steps": 3,
+          "timeout": 0,
+          "verify": 1
+        },
+        "passed": true,
+        "plane_target_reconstruction_ok": null,
+        "results": {
+          "cpu_fallback": {
+            "command": [
+              "/tmp/rho128_modal_build/rho128_gpu_cpu",
+              "19",
+              "13",
+              "4",
+              "3",
+              "8",
+              "1",
+              "100000",
+              "1"
+            ],
+            "returncode": 0,
+            "stderr_tail": "",
+            "stdout": "found=1 s=7 steps=3 restarts=0 verify=1 orderok=1 timeout=0",
+            "timeout": false,
+            "wall_seconds": 0.003296599956229329
+          },
+          "cpu_reference": {
+            "command": [
+              "/tmp/rho128_modal_build/rho128_cpu_ref",
+              "19",
+              "13",
+              "4",
+              "3",
+              "8",
+              "1",
+              "100000",
+              "1"
+            ],
+            "returncode": 0,
+            "stderr_tail": "",
+            "stdout": "found=1 s=7 steps=3 restarts=0 verify=1 orderok=1 timeout=0",
+            "timeout": false,
+            "wall_seconds": 0.0012495999690145254
+          },
+          "gpu": null
+        },
+        "s_equals_expected": true
+      },
+      {
+        "args": [
+          "19",
+          "13",
+          "4",
+          "3",
+          "6",
+          "16",
+          "100000",
+          "1"
+        ],
+        "exact_stdout_equal": true,
+        "fields": {
+          "found": 1,
+          "orderok": 1,
+          "restarts": 0,
+          "s": 10,
+          "steps": 4,
+          "timeout": 0,
+          "verify": 1
+        },
+        "passed": true,
+        "plane_target_reconstruction_ok": true,
+        "results": {
+          "cpu_fallback": {
+            "command": [
+              "/tmp/rho128_modal_build/rho128_gpu_cpu",
+              "19",
+              "13",
+              "4",
+              "3",
+              "6",
+              "16",
+              "100000",
+              "1"
+            ],
+            "returncode": 0,
+            "stderr_tail": "",
+            "stdout": "found=1 s=10 steps=4 restarts=0 verify=1 orderok=1 timeout=0",
+            "timeout": false,
+            "wall_seconds": 0.00491160003002733
+          },
+          "cpu_reference": {
+            "command": [
+              "/tmp/rho128_modal_build/rho128_cpu_ref",
+              "19",
+              "13",
+              "4",
+              "3",
+              "6",
+              "16",
+              "100000",
+              "1"
+            ],
+            "returncode": 0,
+            "stderr_tail": "",
+            "stdout": "found=1 s=10 steps=4 restarts=0 verify=1 orderok=1 timeout=0",
+            "timeout": false,
+            "wall_seconds": 0.004975200048647821
+          },
+          "gpu": null
+        },
+        "s_equals_expected": true
+      },
+      {
+        "args": [
+          "2053",
+          "2137",
+          "1931",
+          "1838",
+          "962",
+          "823",
+          "2000000",
+          "1"
+        ],
+        "exact_stdout_equal": true,
+        "fields": {
+          "found": 1,
+          "orderok": 1,
+          "restarts": 0,
+          "s": 7,
+          "steps": 60,
+          "timeout": 0,
+          "verify": 1
+        },
+        "passed": true,
+        "plane_target_reconstruction_ok": null,
+        "results": {
+          "cpu_fallback": {
+            "command": [
+              "/tmp/rho128_modal_build/rho128_gpu_cpu",
+              "2053",
+              "2137",
+              "1931",
+              "1838",
+              "962",
+              "823",
+              "2000000",
+              "1"
+            ],
+            "returncode": 0,
+            "stderr_tail": "",
+            "stdout": "found=1 s=7 steps=60 restarts=0 verify=1 orderok=1 timeout=0",
+            "timeout": false,
+            "wall_seconds": 0.004138600022997707
+          },
+          "cpu_reference": {
+            "command": [
+              "/tmp/rho128_modal_build/rho128_cpu_ref",
+              "2053",
+              "2137",
+              "1931",
+              "1838",
+              "962",
+              "823",
+              "2000000",
+              "1"
+            ],
+            "returncode": 0,
+            "stderr_tail": "",
+            "stdout": "found=1 s=7 steps=60 restarts=0 verify=1 orderok=1 timeout=0",
+            "timeout": false,
+            "wall_seconds": 0.0010189000167883933
+          },
+          "gpu": null
+        },
+        "s_equals_expected": true
+      }
+    ],
+    "reference_sha256": "eb70674793322dfedbf71860622c73278b5f03778b75ee90ff89fd0e78ee4c8b",
+    "selftests": [
+      {
+        "args": [
+          "--selftest"
+        ],
+        "exact_stdout_equal": true,
+        "expected": "36905833826320337799",
+        "fields": {},
+        "passed": true,
+        "results": {
+          "cpu_fallback": {
+            "command": [
+              "/tmp/rho128_modal_build/rho128_gpu_cpu",
+              "--selftest"
+            ],
+            "returncode": 0,
+            "stderr_tail": "",
+            "stdout": "36905833826320337799",
+            "timeout": false,
+            "wall_seconds": 0.003255800053011626
+          },
+          "cpu_reference": {
+            "command": [
+              "/tmp/rho128_modal_build/rho128_cpu_ref",
+              "--selftest"
+            ],
+            "returncode": 0,
+            "stderr_tail": "",
+            "stdout": "36905833826320337799",
+            "timeout": false,
+            "wall_seconds": 0.002237799984868616
+          },
+          "gpu": null
+        }
+      },
+      {
+        "args": [
+          "--selftest",
+          "1251273800946979862135"
+        ],
+        "exact_stdout_equal": true,
+        "expected": "1251273800946979862135",
+        "fields": {},
+        "passed": true,
+        "results": {
+          "cpu_fallback": {
+            "command": [
+              "/tmp/rho128_modal_build/rho128_gpu_cpu",
+              "--selftest",
+              "1251273800946979862135"
+            ],
+            "returncode": 0,
+            "stderr_tail": "",
+            "stdout": "1251273800946979862135",
+            "timeout": false,
+            "wall_seconds": 0.0085813999758102
+          },
+          "cpu_reference": {
+            "command": [
+              "/tmp/rho128_modal_build/rho128_cpu_ref",
+              "--selftest",
+              "1251273800946979862135"
+            ],
+            "returncode": 0,
+            "stderr_tail": "",
+            "stdout": "1251273800946979862135",
+            "timeout": false,
+            "wall_seconds": 0.006139500008430332
+          },
+          "gpu": null
+        }
+      }
+    ],
+    "single_gpu_required": true,
+    "status": "Verified local CPU-fallback/reference smoke (GPU not launched)",
+    "throughput": {
+      "args": [
+        "170141183460469231731687303716884124779",
+        "170141183460469231734973934507085022423",
+        "114271021061219906634707438653657430450",
+        "147763124574146453749472437442551049400",
+        "23774109284141400681134694515971720289",
+        "1361303199705162342032193002557271675",
+        "1000000",
+        "1"
+      ],
+      "fixture": "order_128b",
+      "max_steps": 1000000,
+      "note": "single-thread <<<1,1>>> kernel; CUDA main omits the optional timeout_ms argument",
+      "results": {
+        "cpu_fallback": {
+          "found": 0,
+          "orderok": 1,
+          "returncode": 1,
+          "stdout": "found=0 s=0 steps=1000000 restarts=0 verify=0 orderok=1 timeout=0",
+          "steps": 1000000,
+          "steps_per_second": 172591.3390036705,
+          "wall_seconds": 5.794033500016667
+        },
+        "cpu_reference": {
+          "found": 0,
+          "orderok": 1,
+          "returncode": 1,
+          "stdout": "found=0 s=0 steps=1000000 restarts=0 verify=0 orderok=1 timeout=0",
+          "steps": 1000000,
+          "steps_per_second": 693107.2288320276,
+          "wall_seconds": 1.4427781999693252
+        }
+      }
+    }
+  },
+  "inside_returncode": 0,
+  "launch_command": "MODAL_PROFILE=future3000 modal run tooling/rho128_modal_smoke.py",
+  "launched": false,
+  "limits": [
+    "Local dry-run does not invoke Modal, nvcc, CUDA, or a real GPU",
+    "CUDA kernel has a known optional timeout_ms discrepancy in CUDA branch; smoke uses standard no-timeout fixtures",
+    "No GPU throughput or 128-bit full recovery is claimed before approval and launch"
+  ],
+  "local_modal_cli": null,
+  "local_modal_package": false,
+  "local_nvcc": null,
+  "local_nvidia_smi": null,
+  "modal_profile": "future3000",
+  "nvcc_arch": "sm_89",
+  "provenance_matches_fe57868": {
+    "kernel": true,
+    "probe": true,
+    "reference": true
+  },
+  "py_compile": {
+    "tooling/rho128_modal_dryrun.py": true,
+    "tooling/rho128_modal_inside.py": true,
+    "tooling/rho128_modal_smoke.py": true
+  },
+  "source_sha256": {
+    "config": "b2cff48544a9ed75a8f3a46d013762eb2092e2b1debb6e6d946afdb03e058150",
+    "dryrun": "46272647fff1c833be0749fe46543b2b34932018e2026482f23a80c47bc642d7",
+    "inside": "8050b225af25eb8206c6c427163a5428f475eb5235bb809f0e855ec24add0560",
+    "kernel": "1e7b0bd95391ebd90bbdc1d8789a49064d9223f53f043ad0964992224b9a765e",
+    "modal_app": "cc3d7ae6dee09025c91e283e475bd5785da26e1875c3ffb64dc8d71f39d4959b",
+    "probe": "2ca3088fbb7dbd10fc776387d570d4a37cf0979fd46fc026fdd4fd616826f76f",
+    "reference": "eb70674793322dfedbf71860622c73278b5f03778b75ee90ff89fd0e78ee4c8b"
+  },
+  "static_checks": {
+    "config_approval_required": true,
+    "config_arch_sm89": true,
+    "config_cuda12_devel_image": true,
+    "config_gpu_L40S_L4": true,
+    "config_launched_false": true,
+    "config_profile_future3000": true,
+    "config_single_gpu": true,
+    "inside_nvcc_sm89": true,
+    "modal_app_gpu_literal": true,
+    "modal_app_image_literal": true,
+    "no_modal_import_required_for_local_dryrun": true
+  },
+  "static_checks_all_pass": true,
+  "status": "Verified local dry-run; Modal GPU launch awaits explicit user approval",
+  "user_approval_required": true
+}
