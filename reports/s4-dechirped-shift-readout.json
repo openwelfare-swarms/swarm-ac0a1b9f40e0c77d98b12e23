@@ -1,0 +1,599 @@
+{
+  "gate": "s4-dechirped-shift-readout",
+  "status": "Supported, not verified (independent replay pending): advisor dechirped shift-rank reconstruction verified all 405 outputs exactly on synthetic rank-3 probes p=103/r=17 and p=509/r=127, with coordinate-optimized O(r s^2) work (s=3, q^2 degrades to s=r). Actual geometric frames p19..p313 have s=r for q=1 and all primitive r-th roots (p1033 q=1 also gives s=r; primitive roots unchecked there), so s=o(r) fails and no sub-r^2 dechirped route is obtained on those frames. No 100x/256-bit claim.",
+  "synthetic_rows": [
+    {
+      "name": "synthetic_p103_r17",
+      "p": 103,
+      "r": 17,
+      "q": 64,
+      "synthetic": true,
+      "K_identity_exact": true,
+      "K_rank": 9,
+      "plane_v": [
+        10,
+        10,
+        12,
+        9
+      ],
+      "plane_w": [
+        6,
+        13,
+        12,
+        12
+      ],
+      "isotropic_plane": true,
+      "shift_rank_s": 3,
+      "base_cols": [
+        0,
+        1,
+        2
+      ],
+      "row_sel": [
+        0,
+        17,
+        34
+      ],
+      "minor_det": 53,
+      "minor_nonzero": true,
+      "recurrence_E_exact": true,
+      "recurrence_D_same_L_exact": true,
+      "q_squared_shift_rank": 17,
+      "q_squared_degrades": true,
+      "value_81_exact": true,
+      "deriv_4x81_exact": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "all_405_exact": true,
+      "coordinate_info": {
+        "coordinate_directions": [
+          0,
+          1
+        ],
+        "det": 2,
+        "mixed_coeffs": {
+          "2": [
+            1,
+            7
+          ],
+          "3": [
+            7,
+            16
+          ]
+        }
+      },
+      "negative_dropped_derivative_detected": true,
+      "homogeneous_scaling_rank_preserved": true,
+      "homogeneous_scaling_405_scaled_lambda4": true,
+      "pointwise_random_scaling_rank": 17,
+      "pointwise_scaling_breaks_rank": true,
+      "direct_r2_work_units": 289,
+      "coordinate_work_units_rs2": 153,
+      "work_reduction_ratio": 1.8888888888888888,
+      "s_is_o_r": true
+    },
+    {
+      "name": "synthetic_p509_r127",
+      "p": 509,
+      "r": 127,
+      "q": 16,
+      "synthetic": true,
+      "K_identity_exact": true,
+      "K_rank": 9,
+      "plane_v": [
+        120,
+        28,
+        19,
+        87
+      ],
+      "plane_w": [
+        23,
+        11,
+        100,
+        48
+      ],
+      "isotropic_plane": true,
+      "shift_rank_s": 3,
+      "base_cols": [
+        0,
+        1,
+        2
+      ],
+      "row_sel": [
+        0,
+        127,
+        254
+      ],
+      "minor_det": 75,
+      "minor_nonzero": true,
+      "recurrence_E_exact": true,
+      "recurrence_D_same_L_exact": true,
+      "q_squared_shift_rank": 127,
+      "q_squared_degrades": true,
+      "value_81_exact": true,
+      "deriv_4x81_exact": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "all_405_exact": true,
+      "coordinate_info": {
+        "coordinate_directions": [
+          0,
+          1
+        ],
+        "det": 41,
+        "mixed_coeffs": {
+          "2": [
+            70,
+            59
+          ],
+          "3": [
+            68,
+            70
+          ]
+        }
+      },
+      "negative_dropped_derivative_detected": true,
+      "homogeneous_scaling_rank_preserved": true,
+      "homogeneous_scaling_405_scaled_lambda4": true,
+      "pointwise_random_scaling_rank": 127,
+      "pointwise_scaling_breaks_rank": true,
+      "direct_r2_work_units": 16129,
+      "coordinate_work_units_rs2": 1143,
+      "work_reduction_ratio": 14.11111111111111,
+      "s_is_o_r": true
+    }
+  ],
+  "geometric_rows": [
+    {
+      "name": "canonical_p19_r13",
+      "p": 19,
+      "r": 13,
+      "synthetic": false,
+      "q1_shift_rank": 13,
+      "primitive_factors": [
+        {
+          "degree": 12,
+          "shift_rank": 13,
+          "per_coord": [
+            12,
+            12,
+            13
+          ]
+        }
+      ],
+      "primitive_shift_ranks": [
+        13
+      ],
+      "min_primitive_shift_rank": 13,
+      "max_primitive_shift_rank": 13,
+      "all_primitive_equal_r": true,
+      "s_equals_r_confirmed": true,
+      "primitive_roots_checked": true,
+      "s_equals_r_scope": "q=1 and all primitive r-th roots",
+      "recurrence_check": {
+        "s": 13,
+        "base_cols": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "row_sel": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          26
+        ],
+        "minor_det": 2,
+        "recurrence_exact": true,
+        "L_is_identity_rows": true,
+        "reduces_to_direct": true
+      },
+      "direct_r2_work_units": 169,
+      "coordinate_work_units_rs2": 2197,
+      "work_reduction_ratio": 0.07692307692307693,
+      "s_is_o_r": false,
+      "wall_seconds": 0.00985860003856942
+    },
+    {
+      "name": "larger_p37_r31",
+      "p": 37,
+      "r": 31,
+      "synthetic": false,
+      "q1_shift_rank": 31,
+      "primitive_factors": [
+        {
+          "degree": 6,
+          "shift_rank": 31,
+          "per_coord": [
+            30,
+            30,
+            31
+          ]
+        },
+        {
+          "degree": 6,
+          "shift_rank": 31,
+          "per_coord": [
+            30,
+            30,
+            31
+          ]
+        },
+        {
+          "degree": 6,
+          "shift_rank": 31,
+          "per_coord": [
+            30,
+            30,
+            31
+          ]
+        },
+        {
+          "degree": 6,
+          "shift_rank": 31,
+          "per_coord": [
+            30,
+            30,
+            31
+          ]
+        },
+        {
+          "degree": 6,
+          "shift_rank": 31,
+          "per_coord": [
+            30,
+            30,
+            31
+          ]
+        }
+      ],
+      "primitive_shift_ranks": [
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "min_primitive_shift_rank": 31,
+      "max_primitive_shift_rank": 31,
+      "all_primitive_equal_r": true,
+      "s_equals_r_confirmed": true,
+      "primitive_roots_checked": true,
+      "s_equals_r_scope": "q=1 and all primitive r-th roots",
+      "recurrence_check": {
+        "s": 31,
+        "base_cols": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "row_sel": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          62
+        ],
+        "minor_det": 1,
+        "recurrence_exact": true,
+        "L_is_identity_rows": true,
+        "reduces_to_direct": true
+      },
+      "direct_r2_work_units": 961,
+      "coordinate_work_units_rs2": 29791,
+      "work_reduction_ratio": 0.03225806451612903,
+      "s_is_o_r": false,
+      "wall_seconds": 0.09156380000058562
+    },
+    {
+      "name": "larger_p67_r73",
+      "p": 67,
+      "r": 73,
+      "synthetic": false,
+      "q1_shift_rank": 73,
+      "primitive_factors": [
+        {
+          "degree": 36,
+          "shift_rank": 73,
+          "per_coord": [
+            72,
+            72,
+            73
+          ]
+        },
+        {
+          "degree": 36,
+          "shift_rank": 73,
+          "per_coord": [
+            72,
+            72,
+            73
+          ]
+        }
+      ],
+      "primitive_shift_ranks": [
+        73,
+        73
+      ],
+      "min_primitive_shift_rank": 73,
+      "max_primitive_shift_rank": 73,
+      "all_primitive_equal_r": true,
+      "s_equals_r_confirmed": true,
+      "primitive_roots_checked": true,
+      "s_equals_r_scope": "q=1 and all primitive r-th roots",
+      "direct_r2_work_units": 5329,
+      "coordinate_work_units_rs2": 389017,
+      "work_reduction_ratio": 0.0136986301369863,
+      "s_is_o_r": false,
+      "wall_seconds": 0.10935520002385601
+    },
+    {
+      "name": "larger_p313_r349",
+      "p": 313,
+      "r": 349,
+      "synthetic": false,
+      "q1_shift_rank": 349,
+      "primitive_factors": [
+        {
+          "degree": 29,
+          "shift_rank": 349,
+          "per_coord": [
+            348,
+            348,
+            349
+          ]
+        },
+        {
+          "degree": 29,
+          "shift_rank": 349,
+          "per_coord": [
+            348,
+            348,
+            349
+          ]
+        },
+        {
+          "degree": 29,
+          "shift_rank": 349,
+          "per_coord": [
+            348,
+            348,
+            349
+          ]
+        },
+        {
+          "degree": 29,
+          "shift_rank": 349,
+          "per_coord": [
+            348,
+            348,
+            349
+          ]
+        },
+        {
+          "degree": 29,
+          "shift_rank": 349,
+          "per_coord": [
+            348,
+            348,
+            349
+          ]
+        },
+        {
+          "degree": 29,
+          "shift_rank": 349,
+          "per_coord": [
+            348,
+            348,
+            349
+          ]
+        },
+        {
+          "degree": 29,
+          "shift_rank": 349,
+          "per_coord": [
+            348,
+            348,
+            349
+          ]
+        },
+        {
+          "degree": 29,
+          "shift_rank": 349,
+          "per_coord": [
+            348,
+            348,
+            349
+          ]
+        },
+        {
+          "degree": 29,
+          "shift_rank": 349,
+          "per_coord": [
+            348,
+            348,
+            349
+          ]
+        },
+        {
+          "degree": 29,
+          "shift_rank": 349,
+          "per_coord": [
+            348,
+            348,
+            349
+          ]
+        },
+        {
+          "degree": 29,
+          "shift_rank": 349,
+          "per_coord": [
+            348,
+            348,
+            349
+          ]
+        },
+        {
+          "degree": 29,
+          "shift_rank": 349,
+          "per_coord": [
+            348,
+            348,
+            349
+          ]
+        }
+      ],
+      "primitive_shift_ranks": [
+        349,
+        349,
+        349,
+        349,
+        349,
+        349,
+        349,
+        349,
+        349,
+        349,
+        349,
+        349
+      ],
+      "min_primitive_shift_rank": 349,
+      "max_primitive_shift_rank": 349,
+      "all_primitive_equal_r": true,
+      "s_equals_r_confirmed": true,
+      "primitive_roots_checked": true,
+      "s_equals_r_scope": "q=1 and all primitive r-th roots",
+      "direct_r2_work_units": 121801,
+      "coordinate_work_units_rs2": 42508549,
+      "work_reduction_ratio": 0.0028653295128939827,
+      "s_is_o_r": false,
+      "wall_seconds": 10.332997200021055
+    },
+    {
+      "name": "larger_p1033_r1087",
+      "p": 1033,
+      "r": 1087,
+      "synthetic": false,
+      "q1_shift_rank": 1087,
+      "all_primitive_equal_r": null,
+      "s_equals_r_confirmed": true,
+      "primitive_roots_checked": false,
+      "s_equals_r_scope": "q=1 only",
+      "direct_r2_work_units": 1181569,
+      "coordinate_work_units_rs2": 1284365503,
+      "work_reduction_ratio": 0.0009199632014719411,
+      "s_is_o_r": false,
+      "wall_seconds": 2.8061020000022836
+    }
+  ],
+  "advisor": {
+    "protocol": "official Astra, clean scratch git cwd /tmp/astra_dechirp_scratch, pure finite-ring question, CODEX_HOME=/home/majorplayer/.codex, provider=codex, model=gpt-6.3-astra",
+    "evidence": "reports/s4-dechirped-shift-readout-advisor.txt",
+    "advice": [
+      "Correct A orientation: A_{(i,x),y}=E_i(x+y), independent columns k_b, independent rows I of B, L(y)=B[I,:]^{-1}A[I,y], so L(k_b)=e_b; our initial row-first orientation was fixed.",
+      "Derivative D=q^{-t^2}dC need not share L; either use a joint shift basis or leave derivative unexpanded. Synthetic impulse dC=diag(2,3,5)C shares L and is verified.",
+      "Naive four-factor expansion is O(r s^4); if two directions (including derivative slot when applicable) have unit determinant mod r, use them as coordinates and expand only two mixed factors, giving O(r s^2). M(r) is degree-<r polynomial multiplication; no convolution needed here.",
+      "Full shift rank obstructs compression for that dechirping; constant nonzero scaling, invertible coordinate changes and basis normalization preserve rank; q^2 changes a rank-3 synthetic probe to s=r.",
+      "Geometric frames: exhaustive primitive-root results exclude those choices, not necessarily q=1 or an asymptotic family; we also checked q=1 (s=r)."
+    ],
+    "resolution": "Implemented the corrected column/row normalization, shared-L derivative check, q^2 negative and unit-determinant coordinate O(r s^2) expansion; all 405 outputs exact on both rank-3 synthetic probes. Measured s=r on geometric frames for q=1 and all primitive roots p19..p313, and q=1 p1033; p15 full shift matrix not bounded in this run."
+  },
+  "limits": [
+    "synthetic rank-3 probes verify the algorithm and O(r s^2) coordinate expansion; they are not the geometric frames",
+    "work ratio r^2/(r s^2) counts coordinate-sum work units (channel constant factors omitted), not total Fp multiplications or a 100x claim",
+    "geometric frames p19..p313 have s=r for q=1 and every primitive r-th root; p1033 q=1 rank is r; p15 full shift matrix was not bounded",
+    "full shift rank rules out compression for that dechirping; no claim that no other pointwise scaling or asymptotic family can reduce rank",
+    "no 100x/256-bit claim"
+  ],
+  "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python scripts/s4_dechirped_shift_readout.py --out-json reports/s4-dechirped-shift-readout.json --out-md reports/s4-dechirped-shift-readout.md",
+  "seed": 20261221,
+  "tool_versions": {
+    "python": "3.14.10",
+    "numpy": "2.5.5"
+  },
+  "input_sha256": {
+    "scripts/s4_dechirped_shift_readout.py": "72765bf2a4224b325373a9d1502e94894c023aa32c953d39ff9402dcc09ed07f",
+    "artifacts/prime-field-formal-source/check_formal.py": "39043baa746db8a3e0921603735b1e6fe252eb78a9cf14ccff4b992d1ebf1cd7"
+  },
+  "peak_rss_kib": 237780,
+  "wall_seconds": 14.254739700001664
+}
