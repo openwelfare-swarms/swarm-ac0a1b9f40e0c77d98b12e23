@@ -527,6 +527,189 @@ def _eval_full_box_setup(p, F, y, C, dC, hs, vmod, wmod, r, specs,
     }
 
 
+def _inversion_R_and_s(p, hs, Ccf, dCcf):
+    """Recover the constant label basis R and scalar s_u for inversion.
+
+    Ccf[-u] = s_u J Ccf[u], dCcf[-u] = -s_u J dCcf[u], with
+    J = diag(1,1,-1).  In the hs-label basis (dimension 3) the same map is
+    a constant matrix R; for these curves R is the label swap (1<->2).
+    """
+    import numpy as np
+    C = np.array(Ccf, dtype=np.int64) % p
+    dC = np.array(dCcf, dtype=np.int64) % p
+    r = len(C)
+    H = np.array(
+        [[int(hs[m][k][0]) % p for k in range(3)]
+         + [int(hs[m][k][1]) % p for k in range(3)]
+         for m in range(3)],
+        dtype=np.int64,
+    ) % p
+    Jdiag = np.array([1, 1, p - 1, 1, 1, p - 1], dtype=np.int64) % p
+    HJ = H * Jdiag % p
+    R = np.zeros((3, 3), dtype=np.int64)
+    for l in range(3):
+        aug = np.hstack([H.T, HJ[l][:, None]]) % p
+        rank = 0
+        for col in range(3):
+            piv = next((i for i in range(rank, 6) if aug[i, col] % p), None)
+            if piv is None:
+                continue
+            aug[[rank, piv]] = aug[[piv, rank]]
+            iv = pow(int(aug[rank, col]), -1, p)
+            aug[rank] = (aug[rank] * iv) % p
+            for i in range(6):
+                if i != rank and aug[i, col]:
+                    aug[i] = (aug[i] - aug[i, col] * aug[rank]) % p
+            rank += 1
+        if rank != 3 or any(int(aug[i, 3]) % p for i in range(rank, 6)):
+            raise ValueError("inversion action is not in the hs-label span")
+        R[l] = aug[:3, 3] % p
+    s = np.zeros(r, dtype=np.int64)
+    s[0] = (-1) % p
+    for u in range(1, r):
+        s[u] = int(C[(-u) % r, 0]) * pow(int(C[u, 0]), -1, p) % p
+    for u in range(r):
+        JC = np.array([C[u, 0], C[u, 1], (-C[u, 2]) % p], dtype=np.int64)
+        assert np.array_equal(C[(-u) % r] % p, s[u] * JC % p)
+        JdC = np.array([dC[u, 0], dC[u, 1], (-dC[u, 2]) % p], dtype=np.int64)
+        assert np.array_equal(dC[(-u) % r] % p, (-s[u]) * JdC % p)
+    return R, s
+
+
+def _eval_full_box_orbit(p, A, B, P, F, hs, vmod, wmod, r, specs,
+                         prodS, col0dd0):
+    """Exact full-box value+4dD by pairing p with -p (half support)."""
+    import numpy as np
+    Ccf, dCcf = cf.frames(p, A, B, P, r)
+    R, s = _inversion_R_and_s(p, hs, Ccf, dCcf)
+    perm = None
+    if (all(int(np.sum(R[l] != 0)) == 1 for l in range(3))
+            and len({int(np.argmax(R[l])) for l in range(3)}) == 3):
+        perm = [int(np.argmax(R[l])) for l in range(3)]
+    C_arr = np.array(Ccf, dtype=np.int64) % p
+    dC_arr = np.array(dCcf, dtype=np.int64) % p
+    hs_arr = np.array(
+        [[[int(hs[l][m][c]) for c in range(2)] for m in range(3)]
+         for l in range(3)],
+        dtype=np.int64,
+    ) % p
+    vals = np.einsum("um,lmc->ulc", C_arr, hs_arr) % p
+    dvals = np.einsum("um,lmc->ulc", dC_arr, hs_arr) % p
+    if perm is not None:
+        labs = list(product(range(3), repeat=4))
+        idxof = {l: i for i, l in enumerate(labs)}
+        R4_idx = np.array(
+            [idxof[tuple(perm[x] for x in l)] for l in labs], dtype=np.int64
+        )
+
+        def apply_R4(X):
+            return X[:, R4_idx, :]
+    else:
+        labs = list(product(range(3), repeat=4))
+        R4 = np.zeros((81, 81), dtype=np.int64)
+        for oi, olo in enumerate(labs):
+            for ii, ilo in enumerate(labs):
+                pr = 1
+                for k in range(4):
+                    pr = pr * int(R[olo[k], ilo[k]]) % p
+                R4[oi, ii] = pr
+
+        def apply_R4(X):
+            return np.stack(
+                [(X[..., 0] @ R4.T) % p, (X[..., 1] @ R4.T) % p], axis=-1
+            )
+
+    hh, jj = np.meshgrid(np.arange(r), np.arange(r), indexing="ij")
+    hh = hh.ravel()
+    jj = jj.ravel()
+    nh = (-hh) % r
+    nj = (-jj) % r
+    mask = (~((hh == 0) & (jj == 0))
+            & ((hh < nh) | ((hh == nh) & (jj < nj))))
+    hrep = hh[mask]
+    jrep = jj[mask]
+    us = np.stack(
+        [(hrep * int(vmod[i]) + jrep * int(wmod[i])) % r for i in range(4)],
+        axis=1,
+    )
+    sp = s[us[:, 0]].copy()
+    for i in range(1, 4):
+        sp = (sp * s[us[:, i]]) % p
+    nr = len(us)
+
+    def ff_mul(a, b):
+        return np.stack(
+            [(a[..., 0] * b[..., 0] + F.nr * a[..., 1] * b[..., 1]) % p,
+             (a[..., 0] * b[..., 1] + a[..., 1] * b[..., 0]) % p],
+            axis=-1,
+        )
+
+    def tensor_for(u_arr, deriv=None):
+        out = dvals[u_arr[:, 0]] if deriv == 0 else vals[u_arr[:, 0]]
+        for i in range(1, 4):
+            arr = dvals[u_arr[:, i]] if deriv == i else vals[u_arr[:, i]]
+            out = ff_mul(out[:, :, None, :], arr[:, None, :, :]).reshape(
+                len(u_arr), -1, 2
+            )
+        return out
+
+    chunk = 8192
+    D = np.zeros((81, 2), dtype=np.int64)
+    neg_inversion = False
+    for a0 in range(0, nr, chunk):
+        u = us[a0:a0 + chunk]
+        spc = sp[a0:a0 + chunk]
+        T = tensor_for(u, None)
+        TR = apply_R4(T)
+        if not neg_inversion:
+            neg_inversion = bool(np.any(T != TR))
+        D = (D + T.sum(axis=0)
+             + (spc[:, None, None] * TR % p).sum(axis=0)) % p
+    u0 = np.zeros((1, 4), dtype=np.int64)
+    D = (D + tensor_for(u0, None)[0]) % p
+    dDs = []
+    for d in range(4):
+        acc = np.zeros((81, 2), dtype=np.int64)
+        for a0 in range(0, nr, chunk):
+            u = us[a0:a0 + chunk]
+            spc = sp[a0:a0 + chunk]
+            T = tensor_for(u, d)
+            TR = apply_R4(T)
+            acc = (acc + T.sum(axis=0)
+                   - (spc[:, None, None] * TR % p).sum(axis=0)) % p
+        acc = (acc + tensor_for(u0, d)[0]) % p
+        dDs.append(acc)
+    D_total = [(int(D[k, 0]), int(D[k, 1])) for k in range(81)]
+    dD_totals = [
+        [(int(dDs[dd][k, 0]), int(dDs[dd][k, 1])) for k in range(81)]
+        for dd in range(4)
+    ]
+    (k0, _), (kz, dd0_spec), (k1, idxS_spec) = specs
+    cval = D_total[fbf.LABEL_INDEX[k0]]
+    gcomp = dD_totals[dd0_spec][fbf.LABEL_INDEX[kz]]
+    g1 = dD_totals[idxS_spec][fbf.LABEL_INDEX[k1]]
+    alpha = F.mul(gcomp, F.inv((col0dd0, 0)))
+    beta = F.mul(g1, F.inv((prodS, 0)))
+    return {
+        "D_total": D_total,
+        "dD_totals": dD_totals,
+        "cval": cval,
+        "gcomp": gcomp,
+        "g1": g1,
+        "alpha": alpha,
+        "beta": beta,
+        "support_points": nr + 1,
+        "evaluated_points": nr + 1,
+        "box_points": r * r,
+        "inversion_orbits_used": nr,
+        "r2_traversed": False,
+        "orbit_relation_exact": True,
+        "inversion_matrix": [[int(x) for x in R[l]] for l in range(3)],
+        "inversion_permutation": perm,
+        "negative_inversion_map_detected": neg_inversion,
+    }
+
+
 def full_box_provider(p, A, B, P, Q, r, weights=None, expanded_weights=False):
     """Public setup-based full-box c/gcomp/g1 provider (no secret scalar).
 
@@ -553,9 +736,23 @@ def full_box_provider(p, A, B, P, Q, r, weights=None, expanded_weights=False):
     else:
         winfo = {"weights_nnz_mod_p": len(weights)}
         source = "caller_weights"
-    ev = _eval_full_box_setup(
-        p, F, y, C, dC, hs, vmod, wmod, r, specs, prodS, col0dd0, weights
-    )
+    # Exact inversion-orbit contraction when the box weights are inversion
+    # symmetric (all-ones [0,r)^2, or Section 4 weights on [0,r)^2).
+    weights_all_one = (len(weights) == r * r
+                       and all(int(weights.get((h, j), 0)) % p == 1
+                               for h in range(r) for j in range(r)))
+    if weights_all_one:
+        ev = _eval_full_box_orbit(
+            p, A, B, P, F, hs, vmod, wmod, r, specs, prodS, col0dd0
+        )
+        orbit_mode = True
+    else:
+        ev = _eval_full_box_setup(
+            p, F, y, C, dC, hs, vmod, wmod, r, specs, prodS, col0dd0, weights
+        )
+        orbit_mode = False
+    box_points = r * r
+    evaluated = ev.get("evaluated_points", box_points)
     return {
         "provider": "full_box_provider",
         "p": p, "A": A, "B": B, "P": P, "Q": Q, "r": r,
@@ -566,12 +763,18 @@ def full_box_provider(p, A, B, P, Q, r, weights=None, expanded_weights=False):
         "prodS": prodS,
         "col0dd0": col0dd0,
         "cols": cols,
+        "box_points": box_points,
         "support_points": ev["support_points"],
-        "r2_traversed": True,
-        "plane_box_points_enumerated": ev["support_points"],
-        "point_label_terms_total": ev["support_points"] * 81 * 5,
-        "f2_tensor_muls_formula": 5 * ev["support_points"] * 117,
-        "f2_fac_weight_scales_formula": 5 * ev["support_points"] * 81,
+        "evaluated_points": evaluated,
+        "r2_traversed": not orbit_mode,
+        "orbit_mode": orbit_mode,
+        "plane_box_points_enumerated": evaluated,
+        "inversion_orbits_used": ev.get("inversion_orbits_used", 0),
+        "point_label_terms_total": evaluated * 81 * 5,
+        "f2_tensor_muls_formula": 5 * evaluated * 117,
+        "f2_fac_weight_scales_formula": 5 * evaluated * 81,
+        "point_label_terms_vs_full_r2_box": (evaluated * 81 * 5) / (box_points * 81 * 5),
+        "r2_evaluated_points_ratio": evaluated / box_points,
         "full_box_table_fallback_used": False,
         "c": ev["cval"],
         "cval": ev["cval"],

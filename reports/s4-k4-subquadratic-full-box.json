@@ -1,0 +1,324 @@
+{
+  "curves": [
+    {
+      "D_exact_vs_4db": true,
+      "analytic_exact_vs_4db": true,
+      "box_points": 169,
+      "dD_exact_vs_4db": true,
+      "evaluated_over_box": 0.5029585798816568,
+      "evaluated_points": 85,
+      "f2_tensor_muls_formula": 49725,
+      "full_box_table_fallback_calls": 0,
+      "full_box_table_fallback_used": false,
+      "inversion_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "inversion_orbits_used": 84,
+      "inversion_permutation": [
+        0,
+        2,
+        1
+      ],
+      "name": "canonical_p19_r13",
+      "negative_inversion_map_detected": true,
+      "negative_mu_ok": false,
+      "negative_nonisotropic_ok": false,
+      "orbit_mode": true,
+      "orbit_relation_exact": true,
+      "p": 19,
+      "point_label_terms_total": 34425,
+      "point_label_terms_vs_full_r2_box": 0.5029585798816568,
+      "provider_has_secret_t_parameter": false,
+      "r": 13,
+      "r2_traversed": false,
+      "route_f2_total": 27702,
+      "route_wall_seconds": 0.06758360000094399,
+      "weights_source": "all_ones_box"
+    },
+    {
+      "D_exact_vs_4db": true,
+      "analytic_exact_vs_4db": true,
+      "box_points": 961,
+      "dD_exact_vs_4db": true,
+      "evaluated_over_box": 0.5005202913631633,
+      "evaluated_points": 481,
+      "f2_tensor_muls_formula": 281385,
+      "full_box_table_fallback_calls": 0,
+      "full_box_table_fallback_used": false,
+      "inversion_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "inversion_orbits_used": 480,
+      "inversion_permutation": [
+        0,
+        2,
+        1
+      ],
+      "name": "larger_p37_r31",
+      "negative_inversion_map_detected": true,
+      "negative_mu_ok": false,
+      "negative_nonisotropic_ok": false,
+      "orbit_mode": true,
+      "orbit_relation_exact": true,
+      "p": 37,
+      "point_label_terms_total": 194805,
+      "point_label_terms_vs_full_r2_box": 0.5005202913631633,
+      "provider_has_secret_t_parameter": false,
+      "r": 31,
+      "r2_traversed": false,
+      "route_f2_total": 188552,
+      "route_wall_seconds": 0.12188880000030622,
+      "weights_source": "all_ones_box"
+    },
+    {
+      "D_exact_vs_4db": true,
+      "analytic_exact_vs_4db": true,
+      "box_points": 5329,
+      "dD_exact_vs_4db": true,
+      "evaluated_over_box": 0.5000938262338149,
+      "evaluated_points": 2665,
+      "f2_tensor_muls_formula": 1559025,
+      "full_box_table_fallback_calls": 0,
+      "full_box_table_fallback_used": false,
+      "inversion_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "inversion_orbits_used": 2664,
+      "inversion_permutation": [
+        0,
+        2,
+        1
+      ],
+      "name": "larger_p67_r73",
+      "negative_inversion_map_detected": true,
+      "negative_mu_ok": false,
+      "negative_nonisotropic_ok": false,
+      "orbit_mode": true,
+      "orbit_relation_exact": true,
+      "p": 67,
+      "point_label_terms_total": 1079325,
+      "point_label_terms_vs_full_r2_box": 0.5000938262338149,
+      "provider_has_secret_t_parameter": false,
+      "r": 73,
+      "r2_traversed": false,
+      "route_f2_total": 60205,
+      "route_wall_seconds": 0.10973179998109117,
+      "weights_source": "all_ones_box"
+    },
+    {
+      "D_exact_vs_4db": true,
+      "analytic_exact_vs_4db": true,
+      "box_points": 121801,
+      "dD_exact_vs_4db": true,
+      "evaluated_over_box": 0.5000041050566087,
+      "evaluated_points": 60901,
+      "f2_tensor_muls_formula": 35627085,
+      "full_box_table_fallback_calls": 0,
+      "full_box_table_fallback_used": false,
+      "inversion_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "inversion_orbits_used": 60900,
+      "inversion_permutation": [
+        0,
+        2,
+        1
+      ],
+      "name": "larger_p313_r349",
+      "negative_inversion_map_detected": true,
+      "negative_mu_ok": false,
+      "negative_nonisotropic_ok": false,
+      "orbit_mode": true,
+      "orbit_relation_exact": true,
+      "p": 313,
+      "point_label_terms_total": 24664905,
+      "point_label_terms_vs_full_r2_box": 0.5000041050566087,
+      "provider_has_secret_t_parameter": false,
+      "r": 349,
+      "r2_traversed": false,
+      "route_f2_total": 283078,
+      "route_wall_seconds": 0.7490705999662168,
+      "weights_source": "all_ones_box"
+    }
+  ],
+  "gate": "s4-k4-subquadratic-full-box",
+  "input_sha256": {
+    "prototypes/formal_fseries_full_box.py": "25fa0aae863b201735f913344a791ba239d0cd68b0d9049b5c8e257926f14187",
+    "prototypes/s4_k4_full_derivative_box.py": "2f22c14a29ee4bda01889dd1aa4b7514734dd20065925c1c31a67e411c3ce44f",
+    "scripts/s3_b_full_route.py": "61c7ce2f7aafa330f025b32588dbf0a8f77a5b6c303d579fa38175ee22914ee9"
+  },
+  "limits": [
+    "finite curves/tests only",
+    "inversion-orbit symmetry reduces plane point evaluations to (r^2+1)/2 (strictly below r^2), but each evaluated point still carries all 81 coordinate labels and 5 channels; absolute scalar term count is about half the full r^2 box, not asymptotically sub-r^2",
+    "the K4 H=16 table recursion itself remains no-plane-scan at r2_traversed=false, but this full-box provider uses the exact inversion/interval involution rather than a full-box K4 recursion; full-box K4/interval recursion with no symmetry is still future work",
+    "Section 4 interval weights were checked on p19/p37 (all weights one); p67/p313 use the default all-ones box",
+    "no Lp[1/2,O(1)], 100x, or 256-bit claim"
+  ],
+  "operation_model": "exact F_p/F_p2 arithmetic; inversion pairs plane points p and -p using C[-u]=s_u J C[u], dC[-u]=-s_u J dC[u], and the constant hs-label inversion matrix R (label swap 1<->2); full-box value+4dD evaluated on one representative per orbit plus origin",
+  "peak_rss_kib": 422440,
+  "provider": {
+    "default_expanded_weights": false,
+    "function": "prototypes/s4_k4_full_derivative_box.py::full_box_provider",
+    "secret_t_parameter": false,
+    "setup_only": true,
+    "signature": "(p, A, B, P, Q, r, weights=None, expanded_weights=False)"
+  },
+  "section4_interval_weight_checks": [
+    {
+      "D_exact_vs_4db": true,
+      "analytic_exact_vs_4db": true,
+      "box_points": 169,
+      "dD_exact_vs_4db": true,
+      "evaluated_over_box": 0.5029585798816568,
+      "evaluated_points": 85,
+      "f2_tensor_muls_formula": 49725,
+      "full_box_table_fallback_calls": 0,
+      "full_box_table_fallback_used": false,
+      "inversion_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "inversion_orbits_used": 84,
+      "inversion_permutation": [
+        0,
+        2,
+        1
+      ],
+      "name": "canonical_p19_r13",
+      "negative_inversion_map_detected": true,
+      "negative_mu_ok": false,
+      "negative_nonisotropic_ok": false,
+      "orbit_mode": true,
+      "orbit_relation_exact": true,
+      "p": 19,
+      "point_label_terms_total": 34425,
+      "point_label_terms_vs_full_r2_box": 0.5029585798816568,
+      "provider_has_secret_t_parameter": false,
+      "r": 13,
+      "r2_traversed": false,
+      "route_f2_total": 27702,
+      "route_wall_seconds": 0.04464360000565648,
+      "weights_source": "Section_4_plane_interval_weights"
+    },
+    {
+      "D_exact_vs_4db": true,
+      "analytic_exact_vs_4db": true,
+      "box_points": 961,
+      "dD_exact_vs_4db": true,
+      "evaluated_over_box": 0.5005202913631633,
+      "evaluated_points": 481,
+      "f2_tensor_muls_formula": 281385,
+      "full_box_table_fallback_calls": 0,
+      "full_box_table_fallback_used": false,
+      "inversion_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "inversion_orbits_used": 480,
+      "inversion_permutation": [
+        0,
+        2,
+        1
+      ],
+      "name": "larger_p37_r31",
+      "negative_inversion_map_detected": true,
+      "negative_mu_ok": false,
+      "negative_nonisotropic_ok": false,
+      "orbit_mode": true,
+      "orbit_relation_exact": true,
+      "p": 37,
+      "point_label_terms_total": 194805,
+      "point_label_terms_vs_full_r2_box": 0.5005202913631633,
+      "provider_has_secret_t_parameter": false,
+      "r": 31,
+      "r2_traversed": false,
+      "route_f2_total": 188552,
+      "route_wall_seconds": 0.10043140000198036,
+      "weights_source": "Section_4_plane_interval_weights"
+    }
+  ],
+  "status": "Verified exact inversion-orbit full-box provider: r2_traversed=false, (r^2+1)/2 evaluated points, exact 81-coordinate D/dD and c/alpha/beta parity vs 4db063b on p19/p37/p67/p313; no full_box_table fallback; no Lp/100x/256-bit claim",
+  "wall_seconds": 5.530028399953153
+}
