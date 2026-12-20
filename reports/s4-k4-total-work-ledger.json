@@ -1,0 +1,3795 @@
+{
+  "all_checks_pass": true,
+  "checks": {
+    "all_K_bad_zero": true,
+    "all_K_rank_323": true,
+    "all_K_rows_328": true,
+    "all_accepted_output_hashes_match": true,
+    "all_derivative_bad_zero": true,
+    "all_independent_t_hat_P_eq_Q": true,
+    "all_provider_box_matches_r2": true,
+    "all_provider_eval_half_support_formula": true,
+    "all_provider_orbit_no_r2_traversal": true,
+    "all_rank_To_16": true,
+    "all_recursion_K4_exact": true,
+    "all_recursion_U10_exact": true,
+    "all_recursion_negative_omitted_detected": true,
+    "all_recursion_wall_partition_exact": true,
+    "all_route_eq_ok": true,
+    "all_route_no_q_index": true,
+    "all_route_ok": true,
+    "all_route_wall_partition_exact": true,
+    "all_t_hat_equals_expected": true,
+    "derivative_channel_omission_control_pass": true,
+    "double_count_control_pass": true,
+    "k_assertion_pow_control_pass": true,
+    "omission_control_pass": true,
+    "route_negative_mu_detected": true,
+    "route_negative_nonisotropic_detected": true,
+    "source_manifest_exact": true
+  },
+  "child_peak_rss_kib": 639592,
+  "controls": {
+    "derivative_channel_omission_control": {
+      "channels": [
+        10801,
+        29926,
+        40188,
+        45208,
+        44414
+      ],
+      "delta": 44414,
+      "detected": true,
+      "full_total": 170537,
+      "level": 1,
+      "omitted_channel_4_total": 126123
+    },
+    "double_count_control": {
+      "detected": true,
+      "duplicate_keys": [
+        "provider_contraction"
+      ],
+      "duplicated_stage": "provider_contraction",
+      "expected_overcount": 557019,
+      "observed_overcount": 557019,
+      "overcount_exact": true
+    },
+    "exact_k_assertion_control": {
+      "expected_pow_inv": 98,
+      "matches": true,
+      "measured_pow_inv": 98
+    },
+    "negative_mu_detected": true,
+    "negative_nonisotropic_detected": true,
+    "omission_control": {
+      "delta_exact": true,
+      "detail": {
+        "expected_total": 1450807,
+        "matches": false,
+        "missing": [
+          "provider_contraction"
+        ],
+        "sum": 893788
+      },
+      "detected": true,
+      "expected_delta": 557019,
+      "observed_delta": 557019,
+      "removed_stage": "provider_contraction"
+    },
+    "reconcile_exact": {
+      "expected_total": 1450807,
+      "matches": true,
+      "missing": [],
+      "sum": 1450807
+    },
+    "route_negative_mu": {
+      "derivative_pairs_checked": 49,
+      "eq_ok": true,
+      "ok": false
+    },
+    "route_negative_nonisotropic": {
+      "derivative_pairs_checked": 49,
+      "eq_ok": true,
+      "ok": false
+    }
+  },
+  "crossover": {
+    "cp_terms_below_r2_at_any_tested_rung": true,
+    "first_apply_kd_field_ops_below_r2": null,
+    "first_cp_terms_below_r2": 1087,
+    "first_evaluated_points_below_r2": 13,
+    "first_point_label_terms_below_r2": null,
+    "first_provider_field_ops_below_r2": null,
+    "first_recursion_total_field_ops_below_r2": null,
+    "first_route_total_field_ops_below_r2": null,
+    "interpretation": "The inversion-orbit point core is (r^2+1)/2 < r^2 at every tested rung, but full-box scalar terms, provider Fp work, K assertions, K4 _apply_kd work, and route total field work all stay >= r^2. Only K4 CP square-term count crosses below r^2, first at r=1087.",
+    "rungs": [
+      13,
+      31,
+      73,
+      349,
+      1087
+    ],
+    "total_below_r2_at_any_tested_rung": false
+  },
+  "fixtures": [
+    {
+      "A": 0,
+      "B": 2,
+      "P": [
+        4,
+        3
+      ],
+      "Q": [
+        8,
+        1
+      ],
+      "expected_t": 7,
+      "name": "r13_p19",
+      "p": 19,
+      "r": 13
+    },
+    {
+      "A": 5,
+      "B": 11,
+      "P": [
+        0,
+        14
+      ],
+      "Q": [
+        21,
+        33
+      ],
+      "expected_t": 12,
+      "name": "r31_p37",
+      "p": 37,
+      "r": 31
+    },
+    {
+      "A": 0,
+      "B": 2,
+      "P": [
+        2,
+        12
+      ],
+      "Q": [
+        25,
+        4
+      ],
+      "expected_t": 3,
+      "name": "r73_p67",
+      "p": 67,
+      "r": 73
+    },
+    {
+      "A": 0,
+      "B": 10,
+      "P": [
+        1,
+        18
+      ],
+      "Q": [
+        299,
+        205
+      ],
+      "expected_t": 17,
+      "name": "r349_p313",
+      "p": 313,
+      "r": 349
+    },
+    {
+      "A": 0,
+      "B": 5,
+      "P": [
+        1,
+        218
+      ],
+      "Q": [
+        562,
+        737
+      ],
+      "expected_t": 7,
+      "name": "r1087_p1033",
+      "p": 1033,
+      "r": 1087
+    }
+  ],
+  "gate": "s4-k4-total-work-ledger",
+  "limits": [
+    "finite curves r=13,31,73,349,1087 only; r=16693 not executed because a4e's r^2 weights dict, meshgrid, and old p^2 norm_W exceed the 3 GiB task RSS cap",
+    "a4e provider is inversion-orbit half-support, not the K4 terminal-to-U10 dense table; the two reductions are measured separately",
+    "K4 recursion uses the slow cf.get_tensor and old norm_W p^2 setup in this measurement; fast dd2432b setup removal is not a single-commit ancestor of a4e",
+    "no asymptotic, 100x, or 256-bit claim from finite rungs; code-level r^2 terms are stated explicitly",
+    "wall time is host-dependent and includes instrumentation; field-op/term/point counts are exact for the declared model"
+  ],
+  "manifest_sha256": {
+    "artifacts/prime-field-formal-source/check_formal.py": "39043baa746db8a3e0921603735b1e6fe252eb78a9cf14ccff4b992d1ebf1cd7",
+    "prototypes/deep_compress_probe.py": "330e370d610f3cdf119fb55ded3b44364de51a25dd943652e17e9d467977dca6",
+    "prototypes/formal_fseries_full_box.py": "25fa0aae863b201735f913344a791ba239d0cd68b0d9049b5c8e257926f14187",
+    "prototypes/formal_interval_recursion.py": "2e01c3e142d0260b81ef0c1e9486602e580bfe558291354d9479b8522d56da7b",
+    "prototypes/formal_theta_interval_engine.py": "2626ddbd5e4b9745abbdf025bed54ce2d47ea4e9c05ef63e78465eadac9b1c77",
+    "prototypes/geom_e2e_full.py": "336442b2792b742294f675ed22774fcfb78672e1a84458e8c35a2d4d6e9b68ae",
+    "prototypes/geom_e2e_prototype.py": "5026e6d9ed29281c7f81b05f97ed2e907b2bdacd6f6593d5edd714e554566b0e",
+    "prototypes/s4_k4_full_derivative_box.py": "2f22c14a29ee4bda01889dd1aa4b7514734dd20065925c1c31a67e411c3ce44f",
+    "scripts/s3_b_full_route.py": "61c7ce2f7aafa330f025b32588dbf0a8f77a5b6c303d579fa38175ee22914ee9",
+    "scripts/s3_scalable_b.py": "e7b859b3f1e1fc3a935ef0689a6fa251b2a6d625c0a881d297783652749912ad",
+    "src/box_residue.py": "b788e520b06be0e80f3fee6dc1bd5d6d658d392db6effe1ec5cd3a7e4d5d9ab8"
+  },
+  "operation_model": {
+    "F2_expansion": {
+      "add": "2 Fp add",
+      "inv": "5 Fp mult + 1 Fp sub + 1 pow",
+      "mul": "5 Fp mult + 2 Fp add",
+      "scale": "2 Fp mult",
+      "sub": "2 Fp sub"
+    },
+    "apply_kd": "exact scalar multiply/add for actual K_D shapes",
+    "flint_rref": "one 328x324 rank-323 instance recorded, not expanded",
+    "not_expanded": "Python loop/mod overhead inside direct CP state bookkeeping and frame helper bodies beyond exposed pows/EC adds; wall time is reported separately",
+    "pow_inv_and_EC_add": "one high-level call counted as one operation (not bit-expanded)",
+    "r2_comparison": "r^2 is the plane-box support count; below_r2 checks strict < r^2",
+    "vectorized": "exact elementwise Fp ops from pinned provider/K-assertion source; einsum optimize=False is direct 3-operand contraction"
+  },
+  "peak_rss_kib": 427804,
+  "receipt_sha256": "dd27f7f36365368bf87094c895d279758d0cc983dea676aea9fba8382ebf44bb",
+  "rows": [
+    {
+      "expected_t": 7,
+      "independent_t_hat_check": true,
+      "name": "r13_p19",
+      "p": 19,
+      "r": 13,
+      "r2": 169,
+      "recursion": {
+        "apply_kd": {
+          "add": 1617362028,
+          "below_r2": false,
+          "calls": 181565,
+          "field_ops": 3281588208,
+          "mul": 1664226180,
+          "ratio_to_r2": 19417681.70414201,
+          "shapes": {
+            "shape_225x2025": 585,
+            "shape_36x225": 10443,
+            "shape_9x36": 170537
+          }
+        },
+        "check_flags": {
+          "K4_exact": true,
+          "K4_negative_shift_detected": true,
+          "U10_exact_all_5_channels": true,
+          "negative_omitted_direct_term_detected": true
+        },
+        "command": [
+          "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+          "/home/majorplayer/Projects/owf-curve-research-worktrees/kappa-quill/scripts/s4_k4_total_work_ledger.py",
+          "--worker",
+          "recursion",
+          "{\"name\": \"r13_p19\", \"p\": 19, \"A\": 0, \"B\": 2, \"P\": [4, 3], \"Q\": [8, 1], \"r\": 13, \"expected_t\": 7}"
+        ],
+        "helper_term_ops": {
+          "add_cp": {
+            "calls": 657,
+            "input_terms": 106239,
+            "output_terms": 98796
+          },
+          "dedup_cp": {
+            "calls": 2012,
+            "input_terms": 294641,
+            "output_terms": 246641,
+            "vector_len": 3
+          },
+          "dedup_kron": {
+            "calls": 850,
+            "input_terms": 181565,
+            "matrix_side": 3,
+            "output_terms": 43637
+          },
+          "dense_entries_total": 33713172,
+          "kron_row": {
+            "calls": 43070
+          },
+          "kron_row_dense": {
+            "calls": 43070,
+            "mul": 25863309,
+            "out_entries": 24717879
+          },
+          "materialize_cp": {
+            "add": 62455617,
+            "calls": 938,
+            "mul": 68991777,
+            "n_dim": 8995293,
+            "terms": 47343
+          },
+          "scale_cp": {
+            "calls": 4492,
+            "field_mul": 703374,
+            "input_terms": 235530,
+            "mul": 703374,
+            "output_terms": 204328
+          },
+          "term_ops_total": 951458
+        },
+        "name": "r13_p19",
+        "p": 19,
+        "peak_rss_kib": 354188,
+        "r": 13,
+        "r2": 169,
+        "recursion_wall_seconds": 9.276417199987918,
+        "setup": {
+          "ec_add_by_stage": {
+            "recursion_B_extract": {
+              "add": 57
+            },
+            "recursion_frames_y": {
+              "add": 59
+            }
+          },
+          "ec_add_total": 116,
+          "f2_expanded": {
+            "by_stage": {
+              "other": {
+                "add": 108,
+                "field_ops": 245,
+                "from_f2_raw": {
+                  "add": 27,
+                  "calls": 55,
+                  "inv": 0,
+                  "mul": 27,
+                  "scale": 0,
+                  "sub": 1
+                },
+                "mul": 135,
+                "pow_from_f2_inv": 0,
+                "sub": 2
+              },
+              "recursion_normW": {
+                "add": 3286,
+                "field_ops": 9342,
+                "from_f2_raw": {
+                  "add": 581,
+                  "calls": 1982,
+                  "inv": 17,
+                  "mul": 1062,
+                  "scale": 211,
+                  "sub": 111
+                },
+                "mul": 5817,
+                "pow_from_f2_inv": 17,
+                "sub": 239
+              }
+            },
+            "totals": {
+              "add": 3394,
+              "field_ops": 9587,
+              "mul": 5952,
+              "pow_from_f2_inv": 17,
+              "raw_add": 608,
+              "raw_calls": 2037,
+              "raw_inv": 17,
+              "raw_mul": 1089,
+              "raw_scale": 211,
+              "raw_sub": 112,
+              "sub": 241
+            }
+          },
+          "f2_field_ops": 9587,
+          "get_tensor_extra": {
+            "add": 23427,
+            "compare_data_ops": 1521,
+            "field_ops": 51624,
+            "mul": 28197
+          },
+          "inner_inverse": {
+            "calls": 3,
+            "data": 4747,
+            "field_ops": 385578,
+            "mul": 195096,
+            "shapes": [
+              [
+                13,
+                6,
+                6
+              ],
+              [
+                15,
+                15,
+                15
+              ],
+              [
+                45,
+                45,
+                45
+              ]
+            ],
+            "sub": 190482
+          },
+          "lift_d2_extra": {
+            "add": 240975,
+            "field_ops": 517185,
+            "grid": 15,
+            "mul": 276210,
+            "outputs": 36
+          },
+          "lift_d4_extra": {
+            "add": 40198275,
+            "field_ops": 83150955,
+            "grid": 45,
+            "mul": 42952680,
+            "outputs": 225
+          },
+          "monomials": {
+            "add": 30246,
+            "calls": 243,
+            "field_ops": 120984,
+            "mul": 90738
+          },
+          "pow_by_stage": {
+            "other": {
+              "inv": 74,
+              "pos": 1
+            },
+            "recursion_B_extract": {
+              "inv": 50
+            },
+            "recursion_cf_frames": {
+              "inv": 33,
+              "pos": 87
+            },
+            "recursion_e3": {
+              "inv": 8,
+              "pos": 13
+            },
+            "recursion_frames_y": {
+              "inv": 69,
+              "pos": 43
+            },
+            "recursion_get_tensor": {
+              "inv": 6
+            },
+            "recursion_normW": {
+              "inv": 17
+            }
+          },
+          "pow_totals": {
+            "all": 401,
+            "inv": 257
+          }
+        },
+        "stage_entries": {
+          "recursion_B_extract": 1,
+          "recursion_add_cp": 657,
+          "recursion_apply_kd": 181565,
+          "recursion_cf_frames": 1,
+          "recursion_dedup_cp": 2012,
+          "recursion_dedup_kron": 850,
+          "recursion_e3": 1,
+          "recursion_frames_y": 1,
+          "recursion_get_tensor": 1,
+          "recursion_kron_row": 43070,
+          "recursion_kron_row_dense": 43070,
+          "recursion_materialize_cp": 938,
+          "recursion_monomials": 243,
+          "recursion_normW": 1,
+          "recursion_scale_cp": 4492
+        },
+        "stage_wall_seconds": {
+          "recursion_B_extract": 0.0038356000441126525,
+          "recursion_add_cp": 0.006325300724711269,
+          "recursion_apply_kd": 4.411320895713288,
+          "recursion_cf_frames": 0.00021500000730156898,
+          "recursion_dedup_cp": 0.913804198615253,
+          "recursion_dedup_kron": 0.4077648000093177,
+          "recursion_e3": 0.00020279997261241078,
+          "recursion_frames_y": 0.0001246000174432993,
+          "recursion_get_tensor": 0.00034609995782375336,
+          "recursion_kron_row": 0.08571940567344427,
+          "recursion_kron_row_dense": 1.3671224019490182,
+          "recursion_materialize_cp": 0.5024682009243406,
+          "recursion_monomials": 0.006966899789404124,
+          "recursion_normW": 0.0012681999942287803,
+          "recursion_scale_cp": 0.2816809988580644,
+          "recursion_untracked_wall": 1.2872517977375537
+        },
+        "subprocess_wall_seconds": 9.657387299987022,
+        "terminal": {
+          "U10_mask0_keys": 8,
+          "cp_square_terms_total": 181565,
+          "cp_terms_below_r2": false,
+          "cp_terms_incl_direct_terminal": 181693,
+          "cp_terms_vs_r2": 1075.1065088757396,
+          "direct_entries_grid_field_ops": 4704,
+          "direct_entries_grid_iters": 168,
+          "direct_validation_terms": 119,
+          "levels": {
+            "1": {
+              "below_r2": false,
+              "direct_validation_terms": 61,
+              "limit": 16,
+              "square_terms_by_channel": [
+                10801,
+                29926,
+                40188,
+                45208,
+                44414
+              ],
+              "square_terms_total": 170537,
+              "square_terms_vs_r2": 1009.094674556213
+            },
+            "2": {
+              "below_r2": false,
+              "direct_validation_terms": 37,
+              "limit": 8,
+              "square_terms_by_channel": [
+                837,
+                2022,
+                2418,
+                2604,
+                2562
+              ],
+              "square_terms_total": 10443,
+              "square_terms_vs_r2": 61.79289940828402
+            },
+            "4": {
+              "below_r2": false,
+              "direct_validation_terms": 21,
+              "limit": 4,
+              "square_terms_by_channel": [
+                65,
+                130,
+                130,
+                130,
+                130
+              ],
+              "square_terms_total": 585,
+              "square_terms_vs_r2": 3.4615384615384617
+            }
+          },
+          "terminal_D8_terms": 9
+        },
+        "totals": {
+          "apply_kd_field_ops": 3281588208,
+          "direct_grid_field_ops": 4704,
+          "f2_expanded_field_ops": 9587,
+          "get_tensor_extra_field_ops": 51624,
+          "inner_inverse_field_ops": 385578,
+          "kron_row_dense_field_ops": 25863309,
+          "lift_extra_field_ops": 83668140,
+          "materialize_cp_field_ops": 131447394,
+          "monomials_field_ops": 120984,
+          "recursion_all_level_below_r2": false,
+          "recursion_all_level_ops": 3524976999,
+          "recursion_all_level_vs_r2": 20857852.065088756,
+          "recursion_total_below_r2": false,
+          "recursion_total_field_ops": 3523842902,
+          "recursion_total_vs_r2": 20851141.431952663,
+          "scale_cp_field_ops": 703374
+        }
+      },
+      "route": {
+        "P": [
+          4,
+          3
+        ],
+        "Q": [
+          8,
+          1
+        ],
+        "accepted_output_sha256": "01fa07cd1ce82d9f814f5eaab3a7d66e1dcdf94ab7d4989017b906a1f7cf8246",
+        "command": [
+          "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+          "/home/majorplayer/Projects/owf-curve-research-worktrees/kappa-quill/scripts/s4_k4_total_work_ledger.py",
+          "--worker",
+          "route",
+          "{\"name\": \"r13_p19\", \"p\": 19, \"A\": 0, \"B\": 2, \"P\": [4, 3], \"Q\": [8, 1], \"r\": 13, \"expected_t\": 7}"
+        ],
+        "ec_add_by_stage": {
+          "other": {
+            "add": 12
+          },
+          "provider_dup_B": {
+            "add": 57
+          },
+          "route_B_extract": {
+            "add": 57
+          },
+          "route_fast_k": {
+            "add": 82
+          },
+          "route_frames_y": {
+            "add": 59
+          }
+        },
+        "ec_add_total": 267,
+        "eq_ok": true,
+        "expected_t": 7,
+        "f2_expanded": {
+          "by_stage": {
+            "other": {
+              "add": 39858,
+              "field_ops": 143946,
+              "from_f2_raw": {
+                "add": 1547,
+                "calls": 25720,
+                "inv": 149,
+                "mul": 18382,
+                "scale": 376,
+                "sub": 5266
+              },
+              "mul": 93407,
+              "pow_from_f2_inv": 149,
+              "sub": 10681
+            },
+            "provider_orbit_contraction": {
+              "add": 4,
+              "field_ops": 26,
+              "from_f2_raw": {
+                "add": 0,
+                "calls": 4,
+                "inv": 2,
+                "mul": 2,
+                "scale": 0,
+                "sub": 0
+              },
+              "mul": 20,
+              "pow_from_f2_inv": 2,
+              "sub": 2
+            },
+            "route_normW_p2": {
+              "add": 3286,
+              "field_ops": 9342,
+              "from_f2_raw": {
+                "add": 581,
+                "calls": 1982,
+                "inv": 17,
+                "mul": 1062,
+                "scale": 211,
+                "sub": 111
+              },
+              "mul": 5817,
+              "pow_from_f2_inv": 17,
+              "sub": 239
+            }
+          },
+          "totals": {
+            "add": 43148,
+            "field_ops": 153314,
+            "mul": 99244,
+            "pow_from_f2_inv": 168,
+            "raw_add": 2128,
+            "raw_calls": 27706,
+            "raw_inv": 168,
+            "raw_mul": 19446,
+            "raw_scale": 587,
+            "raw_sub": 5377,
+            "sub": 10922
+          }
+        },
+        "f2_raw_by_stage": {
+          "other": {
+            "add": 1547,
+            "inv": 149,
+            "mul": 18382,
+            "scale": 376,
+            "sub": 5266
+          },
+          "provider_orbit_contraction": {
+            "inv": 2,
+            "mul": 2
+          },
+          "route_normW_p2": {
+            "add": 581,
+            "inv": 17,
+            "mul": 1062,
+            "scale": 211,
+            "sub": 111
+          }
+        },
+        "fast_k": {
+          "candidate_pairs": 41,
+          "flint_rref": {
+            "cols": 324,
+            "instance_count": 1,
+            "rank": 323,
+            "rows": 328
+          },
+          "note": "FLINT RREF not expanded into scalar field ops",
+          "rowgen_ops": 71293
+        },
+        "k_assertions": {
+          "breakdown": {
+            "derivative_vector_ops": 494325,
+            "expected_pow_inv": 98,
+            "selected_pair_loop_ops": 3724,
+            "value_vector_ops": 170352
+          },
+          "derivative_pairs": 49,
+          "field_ops": 668401,
+          "measured_pow_inv": 98,
+          "pow_matches_formula": true,
+          "value_pairs": 169
+        },
+        "name": "r13_p19",
+        "negative_controls": {
+          "mu": {
+            "derivative_pairs_checked": 49,
+            "eq_ok": true,
+            "ok": false
+          },
+          "nonisotropic": {
+            "derivative_pairs_checked": 49,
+            "eq_ok": true,
+            "ok": false
+          }
+        },
+        "no_q_index": true,
+        "ok": true,
+        "output_hash_matches": true,
+        "p": 19,
+        "peak_rss_kib": 98136,
+        "pow_by_stage": {
+          "other": {
+            "inv": 165,
+            "pos": 16
+          },
+          "provider_cf_frames": {
+            "inv": 33,
+            "pos": 87
+          },
+          "provider_dup_B": {
+            "inv": 50
+          },
+          "provider_inv_map": {
+            "inv": 21
+          },
+          "provider_orbit_contraction": {
+            "inv": 2
+          },
+          "route_B_extract": {
+            "inv": 50
+          },
+          "route_dual_frame_derivatives": {
+            "inv": 51
+          },
+          "route_e3": {
+            "inv": 16,
+            "pos": 26
+          },
+          "route_fast_k": {
+            "inv": 64,
+            "pos": 1519
+          },
+          "route_frames_y": {
+            "inv": 69,
+            "pos": 43
+          },
+          "route_k_assertions": {
+            "inv": 98,
+            "pos": 819
+          },
+          "route_normW_p2": {
+            "inv": 17
+          },
+          "route_precompute_tables": {
+            "pos": 45
+          }
+        },
+        "pow_totals": {
+          "all": 3191,
+          "inv": 636,
+          "pos": 2555
+        },
+        "precompute_eval_tables_field_ops": 780,
+        "provider_kernel": {
+          "box_points": 169,
+          "breakdown": {
+            "invmap_fixed_ops": 324,
+            "invmap_mul": 90,
+            "orbit_add": 136890,
+            "orbit_mul": 68040,
+            "sp_mul": 252,
+            "tensor_add": 99450,
+            "tensor_mul": 248625,
+            "us_add": 336,
+            "us_mul": 672,
+            "vals_add": 936,
+            "vals_mul": 1404
+          },
+          "data_ops": 3207,
+          "evaluated_points": 85,
+          "field_ops": 557019,
+          "field_ops_below_r2": false,
+          "field_ops_vs_r2": 3295.9704142011833,
+          "fp_add": 237612,
+          "fp_mul": 319407,
+          "meshgrid_cells": 169,
+          "meshgrid_index_ops": 2869,
+          "point_core_below_r2": true,
+          "point_label_terms": 34425,
+          "point_label_terms_below_r2": false,
+          "point_label_terms_vs_r2": 203.698224852071,
+          "point_ops": 85,
+          "point_vs_r2_ratio": 0.5029585798816568,
+          "representative_points": 84,
+          "tensor_f2_muls": 49725,
+          "weights_dict_entries": 169,
+          "weights_scan_entries": 169
+        },
+        "provider_meta": {
+          "box_points": 169,
+          "evaluated_points": 85,
+          "f2_fac_weight_scales_formula": 34425,
+          "f2_tensor_muls_formula": 49725,
+          "full_box_table_fallback_used": false,
+          "inversion_orbits_used": 84,
+          "inversion_permutation": [
+            0,
+            2,
+            1
+          ],
+          "orbit_mode": true,
+          "point_label_terms_total_formula": 34425,
+          "r2_traversed": false,
+          "support_points": 85,
+          "weights_source": "all_ones_box"
+        },
+        "provider_pow": {
+          "provider_cf_frames": {
+            "inv": 33,
+            "pos": 87
+          },
+          "provider_inv_map": {
+            "inv": 21
+          },
+          "provider_total": {}
+        },
+        "provider_seam_wall_total_seconds": 0.006436700001358986,
+        "r": 13,
+        "r2": 169,
+        "route_fields": {
+          "K_bad_pairs": 0,
+          "K_rank_flint": 323,
+          "K_rows_built": 328,
+          "To_symmetric": true,
+          "derivative_bad_pairs": 0,
+          "derivative_pairs_checked": 49,
+          "etale_geometric_points": 9,
+          "etale_rational_points": 1,
+          "etale_x_roots_Fp2": 4,
+          "multi": 33,
+          "point_table_q_index": null,
+          "rank_To": 16,
+          "ratio_groups": 4,
+          "simple": 32,
+          "zeros": 65
+        },
+        "route_output_sha256": "01fa07cd1ce82d9f814f5eaab3a7d66e1dcdf94ab7d4989017b906a1f7cf8246",
+        "route_outputs": {
+          "B_zero_ok": true,
+          "K_bad_pairs": 0,
+          "To_symmetric": true,
+          "derivative_bad_pairs": 0,
+          "derivative_pairs_checked": 49,
+          "eq_ok": true,
+          "etale_geometric_points": 9,
+          "etale_psi3_squarefree": true,
+          "etale_rational_points": 1,
+          "etale_x_roots_Fp2": 4,
+          "frame_y": 15,
+          "multi": 33,
+          "norm_ok": true,
+          "ok": true,
+          "rank_To": 16,
+          "ratio_cols": 4,
+          "ratio_groups": 4,
+          "shift_ok": [
+            true,
+            true,
+            true
+          ],
+          "simple": 32,
+          "t_hat": 7,
+          "zeros": 65
+        },
+        "route_wall_seconds": 0.05733469995902851,
+        "stage_entries": {
+          "provider_cf_frames": 1,
+          "provider_dup_B": 1,
+          "provider_inv_map": 1,
+          "provider_orbit_contraction": 1,
+          "provider_total": 1,
+          "route_B_extract": 1,
+          "route_dual_frame_derivatives": 1,
+          "route_e3": 2,
+          "route_fast_k": 1,
+          "route_frames_y": 1,
+          "route_k_assertions": 1,
+          "route_normW_p2": 1,
+          "route_precompute_tables": 1
+        },
+        "stage_wall_seconds": {
+          "provider_cf_frames": 0.0002172000240534544,
+          "provider_dup_B": 0.00354260002495721,
+          "provider_inv_map": 0.0002595999976620078,
+          "provider_orbit_contraction": 0.0022517999750562012,
+          "provider_total": 0.00016549997963011265,
+          "route_B_extract": 0.003848399966955185,
+          "route_dual_frame_derivatives": 0.00027379998937249184,
+          "route_e3": 0.0002938000252470374,
+          "route_fast_k": 0.02618290000827983,
+          "route_frames_y": 0.00012009998317807913,
+          "route_k_assertions": 0.001198299985844642,
+          "route_normW_p2": 0.001179100014269352,
+          "route_precompute_tables": 6.779999239370227e-05,
+          "route_untracked_wall": 0.017733799992129207
+        },
+        "subprocess_wall_seconds": 0.6488167999777943,
+        "t_hat": 7,
+        "totals": {
+          "f2_expanded_field_ops": 153314,
+          "fast_k_rowgen_field_ops": 71293,
+          "k_assertions_field_ops": 668401,
+          "precompute_field_ops": 780,
+          "provider_kernel_field_ops": 557019,
+          "route_all_level_below_r2": false,
+          "route_all_level_ops": 1457775,
+          "route_all_level_vs_r2": 8625.887573964497,
+          "route_total_below_r2": false,
+          "route_total_field_ops": 1450807,
+          "route_total_vs_r2": 8584.656804733728
+        }
+      }
+    },
+    {
+      "expected_t": 12,
+      "independent_t_hat_check": true,
+      "name": "r31_p37",
+      "p": 37,
+      "r": 31,
+      "r2": 961,
+      "recursion": {
+        "apply_kd": {
+          "add": 1705808484,
+          "below_r2": false,
+          "calls": 217665,
+          "field_ops": 3466176624,
+          "mul": 1760368140,
+          "ratio_to_r2": 3606843.521331946,
+          "shapes": {
+            "shape_225x2025": 585,
+            "shape_36x225": 11829,
+            "shape_9x36": 205251
+          }
+        },
+        "check_flags": {
+          "K4_exact": true,
+          "K4_negative_shift_detected": true,
+          "U10_exact_all_5_channels": true,
+          "negative_omitted_direct_term_detected": true
+        },
+        "command": [
+          "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+          "/home/majorplayer/Projects/owf-curve-research-worktrees/kappa-quill/scripts/s4_k4_total_work_ledger.py",
+          "--worker",
+          "recursion",
+          "{\"name\": \"r31_p37\", \"p\": 37, \"A\": 5, \"B\": 11, \"P\": [0, 14], \"Q\": [21, 33], \"r\": 31, \"expected_t\": 12}"
+        ],
+        "helper_term_ops": {
+          "add_cp": {
+            "calls": 657,
+            "input_terms": 144463,
+            "output_terms": 132821
+          },
+          "dedup_cp": {
+            "calls": 2012,
+            "input_terms": 395220,
+            "output_terms": 328698,
+            "vector_len": 3
+          },
+          "dedup_kron": {
+            "calls": 850,
+            "input_terms": 217665,
+            "matrix_side": 3,
+            "output_terms": 46943
+          },
+          "dense_entries_total": 34318728,
+          "kron_row": {
+            "calls": 46376
+          },
+          "kron_row_dense": {
+            "calls": 46376,
+            "mul": 26543385,
+            "out_entries": 25323435
+          },
+          "materialize_cp": {
+            "add": 77179230,
+            "calls": 938,
+            "mul": 85477518,
+            "n_dim": 8995293,
+            "terms": 63714
+          },
+          "scale_cp": {
+            "calls": 4492,
+            "field_mul": 982773,
+            "input_terms": 296383,
+            "mul": 982773,
+            "output_terms": 286586
+          },
+          "term_ops_total": 1210197
+        },
+        "name": "r31_p37",
+        "p": 37,
+        "peak_rss_kib": 406764,
+        "r": 31,
+        "r2": 961,
+        "recursion_wall_seconds": 10.19981420005206,
+        "setup": {
+          "ec_add_by_stage": {
+            "recursion_B_extract": {
+              "add": 104
+            },
+            "recursion_frames_y": {
+              "add": 199
+            }
+          },
+          "ec_add_total": 303,
+          "f2_expanded": {
+            "by_stage": {
+              "other": {
+                "add": 108,
+                "field_ops": 245,
+                "from_f2_raw": {
+                  "add": 27,
+                  "calls": 55,
+                  "inv": 0,
+                  "mul": 27,
+                  "scale": 0,
+                  "sub": 1
+                },
+                "mul": 135,
+                "pow_from_f2_inv": 0,
+                "sub": 2
+              },
+              "recursion_normW": {
+                "add": 5110,
+                "field_ops": 15918,
+                "from_f2_raw": {
+                  "add": 533,
+                  "calls": 2870,
+                  "inv": 17,
+                  "mul": 2022,
+                  "scale": 187,
+                  "sub": 111
+                },
+                "mul": 10569,
+                "pow_from_f2_inv": 17,
+                "sub": 239
+              }
+            },
+            "totals": {
+              "add": 5218,
+              "field_ops": 16163,
+              "mul": 10704,
+              "pow_from_f2_inv": 17,
+              "raw_add": 560,
+              "raw_calls": 2925,
+              "raw_inv": 17,
+              "raw_mul": 2049,
+              "raw_scale": 187,
+              "raw_sub": 112,
+              "sub": 241
+            }
+          },
+          "f2_field_ops": 16163,
+          "get_tensor_extra": {
+            "add": 111555,
+            "compare_data_ops": 8649,
+            "field_ops": 244080,
+            "mul": 132525
+          },
+          "inner_inverse": {
+            "calls": 3,
+            "data": 5647,
+            "field_ops": 396486,
+            "mul": 200604,
+            "shapes": [
+              [
+                31,
+                6,
+                6
+              ],
+              [
+                15,
+                15,
+                15
+              ],
+              [
+                45,
+                45,
+                45
+              ]
+            ],
+            "sub": 195882
+          },
+          "lift_d2_extra": {
+            "add": 240975,
+            "field_ops": 517185,
+            "grid": 15,
+            "mul": 276210,
+            "outputs": 36
+          },
+          "lift_d4_extra": {
+            "add": 40198275,
+            "field_ops": 83150955,
+            "grid": 45,
+            "mul": 42952680,
+            "outputs": 225
+          },
+          "monomials": {
+            "add": 46122,
+            "calls": 405,
+            "field_ops": 184488,
+            "mul": 138366
+          },
+          "pow_by_stage": {
+            "other": {
+              "inv": 74,
+              "pos": 1
+            },
+            "recursion_B_extract": {
+              "inv": 93
+            },
+            "recursion_cf_frames": {
+              "inv": 87,
+              "pos": 195
+            },
+            "recursion_e3": {
+              "inv": 8,
+              "pos": 27
+            },
+            "recursion_frames_y": {
+              "inv": 227,
+              "pos": 97
+            },
+            "recursion_get_tensor": {
+              "inv": 6
+            },
+            "recursion_normW": {
+              "inv": 17
+            }
+          },
+          "pow_totals": {
+            "all": 832,
+            "inv": 512
+          }
+        },
+        "stage_entries": {
+          "recursion_B_extract": 1,
+          "recursion_add_cp": 657,
+          "recursion_apply_kd": 217665,
+          "recursion_cf_frames": 1,
+          "recursion_dedup_cp": 2012,
+          "recursion_dedup_kron": 850,
+          "recursion_e3": 1,
+          "recursion_frames_y": 1,
+          "recursion_get_tensor": 1,
+          "recursion_kron_row": 46376,
+          "recursion_kron_row_dense": 46376,
+          "recursion_materialize_cp": 938,
+          "recursion_monomials": 405,
+          "recursion_normW": 1,
+          "recursion_scale_cp": 4492
+        },
+        "stage_wall_seconds": {
+          "recursion_B_extract": 0.0071081999922171235,
+          "recursion_add_cp": 0.007764499983750284,
+          "recursion_apply_kd": 4.355789304652717,
+          "recursion_cf_frames": 0.000451300002168864,
+          "recursion_dedup_cp": 1.3193047005333938,
+          "recursion_dedup_kron": 0.5110192001448013,
+          "recursion_e3": 0.00021049997303634882,
+          "recursion_frames_y": 0.0006558999884873629,
+          "recursion_get_tensor": 0.000637700199149549,
+          "recursion_kron_row": 0.09661900415085256,
+          "recursion_kron_row_dense": 1.4935034025111236,
+          "recursion_materialize_cp": 0.6293748997850344,
+          "recursion_monomials": 0.014162599400151521,
+          "recursion_normW": 0.002798600005917251,
+          "recursion_scale_cp": 0.38464619976002723,
+          "recursion_untracked_wall": 1.3757681889692321
+        },
+        "subprocess_wall_seconds": 10.604515500017442,
+        "terminal": {
+          "U10_mask0_keys": 8,
+          "cp_square_terms_total": 217665,
+          "cp_terms_below_r2": false,
+          "cp_terms_incl_direct_terminal": 217793,
+          "cp_terms_vs_r2": 226.63163371488034,
+          "direct_entries_grid_field_ops": 4704,
+          "direct_entries_grid_iters": 168,
+          "direct_validation_terms": 119,
+          "levels": {
+            "1": {
+              "below_r2": false,
+              "direct_validation_terms": 61,
+              "limit": 16,
+              "square_terms_by_channel": [
+                10815,
+                34748,
+                47478,
+                56804,
+                55406
+              ],
+              "square_terms_total": 205251,
+              "square_terms_vs_r2": 213.58064516129033
+            },
+            "2": {
+              "below_r2": false,
+              "direct_validation_terms": 37,
+              "limit": 8,
+              "square_terms_by_channel": [
+                837,
+                2220,
+                2664,
+                3084,
+                3024
+              ],
+              "square_terms_total": 11829,
+              "square_terms_vs_r2": 12.309053069719043
+            },
+            "4": {
+              "below_r2": true,
+              "direct_validation_terms": 21,
+              "limit": 4,
+              "square_terms_by_channel": [
+                65,
+                130,
+                130,
+                130,
+                130
+              ],
+              "square_terms_total": 585,
+              "square_terms_vs_r2": 0.6087408949011447
+            }
+          },
+          "terminal_D8_terms": 9
+        },
+        "totals": {
+          "apply_kd_field_ops": 3466176624,
+          "direct_grid_field_ops": 4704,
+          "f2_expanded_field_ops": 16163,
+          "get_tensor_extra_field_ops": 244080,
+          "inner_inverse_field_ops": 396486,
+          "kron_row_dense_field_ops": 26543385,
+          "lift_extra_field_ops": 83668140,
+          "materialize_cp_field_ops": 162656748,
+          "monomials_field_ops": 184488,
+          "recursion_all_level_below_r2": false,
+          "recursion_all_level_ops": 3742303145,
+          "recursion_all_level_vs_r2": 3894176.009365245,
+          "recursion_total_below_r2": false,
+          "recursion_total_field_ops": 3740873591,
+          "recursion_total_vs_r2": 3892688.4401664934,
+          "scale_cp_field_ops": 982773
+        }
+      },
+      "route": {
+        "P": [
+          0,
+          14
+        ],
+        "Q": [
+          21,
+          33
+        ],
+        "accepted_output_sha256": "bd93d64b486a5cccf9ff7e016885d010f5aad3faa0fb38ccf3e4e2873933c01e",
+        "command": [
+          "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+          "/home/majorplayer/Projects/owf-curve-research-worktrees/kappa-quill/scripts/s4_k4_total_work_ledger.py",
+          "--worker",
+          "route",
+          "{\"name\": \"r31_p37\", \"p\": 37, \"A\": 5, \"B\": 11, \"P\": [0, 14], \"Q\": [21, 33], \"r\": 31, \"expected_t\": 12}"
+        ],
+        "ec_add_by_stage": {
+          "other": {
+            "add": 12
+          },
+          "provider_dup_B": {
+            "add": 104
+          },
+          "route_B_extract": {
+            "add": 104
+          },
+          "route_fast_k": {
+            "add": 82
+          },
+          "route_frames_y": {
+            "add": 199
+          }
+        },
+        "ec_add_total": 501,
+        "eq_ok": true,
+        "expected_t": 12,
+        "f2_expanded": {
+          "by_stage": {
+            "other": {
+              "add": 209432,
+              "field_ops": 871875,
+              "from_f2_raw": {
+                "add": 4733,
+                "calls": 185682,
+                "inv": 149,
+                "mul": 99983,
+                "scale": 1598,
+                "sub": 79219
+              },
+              "mul": 503856,
+              "pow_from_f2_inv": 149,
+              "sub": 158587
+            },
+            "provider_orbit_contraction": {
+              "add": 4,
+              "field_ops": 26,
+              "from_f2_raw": {
+                "add": 0,
+                "calls": 4,
+                "inv": 2,
+                "mul": 2,
+                "scale": 0,
+                "sub": 0
+              },
+              "mul": 20,
+              "pow_from_f2_inv": 2,
+              "sub": 2
+            },
+            "route_normW_p2": {
+              "add": 5110,
+              "field_ops": 15918,
+              "from_f2_raw": {
+                "add": 533,
+                "calls": 2870,
+                "inv": 17,
+                "mul": 2022,
+                "scale": 187,
+                "sub": 111
+              },
+              "mul": 10569,
+              "pow_from_f2_inv": 17,
+              "sub": 239
+            }
+          },
+          "totals": {
+            "add": 214546,
+            "field_ops": 887819,
+            "mul": 514445,
+            "pow_from_f2_inv": 168,
+            "raw_add": 5266,
+            "raw_calls": 188556,
+            "raw_inv": 168,
+            "raw_mul": 102007,
+            "raw_scale": 1785,
+            "raw_sub": 79330,
+            "sub": 158828
+          }
+        },
+        "f2_raw_by_stage": {
+          "other": {
+            "add": 4733,
+            "inv": 149,
+            "mul": 99983,
+            "scale": 1598,
+            "sub": 79219
+          },
+          "provider_orbit_contraction": {
+            "inv": 2,
+            "mul": 2
+          },
+          "route_normW_p2": {
+            "add": 533,
+            "inv": 17,
+            "mul": 2022,
+            "scale": 187,
+            "sub": 111
+          }
+        },
+        "fast_k": {
+          "candidate_pairs": 41,
+          "flint_rref": {
+            "cols": 324,
+            "instance_count": 1,
+            "rank": 323,
+            "rows": 328
+          },
+          "note": "FLINT RREF not expanded into scalar field ops",
+          "rowgen_ops": 71365
+        },
+        "k_assertions": {
+          "breakdown": {
+            "derivative_vector_ops": 2810925,
+            "expected_pow_inv": 512,
+            "selected_pair_loop_ops": 19456,
+            "value_vector_ops": 968688
+          },
+          "derivative_pairs": 256,
+          "field_ops": 3799069,
+          "measured_pow_inv": 512,
+          "pow_matches_formula": true,
+          "value_pairs": 961
+        },
+        "name": "r31_p37",
+        "negative_controls": {},
+        "no_q_index": true,
+        "ok": true,
+        "output_hash_matches": true,
+        "p": 37,
+        "peak_rss_kib": 98160,
+        "pow_by_stage": {
+          "other": {
+            "inv": 166,
+            "pos": 34
+          },
+          "provider_cf_frames": {
+            "inv": 87,
+            "pos": 195
+          },
+          "provider_dup_B": {
+            "inv": 93
+          },
+          "provider_inv_map": {
+            "inv": 39
+          },
+          "provider_orbit_contraction": {
+            "inv": 2
+          },
+          "route_B_extract": {
+            "inv": 93
+          },
+          "route_dual_frame_derivatives": {
+            "inv": 182
+          },
+          "route_e3": {
+            "inv": 16,
+            "pos": 54
+          },
+          "route_fast_k": {
+            "inv": 78,
+            "pos": 1598
+          },
+          "route_frames_y": {
+            "inv": 227,
+            "pos": 97
+          },
+          "route_k_assertions": {
+            "inv": 512,
+            "pos": 1953
+          },
+          "route_normW_p2": {
+            "inv": 17
+          },
+          "route_precompute_tables": {
+            "pos": 117
+          }
+        },
+        "pow_totals": {
+          "all": 5560,
+          "inv": 1512,
+          "pos": 4048
+        },
+        "precompute_eval_tables_field_ops": 1860,
+        "provider_kernel": {
+          "box_points": 961,
+          "breakdown": {
+            "invmap_fixed_ops": 324,
+            "invmap_mul": 216,
+            "orbit_add": 778410,
+            "orbit_mul": 388800,
+            "sp_mul": 1440,
+            "tensor_add": 562770,
+            "tensor_mul": 1406925,
+            "us_add": 1920,
+            "us_mul": 3840,
+            "vals_add": 2232,
+            "vals_mul": 3348
+          },
+          "data_ops": 18255,
+          "evaluated_points": 481,
+          "field_ops": 3150225,
+          "field_ops_below_r2": false,
+          "field_ops_vs_r2": 3278.069719042664,
+          "fp_add": 1345332,
+          "fp_mul": 1804893,
+          "meshgrid_cells": 961,
+          "meshgrid_index_ops": 16333,
+          "point_core_below_r2": true,
+          "point_label_terms": 194805,
+          "point_label_terms_below_r2": false,
+          "point_label_terms_vs_r2": 202.71071800208117,
+          "point_ops": 481,
+          "point_vs_r2_ratio": 0.5005202913631633,
+          "representative_points": 480,
+          "tensor_f2_muls": 281385,
+          "weights_dict_entries": 961,
+          "weights_scan_entries": 961
+        },
+        "provider_meta": {
+          "box_points": 961,
+          "evaluated_points": 481,
+          "f2_fac_weight_scales_formula": 194805,
+          "f2_tensor_muls_formula": 281385,
+          "full_box_table_fallback_used": false,
+          "inversion_orbits_used": 480,
+          "inversion_permutation": [
+            0,
+            2,
+            1
+          ],
+          "orbit_mode": true,
+          "point_label_terms_total_formula": 194805,
+          "r2_traversed": false,
+          "support_points": 481,
+          "weights_source": "all_ones_box"
+        },
+        "provider_pow": {
+          "provider_cf_frames": {
+            "inv": 87,
+            "pos": 195
+          },
+          "provider_inv_map": {
+            "inv": 39
+          },
+          "provider_total": {}
+        },
+        "provider_seam_wall_total_seconds": 0.021794200059957802,
+        "r": 31,
+        "r2": 961,
+        "route_fields": {
+          "K_bad_pairs": 0,
+          "K_rank_flint": 323,
+          "K_rows_built": 328,
+          "To_symmetric": true,
+          "derivative_bad_pairs": 0,
+          "derivative_pairs_checked": 256,
+          "etale_geometric_points": 9,
+          "etale_rational_points": 1,
+          "etale_x_roots_Fp2": 4,
+          "multi": 33,
+          "point_table_q_index": null,
+          "rank_To": 16,
+          "ratio_groups": 4,
+          "simple": 32,
+          "zeros": 65
+        },
+        "route_output_sha256": "bd93d64b486a5cccf9ff7e016885d010f5aad3faa0fb38ccf3e4e2873933c01e",
+        "route_outputs": {
+          "B_zero_ok": true,
+          "K_bad_pairs": 0,
+          "To_symmetric": true,
+          "derivative_bad_pairs": 0,
+          "derivative_pairs_checked": 256,
+          "eq_ok": true,
+          "etale_geometric_points": 9,
+          "etale_psi3_squarefree": true,
+          "etale_rational_points": 1,
+          "etale_x_roots_Fp2": 4,
+          "frame_y": 14,
+          "multi": 33,
+          "norm_ok": true,
+          "ok": true,
+          "rank_To": 16,
+          "ratio_cols": 4,
+          "ratio_groups": 4,
+          "shift_ok": [
+            true,
+            true,
+            true
+          ],
+          "simple": 32,
+          "t_hat": 12,
+          "zeros": 65
+        },
+        "route_wall_seconds": 0.18522320000920445,
+        "stage_entries": {
+          "provider_cf_frames": 1,
+          "provider_dup_B": 1,
+          "provider_inv_map": 1,
+          "provider_orbit_contraction": 1,
+          "provider_total": 1,
+          "route_B_extract": 1,
+          "route_dual_frame_derivatives": 1,
+          "route_e3": 2,
+          "route_fast_k": 1,
+          "route_frames_y": 1,
+          "route_k_assertions": 1,
+          "route_normW_p2": 1,
+          "route_precompute_tables": 1
+        },
+        "stage_wall_seconds": {
+          "provider_cf_frames": 0.000512800004798919,
+          "provider_dup_B": 0.006403000035788864,
+          "provider_inv_map": 0.0006413999944925308,
+          "provider_orbit_contraction": 0.013427299971226603,
+          "provider_total": 0.0008097000536508858,
+          "route_B_extract": 0.0041377999586984515,
+          "route_dual_frame_derivatives": 0.0007053000153973699,
+          "route_e3": 0.00048269995022565126,
+          "route_fast_k": 0.02977160003501922,
+          "route_frames_y": 0.0004907000111415982,
+          "route_k_assertions": 0.005310799984727055,
+          "route_normW_p2": 0.002948799985460937,
+          "route_precompute_tables": 0.00021730002481490374,
+          "route_untracked_wall": 0.11936399998376146
+        },
+        "subprocess_wall_seconds": 0.5962999000330456,
+        "t_hat": 12,
+        "totals": {
+          "f2_expanded_field_ops": 887819,
+          "fast_k_rowgen_field_ops": 71365,
+          "k_assertions_field_ops": 3799069,
+          "precompute_field_ops": 1860,
+          "provider_kernel_field_ops": 3150225,
+          "route_all_level_below_r2": false,
+          "route_all_level_ops": 7936352,
+          "route_all_level_vs_r2": 8258.4308012487,
+          "route_total_below_r2": false,
+          "route_total_field_ops": 7910338,
+          "route_total_vs_r2": 8231.361082206035
+        }
+      }
+    },
+    {
+      "expected_t": 3,
+      "independent_t_hat_check": true,
+      "name": "r73_p67",
+      "p": 67,
+      "r": 73,
+      "r2": 5329,
+      "recursion": {
+        "apply_kd": {
+          "add": 1712016252,
+          "below_r2": false,
+          "calls": 220673,
+          "field_ops": 3479200992,
+          "mul": 1767184740,
+          "ratio_to_r2": 652880.6515293677,
+          "shapes": {
+            "shape_225x2025": 585,
+            "shape_36x225": 11907,
+            "shape_9x36": 208181
+          }
+        },
+        "check_flags": {
+          "K4_exact": true,
+          "K4_negative_shift_detected": true,
+          "U10_exact_all_5_channels": true,
+          "negative_omitted_direct_term_detected": true
+        },
+        "command": [
+          "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+          "/home/majorplayer/Projects/owf-curve-research-worktrees/kappa-quill/scripts/s4_k4_total_work_ledger.py",
+          "--worker",
+          "recursion",
+          "{\"name\": \"r73_p67\", \"p\": 67, \"A\": 0, \"B\": 2, \"P\": [2, 12], \"Q\": [25, 4], \"r\": 73, \"expected_t\": 3}"
+        ],
+        "helper_term_ops": {
+          "add_cp": {
+            "calls": 657,
+            "input_terms": 154131,
+            "output_terms": 142925
+          },
+          "dedup_cp": {
+            "calls": 2012,
+            "input_terms": 414236,
+            "output_terms": 350940,
+            "vector_len": 3
+          },
+          "dedup_kron": {
+            "calls": 850,
+            "input_terms": 220673,
+            "matrix_side": 3,
+            "output_terms": 46971
+          },
+          "dense_entries_total": 34320996,
+          "kron_row": {
+            "calls": 46404
+          },
+          "kron_row_dense": {
+            "calls": 46404,
+            "mul": 26546157,
+            "out_entries": 25325703
+          },
+          "materialize_cp": {
+            "add": 78365718,
+            "calls": 938,
+            "mul": 86914206,
+            "n_dim": 8995293,
+            "terms": 68795
+          },
+          "scale_cp": {
+            "calls": 4492,
+            "field_mul": 1027989,
+            "input_terms": 311393,
+            "mul": 1027989,
+            "output_terms": 301292
+          },
+          "term_ops_total": 1262036
+        },
+        "name": "r73_p67",
+        "p": 67,
+        "peak_rss_kib": 411792,
+        "r": 73,
+        "r2": 5329,
+        "recursion_wall_seconds": 10.44259079999756,
+        "setup": {
+          "ec_add_by_stage": {
+            "recursion_B_extract": {
+              "add": 143
+            },
+            "recursion_frames_y": {
+              "add": 598
+            }
+          },
+          "ec_add_total": 741,
+          "f2_expanded": {
+            "by_stage": {
+              "other": {
+                "add": 108,
+                "field_ops": 245,
+                "from_f2_raw": {
+                  "add": 27,
+                  "calls": 55,
+                  "inv": 0,
+                  "mul": 27,
+                  "scale": 0,
+                  "sub": 1
+                },
+                "mul": 135,
+                "pow_from_f2_inv": 0,
+                "sub": 2
+              },
+              "recursion_normW": {
+                "add": 12014,
+                "field_ops": 39418,
+                "from_f2_raw": {
+                  "add": 699,
+                  "calls": 6405,
+                  "inv": 17,
+                  "mul": 5308,
+                  "scale": 270,
+                  "sub": 111
+                },
+                "mul": 27165,
+                "pow_from_f2_inv": 17,
+                "sub": 239
+              }
+            },
+            "totals": {
+              "add": 12122,
+              "field_ops": 39663,
+              "mul": 27300,
+              "pow_from_f2_inv": 17,
+              "raw_add": 726,
+              "raw_calls": 6460,
+              "raw_inv": 17,
+              "raw_mul": 5335,
+              "raw_scale": 270,
+              "raw_sub": 112,
+              "sub": 241
+            }
+          },
+          "f2_field_ops": 39663,
+          "get_tensor_extra": {
+            "add": 566667,
+            "compare_data_ops": 47961,
+            "field_ops": 1237464,
+            "mul": 670797
+          },
+          "inner_inverse": {
+            "calls": 3,
+            "data": 10267,
+            "field_ops": 452178,
+            "mul": 228576,
+            "shapes": [
+              [
+                73,
+                6,
+                6
+              ],
+              [
+                15,
+                15,
+                15
+              ],
+              [
+                45,
+                45,
+                45
+              ]
+            ],
+            "sub": 223602
+          },
+          "lift_d2_extra": {
+            "add": 240975,
+            "field_ops": 517185,
+            "grid": 15,
+            "mul": 276210,
+            "outputs": 36
+          },
+          "lift_d4_extra": {
+            "add": 40198275,
+            "field_ops": 83150955,
+            "grid": 45,
+            "mul": 42952680,
+            "outputs": 225
+          },
+          "monomials": {
+            "add": 83166,
+            "calls": 783,
+            "field_ops": 332664,
+            "mul": 249498
+          },
+          "pow_by_stage": {
+            "other": {
+              "inv": 74,
+              "pos": 1
+            },
+            "recursion_B_extract": {
+              "inv": 136
+            },
+            "recursion_cf_frames": {
+              "inv": 213,
+              "pos": 423
+            },
+            "recursion_e3": {
+              "inv": 8,
+              "pos": 13
+            },
+            "recursion_frames_y": {
+              "inv": 668,
+              "pos": 211
+            },
+            "recursion_get_tensor": {
+              "inv": 6
+            },
+            "recursion_normW": {
+              "inv": 17
+            }
+          },
+          "pow_totals": {
+            "all": 1770,
+            "inv": 1122
+          }
+        },
+        "stage_entries": {
+          "recursion_B_extract": 1,
+          "recursion_add_cp": 657,
+          "recursion_apply_kd": 220673,
+          "recursion_cf_frames": 1,
+          "recursion_dedup_cp": 2012,
+          "recursion_dedup_kron": 850,
+          "recursion_e3": 1,
+          "recursion_frames_y": 1,
+          "recursion_get_tensor": 1,
+          "recursion_kron_row": 46404,
+          "recursion_kron_row_dense": 46404,
+          "recursion_materialize_cp": 938,
+          "recursion_monomials": 783,
+          "recursion_normW": 1,
+          "recursion_scale_cp": 4492
+        },
+        "stage_wall_seconds": {
+          "recursion_B_extract": 0.0046536000445485115,
+          "recursion_add_cp": 0.007754000660497695,
+          "recursion_apply_kd": 4.529360208718572,
+          "recursion_cf_frames": 0.0007489999989047647,
+          "recursion_dedup_cp": 1.3197610997012816,
+          "recursion_dedup_kron": 0.49028439936228096,
+          "recursion_e3": 0.00016689999029040337,
+          "recursion_frames_y": 0.00074230000609532,
+          "recursion_get_tensor": 0.002254099934361875,
+          "recursion_kron_row": 0.09175020235124975,
+          "recursion_kron_row_dense": 1.4804965000948869,
+          "recursion_materialize_cp": 0.6665072991745546,
+          "recursion_monomials": 0.03079630044521764,
+          "recursion_normW": 0.005290100001730025,
+          "recursion_scale_cp": 0.4038966973312199,
+          "recursion_untracked_wall": 1.4081280921818689
+        },
+        "subprocess_wall_seconds": 10.860528999997769,
+        "terminal": {
+          "U10_mask0_keys": 8,
+          "cp_square_terms_total": 220673,
+          "cp_terms_below_r2": false,
+          "cp_terms_incl_direct_terminal": 220801,
+          "cp_terms_vs_r2": 41.433852505160445,
+          "direct_entries_grid_field_ops": 4704,
+          "direct_entries_grid_iters": 168,
+          "direct_validation_terms": 119,
+          "levels": {
+            "1": {
+              "below_r2": false,
+              "direct_validation_terms": 61,
+              "limit": 16,
+              "square_terms_by_channel": [
+                10815,
+                35646,
+                47948,
+                57616,
+                56156
+              ],
+              "square_terms_total": 208181,
+              "square_terms_vs_r2": 39.06567836367048
+            },
+            "2": {
+              "below_r2": false,
+              "direct_validation_terms": 37,
+              "limit": 8,
+              "square_terms_by_channel": [
+                837,
+                2220,
+                2694,
+                3102,
+                3054
+              ],
+              "square_terms_total": 11907,
+              "square_terms_vs_r2": 2.2343779320698065
+            },
+            "4": {
+              "below_r2": true,
+              "direct_validation_terms": 21,
+              "limit": 4,
+              "square_terms_by_channel": [
+                65,
+                130,
+                130,
+                130,
+                130
+              ],
+              "square_terms_total": 585,
+              "square_terms_vs_r2": 0.10977669356352036
+            }
+          },
+          "terminal_D8_terms": 9
+        },
+        "totals": {
+          "apply_kd_field_ops": 3479200992,
+          "direct_grid_field_ops": 4704,
+          "f2_expanded_field_ops": 39663,
+          "get_tensor_extra_field_ops": 1237464,
+          "inner_inverse_field_ops": 452178,
+          "kron_row_dense_field_ops": 26546157,
+          "lift_extra_field_ops": 83668140,
+          "materialize_cp_field_ops": 165279924,
+          "monomials_field_ops": 332664,
+          "recursion_all_level_below_r2": false,
+          "recursion_all_level_ops": 3759275652,
+          "recursion_all_level_vs_r2": 705437.3525989867,
+          "recursion_total_below_r2": false,
+          "recursion_total_field_ops": 3757789875,
+          "recursion_total_vs_r2": 705158.5428785889,
+          "scale_cp_field_ops": 1027989
+        }
+      },
+      "route": {
+        "P": [
+          2,
+          12
+        ],
+        "Q": [
+          25,
+          4
+        ],
+        "accepted_output_sha256": "269930d8ea124e289eccbe823a2d5c91b6aa2e6d85c2e5d629d8e9f7777d9d76",
+        "command": [
+          "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+          "/home/majorplayer/Projects/owf-curve-research-worktrees/kappa-quill/scripts/s4_k4_total_work_ledger.py",
+          "--worker",
+          "route",
+          "{\"name\": \"r73_p67\", \"p\": 67, \"A\": 0, \"B\": 2, \"P\": [2, 12], \"Q\": [25, 4], \"r\": 73, \"expected_t\": 3}"
+        ],
+        "ec_add_by_stage": {
+          "other": {
+            "add": 8
+          },
+          "provider_dup_B": {
+            "add": 143
+          },
+          "route_B_extract": {
+            "add": 143
+          },
+          "route_fast_k": {
+            "add": 82
+          },
+          "route_frames_y": {
+            "add": 598
+          }
+        },
+        "ec_add_total": 974,
+        "eq_ok": true,
+        "expected_t": 3,
+        "f2_expanded": {
+          "by_stage": {
+            "other": {
+              "add": 95658,
+              "field_ops": 308106,
+              "from_f2_raw": {
+                "add": 7847,
+                "calls": 53800,
+                "inv": 149,
+                "mul": 39982,
+                "scale": 556,
+                "sub": 5266
+              },
+              "mul": 201767,
+              "pow_from_f2_inv": 149,
+              "sub": 10681
+            },
+            "provider_orbit_contraction": {
+              "add": 4,
+              "field_ops": 26,
+              "from_f2_raw": {
+                "add": 0,
+                "calls": 4,
+                "inv": 2,
+                "mul": 2,
+                "scale": 0,
+                "sub": 0
+              },
+              "mul": 20,
+              "pow_from_f2_inv": 2,
+              "sub": 2
+            },
+            "route_normW_p2": {
+              "add": 12014,
+              "field_ops": 39418,
+              "from_f2_raw": {
+                "add": 699,
+                "calls": 6405,
+                "inv": 17,
+                "mul": 5308,
+                "scale": 270,
+                "sub": 111
+              },
+              "mul": 27165,
+              "pow_from_f2_inv": 17,
+              "sub": 239
+            }
+          },
+          "totals": {
+            "add": 107676,
+            "field_ops": 347550,
+            "mul": 228952,
+            "pow_from_f2_inv": 168,
+            "raw_add": 8546,
+            "raw_calls": 60209,
+            "raw_inv": 168,
+            "raw_mul": 45292,
+            "raw_scale": 826,
+            "raw_sub": 5377,
+            "sub": 10922
+          }
+        },
+        "f2_raw_by_stage": {
+          "other": {
+            "add": 7847,
+            "inv": 149,
+            "mul": 39982,
+            "scale": 556,
+            "sub": 5266
+          },
+          "provider_orbit_contraction": {
+            "inv": 2,
+            "mul": 2
+          },
+          "route_normW_p2": {
+            "add": 699,
+            "inv": 17,
+            "mul": 5308,
+            "scale": 270,
+            "sub": 111
+          }
+        },
+        "fast_k": {
+          "candidate_pairs": 41,
+          "flint_rref": {
+            "cols": 324,
+            "instance_count": 1,
+            "rank": 323,
+            "rows": 328
+          },
+          "note": "FLINT RREF not expanded into scalar field ops",
+          "rowgen_ops": 71485
+        },
+        "k_assertions": {
+          "breakdown": {
+            "derivative_vector_ops": 15587325,
+            "expected_pow_inv": 2738,
+            "selected_pair_loop_ops": 104044,
+            "value_vector_ops": 5371632
+          },
+          "derivative_pairs": 1369,
+          "field_ops": 21063001,
+          "measured_pow_inv": 2738,
+          "pow_matches_formula": true,
+          "value_pairs": 5329
+        },
+        "name": "r73_p67",
+        "negative_controls": {},
+        "no_q_index": true,
+        "ok": true,
+        "output_hash_matches": true,
+        "p": 67,
+        "peak_rss_kib": 116476,
+        "pow_by_stage": {
+          "other": {
+            "inv": 161,
+            "pos": 76
+          },
+          "provider_cf_frames": {
+            "inv": 213,
+            "pos": 423
+          },
+          "provider_dup_B": {
+            "inv": 136
+          },
+          "provider_inv_map": {
+            "inv": 81
+          },
+          "provider_orbit_contraction": {
+            "inv": 2
+          },
+          "route_B_extract": {
+            "inv": 136
+          },
+          "route_dual_frame_derivatives": {
+            "inv": 560
+          },
+          "route_e3": {
+            "inv": 16,
+            "pos": 26
+          },
+          "route_fast_k": {
+            "inv": 78,
+            "pos": 1597
+          },
+          "route_frames_y": {
+            "inv": 668,
+            "pos": 211
+          },
+          "route_k_assertions": {
+            "inv": 2738,
+            "pos": 4599
+          },
+          "route_normW_p2": {
+            "inv": 17
+          },
+          "route_precompute_tables": {
+            "pos": 285
+          }
+        },
+        "pow_totals": {
+          "all": 12023,
+          "inv": 4806,
+          "pos": 7217
+        },
+        "precompute_eval_tables_field_ops": 4380,
+        "provider_kernel": {
+          "box_points": 5329,
+          "breakdown": {
+            "invmap_fixed_ops": 324,
+            "invmap_mul": 510,
+            "orbit_add": 4316490,
+            "orbit_mul": 2157840,
+            "sp_mul": 7992,
+            "tensor_add": 3118050,
+            "tensor_mul": 7795125,
+            "us_add": 10656,
+            "us_mul": 21312,
+            "vals_add": 5256,
+            "vals_mul": 7884
+          },
+          "data_ops": 101247,
+          "evaluated_points": 2665,
+          "field_ops": 17441439,
+          "field_ops_below_r2": false,
+          "field_ops_vs_r2": 3272.929067367236,
+          "fp_add": 7450452,
+          "fp_mul": 9990987,
+          "meshgrid_cells": 5329,
+          "meshgrid_index_ops": 90589,
+          "point_core_below_r2": true,
+          "point_label_terms": 1079325,
+          "point_label_terms_below_r2": false,
+          "point_label_terms_vs_r2": 202.53799962469506,
+          "point_ops": 2665,
+          "point_vs_r2_ratio": 0.5000938262338149,
+          "representative_points": 2664,
+          "tensor_f2_muls": 1559025,
+          "weights_dict_entries": 5329,
+          "weights_scan_entries": 5329
+        },
+        "provider_meta": {
+          "box_points": 5329,
+          "evaluated_points": 2665,
+          "f2_fac_weight_scales_formula": 1079325,
+          "f2_tensor_muls_formula": 1559025,
+          "full_box_table_fallback_used": false,
+          "inversion_orbits_used": 2664,
+          "inversion_permutation": [
+            0,
+            2,
+            1
+          ],
+          "orbit_mode": true,
+          "point_label_terms_total_formula": 1079325,
+          "r2_traversed": false,
+          "support_points": 2665,
+          "weights_source": "all_ones_box"
+        },
+        "provider_pow": {
+          "provider_cf_frames": {
+            "inv": 213,
+            "pos": 423
+          },
+          "provider_inv_map": {
+            "inv": 81
+          },
+          "provider_total": {}
+        },
+        "provider_seam_wall_total_seconds": 0.10449599998537451,
+        "r": 73,
+        "r2": 5329,
+        "route_fields": {
+          "K_bad_pairs": 0,
+          "K_rank_flint": 323,
+          "K_rows_built": 328,
+          "To_symmetric": true,
+          "derivative_bad_pairs": 0,
+          "derivative_pairs_checked": 1369,
+          "etale_geometric_points": 9,
+          "etale_rational_points": 1,
+          "etale_x_roots_Fp2": 4,
+          "multi": 33,
+          "point_table_q_index": null,
+          "rank_To": 16,
+          "ratio_groups": 4,
+          "simple": 32,
+          "zeros": 65
+        },
+        "route_output_sha256": "269930d8ea124e289eccbe823a2d5c91b6aa2e6d85c2e5d629d8e9f7777d9d76",
+        "route_outputs": {
+          "B_zero_ok": true,
+          "K_bad_pairs": 0,
+          "To_symmetric": true,
+          "derivative_bad_pairs": 0,
+          "derivative_pairs_checked": 1369,
+          "eq_ok": true,
+          "etale_geometric_points": 9,
+          "etale_psi3_squarefree": true,
+          "etale_rational_points": 1,
+          "etale_x_roots_Fp2": 4,
+          "frame_y": 6,
+          "multi": 33,
+          "norm_ok": true,
+          "ok": true,
+          "rank_To": 16,
+          "ratio_cols": 4,
+          "ratio_groups": 4,
+          "shift_ok": [
+            true,
+            true,
+            true
+          ],
+          "simple": 32,
+          "t_hat": 3,
+          "zeros": 65
+        },
+        "route_wall_seconds": 0.23415340000065044,
+        "stage_entries": {
+          "provider_cf_frames": 1,
+          "provider_dup_B": 1,
+          "provider_inv_map": 1,
+          "provider_orbit_contraction": 1,
+          "provider_total": 1,
+          "route_B_extract": 1,
+          "route_dual_frame_derivatives": 1,
+          "route_e3": 2,
+          "route_fast_k": 1,
+          "route_frames_y": 1,
+          "route_k_assertions": 1,
+          "route_normW_p2": 1,
+          "route_precompute_tables": 1
+        },
+        "stage_wall_seconds": {
+          "provider_cf_frames": 0.0011292999843135476,
+          "provider_dup_B": 0.006550499994773418,
+          "provider_inv_map": 0.0011624000035226345,
+          "provider_orbit_contraction": 0.09349140000995249,
+          "provider_total": 0.002162399992812425,
+          "route_B_extract": 0.0066244000336155295,
+          "route_dual_frame_derivatives": 0.003191300027538091,
+          "route_e3": 0.0003986000083386898,
+          "route_fast_k": 0.029704999993555248,
+          "route_frames_y": 0.001138899999205023,
+          "route_k_assertions": 0.026478299987502396,
+          "route_normW_p2": 0.00552339997375384,
+          "route_precompute_tables": 0.0004938999773003161,
+          "route_untracked_wall": 0.05610360001446679
+        },
+        "subprocess_wall_seconds": 0.6787465999950655,
+        "t_hat": 3,
+        "totals": {
+          "f2_expanded_field_ops": 347550,
+          "fast_k_rowgen_field_ops": 71485,
+          "k_assertions_field_ops": 21063001,
+          "precompute_field_ops": 4380,
+          "provider_kernel_field_ops": 17441439,
+          "route_all_level_below_r2": false,
+          "route_all_level_ops": 39051462,
+          "route_all_level_vs_r2": 7328.1032088571965,
+          "route_total_below_r2": false,
+          "route_total_field_ops": 38927855,
+          "route_total_vs_r2": 7304.908050290861
+        }
+      }
+    },
+    {
+      "expected_t": 17,
+      "independent_t_hat_check": true,
+      "name": "r349_p313",
+      "p": 313,
+      "r": 349,
+      "r2": 121801,
+      "recursion": {
+        "apply_kd": {
+          "add": 1711577772,
+          "below_r2": false,
+          "calls": 220325,
+          "field_ops": 3478261392,
+          "mul": 1766683620,
+          "ratio_to_r2": 28556.91982824443,
+          "shapes": {
+            "shape_225x2025": 585,
+            "shape_36x225": 11907,
+            "shape_9x36": 207833
+          }
+        },
+        "check_flags": {
+          "K4_exact": true,
+          "K4_negative_shift_detected": true,
+          "U10_exact_all_5_channels": true,
+          "negative_omitted_direct_term_detected": true
+        },
+        "command": [
+          "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+          "/home/majorplayer/Projects/owf-curve-research-worktrees/kappa-quill/scripts/s4_k4_total_work_ledger.py",
+          "--worker",
+          "recursion",
+          "{\"name\": \"r349_p313\", \"p\": 313, \"A\": 0, \"B\": 10, \"P\": [1, 18], \"Q\": [299, 205], \"r\": 349, \"expected_t\": 17}"
+        ],
+        "helper_term_ops": {
+          "add_cp": {
+            "calls": 657,
+            "input_terms": 162713,
+            "output_terms": 152781
+          },
+          "dedup_cp": {
+            "calls": 2012,
+            "input_terms": 429495,
+            "output_terms": 371922,
+            "vector_len": 3
+          },
+          "dedup_kron": {
+            "calls": 850,
+            "input_terms": 220325,
+            "matrix_side": 3,
+            "output_terms": 46994
+          },
+          "dense_entries_total": 34322859,
+          "kron_row": {
+            "calls": 46427
+          },
+          "kron_row_dense": {
+            "calls": 46427,
+            "mul": 26548434,
+            "out_entries": 25327566
+          },
+          "materialize_cp": {
+            "add": 78795099,
+            "calls": 938,
+            "mul": 87529239,
+            "n_dim": 8995293,
+            "terms": 73856
+          },
+          "scale_cp": {
+            "calls": 4492,
+            "field_mul": 1063137,
+            "input_terms": 323265,
+            "mul": 1063137,
+            "output_terms": 312976
+          },
+          "term_ops_total": 1302508
+        },
+        "name": "r349_p313",
+        "p": 313,
+        "peak_rss_kib": 428804,
+        "r": 349,
+        "r2": 121801,
+        "recursion_wall_seconds": 12.624765599961393,
+        "setup": {
+          "ec_add_by_stage": {
+            "recursion_B_extract": {
+              "add": 443
+            },
+            "recursion_frames_y": {
+              "add": 4035
+            }
+          },
+          "ec_add_total": 4478,
+          "f2_expanded": {
+            "by_stage": {
+              "other": {
+                "add": 108,
+                "field_ops": 245,
+                "from_f2_raw": {
+                  "add": 27,
+                  "calls": 55,
+                  "inv": 0,
+                  "mul": 27,
+                  "scale": 0,
+                  "sub": 1
+                },
+                "mul": 135,
+                "pow_from_f2_inv": 0,
+                "sub": 2
+              },
+              "recursion_normW": {
+                "add": 199334,
+                "field_ops": 694678,
+                "from_f2_raw": {
+                  "add": 789,
+                  "calls": 100110,
+                  "inv": 17,
+                  "mul": 98878,
+                  "scale": 315,
+                  "sub": 111
+                },
+                "mul": 495105,
+                "pow_from_f2_inv": 17,
+                "sub": 239
+              }
+            },
+            "totals": {
+              "add": 199442,
+              "field_ops": 694923,
+              "mul": 495240,
+              "pow_from_f2_inv": 17,
+              "raw_add": 816,
+              "raw_calls": 100165,
+              "raw_inv": 17,
+              "raw_mul": 98905,
+              "raw_scale": 315,
+              "raw_sub": 112,
+              "sub": 241
+            }
+          },
+          "f2_field_ops": 694923,
+          "get_tensor_extra": {
+            "add": 12246435,
+            "compare_data_ops": 1096209,
+            "field_ops": 26723304,
+            "mul": 14476869
+          },
+          "inner_inverse": {
+            "calls": 3,
+            "data": 128395,
+            "field_ops": 1871370,
+            "mul": 939000,
+            "shapes": [
+              [
+                349,
+                6,
+                6
+              ],
+              [
+                15,
+                15,
+                15
+              ],
+              [
+                45,
+                45,
+                45
+              ]
+            ],
+            "sub": 932370
+          },
+          "lift_d2_extra": {
+            "add": 240975,
+            "field_ops": 517185,
+            "grid": 15,
+            "mul": 276210,
+            "outputs": 36
+          },
+          "lift_d4_extra": {
+            "add": 40198275,
+            "field_ops": 83150955,
+            "grid": 45,
+            "mul": 42952680,
+            "outputs": 225
+          },
+          "monomials": {
+            "add": 326598,
+            "calls": 3267,
+            "field_ops": 1306392,
+            "mul": 979794
+          },
+          "pow_by_stage": {
+            "other": {
+              "inv": 74,
+              "pos": 4
+            },
+            "recursion_B_extract": {
+              "inv": 436
+            },
+            "recursion_cf_frames": {
+              "inv": 1041,
+              "pos": 2091
+            },
+            "recursion_e3": {
+              "inv": 8,
+              "pos": 47
+            },
+            "recursion_frames_y": {
+              "inv": 4381,
+              "pos": 1045
+            },
+            "recursion_get_tensor": {
+              "inv": 6
+            },
+            "recursion_normW": {
+              "inv": 17
+            }
+          },
+          "pow_totals": {
+            "all": 9150,
+            "inv": 5963
+          }
+        },
+        "stage_entries": {
+          "recursion_B_extract": 1,
+          "recursion_add_cp": 657,
+          "recursion_apply_kd": 220325,
+          "recursion_cf_frames": 1,
+          "recursion_dedup_cp": 2012,
+          "recursion_dedup_kron": 850,
+          "recursion_e3": 1,
+          "recursion_frames_y": 1,
+          "recursion_get_tensor": 1,
+          "recursion_kron_row": 46427,
+          "recursion_kron_row_dense": 46427,
+          "recursion_materialize_cp": 938,
+          "recursion_monomials": 3267,
+          "recursion_normW": 1,
+          "recursion_scale_cp": 4492
+        },
+        "stage_wall_seconds": {
+          "recursion_B_extract": 0.009016400028485805,
+          "recursion_add_cp": 0.00877680059056729,
+          "recursion_apply_kd": 5.108146806538571,
+          "recursion_cf_frames": 0.0037290999898687005,
+          "recursion_dedup_cp": 1.7050610987935215,
+          "recursion_dedup_kron": 0.5628924996126443,
+          "recursion_e3": 0.00043269997695460916,
+          "recursion_frames_y": 0.007043400022666901,
+          "recursion_get_tensor": 0.13431029964704067,
+          "recursion_kron_row": 0.11688380944542587,
+          "recursion_kron_row_dense": 1.793972102983389,
+          "recursion_materialize_cp": 0.7782654008478858,
+          "recursion_monomials": 0.1068703992641531,
+          "recursion_normW": 0.14371410000603646,
+          "recursion_scale_cp": 0.5265068992157467,
+          "recursion_untracked_wall": 1.6191437829984352
+        },
+        "subprocess_wall_seconds": 13.139433300006203,
+        "terminal": {
+          "U10_mask0_keys": 8,
+          "cp_square_terms_total": 220325,
+          "cp_terms_below_r2": false,
+          "cp_terms_incl_direct_terminal": 220453,
+          "cp_terms_vs_r2": 1.809944089128989,
+          "direct_entries_grid_field_ops": 4704,
+          "direct_entries_grid_iters": 168,
+          "direct_validation_terms": 119,
+          "levels": {
+            "1": {
+              "below_r2": false,
+              "direct_validation_terms": 61,
+              "limit": 16,
+              "square_terms_by_channel": [
+                10815,
+                35580,
+                47968,
+                56782,
+                56688
+              ],
+              "square_terms_total": 207833,
+              "square_terms_vs_r2": 1.706332460324628
+            },
+            "2": {
+              "below_r2": true,
+              "direct_validation_terms": 37,
+              "limit": 8,
+              "square_terms_by_channel": [
+                837,
+                2220,
+                2694,
+                3102,
+                3054
+              ],
+              "square_terms_total": 11907,
+              "square_terms_vs_r2": 0.09775781808031132
+            },
+            "4": {
+              "below_r2": true,
+              "direct_validation_terms": 21,
+              "limit": 4,
+              "square_terms_by_channel": [
+                65,
+                130,
+                130,
+                130,
+                130
+              ],
+              "square_terms_total": 585,
+              "square_terms_vs_r2": 0.004802916232214842
+            }
+          },
+          "terminal_D8_terms": 9
+        },
+        "totals": {
+          "apply_kd_field_ops": 3478261392,
+          "direct_grid_field_ops": 4704,
+          "f2_expanded_field_ops": 694923,
+          "get_tensor_extra_field_ops": 26723304,
+          "inner_inverse_field_ops": 1871370,
+          "kron_row_dense_field_ops": 26548434,
+          "lift_extra_field_ops": 83668140,
+          "materialize_cp_field_ops": 166324338,
+          "monomials_field_ops": 1306392,
+          "recursion_all_level_below_r2": false,
+          "recursion_all_level_ops": 3788003152,
+          "recursion_all_level_vs_r2": 31099.934746020146,
+          "recursion_total_below_r2": false,
+          "recursion_total_field_ops": 3786466134,
+          "recursion_total_vs_r2": 31087.31565422287,
+          "scale_cp_field_ops": 1063137
+        }
+      },
+      "route": {
+        "P": [
+          1,
+          18
+        ],
+        "Q": [
+          299,
+          205
+        ],
+        "accepted_output_sha256": "2783b3f626737741184e5f1c59e632ab95eefae5d8a7d5b2917e84b4f660fcfc",
+        "command": [
+          "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+          "/home/majorplayer/Projects/owf-curve-research-worktrees/kappa-quill/scripts/s4_k4_total_work_ledger.py",
+          "--worker",
+          "route",
+          "{\"name\": \"r349_p313\", \"p\": 313, \"A\": 0, \"B\": 10, \"P\": [1, 18], \"Q\": [299, 205], \"r\": 349, \"expected_t\": 17}"
+        ],
+        "ec_add_by_stage": {
+          "other": {
+            "add": 14
+          },
+          "provider_dup_B": {
+            "add": 443
+          },
+          "route_B_extract": {
+            "add": 443
+          },
+          "route_fast_k": {
+            "add": 82
+          },
+          "route_frames_y": {
+            "add": 4035
+          }
+        },
+        "ec_add_total": 5017,
+        "eq_ok": true,
+        "expected_t": 17,
+        "f2_expanded": {
+          "by_stage": {
+            "other": {
+              "add": 352338,
+              "field_ops": 1063242,
+              "from_f2_raw": {
+                "add": 36827,
+                "calls": 182968,
+                "inv": 149,
+                "mul": 139342,
+                "scale": 1384,
+                "sub": 5266
+              },
+              "mul": 700223,
+              "pow_from_f2_inv": 149,
+              "sub": 10681
+            },
+            "provider_orbit_contraction": {
+              "add": 4,
+              "field_ops": 26,
+              "from_f2_raw": {
+                "add": 0,
+                "calls": 4,
+                "inv": 2,
+                "mul": 2,
+                "scale": 0,
+                "sub": 0
+              },
+              "mul": 20,
+              "pow_from_f2_inv": 2,
+              "sub": 2
+            },
+            "route_normW_p2": {
+              "add": 199334,
+              "field_ops": 694678,
+              "from_f2_raw": {
+                "add": 789,
+                "calls": 100110,
+                "inv": 17,
+                "mul": 98878,
+                "scale": 315,
+                "sub": 111
+              },
+              "mul": 495105,
+              "pow_from_f2_inv": 17,
+              "sub": 239
+            }
+          },
+          "totals": {
+            "add": 551676,
+            "field_ops": 1757946,
+            "mul": 1195348,
+            "pow_from_f2_inv": 168,
+            "raw_add": 37616,
+            "raw_calls": 283082,
+            "raw_inv": 168,
+            "raw_mul": 238222,
+            "raw_scale": 1699,
+            "raw_sub": 5377,
+            "sub": 10922
+          }
+        },
+        "f2_raw_by_stage": {
+          "other": {
+            "add": 36827,
+            "inv": 149,
+            "mul": 139342,
+            "scale": 1384,
+            "sub": 5266
+          },
+          "provider_orbit_contraction": {
+            "inv": 2,
+            "mul": 2
+          },
+          "route_normW_p2": {
+            "add": 789,
+            "inv": 17,
+            "mul": 98878,
+            "scale": 315,
+            "sub": 111
+          }
+        },
+        "fast_k": {
+          "candidate_pairs": 41,
+          "flint_rref": {
+            "cols": 324,
+            "instance_count": 1,
+            "rank": 323,
+            "rows": 328
+          },
+          "note": "FLINT RREF not expanded into scalar field ops",
+          "rowgen_ops": 72469
+        },
+        "k_assertions": {
+          "breakdown": {
+            "derivative_vector_ops": 356267925,
+            "expected_pow_inv": 61250,
+            "selected_pair_loop_ops": 2327500,
+            "value_vector_ops": 122775408
+          },
+          "derivative_pairs": 30625,
+          "field_ops": 481370833,
+          "measured_pow_inv": 61250,
+          "pow_matches_formula": true,
+          "value_pairs": 121801
+        },
+        "name": "r349_p313",
+        "negative_controls": {},
+        "no_q_index": true,
+        "ok": true,
+        "output_hash_matches": true,
+        "p": 313,
+        "peak_rss_kib": 197624,
+        "pow_by_stage": {
+          "other": {
+            "inv": 167,
+            "pos": 361
+          },
+          "provider_cf_frames": {
+            "inv": 1041,
+            "pos": 2091
+          },
+          "provider_dup_B": {
+            "inv": 436
+          },
+          "provider_inv_map": {
+            "inv": 357
+          },
+          "provider_orbit_contraction": {
+            "inv": 2
+          },
+          "route_B_extract": {
+            "inv": 436
+          },
+          "route_dual_frame_derivatives": {
+            "inv": 3859
+          },
+          "route_e3": {
+            "inv": 16,
+            "pos": 94
+          },
+          "route_fast_k": {
+            "inv": 83,
+            "pos": 3193
+          },
+          "route_frames_y": {
+            "inv": 4381,
+            "pos": 1045
+          },
+          "route_k_assertions": {
+            "inv": 61250,
+            "pos": 21987
+          },
+          "route_normW_p2": {
+            "inv": 17
+          },
+          "route_precompute_tables": {
+            "pos": 1389
+          }
+        },
+        "pow_totals": {
+          "all": 102205,
+          "inv": 72045,
+          "pos": 30160
+        },
+        "precompute_eval_tables_field_ops": 20940,
+        "provider_kernel": {
+          "box_points": 121801,
+          "breakdown": {
+            "invmap_fixed_ops": 324,
+            "invmap_mul": 2442,
+            "orbit_add": 98658810,
+            "orbit_mul": 49329000,
+            "sp_mul": 182700,
+            "tensor_add": 71254170,
+            "tensor_mul": 178135425,
+            "us_add": 243600,
+            "us_mul": 487200,
+            "vals_add": 25128,
+            "vals_mul": 37692
+          },
+          "data_ops": 2314215,
+          "evaluated_points": 60901,
+          "field_ops": 398356491,
+          "field_ops_below_r2": false,
+          "field_ops_vs_r2": 3270.551892020591,
+          "fp_add": 170181708,
+          "fp_mul": 228174783,
+          "meshgrid_cells": 121801,
+          "meshgrid_index_ops": 2070613,
+          "point_core_below_r2": true,
+          "point_label_terms": 24664905,
+          "point_label_terms_below_r2": false,
+          "point_label_terms_vs_r2": 202.50166254792654,
+          "point_ops": 60901,
+          "point_vs_r2_ratio": 0.5000041050566087,
+          "representative_points": 60900,
+          "tensor_f2_muls": 35627085,
+          "weights_dict_entries": 121801,
+          "weights_scan_entries": 121801
+        },
+        "provider_meta": {
+          "box_points": 121801,
+          "evaluated_points": 60901,
+          "f2_fac_weight_scales_formula": 24664905,
+          "f2_tensor_muls_formula": 35627085,
+          "full_box_table_fallback_used": false,
+          "inversion_orbits_used": 60900,
+          "inversion_permutation": [
+            0,
+            2,
+            1
+          ],
+          "orbit_mode": true,
+          "point_label_terms_total_formula": 24664905,
+          "r2_traversed": false,
+          "support_points": 60901,
+          "weights_source": "all_ones_box"
+        },
+        "provider_pow": {
+          "provider_cf_frames": {
+            "inv": 1041,
+            "pos": 2091
+          },
+          "provider_inv_map": {
+            "inv": 357
+          },
+          "provider_total": {}
+        },
+        "provider_seam_wall_total_seconds": 1.6679708000156097,
+        "r": 349,
+        "r2": 121801,
+        "route_fields": {
+          "K_bad_pairs": 0,
+          "K_rank_flint": 323,
+          "K_rows_built": 328,
+          "To_symmetric": true,
+          "derivative_bad_pairs": 0,
+          "derivative_pairs_checked": 30625,
+          "etale_geometric_points": 9,
+          "etale_rational_points": 1,
+          "etale_x_roots_Fp2": 4,
+          "multi": 33,
+          "point_table_q_index": null,
+          "rank_To": 16,
+          "ratio_groups": 4,
+          "simple": 32,
+          "zeros": 65
+        },
+        "route_output_sha256": "2783b3f626737741184e5f1c59e632ab95eefae5d8a7d5b2917e84b4f660fcfc",
+        "route_outputs": {
+          "B_zero_ok": true,
+          "K_bad_pairs": 0,
+          "To_symmetric": true,
+          "derivative_bad_pairs": 0,
+          "derivative_pairs_checked": 30625,
+          "eq_ok": true,
+          "etale_geometric_points": 9,
+          "etale_psi3_squarefree": true,
+          "etale_rational_points": 1,
+          "etale_x_roots_Fp2": 4,
+          "frame_y": 171,
+          "multi": 33,
+          "norm_ok": true,
+          "ok": true,
+          "rank_To": 16,
+          "ratio_cols": 4,
+          "ratio_groups": 4,
+          "shift_ok": [
+            true,
+            true,
+            true
+          ],
+          "simple": 32,
+          "t_hat": 17,
+          "zeros": 65
+        },
+        "route_wall_seconds": 2.5327101000002585,
+        "stage_entries": {
+          "provider_cf_frames": 1,
+          "provider_dup_B": 1,
+          "provider_inv_map": 1,
+          "provider_orbit_contraction": 1,
+          "provider_total": 1,
+          "route_B_extract": 1,
+          "route_dual_frame_derivatives": 1,
+          "route_e3": 2,
+          "route_fast_k": 1,
+          "route_frames_y": 1,
+          "route_k_assertions": 1,
+          "route_normW_p2": 1,
+          "route_precompute_tables": 1
+        },
+        "stage_wall_seconds": {
+          "provider_cf_frames": 0.0056013999856077135,
+          "provider_dup_B": 0.008522599993739277,
+          "provider_inv_map": 0.003429699980188161,
+          "provider_orbit_contraction": 1.6232404000475071,
+          "provider_total": 0.027176700008567423,
+          "route_B_extract": 0.007430500001646578,
+          "route_dual_frame_derivatives": 0.018285300000570714,
+          "route_e3": 0.00042719999328255653,
+          "route_fast_k": 0.07889170001726598,
+          "route_frames_y": 0.005181499989703298,
+          "route_k_assertions": 0.4875597999780439,
+          "route_normW_p2": 0.11509999999543652,
+          "route_precompute_tables": 0.002375699987169355,
+          "route_untracked_wall": 0.14948760002152994
+        },
+        "subprocess_wall_seconds": 2.956929099978879,
+        "t_hat": 17,
+        "totals": {
+          "f2_expanded_field_ops": 1757946,
+          "fast_k_rowgen_field_ops": 72469,
+          "k_assertions_field_ops": 481370833,
+          "precompute_field_ops": 20940,
+          "provider_kernel_field_ops": 398356491,
+          "route_all_level_below_r2": false,
+          "route_all_level_ops": 884213443,
+          "route_all_level_vs_r2": 7259.492475431236,
+          "route_total_below_r2": false,
+          "route_total_field_ops": 881578679,
+          "route_total_vs_r2": 7237.860764689945
+        }
+      }
+    },
+    {
+      "expected_t": 7,
+      "independent_t_hat_check": true,
+      "name": "r1087_p1033",
+      "p": 1033,
+      "r": 1087,
+      "r2": 1181569,
+      "recursion": {
+        "apply_kd": {
+          "add": 1712724372,
+          "below_r2": false,
+          "calls": 221235,
+          "field_ops": 3480718392,
+          "mul": 1767994020,
+          "ratio_to_r2": 2945.844374725471,
+          "shapes": {
+            "shape_225x2025": 585,
+            "shape_36x225": 11907,
+            "shape_9x36": 208743
+          }
+        },
+        "check_flags": {
+          "K4_exact": true,
+          "K4_negative_shift_detected": true,
+          "U10_exact_all_5_channels": true,
+          "negative_omitted_direct_term_detected": true
+        },
+        "command": [
+          "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+          "/home/majorplayer/Projects/owf-curve-research-worktrees/kappa-quill/scripts/s4_k4_total_work_ledger.py",
+          "--worker",
+          "recursion",
+          "{\"name\": \"r1087_p1033\", \"p\": 1033, \"A\": 0, \"B\": 5, \"P\": [1, 218], \"Q\": [562, 737], \"r\": 1087, \"expected_t\": 7}"
+        ],
+        "helper_term_ops": {
+          "add_cp": {
+            "calls": 657,
+            "input_terms": 165270,
+            "output_terms": 155594
+          },
+          "dedup_cp": {
+            "calls": 2012,
+            "input_terms": 434354,
+            "output_terms": 378183,
+            "vector_len": 3
+          },
+          "dedup_kron": {
+            "calls": 850,
+            "input_terms": 221235,
+            "matrix_side": 3,
+            "output_terms": 46994
+          },
+          "dense_entries_total": 34322859,
+          "kron_row": {
+            "calls": 46427
+          },
+          "kron_row_dense": {
+            "calls": 46427,
+            "mul": 26548434,
+            "out_entries": 25327566
+          },
+          "materialize_cp": {
+            "add": 78940008,
+            "calls": 938,
+            "mul": 87731100,
+            "n_dim": 8995293,
+            "terms": 75300
+          },
+          "scale_cp": {
+            "calls": 4492,
+            "field_mul": 1074387,
+            "input_terms": 326963,
+            "mul": 1074387,
+            "output_terms": 316662
+          },
+          "term_ops_total": 1315976
+        },
+        "name": "r1087_p1033",
+        "p": 1033,
+        "peak_rss_kib": 639592,
+        "r": 1087,
+        "r2": 1181569,
+        "recursion_wall_seconds": 17.158470700029284,
+        "setup": {
+          "ec_add_by_stage": {
+            "recursion_B_extract": {
+              "add": 1222
+            },
+            "recursion_frames_y": {
+              "add": 15279
+            }
+          },
+          "ec_add_total": 16501,
+          "f2_expanded": {
+            "by_stage": {
+              "other": {
+                "add": 108,
+                "field_ops": 245,
+                "from_f2_raw": {
+                  "add": 27,
+                  "calls": 55,
+                  "inv": 0,
+                  "mul": 27,
+                  "scale": 0,
+                  "sub": 1
+                },
+                "mul": 135,
+                "pow_from_f2_inv": 0,
+                "sub": 2
+              },
+              "recursion_normW": {
+                "add": 2143334,
+                "field_ops": 7492918,
+                "from_f2_raw": {
+                  "add": 2229,
+                  "calls": 1072830,
+                  "inv": 17,
+                  "mul": 1069438,
+                  "scale": 1035,
+                  "sub": 111
+                },
+                "mul": 5349345,
+                "pow_from_f2_inv": 17,
+                "sub": 239
+              }
+            },
+            "totals": {
+              "add": 2143442,
+              "field_ops": 7493163,
+              "mul": 5349480,
+              "pow_from_f2_inv": 17,
+              "raw_add": 2256,
+              "raw_calls": 1072885,
+              "raw_inv": 17,
+              "raw_mul": 1069465,
+              "raw_scale": 1035,
+              "raw_sub": 112,
+              "sub": 241
+            }
+          },
+          "f2_field_ops": 7493163,
+          "get_tensor_extra": {
+            "add": 117561987,
+            "compare_data_ops": 10634121,
+            "field_ops": 256509936,
+            "mul": 138947949
+          },
+          "inner_inverse": {
+            "calls": 3,
+            "data": 1192591,
+            "field_ops": 14646150,
+            "mul": 7328604,
+            "shapes": [
+              [
+                1087,
+                6,
+                6
+              ],
+              [
+                15,
+                15,
+                15
+              ],
+              [
+                45,
+                45,
+                45
+              ]
+            ],
+            "sub": 7317546
+          },
+          "lift_d2_extra": {
+            "add": 240975,
+            "field_ops": 517185,
+            "grid": 15,
+            "mul": 276210,
+            "outputs": 36
+          },
+          "lift_d4_extra": {
+            "add": 40198275,
+            "field_ops": 83150955,
+            "grid": 45,
+            "mul": 42952680,
+            "outputs": 225
+          },
+          "monomials": {
+            "add": 977514,
+            "calls": 9909,
+            "field_ops": 3910056,
+            "mul": 2932542
+          },
+          "pow_by_stage": {
+            "other": {
+              "inv": 74,
+              "pos": 4
+            },
+            "recursion_B_extract": {
+              "inv": 1211
+            },
+            "recursion_cf_frames": {
+              "inv": 3255,
+              "pos": 6411
+            },
+            "recursion_e3": {
+              "inv": 8,
+              "pos": 46
+            },
+            "recursion_frames_y": {
+              "inv": 16363,
+              "pos": 3205
+            },
+            "recursion_get_tensor": {
+              "inv": 6
+            },
+            "recursion_normW": {
+              "inv": 17
+            }
+          },
+          "pow_totals": {
+            "all": 30600,
+            "inv": 20934
+          }
+        },
+        "stage_entries": {
+          "recursion_B_extract": 1,
+          "recursion_add_cp": 657,
+          "recursion_apply_kd": 221235,
+          "recursion_cf_frames": 1,
+          "recursion_dedup_cp": 2012,
+          "recursion_dedup_kron": 850,
+          "recursion_e3": 1,
+          "recursion_frames_y": 1,
+          "recursion_get_tensor": 1,
+          "recursion_kron_row": 46427,
+          "recursion_kron_row_dense": 46427,
+          "recursion_materialize_cp": 938,
+          "recursion_monomials": 9909,
+          "recursion_normW": 1,
+          "recursion_scale_cp": 4492
+        },
+        "stage_wall_seconds": {
+          "recursion_B_extract": 0.012085599999409169,
+          "recursion_add_cp": 0.009439200453925878,
+          "recursion_apply_kd": 5.962925385625567,
+          "recursion_cf_frames": 0.020150700001977384,
+          "recursion_dedup_cp": 1.690129099355545,
+          "recursion_dedup_kron": 0.6081594007555395,
+          "recursion_e3": 0.0002770000137388706,
+          "recursion_frames_y": 0.030788099975325167,
+          "recursion_get_tensor": 1.421403500949964,
+          "recursion_kron_row": 0.1182506995392032,
+          "recursion_kron_row_dense": 1.7826244001626037,
+          "recursion_materialize_cp": 0.8504929994232953,
+          "recursion_monomials": 0.358866399677936,
+          "recursion_normW": 1.9286059999722056,
+          "recursion_scale_cp": 0.4902714986819774,
+          "recursion_untracked_wall": 1.8740007154410705
+        },
+        "subprocess_wall_seconds": 17.688712000031956,
+        "terminal": {
+          "U10_mask0_keys": 8,
+          "cp_square_terms_total": 221235,
+          "cp_terms_below_r2": true,
+          "cp_terms_incl_direct_terminal": 221363,
+          "cp_terms_vs_r2": 0.18734665516783192,
+          "direct_entries_grid_field_ops": 4704,
+          "direct_entries_grid_iters": 168,
+          "direct_validation_terms": 119,
+          "levels": {
+            "1": {
+              "below_r2": true,
+              "direct_validation_terms": 61,
+              "limit": 16,
+              "square_terms_by_channel": [
+                10815,
+                35646,
+                47972,
+                57634,
+                56676
+              ],
+              "square_terms_total": 208743,
+              "square_terms_vs_r2": 0.17666594164200314
+            },
+            "2": {
+              "below_r2": true,
+              "direct_validation_terms": 37,
+              "limit": 8,
+              "square_terms_by_channel": [
+                837,
+                2220,
+                2694,
+                3102,
+                3054
+              ],
+              "square_terms_total": 11907,
+              "square_terms_vs_r2": 0.010077278601588227
+            },
+            "4": {
+              "below_r2": true,
+              "direct_validation_terms": 21,
+              "limit": 4,
+              "square_terms_by_channel": [
+                65,
+                130,
+                130,
+                130,
+                130
+              ],
+              "square_terms_total": 585,
+              "square_terms_vs_r2": 0.0004951043908565645
+            }
+          },
+          "terminal_D8_terms": 9
+        },
+        "totals": {
+          "apply_kd_field_ops": 3480718392,
+          "direct_grid_field_ops": 4704,
+          "f2_expanded_field_ops": 7493163,
+          "get_tensor_extra_field_ops": 256509936,
+          "inner_inverse_field_ops": 14646150,
+          "kron_row_dense_field_ops": 26548434,
+          "lift_extra_field_ops": 83668140,
+          "materialize_cp_field_ops": 166671108,
+          "monomials_field_ops": 3910056,
+          "recursion_all_level_below_r2": false,
+          "recursion_all_level_ops": 4042829339,
+          "recursion_all_level_vs_r2": 3421.5770208934055,
+          "recursion_total_below_r2": false,
+          "recursion_total_field_ops": 4041244470,
+          "recursion_total_vs_r2": 3420.2356950800163,
+          "scale_cp_field_ops": 1074387
+        }
+      },
+      "route": {
+        "P": [
+          1,
+          218
+        ],
+        "Q": [
+          562,
+          737
+        ],
+        "accepted_output_sha256": null,
+        "command": [
+          "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+          "/home/majorplayer/Projects/owf-curve-research-worktrees/kappa-quill/scripts/s4_k4_total_work_ledger.py",
+          "--worker",
+          "route",
+          "{\"name\": \"r1087_p1033\", \"p\": 1033, \"A\": 0, \"B\": 5, \"P\": [1, 218], \"Q\": [562, 737], \"r\": 1087, \"expected_t\": 7}"
+        ],
+        "ec_add_by_stage": {
+          "other": {
+            "add": 12
+          },
+          "provider_dup_B": {
+            "add": 1222
+          },
+          "route_B_extract": {
+            "add": 1222
+          },
+          "route_fast_k": {
+            "add": 82
+          },
+          "route_frames_y": {
+            "add": 15279
+          }
+        },
+        "ec_add_total": 17817,
+        "eq_ok": true,
+        "expected_t": 7,
+        "f2_expanded": {
+          "by_stage": {
+            "other": {
+              "add": 1038678,
+              "field_ops": 3082410,
+              "from_f2_raw": {
+                "add": 114317,
+                "calls": 528352,
+                "inv": 149,
+                "mul": 405022,
+                "scale": 3598,
+                "sub": 5266
+              },
+              "mul": 2033051,
+              "pow_from_f2_inv": 149,
+              "sub": 10681
+            },
+            "provider_orbit_contraction": {
+              "add": 4,
+              "field_ops": 26,
+              "from_f2_raw": {
+                "add": 0,
+                "calls": 4,
+                "inv": 2,
+                "mul": 2,
+                "scale": 0,
+                "sub": 0
+              },
+              "mul": 20,
+              "pow_from_f2_inv": 2,
+              "sub": 2
+            },
+            "route_normW_p2": {
+              "add": 2143334,
+              "field_ops": 7492918,
+              "from_f2_raw": {
+                "add": 2229,
+                "calls": 1072830,
+                "inv": 17,
+                "mul": 1069438,
+                "scale": 1035,
+                "sub": 111
+              },
+              "mul": 5349345,
+              "pow_from_f2_inv": 17,
+              "sub": 239
+            }
+          },
+          "totals": {
+            "add": 3182016,
+            "field_ops": 10575354,
+            "mul": 7382416,
+            "pow_from_f2_inv": 168,
+            "raw_add": 116546,
+            "raw_calls": 1601186,
+            "raw_inv": 168,
+            "raw_mul": 1474462,
+            "raw_scale": 4633,
+            "raw_sub": 5377,
+            "sub": 10922
+          }
+        },
+        "f2_raw_by_stage": {
+          "other": {
+            "add": 114317,
+            "inv": 149,
+            "mul": 405022,
+            "scale": 3598,
+            "sub": 5266
+          },
+          "provider_orbit_contraction": {
+            "inv": 2,
+            "mul": 2
+          },
+          "route_normW_p2": {
+            "add": 2229,
+            "inv": 17,
+            "mul": 1069438,
+            "scale": 1035,
+            "sub": 111
+          }
+        },
+        "fast_k": {
+          "candidate_pairs": 41,
+          "flint_rref": {
+            "cols": 324,
+            "instance_count": 1,
+            "rank": 323,
+            "rows": 328
+          },
+          "note": "FLINT RREF not expanded into scalar field ops",
+          "rowgen_ops": 75349
+        },
+        "k_assertions": {
+          "breakdown": {
+            "derivative_vector_ops": 3456089325,
+            "expected_pow_inv": 591872,
+            "selected_pair_loop_ops": 22491136,
+            "value_vector_ops": 1191021552
+          },
+          "derivative_pairs": 295936,
+          "field_ops": 4669602013,
+          "measured_pow_inv": 591872,
+          "pow_matches_formula": true,
+          "value_pairs": 1181569
+        },
+        "name": "r1087_p1033",
+        "negative_controls": {},
+        "no_q_index": true,
+        "ok": true,
+        "output_hash_matches": null,
+        "p": 1033,
+        "peak_rss_kib": 595592,
+        "pow_by_stage": {
+          "other": {
+            "inv": 165,
+            "pos": 1099
+          },
+          "provider_cf_frames": {
+            "inv": 3255,
+            "pos": 6411
+          },
+          "provider_dup_B": {
+            "inv": 1211
+          },
+          "provider_inv_map": {
+            "inv": 1095
+          },
+          "provider_orbit_contraction": {
+            "inv": 2
+          },
+          "route_B_extract": {
+            "inv": 1211
+          },
+          "route_dual_frame_derivatives": {
+            "inv": 14734
+          },
+          "route_e3": {
+            "inv": 16,
+            "pos": 92
+          },
+          "route_fast_k": {
+            "inv": 83,
+            "pos": 6886
+          },
+          "route_frames_y": {
+            "inv": 16363,
+            "pos": 3205
+          },
+          "route_k_assertions": {
+            "inv": 591872,
+            "pos": 68481
+          },
+          "route_normW_p2": {
+            "inv": 17
+          },
+          "route_precompute_tables": {
+            "pos": 4341
+          }
+        },
+        "pow_totals": {
+          "all": 720539,
+          "inv": 630024,
+          "pos": 90515
+        },
+        "precompute_eval_tables_field_ops": 65220,
+        "provider_kernel": {
+          "box_points": 1181569,
+          "breakdown": {
+            "invmap_fixed_ops": 324,
+            "invmap_mul": 7608,
+            "orbit_add": 957070890,
+            "orbit_mul": 478535040,
+            "sp_mul": 1772352,
+            "tensor_add": 691218450,
+            "tensor_mul": 1728046125,
+            "us_add": 2363136,
+            "us_mul": 4726272,
+            "vals_add": 78264,
+            "vals_mul": 117396
+          },
+          "data_ops": 22449807,
+          "evaluated_points": 590785,
+          "field_ops": 3863935857,
+          "field_ops_below_r2": false,
+          "field_ops_vs_r2": 3270.173690237303,
+          "fp_add": 1650730740,
+          "fp_mul": 2213205117,
+          "meshgrid_cells": 1181569,
+          "meshgrid_index_ops": 20086669,
+          "point_core_below_r2": true,
+          "point_label_terms": 239267925,
+          "point_label_terms_below_r2": false,
+          "point_label_terms_vs_r2": 202.50017138228915,
+          "point_ops": 590785,
+          "point_vs_r2_ratio": 0.500000423166146,
+          "representative_points": 590784,
+          "tensor_f2_muls": 345609225,
+          "weights_dict_entries": 1181569,
+          "weights_scan_entries": 1181569
+        },
+        "provider_meta": {
+          "box_points": 1181569,
+          "evaluated_points": 590785,
+          "f2_fac_weight_scales_formula": 239267925,
+          "f2_tensor_muls_formula": 345609225,
+          "full_box_table_fallback_used": false,
+          "inversion_orbits_used": 590784,
+          "inversion_permutation": [
+            0,
+            2,
+            1
+          ],
+          "orbit_mode": true,
+          "point_label_terms_total_formula": 239267925,
+          "r2_traversed": false,
+          "support_points": 590785,
+          "weights_source": "all_ones_box"
+        },
+        "provider_pow": {
+          "provider_cf_frames": {
+            "inv": 3255,
+            "pos": 6411
+          },
+          "provider_inv_map": {
+            "inv": 1095
+          },
+          "provider_total": {}
+        },
+        "provider_seam_wall_total_seconds": 16.449965900043026,
+        "r": 1087,
+        "r2": 1181569,
+        "route_fields": {
+          "K_bad_pairs": 0,
+          "K_rank_flint": 323,
+          "K_rows_built": 328,
+          "To_symmetric": true,
+          "derivative_bad_pairs": 0,
+          "derivative_pairs_checked": 295936,
+          "etale_geometric_points": 9,
+          "etale_rational_points": 1,
+          "etale_x_roots_Fp2": 4,
+          "multi": 33,
+          "point_table_q_index": null,
+          "rank_To": 16,
+          "ratio_groups": 4,
+          "simple": 32,
+          "zeros": 65
+        },
+        "route_output_sha256": "39d443743fe2b883aab53603fd2d3b86c76e65aac6527ebc79323a0cbaa1dff7",
+        "route_outputs": {
+          "B_zero_ok": true,
+          "K_bad_pairs": 0,
+          "To_symmetric": true,
+          "derivative_bad_pairs": 0,
+          "derivative_pairs_checked": 295936,
+          "eq_ok": true,
+          "etale_geometric_points": 9,
+          "etale_psi3_squarefree": true,
+          "etale_rational_points": 1,
+          "etale_x_roots_Fp2": 4,
+          "frame_y": 789,
+          "multi": 33,
+          "norm_ok": true,
+          "ok": true,
+          "rank_To": 16,
+          "ratio_cols": 4,
+          "ratio_groups": 4,
+          "shift_ok": [
+            true,
+            true,
+            true
+          ],
+          "simple": 32,
+          "t_hat": 7,
+          "zeros": 65
+        },
+        "route_wall_seconds": 23.82573440001579,
+        "stage_entries": {
+          "provider_cf_frames": 1,
+          "provider_dup_B": 1,
+          "provider_inv_map": 1,
+          "provider_orbit_contraction": 1,
+          "provider_total": 1,
+          "route_B_extract": 1,
+          "route_dual_frame_derivatives": 1,
+          "route_e3": 2,
+          "route_fast_k": 1,
+          "route_frames_y": 1,
+          "route_k_assertions": 1,
+          "route_normW_p2": 1,
+          "route_precompute_tables": 1
+        },
+        "stage_wall_seconds": {
+          "provider_cf_frames": 0.020131299970671535,
+          "provider_dup_B": 0.007936300011351705,
+          "provider_inv_map": 0.012733199982903898,
+          "provider_orbit_contraction": 15.53016710007796,
+          "provider_total": 0.8789980000001378,
+          "route_B_extract": 0.007482399989385158,
+          "route_dual_frame_derivatives": 0.06875869998475537,
+          "route_e3": 0.0003436999977566302,
+          "route_fast_k": 0.035219899960793555,
+          "route_frames_y": 0.02918750001117587,
+          "route_k_assertions": 5.173903200018685,
+          "route_normW_p2": 1.6003126000287011,
+          "route_precompute_tables": 0.004966499982401729,
+          "route_untracked_wall": 0.45559399999910966
+        },
+        "subprocess_wall_seconds": 24.244694900000468,
+        "t_hat": 7,
+        "totals": {
+          "f2_expanded_field_ops": 10575354,
+          "fast_k_rowgen_field_ops": 75349,
+          "k_assertions_field_ops": 4669602013,
+          "precompute_field_ops": 65220,
+          "provider_kernel_field_ops": 3863935857,
+          "route_all_level_below_r2": false,
+          "route_all_level_ops": 8569510246,
+          "route_all_level_vs_r2": 7252.653248350287,
+          "route_total_below_r2": false,
+          "route_total_field_ops": 8544253793,
+          "route_total_vs_r2": 7231.277896593428
+        }
+      }
+    }
+  ],
+  "scaling_fits_finite_only": {
+    "provider_field_ops": {
+      "intercept": 8.10174624370855,
+      "n_points": 5,
+      "r_squared": 0.9999997203050806,
+      "slope": 1.9985082641390333
+    },
+    "provider_field_ops_r_ge_73": {
+      "intercept": 8.094751987083017,
+      "n_points": 3,
+      "r_squared": 0.999999997439478,
+      "slope": 1.9996788790340396
+    },
+    "recursion_apply_kd_field_ops": {
+      "intercept": 21.912498605094488,
+      "n_points": 5,
+      "r_squared": 0.4608200485735562,
+      "slope": 0.009759389392853299
+    },
+    "recursion_cp_square_terms": {
+      "intercept": 12.111082902628905,
+      "n_points": 5,
+      "r_squared": 0.46830822183230403,
+      "slope": 0.03280409815996255
+    },
+    "route_total_field_ops": {
+      "intercept": 9.13195764694933,
+      "n_points": 5,
+      "r_squared": 0.9998668421206114,
+      "slope": 1.9603730074352297
+    },
+    "route_total_field_ops_r_ge_73": {
+      "intercept": 8.912022104652127,
+      "n_points": 3,
+      "r_squared": 0.9999994931390641,
+      "slope": 1.996118708437932
+    }
+  },
+  "source": {
+    "architecture_note": "Executable route uses the inversion-orbit full-box provider, not the K4 terminal-to-U10 recursion table. The recursion is measured separately as the other K4/Fseries engine; no single commit wires both reductions into one route.",
+    "integration_note": "a4e3579 full_box_provider returns support_points=evaluated=(r^2+1)/2 and box_points=r^2; 95f5db7's wrapper asserts support_points==r^2. This probe measures the exact a4e provider through the same _eval_labels_batch seam, accepting box_points==r^2 and recording evaluated_points separately; the assertion mismatch is an explicit integration limit.",
+    "integration_seam_commit": "95f5db77f09dce7f7f86cfdabb9d73b3dc5b18f6",
+    "manifest_sha256": {
+      "artifacts/prime-field-formal-source/check_formal.py": "39043baa746db8a3e0921603735b1e6fe252eb78a9cf14ccff4b992d1ebf1cd7",
+      "prototypes/deep_compress_probe.py": "330e370d610f3cdf119fb55ded3b44364de51a25dd943652e17e9d467977dca6",
+      "prototypes/formal_fseries_full_box.py": "25fa0aae863b201735f913344a791ba239d0cd68b0d9049b5c8e257926f14187",
+      "prototypes/formal_interval_recursion.py": "2e01c3e142d0260b81ef0c1e9486602e580bfe558291354d9479b8522d56da7b",
+      "prototypes/formal_theta_interval_engine.py": "2626ddbd5e4b9745abbdf025bed54ce2d47ea4e9c05ef63e78465eadac9b1c77",
+      "prototypes/geom_e2e_full.py": "336442b2792b742294f675ed22774fcfb78672e1a84458e8c35a2d4d6e9b68ae",
+      "prototypes/geom_e2e_prototype.py": "5026e6d9ed29281c7f81b05f97ed2e907b2bdacd6f6593d5edd714e554566b0e",
+      "prototypes/s4_k4_full_derivative_box.py": "2f22c14a29ee4bda01889dd1aa4b7514734dd20065925c1c31a67e411c3ce44f",
+      "scripts/s3_b_full_route.py": "61c7ce2f7aafa330f025b32588dbf0a8f77a5b6c303d579fa38175ee22914ee9",
+      "scripts/s3_scalable_b.py": "e7b859b3f1e1fc3a935ef0689a6fa251b2a6d625c0a881d297783652749912ad",
+      "src/box_residue.py": "b788e520b06be0e80f3fee6dc1bd5d6d658d392db6effe1ec5cd3a7e4d5d9ab8"
+    },
+    "route_commit": "4db063b8dc1576adcc02ea3759137819d7f728f1",
+    "source_commit": "a4e35792b3db9fdbe421ff7927272a00494384eb"
+  },
+  "status": "Verified finite: exact integrated a4e/95f5db7 full-box route and standalone K4 terminal-to-U10 recursion on r=13,31,73,349,1087; total scalar field work remains >= r^2 at every measured rung; only K4 CP square-term count crosses below r^2, first at r=1087.",
+  "tool_versions": {
+    "numpy": "2.5.5",
+    "platform": "Linux-7.3.6-arch1-2-x86_64-with-glibc2.44",
+    "python": "3.14.10",
+    "python_flint": "0.9.0",
+    "sympy": "1.14.0"
+  },
+  "wall_seconds": 91.09961800003657
+}
