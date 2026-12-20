@@ -1,0 +1,2161 @@
+{
+  "answer_in_one_line": "Replacing the dense generic a=81 table by the verified product-frame K4/jet-CP structure lowers the 256-bit per-box log2 bound from 24146.92 to 3009.89, but no 15/64/128/256-bit rho crossover appears; the best exact fusion stream is O(r^2) and still >2^390 bits above rho at 256-bit.",
+  "checks": {
+    "finite_dimensions_match_47755f8_a4f2e2d": true,
+    "finite_sparse_le_dense_factor_block": true,
+    "finite_stream_390r2_match_a85d4e5": true,
+    "formal_results_exact_6_of_6": true,
+    "mask_identity_and_mitm_small": true,
+    "nbox_lattice_bound_small": true,
+    "negative_controls_all_detected": true,
+    "no_crossover_at_15_64_72_128_256": true,
+    "rank16_canonical_check": true,
+    "tier_A_le_dense_baseline": true,
+    "tier_B_le_tier_A": true,
+    "wht_identity_small": true
+  },
+  "environment": {
+    "flint": "0.9.0",
+    "numpy": "2.5.5",
+    "pin": {
+      "LEAN_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "platform": "Linux-7.3.6-arch1-2-x86_64-with-glibc2.44",
+    "python": "3.14.10",
+    "sympy": "1.14.0"
+  },
+  "finite_dimensions": {
+    "dimension_formula_match": true,
+    "finite_jet_counts": {
+      "D1_final_channel_equiv": [
+        61,
+        52,
+        52,
+        54,
+        58
+      ],
+      "D1_final_channel_equiv_total": 277,
+      "D1_final_jets": 61,
+      "D1_square_jet_pairs": 521,
+      "accepted_baseline_square_terms": [
+        170537,
+        205251,
+        208181,
+        207833
+      ]
+    },
+    "finite_sparse_le_dense_factor_block": true,
+    "rows": [
+      {
+        "D": 1,
+        "dense_factor_block_over_sparse_p19": 6.75,
+        "dense_factor_block_over_sparse_p37": 3.375,
+        "formula_match": true,
+        "four_factor_full_entries": 1296,
+        "four_factor_selected_entries": 432,
+        "product_frame_dim_qD4": 81,
+        "q_2D": 6,
+        "q_D": 3,
+        "sparse_p19_p67_p313": 64,
+        "sparse_p37": 128
+      },
+      {
+        "D": 2,
+        "dense_factor_block_over_sparse_p19": 11.538461538461538,
+        "dense_factor_block_over_sparse_p37": 4.054054054054054,
+        "formula_match": true,
+        "four_factor_full_entries": 32400,
+        "four_factor_selected_entries": 5400,
+        "product_frame_dim_qD4": 1296,
+        "q_2D": 15,
+        "q_D": 6,
+        "sparse_p19_p67_p313": 468,
+        "sparse_p37": 1332
+      },
+      {
+        "D": 4,
+        "dense_factor_block_over_sparse_p19": 16.616520787746172,
+        "dense_factor_block_over_sparse_p37": 4.376801152737752,
+        "formula_match": true,
+        "four_factor_full_entries": 1822500,
+        "four_factor_selected_entries": 121500,
+        "product_frame_dim_qD4": 50625,
+        "q_2D": 45,
+        "q_D": 15,
+        "sparse_p19_p67_p313": 7312,
+        "sparse_p37": 27760
+      }
+    ]
+  },
+  "formal_results": {
+    "exact": true,
+    "expected_sha256": "0eb51e23e50c25f1a9d8641404046b1a5d8fea81b66a65f31c64e49bb3d6eecc",
+    "line_count": 6,
+    "lines": [
+      "p=19 r=13 dimension=3 levels through D=4 coefficient vectors=324 vanishing unmarked minima=0",
+      "p=31 r=37 dimension=2 levels through D=4 coefficient vectors=97 vanishing unmarked minima=0",
+      "p=37 r=31 dimension=3 levels through D=4 coefficient vectors=219 vanishing unmarked minima=1",
+      "p=19 modulus=3 residue classes=9 rank=3 sign pairs=841",
+      "p=31 modulus=4 residue classes=16 rank=6 sign pairs=2809",
+      "p=37 modulus=5 residue classes=25 rank=6 sign pairs=5929"
+    ],
+    "returncode": 0,
+    "status": "Verified",
+    "stdout_exact_bytes_equal": true,
+    "stdout_lines": 6,
+    "stdout_sha256": "0eb51e23e50c25f1a9d8641404046b1a5d8fea81b66a65f31c64e49bb3d6eecc",
+    "wall_seconds": 0.5825709999771789
+  },
+  "gate": "s4-lp-structured-81-cost",
+  "hashes": {
+    "check_formal": "39043baa746db8a3e0921603735b1e6fe252eb78a9cf14ccff4b992d1ebf1cd7",
+    "formal_results": "0eb51e23e50c25f1a9d8641404046b1a5d8fea81b66a65f31c64e49bb3d6eecc",
+    "formal_tex": "ef3a31eb9df20a422c3653692ce64539f1518e712873fd3b0e975bb050ab3728",
+    "md": "9c540c38ef4e933f806a7d121f38dff121f82638dadf7af4d01cf123214cf1a9",
+    "script": "34701f867c7c8b98e2e1f3e791067d9c99ef53b629c011c76f46dcd24693b7ad"
+  },
+  "mask_identity_validation": {
+    "e_identities_ok": true,
+    "e_identity_max_difference": 0,
+    "m_checked": 6,
+    "mitm_counts_ok": true,
+    "samples": [
+      {
+        "L": 0,
+        "direct": 729,
+        "equal": true,
+        "mitm": 729
+      },
+      {
+        "L": 4,
+        "direct": 972,
+        "equal": true,
+        "mitm": 972
+      },
+      {
+        "L": 16,
+        "direct": 1215,
+        "equal": true,
+        "mitm": 1215
+      },
+      {
+        "L": 100,
+        "direct": 1728,
+        "equal": true,
+        "mitm": 1728
+      },
+      {
+        "L": 1000,
+        "direct": 2304,
+        "equal": true,
+        "mitm": 2304
+      },
+      {
+        "L": 5000,
+        "direct": 3840,
+        "equal": true,
+        "mitm": 3840
+      },
+      {
+        "L": 100000,
+        "direct": 4096,
+        "equal": true,
+        "mitm": 4096
+      }
+    ]
+  },
+  "nbox_small_check": {
+    "all_ok": true,
+    "rows": [
+      {
+        "enumerated_points": 27,
+        "limit": 0,
+        "nbox_upper": "27",
+        "upper_bound_ok": true,
+        "weights": [
+          1,
+          1,
+          4
+        ]
+      },
+      {
+        "enumerated_points": 63,
+        "limit": 7,
+        "nbox_upper": "75",
+        "upper_bound_ok": true,
+        "weights": [
+          1,
+          1,
+          4
+        ]
+      },
+      {
+        "enumerated_points": 183,
+        "limit": 20,
+        "nbox_upper": "315",
+        "upper_bound_ok": true,
+        "weights": [
+          1,
+          2,
+          4
+        ]
+      }
+    ]
+  },
+  "negative_controls": {
+    "all_detected": true,
+    "negative_rank16_support_detected": true,
+    "negative_stream_missing_spec_detected": true,
+    "negative_three_factor_dimension_detected": true,
+    "negative_wrong_qD_detected": true
+  },
+  "operation_model": {
+    "Tier_A": "unconditional dense product-frame K4 factorized bound",
+    "Tier_B": "CP-jet table cap J_D, conditional on retaining the rank-one jet list",
+    "division": "Exact Python integers for dimensions, schedules and logs; schoolbook F_p bit costs from 5eda5e5.  No int64 arithmetic is used for the cost ledger.",
+    "fusion_stream": "exact 3r^2 labels / 390r^2 F_p ops; O(r^2), not Lp/sub-r^2",
+    "rho": "r<4p, expected sqrt(r) group steps, 32 F_p mults per group op"
+  },
+  "rank16_geometry": {
+    "D_L_nonzero_labels": 16,
+    "D_L_zero_labels": 65,
+    "curve": "p=19,A=0,B=2,P=(4,3),Q=(8,1),r=13",
+    "ok": true,
+    "rank_To": 16,
+    "ratio_groups": 4,
+    "zeros_simple_multi": [
+      65,
+      32,
+      33
+    ]
+  },
+  "reproduction": {
+    "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python scripts/s4_lp_structured_81_cost.py --write-json reports/s4-lp-structured-81-cost.json --write-md reports/s4_lp_structured_81_cost.md",
+    "seed": null
+  },
+  "resource": {
+    "peak_rss_kib": 427804,
+    "wall_seconds": 20.024527799978387
+  },
+  "rows": [
+    {
+      "V_tight": {
+        "Mocc": [
+          1024,
+          512,
+          512,
+          256,
+          256,
+          256,
+          256
+        ],
+        "R_Y": 199680,
+        "R_Z": 13,
+        "R_init": 797442048,
+        "R_term": 74982258,
+        "V": "102885799046192848154376636120626796998962870397576238189021808138882492062228334492739290679687149453307309436605307035757958734375",
+        "V_bits": 436,
+        "b_laurent": 16,
+        "bits_log2": 435.213624296252,
+        "c5": 13,
+        "forms": [
+          {
+            "R": 797442048,
+            "formula": "d*ceil_sqrt(5md)^2*(nextpow2(W0)+B)^2",
+            "name": "initial_ball"
+          },
+          {
+            "R": 14974189568,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[j]+b_j*Mocc[j+1])^2",
+            "name": "step0_R"
+          },
+          {
+            "R": 354418688,
+            "formula": "d*ceil_sqrt(5md)^2*Mocc[j]^2",
+            "name": "step0_y"
+          },
+          {
+            "R": 7176978432,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[j]+b_j*Mocc[j+1])^2",
+            "name": "step1_R"
+          },
+          {
+            "R": 88604672,
+            "formula": "d*ceil_sqrt(5md)^2*Mocc[j]^2",
+            "name": "step1_y"
+          },
+          {
+            "R": 1794244608,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[j]+b_j*Mocc[j+1])^2",
+            "name": "step2_R"
+          },
+          {
+            "R": 88604672,
+            "formula": "d*ceil_sqrt(5md)^2*Mocc[j]^2",
+            "name": "step2_y"
+          },
+          {
+            "R": 1417674752,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[j]+b_j*Mocc[j+1])^2",
+            "name": "step3_R"
+          },
+          {
+            "R": 22151168,
+            "formula": "d*ceil_sqrt(5md)^2*Mocc[j]^2",
+            "name": "step3_y"
+          },
+          {
+            "R": 1085407232,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[j]+b_j*Mocc[j+1])^2",
+            "name": "step4_R"
+          },
+          {
+            "R": 22151168,
+            "formula": "d*ceil_sqrt(5md)^2*Mocc[j]^2",
+            "name": "step4_y"
+          },
+          {
+            "R": 1085407232,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[j]+b_j*Mocc[j+1])^2",
+            "name": "step5_R"
+          },
+          {
+            "R": 22151168,
+            "formula": "d*ceil_sqrt(5md)^2*Mocc[j]^2",
+            "name": "step5_y"
+          },
+          {
+            "R": 74982258,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[l]+ceil(sqrt(d))*W_l)^2",
+            "name": "terminal"
+          }
+        ],
+        "formula": "V=(2R_init+1)(2R_term+1)(2R_Z+1)(2R_Y+1) prod_{j=0}^{l-1}(2R_jR+1)(2R_jy+1)",
+        "log2_V": 435.213624296252,
+        "num_X_quadratic_labels": 14,
+        "num_Y_labels": 1,
+        "num_Z_linear_labels": 1,
+        "status": "explicit audited upper bound from formal Sec. 4.2 inequalities",
+        "vmax": 215
+      },
+      "convolution_totals": {
+        "direct_A_bits_log2": 524.9007247715523,
+        "direct_B_bits_log2": 378.3179850751171,
+        "levels": [
+          {
+            "D_bit_length": 1,
+            "J_log2": 186.872309050956,
+            "chosen_A": "direct",
+            "chosen_B": "direct",
+            "direct_A_bits_log2": 395.89862593321214,
+            "direct_B_bits_log2": 378.31749948355844,
+            "mask_pairs_log2": 30.0,
+            "q_2D_bit_length": 3,
+            "q_D_bit_length": 2,
+            "s": 0,
+            "support_pairs_log2": 358.50327221538396,
+            "term_pairs_log2": 358.50327221538396,
+            "wht_bits_log2": 972.089640636585
+          },
+          {
+            "D_bit_length": 27,
+            "J_log2": 23.774437510817343,
+            "chosen_A": "direct",
+            "chosen_B": "direct",
+            "direct_A_bits_log2": 524.9007192680621,
+            "direct_B_bits_log2": 204.36516876798555,
+            "mask_pairs_log2": 23.774437510817343,
+            "q_2D_bit_length": 54,
+            "q_D_bit_length": 52,
+            "s": 26,
+            "support_pairs_log2": 34.82892142331043,
+            "term_pairs_log2": 34.82892142331043,
+            "wht_bits_log2": 1546.7006631239765
+          }
+        ],
+        "wht_bits_log2": 1546.700663209968
+      },
+      "crossover": {
+        "dense_baseline_route_above_rho": true,
+        "fusion_shortfall_log2": 27.619579271208305,
+        "fusion_stream_above_rho": true,
+        "tier_A_route_above_rho": true,
+        "tier_A_shortfall_log2": 1076.4778575457492,
+        "tier_B_route_above_rho": true,
+        "tier_B_shortfall_log2": 386.41548404236454
+      },
+      "dense_baseline": {
+        "per_box_log2_bit_ops": 5288.865650328779,
+        "route_log2_bit_ops": 5292.035575330221
+      },
+      "dense_product_frame_sizes": {
+        "D_last_le_H": "67108864",
+        "D_terminal_gt_H": "134217728",
+        "K4_factor_block_entries_bits_log2": 157.00000012898698,
+        "K4_factor_block_entry_bits_log2": 160.9068907245955,
+        "K4_full_map_entries_bits_log2": 628.0000005159479,
+        "K4_full_map_entry_bits_log2": 631.9068911115564,
+        "note": "Literal dense product-frame representation sizes; CP-jet storage can be smaller.  These are representation/table sizes, not a general algorithm lower bound.",
+        "q_2D_last_bits": 54,
+        "q_D_last_bits": 52,
+        "terminal_dense_vector_entry_bits_log2": 233.22881881948288,
+        "terminal_dense_vector_fields_bits_log2": 229.32192822387435,
+        "terminal_factor_jet_entry_bits_log2": 76.22881872274263
+      },
+      "fusion_stream": {
+        "bit_ops_conservative": "787759820546400",
+        "bits_log2": 49.48474916302327,
+        "fp_ops": "1694107140960",
+        "fp_ops_log2": 40.623662257027874,
+        "known_fixture": {
+          "bit_ops_conservative": "50534310756150",
+          "bits_log2": 45.52232848575076,
+          "fp_ops": "108675937110",
+          "fp_ops_log2": 36.66124157975537,
+          "r": 16693
+        },
+        "operation_model": "streamed full [0,r)^2 contraction: 3r^2 label terms and 390r^2 F_p ops (a85d4e5)",
+        "r_squared": "4343864464",
+        "r_upper": "65908",
+        "route_scaled_bits_log2": 52.65467416446558
+      },
+      "known_fixture_r": 16693,
+      "label": "p16477_15bit",
+      "mask_and_support": {
+        "box_pair_total": "29985810823492946957810196590318330980248826033045172872403398228752337002880351973569549640544572979207899967883403025042614652187986837036667477005852954544234407977914077692120639163249249564479294494277183481237827863858178494763464829153885287484454241330590548782142654632324218750",
+        "box_pair_total_log2": 951.6557151219356,
+        "chosen_term_pair_total": "832248198155532526937739275476016292524241389321872587579061520793161069452634246182045393366373544548031195",
+        "chosen_term_pair_total_log2": 358.5033199948349,
+        "max_jet_table_J_log2": 186.872309050956,
+        "support_pair_total_log2": 358.5033199948349,
+        "support_pair_total_upper": "832248198155532526937739275476016292524241389321872587579061520793161069452634246182045393366373544548031195"
+      },
+      "operation_model": {
+        "K4_factor_block": "q_D x q_{2D}^2, four factors",
+        "K4_full_dense_shape": "q_D^4 x q_{2D}^8",
+        "a": 81,
+        "dense_generic_b_D": "C(D+80,80)",
+        "field_add_bits": 30,
+        "field_mul_bits": 465,
+        "jet_pair_ops": "12 q_{2D}^2 (1+q_D) field mul (plus normalization/inversions)",
+        "product_frame_q_D": "C(D+2,2)",
+        "product_frame_vector_dim": "q_D^4",
+        "rank16_stage": "16 nonzero D_L labels, 65 zero labels, 81+324 synthesis entries",
+        "ring_inv_bits_bound": 16695,
+        "square_zero_c": 4
+      },
+      "p": "16477",
+      "p_bits": 15,
+      "rank16_geometry": {
+        "D_L_nonzero_labels": 16,
+        "D_L_zero_labels": 65,
+        "derivative_entries": 324,
+        "stage_bits": "828630",
+        "stage_field_op_bound": 1782,
+        "status": "Verified canonical rank(T_o)=16 and 16/65 D_L support; geometry stage is lower order than table/stream terms."
+      },
+      "rho_reference": {
+        "bit_ops_log2_reference": 21.86516989181496,
+        "group_op_field_mul_assumption": 32,
+        "steps_log2_upper": 8.004082985819567
+      },
+      "schedule": {
+        "B": "512",
+        "B_exp": 9,
+        "H": "125829120",
+        "H_bits": 27,
+        "M0_prime": 1024,
+        "W_l": 152,
+        "d": 2,
+        "l": 6,
+        "m": 15,
+        "mask_count_2_pow_m": "32768",
+        "nonterminal_levels": 27,
+        "route_multiplier_3_times_d_plus_1": 9,
+        "shortest_vectors_3_pow_m": "14348907",
+        "total_levels": 28
+      },
+      "structured_tier_A_dense_product_frame": {
+        "components": {
+          "K_build": {
+            "bit_ops": "4435236727237252498925808786348653046240908474151587175413985991884707597875621297768522416290859015519300",
+            "field_add": "8960074196438893937223856134037682921698804998286034697806032306837793127021457167209136194526987910140",
+            "field_mul": "8960074196438893937223856134037682921698804998286034697806032306837793127021457167209136194526987910140",
+            "fp_inv_bound": 0,
+            "log2_bit_ops": 350.95146107245625
+          },
+          "best_conv": {
+            "bit_ops": "102532819974701750135760147103348330170522856176011002833373892087228305488547810471137229772709880941568330659173693236226460076795108993900762898537641464450",
+            "field_add": "95268589988108478639498394521113431052750621301752383585016392183255103822111786732763976560009180898089041262879157478491484391911831817793972495737645960",
+            "field_mul": "214354327473244076938871387672505219868688897928942863066286882412323983599751520148718947260020657020700342841478104326605839881801621590036438115409703410",
+            "fp_inv_bound": 0,
+            "log2_bit_ops": 524.9007247715523
+          },
+          "prev_sub": {
+            "bit_ops": "478579704994745692186828773943259686992787422430742505315867694902051400407170754823334544242104506772102772750369578686540519674980896323802252541964025653330617783517868621632575943442391893715175129059313378008401870268956957332588498726389062573105537568792923994561973009624566991592299662258735364819463449680560000000000000",
+            "field_add": "966827686858072105427936917057090276753105903900489909729025646266770505873072231966332412610312134893136914647211270073819231666628073381418692003967728592587106633369431558853688774631094734778131573857198743451316909634256479459774744901796086006273813270288735342549440423483973720388484166179263363271643332688000000000000",
+            "field_mul": "966827686858072105427936917057090276753105903900489909729025646266770505873072231966332412610312134893136914647211270073819231666628073381418692003967728592587106633369431558853688774631094734778131573857198743451316909634256479459774744901796086006273813270288735342549440423483973720388484166179263363271643332688000000000000",
+            "fp_inv_bound": 0,
+            "log2_bit_ops": 1095.173102436122
+          },
+          "shortest_eval": {
+            "bit_ops": "54677674688932957898946119573896255239949097973445211910461064254894334019312464870",
+            "field_add": "50803878921192063088451679046593500803669312867312624307052297697944668568899136",
+            "field_mul": "114308727572682141949016277854835376808255953951453404690859129728936943457761806",
+            "fp_inv_bound": 18883161800,
+            "log2_bit_ops": 274.84905567063385
+          },
+          "solve_pivot": {
+            "bit_ops": "3797719380119000150775706974348384226016173838001230439221047684792320",
+            "field_add": "7672160363876767981365064594643200456598330985861071594385925079040",
+            "field_mul": "7672160363876767981365064594643200456598330985861071594385925079040",
+            "fp_inv_bound": 884736,
+            "log2_bit_ops": 231.13817185348745
+          }
+        },
+        "dominant_component": "prev_sub",
+        "per_box_bits": "478579704994745692186828773943259686992787422430742505315867694902051400407170754823334544242104506772102772750369578686540519678335660505034004360752025889834359829873320589301639896910028513793725213711948401567509431111050922749377343143007246098138922193072704308923672060090803121539863377623882301203811334354039760483471860",
+        "per_box_log2_bit_ops": 1095.173102436122,
+        "route_bits": "4307217344952711229681458965489337182935086801876682547842809254118462603664536793410010898178940560948924954753326208178864677105020944545306039246768233008509238468859885303714759072190256624143526923407535614107584879999458304744396088287065214883250299737654338780313048540817228093858770398614940710834302009186357844351246740",
+        "route_log2_bit_ops": 1098.3430274375642,
+        "storage_bits": "3354764181231751818788000236503742046355451865136243978765886484318402981304304853036251384831086696806169519935813769113758890145067011077680367320913132023338996423635966435678519976160735200403747250",
+        "storage_log2": 669.4537584299851,
+        "wht_win_levels": 0
+      },
+      "structured_tier_B_cp_jets": {
+        "components": {
+          "K_build": {
+            "bit_ops": "4435236727237252498925808786348653046240908474151587175413985991884707597875621297768522416290859015519300",
+            "field_add": "8960074196438893937223856134037682921698804998286034697806032306837793127021457167209136194526987910140",
+            "field_mul": "8960074196438893937223856134037682921698804998286034697806032306837793127021457167209136194526987910140",
+            "fp_inv_bound": 0,
+            "log2_bit_ops": 350.95146107245625
+          },
+          "best_conv": {
+            "bit_ops": "767469997581178305796400572785047721458196604432910600314273239950016920284359478348373687840945191039552537485675",
+            "field_add": "1108966613859520474845184997095977612369545487011915408714197726342231879487966404316506088305840196949469552620",
+            "field_mul": "1459405299984013396563747944206193602306110537298147283127564687744478855229405529588906481339276472744410597215",
+            "fp_inv_bound": 3328992792622130107750957101904065170096965557287490350316246083172644277810536984728181573465494178192124780,
+            "log2_bit_ops": 378.3179850751171
+          },
+          "prev_sub": {
+            "bit_ops": "89223852310463125778368488076757173380167162571050271166156962857260940888973914290913735535409126834326535970938973552640",
+            "field_add": "16901696786215946505947196850176351821900861413434880568158221559291532383246389487405794415833958523676867058592514048",
+            "field_mul": "39085398827128186196162663148959046670218228680003640651659510725260057626973808825714257269697560395177896975065776128",
+            "fp_inv_bound": 4225342375098055753337791782389094107448856567382182201023692346405287099187403504182954901019750973037346982077005824,
+            "log2_bit_ops": 405.1107289203277
+          },
+          "shortest_eval": {
+            "bit_ops": "54677674688932957898946119573896255239949097973445211910461064254894334019312464870",
+            "field_add": "50803878921192063088451679046593500803669312867312624307052297697944668568899136",
+            "field_mul": "114308727572682141949016277854835376808255953951453404690859129728936943457761806",
+            "fp_inv_bound": 18883161800,
+            "log2_bit_ops": 274.84905567063385
+          },
+          "solve_pivot": {
+            "bit_ops": "592706345588499230265402908807236366961401334614237314852887592960",
+            "field_add": "332616452527518470947989747115059903177895305248085781638807552",
+            "field_mul": "403943852250710053304624414694640186454710427557636615633895424",
+            "fp_inv_bound": 23653426817376070760725538398369385035317408004941222829228032,
+            "log2_bit_ops": 218.49264367094088
+          }
+        },
+        "dominant_component": "prev_sub",
+        "per_box_bits": "89223853077933127794783521110410245091078348052588854798521705565131869388971418683720839721240131459475971932192486416605",
+        "per_box_log2_bit_ops": 405.1107289327372,
+        "rank_cap_formula": "J_D=min(prod_i(c0_i+c1_i), (L_D+1)*V*q_D^4)",
+        "route_bits": "803014677701398150153051689993692205819705132473299693186695350086186824500742768153487557491161183135283747389732377749445",
+        "route_log2_bit_ops": 408.2806539341795,
+        "storage_bits": "54015776848117650489240216959346382964156616812696981873334317490",
+        "storage_log2": 215.0367789218486,
+        "wht_win_levels": 0
+      }
+    },
+    {
+      "V_tight": {
+        "Mocc": [
+          4194304,
+          131072,
+          16384,
+          4096,
+          1024,
+          512,
+          512,
+          256,
+          256
+        ],
+        "R_Y": 4345298944,
+        "R_Z": 28,
+        "R_init": 124130464729399296,
+        "R_term": 1260534016,
+        "V": "550647510447708900352641672734806777068510268997254682657626607480900252548481579199600294607036568769713472426622016752837828656553994916364966548235700152532289417655812489060326893383003230203940192299548047845323240960418706711097",
+        "V_bits": 777,
+        "b_laurent": 20,
+        "bits_log2": 776.4703752013082,
+        "c5": 28,
+        "forms": [
+          {
+            "R": 124130464729399296,
+            "formula": "d*ceil_sqrt(5md)^2*(nextpow2(W0)+B)^2",
+            "name": "initial_ball"
+          },
+          {
+            "R": 2027679761525899264,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[j]+b_j*Mocc[j+1])^2",
+            "name": "step0_R"
+          },
+          {
+            "R": 55169095435288576,
+            "formula": "d*ceil_sqrt(5md)^2*Mocc[j]^2",
+            "name": "step0_y"
+          },
+          {
+            "R": 2930353106845696,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[j]+b_j*Mocc[j+1])^2",
+            "name": "step1_R"
+          },
+          {
+            "R": 53876069761024,
+            "formula": "d*ceil_sqrt(5md)^2*Mocc[j]^2",
+            "name": "step1_y"
+          },
+          {
+            "R": 41248865910784,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[j]+b_j*Mocc[j+1])^2",
+            "name": "step2_R"
+          },
+          {
+            "R": 841813590016,
+            "formula": "d*ceil_sqrt(5md)^2*Mocc[j]^2",
+            "name": "step2_y"
+          },
+          {
+            "R": 1065420324864,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[j]+b_j*Mocc[j+1])^2",
+            "name": "step3_R"
+          },
+          {
+            "R": 52613349376,
+            "formula": "d*ceil_sqrt(5md)^2*Mocc[j]^2",
+            "name": "step3_y"
+          },
+          {
+            "R": 118380036096,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[j]+b_j*Mocc[j+1])^2",
+            "name": "step4_R"
+          },
+          {
+            "R": 3288334336,
+            "formula": "d*ceil_sqrt(5md)^2*Mocc[j]^2",
+            "name": "step4_y"
+          },
+          {
+            "R": 66588770304,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[j]+b_j*Mocc[j+1])^2",
+            "name": "step5_R"
+          },
+          {
+            "R": 822083584,
+            "formula": "d*ceil_sqrt(5md)^2*Mocc[j]^2",
+            "name": "step5_y"
+          },
+          {
+            "R": 16647192576,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[j]+b_j*Mocc[j+1])^2",
+            "name": "step6_R"
+          },
+          {
+            "R": 822083584,
+            "formula": "d*ceil_sqrt(5md)^2*Mocc[j]^2",
+            "name": "step6_y"
+          },
+          {
+            "R": 13153337344,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[j]+b_j*Mocc[j+1])^2",
+            "name": "step7_R"
+          },
+          {
+            "R": 205520896,
+            "formula": "d*ceil_sqrt(5md)^2*Mocc[j]^2",
+            "name": "step7_y"
+          },
+          {
+            "R": 1260534016,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[l]+ceil(sqrt(d))*W_l)^2",
+            "name": "terminal"
+          }
+        ],
+        "formula": "V=(2R_init+1)(2R_term+1)(2R_Z+1)(2R_Y+1) prod_{j=0}^{l-1}(2R_jR+1)(2R_jy+1)",
+        "log2_V": 776.4703752013082,
+        "num_X_quadratic_labels": 18,
+        "num_Y_labels": 1,
+        "num_Z_linear_labels": 1,
+        "status": "explicit audited upper bound from formal Sec. 4.2 inequalities",
+        "vmax": 378
+      },
+      "convolution_totals": {
+        "direct_A_bits_log2": 1291.313317650925,
+        "direct_B_bits_log2": 1273.9814311632624,
+        "levels": [
+          {
+            "D_bit_length": 1,
+            "J_log2": 643.384262917495,
+            "chosen_A": "direct",
+            "chosen_B": "direct",
+            "direct_A_bits_log2": 1291.3133176188894,
+            "direct_B_bits_log2": 1273.9814311631708,
+            "mask_pairs_log2": 74.0,
+            "q_2D_bit_length": 3,
+            "q_D_bit_length": 2,
+            "s": 0,
+            "support_pairs_log2": 1249.798702208814,
+            "term_pairs_log2": 1249.798702208814,
+            "wht_bits_log2": 1733.2524381748997
+          },
+          {
+            "D_bit_length": 54,
+            "J_log2": 58.64361252668278,
+            "chosen_A": "direct",
+            "chosen_B": "direct",
+            "direct_A_bits_log2": 1066.102398725364,
+            "direct_B_bits_log2": 421.529725013091,
+            "mask_pairs_log2": 58.64361252668278,
+            "q_2D_bit_length": 108,
+            "q_D_bit_length": 106,
+            "s": 53,
+            "support_pairs_log2": 85.9113395108324,
+            "term_pairs_log2": 85.9113395108324,
+            "wht_bits_log2": 2927.2963274883778
+          }
+        ],
+        "wht_bits_log2": 2927.296327574369
+      },
+      "crossover": {
+        "dense_baseline_route_above_rho": true,
+        "fusion_shortfall_log2": 102.60733031374963,
+        "fusion_stream_above_rho": true,
+        "tier_A_route_above_rho": true,
+        "tier_A_shortfall_log2": 1971.0739719572807,
+        "tier_B_route_above_rho": true,
+        "tier_B_shortfall_log2": 1298.830528817081
+      },
+      "dense_baseline": {
+        "per_box_log2_bit_ops": 11821.947649360307,
+        "route_log2_bit_ops": 11825.854539955915
+      },
+      "dense_product_frame_sizes": {
+        "D_last_le_H": "9007199254740992",
+        "D_terminal_gt_H": "18014398509481984",
+        "K4_factor_block_entries_bits_log2": 319.0,
+        "K4_factor_block_entry_bits_log2": 325.0,
+        "K4_full_map_entries_bits_log2": 1276.0,
+        "K4_full_map_entry_bits_log2": 1282.0,
+        "note": "Literal dense product-frame representation sizes; CP-jet storage can be smaller.  These are representation/table sizes, not a general algorithm lower bound.",
+        "q_2D_last_bits": 108,
+        "q_D_last_bits": 106,
+        "terminal_dense_vector_entry_bits_log2": 473.32192809488737,
+        "terminal_dense_vector_fields_bits_log2": 467.32192809488737,
+        "terminal_factor_jet_entry_bits_log2": 154.32192809488737
+      },
+      "fusion_stream": {
+        "bit_ops_conservative": "17530476420907431923027767876392559576030402560",
+        "bits_log2": 153.61855756917288,
+        "fp_ops": "2123361969586655998428750954020416615313760",
+        "fp_ops_log2": 140.6073303137496,
+        "known_fixture": null,
+        "operation_model": "streamed full [0,r)^2 contraction: 3r^2 label terms and 390r^2 F_p ops (a85d4e5)",
+        "r_squared": "5444517870735015380586540907744657987984",
+        "r_upper": "73786976294838206228",
+        "route_scaled_bits_log2": 157.52544816478138
+      },
+      "known_fixture_r": null,
+      "label": "64bit_prevprime",
+      "mask_and_support": {
+        "box_pair_total": "103537378336452858866290289048054084931953630706234441081807569037155080498660233655293942639113195574265998629227724731251983801568093971783923269999931817110934349735044661255745349210706985213745121875739941052109255936556916501451627953381615947646678841806299957789408153113573128444495678367851054852981445934608718701391565979375957545105385730777303743762600876108497170349512323521031634383440665523607995229622889065159785970165119666354215996622045099241610940335642618221918192791547268945616233043807654514703",
+        "box_pair_total_log2": 1730.774689129698,
+        "chosen_term_pair_total": "16861565998914857142472527201248441302930140585422486234196506988665945698758851084132517981717618867177131794936401363876782543549871234492942406007336576242079081432367129897482185717130453507081150363369275084884494088723239344781380665017871865379084106571468741297432917743748253895122721026245744828493624132656223077863175759074206410236055666845359412044375830005468750",
+        "chosen_term_pair_total_log2": 1249.7987022088246,
+        "max_jet_table_J_log2": 643.384262917495,
+        "support_pair_total_log2": 1249.7987022088246,
+        "support_pair_total_upper": "16861565998914857142472527201248441302930140585422486234196506988665945698758851084132517981717618867177131794936401363876782543549871234492942406007336576242079081432367129897482185717130453507081150363369275084884494088723239344781380665017871865379084106571468741297432917743748253895122721026245744828493624132656223077863175759074206410236055666845359412044375830005468750"
+      },
+      "operation_model": {
+        "K4_factor_block": "q_D x q_{2D}^2, four factors",
+        "K4_full_dense_shape": "q_D^4 x q_{2D}^8",
+        "a": 81,
+        "dense_generic_b_D": "C(D+80,80)",
+        "field_add_bits": 128,
+        "field_mul_bits": 8256,
+        "jet_pair_ops": "12 q_{2D}^2 (1+q_D) field mul (plus normalization/inversions)",
+        "product_frame_q_D": "C(D+2,2)",
+        "product_frame_vector_dim": "q_D^4",
+        "rank16_stage": "16 nonzero D_L labels, 65 zero labels, 81+324 synthesis entries",
+        "ring_inv_bits_bound": 1099840,
+        "square_zero_c": 4
+      },
+      "p": "18446744073709551557",
+      "p_bits": 64,
+      "rank16_geometry": {
+        "D_L_nonzero_labels": 16,
+        "D_L_zero_labels": 65,
+        "derivative_entries": 324,
+        "stage_bits": "14712192",
+        "stage_field_op_bound": 1782,
+        "status": "Verified canonical rank(T_o)=16 and 16/65 D_L support; geometry stage is lower order than table/stream terms."
+      },
+      "rho_reference": {
+        "bit_ops_log2_reference": 51.01122725542325,
+        "group_op_field_mul_assumption": 32,
+        "steps_log2_upper": 33.0
+      },
+      "schedule": {
+        "B": "2097152",
+        "B_exp": 21,
+        "H": "10414574138294272",
+        "H_bits": 54,
+        "M0_prime": 4194304,
+        "W_l": 189,
+        "d": 4,
+        "l": 8,
+        "m": 37,
+        "mask_count_2_pow_m": "137438953472",
+        "nonterminal_levels": 54,
+        "route_multiplier_3_times_d_plus_1": 15,
+        "shortest_vectors_3_pow_m": "450283905890997363",
+        "total_levels": 55
+      },
+      "structured_tier_A_dense_product_frame": {
+        "components": {
+          "K_build": {
+            "bit_ops": "344580964657456172672637203599231547785858780270742293941081142722747099712043392223797147279550505353080388355265235232239416440094301877730202063833152453408824412081153450102950213748846502044825729182492175360",
+            "field_add": "41099828799792005328320277146854907894305675127712582769690021794220789564890671782418552872083791191922756244664269469494205205163919594194919139293076389958113598769221547006554176258211653392751160446385040",
+            "field_mul": "41099828799792005328320277146854907894305675127712582769690021794220789564890671782418552872083791191922756244664269469494205205163919594194919139293076389958113598769221547006554176258211653392751160446385040",
+            "fp_inv_bound": 0,
+            "log2_bit_ops": 706.0335991225218
+          },
+          "best_conv": {
+            "bit_ops": "52971517347147872121668730143920878491704566808527087531995063337534999155642945767842185741643938632045119465345946808226189363289013547808786562522132339337427513777561969087392026570709710198892599831880900942077994481899271814956268339442535694943007111996207156963110538458261697792975390468223176255785054845665567530636662452483422309436699488730778385718642702855304904024525000000",
+            "field_add": "2832095666549822076650381209576608131506873760079506390718298938063248457850884611197721650002349156974183033861524102236216283323835198236141283282834278193831667759707119818615912455662409655629416158676267159007591663916770306616566955701589804049561971342825446800850648976596540728880206932646662545754119698763129145136690678597274503284682393537787552700953951179175839607812500",
+            "field_mul": "6372215249737099672463357721547368295890465960178889379116172610642309030164490375194873712505285603191911826188429230031486637478629196031317887386377125936121252459341019591885803025240421725166186357021601107767081243812733189887275650328577059111514435521357255301913960197342216639980465598454990727946769322217040576557554026843867632390535385460021993577146390153145639117578125",
+            "fp_inv_bound": 0,
+            "log2_bit_ops": 1291.313317650925
+          },
+          "prev_sub": {
+            "bit_ops": "34057086480746206634861140723761315238399685522588523415187298319628772769731813904930734371887412715078647264241698673235774939004340307175422208384721629617427978965335611995620979656566555687586569333053917226114743482844121152304331344088084194815472009270529761158399988855685704789516157716598564976426781762418149799332306831640006252881447234696326307886448959276831180816987640982116618487286460554085171979422633802515857479099050514082314669214763238803704380369957365110462809126215025655626659670716432352302925149518912180099950330320088950289880135892999139028328133296307300283271978896326656",
+            "field_add": "4062152490547018921142788731364660691603015925881264720322912490413737210130225895149181103517105524222166896975393448620679262762922269462717343557337980631849711231552434636882273336899636890217863708618072188229334861980453381715688375964704698809097329350015477237404578823435794941497633315433989143180675305631935806218070948430344257261623000321603805807066908310690741986759022063706657739418709512653288642583806512704658573365821864752184478675425004628304434681531174273671613683947402869230279063778200423700253476803305364992837587108789235483048680330748943109294863227135889823863547101184",
+            "field_mul": "4062152490547018921142788731364660691603015925881264720322912490413737210130225895149181103517105524222166896975393448620679262762922269462717343557337980631849711231552434636882273336899636890217863708618072188229334861980453381715688375964704698809097329350015477237404578823435794941497633315433989143180675305631935806218070948430344257261623000321603805807066908310690741986759022063706657739418709512653288642583806512704658573365821864752184478675425004628304434681531174273671613683947402869230279063778200423700253476803305364992837587108789235483048680330748943109294863227135889823863547101184",
+            "fp_inv_bound": 0,
+            "log2_bit_ops": 2018.1783086170956
+          },
+          "shortest_eval": {
+            "bit_ops": "421490587513482494565484256886741346536703854816563594190091396543242129224126731549025120588794518603841347330968172939648419518006073547449886703687813402388263713088",
+            "field_add": "22534783335836318144005787900274879519712567088139627576459120858813201947397708059721189081950091884294340640021822761957250829663398091706850176681392398248620232",
+            "field_mul": "50703262505631715824013022775618478919353275948314162047033021932329704381644843134372675434387706739662266440049101214403814366740450410817111336139319356767608497",
+            "fp_inv_bound": 4854060505504951573924,
+            "log2_bit_ops": 556.8374922602768
+          },
+          "solve_pivot": {
+            "bit_ops": "28301409942507984267442029819557332719608473375809989286076755138056297944348315237151815897879680723692981745680926174316133376448543198281728",
+            "field_add": "3375645269860208047166272640691475753770094629748328874770605336123127140308720805957993308430305429829792670047820392928927148588046221312",
+            "field_mul": "3375645269860208047166272640691475753770094629748328874770605336123127140308720805957993308430305429829792670047820392928927148588046221312",
+            "fp_inv_bound": 7421703487488,
+            "log2_bit_ops": 473.21466340220024
+          }
+        },
+        "dominant_component": "prev_sub",
+        "per_box_bits": "34057086480746206634861140723761315238399685522588523415187298319628772769731813904930734371887412715078647264241698673235774939004340307175422208384721629617427978965335611995620979656566555687586569333053917226114743535815638499486041196768906453784167408451700157758128307364519607305606000721752262753203977840443762492131616453537245186976035863729819516637331119500608097426418941144400734656660865804734212794558016230000747424426238529778108473147722497438047170271630287857334267413836261258167646647243480907156597463285421429767648887318665604357622302425983166179649540016116622759301523548885773",
+        "per_box_log2_bit_ops": 2018.1783086170956,
+        "route_bits": "510856297211193099522917110856419728575995282838827851227809474794431591545977208573961015578311190726179708963625480098536624085065104607631333125770824444261419684480034179934314694848498335313798539995808758391721153037234577492290617951533596806762511126775502366371924610467794109584090010826283941298059667606656437381974246803058677804640537955947292749559966792509121461396284117166011019849912987071013191918370243450011211366393577946671627097215837461570707554074454317860014011207543918872514699708652213607348961949281321446514733309779984065364334536389747492694743100241749341389522853233286595",
+        "route_log2_bit_ops": 2022.085199212704,
+        "storage_bits": "33837731012092115047816907476603588072640786513770564981090687362207929934591454434086980647679844275950430707905225340019945399964319638091437579181917522600315028432766869883482669249898346947352400081473925424191097393100982527867262946699879658054444957033163676836338687020396313976243350654151140761435151930599187977750201319536834205603493563169524371180293426351401869",
+        "storage_log2": 1250.8035965094823,
+        "wht_win_levels": 0
+      },
+      "structured_tier_B_cp_jets": {
+        "components": {
+          "K_build": {
+            "bit_ops": "344580964657456172672637203599231547785858780270742293941081142722747099712043392223797147279550505353080388355265235232239416440094301877730202063833152453408824412081153450102950213748846502044825729182492175360",
+            "field_add": "41099828799792005328320277146854907894305675127712582769690021794220789564890671782418552872083791191922756244664269469494205205163919594194919139293076389958113598769221547006554176258211653392751160446385040",
+            "field_mul": "41099828799792005328320277146854907894305675127712582769690021794220789564890671782418552872083791191922756244664269469494205205163919594194919139293076389958113598769221547006554176258211653392751160446385040",
+            "fp_inv_bound": 0,
+            "log2_bit_ops": 706.0335991225218
+          },
+          "best_conv": {
+            "bit_ops": "321088461386533038204894900680406035434989256462070022812087629281092166458337783492947927984089222016292394410473759861262204535468105339070392064011855911255266929769866958699358330352153158173039837678338412800367940874082544099486416616448310979751072091805687712943389062649965210181244721851310707822639457739843931989113029783219419061831322250915557497817990021447778850000000",
+            "field_add": "22459605912424965274062209977717595611741840655615975274842542263133125551787854665642342787500063956891195153783604464872385717334337909924198105538002777574048647052121132373153549731569739076280483399864081750804519379368540720420927590993001320274358448337324263225281133092895690772604119554319920278644050754272056045859025153707953243223437799864208729183268320056132812500",
+            "field_mul": "29558325198250554352168968088078226800657407651679615908143536686743424360273401040486491497000967791945970796683388055423156142545754429799082316280348269824301801751077615936265436946462839102514947449196167187357983827441606182584196104935584065053515837612918300089181031566005116703767478267239980384967455060447508146246963863384702075310395876216102034582241572794057031250",
+            "fp_inv_bound": 67446263995659428569890108804993765211720562341689944936786027954663782795035404336530071926870475468708527179745605455507130174199484937971769624029346304968316325729468519589928742868521814028324601453477100339537976354892957379125522660071487461516336426285874965189731670974993015580490884104982979313974496530624892311452703036296825640944222667381437648177503320021875000,
+            "log2_bit_ops": 1273.9814311632624
+          },
+          "prev_sub": {
+            "bit_ops": "1468137455067326545980160455158872978909364448753001941066461403117504916863678255789132458846351736470628948221945287428553925241133752876449570706240680930988498926169557313823760647146125934742796366812445001515107701737853763276656295967769088613937875576690452415010859319518165904132228915161224466166158674664482940706746288482620756054015840856520585659745850773544365314815970794130942248141979648",
+            "field_add": "4990609338074699596033262869007240253867974679828262959199491409924237864804389879940861422851047754922694432513296130565118768931127287997628801042831596424819302366187116038263144064820094702154983761489841350340176355164100212938177376412704280565305303254778356862034971505153898699967388834427118489155163358315481398483076478839444661481935664724292935352431614417486623010383294598285256294400",
+            "field_mul": "11540784094316861662701863050153146138473757360819334243555851126762429377564835302580264705031551616358595307181419977172479898413179993695387608911640603598192752717157655451493716626140217414000535277124506099752670275331036980342245028990190937847464000670345454867126530319272821421338770416312626317464545671302320362917583529891925304534594000636549485490224193327317453906262183632125074341888",
+            "fp_inv_bound": 1247652334511722591053791111588572590229151519514710776015499310185557897035757940815388932189669690330722905584897605281045966683709771017272288806128794791369147047783160968471169297570933342714333093580006527733766832785914057626286218271971601399437057852359860261446685162250499883113962213443174236363979783143317757284234875136875883604077452195028843842571145427324514590868254604629343469568,
+            "log2_bit_ops": 1345.9348654768955
+          },
+          "shortest_eval": {
+            "bit_ops": "421490587513482494565484256886741346536703854816563594190091396543242129224126731549025120588794518603841347330968172939648419518006073547449886703687813402388263713088",
+            "field_add": "22534783335836318144005787900274879519712567088139627576459120858813201947397708059721189081950091884294340640021822761957250829663398091706850176681392398248620232",
+            "field_mul": "50703262505631715824013022775618478919353275948314162047033021932329704381644843134372675434387706739662266440049101214403814366740450410817111336139319356767608497",
+            "fp_inv_bound": 4854060505504951573924,
+            "log2_bit_ops": 556.8374922602768
+          },
+          "solve_pivot": {
+            "bit_ops": "32527374621711341773543267527793842829754667703603810329436231456486457641447764140741537988446900858769985648908771712405475150858186440226187006450844949311690528254334596671970060298434480202585738158639415296",
+            "field_add": "366658655303570559043977060237690447206707156518321913791677995424681250040179790122884136480554756654880694661782359414564225081207190857314999125885880896316175295234109496017804089759278926618498074411008",
+            "field_mul": "445228397749073262137009399534490009777683272782997936062180079960168122038015340616090912962510207540093472154199603488820685706298507300037268419973992507134170992906513225917975865842104514749424910467072",
+            "fp_inv_bound": 26189842760779873335923851525246098461401345729808912354834828641366881024418794075028515276366476557014792346056691558769191290420962543212960974766717226522096252272247288208558492713988287047395365093376,
+            "log2_bit_ops": 702.6284824042308
+          }
+        },
+        "dominant_component": "prev_sub",
+        "per_box_bits": "1468137455067326545980481543620259511947569343653682347101896392373966986886490343418413551012810074254121896149929376650570217635544226636310832910776149036327569318233569169735015914075895802078625016350999062767399778544666280868239047033306973888933833986182323345647340617457516792534924592150435982528696830208227160175600550366287443014519782245726038776568032436860215944094390853227632519394644557",
+        "per_box_log2_bit_ops": 1345.9348654768955,
+        "rank_cap_formula": "J_D=min(prod_i(c0_i+c1_i), (L_D+1)*V*q_D^4)",
+        "route_bits": "22022061826009898189707223154303892679213540154805235206528445885609504803297355151276203265192151113811828442248940649758553264533163399544662493661642235544913539773503537546025238711138437031179375245264985941510996678169994213023585705499604608334007509792734850184710109261862751888023868882256539737930452453123407402634008255494311645217796733685890581648520486552903239161415862798414487790919668355",
+        "route_log2_bit_ops": 1349.841756072504,
+        "storage_bits": "20951929034393647938565842108788563168934728827110946896603248157608379424227324605005116128751885984791003736220742050269768783422715675019168903170094670734353713852785560071113574612855903875120783185374093",
+        "storage_log2": 692.0281268148747,
+        "wht_win_levels": 0
+      }
+    },
+    {
+      "V_tight": {
+        "Mocc": [
+          8388608,
+          262144,
+          32768,
+          4096,
+          2048,
+          1024,
+          512,
+          256,
+          256
+        ],
+        "R_Y": 8690597888,
+        "R_Z": 28,
+        "R_init": 496521858917597184,
+        "R_term": 1300612096,
+        "V": "5400703359913514658613528446995876651591888393796073225497120115385894381221410457761968428569521273615598308448529980736068021194525717805803311327045909476804617015739876830464270652010384145076584335782620842735333115388091143992965679161",
+        "V_bits": 800,
+        "b_laurent": 20,
+        "bits_log2": 799.6958900816837,
+        "c5": 28,
+        "forms": [
+          {
+            "R": 496521858917597184,
+            "formula": "d*ceil_sqrt(5md)^2*(nextpow2(W0)+B)^2",
+            "name": "initial_ball"
+          },
+          {
+            "R": 12002726325639970816,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[j]+b_j*Mocc[j+1])^2",
+            "name": "step0_R"
+          },
+          {
+            "R": 220676381741154304,
+            "formula": "d*ceil_sqrt(5md)^2*Mocc[j]^2",
+            "name": "step0_y"
+          },
+          {
+            "R": 15570184160935936,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[j]+b_j*Mocc[j+1])^2",
+            "name": "step1_R"
+          },
+          {
+            "R": 215504279044096,
+            "formula": "d*ceil_sqrt(5md)^2*Mocc[j]^2",
+            "name": "step1_y"
+          },
+          {
+            "R": 60821031878656,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[j]+b_j*Mocc[j+1])^2",
+            "name": "step2_R"
+          },
+          {
+            "R": 3367254360064,
+            "formula": "d*ceil_sqrt(5md)^2*Mocc[j]^2",
+            "name": "step2_y"
+          },
+          {
+            "R": 3801314492416,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[j]+b_j*Mocc[j+1])^2",
+            "name": "step3_R"
+          },
+          {
+            "R": 52613349376,
+            "formula": "d*ceil_sqrt(5md)^2*Mocc[j]^2",
+            "name": "step3_y"
+          },
+          {
+            "R": 555728502784,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[j]+b_j*Mocc[j+1])^2",
+            "name": "step4_R"
+          },
+          {
+            "R": 13153337344,
+            "formula": "d*ceil_sqrt(5md)^2*Mocc[j]^2",
+            "name": "step4_y"
+          },
+          {
+            "R": 99472113664,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[j]+b_j*Mocc[j+1])^2",
+            "name": "step5_R"
+          },
+          {
+            "R": 3288334336,
+            "formula": "d*ceil_sqrt(5md)^2*Mocc[j]^2",
+            "name": "step5_y"
+          },
+          {
+            "R": 16647192576,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[j]+b_j*Mocc[j+1])^2",
+            "name": "step6_R"
+          },
+          {
+            "R": 822083584,
+            "formula": "d*ceil_sqrt(5md)^2*Mocc[j]^2",
+            "name": "step6_y"
+          },
+          {
+            "R": 13153337344,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[j]+b_j*Mocc[j+1])^2",
+            "name": "step7_R"
+          },
+          {
+            "R": 205520896,
+            "formula": "d*ceil_sqrt(5md)^2*Mocc[j]^2",
+            "name": "step7_y"
+          },
+          {
+            "R": 1300612096,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[l]+ceil(sqrt(d))*W_l)^2",
+            "name": "terminal"
+          }
+        ],
+        "formula": "V=(2R_init+1)(2R_term+1)(2R_Z+1)(2R_Y+1) prod_{j=0}^{l-1}(2R_jR+1)(2R_jy+1)",
+        "log2_V": 799.6958900816837,
+        "num_X_quadratic_labels": 18,
+        "num_Y_labels": 1,
+        "num_Z_linear_labels": 1,
+        "status": "explicit audited upper bound from formal Sec. 4.2 inequalities",
+        "vmax": 388
+      },
+      "convolution_totals": {
+        "direct_A_bits_log2": 1331.6513375372394,
+        "direct_B_bits_log2": 1314.3585807974669,
+        "levels": [
+          {
+            "D_bit_length": 1,
+            "J_log2": 663.3842081933292,
+            "chosen_A": "direct",
+            "chosen_B": "direct",
+            "direct_A_bits_log2": 1331.6513375052098,
+            "direct_B_bits_log2": 1314.3585807973775,
+            "mask_pairs_log2": 74.0,
+            "q_2D_bit_length": 3,
+            "q_D_bit_length": 2,
+            "s": 0,
+            "support_pairs_log2": 1289.7992051073304,
+            "term_pairs_log2": 1289.7992051073304,
+            "wht_bits_log2": 1784.0396421413056
+          },
+          {
+            "D_bit_length": 56,
+            "J_log2": 58.64361252668278,
+            "chosen_A": "direct",
+            "chosen_B": "direct",
+            "direct_A_bits_log2": 1102.4399157131677,
+            "direct_B_bits_log2": 433.86589935783223,
+            "mask_pairs_log2": 58.64361252668278,
+            "q_2D_bit_length": 112,
+            "q_D_bit_length": 110,
+            "s": 55,
+            "support_pairs_log2": 85.9113395108324,
+            "term_pairs_log2": 85.9113395108324,
+            "wht_bits_log2": 3024.0835109426635
+          }
+        ],
+        "wht_bits_log2": 3024.083511028655
+      },
+      "crossover": {
+        "dense_baseline_route_above_rho": true,
+        "fusion_shortfall_log2": 114.60733031374963,
+        "fusion_stream_above_rho": true,
+        "tier_A_route_above_rho": true,
+        "tier_A_shortfall_log2": 2029.5225692267388,
+        "tier_B_route_above_rho": true,
+        "tier_B_shortfall_log2": 1334.9836303189238
+      },
+      "dense_baseline": {
+        "per_box_log2_bit_ops": 12304.283823676216,
+        "route_log2_bit_ops": 12308.190714271825
+      },
+      "dense_product_frame_sizes": {
+        "D_last_le_H": "36028797018963968",
+        "D_terminal_gt_H": "72057594037927936",
+        "K4_factor_block_entries_bits_log2": 331.0,
+        "K4_factor_block_entry_bits_log2": 337.1699250014423,
+        "K4_full_map_entries_bits_log2": 1324.0,
+        "K4_full_map_entry_bits_log2": 1330.1699250014424,
+        "note": "Literal dense product-frame representation sizes; CP-jet storage can be smaller.  These are representation/table sizes, not a general algorithm lower bound.",
+        "q_2D_last_bits": 112,
+        "q_D_last_bits": 110,
+        "terminal_dense_vector_entry_bits_log2": 489.4918530963297,
+        "terminal_dense_vector_fields_bits_log2": 483.32192809488737,
+        "terminal_factor_jet_entry_bits_log2": 158.49185309632966
+      },
+      "fusion_stream": {
+        "bit_ops_conservative": "1452795426405396562872007988284604606107157363270400",
+        "bits_log2": 169.95716440520687,
+        "fp_ops": "139156650038831088397701914586647950776547640160",
+        "fp_ops_log2": 156.6073303137496,
+        "known_fixture": null,
+        "operation_model": "streamed full [0,r)^2 contraction: 3r^2 label terms and 390r^2 F_p ops (a85d4e5)",
+        "r_squared": "356811923176489970250517729709353719939865744",
+        "r_upper": "18889465931478580854412",
+        "route_scaled_bits_log2": 173.86405500081537
+      },
+      "known_fixture_r": null,
+      "label": "72bit_prevprime",
+      "mask_and_support": {
+        "box_pair_total": "159356739068745763865208508170671214087171618962905274490116383285342831831853093871245236388735027475929535660033323778283452401267184731611882351957488758243839135398697373231754667325845094569712871035493886928612390688634762224100021987366105265585415889112844188387649790769060093389513580758577517985024431940668962932869818393255645611009257687919467197215785211184444510269800065190147055891200641904620768667679256325127299994788226078154936728941691516056406852432656327212822479312293165825727535953190710657713536504092810278",
+        "box_pair_total_log2": 1781.225718890449,
+        "chosen_term_pair_total": "18545951549351599575892027349609964831759673415053058074400922569178759500504241345249585940428525649855673358508772277580042861798691378595579619667397586493695444274797171949759092132997880749374470864507576904218652507306628830432347170966869430146715317237758802680176501001870713675586204505177305247353810326879900958166832221239884645477651794787716820573338259445145614098719429240",
+        "chosen_term_pair_total_log2": 1289.7992051073413,
+        "max_jet_table_J_log2": 663.3842081933292,
+        "support_pair_total_log2": 1289.7992051073413,
+        "support_pair_total_upper": "18545951549351599575892027349609964831759673415053058074400922569178759500504241345249585940428525649855673358508772277580042861798691378595579619667397586493695444274797171949759092132997880749374470864507576904218652507306628830432347170966869430146715317237758802680176501001870713675586204505177305247353810326879900958166832221239884645477651794787716820573338259445145614098719429240"
+      },
+      "operation_model": {
+        "K4_factor_block": "q_D x q_{2D}^2, four factors",
+        "K4_full_dense_shape": "q_D^4 x q_{2D}^8",
+        "a": 81,
+        "dense_generic_b_D": "C(D+80,80)",
+        "field_add_bits": 144,
+        "field_mul_bits": 10440,
+        "jet_pair_ops": "12 q_{2D}^2 (1+q_D) field mul (plus normalization/inversions)",
+        "product_frame_q_D": "C(D+2,2)",
+        "product_frame_vector_dim": "q_D^4",
+        "rank16_stage": "16 nonzero D_L labels, 65 zero labels, 81+324 synthesis entries",
+        "ring_inv_bits_bound": 1557576,
+        "square_zero_c": 4
+      },
+      "p": "4722366482869645213603",
+      "p_bits": 72,
+      "rank16_geometry": {
+        "D_L_nonzero_labels": 16,
+        "D_L_zero_labels": 65,
+        "derivative_entries": 324,
+        "stage_bits": "18604080",
+        "stage_field_op_bound": 1782,
+        "status": "Verified canonical rank(T_o)=16 and 16/65 D_L support; geometry stage is lower order than table/stream terms."
+      },
+      "rho_reference": {
+        "bit_ops_log2_reference": 55.34983409145725,
+        "group_op_field_mul_assumption": 32,
+        "steps_log2_upper": 37.0
+      },
+      "schedule": {
+        "B": "4194304",
+        "B_exp": 22,
+        "H": "41658296553177088",
+        "H_bits": 56,
+        "M0_prime": 8388608,
+        "W_l": 194,
+        "d": 4,
+        "l": 8,
+        "m": 37,
+        "mask_count_2_pow_m": "137438953472",
+        "nonterminal_levels": 56,
+        "route_multiplier_3_times_d_plus_1": 15,
+        "shortest_vectors_3_pow_m": "450283905890997363",
+        "total_levels": 57
+      },
+      "structured_tier_A_dense_product_frame": {
+        "components": {
+          "K_build": {
+            "bit_ops": "29192395301152760946780660835133282940771393223095377568077980792551011495173990987198129443679939306356060339962474186358578549335619123223996638112834563730068680934526692199515708956700056851268910677813216780196986560",
+            "field_add": "2758162821348522387261967199086666944517327402030931365086732879114797004457104212698235964066509760615651959558056895914453755606162048679515933306201300428011024275748931613710856855319355333642187327835715871144840",
+            "field_mul": "2758162821348522387261967199086666944517327402030931365086732879114797004457104212698235964066509760615651959558056895914453755606162048679515933306201300428011024275748931613710856855319355333642187327835715871144840",
+            "fp_inv_bound": 0,
+            "log2_bit_ops": 732.3697734672629
+          },
+          "best_conv": {
+            "bit_ops": "73620093515312899114712486935753581665982997551928477047225434102886130214688434942128252192686354317598618401887936756184942869817313651762279047818559819734411272724752627010554978042653094648470448009850835108704420309229294678131010502479794468211554043108769334598114874923439119167427905265614509876032017304934982649472183459644410250993840990000836084758294860211614130371756208621789056931000",
+            "field_add": "3115007764885880473669818352194024780654269169498539267463206994283072277849218707883906752673536190132800981716507436582251961996162886170867354143122612326919322701394289033196030212518113508016859101711552640632327168876588587548913027946170536862636627024996586891686336418864310703538457530067466779894728666536979887004831321809444455064476643395144117997727632233714738528042489998383221500",
+            "field_mul": "7008767470993231065757091292436555756472105631371713351792215737136912625160742092738790193515456427798802208862141732310066914491366493884451546822025877735568476078137150324691067978165755393037932978850993441422736129972324321985054312878883707940932410806242320506294256942444699082961529442651800254763139499708204745760870474071250023895072447639074265494887172525858161688095602496362248375",
+            "fp_inv_bound": 0,
+            "log2_bit_ops": 1331.6513375372394
+          },
+          "prev_sub": {
+            "bit_ops": "271043671639618008186950241496147342869216981938621823127823512245575541216723157303278758374596152500473260942252077744238143312148697524056808636026116402345351577167911454675425708246165375526172397541966380391368317356049433882595536624523059522243503236041124888303044873800523407984576593138171370223807404706253505740111823642977081217642872825241535710685086524855388760662622512868528430117840795717247441395947392169355308553645432596791725233935742548313089170600811851660938125001162570722834483364321459951944924435184605534191735461158096573557759408630149060038603308915496588424061784806138421143059738790985728",
+            "field_add": "25608812513191421786370960080890716446449072367594654490535101308160954385555853864633291607577111914254843248512101071829000690868168700307710566517962623048502605552523758000323668579569668889472070818401963377869266568031881508181740043889177959395644674607060174631806960865506746786146692473372200512453458494543982023820089157499724226912591914705360516882566754049073012156332436967925966564421843888628820993570237355381264980503158786544947584461048993604789226247242238441131720049240605699436364641375799315187540101585847083729377878038368912845593292576544695770843094190806555973550811111691082874438750830592",
+            "field_mul": "25608812513191421786370960080890716446449072367594654490535101308160954385555853864633291607577111914254843248512101071829000690868168700307710566517962623048502605552523758000323668579569668889472070818401963377869266568031881508181740043889177959395644674607060174631806960865506746786146692473372200512453458494543982023820089157499724226912591914705360516882566754049073012156332436967925966564421843888628820993570237355381264980503158786544947584461048993604789226247242238441131720049240605699436364641375799315187540101585847083729377878038368912845593292576544695770843094190806555973550811111691082874438750830592",
+            "fp_inv_bound": 0,
+            "log2_bit_ops": 2080.965512722588
+          },
+          "shortest_eval": {
+            "bit_ops": "139614504710086406604031796268321929120011382968173784611606131537183777974930046781831917873937477969297870433866883068383382288192556956332098485278016840822459747912372792",
+            "field_add": "5907358242789473072862477628345685415926689640694498798832450348531089869464756147153758055087478969674954321480362319894363302369152787636153108159607133881732431421488",
+            "field_mul": "13291556046276314413940574663777792185835051691562622297373013284194952206295701331095955623946827681768647223330815219762317430330593769627633374416483409465273551117723",
+            "fp_inv_bound": 5646560179873106932900,
+            "log2_bit_ops": 575.1750092480803
+          },
+          "solve_pivot": {
+            "bit_ops": "2341459036484429806868376947982265332126853785034920729710340565259115214872069960915131205183093525987903772575878391612428292346452686075288616960",
+            "field_add": "221226288405558371775167890021000125862325565479489864863032933225539986287988469474218745765598405705584256668166892631559740394412762246152192",
+            "field_mul": "221226288405558371775167890021000125862325565479489864863032933225539986287988469474218745765598405705584256668166892631559740394412762246152192",
+            "fp_inv_bound": 7696581394432,
+            "log2_bit_ops": 489.55083774694145
+          }
+        },
+        "dominant_component": "prev_sub",
+        "per_box_bits": "271043671639618008186950241496147342869216981938621823127823512245575541216723157303278758374596152500473260942252077744238143312148697524056808636026116402345351577167911454675425708246165375526172397541966380391368317356049507502689051961890842360010329509471779418092062383954167905383881696241824522208612657622687437839499909911822162422172521878876935900451980537061962295456673465192484704669908878960555278205311496999977711981730194076395273264546790468448758584517530194156706987427056906983579362015323290469568346982480248805439919411288338731412596586523609169028304292714166621496877789256570632497065606144457526",
+        "per_box_log2_bit_ops": 2080.965512722588,
+        "route_bits": "4065655074594270122804253622442210143038254729079327346917352683683633118250847359549181375618942287507098914133781166163572149682230462860852129540391746035180273657518671820131385623692480632892585963129495705870524760340742612540335779428362635400154942642076691271380935759312518580758225443627367833129189864340311567592498648677332436332587828183154038506779708055929434431850101977887270570048633184408329173079672454999665679725952911145929098968201857026731378767762952912350604811405853604753690430229849357043525204737203732081598791169325080971188948797854137535424564390712499322453166838848559487455984092166862890",
+        "route_log2_bit_ops": 2084.872403318196,
+        "storage_bits": "24468668125279890519848988546791465581676597271965202216973438463549863124664241245745070487650443193267773464110765582876115131733158754974974316541051231521925057528236072788413562873435831891757842774118522925512697924836845122420293463494668888140288725587869331400581902598985846058668990285426151642610431439020192797688575697081996099672101873249302057441344770367381329962059205830",
+        "storage_log2": 1290.1990363913,
+        "wht_win_levels": 0
+      },
+      "structured_tier_B_cp_jets": {
+        "components": {
+          "K_build": {
+            "bit_ops": "29192395301152760946780660835133282940771393223095377568077980792551011495173990987198129443679939306356060339962474186358578549335619123223996638112834563730068680934526692199515708956700056851268910677813216780196986560",
+            "field_add": "2758162821348522387261967199086666944517327402030931365086732879114797004457104212698235964066509760615651959558056895914453755606162048679515933306201300428011024275748931613710856855319355333642187327835715871144840",
+            "field_mul": "2758162821348522387261967199086666944517327402030931365086732879114797004457104212698235964066509760615651959558056895914453755606162048679515933306201300428011024275748931613710856855319355333642187327835715871144840",
+            "fp_inv_bound": 0,
+            "log2_bit_ops": 732.3697734672629
+          },
+          "best_conv": {
+            "bit_ops": "458519572030701240105579769500471033962454207574606780555450559984742237516813258458712427622662362775795003497590693700219513512024131894421805559471985849199469585399558559182664795167869214409239599730436576309251661628929841361846308401184808799563661737588265163059549350976707751984822001752286435528718179735780725522895669541436744617939738005250217789843793749446580489450027850623899680",
+            "field_add": "24703207465793183648708320447301490811472059896637923188311042111153368982956788089032438268258461019792876400707278717658669976458499357815889924991030164663826590182904855130809485469561786231594138521675740396185365026695214095562805844760323240331649420618674220051945243327907226690334060734899753711282871000598643388154397217648840329680479719403787449569567679463249869989328413658180",
+            "field_mul": "32511053068380800135640552662037859861535499102777029854708946784893817083547691963948072818873327520933565914528563947201208206262286771653904532906227169805159181529327044105034133956673092793825601576464583838653245351935173534801464564260129480348189961031752725670359661019112068625053109648758303199471648698936146208403332268848234994655915041952392829408086623795952491194430699634620",
+            "fp_inv_bound": 74183806197406398303568109398439859327038693660212232297603690276715038002016965380998343761714102599422693434035089110320171447194765514382318478669590345974781777099188687799036368531991522997497883458030307616874610029226515321729388683867477720586861268951035210720706004007482854702344818020709220989415241307519603832667328884959538581910607179150867282293353037780582456394877716960,
+            "log2_bit_ops": 1314.3585807974669
+          },
+          "prev_sub": {
+            "bit_ops": "2269789088399794216582927220347480010845032497962753744780944268955812419411512968266459870489449238576535677770476418182315562124379023444228543730390636953608062942597885352779270807283018949690533338460870933036855850247416380073660070433416031718582710723771784653303523900728007274021654779686532033226965833803752213582504612119551322280874305952650801230714069576445783657564985382024775011527763343421653123072",
+            "field_add": "5486816730330496994980913233652979104997728736253965983556794801532112099711967900821343509530958937376672733693356163462690905653610460888112566413748713259338919874397819096295663318743437981604492562610328222587348682735890785591042911343613622555304190867191459493984761682800012826057552665466782150152094437662338489803625121336958461452025636058980934579066357080022146465357481025381571996779529493282816",
+            "field_mul": "12688263688910303024313533899076684481988327775933604210437845050178672081446463994768066935092655306079115683192131408523739935317797908355389977637745093604614634315225303752202338616145108703247077259477568602479829911503743196801937920221797710894238531795252699817893363268704456200999841776924091305106660834858031577308402540310194966035042644098763081616963945517786063736438316607660254053773838118813696",
+            "fp_inv_bound": 1371704182574977440228802109775364666547221248301197723720923401606423351887068984616714034000080547654873642868340757041575556961103081566890080583091289517600772839261146740612600487303710996933236519401242205557169504255974239989523932294197511553336014838662428605113062465343848100790114988900456416490771810228721415309990117709338333934921550573883535316449136626283772967139682352176167976932636494921728,
+            "log2_bit_ops": 1386.4265738147726
+          },
+          "shortest_eval": {
+            "bit_ops": "139614504710086406604031796268321929120011382968173784611606131537183777974930046781831917873937477969297870433866883068383382288192556956332098485278016840822459747912372792",
+            "field_add": "5907358242789473072862477628345685415926689640694498798832450348531089869464756147153758055087478969674954321480362319894363302369152787636153108159607133881732431421488",
+            "field_mul": "13291556046276314413940574663777792185835051691562622297373013284194952206295701331095955623946827681768647223330815219762317430330593769627633374416483409465273551117723",
+            "fp_inv_bound": 5646560179873106932900,
+            "log2_bit_ops": 575.1750092480803
+          },
+          "solve_pivot": {
+            "bit_ops": "47701744154039894186565912586160971813278561183823249930950023402301153637811374916557897260829687087330681640062108786197976126805615400531695088516727678837212653812171445578107279844405541125946232542966065397760000",
+            "field_add": "384454883175433304409626591835413839964804066127074297180165835919858332122593833616349881635912099588947523308326037001611353358580344133297181244747870454252208770632372322768757748453140400678023196702813454336",
+            "field_mul": "466838104513811306679038327759436203993228845656717511166761643463176120602319091454386853021945174086484171708846868464831768358929383918197477138541687181013583702632327732349586038345261410046385316694853681152",
+            "fp_inv_bound": 27460998910960647665989824069662191925552474004250720616891302873293589101846401132100998045889900799400464853121355574364846678592092496847998834786301773603354521316275342222722294442328181602287358367326273536,
+            "log2_bit_ops": 723.1124386080752
+          }
+        },
+        "dominant_component": "prev_sub",
+        "per_box_bits": "2269789088399794216583385739919510712085138077732254215814906723163387026192068418826444612726966051834994390198099080545091357127876614137928763243902661085502484748157357338628470276868418508249745243377799072758353505043460749706508186516335605943957547619743206282462259976584176577819319487192866599719763900240733997237561233442211048805871005482579650507761942719271467125285331534359194608588936199154003426974",
+        "per_box_log2_bit_ops": 1386.4265738147726,
+        "rank_cap_formula": "J_D=min(prod_i(c0_i+c1_i), (L_D+1)*V*q_D^4)",
+        "route_bits": "34046836325996913248750786098792660681277071165983813237223600847450805392881026282396669190904490777524915852971486208176370356918149212068931448658539916282537271222360360079427054153026277623746178650666986091375302575651911245597622797745034089159363214296148094236933899648762648667289792307892998995796458503611009958563418501633165732088065082238694757616429140789072006879279973015387919128834042987310051404610",
+        "route_log2_bit_ops": 1390.333464410381,
+        "storage_bits": "24714963706247447969566213612626279749506225568690271570347679475914092289827346339910696215377302861587673524362109790647283646486425479988303154698544639755773211158887146876737625797707300072597868493775379926214",
+        "storage_log2": 712.1979970937871,
+        "wht_win_levels": 0
+      }
+    },
+    {
+      "V_tight": {
+        "Mocc": [
+          4294967296,
+          16777216,
+          524288,
+          32768,
+          4096,
+          2048,
+          1024,
+          512,
+          256,
+          256
+        ],
+        "R_Y": 11265699217408,
+        "R_Z": 43,
+        "R_init": 460458402195900972662784,
+        "R_term": 6058666374,
+        "V": "47183809920738289442658455584112192449072698946636322364231019097321524577664473385576180122190080919729208084316956547085187988427747780775598000059043188434894450347597269739942861321838576438404885720988767243560714083527060787540264115736684454429971912746264983130732658919589920920348190729133013573351787",
+        "V_bits": 1033,
+        "b_laurent": 22,
+        "bits_log2": 1032.0360013307313,
+        "c5": 43,
+        "forms": [
+          {
+            "R": 460458402195900972662784,
+            "formula": "d*ceil_sqrt(5md)^2*(nextpow2(W0)+B)^2",
+            "name": "initial_ball"
+          },
+          {
+            "R": 11060307249208674836545536,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[j]+b_j*Mocc[j+1])^2",
+            "name": "step0_R"
+          },
+          {
+            "R": 204648178753733765627904,
+            "formula": "d*ceil_sqrt(5md)^2*Mocc[j]^2",
+            "name": "step0_y"
+          },
+          {
+            "R": 220664543849213853696,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[j]+b_j*Mocc[j+1])^2",
+            "name": "step1_R"
+          },
+          {
+            "R": 3122683391628017664,
+            "formula": "d*ceil_sqrt(5md)^2*Mocc[j]^2",
+            "name": "step1_y"
+          },
+          {
+            "R": 80096905232646144,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[j]+b_j*Mocc[j+1])^2",
+            "name": "step2_R"
+          },
+          {
+            "R": 3049495499636736,
+            "formula": "d*ceil_sqrt(5md)^2*Mocc[j]^2",
+            "name": "step2_y"
+          },
+          {
+            "R": 241219858857984,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[j]+b_j*Mocc[j+1])^2",
+            "name": "step3_R"
+          },
+          {
+            "R": 11912091795456,
+            "formula": "d*ceil_sqrt(5md)^2*Mocc[j]^2",
+            "name": "step3_y"
+          },
+          {
+            "R": 15076241178624,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[j]+b_j*Mocc[j+1])^2",
+            "name": "step4_R"
+          },
+          {
+            "R": 186126434304,
+            "formula": "d*ceil_sqrt(5md)^2*Mocc[j]^2",
+            "name": "step4_y"
+          },
+          {
+            "R": 1965960462336,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[j]+b_j*Mocc[j+1])^2",
+            "name": "step5_R"
+          },
+          {
+            "R": 46531608576,
+            "formula": "d*ceil_sqrt(5md)^2*Mocc[j]^2",
+            "name": "step5_y"
+          },
+          {
+            "R": 351895289856,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[j]+b_j*Mocc[j+1])^2",
+            "name": "step6_R"
+          },
+          {
+            "R": 11632902144,
+            "formula": "d*ceil_sqrt(5md)^2*Mocc[j]^2",
+            "name": "step6_y"
+          },
+          {
+            "R": 72705638400,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[j]+b_j*Mocc[j+1])^2",
+            "name": "step7_R"
+          },
+          {
+            "R": 2908225536,
+            "formula": "d*ceil_sqrt(5md)^2*Mocc[j]^2",
+            "name": "step7_y"
+          },
+          {
+            "R": 46531608576,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[j]+b_j*Mocc[j+1])^2",
+            "name": "step8_R"
+          },
+          {
+            "R": 727056384,
+            "formula": "d*ceil_sqrt(5md)^2*Mocc[j]^2",
+            "name": "step8_y"
+          },
+          {
+            "R": 6058666374,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[l]+ceil(sqrt(d))*W_l)^2",
+            "name": "terminal"
+          }
+        ],
+        "formula": "V=(2R_init+1)(2R_term+1)(2R_Z+1)(2R_Y+1) prod_{j=0}^{l-1}(2R_jR+1)(2R_jy+1)",
+        "log2_V": 1032.0360013307313,
+        "num_X_quadratic_labels": 20,
+        "num_Y_labels": 1,
+        "num_Z_linear_labels": 1,
+        "status": "explicit audited upper bound from formal Sec. 4.2 inequalities",
+        "vmax": 483
+      },
+      "convolution_totals": {
+        "direct_A_bits_log2": 2397.1379890233816,
+        "direct_B_bits_log2": 2362.0922000521405,
+        "levels": [
+          {
+            "D_bit_length": 1,
+            "J_log2": 1112.8915511719,
+            "chosen_A": "wht",
+            "chosen_B": "wht",
+            "direct_A_bits_log2": 2375.607489340919,
+            "direct_B_bits_log2": 2358.564252147527,
+            "mask_pairs_log2": 122.0,
+            "q_2D_bit_length": 3,
+            "q_D_bit_length": 2,
+            "s": 0,
+            "support_pairs_log2": 2478.5060471476036,
+            "term_pairs_log2": 2332.1034023380307,
+            "wht_bits_log2": 2312.9737755730894
+          },
+          {
+            "D_bit_length": 2,
+            "J_log2": 1115.8915511719,
+            "chosen_A": "wht",
+            "chosen_B": "wht",
+            "direct_A_bits_log2": 2385.1537677543583,
+            "direct_B_bits_log2": 2359.4053743150102,
+            "mask_pairs_log2": 122.0,
+            "q_2D_bit_length": 4,
+            "q_D_bit_length": 3,
+            "s": 1,
+            "support_pairs_log2": 2417.513216273777,
+            "term_pairs_log2": 2330.1034023380307,
+            "wht_bits_log2": 2321.553134899778
+          },
+          {
+            "D_bit_length": 3,
+            "J_log2": 1120.1792635514494,
+            "chosen_A": "wht",
+            "chosen_B": "wht",
+            "direct_A_bits_log2": 2397.137621153287,
+            "direct_B_bits_log2": 2361.6924748246774,
+            "mask_pairs_log2": 122.0,
+            "q_2D_bit_length": 6,
+            "q_D_bit_length": 4,
+            "s": 2,
+            "support_pairs_log2": 2356.4563142233583,
+            "term_pairs_log2": 2328.1034023380307,
+            "wht_bits_log2": 2332.2406879814826
+          },
+          {
+            "D_bit_length": 4,
+            "J_log2": 1125.519113554334,
+            "chosen_A": "wht",
+            "chosen_B": "direct",
+            "direct_A_bits_log2": 2380.1699035711686,
+            "direct_B_bits_log2": 2334.074437406407,
+            "mask_pairs_log2": 122.0,
+            "q_2D_bit_length": 8,
+            "q_D_bit_length": 6,
+            "s": 3,
+            "support_pairs_log2": 2295.4344149953954,
+            "term_pairs_log2": 2295.4344149953954,
+            "wht_bits_log2": 2344.3806082732444
+          },
+          {
+            "D_bit_length": 75,
+            "J_log2": 96.68271254399053,
+            "chosen_A": "direct",
+            "chosen_B": "direct",
+            "direct_A_bits_log2": 1501.8181445954735,
+            "direct_B_bits_log2": 605.2393845765368,
+            "mask_pairs_log2": 96.68271254399053,
+            "q_2D_bit_length": 150,
+            "q_D_bit_length": 148,
+            "s": 74,
+            "support_pairs_log2": 141.6376137881291,
+            "term_pairs_log2": 141.6376137881291,
+            "wht_bits_log2": 3988.4110470401783
+          }
+        ],
+        "wht_bits_log2": 3988.4110471261697
+      },
+      "crossover": {
+        "dense_baseline_route_above_rho": true,
+        "fusion_shortfall_log2": 198.60733031374957,
+        "fusion_stream_above_rho": true,
+        "tier_A_route_above_rho": true,
+        "tier_A_shortfall_log2": 2642.701895456713,
+        "tier_B_route_above_rho": true,
+        "tier_B_shortfall_log2": 2270.049989339611
+      },
+      "dense_baseline": {
+        "per_box_log2_bit_ops": 16908.931099728532,
+        "route_log2_bit_ops": 16913.32341715131
+      },
+      "dense_product_frame_sizes": {
+        "D_last_le_H": "18889465931478580854784",
+        "D_terminal_gt_H": "37778931862957161709568",
+        "K4_factor_block_entries_bits_log2": 445.0,
+        "K4_factor_block_entry_bits_log2": 452.0,
+        "K4_full_map_entries_bits_log2": 1780.0,
+        "K4_full_map_entry_bits_log2": 1787.0,
+        "note": "Literal dense product-frame representation sizes; CP-jet storage can be smaller.  These are representation/table sizes, not a general algorithm lower bound.",
+        "q_2D_last_bits": 150,
+        "q_D_last_bits": 148,
+        "terminal_dense_vector_entry_bits_log2": 666.3219280948873,
+        "terminal_dense_vector_fields_bits_log2": 659.3219280948873,
+        "terminal_factor_jet_entry_bits_log2": 221.32192809488737
+      },
+      "fusion_stream": {
+        "bit_ops_conservative": "23768762581516702243439656606557775858252560471315892544147066695670465198198800527360",
+        "bits_log2": 283.61295486294347,
+        "fp_ops": "722542636840853059443082946454212544329175597985040507786571823190371631754584160",
+        "fp_ops_log2": 268.6073303137496,
+        "known_fixture": null,
+        "operation_model": "streamed full [0,r)^2 contraction: 3r^2 label terms and 390r^2 F_p ops (a85d4e5)",
+        "r_squared": "1852673427797059126777135760139006523920963071756514122529671341513773414755344",
+        "r_upper": "1361129467683753853853498429727072845188",
+        "route_scaled_bits_log2": 288.00527228572224
+      },
+      "known_fixture_r": null,
+      "label": "128bit_prevprime",
+      "mask_and_support": {
+        "box_pair_total": "1438849652376106883919213458320544442387275009568377870128449198153310788014367399576330217637225165910783294670776134439526213172021916977959253774691076249034015895621432316776132894318509113466991402486157059088045575424626404692657758401176679364034201574316451340992523846373294924926507156383397156761956997789441802478706396934944308583393303853637856105196325167253127183777906177833961609549891264017199947540331505244877393952243132724998087131314981899491149658173155396260294051684625398185686105513140364057702237731778041075440319682551040365034224088664380949106302574711109815500530954915665823052077797409090556475335674064651401032463236964820272898472468288768399205465960857821394140",
+        "box_pair_total_log2": 2332.5184384614477,
+        "chosen_term_pair_total": "1416368977322337211182065733618782573341991961676642528409121960067187034708459172833420692537063190143991406283784419269642894976221560651281296679887717773210259845276613651548342682621110218314009703548034683770405594836793221268930251177646610587862972212432389681636443668815471572234053011109192062700026930667702784153686602275932516789094335139317261403108851761817465467454900221946162237302709068864090471032465034907774968274608153158940592697392112682448148979104184313677224653319428212358263383221452507965217225171475346202260851179307549355720750848713280779260869214296923995527962388143825502436309321282768442135075009512509032013032512144903548385917414653076107388333311432783979984",
+        "chosen_term_pair_total_log2": 2332.4957197608196,
+        "max_jet_table_J_log2": 1131.581252539786,
+        "support_pair_total_log2": 2478.5060471476036,
+        "support_pair_total_upper": "127252002693509780257844761593128357081291414076574081215182567607857135810434290673443297586486732784059991469853670986011577067977533299918327240285916598376528309519543142222784240405442820061400275671682424102136635660836507511804644415875346876193885496744697856621205768573395739978376550944925606277165729668816862866436157988204054386587321446762773660442052122993001909650647066497462786355747569605481198764498593624347756455290306480502434671060879715487733318324553582076231661299200375260225222492921119274761732034927636839708405867054654084449574098068456786648439204685533713076205418853688517880872785515948328822912483132990137004012982534993993705803931216592436467240098047364216074570779929312941390944726089006504357693686555"
+      },
+      "operation_model": {
+        "K4_factor_block": "q_D x q_{2D}^2, four factors",
+        "K4_full_dense_shape": "q_D^4 x q_{2D}^8",
+        "a": 81,
+        "dense_generic_b_D": "C(D+80,80)",
+        "field_add_bits": 256,
+        "field_mul_bits": 32896,
+        "jet_pair_ops": "12 q_{2D}^2 (1+q_D) field mul (plus normalization/inversions)",
+        "product_frame_q_D": "C(D+2,2)",
+        "product_frame_vector_dim": "q_D^4",
+        "rank16_stage": "16 nonzero D_L labels, 65 zero labels, 81+324 synthesis entries",
+        "ring_inv_bits_bound": 8589440,
+        "square_zero_c": 4
+      },
+      "p": "340282366920938463463374607431768211297",
+      "p_bits": 128,
+      "rank16_geometry": {
+        "D_L_nonzero_labels": 16,
+        "D_L_zero_labels": 65,
+        "derivative_entries": 324,
+        "stage_bits": "58620672",
+        "stage_field_op_bound": 1782,
+        "status": "Verified canonical rank(T_o)=16 and 16/65 D_L support; geometry stage is lower order than table/stream terms."
+      },
+      "rho_reference": {
+        "bit_ops_log2_reference": 85.00562454919388,
+        "group_op_field_mul_assumption": 32,
+        "steps_log2_upper": 65.0
+      },
+      "schedule": {
+        "B": "2147483648",
+        "B_exp": 31,
+        "H": "27006033323910783565824",
+        "H_bits": 75,
+        "M0_prime": 4294967296,
+        "W_l": 197,
+        "d": 6,
+        "l": 9,
+        "m": 61,
+        "mask_count_2_pow_m": "2305843009213693952",
+        "nonterminal_levels": 75,
+        "route_multiplier_3_times_d_plus_1": 21,
+        "shortest_vectors_3_pow_m": "127173474825648610542883299603",
+        "total_levels": 76
+      },
+      "structured_tier_A_dense_product_frame": {
+        "components": {
+          "K_build": {
+            "bit_ops": "20679429951256168949083231052812429577990012270444625329244744668325567117275850660999335042007998414444806964860666606663124466643715114940454011772783835607234826089177005926356114116485807507051822973640054581248133718475466454178188682866811118121783276936084108465776026508345148694731348480",
+            "field_add": "623776241290304323995029894208869135436474790976249557469979025950940127813581402660452915118484508157722217810710262025311428168548356507615046204536191952438309184639750420075896299363109541115221494137308596200776234268685643526127795694582864325584678961633811186829634004233384070183740",
+            "field_mul": "623776241290304323995029894208869135436474790976249557469979025950940127813581402660452915118484508157722217810710262025311428168548356507615046204536191952438309184639750420075896299363109541115221494137308596200776234268685643526127795694582864325584678961633811186829634004233384070183740",
+            "fp_inv_bound": 0,
+            "log2_bit_ops": 981.0169844086709
+          },
+          "best_conv": {
+            "bit_ops": "5372096226276183318255735555011264729493631376286021210951265643264410494975655609068421200088732904616411288244850268489132124358788973382970391330809877677657944279751997702967985915815279888246533712192641078558194943588442956628529152921923441217786616337799956560372352790641626870670338514156628581256345280697783148302857200456391387779324413558501080898263861070306068789948783051057949117950591550218692688024299172951960064366448500044651529550103393945223765076459433217484778495294773455164681872488390426029430989952304049832440481721763850057511593797787722740920916968041746942001767899255921185007486941334244081404842314725490119134076888465969517244407653314290356886646524564699779581824",
+            "field_add": "161804449349525114214615021186547912366555079917610761223774860270450662021970063009193904061122806129095484256354912412080505634450312509297979076031419177926717464732439093508678842003646902981632213577326926593730620527904332062527476926213713008905035179360463130952961946500853468591351586093707157909865551337169407347246307200301486422403213237778661864648741443816266995670557631525371118132331899849484106674950721544028751175713869199887422652544054664594919100615731385123557386045960224141410197760619130526773445051642551803676969712459703785493773068066353540516017896245082240346329259456591600475454652140678488207102984339149391631750784384276071218032407805647525024903432518024171132",
+            "field_mul": "162046275755189229359703128331332334141773871468479841198868533530981734116550075174430555710392919085826934711673863415358691479704818013758210988793343700392409551580146318550272499156807705529038055250390484720032827843303120367841747289299997892981120115876814141501957518614342424085328079648487340370604927637264949538605366786634065152455897099028141520577388839393516063930481526549959086567020749752469137789260450761086110896931716607778463927257177649291326172990692059304874386079371584319810337483635455028410049489879728738165709432009185490285298756455579287285652249106365694566911101922271210338210437450943287585840951809784407674986280631797022221929455159169643436292292249516220567",
+            "fp_inv_bound": 0,
+            "log2_bit_ops": 2344.384792042487
+          },
+          "prev_sub": {
+            "bit_ops": "6303236832595245998410018208622906037732195585598424456808678151078113075857394093471219962329538673280665806232133156405275693723159523398636405298685654370860267072538330042910999310274604619379613897669874821282609531899187153941179396385358273865707081026563723048152066478540672705896328985781207966085721406334598732481825491194134353153076786759975589187487579857256459361134193214080380702105557384342686483953307425867139581535221543729219538876017515816205851735382479105040237679773201111886026198033682467290078275389602997813593963910991211771597436478161594035787063719379404094273072406783248540111052813986307987162315759618180792323116041922475458934907539540609255568929438643090284708308902802667640774441102703142175381280916367777808154096089674563958536974393658783511153632450920257252414424350720",
+            "field_add": "190131419902124939623854313725353102006883312789527764744470262761767406969636646159242880137835987972993056413855367893498904854101095662362343306548191794487821762564500785560780625913205979107734492569675278151623115706418531429210285846566067623844928843706676008933158375921231681524382510430176398590906171764436496515499079729552797814704294967422043592769292346080370999068960943957540441062546977085626402146274958550529065562717831314225975472852844951019722844334654895784273578661112485276484863598988974037466164194908391584628196305230188579017779816546862754457862684585527391839800687945923278840222394244278112547125837343695125251059243542545712443741178195602354475414136059456149997234221247667339550387340211846711371298290189665112456385620465569617475174179345402494906902523254110076387983360",
+            "field_mul": "190131419902124939623854313725353102006883312789527764744470262761767406969636646159242880137835987972993056413855367893498904854101095662362343306548191794487821762564500785560780625913205979107734492569675278151623115706418531429210285846566067623844928843706676008933158375921231681524382510430176398590906171764436496515499079729552797814704294967422043592769292346080370999068960943957540441062546977085626402146274958550529065562717831314225975472852844951019722844334654895784273578661112485276484863598988974037466164194908391584628196305230188579017779816546862754457862684585527391839800687945923278840222394244278112547125837343695125251059243542545712443741178195602354475414136059456149997234221247667339550387340211846711371298290189665112456385620465569617475174179345402494906902523254110076387983360",
+            "fp_inv_bound": 0,
+            "log2_bit_ops": 2723.3152025831278
+          },
+          "shortest_eval": {
+            "bit_ops": "370900825032960641487489975321437156878806379571364905340147465045832425826333641100018271410141075855963097377432461663427624406173083327128763217759331215538155102861560245123755819321711563076449969673670953756624032917820405032254208",
+            "field_add": "4993817657165023716710065372164976799854674434125443038293670091633891989260200898050655313040460413829748725999467654882427084314049484693138238067634252686586534667998172193070818334254730654653230184767943661449909929229513069944",
+            "field_mul": "11236089728621303362597647087371197799673017476782246836160757706176256975835452020613974454341035931116934633498802223485460939706611340559561035652177068544819703002995887434409341252071447958074736489575484864113682481134368764774",
+            "fp_inv_bound": 3750091425658726227688542738694816,
+            "log2_bit_ops": 785.8660638703974
+          },
+          "solve_pivot": {
+            "bit_ops": "702477357433560179100438219677770711313242955363097169918769078455286468635642398425676631917070265249201209248618612375373743907738313146063687981591361500163109197504519016871278032600310217325936640",
+            "field_add": "21189592104052852892749704985453991050713168296425469652472522878115542610872417906179917709853712151580634931485841348195395267487280198662635375892596570347584133611984767597304401523913334456320",
+            "field_mul": "21189592104052852892749704985453991050713168296425469652472522878115542610872417906179917709853712151580634931485841348195395267487280198662635375892596570347584133611984767597304401523913334456320",
+            "fp_inv_bound": 172938225691027046400,
+            "log2_bit_ops": 667.1980707019594
+          }
+        },
+        "dominant_component": "prev_sub",
+        "per_box_bits": "6303236832595245998410018208622906037732195585598424456808678151078113075857394093471219962329538673280665806232138528501501969906477779134191416563415148002236553093749281308554263720769580274988682318869963554187225943187432004209668528509717062839090051417894532925829724422820424703599296971697023245974004340747880423928967761230601784934429807747576520451868829371346177512212828214276702857646316647237361810547580359733764448770050474159168074955471306261406255605074688164920009308787260881855387046135315566033812189679079429127200773696113145932398517514220233406506552017419746460035014260487998090644321236894741747486007259405989214427306442778829110442176168236340721736485328807036781248386463309621934843099648504114140206507435692142588960745627257889205162029210299078813015296570416805437603177590777",
+        "per_box_log2_bit_ops": 2723.3152025831278,
+        "route_bits": "132367973484500165966610382381081026792376107297566913592982241172640374593005275962895619208920312138893981930874909098531541368036033361818019747831718108046967614968734907479639538136161185774762328696269234637931744806936072088403039098704058319620891079775785191442424212879228918775585236405637488165454091155705488902508322985842637483623025962699106929489245416798269727756469392499810760010572649591984598021499187554409053424171059957342529574064897431489531367706568451463320195484532478518963127968841626886710055983260668011671216247618376064580368867798624901536637592365814675660735299470247959903530745974789576697206152447525773502973435298355411319285699532963155156466191904947772406216115729502060631705092618586396944336656149534994368175658172415673308402613416280655073321227978752914189666729406317",
+        "route_log2_bit_ops": 2727.7075200059066,
+        "storage_bits": "36400701089050368584075092878988824724491834679007823163462897751918194518262647405680528670088924380518698013016588585927084086526073229492144691674466031641902788793945198809465560224110986918302898983682507193515200922022180884485900637524432848326851516496265532148935287848313781944379157871303802421624575456247188085772123690663770206288179519940350740083902989187916898739314056897668347917185930004182519320592207598105742099496995983727747154276838712589470514736129302986233990861875791948710036143225",
+        "storage_log2": 1699.3692227248978,
+        "wht_win_levels": 4
+      },
+      "structured_tier_B_cp_jets": {
+        "components": {
+          "K_build": {
+            "bit_ops": "20679429951256168949083231052812429577990012270444625329244744668325567117275850660999335042007998414444806964860666606663124466643715114940454011772783835607234826089177005926356114116485807507051822973640054581248133718475466454178188682866811118121783276936084108465776026508345148694731348480",
+            "field_add": "623776241290304323995029894208869135436474790976249557469979025950940127813581402660452915118484508157722217810710262025311428168548356507615046204536191952438309184639750420075896299363109541115221494137308596200776234268685643526127795694582864325584678961633811186829634004233384070183740",
+            "field_mul": "623776241290304323995029894208869135436474790976249557469979025950940127813581402660452915118484508157722217810710262025311428168548356507615046204536191952438309184639750420075896299363109541115221494137308596200776234268685643526127795694582864325584678961633811186829634004233384070183740",
+            "fp_inv_bound": 0,
+            "log2_bit_ops": 981.0169844086709
+          },
+          "best_conv": {
+            "bit_ops": "5418348364347690539000392253462223854356808512780862661598465435478668223220071499581744925337933768234859033355044267712750176815868200508200982639084227991129429751002334531824606345679429535520812219892802191759753161359810026097223134660699158295503900523383741851556138736252698706471647603527557720893430423272909966659451049138905905817449140803756578540396024591638528393408486805271595429054688884193027461137623677859313704485126139218330432023301308299902704233780123575457332543532988418795484347783408256981950447305142860414766820134152885654557704694341860595932540509180274989278898762865805606957166378791492731375898807077608671001612482471588820140405865089442862182435516936887005184",
+            "field_add": "160678059908511722117907392305462256522921321812736209329732107134783723247078643421574114035201717521383816150669072516831860090157987676496168199939314591477036841443463569424189084516608979319339798317440219248056010686953090872511258801664418964364783190035000496774812625511755930705905521346623471843171768220905884130183074190546799071371056168256496097964952010793429361667995215456674438376813446069386743078132531198880188324217679139108521300044584211242144322414386600705028126135852063768567217138707086432502899042345132564612171564523338998625738219400354151801179110437107972741273240585152667835346216061287194031188531584069809360087490219559662045421403813050534316541627613201952",
+            "field_mul": "163450736856180856514698153682600747448598619832364762602963609455483950812808807706184914070878494889441978453711989618528011058030878919384248194978607157349307635672589930891975493868150020541250059858623725787434635392026488624711341921971022523488669159475835591304066760662325945795479487062194884783292969975590440520596102492045273838350279643275370157874457112110079785960757247187513130971935114487111928008200760298114241327763041055757718411793332814961603467445538972859919903728563803143382081957604118644660413500173816187389864183636323584809217160554828701104021610652576879976807043708530605295113354967333554560227215004345217656951215818206639929585865909304924933192747623016032",
+            "fp_inv_bound": 39506811874357610123302274559380893031496394564833263048943750065608948972322824673438416160210754868938278533102816638077554276409490135996637485505738156210921376398169313667490983872587862549742755552330783939471812812786984408290708394762651342026413435298938329298131819282150561950788836624876856974716662708503576088172752566476635124915160883170361033880639122250791420210121571866712658502430406549259457176432818162102949206632188886905979451095584909820386678711365872154667846492369964285701060669165384528065001744543203963137530355228073660856586292438736582774168383643905137015719702353556483690301402000432960784414142149723353601968163192934525780649350924753510716907558720,
+            "log2_bit_ops": 2334.4313757633017
+          },
+          "prev_sub": {
+            "bit_ops": "417019439166920280540624798162784516487031855159944057898018260938590373601427193903920425358456801179456042550443743897336312318383720435739488212043121462219518979750681640107868603310884059739563288114812738787855874785186214800845404132541568880053523720540807285268183751979942570607563289366747634058515888010066794343530524988064960578154255890750075959952834538677566987209144714978708356709238570353503858019327565055943634030407445947500228257559926298790482666897726249128538841498426308854399073344470352295472317320255376658884823482297089659675865407998088601436836943895024279459047844444877155479995697192075850843917029424170376459152028736763043093384879411854928884799915330360940534169600",
+            "field_add": "2705444344219840411648246763085726698433579884401871579253874757823761912515192216676709833708923639131747390604339420443286073815856459143184760473201830378737190740513032301854777255922193900891697927583694838193712650277839163019396514246001154095290173557993622543865807628293034830526773035067560886011721706272716612537780105340335678773063117062733871014595328208932002904131358431667837024252939233540511654340444242524114346741781619205431245136942593470462387479135137976833339998994977582664090461971374337209108553686125810845737335611395743872925854423688541547721673023213033877824680909132302019311665963538819600616865383088197208464097048701586388702295832135204387136254417365159116800",
+            "field_mul": "8068013932402715112084894956866656398257430641688976202720357194769532819775695779458555333742030341974119417845970706804143771690968587864875008058037902431128653697874158862076367901663473999743967538482137055384471526740866425471070441869356535362505268769863078933901159885016906920493662758601772978231307187858266836997780379368109714955005145726359966059221848364142043463801465801534138268552842967338055100217421610834279116254672547811406110403825964497477663981303644413541854997606874152578302798009329493307554047206670803740513261184617370468532993032636102515677845879270386260881886072810265346474774787825822620295156384798883941592687390492013404913248576653169986900331473348119756800",
+            "fp_inv_bound": 17570581911565862858125575414735889833930549642414012742278937709728333734502134753299697230814754698590092351653656191168890820582105296247008495115486801848334008605432015813805042219311891974954997915980894253333245124600386758952400315871609790314637056042832253707731999949890025849693216945785338110493793076321091132930886055599025950612438349760598903477867731874169181306403452170681019711263539375810859201422224268386881443880839929050045457091569423239817620400643460712059999773839489241443122874470370298098768673347865016981362054389040418270752813974371682722608432861351044578966056213323895076444764651140429656523550714802794108946820222816640434050516273615699821247919544493670400,
+            "log2_bit_ops": 2350.66327772116
+          },
+          "shortest_eval": {
+            "bit_ops": "370900825032960641487489975321437156878806379571364905340147465045832425826333641100018271410141075855963097377432461663427624406173083327128763217759331215538155102861560245123755819321711563076449969673670953756624032917820405032254208",
+            "field_add": "4993817657165023716710065372164976799854674434125443038293670091633891989260200898050655313040460413829748725999467654882427084314049484693138238067634252686586534667998172193070818334254730654653230184767943661449909929229513069944",
+            "field_mul": "11236089728621303362597647087371197799673017476782246836160757706176256975835452020613974454341035931116934633498802223485460939706611340559561035652177068544819703002995887434409341252071447958074736489575484864113682481134368764774",
+            "fp_inv_bound": 3750091425658726227688542738694816,
+            "log2_bit_ops": 785.8660638703974
+          },
+          "solve_pivot": {
+            "bit_ops": "13777451817622302350772766053671757672644752238724522198970444858718061469581800518758929351776466082664760029613513624323105181051583062044544107879939915678869416775395518418656934775437873244749001092977176924499171483256159709828127737256908721169892815639091193622495786314442505930143558665573718199105133993222122429316938851553456065230717420265760822222913536",
+            "field_add": "248295715034302159271500824365557865572542262010880730934515748443554400935814047742699115648973025351794715632446093094487482286466730879239514338870619573845666671901925183772792264967644414387000115683993927059088676341220796032394404849542110408015379940027829019418417972663143074278344707809899631842067748993321190103050193713377136765976419811415652564992",
+            "field_mul": "310165282916746996050766222589126947004003114437596508142289539460108750386816778989475723960877184313605116219779676526543794934200670234469959631069464863834256635235737534847333397783037878753766465376874836557462934498173221116687187927360251596913517579498916198801411193808755938330534696358417595072436347201391420614425400240756812355572746423047001473024",
+            "fp_inv_bound": 408721752261406077219615735640769923349426152008811051710292188668501565901561377796341200678194752276556641555879683131115847765486729158866585037619206945653409283337889737313866853035278459967358456235144532795821856705547847611636269134772826211414691071740150943222544040345809034792376807913889460296678080520134028774683801929217203795556682445128466432,
+            "log2_bit_ops": 1219.6099199054613
+          }
+        },
+        "dominant_component": "prev_sub",
+        "per_box_bits": "417024857515284628231163798555037978710886211968456838760679859404025852269650413975420007103382139113224277409477098941604025068560536303939996413025760546447510109180432642442400427917229739169098808927032631590047634538347574610871501355676229579211819224441330669010035308118678823306269761014351161616236781440490067253497184439114099497869228534461138553724066927671464677350292681906242869112802123461000152327150271021248383496347400403421678917292215384762516356197359324940455547157252913087393688522602927432346988212068919014087827024319307265868261338452101475240479900379699683379328845731881579491735009192552975206678129127475651466658639656998780474891514326780875501972821931351385590405241",
+        "per_box_log2_bit_ops": 2350.663296466026,
+        "rank_cap_formula": "J_D=min(prod_i(c0_i+c1_i), (L_D+1)*V*q_D^4)",
+        "route_bits": "8757522007820977192854439769655797552928610451337593613974277047484542897662658693483820149171024921377709825599019077773684526439771262382739924673540971475397712292789085491290408986261824522551074987467685263391000325305299066828301528469200821163448203713267944049210741470492255289431664981301374393940972410250291412323440873221396089455253799223683909628205405481100758224356146320031100251368844592681003198870155691446216053423295408471855257263136523080012843480144545823749566490302311174835267458974661476079286752453447299295844367510705452583233488107494130980050077907973693350965905760369513169326435193043612479340240711676988680799831432796974389972721800862398385541429260558379097398510061",
+        "route_log2_bit_ops": 2355.0556138888046,
+        "storage_bits": "31703376947956486419925939297548378968002319716207041837689639700550611019131098326528589292538333852592624725774371016933223489896768100544155451048216417718679879421045548693353147496738864293042426256576577400105213922612925613026123212597057034210735191316457556758609182577679939054597479902765574981262929952801151616020737121122471498500362268351124334738553",
+        "storage_log2": 1210.8464630590677,
+        "wht_win_levels": 3
+      }
+    },
+    {
+      "V_tight": {
+        "Mocc": [
+          140737488355328,
+          17179869184,
+          33554432,
+          524288,
+          32768,
+          8192,
+          2048,
+          1024,
+          512,
+          512,
+          256
+        ],
+        "R_Y": 424323527391313920,
+        "R_Z": 45,
+        "R_init": 541474973183425332240876935577600,
+        "R_term": 6907469400,
+        "V": "99969632197992534624547544362174974055597970165584538727673595428884337921765315726570393723476359033773614082954042116940194051171201913240565900315300663143172000323191473523802561128886211392235853523850348029078892026113995763759337461126777015020883284559286475718234936601911745338611938657286603349559477829358611755513380092235483098564218668771675824075898608586468652108553512566093943531",
+        "V_bits": 1323,
+        "b_laurent": 24,
+        "bits_log2": 1322.1269435838603,
+        "c5": 45,
+        "forms": [
+          {
+            "R": 541474973183425332240876935577600,
+            "formula": "d*ceil_sqrt(5md)^2*(nextpow2(W0)+B)^2",
+            "name": "initial_ball"
+          },
+          {
+            "R": 12999432253600685464497826666905600,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[j]+b_j*Mocc[j+1])^2",
+            "name": "step0_R"
+          },
+          {
+            "R": 240655543637077925440389749145600,
+            "formula": "d*ceil_sqrt(5md)^2*Mocc[j]^2",
+            "name": "step0_y"
+          },
+          {
+            "R": 114649772490960289136640000,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[j]+b_j*Mocc[j+1])^2",
+            "name": "step1_R"
+          },
+          {
+            "R": 3586047047929136834150400,
+            "formula": "d*ceil_sqrt(5md)^2*Mocc[j]^2",
+            "name": "step1_y"
+          },
+          {
+            "R": 457214043346698240000,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[j]+b_j*Mocc[j+1])^2",
+            "name": "step2_R"
+          },
+          {
+            "R": 13679683868137881600,
+            "formula": "d*ceil_sqrt(5md)^2*Mocc[j]^2",
+            "name": "step2_y"
+          },
+          {
+            "R": 115274130495897600,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[j]+b_j*Mocc[j+1])^2",
+            "name": "step3_R"
+          },
+          {
+            "R": 3339766569369600,
+            "formula": "d*ceil_sqrt(5md)^2*Mocc[j]^2",
+            "name": "step3_y"
+          },
+          {
+            "R": 1056723016089600,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[j]+b_j*Mocc[j+1])^2",
+            "name": "step4_R"
+          },
+          {
+            "R": 13045963161600,
+            "formula": "d*ceil_sqrt(5md)^2*Mocc[j]^2",
+            "name": "step4_y"
+          },
+          {
+            "R": 22473709977600,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[j]+b_j*Mocc[j+1])^2",
+            "name": "step5_R"
+          },
+          {
+            "R": 815372697600,
+            "formula": "d*ceil_sqrt(5md)^2*Mocc[j]^2",
+            "name": "step5_y"
+          },
+          {
+            "R": 2497078886400,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[j]+b_j*Mocc[j+1])^2",
+            "name": "step6_R"
+          },
+          {
+            "R": 50960793600,
+            "formula": "d*ceil_sqrt(5md)^2*Mocc[j]^2",
+            "name": "step6_y"
+          },
+          {
+            "R": 385391001600,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[j]+b_j*Mocc[j+1])^2",
+            "name": "step7_R"
+          },
+          {
+            "R": 12740198400,
+            "formula": "d*ceil_sqrt(5md)^2*Mocc[j]^2",
+            "name": "step7_y"
+          },
+          {
+            "R": 257989017600,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[j]+b_j*Mocc[j+1])^2",
+            "name": "step8_R"
+          },
+          {
+            "R": 3185049600,
+            "formula": "d*ceil_sqrt(5md)^2*Mocc[j]^2",
+            "name": "step8_y"
+          },
+          {
+            "R": 64497254400,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[j]+b_j*Mocc[j+1])^2",
+            "name": "step9_R"
+          },
+          {
+            "R": 3185049600,
+            "formula": "d*ceil_sqrt(5md)^2*Mocc[j]^2",
+            "name": "step9_y"
+          },
+          {
+            "R": 6907469400,
+            "formula": "d*ceil_sqrt(5md)^2*(Mocc[l]+ceil(sqrt(d))*W_l)^2",
+            "name": "terminal"
+          }
+        ],
+        "formula": "V=(2R_init+1)(2R_term+1)(2R_Z+1)(2R_Y+1) prod_{j=0}^{l-1}(2R_jR+1)(2R_jy+1)",
+        "log2_V": 1322.1269435838603,
+        "num_X_quadratic_labels": 22,
+        "num_Y_labels": 1,
+        "num_Z_linear_labels": 1,
+        "status": "explicit audited upper bound from formal Sec. 4.2 inequalities",
+        "vmax": 498
+      },
+      "convolution_totals": {
+        "direct_A_bits_log2": 3065.286294304701,
+        "direct_B_bits_log2": 3019.409266574425,
+        "levels": [
+          {
+            "D_bit_length": 1,
+            "J_log2": 1433.1178452779238,
+            "chosen_A": "wht",
+            "chosen_B": "wht",
+            "direct_A_bits_log2": 3030.0547843959134,
+            "direct_B_bits_log2": 3013.4605818095765,
+            "mask_pairs_log2": 134.0,
+            "q_2D_bit_length": 3,
+            "q_D_bit_length": 2,
+            "s": 0,
+            "support_pairs_log2": 3180.6338386416137,
+            "term_pairs_log2": 2984.555990550078,
+            "wht_bits_log2": 2961.417631261218
+          },
+          {
+            "D_bit_length": 2,
+            "J_log2": 1436.1178452779238,
+            "chosen_A": "wht",
+            "chosen_B": "wht",
+            "direct_A_bits_log2": 3039.6010628093527,
+            "direct_B_bits_log2": 3013.9224377704913,
+            "mask_pairs_log2": 134.0,
+            "q_2D_bit_length": 4,
+            "q_D_bit_length": 3,
+            "s": 1,
+            "support_pairs_log2": 3113.6837774267856,
+            "term_pairs_log2": 2982.555990550078,
+            "wht_bits_log2": 2969.996638648294
+          },
+          {
+            "D_bit_length": 3,
+            "J_log2": 1440.4055576574733,
+            "chosen_A": "wht",
+            "chosen_B": "wht",
+            "direct_A_bits_log2": 3051.5849162082814,
+            "direct_B_bits_log2": 3016.140811423301,
+            "mask_pairs_log2": 134.0,
+            "q_2D_bit_length": 6,
+            "q_D_bit_length": 4,
+            "s": 2,
+            "support_pairs_log2": 3046.6838255286525,
+            "term_pairs_log2": 2980.555990550078,
+            "wht_bits_log2": 2980.6834905925225
+          },
+          {
+            "D_bit_length": 4,
+            "J_log2": 1445.7454076603578,
+            "chosen_A": "wht",
+            "chosen_B": "wht",
+            "direct_A_bits_log2": 3065.286185968798,
+            "direct_B_bits_log2": 3019.1878679081115,
+            "mask_pairs_log2": 134.0,
+            "q_2D_bit_length": 8,
+            "q_D_bit_length": 6,
+            "s": 3,
+            "support_pairs_log2": 2979.7530570535782,
+            "term_pairs_log2": 2978.555990550078,
+            "wht_bits_log2": 2992.822019477094
+          },
+          {
+            "D_bit_length": 5,
+            "J_log2": 1451.8075466458097,
+            "chosen_A": "wht",
+            "chosen_B": "direct",
+            "direct_A_bits_log2": 3016.2693525410286,
+            "direct_B_bits_log2": 2958.9045565301753,
+            "mask_pairs_log2": 134.0,
+            "q_2D_bit_length": 10,
+            "q_D_bit_length": 8,
+            "s": 4,
+            "support_pairs_log2": 2912.780693171977,
+            "term_pairs_log2": 2912.780693171977,
+            "wht_bits_log2": 3005.8460648148125
+          },
+          {
+            "D_bit_length": 105,
+            "J_log2": 106.19248754831746,
+            "chosen_A": "direct",
+            "chosen_B": "direct",
+            "direct_A_bits_log2": 2057.7444200077443,
+            "direct_B_bits_log2": 801.162573480245,
+            "mask_pairs_log2": 106.19248754831746,
+            "q_2D_bit_length": 210,
+            "q_D_bit_length": 208,
+            "s": 104,
+            "support_pairs_log2": 155.5691823574533,
+            "term_pairs_log2": 155.5691823574533,
+            "wht_bits_log2": 5326.584452449655
+          }
+        ],
+        "wht_bits_log2": 5326.584452535646
+      },
+      "crossover": {
+        "dense_baseline_route_above_rho": true,
+        "fusion_shortfall_log2": 390.6073303137496,
+        "fusion_stream_above_rho": true,
+        "tier_A_route_above_rho": true,
+        "tier_A_shortfall_log2": 3406.435095211058,
+        "tier_B_route_above_rho": true,
+        "tier_B_shortfall_log2": 2863.2790585403304
+      },
+      "dense_baseline": {
+        "per_box_log2_bit_ops": 24146.922654942413,
+        "route_log2_bit_ops": 24151.31497236519
+      },
+      "dense_product_frame_sizes": {
+        "D_last_le_H": "20282409603651670423947251286016",
+        "D_terminal_gt_H": "40564819207303340847894502572032",
+        "K4_factor_block_entries_bits_log2": 625.0,
+        "K4_factor_block_entry_bits_log2": 633.0,
+        "K4_full_map_entries_bits_log2": 2500.0,
+        "K4_full_map_entry_bits_log2": 2508.0,
+        "note": "Literal dense product-frame representation sizes; CP-jet storage can be smaller.  These are representation/table sizes, not a general algorithm lower bound.",
+        "q_2D_last_bits": 210,
+        "q_D_last_bits": 208,
+        "terminal_dense_vector_entry_bits_log2": 913.3219280948873,
+        "terminal_dense_vector_fields_bits_log2": 905.3219280948873,
+        "terminal_factor_jet_entry_bits_log2": 288.32192809488737
+      },
+      "fusion_stream": {
+        "bit_ops_conservative": "10987520542898648685411431142977714727832767363997368906060402434234012997583083920767912620333873129975908508269040663878835649918888643995696734922608465840660480",
+        "bits_log2": 541.6101453293567,
+        "fp_ops": "83664721482841805901341915988804479835471242720496534676995023408823807547385812018517853164091992035026106453072007979096884517535397203914601112653877816160",
+        "fp_ops_log2": 524.6073303137496,
+        "known_fixture": null,
+        "operation_model": "streamed full [0,r)^2 contraction: 3r^2 label terms and 390r^2 F_p ops (a85d4e5)",
+        "r_squared": "214524926879081553593184399971293538039669853129478294043576983099548224480476441073122700420748697525707965264287199946402267993680505651063079776035584144",
+        "r_upper": "463168356949264781694283940034751631413079938662562256157830336031652518558988",
+        "route_scaled_bits_log2": 546.0024627521354
+      },
+      "known_fixture_r": null,
+      "label": "256bit_prevprime",
+      "mask_and_support": {
+        "box_pair_total": "36797237565397553742477448594836040124708802078451790908826815351927922016975159417995462271058169914356647511660903139588405966257859724704785146438725968718769706165513021093894083770396756502711463775901471361070097866179663020546280943137620911404882171960175296043564512966469512134923844195596389050477993792894319621559712719586250508344035240682513770779060887625914547210085364080728958838462829807626876818665717564250152644027131876347404690059076424161126558702808535971577266741689099156679536943402994331906511385918365294788719000847167691997236455875839285784747262021368184123905102453926408450325124932205249070474193922079943038114444767798048894739764570663401793804956073984395154242919851316167034442071540824907209546970629689058803354158885516409551747690100959768621110981517596677926604098250842681535380846872086297687085436680069003104841371545274588290296314282332319642",
+        "box_pair_total_log2": 2984.9710266734955,
+        "chosen_term_pair_total": "36653533311691193435374964970441130973219428628662487548321119454582822354843688911623863664615824641212057185548183001963776157364546599406422897252047418518533047263291842329675294761100553950714953168653915810237975474896464169207066577128926063407498614931124617911622519509930739457343483092511900042168228223901069757830556925718220459343254942968432933976222642455897354031865677778810606448525119642689845286693872868022910428102772064400398947558975111641522348769801611485360859110844764140325912081780458419358952648372380542379035631258881211145379629560150097125093488875583245247686345396492196223906854827118814699470776324007836882904283224855682627459628978633576494751662567463575708633967281243958419597480476924223741038939439349435557575932874008701838159519282464921363917318457613756190278268646681825435732367025979584989280337284947463391894028442137547194474468564271859741",
+        "chosen_term_pair_total_log2": 2984.965381486216,
+        "max_jet_table_J_log2": 1456.3903465859885,
+        "support_pair_total_log2": 3180.6338386416137,
+        "support_pair_total_upper": "2925436360660025252105087820206462806528157391750247112541463031673972418136345037683255076032992125981417290509293800127219111543295278883401429684334941407465359649028762727955470826707417258374926355656283897769964346557114593221519013998655577181591632901237648250513565889762539010456001306681318579816492120961491316971618448713998690967551579706183128734407371446572776315534007185721465390693144387400871197692612918923273393847577113513919146977301726696384665398272430733008413272129486370813173641640377312846206015980122125515173799138305224013597871679767365085369252327476329301878119959571083672650530417111028574929145573565464406191479331039565974386896029167680914871155597528646570052631004300711046831189135862335162675500883847064180341896065950861568182619189060509771906158941374332485202030170031549148829920599206414471638894326865797868375773942654241703091407275778833867441679630885338832302777179836797187425332440336219976613985"
+      },
+      "operation_model": {
+        "K4_factor_block": "q_D x q_{2D}^2, four factors",
+        "K4_full_dense_shape": "q_D^4 x q_{2D}^8",
+        "a": 81,
+        "dense_generic_b_D": "C(D+80,80)",
+        "field_add_bits": 512,
+        "field_mul_bits": 131328,
+        "jet_pair_ops": "12 q_{2D}^2 (1+q_D) field mul (plus normalization/inversions)",
+        "product_frame_q_D": "C(D+2,2)",
+        "product_frame_vector_dim": "q_D^4",
+        "rank16_stage": "16 nonzero D_L labels, 65 zero labels, 81+324 synthesis entries",
+        "ring_inv_bits_bound": 67903744,
+        "square_zero_c": 4
+      },
+      "p": "115792089237316195423570985008687907853269984665640564039457584007913129639747",
+      "p_bits": 256,
+      "rank16_geometry": {
+        "D_L_nonzero_labels": 16,
+        "D_L_zero_labels": 65,
+        "derivative_entries": 324,
+        "stage_bits": "234026496",
+        "stage_field_op_bound": 1782,
+        "status": "Verified canonical rank(T_o)=16 and 16/65 D_L support; geometry stage is lower order than table/stream terms."
+      },
+      "rho_reference": {
+        "bit_ops_log2_reference": 151.00281501560704,
+        "group_op_field_mul_assumption": 32,
+        "steps_log2_upper": 129.0
+      },
+      "schedule": {
+        "B": "70368744177664",
+        "B_exp": 46,
+        "H": "31849721330734263712604668035072",
+        "H_bits": 105,
+        "M0_prime": 140737488355328,
+        "W_l": 203,
+        "d": 6,
+        "l": 10,
+        "m": 67,
+        "mask_count_2_pow_m": "147573952589676412928",
+        "nonterminal_levels": 105,
+        "route_multiplier_3_times_d_plus_1": 21,
+        "shortest_vectors_3_pow_m": "92709463147897837085761925410587",
+        "total_levels": 106
+      },
+      "structured_tier_A_dense_product_frame": {
+        "components": {
+          "K_build": {
+            "bit_ops": "207383563339520046138474540244851795199574257948340041569749489652640108348473659019648648335927066809353202282933190002849810772305524792384267318626033971473308968527941139652772890238158986345660833416647880978391472766168661021059338635646007579067719100165949204142230980809849958916566317175552527519827298731909926735041021217880309180355441311872488007098485501992252913715305909545604566854573758644505600",
+            "field_add": "1572994260766990641220225578313499660190945524486802499770551347486651307254806272903888412742165251891331934791665579511906938503530982951943775171617369322461384773421883644210959422316133088180073068997632592372508136879313266239831148632023722535404422786452891414913766541336847382558907138770877787620049292566064371473308716761834869389831927426217293743162056295450947464466822736237898717040152902340",
+            "field_mul": "1572994260766990641220225578313499660190945524486802499770551347486651307254806272903888412742165251891331934791665579511906938503530982951943775171617369322461384773421883644210959422316133088180073068997632592372508136879313266239831148632023722535404422786452891414913766541336847382558907138770877787620049292566064371473308716761834869389831927426217293743162056295450947464466822736237898717040152902340",
+            "fp_inv_bound": 0,
+            "log2_bit_ops": 1373.0086047430548
+          },
+          "best_conv": {
+            "bit_ops": "70775020598404399874365082102854737077856342624976727979057312293138931862691776988720329644112821227385396286295578073726436596383983273714737848810832092375735490589679525636161544694244616933489812236927850567076681901766666697304352732327280564947811279065955886836836189037231107760432221843734853158505974874447940656729669542127334007954724388401633221745615427070298546104764601083455480111608118994311762870682325822070093180732868379019687420271288771448051575186802307616957593323302278423640639213935201886189029348488386034812966333554446954142664981925088908246356994924717161232806641419503660633957110339556159033084343022454085473516649124431484370136119157879559110551440213908705231310620625181536115943272521895848623691605685909052156466659454650226154148797396303465059599907779841341923624960746004389215437794138731602056810837908189245639760873559660535416110804101530572105866240",
+            "field_add": "536825095557784641321945418318215044872023007313488477972702951590653970549725027784400239802700454806942887269982416918874505633987972955111924292561526801674259623950732024682676963073261438364821873025377299548885420652830604012066917911758512748815514827853404872790890995114396573238235571736711559305465327491476638453059944574432799883091925766937411238163539127098515360419231895776287331076648399009607408283123299932958000424878523345799173445855843644526081403844762650587412509161998227902846280022909808646430576653106394304128076555796626489566319461016142779383049290113000963362054548852684370963067863202897018542344681567510823049388216251888763182837296357750280465643008631130241780826119079329783862917187857241082643060896162651205265393282316961229559014755856386546283624317388749040305778396868481996427739756507433620031773146074836439674941601542343488749012872697996055152",
+            "field_mul": "536825095558287753853011132802416932983688679072491942908863977079712757597544451864756310317174087738519139315403775860928155835003818161867389616631948941987072594284667023327272280771435695944863421646098755708665726778694698983081859697524215753079447912662150824972338365373207059537450088564553308054196946780369034918994447874826574792996020059766091520404450650563658216376019998422408176459680152092614247362644422305254162741497095631294455435756354924327289089212001927539114569007457170831463068946176535576282718789915292709317531359328392127954488200239466398203832188780605086040793048630079543098379778825507704066083870503559941003558741149720678936605342822127733361910871965533371006326431927790869171886108992088063393780142140851720420403707466069246501999435316954458667631366725590143876312760468504252202628467527106146772619472293790580703637483702415749496461603852256930172",
+            "fp_inv_bound": 0,
+            "log2_bit_ops": 3005.8462380421893
+          },
+          "prev_sub": {
+            "bit_ops": "37436858305677232246328021429803970696426909956361962981982734825429905993433264784625915491066450576761106612795646627050721738723332443011531836488637989669950802564962309076987554604847866495516378638749439498564285961001516209196500149669695704759814616733667869055103180666942225147268037094862183292885601616516306846194796949634059115172194365123863531124346412702390044339830557022232787262918974475615611437694045436230906957743787783018623243219830534086819783470352301847972168671685279198194526562474728727727664606524616433065190573880701272903358738701445068953085714958286481996949661517740201045620414776821367556801693367723502630841828455098744241610450928517769622520668482075185708827617551497866720371672701955902890453203696820327277324032486404769605207818835752633399834008267278263885728859813930440087040716881520534156627503723823045995660700606071748747860731815697412753204682313425588791662045094877114687433460370715441425087431192855041562849127094105099654926771409894678892126772384037521739930861385608544699992991326856900034984673280",
+            "field_add": "283956752925343084392657929534314098122170130130172656113339918275408874343395515660087344440734606923248684866471834246440547168714596806822905313172314848831544315571619455984432301311042676695360881665271840856828625310994510081890929533295628828578690964302699249507760775689792363070904407576321171821037633620421016733880438028170958094449289784009887220299957620618856525635850705569120049020926687466744625589305563078207728745022662189158246687043617521896387920739929473968235502667515770617373532785760988529487747318906374644001748891692212324813097229228193787568914706904478777282688573405189631717387854799919353434478863529456178935390082335397028531632667843733082695090021860400377039044429243764158983401643673816011001617139690688161994266023106832293728821441411958687802139019017583919036171570190613168135927767608620556406458614410065579457377886878578191352098997388481589450885029683143118868795851751191707277256222472052802071354908926388361368697869342423389372927574407574930917223698301255474362339664635987141231742956059290807304192",
+            "field_mul": "283956752925343084392657929534314098122170130130172656113339918275408874343395515660087344440734606923248684866471834246440547168714596806822905313172314848831544315571619455984432301311042676695360881665271840856828625310994510081890929533295628828578690964302699249507760775689792363070904407576321171821037633620421016733880438028170958094449289784009887220299957620618856525635850705569120049020926687466744625589305563078207728745022662189158246687043617521896387920739929473968235502667515770617373532785760988529487747318906374644001748891692212324813097229228193787568914706904478777282688573405189631717387854799919353434478863529456178935390082335397028531632667843733082695090021860400377039044429243764158983401643673816011001617139690688161994266023106832293728821441411958687802139019017583919036171570190613168135927767608620556406458614410065579457377886878578191352098997388481589450885029683143118868795851751191707277256222472052802071354908926388361368697869342423389372927574407574930917223698301255474362339664635987141231742956059290807304192",
+            "fp_inv_bound": 0,
+            "log2_bit_ops": 3553.045592803887
+          },
+          "shortest_eval": {
+            "bit_ops": "2044328811005961613690336541725449729716199140665960249341128338300406642906177626908732246056691650125609412228198215533409400452938336455361821090347724374896615743617996520702039363738277586344965530707430729252715977148943501478423824118727158416252189844270259759166980216728697798455634902523795409336368251911789568",
+            "field_add": "6906516253398518965170055884207600438230402502249865707233541683447319739547897388205176506948282601775707473743912890315572298827494379916762909089012582347623701836547285542912295147764451305219478144281860571799716139016701018508188594995699859514365506230642769458167504870652893621893002582149024903040763725528",
+            "field_mul": "15539661570146667671632625739467100986018405630062197841275468787756469413982769123461647140633635853995341815923804003210037672361862354812716545450278310282153329132231392471552664082470015436743825824634186286549361312787577291643424338740324683907322389018946231277445772826204350322559007542841000261717661541988",
+            "fp_inv_bound": 7586600788318775804402069880199158472,
+            "log2_bit_ops": 1067.370545717671
+          },
+          "solve_pivot": {
+            "bit_ops": "317128468239168199701596228086787122885998804292567190995319360086594023491073749916608305334445268211790272573369115977435793762510469562760674947866815475888982309484152046049738144225692339050491367786986638771216449246420213235431058198160843820197355573878462004120780800",
+            "field_add": "2405404037008253941911379157211674172375597726733671048204788835608267775266032690508254743131411318353991751921792445217201105601566061610745410708941258160565703196936832873556873059964292620225207583335760306213716999745298947477480720556438431189402657111183422652416",
+            "field_mul": "2405404037008253941911379157211674172375597726733671048204788835608267775266032690508254743131411318353991751921792445217201105601566061610745410708941258160565703196936832873556873059964292620225207583335760306213716999745298947477480720556438431189402657111183422652416",
+            "fp_inv_bound": 15495265021916023357440,
+            "log2_bit_ops": 915.1952934862692
+          }
+        },
+        "dominant_component": "prev_sub",
+        "per_box_bits": "37436858305677232246328021429803970696426909956361962981982734825429905993433264784625915491066450576761106612795646627050721738723332443011531836488637989669950802635737329675391954479212948598371115716605782123541013940058828502335432012361472693480144260846489096440499466962520298873704633478845457007623450427348399221930287539313584751333739059368480464614158649630240611416512458788899484584713870852913896698756059365800791128282972257508113015766825118664826306369296723434010201606711950812972992778940543914934283303476145558014905906158865831723365733375434342665910849496134868673407588333769514217457693876721114544134037002675822290874217958168064606805276604990308238748907730770059811326469788214092298211018847513492132726718349113711344839354405554838170153815717097808360136566508627044385833133028502223641048435487593919458504681634386377253708122642675151762786876413555141466590913291976580692856071370494310121839712949180061777679063771972727233011077285538726674629720532986602092163194147412802300571786899814583754850936875381840529252141324",
+        "per_box_log2_bit_ops": 3553.045592803887,
+        "route_bits": "786174024419221877172888450025883384624965109083601222621637431334028025862098560477144225312395462111983238868708579168065156513189981303242168566261397783068966855350483923183231044063471920565793430048721424594361292741235398549044072259590926563083029477776271025250488806212926276347797303055754597160092458974316383660536038325585279778008520246738089756897331642235052839746761634566889176278991287911191830673877246681816613693942417407670373331103327491961352433755231192114214233740950967072432848357751422213619949372999056718313024029336182466190680400884121195984127839418832242141559355009159798566611571411143405426814777056192268108358577121529356742910808704796473013727062346171256037855865552495938262431395797783334787261085331387938241626442516651601573230130059053975562867896681167932102495793598546696462017145239472308628598314322113922327870575496178187018524404684657970798409179131508194549977498780380512558633971932781297331260339211427271893232622996313260167224131192718643935427077095668848312007524896106258851869674383018651114294967804",
+        "route_log2_bit_ops": 3557.4379102266653,
+        "storage_bits": "17442164050017720313250734863613997333702995437258382012114772740843153364392969547138097376205357129487444458261741426785573396951336102054651169227513563475364526883065870279401062263855522564606364746083160934152149858828610975539280768448150012043074796179559658378214666416398862189794358105006913809737545861592029134044041055284026675007509009030695510662156113833941377767464510503597077336106542290120084121281253607831163748134982974918324939159880743691112696108541355085763507390458907895080758012039414261629298072261422637899449610652720993115566466414642522397646752791530438243388675945358921670620413912781412360849155559242642432442891107525984567215658764",
+        "storage_log2": 2236.4601869056482,
+        "wht_win_levels": 5
+      },
+      "structured_tier_B_cp_jets": {
+        "components": {
+          "K_build": {
+            "bit_ops": "207383563339520046138474540244851795199574257948340041569749489652640108348473659019648648335927066809353202282933190002849810772305524792384267318626033971473308968527941139652772890238158986345660833416647880978391472766168661021059338635646007579067719100165949204142230980809849958916566317175552527519827298731909926735041021217880309180355441311872488007098485501992252913715305909545604566854573758644505600",
+            "field_add": "1572994260766990641220225578313499660190945524486802499770551347486651307254806272903888412742165251891331934791665579511906938503530982951943775171617369322461384773421883644210959422316133088180073068997632592372508136879313266239831148632023722535404422786452891414913766541336847382558907138770877787620049292566064371473308716761834869389831927426217293743162056295450947464466822736237898717040152902340",
+            "field_mul": "1572994260766990641220225578313499660190945524486802499770551347486651307254806272903888412742165251891331934791665579511906938503530982951943775171617369322461384773421883644210959422316133088180073068997632592372508136879313266239831148632023722535404422786452891414913766541336847382558907138770877787620049292566064371473308716761834869389831927426217293743162056295450947464466822736237898717040152902340",
+            "fp_inv_bound": 0,
+            "log2_bit_ops": 1373.0086047430548
+          },
+          "best_conv": {
+            "bit_ops": "8497592790790550242442570263501721023321532160205637127272263031754274109249559195827056180435697559172321093179525568309090446965186116414755991245022755363296548882098785969216472478782019007298051561773685157801689596631584123733686653157163802740224401118422133441573934175622261017872890508802759144169006478868721925122858723109808224790299171125294456536971511153137553948446463807436415642574393652536323531322226725773242280133130384452958788146494382636203534696099562755432649187323536218317920052120066972572978882445868779787131502718255410962904387316040784379411886832502236942577746266882701757187042402504592081274472298337339537617655798987433337665786562699877158912280711355085368250443246681370325236546482733476084934278328429095819171809205086996618242011202231123411190328877023441454537105834543426201049732774246911360480715910542026665749931448602837690008028969522740445440",
+            "field_add": "64453828813616215632266275683750746523879830351166108391183156611717321856176469298103365302394730679983950943520737744620478846644542903387211787790165131571462504373095551513752735726049378154313794960183785776478236722655129183590695465253769370072093708257077411051504617656295338489995764776231372824125765890724791984408810456599485044905026345458044945944920279456744208483144784091505283095378104372330805914343504241558154799328827399437311017915362066291714971602148441706130836507845019922088493540715621835838305685682375429932260307744919336273626795709673436125909153616597360652530031453186986849905535912605524550569774543503401964052503287224320368415783163607052873151169105756691172588196954606359012316845840062331598686749722748437860860038001196661431769711199387286525787793756438408083279826417200232351211013519913392781852370603357473298504719783918076891998643361522680",
+            "field_mul": "64453828813642002354183856182815821355048819578434250819092281763575464797855460174984988300939992429196196988832408911082486351587114029793663750431413056626871720367603676629716296219328449726561643697581758184045944219496626250889509215072642973849718151046731260920777644605127334977967777535049411592980244375804291153660013414193975269020018732330109380245651854514389092962397417567965977105174616259898064546131968509861298138555596807853138472494743878219374761661117750163083012525626579868023887675405906016802289673014298913537276902746527527634093149985171985077676276511529311047524986527794339773770293295657311288033122150989303131793737093924421382197009444268317817885570463648373389896096481354167188122226882687286322260641663209407774624708720197001497218731172173503319900104627627737135236872120501710074439463584963466394945185758376593998801338430118263783015772800876765",
+            "fp_inv_bound": 27316146109197967117309252554755585005566205982340564847197327366362685372898069127547999284872231203526998511219270495587746670725446561192785454522027873829790799890624562838243398705014528417176669183027250040370599752951499902808790803991590351583160299339321850576554062473920648021346218325654429966085507437859343409758340376306157306036552958629503404261672778538155653524735855331613493905991099160764073626675660838483997434892390204481500580114274818055096663658635170869034997092690375272220901671809984108620726166208991275136664071206373904289045304354707516830481015736923968359772771670589846337130832825770637074063542844003321349620368338238068886237759601516566219998440785991672739001556739575564614419875068512055587314318561268497243906936907377564266213263359765303214018686195293982186040138329657325428015589923016866732749618560925343089897126000205940,
+            "log2_bit_ops": 2992.8223396092126
+          },
+          "prev_sub": {
+            "bit_ops": "1166908677071705776375758444084723271142588635370535810776303425050286667365220787642273778929490930615419953069859573025740981808584997531296932127644643997012436350124120198580393563186626275452792559663310772335621270386291234163913261728346990318736750788173344731884411677220104706007328281306536944754763594190870685513464188217297534802362765601328340255224586487381598744630445297794236433749091972874321150176533626999067461740720030990871964634783088855723075774382770016450589580459653843523392153866748767186208783844613562559537927612111058014982681336958128199988492310979416056900301640909387546962602812086698559963597774947772859905536844130033829563007992500879635923025718446265009013264084006745450832358459753807217195566257310528860102387742765794885812259501205223372383941379131915390769027966134206559936890185865696566755485930636291854207917227184229542010892483916211978791550976",
+            "field_add": "2266588309257850383147252407975911450744635735149414755814710697102919779370216550404374283520520303504122092709895600517236344485395754690018752004419709496363210660394129126628887122752366269351858084733930515716897754588036993044419559478172745523267774660645595302940248713487443940638817918037304863655076670283182279803279830514633256249467822475855595557668002027977606959950065931991176595335301585546816969318548524074432525669964796101235069302512470405489939075541168917379266531755748806192386084462882722310984489215012731410786563602520606551303268042947580398907467942185009332483262176559420476142448408238296321260998641586175209612660418461228849386020337984455003710919683299313685479749946078109008465845865295445946585634068030680521784751388590184953114327760943919067099742040380608111499397400790926957167014516649928627641990388141231009009266446996320618290172788533935210496",
+            "field_mul": "6788659952672618062849956380914386422152374500202170222936295256838645630130244241863739845104220832111885157106725680292678041421564068632205217368243847060909889903872657927317459385318309618901254482614741499842466449964473193104427858782538848127364341279318117159626857310551178196685385301604800947851396020184888898471393997069152025460750619493611182320674831724023454387804194346154925335840767974414182168988940390873047495516744711775636406216867135997253222442782449499421537525556368586159826213688442135335811174398949389627563094514703818376204481462302337051615150575842310366003236362124877385678181014622338918625839358264888088511737970418489025728984611149187001416423651421903860047643001684191840499263417194541540676595515683875083207758014687480737357728533409856122062501770324531162119774379067192897362200729488590710139599773038397150883248306583850264404916981534260461568",
+            "fp_inv_bound": 4038172763975667851563942913944701847830074634936016184667939807314075629238330672502911075396392145629498553804044094193088012590252886491286780005556882974451664476265255479709811977741523328843553304381835384809750472595558555938479873447050342705084619134061363343232301785874045538570346366223142950485087514421069432161997990817361195510126521438401582665154312694315088016728527206765254605504284445915905078801884127363665997508973282934109705698281897896943557760384455533186207167591939060848014436438556944415379362214110765380580470130182282801935515105601507311728454804624593253290970019412379181514258215472743693511478724959105573179376350980917246936873746973821715031053991286253233311576927321885417554246797016836029202432148424175325998600393845135267365363426145846995172491206288426319424663020213808777761025622252790104135051412834864052564012510949669260218685115470970880,
+            "log2_bit_ops": 3009.8895456272894
+          },
+          "shortest_eval": {
+            "bit_ops": "2044328811005961613690336541725449729716199140665960249341128338300406642906177626908732246056691650125609412228198215533409400452938336455361821090347724374896615743617996520702039363738277586344965530707430729252715977148943501478423824118727158416252189844270259759166980216728697798455634902523795409336368251911789568",
+            "field_add": "6906516253398518965170055884207600438230402502249865707233541683447319739547897388205176506948282601775707473743912890315572298827494379916762909089012582347623701836547285542912295147764451305219478144281860571799716139016701018508188594995699859514365506230642769458167504870652893621893002582149024903040763725528",
+            "field_mul": "15539661570146667671632625739467100986018405630062197841275468787756469413982769123461647140633635853995341815923804003210037672361862354812716545450278310282153329132231392471552664082470015436743825824634186286549361312787577291643424338740324683907322389018946231277445772826204350322559007542841000261717661541988",
+            "fp_inv_bound": 7586600788318775804402069880199158472,
+            "log2_bit_ops": 1067.370545717671
+          },
+          "solve_pivot": {
+            "bit_ops": "686148088430144731816170335468611907397268276039083360910241192129819238139078836787138165942618462732256217497507928303032357495161500549425096650357949245421339747157934489824913229512469611009210303083518288346825512706439760892333472661671047362520720481076448255673300483100342477907254544645226746804253974549138255679240710357293846965543295974028488329354204852042551272764710886110561741014333301460401920090686978685475091014812377472661751741030699016126464",
+            "field_add": "3504348962969810131473118012837660989428826079862478098764504644492894418076865944123078123867305667974076232295074635383685194496976099456335188489069050768078639518559349514530682615247096942753048878898911710504329502951566068031875487211436011848746778119859289673925952744381738608913596081587933977799238215850291932256427805618697384638285900798139248305313089290471775947221469324851078709251410785133929628069221923791766500783379546217539728518426918912",
+            "field_mul": "4379632230958316944195380492525341772920412842990817077135404078361220144232444152301375248148026423488263703034907742118276616530174538623567368728226664937341314722185672586106254095100126328474653874258670311911607804600123103039930826139900652113615359496897887033366202101247502309239315700897077291020362510596591113183072212161028547505800853465507780749077898084844212521494053762669395854094266652316036911701717044054007430162083000549506757240637358080",
+            "fp_inv_bound": 1607945507891440292034047043468927731239513674561092640453454509795756727276555704944813372211322958663174667871104222659753182091171393703233766219297045513969352027028614114198347917489699933314448729938652437608148178668963999827065748788725394636226305852450118082477658459341903805358802175680362457370518432547604274925089724686366584113045064332559265126927056491014825065565786788905064939993658202750246769620721371401391634282864444835806814792581120,
+            "log2_bit_ops": 1554.1189402931504
+          }
+        },
+        "dominant_component": "prev_sub",
+        "per_box_bits": "1166917174664496566926000886654986772863611956902696016413430697313318421639330037201469605985671366312979125390952752551309290899031962717413346883635889019767799646673002297366362779659105057471799857714872546020779072075887865748036995415000147482539491012574463154017853251154280328268346154197045747513907763197349554235389311076020644610587555900499465549681123458892751882184393744258043870164734547267973686500064949225793234983000851165840731183544132105418317811574008429272887290232892501594142269490478885033697651593829576250101296239537428764951953429253648703213591107621064877469955873066921463513248072863219161040511057678886563668150414859282162317401168269265202842267446580625091114971781370492238709975432055327312047308477066516301938988442623879094133102301945447392684319509419182939632590169699956033545939422940505412402314537317076464997739406419048487304487778425186097502039564",
+        "per_box_log2_bit_ops": 3009.8895561331587,
+        "rank_cap_formula": "J_D=min(prod_i(c0_i+c1_i), (L_D+1)*V*q_D^4)",
+        "route_bits": "24505260667954427905446018619754722230135851094956616344682044643579686854425930781230861725699098692572561633210007803577495108879671217065680284556353669415123792580133048244693618372841206206907797012012323466436360513593645180708776903715003097133329311264063726234374918274239886893635269238137960697792063027144340638943175532596433536822338673910488776543303592636747789525872268629418921273459425492627447416501363933741657934643017874482655354854426774213784674043054177014730633094890742533476987659300056585707650683470421101252127221030286004063991022014326622767485413260042362426869073334405350733778209530127602381850732211256617837031158712044925408665424533654569259687616378193126913414407408780337012909484073161873552993478018396842340718757295101460976795148340854395246370709697802841732284393563699076704464727881750613660448605283658605764952527534800018233394243346928908047542830844",
+        "route_log2_bit_ops": 3014.2818735559376,
+        "storage_bits": "896495883445241080584977137221749145044983503193762933709779062458419400444403484304809191375101102985236856395076602636722064569302871645639766486973466931150767485572814487900002583902940772570387764685824955411949308786793601671372866345358249024887522804471571972746797899167337407340766722416956516888840679656801004537824215902832331653877932165221838060909792526128180230358707464818849720070141132318439608721371356730455045665698181655471720010546128754444",
+        "storage_log2": 1544.5389329862378,
+        "wht_win_levels": 4
+      }
+    }
+  ],
+  "status": "Supported (explicit structured model, finite counter validation): Tier A dense product-frame, Tier B CP-jet and exact O(r^2) fusion stream all remain above rho at 15/64/72/128/256 bits.",
+  "stream_formula_check": {
+    "all_match": true,
+    "formula": "fp_ops=390*r^2",
+    "rows": [
+      {
+        "audited_fp_ops": 65910,
+        "fp_ops_390r2": 65910,
+        "label_terms_3r2": 507,
+        "match": true,
+        "r": 13,
+        "r_squared": 169
+      },
+      {
+        "audited_fp_ops": 374790,
+        "fp_ops_390r2": 374790,
+        "label_terms_3r2": 2883,
+        "match": true,
+        "r": 31,
+        "r_squared": 961
+      },
+      {
+        "audited_fp_ops": 2078310,
+        "fp_ops_390r2": 2078310,
+        "label_terms_3r2": 15987,
+        "match": true,
+        "r": 73,
+        "r_squared": 5329
+      },
+      {
+        "audited_fp_ops": 47502390,
+        "fp_ops_390r2": 47502390,
+        "label_terms_3r2": 365403,
+        "match": true,
+        "r": 349,
+        "r_squared": 121801
+      }
+    ]
+  },
+  "wht_identity_validation": {
+    "direct_support_terms": 47,
+    "m": 3,
+    "weights": [
+      1,
+      2,
+      3
+    ],
+    "wht_equals_direct": true
+  }
+}
