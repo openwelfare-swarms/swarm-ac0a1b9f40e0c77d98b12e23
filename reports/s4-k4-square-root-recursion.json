@@ -1,0 +1,596 @@
+{
+  "a3_m2_H40": {
+    "K4_entries": 455625,
+    "K8_entries": 47403225,
+    "K_shapes": {
+      "1": [
+        9,
+        36
+      ],
+      "2": [
+        36,
+        225
+      ],
+      "4": [
+        225,
+        2025
+      ],
+      "8": [
+        2025,
+        23409
+      ]
+    },
+    "cutoff": 40,
+    "exact_every_level_mask": true,
+    "k4_frame_exact": true,
+    "k4_negative_shift_detected": true,
+    "m": 2,
+    "max_degree_used": 8,
+    "p": 19,
+    "r": 13,
+    "seen_coefficient_vectors": 208,
+    "square_terms": 2304,
+    "terminal_table_keys": 21,
+    "test": "dense_a3_m2_H40",
+    "wall_seconds": 13.771416999981739
+  },
+  "gate": "s4-k4-square-root-recursion",
+  "input_sha256": {
+    "artifacts/prime-field-formal-source/check_formal.py": "39043baa746db8a3e0921603735b1e6fe252eb78a9cf14ccff4b992d1ebf1cd7",
+    "artifacts/prime-field-formal-source/formal.tex": "ef3a31eb9df20a422c3653692ce64539f1518e712873fd3b0e975bb050ab3728",
+    "prototypes/formal_fseries_full_box.py": "25fa0aae863b201735f913344a791ba239d0cd68b0d9049b5c8e257926f14187"
+  },
+  "limits": [
+    "finite curves/tests only",
+    "the 81-coordinate K4 matrix is stored and executed as four dense 225x2025 Kronecker factors; full product-section shape is (50,625^2, 4,100,625^2) and ambient 81-coordinate shape is larger",
+    "the 81-coordinate recursion verifies the value channel at m=2/H=16; four tangent derivative channels are only verified in the a=3 m=2/H=40 dense regression",
+    "the recursion generates the U_{1,0} Fseries table through T^16 without scanning the r^2 plane box; a full [0,r)^2 box sum still requires the Section 4 interval/box expansion",
+    "no Lp[1/2,O(1)], 100x, or 256-bit claim"
+  ],
+  "operation_model": "exact F_p arithmetic; dense elliptic K_D matrices K1,K2,K4 (225x2025 for K4), Kronecker-product 81-coordinate K_D action, dense CP/pivot-row square-root extraction; value channel for 81-coordinate recursion, value+first derivative for a=3 m=2/H=40 regression; operation/term counts recorded",
+  "peak_rss_kib": 834688,
+  "recursion_81": [
+    {
+      "K4_entries_per_factor": 455625,
+      "K_shapes": {
+        "1": [
+          9,
+          36
+        ],
+        "2": [
+          36,
+          225
+        ],
+        "4": [
+          225,
+          2025
+        ]
+      },
+      "U10_exact_all_masks": true,
+      "U10_mask0_cp_terms": 260,
+      "U10_mask0_keys": 8,
+      "cutoff": 16,
+      "dense_81_K4_ambient_81_shape": [
+        3722974109001,
+        4131521869665093687729
+      ],
+      "dense_81_K4_materialized_bytes_lower_bound": 344762617774658203125000,
+      "dense_81_K4_product_section_shape": [
+        2562890625,
+        16815125390625
+      ],
+      "dense_81_row_entries_checked": 303750,
+      "dense_81_row_length": 50625,
+      "dense_81_row_negative_shift_detected": true,
+      "dense_81_rows_checked": 6,
+      "dense_81_rows_exact": true,
+      "direct_table_terms_used_for_validation": 119,
+      "k4_frame_exact": true,
+      "k4_negative_shift_detected": true,
+      "levels": {
+        "1": {
+          "limit": 16,
+          "masks": {
+            "(0, 0)": {
+              "cp_terms": 260,
+              "exact_vs_direct": true,
+              "keys": 8
+            },
+            "(0, 1)": {
+              "cp_terms": 3506,
+              "exact_vs_direct": true,
+              "keys": 16
+            },
+            "(1, 0)": {
+              "cp_terms": 3506,
+              "exact_vs_direct": true,
+              "keys": 16
+            },
+            "(1, 1)": {
+              "cp_terms": 1775,
+              "exact_vs_direct": true,
+              "keys": 10
+            }
+          },
+          "square_terms": 11515
+        },
+        "2": {
+          "limit": 8,
+          "masks": {
+            "(0, 0)": {
+              "cp_terms": 70,
+              "exact_vs_direct": true,
+              "keys": 6
+            },
+            "(0, 1)": {
+              "cp_terms": 144,
+              "exact_vs_direct": true,
+              "keys": 8
+            },
+            "(1, 0)": {
+              "cp_terms": 144,
+              "exact_vs_direct": true,
+              "keys": 8
+            },
+            "(1, 1)": {
+              "cp_terms": 358,
+              "exact_vs_direct": true,
+              "keys": 7
+            }
+          },
+          "square_terms": 837
+        },
+        "4": {
+          "limit": 4,
+          "masks": {
+            "(0, 0)": {
+              "cp_terms": 11,
+              "exact_vs_direct": true,
+              "keys": 3
+            },
+            "(0, 1)": {
+              "cp_terms": 50,
+              "exact_vs_direct": true,
+              "keys": 6
+            },
+            "(1, 0)": {
+              "cp_terms": 50,
+              "exact_vs_direct": true,
+              "keys": 6
+            },
+            "(1, 1)": {
+              "cp_terms": 4,
+              "exact_vs_direct": true,
+              "keys": 3
+            }
+          },
+          "square_terms": 65
+        }
+      },
+      "m": 2,
+      "name": "canonical_p19_r13",
+      "negative_omitted_direct_term_detected": true,
+      "p": 19,
+      "plane_box_points": 169,
+      "plane_box_points_enumerated": 0,
+      "r": 13,
+      "r2_traversed": false,
+      "square_terms_by_level": {
+        "1": 11515,
+        "2": 837,
+        "4": 65
+      },
+      "stored_K4_kronecker_factors": 4,
+      "t": 7,
+      "terminal_minimum_terms_D8": 9,
+      "wall_seconds": 0.8964444000157528
+    },
+    {
+      "K4_entries_per_factor": 455625,
+      "K_shapes": {
+        "1": [
+          9,
+          36
+        ],
+        "2": [
+          36,
+          225
+        ],
+        "4": [
+          225,
+          2025
+        ]
+      },
+      "U10_exact_all_masks": true,
+      "U10_mask0_cp_terms": 260,
+      "U10_mask0_keys": 8,
+      "cutoff": 16,
+      "dense_81_K4_ambient_81_shape": [
+        3722974109001,
+        4131521869665093687729
+      ],
+      "dense_81_K4_materialized_bytes_lower_bound": 344762617774658203125000,
+      "dense_81_K4_product_section_shape": [
+        2562890625,
+        16815125390625
+      ],
+      "dense_81_row_entries_checked": 303750,
+      "dense_81_row_length": 50625,
+      "dense_81_row_negative_shift_detected": true,
+      "dense_81_rows_checked": 6,
+      "dense_81_rows_exact": true,
+      "direct_table_terms_used_for_validation": 119,
+      "k4_frame_exact": true,
+      "k4_negative_shift_detected": true,
+      "levels": {
+        "1": {
+          "limit": 16,
+          "masks": {
+            "(0, 0)": {
+              "cp_terms": 260,
+              "exact_vs_direct": true,
+              "keys": 8
+            },
+            "(0, 1)": {
+              "cp_terms": 3506,
+              "exact_vs_direct": true,
+              "keys": 16
+            },
+            "(1, 0)": {
+              "cp_terms": 3506,
+              "exact_vs_direct": true,
+              "keys": 16
+            },
+            "(1, 1)": {
+              "cp_terms": 1775,
+              "exact_vs_direct": true,
+              "keys": 10
+            }
+          },
+          "square_terms": 11515
+        },
+        "2": {
+          "limit": 8,
+          "masks": {
+            "(0, 0)": {
+              "cp_terms": 70,
+              "exact_vs_direct": true,
+              "keys": 6
+            },
+            "(0, 1)": {
+              "cp_terms": 144,
+              "exact_vs_direct": true,
+              "keys": 8
+            },
+            "(1, 0)": {
+              "cp_terms": 144,
+              "exact_vs_direct": true,
+              "keys": 8
+            },
+            "(1, 1)": {
+              "cp_terms": 358,
+              "exact_vs_direct": true,
+              "keys": 7
+            }
+          },
+          "square_terms": 837
+        },
+        "4": {
+          "limit": 4,
+          "masks": {
+            "(0, 0)": {
+              "cp_terms": 11,
+              "exact_vs_direct": true,
+              "keys": 3
+            },
+            "(0, 1)": {
+              "cp_terms": 50,
+              "exact_vs_direct": true,
+              "keys": 6
+            },
+            "(1, 0)": {
+              "cp_terms": 50,
+              "exact_vs_direct": true,
+              "keys": 6
+            },
+            "(1, 1)": {
+              "cp_terms": 4,
+              "exact_vs_direct": true,
+              "keys": 3
+            }
+          },
+          "square_terms": 65
+        }
+      },
+      "m": 2,
+      "name": "larger_p37_r31",
+      "negative_omitted_direct_term_detected": true,
+      "p": 37,
+      "plane_box_points": 961,
+      "plane_box_points_enumerated": 0,
+      "r": 31,
+      "r2_traversed": false,
+      "square_terms_by_level": {
+        "1": 11515,
+        "2": 837,
+        "4": 65
+      },
+      "stored_K4_kronecker_factors": 4,
+      "t": 12,
+      "terminal_minimum_terms_D8": 9,
+      "wall_seconds": 0.7920948999817483
+    },
+    {
+      "K4_entries_per_factor": 455625,
+      "K_shapes": {
+        "1": [
+          9,
+          36
+        ],
+        "2": [
+          36,
+          225
+        ],
+        "4": [
+          225,
+          2025
+        ]
+      },
+      "U10_exact_all_masks": true,
+      "U10_mask0_cp_terms": 260,
+      "U10_mask0_keys": 8,
+      "cutoff": 16,
+      "dense_81_K4_ambient_81_shape": [
+        3722974109001,
+        4131521869665093687729
+      ],
+      "dense_81_K4_materialized_bytes_lower_bound": 344762617774658203125000,
+      "dense_81_K4_product_section_shape": [
+        2562890625,
+        16815125390625
+      ],
+      "dense_81_row_entries_checked": 303750,
+      "dense_81_row_length": 50625,
+      "dense_81_row_negative_shift_detected": true,
+      "dense_81_rows_checked": 6,
+      "dense_81_rows_exact": true,
+      "direct_table_terms_used_for_validation": 119,
+      "k4_frame_exact": true,
+      "k4_negative_shift_detected": true,
+      "levels": {
+        "1": {
+          "limit": 16,
+          "masks": {
+            "(0, 0)": {
+              "cp_terms": 260,
+              "exact_vs_direct": true,
+              "keys": 8
+            },
+            "(0, 1)": {
+              "cp_terms": 3506,
+              "exact_vs_direct": true,
+              "keys": 16
+            },
+            "(1, 0)": {
+              "cp_terms": 3506,
+              "exact_vs_direct": true,
+              "keys": 16
+            },
+            "(1, 1)": {
+              "cp_terms": 1775,
+              "exact_vs_direct": true,
+              "keys": 10
+            }
+          },
+          "square_terms": 11515
+        },
+        "2": {
+          "limit": 8,
+          "masks": {
+            "(0, 0)": {
+              "cp_terms": 70,
+              "exact_vs_direct": true,
+              "keys": 6
+            },
+            "(0, 1)": {
+              "cp_terms": 144,
+              "exact_vs_direct": true,
+              "keys": 8
+            },
+            "(1, 0)": {
+              "cp_terms": 144,
+              "exact_vs_direct": true,
+              "keys": 8
+            },
+            "(1, 1)": {
+              "cp_terms": 358,
+              "exact_vs_direct": true,
+              "keys": 7
+            }
+          },
+          "square_terms": 837
+        },
+        "4": {
+          "limit": 4,
+          "masks": {
+            "(0, 0)": {
+              "cp_terms": 11,
+              "exact_vs_direct": true,
+              "keys": 3
+            },
+            "(0, 1)": {
+              "cp_terms": 50,
+              "exact_vs_direct": true,
+              "keys": 6
+            },
+            "(1, 0)": {
+              "cp_terms": 50,
+              "exact_vs_direct": true,
+              "keys": 6
+            },
+            "(1, 1)": {
+              "cp_terms": 4,
+              "exact_vs_direct": true,
+              "keys": 3
+            }
+          },
+          "square_terms": 65
+        }
+      },
+      "m": 2,
+      "name": "larger_p67_r73",
+      "negative_omitted_direct_term_detected": true,
+      "p": 67,
+      "plane_box_points": 5329,
+      "plane_box_points_enumerated": 0,
+      "r": 73,
+      "r2_traversed": false,
+      "square_terms_by_level": {
+        "1": 11515,
+        "2": 837,
+        "4": 65
+      },
+      "stored_K4_kronecker_factors": 4,
+      "t": 3,
+      "terminal_minimum_terms_D8": 9,
+      "wall_seconds": 0.8389651999459602
+    },
+    {
+      "K4_entries_per_factor": 455625,
+      "K_shapes": {
+        "1": [
+          9,
+          36
+        ],
+        "2": [
+          36,
+          225
+        ],
+        "4": [
+          225,
+          2025
+        ]
+      },
+      "U10_exact_all_masks": true,
+      "U10_mask0_cp_terms": 260,
+      "U10_mask0_keys": 8,
+      "cutoff": 16,
+      "dense_81_K4_ambient_81_shape": [
+        3722974109001,
+        4131521869665093687729
+      ],
+      "dense_81_K4_materialized_bytes_lower_bound": 344762617774658203125000,
+      "dense_81_K4_product_section_shape": [
+        2562890625,
+        16815125390625
+      ],
+      "dense_81_row_entries_checked": 303750,
+      "dense_81_row_length": 50625,
+      "dense_81_row_negative_shift_detected": true,
+      "dense_81_rows_checked": 6,
+      "dense_81_rows_exact": true,
+      "direct_table_terms_used_for_validation": 119,
+      "k4_frame_exact": true,
+      "k4_negative_shift_detected": true,
+      "levels": {
+        "1": {
+          "limit": 16,
+          "masks": {
+            "(0, 0)": {
+              "cp_terms": 260,
+              "exact_vs_direct": true,
+              "keys": 8
+            },
+            "(0, 1)": {
+              "cp_terms": 3506,
+              "exact_vs_direct": true,
+              "keys": 16
+            },
+            "(1, 0)": {
+              "cp_terms": 3506,
+              "exact_vs_direct": true,
+              "keys": 16
+            },
+            "(1, 1)": {
+              "cp_terms": 1775,
+              "exact_vs_direct": true,
+              "keys": 10
+            }
+          },
+          "square_terms": 11515
+        },
+        "2": {
+          "limit": 8,
+          "masks": {
+            "(0, 0)": {
+              "cp_terms": 70,
+              "exact_vs_direct": true,
+              "keys": 6
+            },
+            "(0, 1)": {
+              "cp_terms": 144,
+              "exact_vs_direct": true,
+              "keys": 8
+            },
+            "(1, 0)": {
+              "cp_terms": 144,
+              "exact_vs_direct": true,
+              "keys": 8
+            },
+            "(1, 1)": {
+              "cp_terms": 358,
+              "exact_vs_direct": true,
+              "keys": 7
+            }
+          },
+          "square_terms": 837
+        },
+        "4": {
+          "limit": 4,
+          "masks": {
+            "(0, 0)": {
+              "cp_terms": 11,
+              "exact_vs_direct": true,
+              "keys": 3
+            },
+            "(0, 1)": {
+              "cp_terms": 50,
+              "exact_vs_direct": true,
+              "keys": 6
+            },
+            "(1, 0)": {
+              "cp_terms": 50,
+              "exact_vs_direct": true,
+              "keys": 6
+            },
+            "(1, 1)": {
+              "cp_terms": 4,
+              "exact_vs_direct": true,
+              "keys": 3
+            }
+          },
+          "square_terms": 65
+        }
+      },
+      "m": 2,
+      "name": "larger_p313_r349",
+      "negative_omitted_direct_term_detected": true,
+      "p": 313,
+      "plane_box_points": 121801,
+      "plane_box_points_enumerated": 0,
+      "r": 349,
+      "r2_traversed": false,
+      "square_terms_by_level": {
+        "1": 11515,
+        "2": 837,
+        "4": 65
+      },
+      "stored_K4_kronecker_factors": 4,
+      "t": 17,
+      "terminal_minimum_terms_D8": 9,
+      "wall_seconds": 1.137531999964267
+    }
+  ],
+  "status": "Verified finite dense K4/V4-V8 factor and exact terminal-to-U_{1,0} square-root recursion: a=3 m=2/H=40 regression and 81-coordinate product-frame m=2/H=16 recursion on p19/r13,p37/r31,p67/r73,p313/r349; no r^2 plane-box traversal in table generation; no Lp/100x/256-bit claim",
+  "wall_seconds": 17.4495965000242
+}
