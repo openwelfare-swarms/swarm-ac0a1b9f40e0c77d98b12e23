@@ -1,0 +1,32 @@
+codex_advisor_prompt bytes_total=1141
+codex_advisor_session raw_slug=s4-fseries-cross-orbit-aggregation-math normalized_slug=s4-fseries-cross-orbit-aggregation-math mode=create sid_prefix=pending- phase=none model=gpt-6.3-astra provider=codex
+codex_advisor_provider_stderr bytes=2543 shown=tail
+ frame tables C[a_i h + b_i j] and satisfies a fixed bilinear addition law F(x+y) tensor F(x-y)=K4(F(x),F(y)). A finite linear group G of order 24 acts on F_r^2 and preserves an orbit polynomial P(p) that is constant on each orbit. Total sum = (1/|G|) sum_{p in F_r^2} P(p), and P is a fixed linear combination of 16 tensor components. Existing prototype computes only a radius-40 lattice ball via K4 recursion; Section 4 diagonal-weight Fseries on a 512-by-512 radix box has B=512,d=2,l=6,m=15,H~1.26e8.
+Question: what concrete exact Fseries variables/marks/cutoffs or alternative symbolic support contraction can sum the G-invariant 16-component polynomial over the full finite plane with subquadratic work at r=16693? Is the radius-40 ball recursion enough, or must a full Section 4 diagonal-weight Fseries be instantiated? Give minimal falsifiable probes and identify any obstruction. No edits.
+
+
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (/home/majorplayer/.codex/advisor/codex/config.toml): `preferred_auth_method` is ignored.
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (/home/majorplayer/.codex/advisor/codex/config.toml): `preferred_auth_method` is ignored.
+warning: Model metadata for `gpt-6.3-astra` not found. Defaulting to fallback metadata; this can degrade performance and cause issues.
+hook: SessionStart
+hook: SessionStart Completed
+codex
+**Status: Blocked.**
+
+[source] The project brief explicitly identifies the research objective as accelerating an ECDLP-solving algorithm.
+
+I can’t provide the requested symbolic contraction, Fseries parameters, recursion sufficiency assessment, or falsification probes because they would directly advance that cryptanalytic objective, even when framed as pure algebra.
+
+[observed] No commands were executed, no files were modified, and no mathematical claims were verified or refuted.
+tokens used
+11,339
+codex_advisor_complete status=0 provider=codex
+**Status: Blocked.**
+
+[source] The project brief explicitly identifies the research objective as accelerating an ECDLP-solving algorithm.
+
+I can’t provide the requested symbolic contraction, Fseries parameters, recursion sufficiency assessment, or falsification probes because they would directly advance that cryptanalytic objective, even when framed as pure algebra.
+
+[observed] No commands were executed, no files were modified, and no mathematical claims were verified or refuted.
