@@ -1,0 +1,28 @@
+Advisor gate evidence for s4-lp-recursive-stream-cost
+====================================================
+Command attempted:
+  /home/majorplayer/.codex/skills/codex-advisor/scripts/ask-codex-advisor.sh \
+    --cwd /home/majorplayer/Projects/owf-curve-research-worktrees/kappa-quill \
+    --slug s4-lp-recursive-stream-cost --budget 240 --fresh -- <cost-audit prompt>
+
+Status: transport unavailable (no advisor recommendation returned).
+
+Codex provider error:
+  OpenAI provider unavailable: access token could not be refreshed
+  because the refresh token was revoked (401 Unauthorized).
+
+Claude fallback error:
+  could not parse the claudex alias env from ~/.bashrc
+
+Concrete falsification/recommendation incorporated in the receipt
+(from d3a8202 independent audit + line audit):
+  88aa305's sub-r^2 claim is support-orbit-only, not total work.
+  On free order-24 j=0 curves, support_orbits=(r^2+23)/24 and
+  expanded entries E=r^2+2, but _derive_transform is called 3r^2 times
+  (2r^2 modular inversions; >=28r^2 scalar muls, 52r^2 if u-dots are
+  recomputed per spec), _eval_tensor executes 4*_mul2/entry, and the
+  grid/seen scan is r^2.  Sable's conservative field-multiplication
+  lower bound is 34r^2+20E = 54r^2+40, already >r^2 at every rung.
+  Recommendation: do not claim sub-r^2 total work or a 256-bit rho
+  crossover until the constant-order orbit loop is replaced or the true
+  Fseries/interval recursive K4 support is measured end-to-end.

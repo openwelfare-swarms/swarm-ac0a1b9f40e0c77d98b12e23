@@ -1,0 +1,728 @@
+{
+  "advisor_gate": {
+    "claude_error": "could not parse the claudex alias env from ~/.bashrc",
+    "codex_error": "OpenAI access token refresh failed: refresh token revoked (401 Unauthorized)",
+    "concrete_falsification": "88aa305 is orbit-support-only: E=r^2+2, 3r^2 transform calls, 2r^2 inversions, 4*_mul2/entry, and an r^2 grid scan; d3a8202 field-multiplication lower bound 34r^2+20E > r^2.",
+    "evidence_path": "reports/s4_lp_recursive_stream_cost_advisor.txt",
+    "evidence_sha256": "64ec7d06db68820ab2e125720d23ade2d6882267ac22e8407895b663955c7111",
+    "status": "transport_unavailable"
+  },
+  "answer_in_one_line": "88aa305 is a constant-order-24 orbit compression, not sub-r^2 total work: E=r^2+2 and 3r^2 transform calls (2r^2 inversions) dominate; at 256-bit actual stream is 2^533.11, Sable lower bound 2^532.76, Wren counters-only 2^531.40, line-audited core 2^537.69, full worst 2^538.87, versus rho 2^150.50.",
+  "checks": {
+    "all_audited_lower_above_rho": true,
+    "all_core_above_rho": true,
+    "all_full_worst_above_rho": true,
+    "all_reported_counters_above_rho": true,
+    "all_stream_above_rho": true,
+    "formal_results_exact_6_of_6": true,
+    "negative_controls_all_detected": true,
+    "no_tier_below_rho_at_any_rung": true,
+    "p15_group_order24_free_action": true,
+    "sable_211d945_stream_formula_exact": true,
+    "sable_d3a8202_lower_bound_exact": true,
+    "wren_88aa305_finite_counters_exact": true
+  },
+  "environment": {
+    "numpy": "2.5.5",
+    "pin": {
+      "LEAN_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "platform": "Linux-7.3.6-arch1-2-x86_64-with-glibc2.44",
+    "python": "3.14.10",
+    "sympy": "1.14.0"
+  },
+  "formal_results": {
+    "exact": true,
+    "expected_sha256": "0eb51e23e50c25f1a9d8641404046b1a5d8fea81b66a65f31c64e49bb3d6eecc",
+    "lines": [
+      "p=19 r=13 dimension=3 levels through D=4 coefficient vectors=324 vanishing unmarked minima=0",
+      "p=31 r=37 dimension=2 levels through D=4 coefficient vectors=97 vanishing unmarked minima=0",
+      "p=37 r=31 dimension=3 levels through D=4 coefficient vectors=219 vanishing unmarked minima=1",
+      "p=19 modulus=3 residue classes=9 rank=3 sign pairs=841",
+      "p=31 modulus=4 residue classes=16 rank=6 sign pairs=2809",
+      "p=37 modulus=5 residue classes=25 rank=6 sign pairs=5929"
+    ],
+    "returncode": 0,
+    "status": "Verified",
+    "stdout_exact_bytes_equal": true,
+    "stdout_lines": 6,
+    "stdout_sha256": "0eb51e23e50c25f1a9d8641404046b1a5d8fea81b66a65f31c64e49bb3d6eecc",
+    "wall_seconds": 0.5529218000010587
+  },
+  "gate": "s4-lp-recursive-stream-cost",
+  "hashes": {
+    "check_formal": "39043baa746db8a3e0921603735b1e6fe252eb78a9cf14ccff4b992d1ebf1cd7",
+    "formal_results": "0eb51e23e50c25f1a9d8641404046b1a5d8fea81b66a65f31c64e49bb3d6eecc",
+    "formal_tex": "ef3a31eb9df20a422c3653692ce64539f1518e712873fd3b0e975bb050ab3728",
+    "md": "b599e9745c90f9dc3766c681383f3ab535f382591efa9623e716dda4a057103d",
+    "script": "03b976ba3c757a5de818300bf10e0043d193f8a6eb8c8b76195168252eb44d1a"
+  },
+  "negative_controls": {
+    "all_detected": true,
+    "negative_constant_orbit_not_subr": true,
+    "negative_drop_derive_transform_detected": true,
+    "negative_old_390r2_formula_detected": true,
+    "negative_support_orbits_not_entries": true,
+    "negative_three_vs_four_mul2_detected": true
+  },
+  "operation_model": {
+    "actual_stream_211d945": "7*complex_muls + 6r^2 + 60r Fp ops; 55r^2+60r at p15 and 69r^2+60r on the four small curves",
+    "bit_cost": "5eda5e5 schoolbook Fp model: mul=2L^2+L bits, add=2L bits, inversion charged conservative Fermat-style bound",
+    "full_worst": "adds build_p_table r EC adds, cf.frames r EC adds and worst-case (p-1)(r-1) w-search checks",
+    "rho": "r<4p, sqrt(r) steps, 32 Fp mults per group operation",
+    "support_line_audited": "adds _derive_transform 3r^2 calls (52r^2 mult, 12r^2 add, 2r^2 Fp inv), _apply_point r^2+23 calls, accumulation 6r^2 mult+12r^2 add, and r^2 grid scan; multiplier search worst-case r(r-1)",
+    "support_reported_88aa305": "candidate formula tensor 3E Fp2 muls + reconstruction 6r^2 scalar Fp muls; executed _eval_tensor has 4*_mul2/entry and d3a8202 lower bound is 34r^2+20E Fp muls"
+  },
+  "p15_group_face": {
+    "expanded_entries_formula": 278656251,
+    "free_action_on_nonzero": true,
+    "group_order": 24,
+    "multiplier_lambdas": [
+      1,
+      5153,
+      5154,
+      11539,
+      11540,
+      16692
+    ],
+    "nonidentity_M_minus_I_singular_count": 0,
+    "ok": true,
+    "p": 16477,
+    "r": 16693,
+    "r2": 278656249,
+    "support_orbits_formula": 11610678
+  },
+  "reproduction": {
+    "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python scripts/s4_lp_recursive_stream_cost.py --write-json reports/s4-lp-recursive-stream-cost.json --write-md reports/s4_lp_recursive_stream_cost.md",
+    "seed": null
+  },
+  "resource": {
+    "peak_rss_kib": 427804,
+    "wall_seconds": 0.7721095000160858
+  },
+  "rows": [
+    {
+      "actual_stream": {
+        "bit_ops_conservative": "7127099302875",
+        "bits_log2": 42.69645216442782,
+        "chosen_coef_r2": 55,
+        "conservative_69r2_plus_60r_bits_log2": 43.02359777912695,
+        "formula": "7*complex_muls + 6r^2 + 60r (211d945)",
+        "fp_ops": "15327095275",
+        "fp_ops_log2": 33.835365258432425,
+        "p15_55r2_plus_60r_bits_log2": 42.69645216442782
+      },
+      "common_setup_worst": {
+        "bits": "19487728639200",
+        "bits_log2": 44.14763118293497,
+        "formula": "build_p_table r affine EC adds + cf.frames r affine adds + worst-case (p-1)(r-1) w-search checks each charged 8L+32 Fp mult +4 add; plus O(1) LLL integer bits",
+        "frame_w_search_checks_worst": "275017392"
+      },
+      "crossover": {
+        "audited_lower_above_rho": true,
+        "audited_lower_shortfall_log2": 20.80471578618472,
+        "core_above_rho": true,
+        "core_shortfall_log2": 22.735642073944728,
+        "full_shortfall_log2": 23.52677320138196,
+        "full_worst_above_rho": true,
+        "reported_counters_above_rho": true,
+        "reported_shortfall_log2": 19.5199446905084,
+        "stream_above_rho": true,
+        "stream_shortfall_log2": 20.831282272612857
+      },
+      "field_add_bits": 30,
+      "field_mul_bits": 465,
+      "fp_inv_bits_bound": 16695,
+      "full_route_worst": {
+        "bits": "46167507937140",
+        "bits_log2": 45.39194309319692,
+        "formula": "support_line_audited_core + common_setup_worst"
+      },
+      "label": "p16477_15bit",
+      "p": "16477",
+      "p_bits": 15,
+      "p_mod_3": 1,
+      "r": "16693",
+      "r2": "278656249",
+      "r2_log2": 28.053911266005755,
+      "r_bits": 15,
+      "r_mod_3": 1,
+      "rho_reference": {
+        "bits_log2": 21.86516989181496,
+        "group_op_field_mul_assumption": 32,
+        "steps_log2_upper": 8.004082985819567
+      },
+      "support_audited_lower_bound": {
+        "bit_model_equivalent": "6997058430990",
+        "bits_log2": 42.66988567799968,
+        "field_mul_lower": "15047437486",
+        "field_mul_lower_log2": 33.80879877200428,
+        "formula": "34r^2+20E Fp multiplications = 28r^2 derive + 6r^2 scaling + 20E tensor (4 _mul2/entry); from d3a8202",
+        "fp_inv_excluded_from_mul_lower": "557312498",
+        "tensor_mul2_calls": "1114625004"
+      },
+      "support_line_audited_core": {
+        "bits": "26679779297940",
+        "bits_log2": 44.60081196575969,
+        "component_bits_log2": {
+          "accumulation": 39.6750473792804,
+          "constant_stage": 32.204781379178506,
+          "derive_transform": 43.87593431056492,
+          "grid_hash_scan": 35.96080186161428,
+          "group_apply": 38.960801980692835,
+          "lambda_info_frame_arrays": 32.10000931125751,
+          "multiplier_search_worst": 42.53877891715896,
+          "tensor_entries": 41.27368482725329,
+          "verify_transforms": 28.559040586205224
+        },
+        "core_obs7r_bits_log2": 44.20626342311874,
+        "dominant_component": "derive_transform",
+        "field_add": "11159957444",
+        "field_mul": "26487664182",
+        "field_mul_add_log2": 35.13183967494593,
+        "formula": "includes multiplier worst-case r(r-1), verify sample, r^2+23 group applications, 52r^2 mult +12r^2 add +2r^2 inv for _derive_transform, 20E mult +8E add for 4*_mul2 tensor calls, 6r^2 mult +12r^2 add accumulation, and 16Lr^2 hash/scan bits",
+        "fp_inv": "836258714",
+        "observed_multiplier_inner_checks_formula": "7r (empirical only)"
+      },
+      "support_reported_counters_only": {
+        "bits": "2871844120035",
+        "bits_log2": 41.38511458232336,
+        "field_add": "5016213126",
+        "field_mul": "5852382207",
+        "field_mul_add_log2": 33.33944644608677,
+        "formula": "candidate formula: 3E Fp2 muls (5 Fp mul + 2 Fp add each), but executed _eval_tensor makes 4 _mul2 calls/entry; recon: 6r^2 Fp mul + 12r^2 add; factor table: O(r)"
+      },
+      "symmetry_model": {
+        "assumption": "generic j=0, p=r=1 mod 3, free order-24 plane action; verified at p15/p67/p313, assumed for 64/128/256 fixtures",
+        "expanded_below_r2": false,
+        "expanded_entries_E": "278656251",
+        "expanded_entries_log2": 28.053911276360413,
+        "expanded_minus_r2": 2,
+        "group_order": 24,
+        "support_orbits_A": "11610678",
+        "support_orbits_log2": 23.468948884363158,
+        "three_orbits": "34832034",
+        "three_orbits_below_r2": true
+      }
+    },
+    {
+      "actual_stream": {
+        "bit_ops_conservative": "48461653633952434087369760151654925074621504",
+        "bits_log2": 145.1197517141823,
+        "chosen_coef_r2": 69,
+        "conservative_69r2_plus_60r_bits_log2": 145.1197517141823,
+        "formula": "7*complex_muls + 6r^2 + 60r (211d945)",
+        "fp_ops": "5869870837445789012520562033872931816209",
+        "fp_ops_log2": 132.10852445875906,
+        "p15_55r2_plus_60r_bits_log2": 144.7925869709288
+      },
+      "common_setup_worst": {
+        "bits": "382118042543428522411017827191170119149864704",
+        "bits_log2": 148.09885455436563,
+        "formula": "build_p_table r affine EC adds + cf.frames r affine adds + worst-case (p-1)(r-1) w-search checks each charged 8L+32 Fp mult +4 add; plus O(1) LLL integer bits",
+        "frame_w_search_checks_worst": "85070591797860917793259804721121070320"
+      },
+      "crossover": {
+        "audited_lower_above_rho": true,
+        "audited_lower_shortfall_log2": 94.25488750406615,
+        "core_above_rho": true,
+        "core_shortfall_log2": 97.4524365151648,
+        "full_shortfall_log2": 98.52161487018776,
+        "full_worst_above_rho": true,
+        "reported_counters_above_rho": true,
+        "reported_shortfall_log2": 92.91136318037198,
+        "stream_above_rho": true,
+        "stream_shortfall_log2": 94.60852445868085
+      },
+      "field_add_bits": 128,
+      "field_mul_bits": 8256,
+      "fp_inv_bits_bound": 1099840,
+      "full_route_worst": {
+        "bits": "730055402068354289653326702403807157289687040",
+        "bits_log2": 149.03284212568923,
+        "formula": "support_line_audited_core + common_setup_worst"
+      },
+      "label": "64bit_prevprime",
+      "p": "9223372037854778803",
+      "p_bits": 64,
+      "p_mod_3": 1,
+      "r": "9223372043186831161",
+      "r2": "85070591847040420463292169728720607921",
+      "r2_log2": 126.00000000198088,
+      "r_bits": 64,
+      "r_mod_3": 1,
+      "rho_reference": {
+        "bits_log2": 50.51122725550147,
+        "group_op_field_mul_assumption": 32,
+        "steps_log2_upper": 32.50000000007821
+      },
+      "support_audited_lower_bound": {
+        "bit_model_equivalent": "37926511539614948412626768277137136306102144",
+        "bits_log2": 144.7661147595676,
+        "field_mul_lower": "4593811959740182705017777165350912827774",
+        "field_mul_lower_log2": 131.75488750414436,
+        "formula": "34r^2+20E Fp multiplications = 28r^2 derive + 6r^2 scaling + 20E tensor (4 _mul2/entry); from d3a8202",
+        "fp_inv_excluded_from_mul_lower": "170141183694080840926584339457441215842",
+        "tensor_mul2_calls": "340282367388161681853168678914882431692"
+      },
+      "support_line_audited_core": {
+        "bits": "347937359524925767242308875212637038139822336",
+        "bits_log2": 147.96366377066627,
+        "component_bits_log2": {
+          "accumulation": 141.64024493820324,
+          "constant_stage": 36.28691966574899,
+          "derive_transform": 147.32692097786747,
+          "grid_hash_scan": 136.00000000198088,
+          "group_apply": 141.02236781500935,
+          "lambda_info_frame_arrays": 86.78938081000103,
+          "multiplier_search_worst": 146.20411258976887,
+          "tensor_entries": 143.34207466998004,
+          "verify_transforms": 33.470402690975284
+        },
+        "core_obs7r_bits_log2": 147.4586629348487,
+        "dominant_component": "derive_transform",
+        "field_add": "3402823673881616820450148174131695433668",
+        "field_mul": "8081706225468839946613747040407154752998",
+        "field_mul_add_log2": 133.0768155990317,
+        "formula": "includes multiplier worst-case r(r-1), verify sample, r^2+23 group applications, 52r^2 mult +12r^2 add +2r^2 inv for _derive_transform, 20E mult +8E add for 4*_mul2 tensor calls, 6r^2 mult +12r^2 add accumulation, and 16Lr^2 hash/scan bits",
+        "fp_inv": "255211775541121261546673833920337959686",
+        "observed_multiplier_inner_checks_formula": "7r (empirical only)"
+      },
+      "support_reported_counters_only": {
+        "bits": "14945201575688061069760836322046123555484864",
+        "bits_log2": 143.42259043587345,
+        "field_add": "1531270653246727568560619984153454890454",
+        "field_mul": "1786482428787848830061176957857858688167",
+        "field_mul_add_log2": 131.28540222084314,
+        "formula": "candidate formula: 3E Fp2 muls (5 Fp mul + 2 Fp add each), but executed _eval_tensor makes 4 _mul2 calls/entry; recon: 6r^2 Fp mul + 12r^2 add; factor table: O(r)"
+      },
+      "symmetry_model": {
+        "assumption": "generic j=0, p=r=1 mod 3, free order-24 plane action; verified at p15/p67/p313, assumed for 64/128/256 fixtures",
+        "expanded_below_r2": false,
+        "expanded_entries_E": "85070591847040420463292169728720607923",
+        "expanded_entries_log2": 126.00000000198088,
+        "expanded_minus_r2": 2,
+        "group_order": 24,
+        "support_orbits_A": "3544607993626684185970507072030025331",
+        "support_orbits_log2": 121.41503750125973,
+        "three_orbits": "10633823980880052557911521216090075993",
+        "three_orbits_below_r2": true
+      }
+    },
+    {
+      "actual_stream": {
+        "bit_ops_conservative": "65706915790250498992816428319722098323372597247149251941289155824982987912615246976",
+        "bits_log2": 275.114149005972,
+        "chosen_coef_r2": 69,
+        "conservative_69r2_plus_60r_bits_log2": 275.114149005972,
+        "formula": "7*complex_muls + 6r^2 + 60r (211d945)",
+        "fp_ops": "1997413539343704371133767884232797249616141696472192726814480661022099583919481",
+        "fp_ops_log2": 260.1085244567782,
+        "p15_55r2_plus_60r_bits_log2": 274.78698426271853
+      },
+      "common_setup_worst": {
+        "bits": "1005631136608243694034055147365173213297791500885084596583545958706046729108931920384",
+        "bits_log2": 279.05006119519356,
+        "formula": "build_p_table r affine EC adds + cf.frames r affine adds + worst-case (p-1)(r-1) w-search checks each charged 8L+32 Fp mult +4 add; plus O(1) LLL integer bits",
+        "frame_w_search_checks_worst": "28948022309329048856451937504754663700379113020588623421402447005027975772316"
+      },
+      "crossover": {
+        "audited_lower_above_rho": true,
+        "audited_lower_shortfall_log2": 190.25488750216346,
+        "core_above_rho": true,
+        "core_shortfall_log2": 194.2792275225658,
+        "full_shortfall_log2": 195.41791766228164,
+        "full_worst_above_rho": true,
+        "reported_counters_above_rho": true,
+        "reported_shortfall_log2": 188.90190878247745,
+        "stream_above_rho": true,
+        "stream_shortfall_log2": 190.60852445677813
+      },
+      "field_add_bits": 256,
+      "field_mul_bits": 32896,
+      "fp_inv_bits_bound": 8589440,
+      "full_route_worst": {
+        "bits": "1842394795619641042793529728187908372400414494566654588718131737051555838955551574272",
+        "bits_log2": 279.92354221147554,
+        "formula": "support_line_audited_core + common_setup_worst"
+      },
+      "label": "128bit_prevprime",
+      "p": "170141183460469231731687303716884124779",
+      "p_bits": 128,
+      "p_mod_3": 1,
+      "r": "170141183460469231734973934507085022423",
+      "r2": "28948022309329048857011128756997061588491785876298037288556264129734412790929",
+      "r2_log2": 254.0,
+      "r_bits": 128,
+      "r_mod_3": 1,
+      "rho_reference": {
+        "bits_log2": 84.50562454919388,
+        "group_op_field_mul_assumption": 32,
+        "steps_log2_upper": 64.5
+      },
+      "support_audited_lower_bound": {
+        "bit_model_equivalent": "51422803661935173124812856945869468252811392562081812670794730699834135131202936576",
+        "bits_log2": 274.76051205135735,
+        "field_mul_lower": "1563193204703768638278600952877841325778556437320094013582038263005658290710206",
+        "field_mul_lower_log2": 259.75488750216346,
+        "formula": "34r^2+20E Fp multiplications = 28r^2 derive + 6r^2 scaling + 20E tensor (4 _mul2/entry); from d3a8202",
+        "fp_inv_excluded_from_mul_lower": "57896044618658097714022257513994123176983571752596074577112528259468825581858",
+        "tensor_mul2_calls": "115792089237316195428044515027988246353967143505192149154225056518937651163724"
+      },
+      "support_line_audited_core": {
+        "bits": "836763659011397348759474580822735159102622993681569992134585778345509109846619653888",
+        "bits_log2": 278.7848520717597,
+        "component_bits_log2": {
+          "accumulation": 271.61286849729106,
+          "constant_stage": 38.27030495189809,
+          "derive_transform": 278.1713136469894,
+          "grid_hash_scan": 265.0,
+          "group_apply": 271.01122725542325,
+          "lambda_info_frame_arrays": 153.68952030527566,
+          "multiplier_search_worst": 277.1044759030478,
+          "tensor_entries": 273.33203654836166,
+          "verify_transforms": 36.095288197373286
+        },
+        "core_obs7r_bits_log2": 278.2453298675309,
+        "dominant_component": "derive_transform",
+        "field_add": "1157920892373161954280445150279882463575060801211699091743125143566850206536484",
+        "field_mul": "2750062119386259641416057231914720850954699471984165865762107741855767202074642",
+        "field_mul_add_log2": 261.0768155970508,
+        "formula": "includes multiplier worst-case r(r-1), verify sample, r^2+23 group applications, 52r^2 mult +12r^2 add +2r^2 inv for _derive_transform, 20E mult +8E add for 4*_mul2 tensor calls, 6r^2 mult +12r^2 add accumulation, and 16Lr^2 hash/scan bits",
+        "fp_inv": "86844066927987146571033386270991184768367757747722088805163349275823683760164",
+        "observed_multiplier_inner_checks_formula": "7r (empirical only)"
+      },
+      "support_reported_counters_only": {
+        "bits": "20131149466442844472338107204705924558317847766030028856814264397793658291412338048",
+        "bits_log2": 273.40753333167135,
+        "field_add": "521064401567922879426200317625947108596935534176415932755652128763389470774886",
+        "field_mul": "607908468495910025997233703896938293364452586006835675402140608366677729416767",
+        "field_mul_add_log2": 259.28540221886226,
+        "formula": "candidate formula: 3E Fp2 muls (5 Fp mul + 2 Fp add each), but executed _eval_tensor makes 4 _mul2 calls/entry; recon: 6r^2 Fp mul + 12r^2 add; factor table: O(r)"
+      },
+      "symmetry_model": {
+        "assumption": "generic j=0, p=r=1 mod 3, free order-24 plane action; verified at p15/p67/p313, assumed for 64/128/256 fixtures",
+        "expanded_below_r2": false,
+        "expanded_entries_E": "28948022309329048857011128756997061588491785876298037288556264129734412790931",
+        "expanded_entries_log2": 254.0,
+        "expanded_minus_r2": 2,
+        "group_order": 24,
+        "support_orbits_A": "1206167596222043702375463698208210899520491078179084887023177672072267199623",
+        "support_orbits_log2": 249.41503749927884,
+        "three_orbits": "3618502788666131107126391094624632698561473234537254661069533016216801598869",
+        "three_orbits_below_r2": true
+      }
+    },
+    {
+      "actual_stream": {
+        "bit_ops_conservative": "30374155346955399010151792823135509464336001305995602483146976205379084992548105815035911268967820607881702313085761789254680252046466457658954296999080371659008",
+        "bits_log2": 533.1113394723852,
+        "chosen_coef_r2": 69,
+        "conservative_69r2_plus_60r_bits_log2": 533.1113394723852,
+        "formula": "7*complex_muls + 6r^2 + 60r (211d945)",
+        "fp_ops": "231284686791509799967651931219050845701876228268119536451837964526826609653296371033107267825351947854849706940528766060967046266192026511170156379439878561",
+        "fp_ops_log2": 516.1085244567781,
+        "p15_55r2_plus_60r_bits_log2": 532.7841747291317
+      },
+      "common_setup_worst": {
+        "bits": "915633576705880854394000910482275308718270174587006720084615406421494846556615877097849007242804914014275057881794540116215753881963594332751786890324236827112448",
+        "bits_log2": 538.025193645022,
+        "formula": "build_p_table r affine EC adds + cf.frames r affine adds + worst-case (p-1)(r-1) w-search checks each charged 8L+32 Fp mult +4 add; plus O(1) LLL integer bits",
+        "frame_w_search_checks_worst": "3351951982485649274893506249551461531890545570096654508822966662543732094864484556106503149094691951835661583163939810245044606986826086719058038101225016"
+      },
+      "crossover": {
+        "audited_lower_above_rho": true,
+        "audited_lower_shortfall_log2": 382.2548875021635,
+        "core_above_rho": true,
+        "core_shortfall_log2": 387.1850561263996,
+        "full_shortfall_log2": 388.3635538486238,
+        "full_worst_above_rho": true,
+        "reported_counters_above_rho": true,
+        "reported_shortfall_log2": 380.8971304215409,
+        "stream_above_rho": true,
+        "stream_shortfall_log2": 382.6085244567782
+      },
+      "field_add_bits": 512,
+      "field_mul_bits": 131328,
+      "fp_inv_bits_bound": 67903744,
+      "full_route_worst": {
+        "bits": "1640365711480604615876498887118095923809096270330011888715044732906413253337934932956715445962206439985811142467189803626240477459256301333871113826947542498760192",
+        "bits_log2": 538.8663688642308,
+        "formula": "support_line_audited_core + common_setup_worst"
+      },
+      "label": "256bit_prevprime",
+      "p": "57896044618658097711785492504343953926634992332820282019728792003957564853149",
+      "p_bits": 256,
+      "p_mod_3": 1,
+      "r": "57896044618658097711785492504343953926992600785779845183637856807493277848643",
+      "r2": "3351951982485649274893506249551461531911249685045210673215042964156907386279607206817828236804191894569557192801349949346665209789579829561763866416941449",
+      "r2_log2": 510.0,
+      "r_bits": 256,
+      "r_mod_3": 1,
+      "rho_reference": {
+        "bits_log2": 150.50281501560704,
+        "group_op_field_mul_assumption": 32,
+        "steps_log2_upper": 128.5
+      },
+      "support_audited_lower_bound": {
+        "bit_model_equivalent": "23771078097617268790553576992019094363393392326431341073767198769427109994167725783876474320883129309021663578875647051981137828247280752261115552635420682423808",
+        "bits_log2": 532.7577025177706,
+        "field_mul_lower": "181005407054225060844249337475778922723207482992441376353612320064472998859098789168162724787426362306756088411272897264719921328637310796335248786514838286",
+        "field_mul_lower_log2": 515.7548875021635,
+        "formula": "34r^2+20E Fp multiplications = 28r^2 derive + 6r^2 scaling + 20E tensor (4 _mul2/entry); from d3a8202",
+        "fp_inv_excluded_from_mul_lower": "6703903964971298549787012499102923063822499370090421346430085928313814772559214413635656473608383789139114385602699898693330419579159659123527732833882898",
+        "tensor_mul2_calls": "13407807929942597099574024998205846127644998740180842692860171856627629545118428827271312947216767578278228771205399797386660839158319318247055465667765804"
+      },
+      "support_line_audited_core": {
+        "bits": "724732134774723761482497976635820615090826095743005168630429326484918406781319055858866438719401525971536084585395263510024723577292707001119326936623305671647744",
+        "bits_log2": 537.6878711420067,
+        "component_bits_log2": {
+          "accumulation": 529.5989829710361,
+          "constant_stage": 40.261925286282114,
+          "derive_transform": 537.0878305539925,
+          "grid_hash_scan": 522.0,
+          "group_apply": 529.0056245491938,
+          "lambda_info_frame_arrays": 284.63785951844704,
+          "multiplier_search_worst": 536.052875796317,
+          "tensor_entries": 531.3269911749009,
+          "verify_transforms": 38.86626603333988
+        },
+        "core_obs7r_bits_log2": 537.127289078165,
+        "dominant_component": "derive_transform",
+        "field_add": "134078079299425970995740249982058461276449987401808426928601718566276295451196330649993810356491727165223191254470812434830050599381389856686513258480411044",
+        "field_mul": "318435438336136681114883093707388845531568720079295013955429081594906201696579011332276144079952953492994158311135657101354784846351869683987280413973368082",
+        "field_mul_add_log2": 517.0768155970509,
+        "formula": "includes multiplier worst-case r(r-1), verify sample, r^2+23 group applications, 52r^2 mult +12r^2 add +2r^2 inv for _derive_transform, 20E mult +8E add for 4*_mul2 tensor calls, 6r^2 mult +12r^2 add accumulation, and 16Lr^2 hash/scan bits",
+        "fp_inv": "10055855947456947824680518748654384595733749055135632019645128892470722158839805853212001898073676037081245425620808722253353886736861332251018984974257464",
+        "observed_multiplier_inner_checks_formula": "7r (empirical only)"
+      },
+      "support_reported_counters_only": {
+        "bits": "9275199738543970051154920717158847410797746648487342634696038246290435056204120653223952508148157851796877857188020172155968960570621085770176813474141596529408",
+        "bits_log2": 531.399945437148,
+        "field_add": "60335135684741686948083112491926307574402494330813792117870773354824332953034319227791756056820536954072133725318546910658832492496844240675129434173313526",
+        "field_mul": "70390991632198634772763631240580692170136243385949424137515902247295055111873835600780664664405654063690857431169720669908257480007787383642110952758321607",
+        "field_mul_add_log2": 515.2854022188623,
+        "formula": "candidate formula: 3E Fp2 muls (5 Fp mul + 2 Fp add each), but executed _eval_tensor makes 4 _mul2 calls/entry; recon: 6r^2 Fp mul + 12r^2 add; factor table: O(r)"
+      },
+      "symmetry_model": {
+        "assumption": "generic j=0, p=r=1 mod 3, free order-24 plane action; verified at p15/p67/p313, assumed for 64/128/256 fixtures",
+        "expanded_below_r2": false,
+        "expanded_entries_E": "3351951982485649274893506249551461531911249685045210673215042964156907386279607206817828236804191894569557192801349949346665209789579829561763866416941451",
+        "expanded_entries_log2": 510.0,
+        "expanded_minus_r2": 2,
+        "group_order": 24,
+        "support_orbits_A": "139664665936902053120562760397977563829635403543550444717293456839871141094983633617409509866841328940398216366722914556111050407899159565073494434039228",
+        "support_orbits_log2": 505.41503749927887,
+        "three_orbits": "418993997810706159361688281193932691488906210630651334151880370519613423284950900852228529600523986821194649100168743668333151223697478695220483302117684",
+        "three_orbits_below_r2": true
+      }
+    }
+  ],
+  "sable_audit": {
+    "all_ok": true,
+    "formula": "34r^2+20E = 28r^2 (derive) + 6r^2 (scaling) + 20E (4 _mul2/entry * 5 Fp muls)",
+    "rows": [
+      {
+        "derive_invs": 338,
+        "derive_muls": 4732,
+        "entries": 155,
+        "formula_match": true,
+        "lower_fp_muls": 8846,
+        "lower_over_r2": 52.34319526627219,
+        "name": "canonical_p19_r13",
+        "r": 13,
+        "r2": 169,
+        "tensor_mul2_calls": 620
+      },
+      {
+        "derive_invs": 1922,
+        "derive_muls": 26908,
+        "entries": 1673,
+        "formula_match": true,
+        "lower_fp_muls": 66134,
+        "lower_over_r2": 68.81789802289282,
+        "name": "larger_p37_r31",
+        "r": 31,
+        "r2": 961,
+        "tensor_mul2_calls": 6692
+      },
+      {
+        "derive_invs": 10658,
+        "derive_muls": 149212,
+        "entries": 5331,
+        "formula_match": true,
+        "lower_fp_muls": 287806,
+        "lower_over_r2": 54.0075060987052,
+        "name": "larger_p67_r73",
+        "r": 73,
+        "r2": 5329,
+        "tensor_mul2_calls": 21324
+      },
+      {
+        "derive_invs": 243602,
+        "derive_muls": 3410428,
+        "entries": 121803,
+        "formula_match": true,
+        "lower_fp_muls": 6577294,
+        "lower_over_r2": 54.0003284045287,
+        "name": "larger_p313_r349",
+        "r": 349,
+        "r2": 121801,
+        "tensor_mul2_calls": 487212
+      }
+    ]
+  },
+  "sable_stream": {
+    "all_ok": true,
+    "rows": [
+      {
+        "actual_fp_ops": 12441,
+        "coef": 69,
+        "formula": "69r^2+60r",
+        "formula_equals_actual": true,
+        "name": "canonical_p19_r13",
+        "r": 13,
+        "r2": 169
+      },
+      {
+        "actual_fp_ops": 68169,
+        "coef": 69,
+        "formula": "69r^2+60r",
+        "formula_equals_actual": true,
+        "name": "larger_p37_r31",
+        "r": 31,
+        "r2": 961
+      },
+      {
+        "actual_fp_ops": 372081,
+        "coef": 69,
+        "formula": "69r^2+60r",
+        "formula_equals_actual": true,
+        "name": "larger_p67_r73",
+        "r": 73,
+        "r2": 5329
+      },
+      {
+        "actual_fp_ops": 8425209,
+        "coef": 69,
+        "formula": "69r^2+60r",
+        "formula_equals_actual": true,
+        "name": "larger_p313_r349",
+        "r": 349,
+        "r2": 121801
+      },
+      {
+        "actual_fp_ops": 15327095275,
+        "coef": 55,
+        "formula": "55r^2+60r",
+        "formula_equals_actual": true,
+        "name": "p16477_r16693",
+        "r": 16693,
+        "r2": 278656249
+      }
+    ]
+  },
+  "status": "Supported explicit cost model, finite counter reconciliation: 88aa305 reduces support orbits to (r^2+23)/24 but its actual expanded entries, transform calls and grid scan remain Theta(r^2); actual stream and support contraction both stay above rho at 15/64/128/256 bits.",
+  "wren_finite": {
+    "all_ok": true,
+    "rows": [
+      {
+        "counter_formulas_ok": true,
+        "expanded_below_r2": true,
+        "expanded_entries": 155,
+        "expanded_minus_r2": -14,
+        "factor_eval_table_entries": 156,
+        "group_order": 72,
+        "name": "canonical_p19_r13",
+        "orbit_partition_ok": true,
+        "orbit_size_distribution": {
+          "1": 1,
+          "24": 4,
+          "72": 1
+        },
+        "origin_required": 3,
+        "p": 19,
+        "r": 13,
+        "r2": 169,
+        "reconstruction_scalar_fp_muls": 1014,
+        "support_below_r2": true,
+        "support_orbits": 6,
+        "tensor_entry_fp2_muls": 465,
+        "three_orbits_below_r2": true
+      },
+      {
+        "counter_formulas_ok": true,
+        "expanded_below_r2": false,
+        "expanded_entries": 1673,
+        "expanded_minus_r2": 712,
+        "factor_eval_table_entries": 372,
+        "group_order": 24,
+        "name": "larger_p37_r31",
+        "orbit_partition_ok": true,
+        "orbit_size_distribution": {
+          "1": 1,
+          "24": 35,
+          "8": 15
+        },
+        "origin_required": 3,
+        "p": 37,
+        "r": 31,
+        "r2": 961,
+        "reconstruction_scalar_fp_muls": 5766,
+        "support_below_r2": true,
+        "support_orbits": 51,
+        "tensor_entry_fp2_muls": 5019,
+        "three_orbits_below_r2": true
+      },
+      {
+        "counter_formulas_ok": true,
+        "expanded_below_r2": false,
+        "expanded_entries": 5331,
+        "expanded_minus_r2": 2,
+        "factor_eval_table_entries": 876,
+        "group_order": 24,
+        "name": "larger_p67_r73",
+        "orbit_partition_ok": true,
+        "orbit_size_distribution": {
+          "1": 1,
+          "24": 222
+        },
+        "origin_required": 3,
+        "p": 67,
+        "r": 73,
+        "r2": 5329,
+        "reconstruction_scalar_fp_muls": 31974,
+        "support_below_r2": true,
+        "support_orbits": 223,
+        "tensor_entry_fp2_muls": 15993,
+        "three_orbits_below_r2": true
+      },
+      {
+        "counter_formulas_ok": true,
+        "expanded_below_r2": false,
+        "expanded_entries": 121803,
+        "expanded_minus_r2": 2,
+        "factor_eval_table_entries": 4188,
+        "group_order": 24,
+        "name": "larger_p313_r349",
+        "orbit_partition_ok": true,
+        "orbit_size_distribution": {
+          "1": 1,
+          "24": 5075
+        },
+        "origin_required": 3,
+        "p": 313,
+        "r": 349,
+        "r2": 121801,
+        "reconstruction_scalar_fp_muls": 730806,
+        "support_below_r2": true,
+        "support_orbits": 5076,
+        "tensor_entry_fp2_muls": 365409,
+        "three_orbits_below_r2": true
+      }
+    ]
+  }
+}
