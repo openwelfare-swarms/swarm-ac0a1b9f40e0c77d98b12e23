@@ -1,0 +1,156 @@
+codex_advisor_prompt bytes_total=2986
+codex_advisor_session raw_slug=s4-cross-orbit-final-biquadratic normalized_slug=s4-cross-orbit-final-biquadratic mode=create sid_prefix=pending- phase=none model=gpt-6.3-astra provider=codex
+codex_advisor_provider_stderr bytes=17097 shown=tail
+idual occupies the complementary square. Construction cost is a separate issue.
+
+An explicit **conditional** separation illustrates what the kernel would need to supply. Suppose \(u_0=h,u_1=j\), and the other paired readouts satisfy
+\[
+c_eV_{e_2}(u_2)V_{e_3}(u_3)
+=\sum_{a,b=1}^6 H^e_{ab}X_a(h)Y_b(j)
+\]
+for known quadratic features and fixed weighted coefficients. Then
+\[
+A_{s,a}=V_sX_a,\qquad
+D_{s,a}=\sum_{e:e_0=s,b}H^e_{ab}V_{e_1}Y_b.
+\]
+Thus \(P=\sum_{s,a}A_{s,a}D_{s,a}\), with
+\[
+R\le30,\quad B=0,\quad C\le648r
+\]
+multiplications from supplied frame and state tables. The stated kernel does not guarantee this derivative-readout closure.
+
+## 3. Lazy Fseries evaluation
+
+No defining recurrence, initial series, truncation convention or output functional was supplied. Therefore its minimal state and exact multiplication count are undetermined.
+
+There is a sharp conditional obstruction: for arbitrary truncated inputs \(A,B\), the functional
+\[
+\sum_{i+j\le H}A_iB_j
+\]
+has bilinear rank exactly \(H+1\): its coefficient matrix becomes unit triangular after reversing columns. Prefix sums attain that count. A single scalar output therefore does not itself justify discarding levels. Additional recurrence structure is necessary for that particular compression.
+
+## 4. Falsifiable probe
+
+| \(r\) | Supplied rank | Minimum rectangular \(B\) for \(R=30\) | Verified digit coverage |
+|---:|---:|---:|---:|
+| 13 | Unspecified | 0 | 169 |
+| 31 | 31 | 1 | 961 |
+| 73 | 73 | 1,849 | 5,329 |
+| 349 | 347 | 100,489 | 121,801 |
+
+I exhaustively verified the digit bijection and omitted-index identities at all four sizes, independently of table values. The actual tables were unavailable for numerical contraction verification.
+
+**Conclusion:** the measured ranks already falsify the proposed rank-30 closure without residuals. They do not obstruct the four-index circuit construction, which supplies the requested little-\(o(r^2)\) bound without any additional algebraic condition.
+tokens used
+84,644
+codex_advisor_complete status=0 provider=codex
+**There is an asymptotically subquadratic algorithm for \(S\), without an orbit-representative loop.** It uses a different tensor contraction, not low-rank separation of \(P(h,j)\). The construction works for arbitrary five-state tables, so the biquadratic identity is not even necessary. Its limitation is an extremely small exponent improvement.
+
+## 1. Concrete finite-ring algorithm
+
+Use the four-hyperclique polynomial
+\[
+\Delta_n(A,B,C,D)=
+\sum_{a,b,c,d<n}
+ A_{bcd}B_{acd}C_{abd}D_{abc}.
+\]
+
+Alman, Li, Pant, Pratt and Williams, *Finding Hypercliques Faster Than Brute Force* (November 2026), Theorem 1, give uniformly constructible arithmetic circuits of size \(O(n^{4-\epsilon_4})\). Their constants belong to \(\mathbb Z[1/2]\), so the construction works over the specified \(K\). Their stated parameter recurrence permits \(\epsilon_4=1/6144\). ([arxiv.org](https://arxiv.org/pdf/2611.05082))
+
+**Reduction.** For each \(e\), combine proportional linear forms into one table, absorbing scalar arguments and constant factors. Pad missing directions with unit tables. An invertible change of coordinates and rescaling of table arguments puts the four distinct directions into the form
+\[
+X,\quad Y,\quad X-(t+n)Y,\quad X-tY,
+\]
+where \(n=\lceil\sqrt r\rceil\). Indeed, normalize the last two slopes, then scale \(X\) to make their difference \(n\).
+
+Write the resulting tables as \(U,V,W,Z\).
+
+For each carry \(k\in\{0,1\}\), introduce digits \(0\le a,b,c,d<n\) and define
+\[
+\ell=c+d-kn,\qquad
+Y=nb+\ell,\qquad X=a+nc+t\ell.
+\]
+
+Construct the following four three-dimensional arrays, reducing table arguments modulo \(r\):
+\[
+\begin{aligned}
+A_{bcd}&=[0\le\ell<n,\;Y<r]\,V(Y),\\
+B_{acd}&=[a+nc<r]\,U(X),\\
+C_{abd}&=W(a-n(d-kn)-(t+n)nb),\\
+D_{abc}&=Z(a+nc-tnb).
+\end{aligned}
+\]
+
+Each array genuinely omits one digit. In particular,
+\[
+X-(t+n)Y=a-n(d-kn)-(t+n)nb.
+\]
+
+The exact answer is
+\[
+\boxed{S=\sum_e c_e\sum_{k=0}^1\Delta_n(A,B,C,D).}
+\]
+
+**Proof of coverage.** Given \(X,Y\), uniquely recover \(b,\ell\) by division of the canonical representative of \(Y\) by \(n\). Similarly recover \(a,c\) from \(X-t\ell\bmod r\). Then \(d=(\ell-c)\bmod n\) uniquely determines the carry. Thus every pair contributes exactly once.
+
+Let \(M_4(n)\) count multiplication gates in the chosen circuit and \(m\) denote the number of distinct original nonconstant directions. From supplied readout tables, the unshared schedule costs
+\[
+32M_4(n)+16(4-m)r+16
+=O(r^{2-1/12288}).
+\]
+Array preparation takes \(O(r^{3/2})\) table accesses. Circuit construction is also subquadratic.
+
+This is an asymptotic result, **not a demonstrated practical improvement** at \(r=349\).
+
+## 2. Separation and its sharp obstruction
+
+The algorithm above deliberately avoids ordinary \(h\mid j\) separation. For a residual supported inside one rectangle of area \(B\),
+\[
+\operatorname{rank}P\le R+\sqrt B.
+\]
+
+Consequently,
+\[
+\boxed{B\ge(\operatorname{rank}P-R)_+^2.}
+\]
+
+This bound is sharp for full-rank matrices: retain a nonsingular \(R\times R\) pivot minor and complete through its Schur complement. The residual occupies the complementary square. Construction cost is a separate issue.
+
+An explicit **conditional** separation illustrates what the kernel would need to supply. Suppose \(u_0=h,u_1=j\), and the other paired readouts satisfy
+\[
+c_eV_{e_2}(u_2)V_{e_3}(u_3)
+=\sum_{a,b=1}^6 H^e_{ab}X_a(h)Y_b(j)
+\]
+for known quadratic features and fixed weighted coefficients. Then
+\[
+A_{s,a}=V_sX_a,\qquad
+D_{s,a}=\sum_{e:e_0=s,b}H^e_{ab}V_{e_1}Y_b.
+\]
+Thus \(P=\sum_{s,a}A_{s,a}D_{s,a}\), with
+\[
+R\le30,\quad B=0,\quad C\le648r
+\]
+multiplications from supplied frame and state tables. The stated kernel does not guarantee this derivative-readout closure.
+
+## 3. Lazy Fseries evaluation
+
+No defining recurrence, initial series, truncation convention or output functional was supplied. Therefore its minimal state and exact multiplication count are undetermined.
+
+There is a sharp conditional obstruction: for arbitrary truncated inputs \(A,B\), the functional
+\[
+\sum_{i+j\le H}A_iB_j
+\]
+has bilinear rank exactly \(H+1\): its coefficient matrix becomes unit triangular after reversing columns. Prefix sums attain that count. A single scalar output therefore does not itself justify discarding levels. Additional recurrence structure is necessary for that particular compression.
+
+## 4. Falsifiable probe
+
+| \(r\) | Supplied rank | Minimum rectangular \(B\) for \(R=30\) | Verified digit coverage |
+|---:|---:|---:|---:|
+| 13 | Unspecified | 0 | 169 |
+| 31 | 31 | 1 | 961 |
+| 73 | 73 | 1,849 | 5,329 |
+| 349 | 347 | 100,489 | 121,801 |
+
+I exhaustively verified the digit bijection and omitted-index identities at all four sizes, independently of table values. The actual tables were unavailable for numerical contraction verification.
+
+**Conclusion:** the measured ranks already falsify the proposed rank-30 closure without residuals. They do not obstruct the four-index circuit construction, which supplies the requested little-\(o(r^2)\) bound without any additional algebraic condition.

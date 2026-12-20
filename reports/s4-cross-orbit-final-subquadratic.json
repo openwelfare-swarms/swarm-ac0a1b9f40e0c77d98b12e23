@@ -1,0 +1,1052 @@
+{
+  "gate": "s4-cross-orbit-final-subquadratic",
+  "status": "Supported, not verified (independent replay pending): exact low-rank separation obstruction B>=(rank-R)^2 with measured rank~r; exact zero-representative-loop Delta_n reduction verified on all six rungs including p15; finite-size obstruction n^(4-1/6144)>r^2 (and 4-6 carries/terms -> 4.0-6.1 r^2); literal Section4.2 H still >r^2 on p19..p1087 and only <r^2 at p15 with d>=6/m>=37 (not executed lazily).",
+  "rows": [
+    {
+      "name": "canonical_p19_r13",
+      "p": 19,
+      "r": 13,
+      "r2": 169,
+      "directions_perm": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "direction_scalars": [
+        10,
+        1,
+        9,
+        1
+      ],
+      "t_normalized": 10,
+      "n_base": 4,
+      "digit_bijection_verified": true,
+      "digit_bijection_sample": null,
+      "direct_plane_sums": [
+        [
+          6,
+          0
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "rank": {
+        "channels": [
+          0,
+          1
+        ],
+        "per_channel": {
+          "0": 11,
+          "1": 11
+        },
+        "direct_term_ranks": {
+          "0": 9,
+          "1": 13,
+          "2": 12
+        },
+        "mode": "full",
+        "matrix_rank": 11,
+        "matrix_rank_lower_bound": 11,
+        "matrix_entries_evaluated": 338
+      },
+      "delta": {
+        "terms_evaluated": [
+          0,
+          1
+        ],
+        "delta_values": [
+          [
+            6,
+            0
+          ],
+          [
+            0,
+            7
+          ],
+          null
+        ],
+        "exact_vs_direct_plane": [
+          true,
+          true,
+          true
+        ],
+        "all_evaluated_exact": true,
+        "prep_table_entries": 1024,
+        "monomial_terms": 1024,
+        "naive_fp2_muls_3_per_monomial": 3072,
+        "naive_fp2_muls_over_r2": 18.17751479289941,
+        "delta_wall_seconds": 0.004413200018461794
+      },
+      "negative_delta_perturb_detected": true,
+      "hyperclique": {
+        "r": 13,
+        "n": 4,
+        "n2": 16,
+        "r2": 169.0,
+        "n4_over_r2": 1.514792899408284,
+        "n4_minus_eps_over_r2": 1.5144511494143453,
+        "n4_minus_eps": 255.94224425102436,
+        "eps4": 0.00016276041666666666,
+        "n_eps": 1.0002256593050698,
+        "unit_constant_already_above_r2": true,
+        "n4_above_r2": true,
+        "n4_minus_eps_times_two_over_r2": 3.0289022988286907,
+        "n4_minus_eps_times_three_over_r2": 4.543353448243036,
+        "n4_minus_eps_times_four_over_r2": 6.057804597657381,
+        "n4_minus_eps_times_six_over_r2": 9.086706896486072,
+        "note": "Alman-Li-Pant-Pratt-Williams Theorem 1 gives O(n^(4-eps4)) per Delta_n; each route term uses two carries k=0,1, and tested routes have 2 or 3 nonzero terms, so the unit-constant count is 4 or 6 times n^(4-eps4)"
+      },
+      "fseries_digit_bounds": {
+        "r": 13,
+        "min_H_entry": {
+          "B": 2,
+          "digits_per_coordinate": 4,
+          "d": 8,
+          "l": 2,
+          "m": 25,
+          "M0_prime": 32,
+          "H": 819200,
+          "H_over_r2": 4847.337278106509,
+          "masks_2_pow_m_log2": 25,
+          "H_below_r2": false
+        },
+        "H_below_r2_options": [],
+        "n_options": 8
+      },
+      "wall_seconds": 0.02287580003030598,
+      "negative_wrong_t_detected": true
+    },
+    {
+      "name": "larger_p37_r31",
+      "p": 37,
+      "r": 31,
+      "r2": 961,
+      "directions_perm": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "direction_scalars": [
+        5,
+        1,
+        25,
+        30
+      ],
+      "t_normalized": 26,
+      "n_base": 6,
+      "digit_bijection_verified": true,
+      "digit_bijection_sample": null,
+      "direct_plane_sums": [
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          28
+        ]
+      ],
+      "rank": {
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "per_channel": {
+          "0": 30,
+          "1": 30,
+          "2": 30
+        },
+        "direct_term_ranks": {
+          "0": 31,
+          "1": 31,
+          "2": 31
+        },
+        "mode": "full",
+        "matrix_rank": 30,
+        "matrix_rank_lower_bound": 30,
+        "matrix_entries_evaluated": 2883
+      },
+      "delta": {
+        "terms_evaluated": [
+          0,
+          1,
+          2
+        ],
+        "delta_values": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            28
+          ]
+        ],
+        "exact_vs_direct_plane": [
+          true,
+          true,
+          true
+        ],
+        "all_evaluated_exact": true,
+        "prep_table_entries": 5184,
+        "monomial_terms": 7776,
+        "naive_fp2_muls_3_per_monomial": 23328,
+        "naive_fp2_muls_over_r2": 24.27471383975026,
+        "delta_wall_seconds": 0.014086599985603243
+      },
+      "negative_delta_perturb_detected": true,
+      "hyperclique": {
+        "r": 31,
+        "n": 6,
+        "n2": 36,
+        "r2": 961.0,
+        "n4_over_r2": 1.348595213319459,
+        "n4_minus_eps_over_r2": 1.3482019831860623,
+        "n4_minus_eps": 1295.622105841806,
+        "eps4": 0.00016276041666666666,
+        "n_eps": 1.0002916700452165,
+        "unit_constant_already_above_r2": true,
+        "n4_above_r2": true,
+        "n4_minus_eps_times_two_over_r2": 2.6964039663721246,
+        "n4_minus_eps_times_three_over_r2": 4.044605949558187,
+        "n4_minus_eps_times_four_over_r2": 5.392807932744249,
+        "n4_minus_eps_times_six_over_r2": 8.089211899116375,
+        "note": "Alman-Li-Pant-Pratt-Williams Theorem 1 gives O(n^(4-eps4)) per Delta_n; each route term uses two carries k=0,1, and tested routes have 2 or 3 nonzero terms, so the unit-constant count is 4 or 6 times n^(4-eps4)"
+      },
+      "fseries_digit_bounds": {
+        "r": 31,
+        "min_H_entry": {
+          "B": 2,
+          "digits_per_coordinate": 5,
+          "d": 10,
+          "l": 2,
+          "m": 31,
+          "M0_prime": 32,
+          "H": 1269760,
+          "H_over_r2": 1321.2903225806451,
+          "masks_2_pow_m_log2": 31,
+          "H_below_r2": false
+        },
+        "H_below_r2_options": [],
+        "n_options": 8
+      },
+      "wall_seconds": 0.04811069997958839,
+      "negative_wrong_t_detected": true
+    },
+    {
+      "name": "larger_p67_r73",
+      "p": 67,
+      "r": 73,
+      "r2": 5329,
+      "directions_perm": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "direction_scalars": [
+        41,
+        1,
+        68,
+        51
+      ],
+      "t_normalized": 3,
+      "n_base": 9,
+      "digit_bijection_verified": true,
+      "digit_bijection_sample": null,
+      "direct_plane_sums": [
+        [
+          25,
+          0
+        ],
+        [
+          0,
+          35
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "rank": {
+        "channels": [
+          0,
+          1
+        ],
+        "per_channel": {
+          "0": 73,
+          "1": 73
+        },
+        "direct_term_ranks": {
+          "0": 67,
+          "1": 73,
+          "2": 72
+        },
+        "mode": "full",
+        "matrix_rank": 73,
+        "matrix_rank_lower_bound": 73,
+        "matrix_entries_evaluated": 10658
+      },
+      "delta": {
+        "terms_evaluated": [
+          0,
+          1
+        ],
+        "delta_values": [
+          [
+            25,
+            0
+          ],
+          [
+            0,
+            35
+          ],
+          null
+        ],
+        "exact_vs_direct_plane": [
+          true,
+          true,
+          true
+        ],
+        "all_evaluated_exact": true,
+        "prep_table_entries": 11664,
+        "monomial_terms": 26244,
+        "naive_fp2_muls_3_per_monomial": 78732,
+        "naive_fp2_muls_over_r2": 14.774254081441171,
+        "delta_wall_seconds": 0.023400000005494803
+      },
+      "negative_delta_perturb_detected": true,
+      "hyperclique": {
+        "r": 73,
+        "n": 9,
+        "n2": 81,
+        "r2": 5329.0,
+        "n4_over_r2": 1.2311878401200975,
+        "n4_minus_eps_over_r2": 1.2307476199831267,
+        "n4_minus_eps": 6558.6540668900825,
+        "eps4": 0.00016276041666666666,
+        "n_eps": 1.000357685141798,
+        "unit_constant_already_above_r2": true,
+        "n4_above_r2": true,
+        "n4_minus_eps_times_two_over_r2": 2.4614952399662533,
+        "n4_minus_eps_times_three_over_r2": 3.6922428599493804,
+        "n4_minus_eps_times_four_over_r2": 4.922990479932507,
+        "n4_minus_eps_times_six_over_r2": 7.384485719898761,
+        "note": "Alman-Li-Pant-Pratt-Williams Theorem 1 gives O(n^(4-eps4)) per Delta_n; each route term uses two carries k=0,1, and tested routes have 2 or 3 nonzero terms, so the unit-constant count is 4 or 6 times n^(4-eps4)"
+      },
+      "fseries_digit_bounds": {
+        "r": 73,
+        "min_H_entry": {
+          "B": 2,
+          "digits_per_coordinate": 7,
+          "d": 14,
+          "l": 2,
+          "m": 43,
+          "M0_prime": 32,
+          "H": 2465792,
+          "H_over_r2": 462.71195346218803,
+          "masks_2_pow_m_log2": 43,
+          "H_below_r2": false
+        },
+        "H_below_r2_options": [],
+        "n_options": 8
+      },
+      "wall_seconds": 0.1214384000049904,
+      "negative_wrong_t_detected": true
+    },
+    {
+      "name": "larger_p313_r349",
+      "p": 313,
+      "r": 349,
+      "r2": 121801,
+      "directions_perm": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "direction_scalars": [
+        293,
+        1,
+        141,
+        53
+      ],
+      "t_normalized": 255,
+      "n_base": 19,
+      "digit_bijection_verified": true,
+      "digit_bijection_sample": null,
+      "direct_plane_sums": [
+        [
+          166,
+          0
+        ],
+        [
+          0,
+          301
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "rank": {
+        "channels": [
+          0,
+          1
+        ],
+        "per_channel": {
+          "0": 347,
+          "1": 347
+        },
+        "direct_term_ranks": {
+          "0": 324,
+          "1": 349,
+          "2": 348
+        },
+        "mode": "full",
+        "matrix_rank": 347,
+        "matrix_rank_lower_bound": 347,
+        "matrix_entries_evaluated": 243602
+      },
+      "delta": {
+        "terms_evaluated": [
+          0,
+          1
+        ],
+        "delta_values": [
+          [
+            166,
+            0
+          ],
+          [
+            0,
+            301
+          ],
+          null
+        ],
+        "exact_vs_direct_plane": [
+          true,
+          true,
+          true
+        ],
+        "all_evaluated_exact": true,
+        "prep_table_entries": 109744,
+        "monomial_terms": 521284,
+        "naive_fp2_muls_3_per_monomial": 1563852,
+        "naive_fp2_muls_over_r2": 12.83940197535324,
+        "delta_wall_seconds": 0.11594520002836362
+      },
+      "negative_delta_perturb_detected": true,
+      "hyperclique": {
+        "r": 349,
+        "n": 19,
+        "n2": 361,
+        "r2": 121801.0,
+        "n4_over_r2": 1.06995016461277,
+        "n4_minus_eps_over_r2": 1.0694375265602902,
+        "n4_minus_eps": 130258.56017256992,
+        "eps4": 0.00016276041666666666,
+        "n_eps": 1.0004793529680307,
+        "unit_constant_already_above_r2": true,
+        "n4_above_r2": true,
+        "n4_minus_eps_times_two_over_r2": 2.1388750531205805,
+        "n4_minus_eps_times_three_over_r2": 3.2083125796808707,
+        "n4_minus_eps_times_four_over_r2": 4.277750106241161,
+        "n4_minus_eps_times_six_over_r2": 6.416625159361741,
+        "note": "Alman-Li-Pant-Pratt-Williams Theorem 1 gives O(n^(4-eps4)) per Delta_n; each route term uses two carries k=0,1, and tested routes have 2 or 3 nonzero terms, so the unit-constant count is 4 or 6 times n^(4-eps4)"
+      },
+      "fseries_digit_bounds": {
+        "r": 349,
+        "min_H_entry": {
+          "B": 2,
+          "digits_per_coordinate": 9,
+          "d": 18,
+          "l": 2,
+          "m": 55,
+          "M0_prime": 32,
+          "H": 4055040,
+          "H_over_r2": 33.292337501334146,
+          "masks_2_pow_m_log2": 55,
+          "H_below_r2": false
+        },
+        "H_below_r2_options": [],
+        "n_options": 8
+      },
+      "wall_seconds": 5.287013199995272,
+      "negative_wrong_t_detected": true
+    },
+    {
+      "name": "larger_p1033_r1087",
+      "p": 1033,
+      "r": 1087,
+      "r2": 1181569,
+      "directions_perm": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "direction_scalars": [
+        349,
+        1,
+        480,
+        226
+      ],
+      "t_normalized": 375,
+      "n_base": 33,
+      "digit_bijection_verified": true,
+      "digit_bijection_sample": 50000,
+      "direct_plane_sums": [
+        [
+          768,
+          0
+        ],
+        [
+          0,
+          200
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "rank": {
+        "channels": [
+          0,
+          1
+        ],
+        "per_channel": {
+          "0": 128,
+          "1": 128
+        },
+        "direct_term_ranks": {
+          "0": 128,
+          "1": 128,
+          "2": 128
+        },
+        "mode": "random_128x128_submatrix",
+        "matrix_rank": null,
+        "matrix_rank_lower_bound": 128,
+        "matrix_entries_evaluated": 32768
+      },
+      "delta": {
+        "terms_evaluated": [
+          0,
+          1
+        ],
+        "delta_values": [
+          [
+            768,
+            0
+          ],
+          [
+            0,
+            200
+          ],
+          null
+        ],
+        "exact_vs_direct_plane": [
+          true,
+          true,
+          true
+        ],
+        "all_evaluated_exact": true,
+        "prep_table_entries": 574992,
+        "monomial_terms": 4743684,
+        "naive_fp2_muls_3_per_monomial": 14231052,
+        "naive_fp2_muls_over_r2": 12.044198857620673,
+        "delta_wall_seconds": 0.3401451000245288
+      },
+      "negative_delta_perturb_detected": true,
+      "hyperclique": {
+        "r": 1087,
+        "n": 33,
+        "n2": 1089,
+        "r2": 1181569.0,
+        "n4_over_r2": 1.003683238135056,
+        "n4_minus_eps_over_r2": 1.0031122115013817,
+        "n4_minus_eps": 1185246.2926314762,
+        "eps4": 0.00016276041666666666,
+        "n_eps": 1.0005692549917422,
+        "unit_constant_already_above_r2": true,
+        "n4_above_r2": true,
+        "n4_minus_eps_times_two_over_r2": 2.0062244230027635,
+        "n4_minus_eps_times_three_over_r2": 3.0093366345041455,
+        "n4_minus_eps_times_four_over_r2": 4.012448846005527,
+        "n4_minus_eps_times_six_over_r2": 6.018673269008291,
+        "note": "Alman-Li-Pant-Pratt-Williams Theorem 1 gives O(n^(4-eps4)) per Delta_n; each route term uses two carries k=0,1, and tested routes have 2 or 3 nonzero terms, so the unit-constant count is 4 or 6 times n^(4-eps4)"
+      },
+      "fseries_digit_bounds": {
+        "r": 1087,
+        "min_H_entry": {
+          "B": 2,
+          "digits_per_coordinate": 11,
+          "d": 22,
+          "l": 2,
+          "m": 67,
+          "M0_prime": 32,
+          "H": 6037504,
+          "H_over_r2": 5.109734598656532,
+          "masks_2_pow_m_log2": 67,
+          "H_below_r2": false
+        },
+        "H_below_r2_options": [],
+        "n_options": 8
+      },
+      "wall_seconds": 1.4834430000046268,
+      "negative_wrong_t_detected": true
+    },
+    {
+      "name": "p16477_r16693",
+      "p": 16477,
+      "r": 16693,
+      "r2": 278656249,
+      "directions_perm": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "direction_scalars": [
+        8228,
+        1,
+        3797,
+        1803
+      ],
+      "t_normalized": 815,
+      "n_base": 130,
+      "digit_bijection_verified": true,
+      "digit_bijection_sample": 50000,
+      "direct_plane_sums": [
+        [
+          7487,
+          0
+        ],
+        [
+          0,
+          3396
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "rank": {
+        "channels": [
+          0,
+          1
+        ],
+        "per_channel": {
+          "0": 128,
+          "1": 128
+        },
+        "mode": "random_128x128_submatrix",
+        "matrix_rank": null,
+        "matrix_rank_lower_bound": 128,
+        "matrix_entries_evaluated": 32768,
+        "direct_term_ranks": {
+          "0": 128,
+          "1": 128,
+          "2": 128
+        }
+      },
+      "delta": {
+        "terms_evaluated": [
+          0,
+          1
+        ],
+        "delta_values": [
+          [
+            7487,
+            0
+          ],
+          [
+            0,
+            3396
+          ],
+          null
+        ],
+        "exact_vs_direct_plane": [
+          true,
+          true,
+          true
+        ],
+        "all_evaluated_exact": true,
+        "prep_table_entries": 35152000,
+        "monomial_terms": 1142440000,
+        "naive_fp2_muls_3_per_monomial": 3427320000,
+        "naive_fp2_muls_over_r2": 12.299455017784295,
+        "delta_wall_seconds": 142.81456609995803
+      },
+      "negative_delta_perturb_detected": null,
+      "hyperclique": {
+        "r": 16693,
+        "n": 130,
+        "n2": 16900,
+        "r2": 278656249.0,
+        "n4_over_r2": 1.0249545848153578,
+        "n4_minus_eps_over_r2": 1.0241428943815492,
+        "n4_minus_eps": 285383817.3883657,
+        "eps4": 0.00016276041666666666,
+        "n_eps": 1.0007925558418287,
+        "unit_constant_already_above_r2": true,
+        "n4_above_r2": true,
+        "n4_minus_eps_times_two_over_r2": 2.0482857887630983,
+        "n4_minus_eps_times_three_over_r2": 3.0724286831446475,
+        "n4_minus_eps_times_four_over_r2": 4.096571577526197,
+        "n4_minus_eps_times_six_over_r2": 6.144857366289295,
+        "note": "Alman-Li-Pant-Pratt-Williams Theorem 1 gives O(n^(4-eps4)) per Delta_n; each route term uses two carries k=0,1, and tested routes have 2 or 3 nonzero terms, so the unit-constant count is 4 or 6 times n^(4-eps4)"
+      },
+      "fseries_digit_bounds": {
+        "r": 16693,
+        "min_H_entry": {
+          "B": 2,
+          "digits_per_coordinate": 15,
+          "d": 30,
+          "l": 2,
+          "m": 91,
+          "M0_prime": 32,
+          "H": 11182080,
+          "H_over_r2": 0.0401285815054519,
+          "masks_2_pow_m_log2": 91,
+          "H_below_r2": true
+        },
+        "H_below_r2_options": [
+          {
+            "B": 2,
+            "digits_per_coordinate": 15,
+            "d": 30,
+            "l": 2,
+            "m": 91,
+            "M0_prime": 32,
+            "H": 11182080,
+            "H_over_r2": 0.0401285815054519,
+            "masks_2_pow_m_log2": 91,
+            "H_below_r2": true
+          },
+          {
+            "B": 4,
+            "digits_per_coordinate": 8,
+            "d": 16,
+            "l": 3,
+            "m": 65,
+            "M0_prime": 64,
+            "H": 17039360,
+            "H_over_r2": 0.06114831467497433,
+            "masks_2_pow_m_log2": 65,
+            "H_below_r2": true
+          },
+          {
+            "B": 8,
+            "digits_per_coordinate": 5,
+            "d": 10,
+            "l": 4,
+            "m": 51,
+            "M0_prime": 128,
+            "H": 33423360,
+            "H_over_r2": 0.11994477109321887,
+            "masks_2_pow_m_log2": 51,
+            "H_below_r2": true
+          },
+          {
+            "B": 16,
+            "digits_per_coordinate": 4,
+            "d": 8,
+            "l": 4,
+            "m": 41,
+            "M0_prime": 128,
+            "H": 21495808,
+            "H_over_r2": 0.07714095082073684,
+            "masks_2_pow_m_log2": 41,
+            "H_below_r2": true
+          },
+          {
+            "B": 32,
+            "digits_per_coordinate": 3,
+            "d": 6,
+            "l": 5,
+            "m": 37,
+            "M0_prime": 128,
+            "H": 14548992,
+            "H_over_r2": 0.052211253299401156,
+            "masks_2_pow_m_log2": 37,
+            "H_below_r2": true
+          },
+          {
+            "B": 64,
+            "digits_per_coordinate": 3,
+            "d": 6,
+            "l": 5,
+            "m": 37,
+            "M0_prime": 128,
+            "H": 14548992,
+            "H_over_r2": 0.052211253299401156,
+            "masks_2_pow_m_log2": 37,
+            "H_below_r2": true
+          }
+        ],
+        "n_options": 8
+      },
+      "wall_seconds": 293.4057449999964,
+      "negative_wrong_t_detected": null
+    }
+  ],
+  "separation_obstruction": [
+    {
+      "name": "canonical_p19_r13",
+      "r": 13,
+      "rank_lower_bound": 11,
+      "direct_term_max_rank_lower_bound": 13,
+      "direct_term_ranks": {
+        "0": 9,
+        "1": 13,
+        "2": 12
+      },
+      "rank_over_r": 0.8461538461538461,
+      "direct_rank_over_r": 1.0,
+      "min_B_for_R30": 0,
+      "min_B_over_r2": 0.0,
+      "full_rank_blocks_R_or": true,
+      "note": "if rank(P)=Theta(r) and R=o(r), B>=(rank-R)^2=Omega(r^2), contradicting B=o(r^2)"
+    },
+    {
+      "name": "larger_p37_r31",
+      "r": 31,
+      "rank_lower_bound": 30,
+      "direct_term_max_rank_lower_bound": 31,
+      "direct_term_ranks": {
+        "0": 31,
+        "1": 31,
+        "2": 31
+      },
+      "rank_over_r": 0.967741935483871,
+      "direct_rank_over_r": 1.0,
+      "min_B_for_R30": 0,
+      "min_B_over_r2": 0.0,
+      "full_rank_blocks_R_or": true,
+      "note": "if rank(P)=Theta(r) and R=o(r), B>=(rank-R)^2=Omega(r^2), contradicting B=o(r^2)"
+    },
+    {
+      "name": "larger_p67_r73",
+      "r": 73,
+      "rank_lower_bound": 73,
+      "direct_term_max_rank_lower_bound": 73,
+      "direct_term_ranks": {
+        "0": 67,
+        "1": 73,
+        "2": 72
+      },
+      "rank_over_r": 1.0,
+      "direct_rank_over_r": 1.0,
+      "min_B_for_R30": 1849,
+      "min_B_over_r2": 0.3469694126477763,
+      "full_rank_blocks_R_or": true,
+      "note": "if rank(P)=Theta(r) and R=o(r), B>=(rank-R)^2=Omega(r^2), contradicting B=o(r^2)"
+    },
+    {
+      "name": "larger_p313_r349",
+      "r": 349,
+      "rank_lower_bound": 347,
+      "direct_term_max_rank_lower_bound": 349,
+      "direct_term_ranks": {
+        "0": 324,
+        "1": 349,
+        "2": 348
+      },
+      "rank_over_r": 0.994269340974212,
+      "direct_rank_over_r": 1.0,
+      "min_B_for_R30": 100489,
+      "min_B_over_r2": 0.8250260671094655,
+      "full_rank_blocks_R_or": true,
+      "note": "if rank(P)=Theta(r) and R=o(r), B>=(rank-R)^2=Omega(r^2), contradicting B=o(r^2)"
+    },
+    {
+      "name": "larger_p1033_r1087",
+      "r": 1087,
+      "rank_lower_bound": 128,
+      "direct_term_max_rank_lower_bound": 128,
+      "direct_term_ranks": {
+        "0": 128,
+        "1": 128,
+        "2": 128
+      },
+      "rank_over_r": 0.11775528978840846,
+      "direct_rank_over_r": 0.11775528978840846,
+      "min_B_for_R30": 9604,
+      "min_B_over_r2": 0.008128175332968283,
+      "full_rank_blocks_R_or": false,
+      "note": "if rank(P)=Theta(r) and R=o(r), B>=(rank-R)^2=Omega(r^2), contradicting B=o(r^2)"
+    },
+    {
+      "name": "p16477_r16693",
+      "r": 16693,
+      "rank_lower_bound": 128,
+      "direct_term_max_rank_lower_bound": 128,
+      "direct_term_ranks": {
+        "0": 128,
+        "1": 128,
+        "2": 128
+      },
+      "rank_over_r": 0.00766788474210747,
+      "direct_rank_over_r": 0.00766788474210747,
+      "min_B_for_R30": 9604,
+      "min_B_over_r2": 3.44654032861829e-05,
+      "full_rank_blocks_R_or": false,
+      "note": "if rank(P)=Theta(r) and R=o(r), B>=(rank-R)^2=Omega(r^2), contradicting B=o(r^2)"
+    }
+  ],
+  "controls": [
+    {
+      "r": 13,
+      "rank": 13,
+      "R": 12,
+      "B": 1,
+      "R_plus_sqrtB": 13,
+      "equality_holds": true,
+      "R_eq_o_r": false
+    },
+    {
+      "r": 13,
+      "rank": 13,
+      "R": 12,
+      "B": 0,
+      "violation_detected": true
+    },
+    {
+      "r": 31,
+      "rank": 31,
+      "R": 30,
+      "B": 1,
+      "R_plus_sqrtB": 31,
+      "equality_holds": true,
+      "R_eq_o_r": false
+    },
+    {
+      "r": 31,
+      "rank": 31,
+      "R": 30,
+      "B": 0,
+      "violation_detected": true
+    },
+    {
+      "r": 73,
+      "rank": 73,
+      "R": 72,
+      "B": 1,
+      "R_plus_sqrtB": 73,
+      "equality_holds": true,
+      "R_eq_o_r": false
+    },
+    {
+      "r": 73,
+      "rank": 73,
+      "R": 72,
+      "B": 0,
+      "violation_detected": true
+    },
+    {
+      "r": 73,
+      "rank": 73,
+      "R": 30,
+      "B_min": 1849,
+      "R_plus_sqrtB_min": 73,
+      "insufficient_B_1848": 72,
+      "sufficient_B_1849": 73
+    },
+    {
+      "break_even_true": true,
+      "break_even_false": false
+    }
+  ],
+  "advisor": {
+    "evidence": "reports/s4-cross-orbit-final-subquadratic-advisor.txt",
+    "evidence_sha256": "8d32b45d7a86d935d23115083610298081ffa7e76cc3bd032ee7edbb20980725",
+    "model": "gpt-6.3-astra",
+    "provider": "codex",
+    "transport": "official CODEX_HOME=/home/majorplayer/.codex, clean scratch repo /tmp/advisor-final-scratch2, exit 0",
+    "summary": "Advisor proved biquadratic kernel has no collapse; gave exact zero-representative-loop four-index Delta_n reduction, epsilon_4=1/6144, separation criterion C=o(r^2),R=o(r),B=o(r^2), residual-rank bound B>=(rank-R)^2, conditional closure R<=30,B=0,C<=648r (not guaranteed), and bilinear rank H+1 for arbitrary truncated Fseries output."
+  },
+  "limits": [
+    "Exact full matrix ranks over F_p2 for r<=349: orbit polynomial 11/13,30/31,73/73,347/349; direct route term ranks up to 9/13,31/31,73/73,349/349. Random 128x128 submatrices full rank at r=1087,16693 (lower bound 128 only; full rank not computed for those).",
+    "Residual-rank theorem: if P=sum_{q=1}^R A_q(h)D_q(j)+Q with Q supported on a rectangle of area B, rank(P)<=R+sqrt(B), so B>=(rank(P)-R)_+^2. With R=o(r) and rank(P)=Theta(r), B=Omega(r^2), contradicting B=o(r^2).",
+    "Zero-representative-loop Delta_n reduction verified exact vs direct plane sums on p19,p37,p67,p313,p1087,p15 for all nonzero route specs (2 or 3 terms). Digit bijection verified exhaustively on r<=349 and sampled on larger r; exact algebraic proof covers all r.",
+    "Naive Delta_n exact evaluation costs 12.0-24.3 r^2 Fp2 muls (2 carries x 2-3 terms x 3 muls/monomial) plus O(r^(3/2)) prep. Alman-Li-Pant-Pratt-Williams Theorem 1 gives O(n^(4-1/6144)) per Delta_n; at tested n<=130, n^(4-1/6144)/r^2=1.003..1.514>1, and 2 carries x 2-3 terms gives unit-constant 4.01-6.06 r^2. No actual total<r^2 claim at finite tested r without an explicit optimized circuit with constant<~0.25.",
+    "Literal Section4.2 digit-box H is >r^2 for r<=1087 (min H/r^2=5.11 at r=1087); at r=16693 H/r^2=0.040-0.052 with d=6/30 and m=37/91, but mask count 2^m is 2^37..2^91 and lazy recursion is not executed. No Lp claim.",
+    "Generic per-orbit contraction from 2205048 remains 30/32 Fp2 muls per 24-point orbit; no <24 per-orbit claim is made; zero-loop Delta_n supersedes per-representative evaluation.",
+    "No Lp[1/2,O(1)], 100x, or 256-bit claim."
+  ],
+  "wall_seconds": 300.371,
+  "per_rung_wall_seconds": {
+    "canonical_p19_r13": 0.02287580003030598,
+    "larger_p37_r31": 0.04811069997958839,
+    "larger_p67_r73": 0.1214384000049904,
+    "larger_p313_r349": 5.287013199995272,
+    "larger_p1033_r1087": 1.4834430000046268,
+    "p16477_r16693": 293.4057449999964
+  },
+  "peak_rss_kib": 422440,
+  "tool_versions": {
+    "python": "3.14.10",
+    "numpy": "2.5.5",
+    "python_flint": "0.9.0"
+  },
+  "seed": null,
+  "input_sha256": {
+    "scripts/s4_cross_orbit_final_subquadratic.py": "7d240fb9b08200b5601c00c65d81ffcfb4232705f55e80b99299a8c86a80a4a8",
+    "scripts/s4_fseries_cross_orbit.py": "1663ef09cf089450ae4dc65d608d94537d37b8fb811c25cbb9b1d6525c1174f1",
+    "artifacts/prime-field-formal-source/check_formal.py": "39043baa746db8a3e0921603735b1e6fe252eb78a9cf14ccff4b992d1ebf1cd7"
+  },
+  "conditional_closure_probe": {
+    "condition": "c_e V_{e2}(u2)V_{e3}(u3) = sum_{a,b=1}^6 H^e_{ab} X_a(u0)Y_b(u1) with X_a(u0)=V_2(u0)_a, Y_b(u1)=V_2(u1)_b",
+    "rows": [
+      {
+        "name": "larger_p67_r73",
+        "r": 73,
+        "u2_coeffs": [
+          7,
+          60
+        ],
+        "u3_coeffs": [
+          60,
+          66
+        ],
+        "max_component_rank": 73,
+        "needed_at_most": 6,
+        "closure_holds": false
+      },
+      {
+        "name": "larger_p313_r349",
+        "r": 349,
+        "u2_coeffs": [
+          253,
+          105
+        ],
+        "u3_coeffs": [
+          105,
+          96
+        ],
+        "max_component_rank": 145,
+        "needed_at_most": 6,
+        "closure_holds": false
+      }
+    ],
+    "note": "Computed in coordinates h=u0,j=u1; component matrices of V_2(u2) outer V_2(u3) have rank >6, so the advisor conditional separation is not satisfied by the actual tables."
+  }
+}
