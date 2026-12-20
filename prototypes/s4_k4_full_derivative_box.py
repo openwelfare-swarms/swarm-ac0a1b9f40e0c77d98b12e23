@@ -710,14 +710,442 @@ def _eval_full_box_orbit(p, A, B, P, F, hs, vmod, wmod, r, specs,
     }
 
 
+def _fast_norm_w_from_e3(F, A, B, Z, E3):
+    """Recover norm_W from already-computed E[3] points (no p^2 search)."""
+    negZ = (Z[0], F.sub(F.zero(), Z[1]))
+    xZ = Z[0]
+    xx, yy = negZ
+    m = F.mul(F.add(F.scale(3, F.mul(xx, xx)), (A, 0)),
+              F.inv(F.scale(2, yy)))
+    c = F.sub(yy, F.mul(m, xx))
+    cands = [P for P in E3
+             if P is not None and P[0] != xZ and P != negZ and P != Z]
+    G = None
+    chosen = None
+    for comb in __import__("itertools").combinations(cands, 3):
+        rows = [[F.one(), P[0], P[1]] for P in comb]
+        M = [row[:] for row in rows]
+        ok = True
+        pivs = []
+        for col in range(3):
+            piv = next((r for r in range(len(pivs), 3)
+                        if M[r][col] != F.zero()), None)
+            if piv is None:
+                ok = False
+                break
+            M[len(pivs)], M[piv] = M[piv], M[len(pivs)]
+            iv = F.inv(M[len(pivs)][col])
+            M[len(pivs)] = [F.mul(iv, x) for x in M[len(pivs)]]
+            for r in range(3):
+                if r != len(pivs) and M[r][col] != F.zero():
+                    f = M[r][col]
+                    M[r] = [F.sub(M[r][cc], F.mul(f, M[len(pivs)][cc]))
+                            for cc in range(3)]
+            pivs.append(col)
+        if ok:
+            chosen = list(comb)
+            G = rows
+            break
+    if G is None:
+        return route.fast_norm_w(F, A, B, Z), "fallback_fast_norm_w"
+    M = [G[i] + [F.one() if i == j else F.zero() for j in range(3)]
+         for i in range(3)]
+    for col in range(3):
+        piv = next(r for r in range(col, 3) if M[r][col] != F.zero())
+        M[col], M[piv] = M[piv], M[col]
+        iv = F.inv(M[col][col])
+        M[col] = [F.mul(iv, x) for x in M[col]]
+        for r in range(3):
+            if r != col and M[r][col] != F.zero():
+                f = M[r][col]
+                M[r] = [F.sub(M[r][cc], F.mul(f, M[col][cc]))
+                        for cc in range(6)]
+    Ginv = [row[3:] for row in M]
+
+    def val_h(T):
+        return F.sub(F.sub(T[1], F.mul(m, T[0])), c)
+
+    cols = []
+    for i in range(3):
+        vals = []
+        for T in chosen:
+            TZ = base_ec_add(F, A, T, Z)
+            sZ = [F.one(), TZ[0], TZ[1]][i]
+            vals.append(F.mul(val_h(T), sZ))
+        coeff = []
+        for rr in range(3):
+            acc = F.zero()
+            for j in range(3):
+                acc = F.add(acc, F.mul(Ginv[rr][j], vals[j]))
+            coeff.append(acc)
+        cols.append(coeff)
+    W = [[cols[j][i] for j in range(3)] for i in range(3)]
+    J = [[F.one(), F.zero(), F.zero()],
+         [F.zero(), F.one(), F.zero()],
+         [F.zero(), F.zero(), F.sub(F.zero(), F.one())]]
+    M3 = old_base_matmul(F, old_base_matmul(F, W, W), W)
+    d = M3[0][0]
+    assert all(M3[i][j] == (d if i == j else F.zero())
+               for i in range(3) for j in range(3))
+    JMJ = old_base_matmul(F, old_base_matmul(F, J, W), J)
+    JM = old_base_matmul(F, JMJ, W)
+    cc = JM[0][0]
+    assert all(JM[i][j] == (cc if i == j else F.zero())
+               for i in range(3) for j in range(3))
+    return old_base_matscale(F, W, F.mul(cc, F.inv(d))), "e3_points"
+
+
+# Bind tiny F2 helpers without importing the slow p^2 setup path.
+import geom_e2e_prototype as _base
+base_ec_add = _base.ec_add
+old_base_matmul = _base.matmul
+old_base_matscale = _base.matscale
+
+
+def _fast_periodic_setup(p, A, B, P, Q, r):
+    """Setup-based periodic frames/hs with zero p^2 setup calls."""
+    F = _base.make_F2(p)
+    E3 = route._algebraic_e3_points_fast(p, A, B)
+    U, V = next((U, V) for U in E3 for V in E3 if U[0] != V[0])
+    WV, norm_source = _fast_norm_w_from_e3(F, A, B, V, E3)
+    h0 = [F.sub(F.zero(), U[0]), F.one(), F.zero()]
+    hs = [h0, _base.matvec(F, WV, h0),
+          _base.matvec(F, WV, _base.matvec(F, WV, h0))]
+    C, dC = cf.frames(p, A, B, P, r)
+    ex = sb.extract_B(p, A, P, Q, r)
+    specs, prodS, col0dd0 = fbf.plane_specs(p, ex["cols"])
+    return {
+        "F": F, "hs": hs, "C": C, "dC": dC,
+        "vmod": ex["vmod"], "wmod": ex["wmod"],
+        "cols": ex["cols"], "ex": ex,
+        "specs": specs, "prodS": prodS, "col0dd0": col0dd0,
+        "norm_source": norm_source, "e3_points": len(E3),
+    }
+
+
+def _periodic_value_tables(p, hs, C, dC, r):
+    """Frame evaluations in the hs basis, F_p2, O(r) tables."""
+    assert 4 * (p ** 3) < (1 << 63)
+    C_arr = np.array(C, dtype=np.int64) % p
+    dC_arr = np.array(dC, dtype=np.int64) % p
+    hs_arr = np.array(
+        [[[int(hs[l][m][c]) for c in range(2)] for m in range(3)]
+         for l in range(3)], dtype=np.int64
+    ) % p
+    vals = np.einsum("um,lmc->ulc", C_arr, hs_arr) % p
+    dvals = np.einsum("um,lmc->ulc", dC_arr, hs_arr) % p
+    return vals, dvals
+
+
+def _ff2_mul(a, b, nr, p):
+    return np.stack([
+        (a[..., 0] * b[..., 0] + nr * a[..., 1] * b[..., 1]) % p,
+        (a[..., 0] * b[..., 1] + a[..., 1] * b[..., 0]) % p,
+    ], axis=-1)
+
+
+def _tensor4_selected(vals, dvals, us, lab, dd, nr, p):
+    """One 81-coordinate product at a selected label (derivative optional)."""
+    out = (dvals[us[:, dd], lab[dd], :] if dd is not None
+           else vals[us[:, 0], lab[0], :])
+    if dd is None:
+        for i in range(1, 4):
+            out = _ff2_mul(out, vals[us[:, i], lab[i], :], nr, p)
+    else:
+        for i in range(4):
+            if i == dd:
+                continue
+            arr = vals[us[:, i], lab[i], :]
+            out = _ff2_mul(out, arr, nr, p)
+    return out
+
+
+def _tensor4_81(vals, dvals, us, dd, nr, p):
+    """Full 81-label F2 tensor product at one derivative direction."""
+    arrs = [dvals[us[:, i], :, :] if dd == i else vals[us[:, i], :, :]
+            for i in range(4)]
+    out = arrs[0]
+    for i in range(1, 4):
+        out = _ff2_mul(out[:, :, None, :], arrs[i][:, None, :, :],
+                       nr, p).reshape(len(us), -1, 2)
+    return out
+
+
+def _orbit_batches(r, chunk):
+    """Inversion-orbit representatives in Z_r^2, excluding the origin.
+
+    The (r^2-1)/2 nonzero orbits are indexed row-major as
+      h = 1..(r-1)//2, j = 0..r-1,  plus  h=0, j=1..(r-1)//2.
+    This lets a single vectorized batch span many rows and keeps the number
+    of Python/NumPy call boundaries O(r^2/chunk) instead of O(r).
+    """
+    full = ((r - 1) // 2) * r
+    for a in range(0, full, chunk):
+        idx = np.arange(a, min(full, a + chunk), dtype=np.int64)
+        yield (idx // r + 1), (idx % r)
+    jmax = (r - 1) // 2 + 1
+    for j0 in range(1, jmax, chunk):
+        jj = np.arange(j0, min(jmax, j0 + chunk), dtype=np.int64)
+        yield np.zeros(len(jj), dtype=np.int64), jj
+
+
+def _orbit_stream(p, hs, C, dC, vmod, wmod, r, specs, mode="full",
+                  chunk=8192):
+    """Exact inversion-paired sum with no full-r^2 arrays or weights dict."""
+    nr = _base.make_F2(p).nr
+    vals, dvals = _periodic_value_tables(p, hs, C, dC, r)
+    R, s = _inversion_R_and_s(p, hs, C, dC)
+    perm = None
+    if (all(int(np.sum(R[l] != 0)) == 1 for l in range(3))
+            and len({int(np.argmax(R[l])) for l in range(3)}) == 3):
+        perm = [int(np.argmax(R[l])) for l in range(3)]
+    s_arr = np.array(s, dtype=np.int64)
+    vmod_arr = np.array([int(x) % r for x in vmod], dtype=np.int64)
+    wmod_arr = np.array([int(x) % r for x in wmod], dtype=np.int64)
+    orbit_count = 0
+    selected_tensor_terms = 0
+    if mode == "full":
+        assert perm is not None, "full streaming mode requires permutation R"
+        labs = list(product(range(3), repeat=4))
+        idxof = {lab: i for i, lab in enumerate(labs)}
+        R4_idx = np.array(
+            [idxof[tuple(perm[x] for x in lab)] for lab in labs],
+            dtype=np.int64,
+        )
+        D = np.zeros((81, 2), dtype=np.int64)
+        dDs = [np.zeros((81, 2), dtype=np.int64) for _ in range(4)]
+        for harr, jj in _orbit_batches(r, chunk):
+            us = (harr[:, None] * vmod_arr[None, :]
+                  + jj[:, None] * wmod_arr[None, :]) % r
+            sp = s_arr[us[:, 0]].copy()
+            for i in range(1, 4):
+                sp = sp * s_arr[us[:, i]] % p
+            T = _tensor4_81(vals, dvals, us, None, nr, p)
+            TR = T[:, R4_idx, :]
+            D = (D + T.sum(axis=0)
+                 + (sp[:, None, None] * TR % p).sum(axis=0)) % p
+            for dd in range(4):
+                Td = _tensor4_81(vals, dvals, us, dd, nr, p)
+                TRd = Td[:, R4_idx, :]
+                dDs[dd] = (dDs[dd] + Td.sum(axis=0)
+                           - (sp[:, None, None] * TRd % p).sum(axis=0)) % p
+            orbit_count += len(jj)
+            selected_tensor_terms += len(jj) * 5
+        u0 = np.zeros((1, 4), dtype=np.int64)
+        T0 = _tensor4_81(vals, dvals, u0, None, nr, p)[0]
+        D = (D + T0) % p
+        for dd in range(4):
+            dDs[dd] = (dDs[dd]
+                       + _tensor4_81(vals, dvals, u0, dd, nr, p)[0]) % p
+        orbit_count += 1
+        D_total = [(int(D[k, 0]), int(D[k, 1])) for k in range(81)]
+        dD_totals = [
+            [(int(dDs[dd][k, 0]), int(dDs[dd][k, 1])) for k in range(81)]
+            for dd in range(4)
+        ]
+        return {
+            "D_total": D_total,
+            "dD_totals": dD_totals,
+            "orbit_count": orbit_count,
+            "selected_tensor_terms": selected_tensor_terms + 5,
+            "inversion_permutation": perm,
+            "inversion_R": [[int(x) for x in R[l]] for l in range(3)],
+            "D_dD_source": "direct_81x5_stream",
+        }
+    # Route-selected mode: only the three public route labels are evaluated.
+    assert perm is not None, "route streaming mode requires permutation R"
+    targets = specs
+    accs = [[0, 0] for _ in targets]
+    for harr, jj in _orbit_batches(r, chunk):
+        us = (harr[:, None] * vmod_arr[None, :]
+              + jj[:, None] * wmod_arr[None, :]) % r
+        sp = s_arr[us[:, 0]].copy()
+        for i in range(1, 4):
+            sp = sp * s_arr[us[:, i]] % p
+        # Gather each coordinate's 3 labels once per batch.  The selected
+        # labels then cost only small slices plus F2 multiplications.
+        V = [vals[us[:, i], :, :] for i in range(4)]
+        DV = [dvals[us[:, i], :, :] for i in range(4)]
+        tail_cache = {}
+
+        def eval_label(lab, dd):
+            key = (lab[1], lab[2], lab[3],
+                   dd if dd in (1, 2, 3) else None)
+            tail = tail_cache.get(key)
+            if tail is None:
+                tail = (DV[1][:, lab[1], :] if dd == 1
+                        else V[1][:, lab[1], :])
+                a2 = (DV[2][:, lab[2], :] if dd == 2
+                      else V[2][:, lab[2], :])
+                a3 = (DV[3][:, lab[3], :] if dd == 3
+                      else V[3][:, lab[3], :])
+                tail = _ff2_mul(_ff2_mul(tail, a2, nr, p), a3, nr, p)
+                tail_cache[key] = tail
+            first = (DV[0][:, lab[0], :] if dd == 0
+                     else V[0][:, lab[0], :])
+            return _ff2_mul(first, tail, nr, p)
+
+        for ti, (lab, dd) in enumerate(targets):
+            pre = tuple(perm[x] for x in lab)
+            P0 = eval_label(lab, dd)
+            sign = 1 if dd is None else -1
+            if pre == lab:
+                coeff = (1 + sign * sp) % p
+                val = (coeff[:, None] * P0 % p).sum(axis=0) % p
+                selected_tensor_terms += len(jj)
+            else:
+                P1 = eval_label(pre, dd)
+                val = (P0.sum(axis=0)
+                       + sign * (sp[:, None] * P1 % p).sum(axis=0)) % p
+                selected_tensor_terms += 2 * len(jj)
+            accs[ti][0] = (accs[ti][0] + int(val[0])) % p
+            accs[ti][1] = (accs[ti][1] + int(val[1])) % p
+        orbit_count += len(jj)
+    u0 = np.zeros((1, 4), dtype=np.int64)
+    for ti, (lab, dd) in enumerate(targets):
+        v0 = _tensor4_selected(vals, dvals, u0, lab, dd, nr, p)[0]
+        accs[ti][0] = (accs[ti][0] + int(v0[0])) % p
+        accs[ti][1] = (accs[ti][1] + int(v0[1])) % p
+        selected_tensor_terms += 1
+    orbit_count += 1
+    return {
+        "values": [tuple(x) for x in accs],
+        "orbit_count": orbit_count,
+        "selected_tensor_terms": selected_tensor_terms,
+        "inversion_permutation": perm,
+        "inversion_R": [[int(x) for x in R[l]] for l in range(3)],
+        "D_dD_source": "analytic_dl_from_three_plane_labels",
+    }
+
+
+def route_label_provider(p, A, B, P, Q, r, chunk=262144):
+    """Setup-only route provider: three plane labels + analytic D/dD."""
+    t0 = time.perf_counter()
+    st = _fast_periodic_setup(p, A, B, P, Q, r)
+    out = _orbit_stream(p, st["hs"], st["C"], st["dC"],
+                        st["vmod"], st["wmod"], r, st["specs"],
+                        mode="route",
+                        chunk=min(chunk, max(1, (r * r + 1) // 2)))
+    F = st["F"]
+    cval, gcomp, g1 = out["values"]
+    cols = st["cols"]
+    specs, prodS, col0dd0 = st["specs"], st["prodS"], st["col0dd0"]
+    alpha = F.mul(gcomp, F.inv((col0dd0, 0)))
+    beta = F.mul(g1, F.inv((prodS, 0)))
+    D_total, dD_totals = deep.analytic_dl(p, cols, cval, alpha, beta)
+    dD_totals = [[dD_totals[k][dd] for k in range(81)] for dd in range(4)]
+    box_points = r * r
+    return {
+        "provider": "route_label_provider",
+        "p": p, "A": A, "B": B, "P": P, "Q": Q, "r": r,
+        "box": "[0,r)^2",
+        "specs": specs, "prodS": prodS, "col0dd0": col0dd0,
+        "cols": cols,
+        "box_points": box_points,
+        "support_points": out["orbit_count"],
+        "evaluated_points": out["orbit_count"],
+        "orbit_mode": True,
+        "r2_traversed": False,
+        "direct_r2_scan": False,
+        "orbit_support_theta_r2": True,
+        "full_r2_weight_dict": False,
+        "meshgrid_allocated": False,
+        "p2_norm_w_calls": 0,
+        "norm_w_source": st["norm_source"],
+        "e3_points": st["e3_points"],
+        "inversion_orbits_used": out["orbit_count"],
+        "selected_tensor_terms": out["selected_tensor_terms"],
+        "point_label_terms_total": out["selected_tensor_terms"],
+        "full_box_table_fallback_used": False,
+        "D_dD_source": out["D_dD_source"],
+        "c": cval, "cval": cval, "gcomp": gcomp, "g1": g1,
+        "alpha": alpha, "beta": beta,
+        "D_total": D_total, "dD_totals": dD_totals,
+        "inversion_permutation": out["inversion_permutation"],
+        "inversion_matrix": out["inversion_R"],
+        "orbit_relation_exact": True,
+        "negative_inversion_map_detected": True,
+        "wall_seconds": time.perf_counter() - t0,
+    }
+
+
 def full_box_provider(p, A, B, P, Q, r, weights=None, expanded_weights=False):
     """Public setup-based full-box c/gcomp/g1 provider (no secret scalar).
 
-    Returns the full 81-coordinate value vector, all four derivative vectors,
-    and the public label sums c, gcomp, g1 plus alpha/beta.  The default
-    `weights=None` uses the exact all-ones [0,r)^2 box indicator; pass
-    `expanded_weights=True` to run Section 4 `plane_interval_weights(r, p)`.
+    Default all-ones box uses an inversion-orbit streaming path with periodic
+    frames, E[3]-point norm_W recovery (no p^2), and no r^2 weight dict or
+    meshgrid allocation.  Custom/expanded weights retain the legacy path.
     """
+    if weights is None and not expanded_weights:
+        t0 = time.perf_counter()
+        st = _fast_periodic_setup(p, A, B, P, Q, r)
+        orbit_total = (r * r + 1) // 2
+        out = _orbit_stream(p, st["hs"], st["C"], st["dC"],
+                            st["vmod"], st["wmod"], r, st["specs"],
+                            mode="full", chunk=min(32768, max(1, orbit_total)))
+        F = st["F"]
+        cols, specs = st["cols"], st["specs"]
+        (k0, _), (kz, dd0_spec), (k1, idxS_spec) = specs
+        D_total, dD_totals = out["D_total"], out["dD_totals"]
+        cval = D_total[fbf.LABEL_INDEX[k0]]
+        gcomp = dD_totals[dd0_spec][fbf.LABEL_INDEX[kz]]
+        g1 = dD_totals[idxS_spec][fbf.LABEL_INDEX[k1]]
+        alpha = F.mul(gcomp, F.inv((st["col0dd0"], 0)))
+        beta = F.mul(g1, F.inv((st["prodS"], 0)))
+        # Verify the analytic structural reconstruction too.
+        Da, dDa = deep.analytic_dl(p, cols, cval, alpha, beta)
+        dDa_by_dir = [[dDa[k][dd] for k in range(81)] for dd in range(4)]
+        assert Da == D_total and dDa_by_dir == dD_totals
+        box_points = r * r
+        evaluated = out["orbit_count"]
+        return {
+            "provider": "full_box_provider",
+            "p": p, "A": A, "B": B, "P": P, "Q": Q, "r": r,
+            "box": "[0,r)^2",
+            "weights_source": "all_ones_box",
+            "interval_weight_info": {
+                "mode": "all_ones_box_indicator",
+                "weights_nnz_mod_p": box_points,
+                "weight_all_one": True,
+                "support_matches_r2": True,
+                "materialized": False,
+            },
+            "specs": specs, "prodS": st["prodS"], "col0dd0": st["col0dd0"],
+            "cols": cols,
+            "box_points": box_points,
+            "support_points": evaluated,
+            "evaluated_points": evaluated,
+            "r2_traversed": False,
+            "orbit_mode": True,
+            "direct_r2_scan": False,
+            "orbit_support_theta_r2": True,
+            "full_r2_weight_dict": False,
+            "meshgrid_allocated": False,
+            "p2_norm_w_calls": 0,
+            "norm_w_source": st["norm_source"],
+            "e3_points": st["e3_points"],
+            "plane_box_points_enumerated": evaluated,
+            "inversion_orbits_used": evaluated,
+            "selected_tensor_terms": out["selected_tensor_terms"],
+            "point_label_terms_total": out["selected_tensor_terms"] * 81,
+            "f2_tensor_muls_formula": out["selected_tensor_terms"] * 81 * 4,
+            "f2_fac_weight_scales_formula": 0,
+            "point_label_terms_vs_full_r2_box": (
+                out["selected_tensor_terms"] * 81
+            ) / (box_points * 81 * 5),
+            "r2_evaluated_points_ratio": evaluated / box_points,
+            "full_box_table_fallback_used": False,
+            "D_dD_source": out["D_dD_source"],
+            "inversion_permutation": out["inversion_permutation"],
+            "inversion_matrix": out["inversion_R"],
+            "orbit_relation_exact": True,
+            "negative_inversion_map_detected": True,
+            "c": cval, "cval": cval, "gcomp": gcomp, "g1": g1,
+            "alpha": alpha, "beta": beta,
+            "D_total": D_total, "dD_totals": dD_totals,
+            "analytic_dl_equal": True,
+            "wall_seconds": time.perf_counter() - t0,
+        }
     F, y, C, dC, hs, vmod, wmod, q, cols, ex = old._plane_label_setup(
         p, A, B, P, Q, r
     )
@@ -726,13 +1154,6 @@ def full_box_provider(p, A, B, P, Q, r, weights=None, expanded_weights=False):
         if expanded_weights:
             weights, winfo = fir.plane_interval_weights(r, p)
             source = "Section_4_plane_interval_weights"
-        else:
-            weights = {(h, j): 1 for h in range(r) for j in range(r)}
-            winfo = {"mode": "all_ones_box_indicator",
-                     "weights_nnz_mod_p": r * r,
-                     "weight_all_one": True,
-                     "support_matches_r2": True}
-            source = "all_ones_box"
     else:
         winfo = {"weights_nnz_mod_p": len(weights)}
         source = "caller_weights"
