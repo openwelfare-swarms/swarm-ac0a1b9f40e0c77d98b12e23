@@ -1,0 +1,134 @@
+{
+  "commands": [
+    "gcc -O3 -march=native prototypes/rho128_dp_worker.c -o reports/.build/rho128_dp_worker",
+    "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python scripts/s3_72bit_parallel_rho.py --bits 72 --workers 8 --dpbits 20 --budget-seconds 7200.0 --out reports/s3-72bit-multicore-recovery.json"
+  ],
+  "engine_checks": {
+    "orderok_all_workers": true,
+    "peak_rss_child_kib": 87132,
+    "worker_steps_sum_equals_aggregate": true
+  },
+  "fixture": {
+    "P": [
+      1546818682512361200823,
+      1935466826294283791320
+    ],
+    "bits": 72,
+    "p": 2361183241435822607173,
+    "r": 2361183241510625264539
+  },
+  "gate": "s3-72bit-multicore-recovery",
+  "limits": [
+    "Generic parallel Pollard-rho O(sqrt r) total-work model; no 80-bit/100x/256-bit claim",
+    "Distinguished-point collision accounting is exact for the executed worker steps",
+    "Worker stdout is captured in memory; per-worker RSS is peak child rusage",
+    "72-bit recovery is the sole claimed recovery on this run"
+  ],
+  "master_seed_public": 132232371044316746272,
+  "operation_model": "8 single-thread children share one point-only step function and use distinguished-point endpoint collision detection; child inputs are public (p,r,P,T_v,dp_bits,seed,step_seed,stop_path,max_segment); parent recovers plane index s from the shared DP, applies t_hat=(s-av)*bv^{-1} mod r, and verifies [t_hat]P=Q, HNF/LLL B, orthogonality and plane witness",
+  "source_sha256": {
+    "prototypes/rho128_dp_worker.c": "404e72ffe780f611e8e0afa93e6839663eb9dc8c0abfaaa201e57f634a2f806d",
+    "scripts/s3_72bit_parallel_rho.py": "35bc878b7b6d940a800b974d9e417f6ce8c1335fce9a33005509965e4bb6f939"
+  },
+  "status": "Verified exact parallel 72-bit Pollard-rho recovery",
+  "step_seed_public": 15111065706836454659,
+  "summary": {
+    "Q": [
+      1058631181802724410105,
+      1026144718094596377194
+    ],
+    "aggregate_steps": 41981968384,
+    "aggregate_steps_per_wall_second": 22162246.989997257,
+    "budget_seconds": 7200.0,
+    "collision": {
+      "a_a": 1782612168084253007740,
+      "a_b": 1936662555649522013274,
+      "b_a": 1813754597947026806619,
+      "b_b": 642329366444868617358,
+      "segment_len_a": null,
+      "segment_len_b": 3370405,
+      "worker_a": 0,
+      "worker_b": 0,
+      "x": 2299428190034144403726,
+      "y": 126736710995194421792
+    },
+    "collision_relation_verified": {
+      "endpoints_equal": true,
+      "eq_after_collision": true,
+      "s_from_collision_equals_s": true,
+      "t_hat_from_collision_equals_t": true
+    },
+    "completed_segment_steps": 41976939578,
+    "coord": 2,
+    "dp_bits": 20,
+    "dp_count": 39654,
+    "exact": {
+      "B_q": [
+        -32303866333,
+        11571212073,
+        -17642488839,
+        29537994180
+      ],
+      "Q": [
+        1058631181802724410105,
+        1026144718094596377194
+      ],
+      "eq_ok": true,
+      "exact": true,
+      "lll_steps": 130,
+      "negative_perturbed_B_fails_orth": true,
+      "negative_wrong_t_fails": true,
+      "norm_candidates": 4,
+      "orth_ok": true,
+      "q_in_plane": true,
+      "s": 423023079785330710095,
+      "t": 1595415597719350874904,
+      "t_from_B_ok": true,
+      "t_hat": 1595415597719350874904,
+      "t_hat_equals_primary_t": true
+    },
+    "found": true,
+    "orderok": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "peak_child_rss_kib": 87132,
+    "plane_target": [
+      795523917098474946463,
+      1954340239695674481036
+    ],
+    "records": 39653,
+    "s": 423023079785330710095,
+    "steps_over_sqrt_r": 0.8639685847857367,
+    "t": 1595415597719350874904,
+    "wall_seconds": 1894.3010788999964,
+    "worker_dps": [
+      4961,
+      4942,
+      5017,
+      4971,
+      5002,
+      5000,
+      4898,
+      4863
+    ],
+    "worker_steps": [
+      5261688832,
+      5221384192,
+      5225250816,
+      5278466048,
+      5260640256,
+      5260705792,
+      5228658688,
+      5245173760
+    ],
+    "worker_steps_sum": 41981968384,
+    "workers": 8
+  }
+}
