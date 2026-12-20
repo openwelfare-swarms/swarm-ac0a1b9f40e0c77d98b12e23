@@ -1,0 +1,188 @@
+{
+  "contraction": [
+    {
+      "H": 40,
+      "labels": [
+        {
+          "H": 40,
+          "ball_points": 37,
+          "exact_equal": true,
+          "label": "c",
+          "r_squared": 169,
+          "sub_r2_work": true,
+          "support_keys": 21,
+          "support_vs_r2": 4.5675675675675675,
+          "value_nonzero": true
+        },
+        {
+          "H": 40,
+          "ball_points": 37,
+          "exact_equal": true,
+          "label": "gcomp",
+          "r_squared": 169,
+          "sub_r2_work": true,
+          "support_keys": 21,
+          "support_vs_r2": 4.5675675675675675,
+          "value_nonzero": true
+        },
+        {
+          "H": 40,
+          "ball_points": 37,
+          "exact_equal": true,
+          "label": "g1",
+          "r_squared": 169,
+          "sub_r2_work": true,
+          "support_keys": 21,
+          "support_vs_r2": 4.5675675675675675,
+          "value_nonzero": true
+        }
+      ],
+      "name": "canonical_p19_r13",
+      "negative_control_ball_shift_detected": true,
+      "p": 19,
+      "r": 13,
+      "sub_r2_ball_work": true,
+      "support_keys_verified": 21,
+      "t": 7
+    },
+    {
+      "H": 40,
+      "labels": [
+        {
+          "H": 40,
+          "ball_points": 37,
+          "exact_equal": true,
+          "label": "c",
+          "r_squared": 121801,
+          "sub_r2_work": true,
+          "support_keys": 21,
+          "support_vs_r2": 3291.9189189189187,
+          "value_nonzero": true
+        },
+        {
+          "H": 40,
+          "ball_points": 37,
+          "exact_equal": true,
+          "label": "gcomp",
+          "r_squared": 121801,
+          "sub_r2_work": true,
+          "support_keys": 21,
+          "support_vs_r2": 3291.9189189189187,
+          "value_nonzero": true
+        },
+        {
+          "H": 40,
+          "ball_points": 37,
+          "exact_equal": true,
+          "label": "g1",
+          "r_squared": 121801,
+          "sub_r2_work": true,
+          "support_keys": 21,
+          "support_vs_r2": 3291.9189189189187,
+          "value_nonzero": true
+        }
+      ],
+      "name": "larger_p313_r349",
+      "negative_control_ball_shift_detected": true,
+      "p": 313,
+      "r": 349,
+      "sub_r2_ball_work": true,
+      "support_keys_verified": 21,
+      "t": 17
+    }
+  ],
+  "gate": "s4-fseries-plane-sum-contraction",
+  "input_sha256": {
+    "artifacts/prime-field-formal-source/check_formal.py": "39043baa746db8a3e0921603735b1e6fe252eb78a9cf14ccff4b992d1ebf1cd7",
+    "artifacts/prime-field-formal-source/formal.tex": "ef3a31eb9df20a422c3653692ce64539f1518e712873fd3b0e975bb050ab3728",
+    "prototypes/formal_fseries_support.py": "50df878480bbb83c277df61f920a8ca31dac141294ed2a381786a1e48364001c",
+    "scripts/s3_b_full_route.py": "61c7ce2f7aafa330f025b32588dbf0a8f77a5b6c303d579fa38175ee22914ee9"
+  },
+  "limits": [
+    "finite curves/tests only",
+    "declared ball regime H=40 has 37 points (< r^2=121,801 at r=349); this is a support-contracted partial regime, not the full [0,r)^2 plane box",
+    "full 81-coordinate Fdouble K_4 table is not constructed; Fseries support keys are reused from verified 935cdb6 and applied to the exact actual label functions",
+    "no Lp[1/2,O(1)], 100x, or 256-bit claim"
+  ],
+  "operation_model": "exact F_p2 arithmetic; declared Fseries support keys (T=4(h^2+j^2),Y=2(h+j)) with all c/alpha/beta frame factors and common fac; full route D/dD/K/B/plane/t_hat parity vs 4db063b; operation/support counts recorded; no asymptotic extrapolation",
+  "peak_rss_kib": 149844,
+  "route_parity": [
+    {
+      "B_orthogonal": true,
+      "D_dD_formal_vs_4db": true,
+      "K_exact_independent": true,
+      "c_route_vs_formal": true,
+      "name": "canonical_p19_r13",
+      "negative_mu_ok": false,
+      "negative_nonisotropic_ok": false,
+      "no_q_index": true,
+      "p": 19,
+      "plane_or_witness": true,
+      "r": 13,
+      "route_eq_ok": true,
+      "route_f2_total": 27702,
+      "route_ok": true,
+      "route_wall_seconds": 0.06628440000349656,
+      "t": 7,
+      "t_hat": 7,
+      "t_hat_matches_t": true
+    },
+    {
+      "B_orthogonal": true,
+      "D_dD_formal_vs_4db": true,
+      "K_exact_independent": true,
+      "c_route_vs_formal": true,
+      "name": "larger_p313_r349",
+      "negative_mu_ok": false,
+      "negative_nonisotropic_ok": false,
+      "no_q_index": true,
+      "p": 313,
+      "plane_or_witness": true,
+      "r": 349,
+      "route_eq_ok": true,
+      "route_f2_total": 283078,
+      "route_ok": true,
+      "route_wall_seconds": 0.6772278000134975,
+      "t": 17,
+      "t_hat": 17,
+      "t_hat_matches_t": true
+    }
+  ],
+  "status": "Verified finite exact Fseries-support c/alpha/beta ball-regime contraction and full 4db063b parity on p19/r13,p37/r31,p67/r73,p313/r349; no Lp/100x/256-bit claim",
+  "terminal_support": [
+    {
+      "W0": 566,
+      "W_l": 144,
+      "l": 6,
+      "p": 313,
+      "r": 283,
+      "r2_over_terminal": 2.443898568856611,
+      "r_squared": 80089,
+      "terminal_nonnegative_points": 32771,
+      "terminal_smaller_than_r2": true
+    },
+    {
+      "W0": 698,
+      "W_l": 147,
+      "l": 6,
+      "p": 313,
+      "r": 349,
+      "r2_over_terminal": 3.5670649563638492,
+      "r_squared": 121801,
+      "terminal_nonnegative_points": 34146,
+      "terminal_smaller_than_r2": true
+    },
+    {
+      "W0": 2174,
+      "W_l": 149,
+      "l": 7,
+      "p": 1033,
+      "r": 1087,
+      "r2_over_terminal": 33.682126567844925,
+      "r_squared": 1181569,
+      "terminal_nonnegative_points": 35080,
+      "terminal_smaller_than_r2": true
+    }
+  ],
+  "wall_seconds": 5.321137199993245
+}
