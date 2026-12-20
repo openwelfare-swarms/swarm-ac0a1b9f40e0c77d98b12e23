@@ -1,0 +1,60 @@
+codex_advisor_prompt bytes_total=1404
+codex_advisor_session raw_slug=s4-jet-direct-output-contraction-ring normalized_slug=s4-jet-direct-output-contraction-ring mode=create sid_prefix=pending- phase=none model=gpt-6.3-astra provider=codex
+codex_advisor_provider_stderr bytes=6353 shown=tail
+dinates are linearly independent multilinear forms on independent factor inputs, output-mode flattening gives a lower bound of 19 scalar products with linear reconstruction. Changing the invariant basis cannot beat that bound. Fixed-space dimension alone does not establish independence.
+
+However, the README’s identity, **if \(K\) is bilinear as written**, imposes a much stronger restriction.
+
+Choose a basis \(x_1,\ldots,x_m\) from the distinct \(C[u]\). The linear map
+\[
+\Delta(x)=K(x,C[0])
+\]
+satisfies \(\Delta(x_i)=x_i\otimes x_i\). For any \(C[u]=\sum_i a_i x_i\), comparing coefficients in
+\[
+\Delta(C[u])=C[u]\otimes C[u]
+\]
+forces \(a_i^2=a_i\) and \(a_i a_j=0\) for \(i\ne j\). Thus there are at most three distinct values.
+
+Equality of two values propagates under translation by the original identity and independence of distinct values. Consequently, the minimal period \(m\) divides \(r\), so \(m=1\) or \(3\).
+
+The derivatives share this period: subtract the differentiated identities at \(v=m\) and \(v=0\), then sum over each residue class modulo \(m\). The left side telescopes, forcing the constant right side to vanish since \(p\nmid r/m\). The resulting tensor equality makes successive derivative increments equal and parallel to \(C[u]\); telescoping again forces zero increments.
+
+Hence a single linear map \(A\) exists with \(dC[u]=AC[u]\). Compute only the three independent value coordinates and reconstruct each derivative sum by applying \(A\) to its corresponding factor.
+
+**2. Box factorization.** Under those assumptions, sign-shrinking recursion is unnecessary:
+\[
+S=(r/m)^2\sum_{h,j<m}T(h,j).
+\]
+At most nine index pairs suffice, without orbit expansion.
+
+**Falsification check:** Find four distinct \(C[u]\) in one existing instance. That immediately disproves the bilinear interpretation. If \(K_D\) instead acts on quadratic lifts, this collapse does not follow; the actual lifted identity is essential before claiming either optimization.
+tokens used
+11,070
+codex_advisor_complete status=0 provider=codex
+**1. Rank obstruction.** If the 19 selected output coordinates are linearly independent multilinear forms on independent factor inputs, output-mode flattening gives a lower bound of 19 scalar products with linear reconstruction. Changing the invariant basis cannot beat that bound. Fixed-space dimension alone does not establish independence.
+
+However, the README’s identity, **if \(K\) is bilinear as written**, imposes a much stronger restriction.
+
+Choose a basis \(x_1,\ldots,x_m\) from the distinct \(C[u]\). The linear map
+\[
+\Delta(x)=K(x,C[0])
+\]
+satisfies \(\Delta(x_i)=x_i\otimes x_i\). For any \(C[u]=\sum_i a_i x_i\), comparing coefficients in
+\[
+\Delta(C[u])=C[u]\otimes C[u]
+\]
+forces \(a_i^2=a_i\) and \(a_i a_j=0\) for \(i\ne j\). Thus there are at most three distinct values.
+
+Equality of two values propagates under translation by the original identity and independence of distinct values. Consequently, the minimal period \(m\) divides \(r\), so \(m=1\) or \(3\).
+
+The derivatives share this period: subtract the differentiated identities at \(v=m\) and \(v=0\), then sum over each residue class modulo \(m\). The left side telescopes, forcing the constant right side to vanish since \(p\nmid r/m\). The resulting tensor equality makes successive derivative increments equal and parallel to \(C[u]\); telescoping again forces zero increments.
+
+Hence a single linear map \(A\) exists with \(dC[u]=AC[u]\). Compute only the three independent value coordinates and reconstruct each derivative sum by applying \(A\) to its corresponding factor.
+
+**2. Box factorization.** Under those assumptions, sign-shrinking recursion is unnecessary:
+\[
+S=(r/m)^2\sum_{h,j<m}T(h,j).
+\]
+At most nine index pairs suffice, without orbit expansion.
+
+**Falsification check:** Find four distinct \(C[u]\) in one existing instance. That immediately disproves the bilinear interpretation. If \(K_D\) instead acts on quadratic lifts, this collapse does not follow; the actual lifted identity is essential before claiming either optimization.

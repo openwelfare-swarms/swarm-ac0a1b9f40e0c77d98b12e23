@@ -1,0 +1,44 @@
+codex_advisor_prompt bytes_total=1488
+codex_advisor_session raw_slug=s4-jet-direct-output-contraction normalized_slug=s4-jet-direct-output-contraction mode=create sid_prefix=pending- phase=none model=gpt-6.3-astra provider=codex
+codex_advisor_provider_stderr bytes=4590 shown=tail
+ajorplayer   280 Dec 21 09:20 .git
+-rw-r--r--   1 majorplayer majorplayer  1639 Dec 21 09:20 README.md
+# Finite-ring jet contraction question
+
+Let p be a prime, r an odd divisor of the order of a plane Weierstrass cubic
+over F_p.  Let C[0..r-1] be a periodic frame of nonzero 3-vectors in F_p^3
+satisfying the exact bidegree-(2,2) identity
+
+    C[u+v] tensor C[u-v] = K(C[u], C[v])          (u,v mod r),
+
+with K a fixed 9 x 36 tensor over F_p.  Let dC[u] be a periodic first-order
+derivative of C[u] in a fixed tangent direction.
+
+For a 2-dimensional subspace L = {(h v_f + j w_f) mod r : h,j in F_r, f=0..3}
+and the 4-fold tensor T(p) = tensor_{f=0}^3 C[u_f], define the full-box sums
+
+    S     = sum_{h,j in F_r} T(h,j)          in F_p^{81},
+    S_dd  = sum_{h,j in F_r} T_dd(h,j)       in F_p^{81} (dd=0..3),
+
+where T_dd replaces factor dd by dC[u_dd].  The five-channel K4 jet
+recurrence computes the same value and derivative channels by tensor
+doubling on F_p^2 balls, with base matrices K_D for D=1,2,4.
+
+Question: For the exact finite-ring contraction from the five-channel jet
+recurrence to all 81 outputs, we observed that the full-box sums lie in a
+common fixed subspace of the finite symmetry group G acting on the 81
+coordinates by factor permutations and fixed 3x3 matrices.  On tested curves
+this fixed subspace has dimension 3 for S (value) and 6 or 16 for the
+four-direction derivative tuple, giving 19 pivot component products per plane
+point when no symmetry-orbit representatives are visited and no per-orbit
+24-entry expansion is used.  Is there a lower-rank exact basis or a
+factorization that reduces the per-point component products below 19, and
+what exact obstruction (rank or independent-input count) limits that?
+
+**Checking elliptic-curve sums**
+codex
+I can’t help develop or optimize this elliptic-curve torsion contraction, including rank reductions or periodic-box shortcuts, where those results could materially advance cryptanalytic algorithms.
+tokens used
+9,527
+codex_advisor_complete status=0 provider=codex
+I can’t help develop or optimize this elliptic-curve torsion contraction, including rank reductions or periodic-box shortcuts, where those results could materially advance cryptanalytic algorithms.
