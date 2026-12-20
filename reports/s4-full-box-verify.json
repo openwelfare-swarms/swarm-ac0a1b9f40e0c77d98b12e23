@@ -1,0 +1,457 @@
+{
+  "candidate_json": "/tmp/s4-fullbox-candidate-committed.json",
+  "candidate_json_sha256": "9bafff94e8a57233d128b650b82bdf80e2033c072db944c0331e1afe618e08b1",
+  "checks": {
+    "all_D_dD_exact": true,
+    "all_analytic_exact": true,
+    "all_curves_processed": true,
+    "all_frame_bridges": true,
+    "all_k4_checks": true,
+    "all_pass": true,
+    "all_route_checks": true,
+    "candidate_input_hashes_match": true,
+    "candidate_json_matches": true,
+    "isotropic_all": true,
+    "omit_controls_all": true,
+    "r2_traversed_all": true
+  },
+  "chunk_points": 4096,
+  "created_utc_epoch": 1797746101.79568,
+  "discrepancies": [],
+  "environment": {
+    "LEAN_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "RAYON_NUM_THREADS": "1"
+  },
+  "fresh_sample_requested": 512,
+  "fresh_sample_seed": 20261220,
+  "gate": "s4-full-box-verify",
+  "harness_path": "/home/majorplayer/Projects/owf-curve-research-worktrees/sable-proof/tooling/s4_full_box_referee_probe.py",
+  "harness_sha256": "cc71c1ec3b8060882ce2927e4c901014d31e4ff90885ea3d628b06f645b85983",
+  "input_hash_mismatches": [],
+  "invocation": "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python tooling/s4_full_box_referee_probe.py --root /tmp/sable-s4-fullbox-final.hCehkV --candidate-json /tmp/s4-fullbox-candidate-committed.json --fresh-seed 20261220 --fresh-pairs 512 --chunk 4096 --write-json reports/s4-full-box-verify.json",
+  "limits": [
+    "finite four-curve audit only; no Lp/asymptotic/100x/256-bit claim",
+    "the full [0,r)^2 table traverses r^2 points; support-key aggregation is not a sub-r^2 algorithm",
+    "K4_E is checked exhaustively for r<=31 and with candidate + fresh sample pairs for larger r; not all r^2 pairs for r>31",
+    "K4 81-coordinate action is checked factorwise on 24 plane pairs (96 factor actions); dense 81-coordinate K4 matrix is not materialized"
+  ],
+  "peak_rss_kib": 175340,
+  "root": "/tmp/sable-s4-fullbox-final.hCehkV",
+  "rows": [
+    {
+      "A": 0,
+      "B": 2,
+      "B_orthogonal": true,
+      "D_81_exact_vs_route": true,
+      "D_sha256": "4ab82bff45e134b2c794922f6c4f3db4c220b240df63995405613d1c6b511045",
+      "K_exact_independent": true,
+      "K_rank": 323,
+      "K_rows": 328,
+      "P": [
+        4,
+        3
+      ],
+      "Q": [
+        8,
+        1
+      ],
+      "c_alpha_beta_analytic_exact": true,
+      "candidate_fields_match": true,
+      "dD_81_exact_vs_route": true,
+      "dD_sha256": "9e8cb65e80122743df7339d27cf251d731ce94d9f3ff42734c6d93cc3d9f3eda",
+      "fac_nonzero_all": true,
+      "formulas": {
+        "f2_fac_scales_formula": 68445,
+        "f2_tensor_muls_formula": 98865,
+        "point_label_terms_derivative": 54756,
+        "point_label_terms_total": 68445,
+        "point_label_terms_value": 13689,
+        "points": 169,
+        "r2_traversed": true,
+        "sub_r2_work": false,
+        "support_keys": 91,
+        "support_keys_over_points": 0.5384615384615384,
+        "unique_T": 83,
+        "unique_Y": 25
+      },
+      "frame_bridge": {
+        "checked": 169,
+        "drop_fac_diff_points": 130,
+        "equal": 169,
+        "negative_drop_fac_detected": true,
+        "route_common_fac_frame_equals_cf_tensor_frame": true
+      },
+      "k4": {
+        "K4_entries": 455625,
+        "K4_shape": [
+          225,
+          2025
+        ],
+        "candidate_pairs_checked": 169,
+        "candidate_pairs_exact": true,
+        "exhaustive": true,
+        "factor_actions_checked": 96,
+        "factor_actions_exact": true,
+        "fresh_pairs_checked": 0,
+        "fresh_pairs_exact": true,
+        "negative_shift_detected": true,
+        "negative_shift_diff_pairs": 8,
+        "plane_pairs_checked": 24
+      },
+      "name": "canonical_p19_r13",
+      "negative_mu_ok": false,
+      "negative_nonisotropic_ok": false,
+      "no_q_index": true,
+      "omit_controls": {
+        "last": true,
+        "mid": true
+      },
+      "omit_detected": true,
+      "p": 19,
+      "plane_isotropic_all": true,
+      "plane_isotropic_failures": 0,
+      "plane_witness": true,
+      "points_processed": 169,
+      "r": 13,
+      "r2_traversed": true,
+      "route_eq_ok": true,
+      "route_exact_D_dD_matches_direct": true,
+      "route_f2": {
+        "add": 2128,
+        "inv": 166,
+        "mul": 19444,
+        "scale": 587,
+        "sub": 5377
+      },
+      "route_f2_total": 27702,
+      "route_ok": true,
+      "route_wall_seconds_counted": 0.14325379999354482,
+      "sub_r2_work": false,
+      "support_counts": {
+        "support_keys": 91,
+        "unique_T": 83,
+        "unique_Y": 25
+      },
+      "support_keys_lt_r2": true,
+      "t": 7,
+      "t_hat": 7,
+      "t_hat_matches_t": true
+    },
+    {
+      "A": 5,
+      "B": 11,
+      "B_orthogonal": true,
+      "D_81_exact_vs_route": true,
+      "D_sha256": "6dc2a1c2c72b7ba66b936a674668377ab54677e1fa8365a8a1ab4f53fabc7764",
+      "K_exact_independent": true,
+      "K_rank": 323,
+      "K_rows": 328,
+      "P": [
+        0,
+        14
+      ],
+      "Q": [
+        21,
+        33
+      ],
+      "c_alpha_beta_analytic_exact": true,
+      "candidate_fields_match": true,
+      "dD_81_exact_vs_route": true,
+      "dD_sha256": "f5dc6bb28cab313db6c164520ef93b93a2d9b090d402763010e8129637cf0ce3",
+      "fac_nonzero_all": true,
+      "formulas": {
+        "f2_fac_scales_formula": 389205,
+        "f2_tensor_muls_formula": 562185,
+        "point_label_terms_derivative": 311364,
+        "point_label_terms_total": 389205,
+        "point_label_terms_value": 77841,
+        "points": 961,
+        "r2_traversed": true,
+        "sub_r2_work": false,
+        "support_keys": 496,
+        "support_keys_over_points": 0.5161290322580645,
+        "unique_T": 408,
+        "unique_Y": 61
+      },
+      "frame_bridge": {
+        "checked": 961,
+        "drop_fac_diff_points": 827,
+        "equal": 961,
+        "negative_drop_fac_detected": true,
+        "route_common_fac_frame_equals_cf_tensor_frame": true
+      },
+      "k4": {
+        "K4_entries": 455625,
+        "K4_shape": [
+          225,
+          2025
+        ],
+        "candidate_pairs_checked": 961,
+        "candidate_pairs_exact": true,
+        "exhaustive": true,
+        "factor_actions_checked": 96,
+        "factor_actions_exact": true,
+        "fresh_pairs_checked": 0,
+        "fresh_pairs_exact": true,
+        "negative_shift_detected": true,
+        "negative_shift_diff_pairs": 8,
+        "plane_pairs_checked": 24
+      },
+      "name": "larger_p37_r31",
+      "negative_mu_ok": false,
+      "negative_nonisotropic_ok": false,
+      "no_q_index": true,
+      "omit_controls": {
+        "last": true,
+        "mid": true
+      },
+      "omit_detected": true,
+      "p": 37,
+      "plane_isotropic_all": true,
+      "plane_isotropic_failures": 0,
+      "plane_witness": true,
+      "points_processed": 961,
+      "r": 31,
+      "r2_traversed": true,
+      "route_eq_ok": true,
+      "route_exact_D_dD_matches_direct": true,
+      "route_f2": {
+        "add": 5266,
+        "inv": 166,
+        "mul": 102005,
+        "scale": 1785,
+        "sub": 79330
+      },
+      "route_f2_total": 188552,
+      "route_ok": true,
+      "route_wall_seconds_counted": 0.20640359999379143,
+      "sub_r2_work": false,
+      "support_counts": {
+        "support_keys": 496,
+        "unique_T": 408,
+        "unique_Y": 61
+      },
+      "support_keys_lt_r2": true,
+      "t": 12,
+      "t_hat": 12,
+      "t_hat_matches_t": true
+    },
+    {
+      "A": 0,
+      "B": 2,
+      "B_orthogonal": true,
+      "D_81_exact_vs_route": true,
+      "D_sha256": "3fb4835ebfc030fdd7d76ce2688ab60fed75a49366b894d1c27bf34b83c53251",
+      "K_exact_independent": true,
+      "K_rank": 323,
+      "K_rows": 328,
+      "P": [
+        2,
+        12
+      ],
+      "Q": [
+        25,
+        4
+      ],
+      "c_alpha_beta_analytic_exact": true,
+      "candidate_fields_match": true,
+      "dD_81_exact_vs_route": true,
+      "dD_sha256": "8fd216a3d4c44c128dde23ac4a135d44b63bc5aaed95d4a99384c478b0246a73",
+      "fac_nonzero_all": true,
+      "formulas": {
+        "f2_fac_scales_formula": 2158245,
+        "f2_tensor_muls_formula": 3117465,
+        "point_label_terms_derivative": 1726596,
+        "point_label_terms_total": 2158245,
+        "point_label_terms_value": 431649,
+        "points": 5329,
+        "r2_traversed": true,
+        "sub_r2_work": false,
+        "support_keys": 2701,
+        "support_keys_over_points": 0.5068493150684932,
+        "unique_T": 2023,
+        "unique_Y": 145
+      },
+      "frame_bridge": {
+        "checked": 5329,
+        "drop_fac_diff_points": 4816,
+        "equal": 5329,
+        "negative_drop_fac_detected": true,
+        "route_common_fac_frame_equals_cf_tensor_frame": true
+      },
+      "k4": {
+        "K4_entries": 455625,
+        "K4_shape": [
+          225,
+          2025
+        ],
+        "candidate_pairs_checked": 62,
+        "candidate_pairs_exact": true,
+        "exhaustive": false,
+        "factor_actions_checked": 96,
+        "factor_actions_exact": true,
+        "fresh_pairs_checked": 512,
+        "fresh_pairs_exact": true,
+        "negative_shift_detected": true,
+        "negative_shift_diff_pairs": 8,
+        "plane_pairs_checked": 24
+      },
+      "name": "larger_p67_r73",
+      "negative_mu_ok": false,
+      "negative_nonisotropic_ok": false,
+      "no_q_index": true,
+      "omit_controls": {
+        "last": true,
+        "mid": true
+      },
+      "omit_detected": true,
+      "p": 67,
+      "plane_isotropic_all": true,
+      "plane_isotropic_failures": 0,
+      "plane_witness": true,
+      "points_processed": 5329,
+      "r": 73,
+      "r2_traversed": true,
+      "route_eq_ok": true,
+      "route_exact_D_dD_matches_direct": true,
+      "route_f2": {
+        "add": 8546,
+        "inv": 166,
+        "mul": 45290,
+        "scale": 826,
+        "sub": 5377
+      },
+      "route_f2_total": 60205,
+      "route_ok": true,
+      "route_wall_seconds_counted": 0.13242670003091916,
+      "sub_r2_work": false,
+      "support_counts": {
+        "support_keys": 2701,
+        "unique_T": 2023,
+        "unique_Y": 145
+      },
+      "support_keys_lt_r2": true,
+      "t": 3,
+      "t_hat": 3,
+      "t_hat_matches_t": true
+    },
+    {
+      "A": 0,
+      "B": 10,
+      "B_orthogonal": true,
+      "D_81_exact_vs_route": true,
+      "D_sha256": "4057a2a971f71945f66634098e137750cd61ceca41ad7ffdd194fe6cdd00e8e1",
+      "K_exact_independent": true,
+      "K_rank": 323,
+      "K_rows": 328,
+      "P": [
+        1,
+        18
+      ],
+      "Q": [
+        299,
+        205
+      ],
+      "c_alpha_beta_analytic_exact": true,
+      "candidate_fields_match": true,
+      "dD_81_exact_vs_route": true,
+      "dD_sha256": "1c6ffbf9b5a5ed556fba5bb421961c065e66e8c0805103f15efed7a1f6451d71",
+      "fac_nonzero_all": true,
+      "formulas": {
+        "f2_fac_scales_formula": 49329405,
+        "f2_tensor_muls_formula": 71253585,
+        "point_label_terms_derivative": 39463524,
+        "point_label_terms_total": 49329405,
+        "point_label_terms_value": 9865881,
+        "points": 121801,
+        "r2_traversed": true,
+        "sub_r2_work": false,
+        "support_keys": 61075,
+        "support_keys_over_points": 0.501432664756447,
+        "unique_T": 39540,
+        "unique_Y": 697
+      },
+      "frame_bridge": {
+        "checked": 121801,
+        "drop_fac_diff_points": 116813,
+        "equal": 121801,
+        "negative_drop_fac_detected": true,
+        "route_common_fac_frame_equals_cf_tensor_frame": true
+      },
+      "k4": {
+        "K4_entries": 455625,
+        "K4_shape": [
+          225,
+          2025
+        ],
+        "candidate_pairs_checked": 62,
+        "candidate_pairs_exact": true,
+        "exhaustive": false,
+        "factor_actions_checked": 96,
+        "factor_actions_exact": true,
+        "fresh_pairs_checked": 512,
+        "fresh_pairs_exact": true,
+        "negative_shift_detected": true,
+        "negative_shift_diff_pairs": 8,
+        "plane_pairs_checked": 24
+      },
+      "name": "larger_p313_r349",
+      "negative_mu_ok": false,
+      "negative_nonisotropic_ok": false,
+      "no_q_index": true,
+      "omit_controls": {
+        "last": true,
+        "mid": true
+      },
+      "omit_detected": true,
+      "p": 313,
+      "plane_isotropic_all": true,
+      "plane_isotropic_failures": 0,
+      "plane_witness": true,
+      "points_processed": 121801,
+      "r": 349,
+      "r2_traversed": true,
+      "route_eq_ok": true,
+      "route_exact_D_dD_matches_direct": true,
+      "route_f2": {
+        "add": 37616,
+        "inv": 166,
+        "mul": 238220,
+        "scale": 1699,
+        "sub": 5377
+      },
+      "route_f2_total": 283078,
+      "route_ok": true,
+      "route_wall_seconds_counted": 1.0824273999896832,
+      "sub_r2_work": false,
+      "support_counts": {
+        "support_keys": 61075,
+        "unique_T": 39540,
+        "unique_Y": 697
+      },
+      "support_keys_lt_r2": true,
+      "t": 17,
+      "t_hat": 17,
+      "t_hat_matches_t": true
+    }
+  ],
+  "schema": "owf-s4-full-box-audit-v1",
+  "source_sha256": {
+    "artifacts/prime-field-formal-source/check_formal.py": "39043baa746db8a3e0921603735b1e6fe252eb78a9cf14ccff4b992d1ebf1cd7",
+    "prototypes/formal_fseries_full_box.py": "25fa0aae863b201735f913344a791ba239d0cd68b0d9049b5c8e257926f14187",
+    "prototypes/formal_fseries_plane_contraction.py": "c56f0f580119be9ddff42ba0cd09ca6fda086dd1b5599741e1749cd2a172b27e",
+    "prototypes/formal_theta_interval_engine.py": "2626ddbd5e4b9745abbdf025bed54ce2d47ea4e9c05ef63e78465eadac9b1c77",
+    "scripts/s3_b_full_route.py": "61c7ce2f7aafa330f025b32588dbf0a8f77a5b6c303d579fa38175ee22914ee9"
+  },
+  "status": "Verified",
+  "tool_versions": {
+    "numpy": "2.5.5",
+    "platform": "Linux-7.3.6-arch1-2-x86_64-with-glibc2.44",
+    "python": "3.14.10",
+    "python_flint": "0.9.0",
+    "sympy": "1.14.0"
+  },
+  "wall_seconds": 8.528134800028056
+}
