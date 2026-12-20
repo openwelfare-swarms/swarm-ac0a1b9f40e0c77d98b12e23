@@ -131,7 +131,97 @@ def _provider_full_box(ctx):
     }
 
 
-PROVIDERS = {"full-box": _provider_full_box}
+def _provider_k4_full_box(ctx):
+    """Setup-based full-box c/gcomp/g1 provider from brine's K4 module.
+
+    Uses the route's already-computed frames/plane (including any negative
+    mutation) via a scoped setup override, and passes only public (p,A,B,P,Q,r)
+    to the provider.  No `formal_fseries_full_box.full_box_table` fallback is
+    permitted while this provider runs.
+    """
+    import s4_k4_full_derivative_box as k4
+    import geom_e2e_prototype as base
+    import s3_b_full_route as route
+    import s3_scalable_b as sb
+
+    call = ctx.get("call_context")
+    if call is None:
+        raise RuntimeError("K4 provider has no captured route call context")
+    p, A, B, P, Q, r = (
+        call["p"], call["A"], call["B"], call["P"], call["Q"], call["r"]
+    )
+    ex = sb.extract_B(p, A, P, Q, r)
+    if ex["q"] is None or not ex["q_in_plane"]:
+        raise RuntimeError("public B extraction failed inside K4 provider")
+
+    original_setup = k4.old._plane_label_setup
+
+    def route_setup(_p, _A, _B, _P, _Q, _r):
+        return (
+            base.make_F2(_p),
+            ctx["y"], ctx["C"], ctx["dC"], ctx["hs"],
+            ctx["vmod"], ctx["wmod"], ex["q"], ex["cols"], ex,
+        )
+
+    k4.old._plane_label_setup = route_setup
+    try:
+        res = k4.full_box_provider(
+            p, A, B, P, Q, r, weights=None, expanded_weights=False
+        )
+    finally:
+        k4.old._plane_label_setup = original_setup
+
+    if res.get("full_box_table_fallback_used") is not False:
+        raise RuntimeError("K4 full_box_provider reports a full_box_table fallback")
+    values = [res.get("cval", res.get("c")), res["gcomp"], res["g1"]]
+    if any(v is None for v in values):
+        raise RuntimeError("K4 full_box_provider did not return c/gcomp/g1")
+    support_points = int(res.get("support_points", 0))
+    if support_points != r * r:
+        raise RuntimeError(
+            f"K4 full-box provider support {support_points} != r^2 {r * r}"
+        )
+    return values, {
+        "provider": "s4_k4_full_derivative_box.full_box_provider",
+        "full_box": True,
+        "points_covered": support_points,
+        "support_points": support_points,
+        "r2_traversed": bool(res.get("r2_traversed")),
+        "weights_source": res.get("weights_source", "unknown"),
+        "weights_info": res.get("interval_weight_info", {}),
+        "point_label_terms_formula": int(
+            res.get("point_label_terms_total", 5 * 81 * r * r)
+        ),
+        "f2_tensor_muls_formula": int(
+            res.get("f2_tensor_muls_formula", 5 * r * r * 117)
+        ),
+        "full_box_table_fallback_used": bool(
+            res.get("full_box_table_fallback_used")
+        ),
+        "k4_recursion_table_used": bool(res.get("k4_recursion_table_used", False)),
+    }
+
+
+@contextlib.contextmanager
+def _forbid_full_box_fallback():
+    """Make an accidental r^2 full_box_table fallback fail loudly."""
+    import formal_fseries_full_box as ffbox
+
+    original = ffbox.full_box_table
+    def forbidden(*_args, **_kwargs):
+        raise RuntimeError("r^2 formal_fseries_full_box.full_box_table fallback invoked")
+
+    ffbox.full_box_table = forbidden
+    try:
+        yield
+    finally:
+        ffbox.full_box_table = original
+
+
+PROVIDERS = {
+    "full-box": _provider_full_box,
+    "k4-full-box": _provider_k4_full_box,
+}
 
 
 def _apply_provider(route_ns, provider_kind):
@@ -143,11 +233,14 @@ def _apply_provider(route_ns, provider_kind):
 
     orig_precompute = route_ns["_precompute_eval_tables"]
     orig_eval = route_ns["_eval_labels_batch"]
+    orig_scalable = route_ns.get("_scalable_route")
     state = {
         "provider_kind": provider_kind,
         "originals": {"_precompute_eval_tables": orig_precompute,
-                      "_eval_labels_batch": orig_eval},
+                      "_eval_labels_batch": orig_eval,
+                      "_scalable_route": orig_scalable},
         "setup": None,
+        "call_context": None,
         "calls": 0,
         "provider_wall_seconds": 0.0,
         "provider_points": 0,
@@ -158,6 +251,12 @@ def _apply_provider(route_ns, provider_kind):
         state["setup"] = {"p": p, "y": y, "C": C, "dC": dC, "hs": hs, "r": r}
         return orig_precompute(p, y, C, dC, hs, r)
 
+    def capture_scalable(p, A, B, P, Q, r, *a, **kw):
+        state["call_context"] = {
+            "p": p, "A": A, "B": B, "P": P, "Q": Q, "r": r
+        }
+        return orig_scalable(p, A, B, P, Q, r, *a, **kw)
+
     def formal_eval_labels(p, nr, y, r, vmod, wmod, vals, dvals,
                            fac_table, specs, dtype=None, chunk=128):
         setup = state["setup"]
@@ -165,6 +264,7 @@ def _apply_provider(route_ns, provider_kind):
             raise RuntimeError("formal provider called without matching setup")
         ctx = {
             **setup,
+            "call_context": state.get("call_context"),
             "nr": nr,
             "vmod": vmod,
             "wmod": wmod,
@@ -174,7 +274,13 @@ def _apply_provider(route_ns, provider_kind):
             "specs": specs,
         }
         t0 = time.perf_counter()
-        values, metadata = PROVIDERS[provider_kind](ctx)
+        if provider_kind == "k4-full-box":
+            with _forbid_full_box_fallback():
+                values, metadata = PROVIDERS[provider_kind](ctx)
+            metadata = dict(metadata)
+            metadata["no_r2_fallback"] = True
+        else:
+            values, metadata = PROVIDERS[provider_kind](ctx)
         elapsed = time.perf_counter() - t0
         if not (isinstance(values, (list, tuple)) and len(values) == 3):
             raise ValueError("formal provider must return all three label sums")
@@ -188,6 +294,8 @@ def _apply_provider(route_ns, provider_kind):
 
     route_ns["_precompute_eval_tables"] = capture_precompute
     route_ns["_eval_labels_batch"] = formal_eval_labels
+    if orig_scalable is not None:
+        route_ns["_scalable_route"] = capture_scalable
     route_ns["_s4_formal_state"] = state
     return state
 
@@ -202,6 +310,7 @@ def formal_label_context(route_ns, provider_kind="full-box"):
     """Temporarily apply provider wrappers to an unpatched route module."""
     previous_pre = route_ns["_precompute_eval_tables"]
     previous_eval = route_ns["_eval_labels_batch"]
+    previous_scalable = route_ns.get("_scalable_route")
     previous_state = route_ns.get("_s4_formal_state")
     route_ns.pop("_s4_formal_state", None)
     state = _apply_provider(route_ns, provider_kind)
@@ -210,6 +319,8 @@ def formal_label_context(route_ns, provider_kind="full-box"):
     finally:
         route_ns["_precompute_eval_tables"] = previous_pre
         route_ns["_eval_labels_batch"] = previous_eval
+        if previous_scalable is not None:
+            route_ns["_scalable_route"] = previous_scalable
         if previous_state is None:
             route_ns.pop("_s4_formal_state", None)
         else:
@@ -414,6 +525,16 @@ def _parity_compare(ref: dict, got: dict, fixture: dict) -> dict:
         "provider_points_full_box": bool(
             state.get("last_metadata", {}).get("points_covered") == fixture["r"] ** 2
         ),
+        "provider_no_r2_fallback": bool(
+            state.get("last_metadata", {}).get("no_r2_fallback")
+        ),
+        "provider_weights_source": state.get("last_metadata", {}).get("weights_source"),
+        "provider_terms_formula": state.get("last_metadata", {}).get(
+            "point_label_terms_formula"
+        ),
+        "provider_k4_recursion_table_used": state.get("last_metadata", {}).get(
+            "k4_recursion_table_used"
+        ),
     }
 
 
@@ -522,24 +643,32 @@ def run_integration(args):
                 "source_sha256": gate_data.get("candidate", {}).get("source_sha256", {}),
             }
 
-    all_rows = all(
-        r["checks"].get("both_ran")
-        and r["checks"].get("all_21_keys_equal")
-        and r["checks"].get("D_equal")
-        and r["checks"].get("dD_equal")
-        and r["checks"].get("K_equal")
-        and r["checks"].get("B_extract_equal")
-        and r["checks"].get("B_orthogonal")
-        and r["checks"].get("plane_witness")
-        and r["checks"].get("t_hat_expected")
-        and r["checks"].get("eq_ok")
-        and r["checks"].get("ok")
-        and r["checks"].get("no_q_index")
-        and r["checks"].get("K_indep_equal")
-        and r["checks"].get("provider_full_box")
-        and r["checks"].get("provider_points_full_box")
-        for r in rows
-    )
+    require_no_fallback = args.provider == "k4-full-box"
+
+    def row_ok(row):
+        checks = row["checks"]
+        ok = (
+            checks.get("both_ran")
+            and checks.get("all_21_keys_equal")
+            and checks.get("D_equal")
+            and checks.get("dD_equal")
+            and checks.get("K_equal")
+            and checks.get("B_extract_equal")
+            and checks.get("B_orthogonal")
+            and checks.get("plane_witness")
+            and checks.get("t_hat_expected")
+            and checks.get("eq_ok")
+            and checks.get("ok")
+            and checks.get("no_q_index")
+            and checks.get("K_indep_equal")
+            and checks.get("provider_full_box")
+            and checks.get("provider_points_full_box")
+        )
+        if require_no_fallback:
+            ok = ok and checks.get("provider_no_r2_fallback") is True
+        return bool(ok)
+
+    all_rows = all(row_ok(r) for r in rows)
     out = {
         "gate": "s4-fseries-route-integration",
         "schema": "owf-s4-route-integration-v1",
@@ -560,15 +689,27 @@ def run_integration(args):
                 if (candidate_root / "prototypes" / "formal_fseries_full_box.py").is_file()
                 else "absent"
             ),
+            "candidate/prototypes/s4_k4_full_derivative_box.py": (
+                file_sha(candidate_root / "prototypes" / "s4_k4_full_derivative_box.py")
+                if (candidate_root / "prototypes" / "s4_k4_full_derivative_box.py").is_file()
+                else "absent"
+            ),
         },
         "provider_sources": {
             "route": str(candidate_root / "scripts" / "s3_b_full_route.py"),
             "full_box": str(candidate_root / "prototypes" / "formal_fseries_full_box.py"),
+            "k4_full_box": str(
+                candidate_root / "prototypes" / "s4_k4_full_derivative_box.py"
+            ),
         },
         "rows": rows,
         "negatives": negatives,
         "all_parity_checks": all_rows,
         "negatives_pass": all(v["pass"] for v in negatives.values()),
+        "no_r2_fallback_required": require_no_fallback,
+        "provider_no_r2_fallback_all": all(
+            r["checks"].get("provider_no_r2_fallback") is True for r in rows
+        ),
         "gate": gate_info,
         "limits": [
             "finite curves only; no asymptotic/256-bit claim",
