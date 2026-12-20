@@ -5,8 +5,8 @@
   "determinism": "deterministic fixtures; no random seeds",
   "clean_replay": {
     "returncode": 0,
-    "wall_seconds": 84.99250769999344,
-    "child_peak_rss_kib": 639700,
+    "wall_seconds": 88.66103000001749,
+    "child_peak_rss_kib": 639572,
     "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "stderr_sha256": "943e168aff7b7167b8a8bead8e146584b8f7638bc4f16e6713db619c52d3d8d7",
     "stderr_tail": [
@@ -18,7 +18,7 @@
       "[ledger] recursion r1087_p1033"
     ],
     "committed_json_sha256": "0c1d793b52754dee3849bbc629808ca526e3c9b0817305a38e39e8520fb3d31d",
-    "replay_json_sha256": "0f3143ab2169cceeb21640ed7ac71ced87c7b77ecb2c44bee061dab1036146f5",
+    "replay_json_sha256": "82602bfd923e3c2a2f14cc5cb61e96b4905b8548093a416a52ec4492fbdd8a8b",
     "committed_md_sha256": "a7a4b26c65a3e433b76cf3c9ccc55b619cab59265da827d370cccc128a3dd744",
     "deterministic_equal": true,
     "deterministic_diffs": []
@@ -2160,9 +2160,11 @@
     "no_total_below_r2": "Verified (route and recursion totals remain >> r^2 at all rungs)",
     "only_cp_terms_below_r2": "Verified (first tested r=1087; D1/D2/D4 square terms 221,235 < r^2)",
     "stage_attribution": "Verified qualitatively: provider + K assertions dominate route; _apply_kd dominates recursion field work; runtime wall shares are host-dependent",
-    "whole_route_100x_256bit": "Not claimed; out of scope"
+    "whole_route_100x_256bit": "Not claimed; out of scope",
+    "scope": "LEGACY a4e3579/95f5db7 integrated-path baseline only; do not attribute 7231x route / 2946x _apply_kd to the 47755f8/fusion frontier"
   },
   "limits": [
+    "scope correction: e3b2b8a is the LEGACY a4e3579/95f5db7 integrated-path baseline; 7231x route and 2946x _apply_kd are not measurements of the new 47755f8/fusion architecture and are not attributed to the frontier provider",
     "finite five rungs r=13,31,73,349,1087; no r=16693 execution; no asymptotic/100x/256-bit claim",
     "route and K4 terminal recursion are separate engines; provider is inversion-orbit half-support and still has hidden r^2 data operations",
     "provider kernel field ops exclude cf.frames scalar-body work and high-level pows; route total excludes high-level pows/data/check pairs unless route_all_level is used",
@@ -2175,11 +2177,11 @@
     "platform": "Linux-7.3.6-arch1-2-x86_64-with-glibc2.44"
   },
   "input_sha256": {
-    "tooling/s4_k4_total_work_ledger_verify.py": "88505330118cb23f9f97036a6d3f10abbbbc4fdb673b1039f17030b64adeb005",
+    "tooling/s4_k4_total_work_ledger_verify.py": "c2316d23220cb0a57aff2854c365d6f68cf2139fae6fb250512f54bb19ba55ab",
     "committed_ledger_json": "0c1d793b52754dee3849bbc629808ca526e3c9b0817305a38e39e8520fb3d31d",
     "committed_ledger_md": "a7a4b26c65a3e433b76cf3c9ccc55b619cab59265da827d370cccc128a3dd744",
-    "replayed_json": "0f3143ab2169cceeb21640ed7ac71ced87c7b77ecb2c44bee061dab1036146f5"
+    "replayed_json": "82602bfd923e3c2a2f14cc5cb61e96b4905b8548093a416a52ec4492fbdd8a8b"
   },
   "peak_rss_kib": 422192,
-  "wall_seconds": 85.06533170002513
+  "wall_seconds": 88.73610859998735
 }

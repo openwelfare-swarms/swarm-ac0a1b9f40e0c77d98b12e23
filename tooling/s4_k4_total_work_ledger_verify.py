@@ -913,8 +913,14 @@ def main(argv=None):
             "only_cp_terms_below_r2": "Verified (first tested r=1087; D1/D2/D4 square terms 221,235 < r^2)",
             "stage_attribution": "Verified qualitatively: provider + K assertions dominate route; _apply_kd dominates recursion field work; runtime wall shares are host-dependent",
             "whole_route_100x_256bit": "Not claimed; out of scope",
+            "scope": (
+                "LEGACY a4e3579/95f5db7 integrated-path baseline only; "
+                "do not attribute 7231x route / 2946x _apply_kd to the "
+                "47755f8/fusion frontier"
+            ),
         },
         "limits": [
+            "scope correction: e3b2b8a is the LEGACY a4e3579/95f5db7 integrated-path baseline; 7231x route and 2946x _apply_kd are not measurements of the new 47755f8/fusion architecture and are not attributed to the frontier provider",
             "finite five rungs r=13,31,73,349,1087; no r=16693 execution; no asymptotic/100x/256-bit claim",
             "route and K4 terminal recursion are separate engines; provider is inversion-orbit half-support and still has hidden r^2 data operations",
             "provider kernel field ops exclude cf.frames scalar-body work and high-level pows; route total excludes high-level pows/data/check pairs unless route_all_level is used",
@@ -1014,6 +1020,7 @@ def render_md(result, json_sha):
         f"`{rec_wall_shares.get('recursion_apply_kd', 0.0)*100:.1f}%` recursion "
         "`_apply_kd`; replay wall values differ by host.",
         f"- **Whole-route 100x/256-bit/Lp:** `{result['status']['whole_route_100x_256bit']}`.",
+        f"- **Scope correction:** `{result['status']['scope']}`.",
         "",
         "## Independent field-op reconciliation",
         "",

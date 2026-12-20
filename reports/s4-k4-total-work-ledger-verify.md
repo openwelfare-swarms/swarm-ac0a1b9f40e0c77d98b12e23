@@ -9,7 +9,7 @@
 
 ## Verdict
 
-- **Clean replay:** `Verified (only wall/RSS differ)`; rc `0`, wall `84.993 s`, child RSS `639,700 KiB`, deterministic JSON equal `True` (wall/RSS only ignored).
+- **Clean replay:** `Verified (only wall/RSS differ)`; rc `0`, wall `88.661 s`, child RSS `639,572 KiB`, deterministic JSON equal `True` (wall/RSS only ignored).
 - **Route correctness, [t_hat]P=Q, K rows/rank, accepted hashes:** `Verified`.
 - **K-assertion and `_apply_kd` counts:** `Verified` / `Verified`.
 - **Provider field-op count:** `Refuted component (vals einsum 3x overcount); other components match`. The two `(r,3,2)` einsum outputs cost `36*r` multiplications and `24*r` additions, not `108*r`/`72*r`; at r=1087 the candidate overcounts `130,440` field ops.
@@ -20,6 +20,7 @@
 - **Crossover:** `Verified (route and recursion totals remain >> r^2 at all rungs)`; `Verified (first tested r=1087; D1/D2/D4 square terms 221,235 < r^2)`. First tested below-r^2 CP rung is `r=1087` (square terms `221,235 < 1,181,569`; inclusive `221,363`).
 - **Stage attribution:** `Verified qualitatively: provider + K assertions dominate route; _apply_kd dominates recursion field work; runtime wall shares are host-dependent`. At r=1087 provider field ops are `45.22%` of route field ops and K assertions `54.65%`; `_apply_kd` is `86.13%` of recursion field ops. Committed r=1087 wall shares are `65.2%` provider orbit, `22.0%` K assertions+dual, `6.7%` norm_W, and `34.8%` recursion `_apply_kd`; replay wall values differ by host.
 - **Whole-route 100x/256-bit/Lp:** `Not claimed; out of scope`.
+- **Scope correction:** `LEGACY a4e3579/95f5db7 integrated-path baseline only; do not attribute 7231x route / 2946x _apply_kd to the 47755f8/fusion frontier`.
 
 ## Independent field-op reconciliation
 
@@ -42,11 +43,12 @@
 
 - Replay stdout SHA-256: `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`.
 - Candidate script/input manifest exact: `True`.
-- Committed ledger JSON SHA-256: `0c1d793b52754dee3849bbc629808ca526e3c9b0817305a38e39e8520fb3d31d`; replayed JSON: `0f3143ab2169cceeb21640ed7ac71ced87c7b77ecb2c44bee061dab1036146f5`.
-- This receipt JSON SHA-256: `7cbc081730f74124f3863cd8bb803904e7a609e6e67df0ed5ac10d6526dba9f4`.
+- Committed ledger JSON SHA-256: `0c1d793b52754dee3849bbc629808ca526e3c9b0817305a38e39e8520fb3d31d`; replayed JSON: `82602bfd923e3c2a2f14cc5cb61e96b4905b8548093a416a52ec4492fbdd8a8b`.
+- This receipt JSON SHA-256: `cd5694aaadc9e9e0e09d9195f8a3335ade2ba89d014ce243cdbf107d49d2fe18`.
 
 ## Limits
 
+- scope correction: e3b2b8a is the LEGACY a4e3579/95f5db7 integrated-path baseline; 7231x route and 2946x _apply_kd are not measurements of the new 47755f8/fusion architecture and are not attributed to the frontier provider
 - finite five rungs r=13,31,73,349,1087; no r=16693 execution; no asymptotic/100x/256-bit claim
 - route and K4 terminal recursion are separate engines; provider is inversion-orbit half-support and still has hidden r^2 data operations
 - provider kernel field ops exclude cf.frames scalar-body work and high-level pows; route total excludes high-level pows/data/check pairs unless route_all_level is used
@@ -64,4 +66,4 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 
   --write-md reports/s4-k4-total-work-ledger-verify.md
 ```
 
-Python 3.14.10, NumPy 2.5.5; probe wall `85.065 s`, peak RSS `422,192 KiB`.
+Python 3.14.10, NumPy 2.5.5; probe wall `88.736 s`, peak RSS `422,192 KiB`.
