@@ -1,0 +1,1023 @@
+{
+  "baseline_comparison": {
+    "aggregate_throughput_ratio_vs_single_core_median": 2.634865782499159,
+    "baseline": "s3-rho-multiseed-benchmark.json (single-thread children, 300s, 3/20)",
+    "caveat": "single-core baseline used 300s and a 20-seed sample; multicore wave used 900s and 8 workers",
+    "multicore_64b_aggregate_steps": 13794070258,
+    "multicore_64b_aggregate_steps_per_wall_second": 15320229.388215583,
+    "multicore_64b_pass": 4,
+    "multicore_64b_wave_wall_seconds": 900.3827493999852,
+    "multicore_64b_workers": 8,
+    "single_core_64b_median_throughput": 5814424.966149285,
+    "single_core_64b_median_wall_seconds": 151.32909590000054,
+    "single_core_64b_pass": 3,
+    "single_core_64b_trials": 20
+  },
+  "commands": [
+    "gcc -O3 -march=native prototypes/rho64_solver.c -o reports/.build/rho64_solver_mc",
+    "gcc -O3 -march=native prototypes/rho128_solver.c -o reports/.build/rho128_solver",
+    "sage scripts/validate_multicore_rho_curves.sage",
+    "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python scripts/s3_multicore_rho_scale.py --workers 8"
+  ],
+  "gate": "s3-multicore-rho-scale",
+  "host": {
+    "cpu_model": "QEMU Virtual CPU version 2.5+",
+    "logical_cpus": 8,
+    "nproc_reported": 8,
+    "pinned_worker_threads": 1
+  },
+  "limits": [
+    "Generic Pollard-rho O(sqrt r) reference oracle; no 100x/asymptotic/256-bit claim",
+    "64b uses accepted fast 64-bit solver; 72-128b use exact 128-bit Montgomery/Jacobian solver",
+    "Wall budgets are per wave; 8 workers run concurrently on the 8 logical CPUs",
+    "Higher rungs can time out; this is a measured stopping point, not a hard impossibility proof",
+    "Full 21-key geometric invariants not rerun above 9-bit r; exact B/HNF/LLL/[t_hat]P=Q checked per pass"
+  ],
+  "master_seed_public": 6840335469300290080,
+  "operation_model": "8 independent single-thread worker processes per wave; each child receives only (p,r,P,Tv,max_steps,seed); exact public-input Pollard-rho with O(1) memory; parent derives Q and verifies [t_hat]P=Q plus HNF/LLL B witness; 64b uses accepted fast exact C solver, 72-128b use exact 128-bit Montgomery solver",
+  "peak_child_rss_kib": 63724,
+  "rungs": [
+    {
+      "P": [
+        2956600822393573338,
+        6122711628536858124
+      ],
+      "bits": 64,
+      "budget_seconds": 900,
+      "p": 9223372037854778803,
+      "r": 9223372043186831161,
+      "summary": {
+        "aggregate_steps_counted": 13794070258,
+        "aggregate_steps_per_wall_second": 15320229.388215583,
+        "fail": 0,
+        "median_worker_wall_seconds": 888.4787238999852,
+        "pass": 4,
+        "peak_child_rss_kib": 63560,
+        "success_probability": 0.5,
+        "timeout": 4,
+        "wall_seconds": 900.3827493999852,
+        "worker_wall_sum_seconds": 6314.528446299955,
+        "workers": 8
+      },
+      "trials": [
+        {
+          "B_q": [
+            -2840743228,
+            -731779909,
+            -504694864,
+            602769620
+          ],
+          "Q": [
+            1951995625446361299,
+            5609016862389174618
+          ],
+          "bits": 64,
+          "budget_seconds": 900,
+          "child_rss_kib": 63560,
+          "eq_ok": true,
+          "lll_steps": 130,
+          "norm_candidates": 4,
+          "orth_ok": true,
+          "plane_target": [
+            327552280149267485,
+            5194730953185073094
+          ],
+          "positive_exact": true,
+          "q_in_plane": true,
+          "restarts": 0,
+          "rho_verify": 1,
+          "s": 7488140007794327297,
+          "seed": 13981270744662781046,
+          "solver": "rho64_solver_mc",
+          "status": "pass",
+          "steps": 4496665159,
+          "t": 3470464070785007728,
+          "t_from_B_ok": true,
+          "t_hat": 3470464070785007728,
+          "throughput_steps_per_second": 5127786.075954032,
+          "wall_seconds": 876.9213637999492,
+          "worker": 0
+        },
+        {
+          "B_q": [
+            -2271278468,
+            -646226264,
+            -538980940,
+            1832090971
+          ],
+          "Q": [
+            4196036732622274151,
+            4683418052666479238
+          ],
+          "bits": 64,
+          "budget_seconds": 900,
+          "child_rss_kib": 63432,
+          "eq_ok": true,
+          "lll_steps": 127,
+          "norm_candidates": 4,
+          "orth_ok": true,
+          "plane_target": [
+            7078198264900106001,
+            2636571611026069976
+          ],
+          "positive_exact": true,
+          "q_in_plane": true,
+          "restarts": 0,
+          "rho_verify": 1,
+          "s": 511331263182042627,
+          "seed": 11528478651024107759,
+          "solver": "rho64_solver_mc",
+          "status": "pass",
+          "steps": 827464006,
+          "t": 8200709516822745907,
+          "t_from_B_ok": true,
+          "t_hat": 8200709516822745907,
+          "throughput_steps_per_second": 4524068.1232682215,
+          "wall_seconds": 182.90264059999026,
+          "worker": 1
+        },
+        {
+          "Q": [
+            7767356494583757263,
+            5409038589582118461
+          ],
+          "bits": 64,
+          "budget_seconds": 900,
+          "child_rss_kib": 63432,
+          "plane_target": [
+            9091336222408994545,
+            6882592799106780419
+          ],
+          "seed": 1590148107992424159,
+          "solver": "rho64_solver_mc",
+          "status": "timeout",
+          "t": 4775252348360583519,
+          "wall_seconds": 900.101572900021,
+          "worker": 2
+        },
+        {
+          "Q": [
+            4168655579698371652,
+            400542194169414460
+          ],
+          "bits": 64,
+          "budget_seconds": 900,
+          "child_rss_kib": 63432,
+          "plane_target": [
+            6930835700532902692,
+            8556084727170111458
+          ],
+          "seed": 5161730480934898995,
+          "solver": "rho64_solver_mc",
+          "status": "timeout",
+          "t": 7346724605934346022,
+          "wall_seconds": 900.0524704999989,
+          "worker": 3
+        },
+        {
+          "Q": [
+            1006590017074464986,
+            7062771208706781510
+          ],
+          "bits": 64,
+          "budget_seconds": 900,
+          "child_rss_kib": 63424,
+          "plane_target": [
+            3262009844658552599,
+            3574027534559316000
+          ],
+          "seed": 7741378203757144812,
+          "solver": "rho64_solver_mc",
+          "status": "timeout",
+          "t": 704437887603920934,
+          "wall_seconds": 900.0930113999639,
+          "worker": 4
+        },
+        {
+          "B_q": [
+            -1913973680,
+            -1524435154,
+            -1740419038,
+            -455099801
+          ],
+          "Q": [
+            6123058950011518538,
+            1631476093985020153
+          ],
+          "bits": 64,
+          "budget_seconds": 900,
+          "child_rss_kib": 63456,
+          "eq_ok": true,
+          "lll_steps": 138,
+          "norm_candidates": 4,
+          "orth_ok": true,
+          "plane_target": [
+            4027887545343845385,
+            577563141773812380
+          ],
+          "positive_exact": true,
+          "q_in_plane": true,
+          "restarts": 0,
+          "rho_verify": 1,
+          "s": 4211014148989527469,
+          "seed": 13711174537569344023,
+          "solver": "rho64_solver_mc",
+          "status": "pass",
+          "steps": 4377268560,
+          "t": 801343745207776223,
+          "t_from_B_ok": true,
+          "t_hat": 801343745207776223,
+          "throughput_steps_per_second": 5145729.831240169,
+          "wall_seconds": 850.6603928999975,
+          "worker": 5
+        },
+        {
+          "B_q": [
+            -2270477144,
+            -866550295,
+            1200220478,
+            -1369987946
+          ],
+          "Q": [
+            2633018483928943044,
+            942036647713284068
+          ],
+          "bits": 64,
+          "budget_seconds": 900,
+          "child_rss_kib": 63432,
+          "eq_ok": true,
+          "lll_steps": 136,
+          "norm_candidates": 4,
+          "orth_ok": true,
+          "plane_target": [
+            5237827710245888690,
+            4825156069381758506
+          ],
+          "positive_exact": true,
+          "q_in_plane": true,
+          "restarts": 0,
+          "rho_verify": 1,
+          "s": 8708318616452414667,
+          "seed": 5482981005774309198,
+          "solver": "rho64_solver_mc",
+          "status": "pass",
+          "steps": 4092672533,
+          "t": 1030106853468832988,
+          "t_from_B_ok": true,
+          "t_hat": 1030106853468832988,
+          "throughput_steps_per_second": 5091902.929170257,
+          "wall_seconds": 803.7609102000133,
+          "worker": 6
+        },
+        {
+          "Q": [
+            6867709926985826675,
+            1145257904701141532
+          ],
+          "bits": 64,
+          "budget_seconds": 900,
+          "child_rss_kib": 63560,
+          "plane_target": [
+            1118464514309611494,
+            6676152189372225981
+          ],
+          "seed": 14191104759206047814,
+          "solver": "rho64_solver_mc",
+          "status": "timeout",
+          "t": 2440269107822472461,
+          "wall_seconds": 900.0360840000212,
+          "worker": 7
+        }
+      ]
+    },
+    {
+      "P": [
+        1546818682512361200823,
+        1935466826294283791320
+      ],
+      "bits": 72,
+      "budget_seconds": 120,
+      "p": 2361183241435822607173,
+      "r": 2361183241510625264539,
+      "summary": {
+        "aggregate_steps_counted": 0,
+        "aggregate_steps_per_wall_second": 0.0,
+        "fail": 0,
+        "median_worker_wall_seconds": 120.10413804999553,
+        "pass": 0,
+        "peak_child_rss_kib": 63660,
+        "success_probability": 0.0,
+        "timeout": 8,
+        "wall_seconds": 120.18550189997768,
+        "worker_wall_sum_seconds": 960.8380845000502,
+        "workers": 8
+      },
+      "trials": [
+        {
+          "Q": [
+            436437895511952499880,
+            246633866661102226673
+          ],
+          "bits": 72,
+          "budget_seconds": 120,
+          "child_rss_kib": 63432,
+          "plane_target": [
+            1431915834281267111309,
+            885774087966314144674
+          ],
+          "seed": 10956200194133569907,
+          "solver": "rho128_solver",
+          "status": "timeout",
+          "t": 2073406284319035606349,
+          "wall_seconds": 120.10515740001574,
+          "worker": 0
+        },
+        {
+          "Q": [
+            331456105337137203456,
+            764368568095622807992
+          ],
+          "bits": 72,
+          "budget_seconds": 120,
+          "child_rss_kib": 63432,
+          "plane_target": [
+            200788017482116915986,
+            1312177184414066252231
+          ],
+          "seed": 1451109351170749912,
+          "solver": "rho128_solver",
+          "status": "timeout",
+          "t": 2017123825040071905198,
+          "wall_seconds": 120.10246980004013,
+          "worker": 1
+        },
+        {
+          "Q": [
+            411795768363574644550,
+            125030854662907378870
+          ],
+          "bits": 72,
+          "budget_seconds": 120,
+          "child_rss_kib": 63560,
+          "plane_target": [
+            2339141045179152939760,
+            470002912473307735572
+          ],
+          "seed": 15563448965898330070,
+          "solver": "rho128_solver",
+          "status": "timeout",
+          "t": 1504166577969008531317,
+          "wall_seconds": 120.10311869997531,
+          "worker": 2
+        },
+        {
+          "Q": [
+            250519681465523285161,
+            1309851027660316123668
+          ],
+          "bits": 72,
+          "budget_seconds": 120,
+          "child_rss_kib": 63660,
+          "plane_target": [
+            235906538692175945580,
+            98900241543941464615
+          ],
+          "seed": 610805599361943955,
+          "solver": "rho128_solver",
+          "status": "timeout",
+          "t": 1237244314794251815104,
+          "wall_seconds": 120.10226469999179,
+          "worker": 3
+        },
+        {
+          "Q": [
+            1252359357648301145824,
+            1238229079961359573523
+          ],
+          "bits": 72,
+          "budget_seconds": 120,
+          "child_rss_kib": 63560,
+          "plane_target": [
+            805079496215067616960,
+            1045010226356338469664
+          ],
+          "seed": 14513069526204577596,
+          "solver": "rho128_solver",
+          "status": "timeout",
+          "t": 2180971484086344400793,
+          "wall_seconds": 120.10632790002273,
+          "worker": 4
+        },
+        {
+          "Q": [
+            2179130549757662401531,
+            2240756002797351360426
+          ],
+          "bits": 72,
+          "budget_seconds": 120,
+          "child_rss_kib": 63432,
+          "plane_target": [
+            736595253689800766703,
+            1210197668124871286613
+          ],
+          "seed": 11474653113951847402,
+          "solver": "rho128_solver",
+          "status": "timeout",
+          "t": 197928375386369752767,
+          "wall_seconds": 120.10877849999815,
+          "worker": 5
+        },
+        {
+          "Q": [
+            1305359206180099652774,
+            2036982540773130709515
+          ],
+          "bits": 72,
+          "budget_seconds": 120,
+          "child_rss_kib": 63432,
+          "plane_target": [
+            1131766396789780217318,
+            1443028762913492039654
+          ],
+          "seed": 2810270119873293338,
+          "solver": "rho128_solver",
+          "status": "timeout",
+          "t": 252590106725143307194,
+          "wall_seconds": 120.1069584999932,
+          "worker": 6
+        },
+        {
+          "Q": [
+            1087532214923210544848,
+            142415285197621870249
+          ],
+          "bits": 72,
+          "budget_seconds": 120,
+          "child_rss_kib": 63432,
+          "plane_target": [
+            1119604657351004741657,
+            1040663802194952324783
+          ],
+          "seed": 6202724019131374543,
+          "solver": "rho128_solver",
+          "status": "timeout",
+          "t": 1805999484047102707644,
+          "wall_seconds": 120.10300900001312,
+          "worker": 7
+        }
+      ]
+    },
+    {
+      "P": [
+        588565748149609680184670,
+        91093921588234772682579
+      ],
+      "bits": 80,
+      "budget_seconds": 120,
+      "p": 604462909807315587356893,
+      "r": 604462909807592329608967,
+      "summary": {
+        "aggregate_steps_counted": 0,
+        "aggregate_steps_per_wall_second": 0.0,
+        "fail": 0,
+        "median_worker_wall_seconds": 120.10367395001231,
+        "pass": 0,
+        "peak_child_rss_kib": 63724,
+        "success_probability": 0.0,
+        "timeout": 8,
+        "wall_seconds": 120.19180430000415,
+        "worker_wall_sum_seconds": 960.8360682000057,
+        "workers": 8
+      },
+      "trials": [
+        {
+          "Q": [
+            473400397666354747891543,
+            412575834440139358374699
+          ],
+          "bits": 80,
+          "budget_seconds": 120,
+          "child_rss_kib": 63660,
+          "plane_target": [
+            50158832543729246470187,
+            226386151403165844102238
+          ],
+          "seed": 2806374986001901269,
+          "solver": "rho128_solver",
+          "status": "timeout",
+          "t": 324384370761470108562514,
+          "wall_seconds": 120.10643699998036,
+          "worker": 0
+        },
+        {
+          "Q": [
+            324123784783422033208927,
+            577046088381720190480388
+          ],
+          "bits": 80,
+          "budget_seconds": 120,
+          "child_rss_kib": 63432,
+          "plane_target": [
+            561341774484323597125264,
+            520114815327158734327680
+          ],
+          "seed": 12835563538361691508,
+          "solver": "rho128_solver",
+          "status": "timeout",
+          "t": 549967864125792676376380,
+          "wall_seconds": 120.10198360000504,
+          "worker": 1
+        },
+        {
+          "Q": [
+            381359183733973070415621,
+            224728242483308292551742
+          ],
+          "bits": 80,
+          "budget_seconds": 120,
+          "child_rss_kib": 63660,
+          "plane_target": [
+            66266334066021007629924,
+            558300184976920063309441
+          ],
+          "seed": 3027969000530993180,
+          "solver": "rho128_solver",
+          "status": "timeout",
+          "t": 225918270988863130180847,
+          "wall_seconds": 120.10233580000931,
+          "worker": 2
+        },
+        {
+          "Q": [
+            459839227212757794573214,
+            500968906962281697484498
+          ],
+          "bits": 80,
+          "budget_seconds": 120,
+          "child_rss_kib": 63432,
+          "plane_target": [
+            120437337148121225653895,
+            599660500433055286340766
+          ],
+          "seed": 6094157816914338253,
+          "solver": "rho128_solver",
+          "status": "timeout",
+          "t": 276896179289091020264127,
+          "wall_seconds": 120.10910729999887,
+          "worker": 3
+        },
+        {
+          "Q": [
+            20147551837959192400716,
+            397102297972032026174578
+          ],
+          "bits": 80,
+          "budget_seconds": 120,
+          "child_rss_kib": 63660,
+          "plane_target": [
+            239004131170068842743173,
+            532757528867553303594573
+          ],
+          "seed": 3336927508802333052,
+          "solver": "rho128_solver",
+          "status": "timeout",
+          "t": 378473282929938997875518,
+          "wall_seconds": 120.10228869999992,
+          "worker": 4
+        },
+        {
+          "Q": [
+            550667116842622141630223,
+            326875791519034545969986
+          ],
+          "bits": 80,
+          "budget_seconds": 120,
+          "child_rss_kib": 63700,
+          "plane_target": [
+            380054724207659973871278,
+            378897414033017031222265
+          ],
+          "seed": 17926064694839443840,
+          "solver": "rho128_solver",
+          "status": "timeout",
+          "t": 441582224967641804434209,
+          "wall_seconds": 120.10419490002096,
+          "worker": 5
+        },
+        {
+          "Q": [
+            86276973089813142218299,
+            452794292133972371259310
+          ],
+          "bits": 80,
+          "budget_seconds": 120,
+          "child_rss_kib": 63368,
+          "plane_target": [
+            310496698421302154842690,
+            165815123802438617245174
+          ],
+          "seed": 16846353913960763379,
+          "solver": "rho128_solver",
+          "status": "timeout",
+          "t": 306629152923061651456021,
+          "wall_seconds": 120.10656789998757,
+          "worker": 6
+        },
+        {
+          "Q": [
+            23006229713086351710801,
+            424037860204056778343259
+          ],
+          "bits": 80,
+          "budget_seconds": 120,
+          "child_rss_kib": 63724,
+          "plane_target": [
+            220487783505357301805869,
+            496365188902551751986117
+          ],
+          "seed": 10988432770665266568,
+          "solver": "rho128_solver",
+          "status": "timeout",
+          "t": 370624518895985323797925,
+          "wall_seconds": 120.10315300000366,
+          "worker": 7
+        }
+      ]
+    },
+    {
+      "P": [
+        5809743479627913455666931664,
+        33526146359667110201076134866
+      ],
+      "bits": 96,
+      "budget_seconds": 120,
+      "p": 39614081257132168797771989581,
+      "r": 39614081257132382897612079151,
+      "summary": {
+        "aggregate_steps_counted": 0,
+        "aggregate_steps_per_wall_second": 0.0,
+        "fail": 0,
+        "median_worker_wall_seconds": 120.10313435000717,
+        "pass": 0,
+        "peak_child_rss_kib": 63644,
+        "success_probability": 0.0,
+        "timeout": 8,
+        "wall_seconds": 120.21021119999932,
+        "worker_wall_sum_seconds": 960.8281542000477,
+        "workers": 8
+      },
+      "trials": [
+        {
+          "Q": [
+            19436870465076003313217476019,
+            20481167671287673137253076180
+          ],
+          "bits": 96,
+          "budget_seconds": 120,
+          "child_rss_kib": 63560,
+          "plane_target": [
+            5227040944748820534260201507,
+            16698054421045599804854602471
+          ],
+          "seed": 12869304217235287637,
+          "solver": "rho128_solver",
+          "status": "timeout",
+          "t": 7284684864050235300064415959,
+          "wall_seconds": 120.10220510000363,
+          "worker": 0
+        },
+        {
+          "Q": [
+            7238434993407463664270141177,
+            37100153943827985586055874087
+          ],
+          "bits": 96,
+          "budget_seconds": 120,
+          "child_rss_kib": 63432,
+          "plane_target": [
+            16677158674119288449394716565,
+            3991982600867589629613937965
+          ],
+          "seed": 12784365866292891514,
+          "solver": "rho128_solver",
+          "status": "timeout",
+          "t": 12090224696312626381237012014,
+          "wall_seconds": 120.10302229999797,
+          "worker": 1
+        },
+        {
+          "Q": [
+            38422298907032543157285115474,
+            28447770015766795261714013217
+          ],
+          "bits": 96,
+          "budget_seconds": 120,
+          "child_rss_kib": 63560,
+          "plane_target": [
+            20516682165041215703422196950,
+            26249828407040530613305248394
+          ],
+          "seed": 12363989335732641462,
+          "solver": "rho128_solver",
+          "status": "timeout",
+          "t": 13057913833477895756844348413,
+          "wall_seconds": 120.10324640001636,
+          "worker": 2
+        },
+        {
+          "Q": [
+            18756798379724354350996950058,
+            11801275893314382752210151792
+          ],
+          "bits": 96,
+          "budget_seconds": 120,
+          "child_rss_kib": 63432,
+          "plane_target": [
+            12930784159743579345112896537,
+            810095410407572766756267284
+          ],
+          "seed": 4630823435377993287,
+          "solver": "rho128_solver",
+          "status": "timeout",
+          "t": 16765111404830408478286278059,
+          "wall_seconds": 120.10242720000679,
+          "worker": 3
+        },
+        {
+          "Q": [
+            35836531944807354139592795296,
+            2122514121249084907586094044
+          ],
+          "bits": 96,
+          "budget_seconds": 120,
+          "child_rss_kib": 63644,
+          "plane_target": [
+            10217534982358314182639746625,
+            27502146911697515795241640370
+          ],
+          "seed": 3553259050567025261,
+          "solver": "rho128_solver",
+          "status": "timeout",
+          "t": 3787689553657826313019195584,
+          "wall_seconds": 120.10184910002863,
+          "worker": 4
+        },
+        {
+          "Q": [
+            18446160764077728368871498332,
+            864403155531227394536481874
+          ],
+          "bits": 96,
+          "budget_seconds": 120,
+          "child_rss_kib": 63432,
+          "plane_target": [
+            15107362688021092672273843572,
+            38077181950940752449371495584
+          ],
+          "seed": 10462951547322338348,
+          "solver": "rho128_solver",
+          "status": "timeout",
+          "t": 7042908990681389579732096602,
+          "wall_seconds": 120.10759229998803,
+          "worker": 5
+        },
+        {
+          "Q": [
+            34906072102979269235181558103,
+            10744512046038273963093356425
+          ],
+          "bits": 96,
+          "budget_seconds": 120,
+          "child_rss_kib": 63432,
+          "plane_target": [
+            34910174304642634388486474747,
+            1919696293794491188964173411
+          ],
+          "seed": 10022237871013253552,
+          "solver": "rho128_solver",
+          "status": "timeout",
+          "t": 25810528781231816871114064661,
+          "wall_seconds": 120.10416849999456,
+          "worker": 6
+        },
+        {
+          "Q": [
+            30569881396042762493684135691,
+            10182690471054257923983186
+          ],
+          "bits": 96,
+          "budget_seconds": 120,
+          "child_rss_kib": 63420,
+          "plane_target": [
+            23157251318900336340137197458,
+            18995140956648629394009829084
+          ],
+          "seed": 1761298173528652311,
+          "solver": "rho128_solver",
+          "status": "timeout",
+          "t": 29409969688903134084930653224,
+          "wall_seconds": 120.10364330001175,
+          "worker": 7
+        }
+      ]
+    },
+    {
+      "P": [
+        114271021061219906634707438653657430450,
+        147763124574146453749472437442551049400
+      ],
+      "bits": 128,
+      "budget_seconds": 120,
+      "p": 170141183460469231731687303716884124779,
+      "r": 170141183460469231734973934507085022423,
+      "summary": {
+        "aggregate_steps_counted": 0,
+        "aggregate_steps_per_wall_second": 0.0,
+        "fail": 0,
+        "median_worker_wall_seconds": 120.10279825000907,
+        "pass": 0,
+        "peak_child_rss_kib": 63660,
+        "success_probability": 0.0,
+        "timeout": 8,
+        "wall_seconds": 120.17891360004432,
+        "worker_wall_sum_seconds": 960.8416033000103,
+        "workers": 8
+      },
+      "trials": [
+        {
+          "Q": [
+            38981909972591933625739218259270655871,
+            22583775325184313355208378532086763183
+          ],
+          "bits": 128,
+          "budget_seconds": 120,
+          "child_rss_kib": 63560,
+          "plane_target": [
+            116223414293335964015338169668768035158,
+            54925797518162972646386037191471833295
+          ],
+          "seed": 8889809454307777720,
+          "solver": "rho128_solver",
+          "status": "timeout",
+          "t": 168877662384337518673940362969899360768,
+          "wall_seconds": 120.10543629998574,
+          "worker": 0
+        },
+        {
+          "Q": [
+            42247141526526262304008683160590861716,
+            10103127918369444186192987164668165857
+          ],
+          "bits": 128,
+          "budget_seconds": 120,
+          "child_rss_kib": 63432,
+          "plane_target": [
+            16403440508605137119137706035707940837,
+            82388507149840520099663547898198500166
+          ],
+          "seed": 1174420448502600809,
+          "solver": "rho128_solver",
+          "status": "timeout",
+          "t": 119501467174717895085330192898415429309,
+          "wall_seconds": 120.11373570002615,
+          "worker": 1
+        },
+        {
+          "Q": [
+            134642770356494900766770257074842523590,
+            48011079217192945973373589324944627242
+          ],
+          "bits": 128,
+          "budget_seconds": 120,
+          "child_rss_kib": 63660,
+          "plane_target": [
+            104443298984557158470696241244103287104,
+            32359651446772889920138801830783088181
+          ],
+          "seed": 5962262794527065704,
+          "solver": "rho128_solver",
+          "status": "timeout",
+          "t": 119773144506411494548005751288772716318,
+          "wall_seconds": 120.10303040000144,
+          "worker": 2
+        },
+        {
+          "Q": [
+            98131893047006051347363625187772151828,
+            39765885431583744890765173961437610373
+          ],
+          "bits": 128,
+          "budget_seconds": 120,
+          "child_rss_kib": 63660,
+          "plane_target": [
+            59803896166983269673844382680912792971,
+            81524134567397586379300119281247383975
+          ],
+          "seed": 11552260458985894536,
+          "solver": "rho128_solver",
+          "status": "timeout",
+          "t": 142938501325028798518112409605461740875,
+          "wall_seconds": 120.1025661000167,
+          "worker": 3
+        },
+        {
+          "Q": [
+            167876484286864908701894188061442295124,
+            107883556171904426371777636554197901750
+          ],
+          "bits": 128,
+          "budget_seconds": 120,
+          "child_rss_kib": 63560,
+          "plane_target": [
+            70036541660922421021514300047747726837,
+            58260827001232811705872103966068548534
+          ],
+          "seed": 5057525654293773598,
+          "solver": "rho128_solver",
+          "status": "timeout",
+          "t": 8503962313893897577813287254245850285,
+          "wall_seconds": 120.10230329999467,
+          "worker": 4
+        },
+        {
+          "Q": [
+            143405075279567825229162263533740567236,
+            128744660897104985966850942129060508192
+          ],
+          "bits": 128,
+          "budget_seconds": 120,
+          "child_rss_kib": 63560,
+          "plane_target": [
+            165000392354112420061598685881061352769,
+            63893940397878863018072070046664575374
+          ],
+          "seed": 14187528630763741587,
+          "solver": "rho128_solver",
+          "status": "timeout",
+          "t": 41523431318805427139043832245350875227,
+          "wall_seconds": 120.10183589998633,
+          "worker": 5
+        },
+        {
+          "Q": [
+            154463872438099964480802381802048474112,
+            166250863278357738249428733008498090252
+          ],
+          "bits": 128,
+          "budget_seconds": 120,
+          "child_rss_kib": 63580,
+          "plane_target": [
+            45299397980162083002065366933172286487,
+            13159616178963866868674697535646536856
+          ],
+          "seed": 6594643750411464669,
+          "solver": "rho128_solver",
+          "status": "timeout",
+          "t": 59164975064910402249834260637689572581,
+          "wall_seconds": 120.10196649999125,
+          "worker": 6
+        },
+        {
+          "Q": [
+            91929291654125029330431581679910590886,
+            117293884021465227709324403500259331653
+          ],
+          "bits": 128,
+          "budget_seconds": 120,
+          "child_rss_kib": 63432,
+          "plane_target": [
+            116867850863347916692353889742748627031,
+            47764886358175411822693304153777956948
+          ],
+          "seed": 13804342078236031166,
+          "solver": "rho128_solver",
+          "status": "timeout",
+          "t": 146598919388578102873407510295279654911,
+          "wall_seconds": 120.11072910000803,
+          "worker": 7
+        }
+      ]
+    }
+  ],
+  "sage_validation": {
+    "command": "sage scripts/validate_multicore_rho_curves.sage",
+    "returncode": 0,
+    "stdout_lines": [
+      "64 64 64 Validated 9223372043186831161",
+      "72 72 72 Validated 2361183241510625264539",
+      "80 80 80 Validated 604462909807592329608967",
+      "96 96 96 Validated 39614081257132382897612079151",
+      "128 128 128 Validated 170141183460469231734973934507085022423"
+    ],
+    "stdout_sha256": "cb5e142189837b32a5a09c643a1c671c81c159ccf3dc1212c3f5756f14865322"
+  },
+  "source_sha256": {
+    "prototypes/rho128_solver.c": "beb9bb6dcc1796b9ad286f00db7200bb1f89091ed7f754379350b38cfcf321a0",
+    "prototypes/rho64_solver.c": "4db19f28e121e84312958f766d6e6e7b224c0eea430c754f27bb72279cea7a35",
+    "reports/s3-rho-multiseed-benchmark.json": "b6740db7815acf63068a9a69ed8a551bab77e28206177c2f34df1442c450a3b9",
+    "scripts/s3_multicore_rho_scale.py": "9ef86d87d93ff73aadfa12b9cdfcf025d381138d838a899243d93d8f438d7803",
+    "scripts/validate_multicore_rho_curves.sage": "907f0af23e0cedb9f2acf10ee470eea09e433cedc09de190788e7b4f8926f3e0"
+  },
+  "status": "Verified finite multi-core Pollard-rho scaling and exact stopping-point ladder",
+  "wall_seconds": 1381.152438500023
+}
