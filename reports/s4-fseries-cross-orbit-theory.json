@@ -1,0 +1,401 @@
+{
+  "actual_reconciliation": {
+    "all_required_entries_equal_r2_plus_2": true,
+    "all_still_above_r2": true,
+    "explanation": "Shared T reduces 21|G| transform-scalar cost from 21r^2 to O(1), but the ebdde44 feeder still forms 24m+3=r^2+2 required entries at 15 Fp muls each: 15(r^2+2)=15r^2+30 Fp muls, already above r^2. Sparse merge is 24(m-1) adds and dense five-channel merge is 405(m-1) adds.  Shared T is necessary for exact aggregation but insufficient for sub-r^2 total work.",
+    "rows": [
+      {
+        "A": 223,
+        "current_ebdde_fp_muls": 194073,
+        "m": 222,
+        "r": 73,
+        "r2": 5329,
+        "required_entries": 5331,
+        "required_entries_equal_r2_plus_2": true,
+        "shared_T_apply_adds": 240,
+        "shared_T_apply_muls": 243,
+        "shared_T_entry_formation_fp_muls": 79965,
+        "shared_T_entry_formation_over_r2": 15.005629574028898,
+        "shared_T_merge_adds_dense_5channel": 89505,
+        "shared_T_merge_adds_sparse": 5304,
+        "shared_T_setup_adds": 5589,
+        "still_above_r2": true
+      },
+      {
+        "A": 5076,
+        "current_ebdde_fp_muls": 4435595,
+        "m": 5075,
+        "r": 349,
+        "r2": 121801,
+        "required_entries": 121803,
+        "required_entries_equal_r2_plus_2": true,
+        "shared_T_apply_adds": 240,
+        "shared_T_apply_muls": 243,
+        "shared_T_entry_formation_fp_muls": 1827045,
+        "shared_T_entry_formation_over_r2": 15.000246303396525,
+        "shared_T_merge_adds_dense_5channel": 2054970,
+        "shared_T_merge_adds_sparse": 121776,
+        "shared_T_setup_adds": 5589,
+        "still_above_r2": true
+      },
+      {
+        "A": 49233,
+        "current_ebdde_fp_muls": 43028813,
+        "m": 49232,
+        "r": 1087,
+        "r2": 1181569,
+        "required_entries": 1181571,
+        "required_entries_equal_r2_plus_2": true,
+        "shared_T_apply_adds": 240,
+        "shared_T_apply_muls": 243,
+        "shared_T_entry_formation_fp_muls": 17723565,
+        "shared_T_entry_formation_over_r2": 15.000025389968762,
+        "shared_T_merge_adds_dense_5channel": 19938555,
+        "shared_T_merge_adds_sparse": 1181544,
+        "shared_T_setup_adds": 5589,
+        "still_above_r2": true
+      },
+      {
+        "A": 11610678,
+        "current_ebdde_fp_muls": 10147731743,
+        "m": 11610677,
+        "r": 16693,
+        "r2": 278656249,
+        "required_entries": 278656251,
+        "required_entries_equal_r2_plus_2": true,
+        "shared_T_apply_adds": 240,
+        "shared_T_apply_muls": 243,
+        "shared_T_entry_formation_fp_muls": 4179843765,
+        "shared_T_entry_formation_over_r2": 15.000000107659528,
+        "shared_T_merge_adds_dense_5channel": 4702323780,
+        "shared_T_merge_adds_sparse": 278656224,
+        "shared_T_setup_adds": 5589,
+        "still_above_r2": true
+      }
+    ]
+  },
+  "advisor": {
+    "evidence_path": "reports/s4_fseries_cross_orbit_theory_advisor.txt",
+    "evidence_sha256": "99f9eae4c8c4b098a44b47ce1fa372dfb5b51b9a29bcdf8d5696ef51b1d70f4b",
+    "status": "returned_technical_recommendation",
+    "summary": "Advisor verified shared-T linearity, nonfree coset requirement, dense/CP cost and rank bounds, break-even B+E<24m+1, and both negative controls."
+  },
+  "answer_in_one_line": "A shared linear T=sum_g L A_g gives exact cross-orbit aggregation when one T is common to each orbit type (otherwise split T_t); dense merge leaves (m-1)D adds and CP rank <=sum r_a. It is needed for single-application aggregation but not sufficient for sub-r^2: forming 24m+3=r^2+2 entries costs 15(r^2+2)=15r^2+30 Fp muls in the current feeder; next target is cross-orbit Fseries/K4 formation of S=sum X_a.",
+  "baseline_commits": {
+    "2a32939": "2a3293991e44569ab78782120775f92a108a9d2f",
+    "ebdde44": "ebdde445f7dda3229ab8ede4b59abc657a0cc385",
+    "prior_independent_verify": "782cb796c1738937c53dc32f077f97a8ec3de5af"
+  },
+  "checks": {
+    "actual_shared_T_still_above_r2": true,
+    "complementary_factor_control": true,
+    "exceptional_p19_p37_partition_exact": true,
+    "formal_results_exact_6_of_6": true,
+    "nonfree_coset_relation_all_fields": true,
+    "p2_stabilizer_division_fails": true,
+    "rank_merge_cost_formula": true,
+    "shared_T_linearity_all_fields": true,
+    "shared_T_necessary_negative_control": true,
+    "zero_value_unit_derivative_control": true
+  },
+  "checks_summary": {
+    "failed": 0,
+    "passed": 10,
+    "skipped": 0,
+    "total": 10
+  },
+  "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 python scripts/s4_fseries_cross_orbit_theory.py --write-json reports/s4-fseries-cross-orbit-theory.json --write-md reports/s4_fseries_cross_orbit_theory.md",
+  "cost_formula": {
+    "break_even_false_case": {
+      "B": 45,
+      "E": 10,
+      "m": 2,
+      "threshold": 49
+    },
+    "break_even_false_example": false,
+    "break_even_true_case": {
+      "B": 20,
+      "E": 10,
+      "m": 2,
+      "threshold": 49
+    },
+    "break_even_true_example": true,
+    "common_factor_collapses": true,
+    "common_factor_sum_rank": 1,
+    "cp_independent_sum_retains_rank2": true,
+    "cp_rank_bound": 2,
+    "cp_rank_subadditivity_exact": true,
+    "cp_sum_actual_rank": 2,
+    "dense_T_adds": 45,
+    "dense_T_adds_actual": 45,
+    "dense_T_muls": 48,
+    "dense_T_muls_actual": 48,
+    "dense_T_precompute_apply_exact": true,
+    "dense_merge_adds": 32,
+    "dense_merge_adds_actual": 32,
+    "dense_merge_exact": true,
+    "left_outer_exact": true,
+    "left_outer_formula": 28,
+    "left_outer_mults": 28,
+    "left_outer_size": 16,
+    "setup_adds_24_matrices": 1104,
+    "setup_adds_actual": 1104,
+    "type_combine_adds": 3,
+    "type_combine_adds_actual": 3,
+    "type_combine_exact": true
+  },
+  "deterministic": true,
+  "dual_control": {
+    "p": 5,
+    "product": [
+      0,
+      1
+    ],
+    "pruning_loses_derivative": true,
+    "true_sum": [
+      1,
+      1
+    ],
+    "value_zero_derivative_one": true,
+    "zero_value_pruned_sum": [
+      1,
+      0
+    ]
+  },
+  "environment": {
+    "platform": "Linux-7.3.6-arch1-2-x86_64-with-glibc2.44",
+    "python": "3.14.10"
+  },
+  "exceptional_cases": {
+    "all_arithmetic_exact": true,
+    "rows": [
+      {
+        "count_and_stabilizer_arithmetic_exact": true,
+        "evaluated_entries_782cb79": 283,
+        "generic_free_j0": false,
+        "group_order": 72,
+        "minimal_entries_782cb79": 155,
+        "name": "canonical_p19_r13",
+        "nonfree_histogram": {
+          "24": 4
+        },
+        "nonzero_histogram": {
+          "24": 4,
+          "72": 1
+        },
+        "nonzero_points": 168,
+        "origin_orbits": 1,
+        "p": 19,
+        "prior_fp_muls_782cb79": 11855,
+        "r": 13,
+        "r2": 169,
+        "stabilizer_order_histogram": {
+          "3": 4
+        },
+        "support_orbits": 6,
+        "total_equals_r2": true,
+        "total_points": 169
+      },
+      {
+        "count_and_stabilizer_arithmetic_exact": true,
+        "evaluated_entries_782cb79": 2003,
+        "generic_free_j0": false,
+        "group_order": 24,
+        "minimal_entries_782cb79": 1673,
+        "name": "larger_p37_r31",
+        "nonfree_histogram": {
+          "8": 15
+        },
+        "nonzero_histogram": {
+          "24": 35,
+          "8": 15
+        },
+        "nonzero_points": 960,
+        "origin_orbits": 1,
+        "p": 37,
+        "prior_fp_muls_782cb79": 55745,
+        "r": 31,
+        "r2": 961,
+        "stabilizer_order_histogram": {
+          "3": 15
+        },
+        "support_orbits": 51,
+        "total_equals_r2": true,
+        "total_points": 961
+      }
+    ],
+    "source": "p19/p37 true orbit histograms independently verified in 782cb79 (reports/s4-symbolic-orbit-generation-verify.json)"
+  },
+  "factor_pooling": {
+    "complementary_dot": 0,
+    "p": 3,
+    "product_of_sums": 1,
+    "sample_index": 42,
+    "sample_pooled": 1,
+    "sample_true": 0,
+    "scalar_control_matches": true,
+    "spurious_index_count": 224,
+    "spurious_sample": true,
+    "tensor_true_equals_pooled": false
+  },
+  "formal_results": {
+    "expected_sha256": "0eb51e23e50c25f1a9d8641404046b1a5d8fea81b66a65f31c64e49bb3d6eecc",
+    "line_count": 6,
+    "returncode": 0,
+    "six_lines_exact": true,
+    "stdout_sha256": "0eb51e23e50c25f1a9d8641404046b1a5d8fea81b66a65f31c64e49bb3d6eecc"
+  },
+  "gate": "s4-fseries-cross-orbit-theory",
+  "hashes": {
+    "advisor": "99f9eae4c8c4b098a44b47ce1fa372dfb5b51b9a29bcdf8d5696ef51b1d70f4b",
+    "formal_results": "0eb51e23e50c25f1a9d8641404046b1a5d8fea81b66a65f31c64e49bb3d6eecc",
+    "md": "49a246f8c0a99244b08501b54edcfc141257b2a290d4e2349e0950833fe44176",
+    "script": "d586675dd4db2c7dea7ccc9a5a6d44eb43b25c71c2be15d9e7ecba27b525b86f"
+  },
+  "non_shared_t_control": {
+    "3": {
+      "different_T_requires_separate_types": true,
+      "mixed_operator_sum": [
+        2,
+        2
+      ],
+      "p": 3,
+      "single_operator_on_sum": [
+        1,
+        0
+      ]
+    },
+    "5": {
+      "different_T_requires_separate_types": true,
+      "mixed_operator_sum": [
+        2,
+        2
+      ],
+      "p": 5,
+      "single_operator_on_sum": [
+        4,
+        0
+      ]
+    },
+    "7": {
+      "different_T_requires_separate_types": true,
+      "mixed_operator_sum": [
+        2,
+        2
+      ],
+      "p": 7,
+      "single_operator_on_sum": [
+        4,
+        0
+      ]
+    }
+  },
+  "nonfree_cosets": {
+    "2": {
+      "coset_recovery_valid": true,
+      "distinct_counts_all_two": true,
+      "distinct_point_sum": 1,
+      "division_by_stabilizer_valid": false,
+      "full_equals_stabilizer_times_distinct": true,
+      "full_group_sum": 0,
+      "full_vector_equals_stabilizer_times_distinct": true,
+      "orbit_size": 12,
+      "p": 2,
+      "p2_full_zero_but_distinct_nonzero": true,
+      "stabilizer_order": 2
+    },
+    "3": {
+      "coset_recovery_valid": true,
+      "distinct_counts_all_two": true,
+      "distinct_point_sum": 2,
+      "division_by_stabilizer_valid": true,
+      "full_equals_stabilizer_times_distinct": true,
+      "full_group_sum": 1,
+      "full_vector_equals_stabilizer_times_distinct": true,
+      "orbit_size": 12,
+      "p": 3,
+      "p2_full_zero_but_distinct_nonzero": false,
+      "stabilizer_order": 2
+    },
+    "5": {
+      "coset_recovery_valid": true,
+      "distinct_counts_all_two": true,
+      "distinct_point_sum": 3,
+      "division_by_stabilizer_valid": true,
+      "full_equals_stabilizer_times_distinct": true,
+      "full_group_sum": 1,
+      "full_vector_equals_stabilizer_times_distinct": true,
+      "orbit_size": 12,
+      "p": 5,
+      "p2_full_zero_but_distinct_nonzero": false,
+      "stabilizer_order": 2
+    }
+  },
+  "resource": {
+    "peak_rss_kib": 24652,
+    "wall_seconds": 0.5539935000124387
+  },
+  "seed": null,
+  "shared_t_identity": {
+    "3": {
+      "D": 81,
+      "T_of_sum": [
+        1,
+        0,
+        0
+      ],
+      "checked_permutations": 24,
+      "dim_per_factor": 3,
+      "direct_T_sum": [
+        1,
+        0,
+        0
+      ],
+      "linearity_equal": true,
+      "nonvacuous": true,
+      "p": 3,
+      "q": 3
+    },
+    "5": {
+      "D": 81,
+      "T_of_sum": [
+        1,
+        0,
+        2
+      ],
+      "checked_permutations": 24,
+      "dim_per_factor": 3,
+      "direct_T_sum": [
+        1,
+        0,
+        2
+      ],
+      "linearity_equal": true,
+      "nonvacuous": true,
+      "p": 5,
+      "q": 3
+    },
+    "7": {
+      "D": 81,
+      "T_of_sum": [
+        6,
+        0,
+        3
+      ],
+      "checked_permutations": 24,
+      "dim_per_factor": 3,
+      "direct_T_sum": [
+        6,
+        0,
+        3
+      ],
+      "linearity_equal": true,
+      "nonvacuous": true,
+      "p": 7,
+      "q": 3
+    }
+  },
+  "skips": [],
+  "status": "Verified exact shared-T linearity on the 3^4=81-coordinate tensor, coset/stabilizer and rank/cost conditions over small fields, and p19/p37 exceptional partition arithmetic from 782cb79; Supported cost reconciliation with ebdde44/2a32939; shared T alone remains above r^2.",
+  "verification_script": "scripts/s4_fseries_cross_orbit_theory.py"
+}

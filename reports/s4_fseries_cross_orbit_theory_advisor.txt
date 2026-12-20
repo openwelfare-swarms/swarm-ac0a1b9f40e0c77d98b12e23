@@ -1,0 +1,30 @@
+**Linearity: verified.** For a common linear operator,
+\[
+\sum_a T(x_a)=T\left(\sum_a x_a\right).
+\]
+Multilinearity does not permit summing factors independently.
+
+Nonfree orbits require separate treatment **only when their contribution operator differs**. The stated group sum counts each orbit point with stabilizer multiplicity. Distinct-point sums require coset representatives; stabilizer division may be invalid in the field.
+
+**Exact cost model.** Let \(D=\prod_{i=1}^4d_i\), \(q=\dim Y\), and \(k\) denote the number of operator types. Then
+\[
+C=C_{\rm setup}+
+\sum_t\left[\sum_{a\in t}F_a+M_t+C_{T_t}(S_t)\right]
++(k-1)q\text{ additions}.
+\]
+
+- **Setup:** summing 24 precomposed dense matrices costs \(23qD\) additions, excluding composition.
+- **Formation:** left-associated rank-one expansion costs \(d_1d_2+d_1d_2d_3+D\) multiplications.
+- **Dense merge:** \((m_t-1)D\) additions; dense application costs \(qD\) multiplications and \(q(D-1)\) additions.
+- **CP merge:** concatenation requires zero field operations, retaining \(R_t=\sum_a r_a\) terms. True rank satisfies \(0\leq\operatorname{rank}_{CP}(S_t)\leq R_t\); compression costs extra. Termwise application still scales with retained rank.
+
+**Break-even:** for \(m\) free orbits plus origin, in equivalent route-call units, ordinary work \(B\) and exceptional work \(E\) must satisfy
+\[
+B+E<24m+1.
+\]
+Thus \(E<24m+1-B\), not merely \(E<24m+1\).
+
+**Negative controls** (before routing):
+
+1. Complementary scalar tuples: correct sum of products \(0\); product of sums \(1\).
+2. Dual numbers \(\epsilon^2=0\): \((\epsilon,1,1,1)\) produces value \(0\), derivative \(1\). Zero-value pruning incorrectly loses the derivative.
