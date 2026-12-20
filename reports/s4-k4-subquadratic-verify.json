@@ -1,0 +1,1526 @@
+{
+  "all_pass": false,
+  "checks": {
+    "all_no_fallback": true,
+    "all_no_hidden_old_setup": false,
+    "all_observed_no_r2_loop_or_array": false,
+    "all_provider_values_exact": true,
+    "all_r2_reported_false": true,
+    "all_reported_support_below_r2": true,
+    "all_reported_terms_below_r2": false
+  },
+  "created_utc_epoch": 1797752030.098721,
+  "gate": "s4-k4-subquadratic-verify",
+  "limits": [
+    "finite curves only",
+    "trace/array instrumentation is independent of provider-declared flags",
+    "NumPy C-level work outside repeat/tile/loop events can only be bounded by shapes/source audit",
+    "no Lp/100x/256-bit claim"
+  ],
+  "peak_rss_kib": 196824,
+  "provider_function": "full_box_provider",
+  "provider_module": "s4_k4_full_derivative_box",
+  "revision": "a4e3579",
+  "root": "/tmp/owf-k4-subquad-verify-92ilgjul",
+  "rows": [
+    {
+      "A": 0,
+      "B": 2,
+      "P": [
+        4,
+        3
+      ],
+      "Q": [
+        8,
+        1
+      ],
+      "checks": {
+        "full_box_table_fallback_calls": 0,
+        "max_np_alloc_elements": 169,
+        "max_python_loop_line_hits": 1836,
+        "no_fallback": true,
+        "no_hidden_old_setup": false,
+        "observed_r2_loop_or_array": true,
+        "old_find_E3_calls": 0,
+        "old_full_box_interval_weighted_calls": 0,
+        "old_full_box_provider_calls": 0,
+        "old_get_tensor_calls": 0,
+        "old_inner_inverse_calls": 0,
+        "old_norm_W_calls": 1,
+        "plane_interval_weight_calls": 0,
+        "provider_D_exact": true,
+        "provider_dD_exact": true,
+        "provider_values": {
+          "c": true,
+          "g1": true,
+          "gcomp": true
+        },
+        "provider_values_exact": true,
+        "reported_r2_false": true,
+        "reported_r2_traversed": false,
+        "reported_support_below_r2": true,
+        "reported_support_points": 85,
+        "reported_terms": 34425,
+        "reported_terms_below_r2": false
+      },
+      "func_calls": {
+        "<genexpr>": 5769,
+        "<lambda>": 49,
+        "B_from_q": 1,
+        "__init__": 2,
+        "_algebraic_e3_points_fast": 1,
+        "_basis_cols": 1,
+        "_ec_add_fp": 116,
+        "_ec_mul_fp": 28,
+        "_eval_full_box_orbit": 1,
+        "_frames_y": 1,
+        "_gs_coeffs": 51,
+        "_inversion_R_and_s": 1,
+        "_plane_label_setup": 1,
+        "_qmul": 3,
+        "_sqrt_fp_fast": 8,
+        "add": 621,
+        "apply_R4": 5,
+        "build_p_table": 1,
+        "ceil_frac": 16,
+        "ceil_sqrt_frac": 16,
+        "compute_W": 1,
+        "counted_ec_add": 57,
+        "dot": 27,
+        "ec_add": 9,
+        "extract_B": 1,
+        "ff_mul": 30,
+        "floor_frac": 16,
+        "frames": 1,
+        "full_box_provider": 1,
+        "inv": 19,
+        "inverse": 151,
+        "linear_combination_point": 8,
+        "lll_reduce": 1,
+        "make_F2": 2,
+        "matmul": 5,
+        "matscale": 1,
+        "matvec": 3,
+        "mul": 1091,
+        "norm2": 15,
+        "norm_W": 1,
+        "norm_r_vectors": 1,
+        "one": 28,
+        "plane_lattice_basis": 1,
+        "plane_membership_witness": 1,
+        "plane_mods": 1,
+        "plane_specs": 1,
+        "point_add": 12,
+        "point_mul": 16,
+        "psi": 51,
+        "quat_basis": 1,
+        "rec": 25,
+        "scale": 211,
+        "solve_Bt": 3,
+        "sub": 112,
+        "tensor_for": 10,
+        "val_h": 9,
+        "zero": 126
+      },
+      "inner_inverse_shapes": [],
+      "loop_line_hits_top": [
+        {
+          "file": "scripts/s3_scalable_b.py",
+          "hits": 1836,
+          "line": 146
+        },
+        {
+          "file": "prototypes/formal_fseries_full_box.py",
+          "hits": 1824,
+          "line": 56
+        },
+        {
+          "file": "scripts/s3_scalable_b.py",
+          "hits": 1530,
+          "line": 148
+        },
+        {
+          "file": "scripts/s3_scalable_b.py",
+          "hits": 1224,
+          "line": 150
+        },
+        {
+          "file": "scripts/s3_scalable_b.py",
+          "hits": 1071,
+          "line": 141
+        },
+        {
+          "file": "scripts/s3_scalable_b.py",
+          "hits": 1020,
+          "line": 144
+        },
+        {
+          "file": "prototypes/s4_k4_full_derivative_box.py",
+          "hits": 811,
+          "line": 602
+        },
+        {
+          "file": "prototypes/formal_fseries_full_box.py",
+          "hits": 532,
+          "line": 55
+        },
+        {
+          "file": "scripts/s3_scalable_b.py",
+          "hits": 510,
+          "line": 145
+        },
+        {
+          "file": "prototypes/geom_e2e_prototype.py",
+          "hits": 415,
+          "line": 99
+        },
+        {
+          "file": "prototypes/geom_e2e_prototype.py",
+          "hits": 380,
+          "line": 88
+        },
+        {
+          "file": "prototypes/s4_k4_full_derivative_box.py",
+          "hits": 341,
+          "line": 742
+        },
+        {
+          "file": "prototypes/s4_k4_full_derivative_box.py",
+          "hits": 328,
+          "line": 684
+        },
+        {
+          "file": "scripts/s3_scalable_b.py",
+          "hits": 270,
+          "line": 219
+        },
+        {
+          "file": "scripts/s3_scalable_b.py",
+          "hits": 255,
+          "line": 142
+        },
+        {
+          "file": "scripts/s3_scalable_b.py",
+          "hits": 255,
+          "line": 143
+        },
+        {
+          "file": "prototypes/geom_e2e_prototype.py",
+          "hits": 220,
+          "line": 96
+        },
+        {
+          "file": "prototypes/s4_k4_full_derivative_box.py",
+          "hits": 183,
+          "line": 730
+        },
+        {
+          "file": "prototypes/geom_e2e_prototype.py",
+          "hits": 180,
+          "line": 163
+        },
+        {
+          "file": "scripts/s3_scalable_b.py",
+          "hits": 162,
+          "line": 43
+        }
+      ],
+      "name": "canonical",
+      "norm_W_calls": [
+        19
+      ],
+      "np_alloc_top": [
+        {
+          "fn": "meshgrid",
+          "size": 169
+        },
+        {
+          "fn": "meshgrid",
+          "size": 169
+        },
+        {
+          "fn": "zeros",
+          "size": 162
+        },
+        {
+          "fn": "zeros",
+          "size": 162
+        },
+        {
+          "fn": "zeros",
+          "size": 162
+        },
+        {
+          "fn": "zeros",
+          "size": 162
+        },
+        {
+          "fn": "zeros",
+          "size": 162
+        },
+        {
+          "fn": "array",
+          "size": 81
+        },
+        {
+          "fn": "einsum",
+          "size": 78
+        },
+        {
+          "fn": "einsum",
+          "size": 78
+        },
+        {
+          "fn": "array",
+          "size": 39
+        },
+        {
+          "fn": "array",
+          "size": 39
+        },
+        {
+          "fn": "array",
+          "size": 39
+        },
+        {
+          "fn": "array",
+          "size": 39
+        },
+        {
+          "fn": "array",
+          "size": 39
+        },
+        {
+          "fn": "array",
+          "size": 39
+        },
+        {
+          "fn": "array",
+          "size": 18
+        },
+        {
+          "fn": "array",
+          "size": 18
+        },
+        {
+          "fn": "zeros",
+          "size": 13
+        },
+        {
+          "fn": "arange",
+          "size": 13
+        }
+      ],
+      "p": 19,
+      "plane_interval_weight_stats": [],
+      "provider_function": "full_box_provider",
+      "provider_metadata": {
+        "_large_hashes": {
+          "D_total": "d17cbde8e827adcce39b2e7e8f25437ace6e7e1966d3bb57e16d9e5727c3d155",
+          "dD_totals": "4ed5d76e77da12cb25a98bce892f885b6e6f7205a45786ebc86ede11d055fe5a",
+          "inversion_matrix": {
+            "length": 3
+          }
+        },
+        "alpha": [
+          0,
+          6
+        ],
+        "beta": [
+          0,
+          0
+        ],
+        "box": "[0,r)^2",
+        "box_points": 169,
+        "c": [
+          6,
+          0
+        ],
+        "col0dd0": 17,
+        "cval": [
+          6,
+          0
+        ],
+        "evaluated_points": 85,
+        "f2_fac_weight_scales_formula": 34425,
+        "f2_tensor_muls_formula": 49725,
+        "full_box_table_fallback_used": false,
+        "g1": [
+          0,
+          0
+        ],
+        "gcomp": [
+          0,
+          7
+        ],
+        "interval_weight_info": {
+          "mode": "all_ones_box_indicator",
+          "support_matches_r2": true,
+          "weight_all_one": true,
+          "weights_nnz_mod_p": 169
+        },
+        "inversion_orbits_used": 84,
+        "inversion_permutation": [
+          0,
+          2,
+          1
+        ],
+        "negative_inversion_map_detected": true,
+        "orbit_mode": true,
+        "orbit_relation_exact": true,
+        "plane_box_points_enumerated": 85,
+        "point_label_terms_total": 34425,
+        "point_label_terms_vs_full_r2_box": 0.5029585798816568,
+        "prodS": 16,
+        "provider": "full_box_provider",
+        "r2_evaluated_points_ratio": 0.5029585798816568,
+        "r2_traversed": false,
+        "support_points": 85,
+        "weights_source": "all_ones_box"
+      },
+      "provider_module": "s4_k4_full_derivative_box",
+      "provider_result_sha256": "4c4801588bd5865c86072d70d716115dbc7d68eaa1b74a08f7d90a5afdaa291c",
+      "provider_wall_seconds": 0.3216155999689363,
+      "r": 13,
+      "r2": 169,
+      "route_reference": {
+        "K_bad_pairs": 0,
+        "derivative_bad_pairs": 0,
+        "multi": 33,
+        "no_q_index": true,
+        "route_eq_ok": true,
+        "route_ok": true,
+        "simple": 32,
+        "t_hat": 7,
+        "zeros": 65
+      }
+    },
+    {
+      "A": 5,
+      "B": 11,
+      "P": [
+        0,
+        14
+      ],
+      "Q": [
+        21,
+        33
+      ],
+      "checks": {
+        "full_box_table_fallback_calls": 0,
+        "max_np_alloc_elements": 961,
+        "max_python_loop_line_hits": 5088,
+        "no_fallback": true,
+        "no_hidden_old_setup": false,
+        "observed_r2_loop_or_array": true,
+        "old_find_E3_calls": 0,
+        "old_full_box_interval_weighted_calls": 0,
+        "old_full_box_provider_calls": 0,
+        "old_get_tensor_calls": 0,
+        "old_inner_inverse_calls": 0,
+        "old_norm_W_calls": 1,
+        "plane_interval_weight_calls": 0,
+        "provider_D_exact": true,
+        "provider_dD_exact": true,
+        "provider_values": {
+          "c": true,
+          "g1": true,
+          "gcomp": true
+        },
+        "provider_values_exact": true,
+        "reported_r2_false": true,
+        "reported_r2_traversed": false,
+        "reported_support_below_r2": true,
+        "reported_support_points": 481,
+        "reported_terms": 194805,
+        "reported_terms_below_r2": false
+      },
+      "func_calls": {
+        "<genexpr>": 10159,
+        "<lambda>": 49,
+        "B_from_q": 1,
+        "__init__": 2,
+        "_algebraic_e3_points_fast": 1,
+        "_basis_cols": 1,
+        "_ec_add_fp": 303,
+        "_ec_mul_fp": 46,
+        "_eval_full_box_orbit": 1,
+        "_frames_y": 1,
+        "_gs_coeffs": 51,
+        "_inversion_R_and_s": 1,
+        "_plane_label_setup": 1,
+        "_qmul": 3,
+        "_sqrt_fp_fast": 8,
+        "add": 591,
+        "apply_R4": 5,
+        "build_p_table": 1,
+        "ceil_frac": 16,
+        "ceil_sqrt_frac": 16,
+        "compute_W": 1,
+        "counted_ec_add": 104,
+        "dot": 27,
+        "ec_add": 9,
+        "extract_B": 1,
+        "ff_mul": 30,
+        "floor_frac": 16,
+        "frames": 1,
+        "full_box_provider": 1,
+        "inv": 19,
+        "inverse": 406,
+        "linear_combination_point": 8,
+        "lll_reduce": 1,
+        "make_F2": 2,
+        "matmul": 5,
+        "matscale": 1,
+        "matvec": 3,
+        "mul": 2051,
+        "norm2": 15,
+        "norm_W": 1,
+        "norm_r_vectors": 1,
+        "one": 28,
+        "plane_lattice_basis": 1,
+        "plane_membership_witness": 1,
+        "plane_mods": 1,
+        "plane_specs": 1,
+        "point_add": 34,
+        "point_mul": 16,
+        "psi": 123,
+        "quat_basis": 1,
+        "rec": 25,
+        "scale": 187,
+        "solve_Bt": 3,
+        "sub": 112,
+        "tensor_for": 10,
+        "val_h": 9,
+        "zero": 126
+      },
+      "inner_inverse_shapes": [],
+      "loop_line_hits_top": [
+        {
+          "file": "prototypes/formal_fseries_full_box.py",
+          "hits": 5088,
+          "line": 56
+        },
+        {
+          "file": "prototypes/s4_k4_full_derivative_box.py",
+          "hits": 1925,
+          "line": 742
+        },
+        {
+          "file": "scripts/s3_scalable_b.py",
+          "hits": 1836,
+          "line": 146
+        },
+        {
+          "file": "scripts/s3_scalable_b.py",
+          "hits": 1530,
+          "line": 148
+        },
+        {
+          "file": "prototypes/formal_fseries_full_box.py",
+          "hits": 1484,
+          "line": 55
+        },
+        {
+          "file": "prototypes/geom_e2e_prototype.py",
+          "hits": 1406,
+          "line": 88
+        },
+        {
+          "file": "scripts/s3_scalable_b.py",
+          "hits": 1224,
+          "line": 150
+        },
+        {
+          "file": "scripts/s3_scalable_b.py",
+          "hits": 1071,
+          "line": 141
+        },
+        {
+          "file": "scripts/s3_scalable_b.py",
+          "hits": 1020,
+          "line": 144
+        },
+        {
+          "file": "prototypes/s4_k4_full_derivative_box.py",
+          "hits": 993,
+          "line": 730
+        },
+        {
+          "file": "prototypes/s4_k4_full_derivative_box.py",
+          "hits": 811,
+          "line": 602
+        },
+        {
+          "file": "scripts/s3_scalable_b.py",
+          "hits": 510,
+          "line": 145
+        },
+        {
+          "file": "prototypes/geom_e2e_prototype.py",
+          "hits": 411,
+          "line": 99
+        },
+        {
+          "file": "prototypes/s4_k4_full_derivative_box.py",
+          "hits": 328,
+          "line": 684
+        },
+        {
+          "file": "scripts/s3_scalable_b.py",
+          "hits": 270,
+          "line": 219
+        },
+        {
+          "file": "scripts/s3_scalable_b.py",
+          "hits": 255,
+          "line": 142
+        },
+        {
+          "file": "scripts/s3_scalable_b.py",
+          "hits": 255,
+          "line": 143
+        },
+        {
+          "file": "prototypes/geom_e2e_full.py",
+          "hits": 240,
+          "line": 120
+        },
+        {
+          "file": "prototypes/geom_e2e_full.py",
+          "hits": 217,
+          "line": 54
+        },
+        {
+          "file": "prototypes/formal_fseries_full_box.py",
+          "hits": 212,
+          "line": 54
+        }
+      ],
+      "name": "p37",
+      "norm_W_calls": [
+        37
+      ],
+      "np_alloc_top": [
+        {
+          "fn": "meshgrid",
+          "size": 961
+        },
+        {
+          "fn": "meshgrid",
+          "size": 961
+        },
+        {
+          "fn": "einsum",
+          "size": 186
+        },
+        {
+          "fn": "einsum",
+          "size": 186
+        },
+        {
+          "fn": "zeros",
+          "size": 162
+        },
+        {
+          "fn": "zeros",
+          "size": 162
+        },
+        {
+          "fn": "zeros",
+          "size": 162
+        },
+        {
+          "fn": "zeros",
+          "size": 162
+        },
+        {
+          "fn": "zeros",
+          "size": 162
+        },
+        {
+          "fn": "array",
+          "size": 93
+        },
+        {
+          "fn": "array",
+          "size": 93
+        },
+        {
+          "fn": "array",
+          "size": 93
+        },
+        {
+          "fn": "array",
+          "size": 93
+        },
+        {
+          "fn": "array",
+          "size": 93
+        },
+        {
+          "fn": "array",
+          "size": 93
+        },
+        {
+          "fn": "array",
+          "size": 81
+        },
+        {
+          "fn": "zeros",
+          "size": 31
+        },
+        {
+          "fn": "arange",
+          "size": 31
+        },
+        {
+          "fn": "arange",
+          "size": 31
+        },
+        {
+          "fn": "array",
+          "size": 31
+        }
+      ],
+      "p": 37,
+      "plane_interval_weight_stats": [],
+      "provider_function": "full_box_provider",
+      "provider_metadata": {
+        "_large_hashes": {
+          "D_total": "87594164584af50e64fe7ea8d13a8aa4dd221ecb29beda3501348edcfa709504",
+          "dD_totals": "f9e90b01baea872454ca6a1923e4b90c5c68699268c216bfee6f934aa5db590d",
+          "inversion_matrix": {
+            "length": 3
+          }
+        },
+        "alpha": [
+          0,
+          35
+        ],
+        "beta": [
+          0,
+          33
+        ],
+        "box": "[0,r)^2",
+        "box_points": 961,
+        "c": [
+          4,
+          0
+        ],
+        "col0dd0": 34,
+        "cval": [
+          4,
+          0
+        ],
+        "evaluated_points": 481,
+        "f2_fac_weight_scales_formula": 194805,
+        "f2_tensor_muls_formula": 281385,
+        "full_box_table_fallback_used": false,
+        "g1": [
+          0,
+          28
+        ],
+        "gcomp": [
+          0,
+          6
+        ],
+        "interval_weight_info": {
+          "mode": "all_ones_box_indicator",
+          "support_matches_r2": true,
+          "weight_all_one": true,
+          "weights_nnz_mod_p": 961
+        },
+        "inversion_orbits_used": 480,
+        "inversion_permutation": [
+          0,
+          2,
+          1
+        ],
+        "negative_inversion_map_detected": true,
+        "orbit_mode": true,
+        "orbit_relation_exact": true,
+        "plane_box_points_enumerated": 481,
+        "point_label_terms_total": 194805,
+        "point_label_terms_vs_full_r2_box": 0.5005202913631633,
+        "prodS": 30,
+        "provider": "full_box_provider",
+        "r2_evaluated_points_ratio": 0.5005202913631633,
+        "r2_traversed": false,
+        "support_points": 481,
+        "weights_source": "all_ones_box"
+      },
+      "provider_module": "s4_k4_full_derivative_box",
+      "provider_result_sha256": "945d743ffc0703e3627b7b1b4390c0469bb90e88a0ae79d98363ea3db38db1c3",
+      "provider_wall_seconds": 0.38544300000648946,
+      "r": 31,
+      "r2": 961,
+      "route_reference": {
+        "K_bad_pairs": 0,
+        "derivative_bad_pairs": 0,
+        "multi": 33,
+        "no_q_index": true,
+        "route_eq_ok": true,
+        "route_ok": true,
+        "simple": 32,
+        "t_hat": 12,
+        "zeros": 65
+      }
+    },
+    {
+      "A": 0,
+      "B": 2,
+      "P": [
+        2,
+        12
+      ],
+      "Q": [
+        25,
+        4
+      ],
+      "checks": {
+        "full_box_table_fallback_calls": 0,
+        "max_np_alloc_elements": 5329,
+        "max_python_loop_line_hits": 10661,
+        "no_fallback": true,
+        "no_hidden_old_setup": false,
+        "observed_r2_loop_or_array": true,
+        "old_find_E3_calls": 0,
+        "old_full_box_interval_weighted_calls": 0,
+        "old_full_box_provider_calls": 0,
+        "old_get_tensor_calls": 0,
+        "old_inner_inverse_calls": 0,
+        "old_norm_W_calls": 1,
+        "plane_interval_weight_calls": 0,
+        "provider_D_exact": true,
+        "provider_dD_exact": true,
+        "provider_values": {
+          "c": true,
+          "g1": true,
+          "gcomp": true
+        },
+        "provider_values_exact": true,
+        "reported_r2_false": true,
+        "reported_r2_traversed": false,
+        "reported_support_below_r2": true,
+        "reported_support_points": 2665,
+        "reported_terms": 1079325,
+        "reported_terms_below_r2": false
+      },
+      "func_calls": {
+        "<genexpr>": 13891,
+        "<lambda>": 49,
+        "B_from_q": 1,
+        "__init__": 2,
+        "_algebraic_e3_points_fast": 1,
+        "_basis_cols": 1,
+        "_ec_add_fp": 741,
+        "_ec_mul_fp": 88,
+        "_eval_full_box_orbit": 1,
+        "_frames_y": 1,
+        "_gs_coeffs": 55,
+        "_inversion_R_and_s": 1,
+        "_plane_label_setup": 1,
+        "_qmul": 3,
+        "_sqrt_fp_fast": 8,
+        "add": 799,
+        "apply_R4": 5,
+        "build_p_table": 1,
+        "ceil_frac": 16,
+        "ceil_sqrt_frac": 16,
+        "compute_W": 1,
+        "counted_ec_add": 143,
+        "dot": 27,
+        "ec_add": 9,
+        "extract_B": 1,
+        "ff_mul": 30,
+        "floor_frac": 16,
+        "frames": 1,
+        "full_box_provider": 1,
+        "inv": 19,
+        "inverse": 1016,
+        "linear_combination_point": 8,
+        "lll_reduce": 1,
+        "make_F2": 2,
+        "matmul": 5,
+        "matscale": 1,
+        "matvec": 3,
+        "mul": 5337,
+        "norm2": 15,
+        "norm_W": 1,
+        "norm_r_vectors": 1,
+        "one": 28,
+        "plane_lattice_basis": 1,
+        "plane_membership_witness": 1,
+        "plane_mods": 1,
+        "plane_specs": 1,
+        "point_add": 72,
+        "point_mul": 16,
+        "psi": 291,
+        "quat_basis": 1,
+        "rec": 25,
+        "scale": 270,
+        "solve_Bt": 3,
+        "sub": 112,
+        "tensor_for": 10,
+        "val_h": 9,
+        "zero": 126
+      },
+      "inner_inverse_shapes": [],
+      "loop_line_hits_top": [
+        {
+          "file": "prototypes/s4_k4_full_derivative_box.py",
+          "hits": 10661,
+          "line": 742
+        },
+        {
+          "file": "prototypes/s4_k4_full_derivative_box.py",
+          "hits": 5403,
+          "line": 730
+        },
+        {
+          "file": "prototypes/geom_e2e_prototype.py",
+          "hits": 4556,
+          "line": 88
+        },
+        {
+          "file": "prototypes/formal_fseries_full_box.py",
+          "hits": 3888,
+          "line": 56
+        },
+        {
+          "file": "scripts/s3_scalable_b.py",
+          "hits": 1980,
+          "line": 146
+        },
+        {
+          "file": "scripts/s3_scalable_b.py",
+          "hits": 1650,
+          "line": 148
+        },
+        {
+          "file": "scripts/s3_scalable_b.py",
+          "hits": 1320,
+          "line": 150
+        },
+        {
+          "file": "scripts/s3_scalable_b.py",
+          "hits": 1155,
+          "line": 141
+        },
+        {
+          "file": "prototypes/formal_fseries_full_box.py",
+          "hits": 1134,
+          "line": 55
+        },
+        {
+          "file": "scripts/s3_scalable_b.py",
+          "hits": 1100,
+          "line": 144
+        },
+        {
+          "file": "prototypes/s4_k4_full_derivative_box.py",
+          "hits": 811,
+          "line": 602
+        },
+        {
+          "file": "prototypes/geom_e2e_full.py",
+          "hits": 576,
+          "line": 120
+        },
+        {
+          "file": "scripts/s3_scalable_b.py",
+          "hits": 550,
+          "line": 145
+        },
+        {
+          "file": "prototypes/geom_e2e_prototype.py",
+          "hits": 520,
+          "line": 99
+        },
+        {
+          "file": "prototypes/geom_e2e_full.py",
+          "hits": 519,
+          "line": 54
+        },
+        {
+          "file": "prototypes/geom_e2e_full.py",
+          "hits": 411,
+          "line": 92
+        },
+        {
+          "file": "prototypes/check_formal.py",
+          "hits": 411,
+          "line": 87
+        },
+        {
+          "file": "prototypes/s4_k4_full_derivative_box.py",
+          "hits": 328,
+          "line": 684
+        },
+        {
+          "file": "scripts/s3_scalable_b.py",
+          "hits": 275,
+          "line": 142
+        },
+        {
+          "file": "scripts/s3_scalable_b.py",
+          "hits": 275,
+          "line": 143
+        }
+      ],
+      "name": "p67",
+      "norm_W_calls": [
+        67
+      ],
+      "np_alloc_top": [
+        {
+          "fn": "meshgrid",
+          "size": 5329
+        },
+        {
+          "fn": "meshgrid",
+          "size": 5329
+        },
+        {
+          "fn": "einsum",
+          "size": 438
+        },
+        {
+          "fn": "einsum",
+          "size": 438
+        },
+        {
+          "fn": "array",
+          "size": 219
+        },
+        {
+          "fn": "array",
+          "size": 219
+        },
+        {
+          "fn": "array",
+          "size": 219
+        },
+        {
+          "fn": "array",
+          "size": 219
+        },
+        {
+          "fn": "array",
+          "size": 219
+        },
+        {
+          "fn": "array",
+          "size": 219
+        },
+        {
+          "fn": "zeros",
+          "size": 162
+        },
+        {
+          "fn": "zeros",
+          "size": 162
+        },
+        {
+          "fn": "zeros",
+          "size": 162
+        },
+        {
+          "fn": "zeros",
+          "size": 162
+        },
+        {
+          "fn": "zeros",
+          "size": 162
+        },
+        {
+          "fn": "array",
+          "size": 81
+        },
+        {
+          "fn": "zeros",
+          "size": 73
+        },
+        {
+          "fn": "arange",
+          "size": 73
+        },
+        {
+          "fn": "arange",
+          "size": 73
+        },
+        {
+          "fn": "array",
+          "size": 73
+        }
+      ],
+      "p": 67,
+      "plane_interval_weight_stats": [],
+      "provider_function": "full_box_provider",
+      "provider_metadata": {
+        "_large_hashes": {
+          "D_total": "aa0ca66c827c708673e57883ff7958d4bcab5540d8cd2f085efadee00af0c2e4",
+          "dD_totals": "31d615e2b678d170d75deef175b9c46254be2cea612e3736d1ecb03fb9fefd10",
+          "inversion_matrix": {
+            "length": 3
+          }
+        },
+        "alpha": [
+          0,
+          62
+        ],
+        "beta": [
+          0,
+          0
+        ],
+        "box": "[0,r)^2",
+        "box_points": 5329,
+        "c": [
+          25,
+          0
+        ],
+        "col0dd0": 60,
+        "cval": [
+          25,
+          0
+        ],
+        "evaluated_points": 2665,
+        "f2_fac_weight_scales_formula": 1079325,
+        "f2_tensor_muls_formula": 1559025,
+        "full_box_table_fallback_used": false,
+        "g1": [
+          0,
+          0
+        ],
+        "gcomp": [
+          0,
+          35
+        ],
+        "interval_weight_info": {
+          "mode": "all_ones_box_indicator",
+          "support_matches_r2": true,
+          "weight_all_one": true,
+          "weights_nnz_mod_p": 5329
+        },
+        "inversion_orbits_used": 2664,
+        "inversion_permutation": [
+          0,
+          2,
+          1
+        ],
+        "negative_inversion_map_detected": true,
+        "orbit_mode": true,
+        "orbit_relation_exact": true,
+        "plane_box_points_enumerated": 2665,
+        "point_label_terms_total": 1079325,
+        "point_label_terms_vs_full_r2_box": 0.5000938262338149,
+        "prodS": 1,
+        "provider": "full_box_provider",
+        "r2_evaluated_points_ratio": 0.5000938262338149,
+        "r2_traversed": false,
+        "support_points": 2665,
+        "weights_source": "all_ones_box"
+      },
+      "provider_module": "s4_k4_full_derivative_box",
+      "provider_result_sha256": "6e624197dc9eb413788dac34ee5507536db5c773f32aada502b7e01fdb2eb455",
+      "provider_wall_seconds": 0.6445064999861643,
+      "r": 73,
+      "r2": 5329,
+      "route_reference": {
+        "K_bad_pairs": 0,
+        "derivative_bad_pairs": 0,
+        "multi": 33,
+        "no_q_index": true,
+        "route_eq_ok": true,
+        "route_ok": true,
+        "simple": 32,
+        "t_hat": 3,
+        "zeros": 65
+      }
+    },
+    {
+      "A": 0,
+      "B": 10,
+      "P": [
+        1,
+        18
+      ],
+      "Q": [
+        299,
+        205
+      ],
+      "checks": {
+        "full_box_table_fallback_calls": 0,
+        "max_np_alloc_elements": 121801,
+        "max_python_loop_line_hits": 243605,
+        "no_fallback": true,
+        "no_hidden_old_setup": false,
+        "observed_r2_loop_or_array": true,
+        "old_find_E3_calls": 0,
+        "old_full_box_interval_weighted_calls": 0,
+        "old_full_box_provider_calls": 0,
+        "old_get_tensor_calls": 0,
+        "old_inner_inverse_calls": 0,
+        "old_norm_W_calls": 1,
+        "plane_interval_weight_calls": 0,
+        "provider_D_exact": true,
+        "provider_dD_exact": true,
+        "provider_values": {
+          "c": true,
+          "g1": true,
+          "gcomp": true
+        },
+        "provider_values_exact": true,
+        "reported_r2_false": true,
+        "reported_r2_traversed": false,
+        "reported_support_below_r2": true,
+        "reported_support_points": 60901,
+        "reported_terms": 24664905,
+        "reported_terms_below_r2": false
+      },
+      "func_calls": {
+        "<genexpr>": 132101,
+        "<lambda>": 49,
+        "B_from_q": 1,
+        "__init__": 2,
+        "_algebraic_e3_points_fast": 1,
+        "_basis_cols": 1,
+        "_ec_add_fp": 4478,
+        "_ec_mul_fp": 364,
+        "_eval_full_box_orbit": 1,
+        "_frames_y": 1,
+        "_gs_coeffs": 69,
+        "_inversion_R_and_s": 1,
+        "_plane_label_setup": 1,
+        "_qmul": 3,
+        "_sqrt_fp_fast": 8,
+        "add": 1165,
+        "apply_R4": 40,
+        "build_p_table": 1,
+        "ceil_frac": 16,
+        "ceil_sqrt_frac": 16,
+        "compute_W": 1,
+        "counted_ec_add": 443,
+        "dot": 27,
+        "ec_add": 9,
+        "extract_B": 1,
+        "ff_mul": 135,
+        "floor_frac": 16,
+        "frames": 1,
+        "full_box_provider": 1,
+        "inv": 19,
+        "inverse": 5857,
+        "linear_combination_point": 8,
+        "lll_reduce": 1,
+        "make_F2": 2,
+        "matmul": 5,
+        "matscale": 1,
+        "matvec": 3,
+        "mul": 98907,
+        "norm2": 15,
+        "norm_W": 1,
+        "norm_r_vectors": 1,
+        "one": 28,
+        "plane_lattice_basis": 1,
+        "plane_membership_witness": 1,
+        "plane_mods": 1,
+        "plane_specs": 1,
+        "point_add": 348,
+        "point_mul": 16,
+        "psi": 1395,
+        "quat_basis": 1,
+        "rec": 25,
+        "scale": 315,
+        "solve_Bt": 3,
+        "sub": 112,
+        "tensor_for": 45,
+        "val_h": 9,
+        "zero": 126
+      },
+      "inner_inverse_shapes": [],
+      "loop_line_hits_top": [
+        {
+          "file": "prototypes/s4_k4_full_derivative_box.py",
+          "hits": 243605,
+          "line": 742
+        },
+        {
+          "file": "prototypes/s4_k4_full_derivative_box.py",
+          "hits": 122151,
+          "line": 730
+        },
+        {
+          "file": "prototypes/geom_e2e_prototype.py",
+          "hits": 98282,
+          "line": 88
+        },
+        {
+          "file": "prototypes/geom_e2e_full.py",
+          "hits": 3056,
+          "line": 54
+        },
+        {
+          "file": "prototypes/geom_e2e_full.py",
+          "hits": 2784,
+          "line": 120
+        },
+        {
+          "file": "scripts/s3_scalable_b.py",
+          "hits": 2484,
+          "line": 146
+        },
+        {
+          "file": "scripts/s3_scalable_b.py",
+          "hits": 2070,
+          "line": 148
+        },
+        {
+          "file": "prototypes/geom_e2e_full.py",
+          "hits": 2019,
+          "line": 92
+        },
+        {
+          "file": "prototypes/check_formal.py",
+          "hits": 2019,
+          "line": 87
+        },
+        {
+          "file": "prototypes/formal_fseries_full_box.py",
+          "hits": 2016,
+          "line": 56
+        },
+        {
+          "file": "scripts/s3_scalable_b.py",
+          "hits": 1656,
+          "line": 150
+        },
+        {
+          "file": "scripts/s3_scalable_b.py",
+          "hits": 1449,
+          "line": 141
+        },
+        {
+          "file": "scripts/s3_scalable_b.py",
+          "hits": 1380,
+          "line": 144
+        },
+        {
+          "file": "prototypes/s4_k4_full_derivative_box.py",
+          "hits": 811,
+          "line": 602
+        },
+        {
+          "file": "prototypes/check_formal.py",
+          "hits": 700,
+          "line": 106
+        },
+        {
+          "file": "scripts/s3_scalable_b.py",
+          "hits": 690,
+          "line": 145
+        },
+        {
+          "file": "prototypes/geom_e2e_prototype.py",
+          "hits": 675,
+          "line": 99
+        },
+        {
+          "file": "prototypes/geom_e2e_full.py",
+          "hits": 625,
+          "line": 91
+        },
+        {
+          "file": "prototypes/check_formal.py",
+          "hits": 625,
+          "line": 86
+        },
+        {
+          "file": "prototypes/formal_fseries_full_box.py",
+          "hits": 588,
+          "line": 55
+        }
+      ],
+      "name": "p313",
+      "norm_W_calls": [
+        313
+      ],
+      "np_alloc_top": [
+        {
+          "fn": "meshgrid",
+          "size": 121801
+        },
+        {
+          "fn": "meshgrid",
+          "size": 121801
+        },
+        {
+          "fn": "einsum",
+          "size": 2094
+        },
+        {
+          "fn": "einsum",
+          "size": 2094
+        },
+        {
+          "fn": "array",
+          "size": 1047
+        },
+        {
+          "fn": "array",
+          "size": 1047
+        },
+        {
+          "fn": "array",
+          "size": 1047
+        },
+        {
+          "fn": "array",
+          "size": 1047
+        },
+        {
+          "fn": "array",
+          "size": 1047
+        },
+        {
+          "fn": "array",
+          "size": 1047
+        },
+        {
+          "fn": "zeros",
+          "size": 349
+        },
+        {
+          "fn": "arange",
+          "size": 349
+        },
+        {
+          "fn": "arange",
+          "size": 349
+        },
+        {
+          "fn": "array",
+          "size": 349
+        },
+        {
+          "fn": "array",
+          "size": 349
+        },
+        {
+          "fn": "array",
+          "size": 349
+        },
+        {
+          "fn": "array",
+          "size": 349
+        },
+        {
+          "fn": "zeros",
+          "size": 162
+        },
+        {
+          "fn": "zeros",
+          "size": 162
+        },
+        {
+          "fn": "zeros",
+          "size": 162
+        }
+      ],
+      "p": 313,
+      "plane_interval_weight_stats": [],
+      "provider_function": "full_box_provider",
+      "provider_metadata": {
+        "_large_hashes": {
+          "D_total": "a0f76b9928e3de594ffde42e7ad11b902e2e593f167995030eaee79047a5b846",
+          "dD_totals": "2883216095a74d29751a8f81287bb28e1fa7a5622fd25e589f91117f11961252",
+          "inversion_matrix": {
+            "length": 3
+          }
+        },
+        "alpha": [
+          0,
+          79
+        ],
+        "beta": [
+          0,
+          0
+        ],
+        "box": "[0,r)^2",
+        "box_points": 121801,
+        "c": [
+          166,
+          0
+        ],
+        "col0dd0": 297,
+        "cval": [
+          166,
+          0
+        ],
+        "evaluated_points": 60901,
+        "f2_fac_weight_scales_formula": 24664905,
+        "f2_tensor_muls_formula": 35627085,
+        "full_box_table_fallback_used": false,
+        "g1": [
+          0,
+          0
+        ],
+        "gcomp": [
+          0,
+          301
+        ],
+        "interval_weight_info": {
+          "mode": "all_ones_box_indicator",
+          "support_matches_r2": true,
+          "weight_all_one": true,
+          "weights_nnz_mod_p": 121801
+        },
+        "inversion_orbits_used": 60900,
+        "inversion_permutation": [
+          0,
+          2,
+          1
+        ],
+        "negative_inversion_map_detected": true,
+        "orbit_mode": true,
+        "orbit_relation_exact": true,
+        "plane_box_points_enumerated": 60901,
+        "point_label_terms_total": 24664905,
+        "point_label_terms_vs_full_r2_box": 0.5000041050566087,
+        "prodS": 286,
+        "provider": "full_box_provider",
+        "r2_evaluated_points_ratio": 0.5000041050566087,
+        "r2_traversed": false,
+        "support_points": 60901,
+        "weights_source": "all_ones_box"
+      },
+      "provider_module": "s4_k4_full_derivative_box",
+      "provider_result_sha256": "2059d9f1a611ae0d1d77c2d40d07bf41a2312ed8b3fecdb42c59ad73d1ed9b62",
+      "provider_wall_seconds": 4.792797599977348,
+      "r": 349,
+      "r2": 121801,
+      "route_reference": {
+        "K_bad_pairs": 0,
+        "derivative_bad_pairs": 0,
+        "multi": 33,
+        "no_q_index": true,
+        "route_eq_ok": true,
+        "route_ok": true,
+        "simple": 32,
+        "t_hat": 17,
+        "zeros": 65
+      }
+    }
+  ],
+  "schema": "owf-k4-subquadratic-audit-v1",
+  "source_sha256": {
+    "prototypes/formal_fseries_full_box.py": "25fa0aae863b201735f913344a791ba239d0cd68b0d9049b5c8e257926f14187",
+    "prototypes/formal_interval_recursion.py": "2e01c3e142d0260b81ef0c1e9486602e580bfe558291354d9479b8522d56da7b",
+    "prototypes/formal_theta_interval_engine.py": "2626ddbd5e4b9745abbdf025bed54ce2d47ea4e9c05ef63e78465eadac9b1c77",
+    "prototypes/geom_e2e_prototype.py": "5026e6d9ed29281c7f81b05f97ed2e907b2bdacd6f6593d5edd714e554566b0e",
+    "prototypes/s4_k4_full_derivative_box.py": "2f22c14a29ee4bda01889dd1aa4b7514734dd20065925c1c31a67e411c3ce44f",
+    "prototypes/s4_k4_square_root_recursion.py": "4655636e3302a6b5db53fded9daeb18d11659448fe47bd851b7f903431d6d2e4",
+    "scripts/s3_b_full_route.py": "61c7ce2f7aafa330f025b32588dbf0a8f77a5b6c303d579fa38175ee22914ee9"
+  },
+  "wall_seconds": 7.893297799979337
+}

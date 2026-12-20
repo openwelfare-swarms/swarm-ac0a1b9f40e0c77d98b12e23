@@ -177,16 +177,24 @@ def _provider_k4_full_box(ctx):
     if any(v is None for v in values):
         raise RuntimeError("K4 full_box_provider did not return c/gcomp/g1")
     support_points = int(res.get("support_points", 0))
-    if support_points != r * r:
+    box_points = int(res.get("box_points", r * r))
+    if box_points != r * r:
         raise RuntimeError(
-            f"K4 full-box provider support {support_points} != r^2 {r * r}"
+            f"K4 full-box provider box {box_points} != r^2 {r * r}"
+        )
+    if support_points <= 0 or support_points > box_points:
+        raise RuntimeError(
+            f"K4 full-box provider evaluated support {support_points} outside 0..{box_points}"
         )
     return values, {
         "provider": "s4_k4_full_derivative_box.full_box_provider",
         "full_box": True,
-        "points_covered": support_points,
+        "points_covered": box_points,
         "support_points": support_points,
+        "box_points": box_points,
+        "evaluated_points": support_points,
         "r2_traversed": bool(res.get("r2_traversed")),
+        "orbit_mode": bool(res.get("orbit_mode", False)),
         "weights_source": res.get("weights_source", "unknown"),
         "weights_info": res.get("interval_weight_info", {}),
         "point_label_terms_formula": int(
@@ -221,6 +229,7 @@ def _forbid_full_box_fallback():
 PROVIDERS = {
     "full-box": _provider_full_box,
     "k4-full-box": _provider_k4_full_box,
+    "k4-subquadratic": _provider_k4_full_box,
 }
 
 
@@ -274,7 +283,7 @@ def _apply_provider(route_ns, provider_kind):
             "specs": specs,
         }
         t0 = time.perf_counter()
-        if provider_kind == "k4-full-box":
+        if provider_kind.startswith("k4"):
             with _forbid_full_box_fallback():
                 values, metadata = PROVIDERS[provider_kind](ctx)
             metadata = dict(metadata)
@@ -525,6 +534,12 @@ def _parity_compare(ref: dict, got: dict, fixture: dict) -> dict:
         "provider_points_full_box": bool(
             state.get("last_metadata", {}).get("points_covered") == fixture["r"] ** 2
         ),
+        "provider_box_points": state.get("last_metadata", {}).get("box_points"),
+        "provider_evaluated_points": state.get("last_metadata", {}).get(
+            "evaluated_points"
+        ),
+        "provider_r2_traversed": state.get("last_metadata", {}).get("r2_traversed"),
+        "provider_orbit_mode": state.get("last_metadata", {}).get("orbit_mode"),
         "provider_no_r2_fallback": bool(
             state.get("last_metadata", {}).get("no_r2_fallback")
         ),
@@ -643,7 +658,7 @@ def run_integration(args):
                 "source_sha256": gate_data.get("candidate", {}).get("source_sha256", {}),
             }
 
-    require_no_fallback = args.provider == "k4-full-box"
+    require_no_fallback = args.provider.startswith("k4")
 
     def row_ok(row):
         checks = row["checks"]

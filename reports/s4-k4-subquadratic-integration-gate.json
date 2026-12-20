@@ -1,0 +1,1886 @@
+{
+  "accounting": {
+    "ec_boundary_unit": "one call at geom_e2e_full._ec_add_fp or _ec_mul_fp, reported separately",
+    "exact_f2_unit": "one F2 adapter call (mul/add/sub/inv/scale)",
+    "excluded_from_timed_solve": [
+      "module imports",
+      "F2 warmup",
+      "test-fixture Q construction",
+      "negative-control runs",
+      "parent archive extraction and JSON serialization"
+    ],
+    "execution": "fresh warm child process per solver; same interpreter and single-thread environment",
+    "f2_counter_scope": "exact for calls through base.F2; omits direct F_p arithmetic, EC/Python, NumPy, FLINT and other code outside the adapter boundary",
+    "full_route_boundary_stages": [
+      "E3 construction/etale",
+      "norm_W/frame shifts",
+      "frames C/dC",
+      "K row generation/RREF",
+      "K value+derivative coherence",
+      "public point table/plane/B extraction",
+      "label sums/analytic D,dD",
+      "gradient/ratio groups",
+      "origin/T_o/rank",
+      "recovery and [t_hat]P=Q",
+      "21-key observable construction and checks"
+    ],
+    "full_route_wall_scope": "includes every executed solver stage and all Python/F_p/NumPy/FLINT/EC overhead",
+    "hidden_work_rule": "no stage may be dropped or moved outside the manifest; r^2 work must be stated explicitly",
+    "measurement_boundary": "public call through all solver stages, checks and [t_hat]P=Q; negative controls and imports/F2 warmup are outside the timed solve",
+    "same_instance": "baseline and candidate receive identical public (p,A,B,P,Q,r); t is never passed"
+  },
+  "baseline": {
+    "entry": "prototypes/geom_e2e_full.py:solve_public",
+    "revision": "4db063b8dc1576adcc02ea3759137819d7f728f1",
+    "root_source": "clean git archive 4db063b8dc1576adcc02ea3759137819d7f728f1",
+    "source_sha256": {
+      "prototypes/deep_compress_probe.py": "330e370d610f3cdf119fb55ded3b44364de51a25dd943652e17e9d467977dca6",
+      "prototypes/geom_e2e_full.py": "336442b2792b742294f675ed22774fcfb78672e1a84458e8c35a2d4d6e9b68ae",
+      "prototypes/geom_e2e_prototype.py": "5026e6d9ed29281c7f81b05f97ed2e907b2bdacd6f6593d5edd714e554566b0e",
+      "scripts/s3_b_full_route.py": "61c7ce2f7aafa330f025b32588dbf0a8f77a5b6c303d579fa38175ee22914ee9",
+      "scripts/s3_scalable_b.py": "e7b859b3f1e1fc3a935ef0689a6fa251b2a6d625c0a881d297783652749912ad"
+    }
+  },
+  "candidate": {
+    "entry": "scripts/s3_b_full_route.py:_scalable_route",
+    "revision": "a4e35792b3db9fdbe421ff7927272a00494384eb",
+    "root_source": "/tmp/owf-s4-integration-gate-bqplif22",
+    "source_sha256": {
+      "prototypes/deep_compress_probe.py": "330e370d610f3cdf119fb55ded3b44364de51a25dd943652e17e9d467977dca6",
+      "prototypes/geom_e2e_full.py": "336442b2792b742294f675ed22774fcfb78672e1a84458e8c35a2d4d6e9b68ae",
+      "prototypes/geom_e2e_prototype.py": "5026e6d9ed29281c7f81b05f97ed2e907b2bdacd6f6593d5edd714e554566b0e",
+      "scripts/s3_b_full_route.py": "78887c13c67a66dcd3c31087f6df82d70e5a4b42b6972c12a226c5c9fef806f9",
+      "scripts/s3_scalable_b.py": "e7b859b3f1e1fc3a935ef0689a6fa251b2a6d625c0a881d297783652749912ad"
+    }
+  },
+  "checks": {
+    "all_scaling_controls_equal": true,
+    "canonical_correctness": true,
+    "canonical_f2_only_ratio_ge_100": false,
+    "canonical_wall_ratio_ge_100": false,
+    "full_route_100x_pass": false,
+    "homogeneous_exact_operation_total_complete": false,
+    "instrumentation_two_pass_equal": true,
+    "negative_controls_pass": true,
+    "no_q_index": true,
+    "partial_f2_crosses_100_but_wall_below_100": [
+      "p67_r73"
+    ],
+    "r2_work_explicitly_manifested": true,
+    "r2_work_present": true,
+    "r2_work_visible_outside_f2_counter": true,
+    "same_instance": true,
+    "timing_repeat_outputs_equal": true
+  },
+  "created_utc_epoch": 1797752170.009635,
+  "denominator": {
+    "baseline_solver": "4db063b8dc1576adcc02ea3759137819d7f728f1:prototypes/geom_e2e_full.py:solve_public",
+    "candidate_solver": "a4e35792b3db9fdbe421ff7927272a00494384eb:scripts/s3_b_full_route.py:_scalable_route",
+    "exact_adapter_denominator": {
+      "baseline_counts": {
+        "add": 82126,
+        "inv": 1565,
+        "mul": 312981,
+        "scale": 31103,
+        "sub": 12392,
+        "total": 440167
+      },
+      "baseline_total": 440167,
+      "candidate_total": 27706,
+      "ratio": 15.887064173825165,
+      "scope": "exact, but partial: excludes direct F_p/EC/Python, NumPy and FLINT work",
+      "threshold_100x_max_integer": 4401,
+      "unit": "one F2 adapter call (mul/add/sub/inv/scale)"
+    },
+    "full_route_boundary": "public-input call through E3/etale, frames, K solve+coherence, point table/B extraction, label sums/analytic D,dD, origin/To/rank, gradient, recovery and [t_hat]P=Q, and all fixed checks",
+    "instance": {
+      "A": 0,
+      "B": 2,
+      "P": [
+        4,
+        3
+      ],
+      "Q": [
+        8,
+        1
+      ],
+      "p": 19,
+      "r": 13,
+      "role": "primary 100x denominator instance",
+      "t": 7
+    },
+    "primary_gate_metric": "measured same-runner full-route wall ratio >=100x, or a future complete homogeneous exact operation ledger covering every stage; the F2 adapter total is a supporting exact count",
+    "primary_instance": "canonical",
+    "stage_vector": [
+      "E3 construction/etale",
+      "norm_W/frame shifts",
+      "frames C/dC and eval tables",
+      "K row generation/RREF",
+      "K value+derivative coherence",
+      "public point table/plane/B extraction",
+      "label sums/analytic D,dD",
+      "gradient/ratio groups",
+      "origin/To/rank",
+      "recovery and [t_hat]P=Q"
+    ],
+    "wall_denominator": {
+      "baseline_median_seconds": 0.3307669999776408,
+      "baseline_runs_seconds": [
+        0.3813064999994822,
+        0.3307669999776408,
+        0.31394369999179617
+      ],
+      "candidate_median_seconds": 0.05879310000455007,
+      "candidate_runs_seconds": [
+        0.05346470000222325,
+        0.06296230002772063,
+        0.05879310000455007
+      ],
+      "ratio": 5.625949302759037,
+      "ratio_observed_range": [
+        4.986217146666736,
+        7.13193003951441
+      ],
+      "scope": "includes every executed stage and unmeasured F_p/EC/NumPy/FLINT work; host dependent",
+      "threshold_seconds": 0.003307669999776408,
+      "unit": "same-runner uninstrumented solver wall seconds (median of runs)"
+    }
+  },
+  "environment": {
+    "LEAN_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTHONHASHSEED": "0",
+    "RAYON_NUM_THREADS": "1"
+  },
+  "evidence_needed_to_flip": [
+    "fresh candidate revision with same public instance and all 21 keys, D/dD/K, [t_hat]P=Q, negatives and no_q_index checks passing",
+    "complete stage manifest with no dropped or moved stage; previously unwrapped F_p/EC/NumPy/FLINT work explicitly counted or included in wall",
+    "same-runner full-route wall ratio >= 100x, or a complete homogeneous exact cost ledger with ratio >= 100x",
+    "canonical F2 diagnostic total <= 4,401 if F2 is used as a supporting unit (exact 440,167/100 = 4,401.67)",
+    "independent clean replay over canonical plus scaling controls; if an asymptotic claim is made, explicit elimination or proof of the r^2 label-sum and K-coherence stages"
+  ],
+  "fixture_results": {
+    "canonical": {
+      "baseline": {
+        "D_dD_K_sha256": {
+          "D": "not-exposed",
+          "K": "not-exposed",
+          "dD": "not-exposed"
+        },
+        "command": [
+          "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+          "/home/majorplayer/Projects/owf-curve-research-worktrees/sable-proof/tooling/s3_100x_acceptance_gate.py",
+          "--worker",
+          "--root",
+          "/tmp/owf-100x-baseline-wkq65og8",
+          "--solver",
+          "baseline",
+          "--p",
+          "19",
+          "--A",
+          "0",
+          "--B",
+          "2",
+          "--P",
+          "4",
+          "3",
+          "--Q",
+          "8",
+          "1",
+          "--r",
+          "13",
+          "--negative",
+          "none",
+          "--wall-repeats",
+          "3"
+        ],
+        "ec_by_stage": {
+          "K_solve": {
+            "add": 184,
+            "mul": 0,
+            "total": 184
+          },
+          "frames": {
+            "add": 59,
+            "mul": 12,
+            "total": 71
+          },
+          "solve_body": {
+            "add": 286,
+            "mul": 61,
+            "total": 347
+          }
+        },
+        "ec_counts": {
+          "add": 529,
+          "mul": 73,
+          "total": 602
+        },
+        "f2_by_stage": {
+          "E3_scan": {
+            "add": 2860,
+            "inv": 1384,
+            "mul": 7018,
+            "scale": 2122,
+            "sub": 6904,
+            "total": 20288
+          },
+          "solve_body": {
+            "add": 79266,
+            "inv": 181,
+            "mul": 305963,
+            "scale": 28981,
+            "sub": 5488,
+            "total": 419879
+          }
+        },
+        "f2_counts": {
+          "add": 82126,
+          "inv": 1565,
+          "mul": 312981,
+          "scale": 31103,
+          "sub": 12392,
+          "total": 440167
+        },
+        "instrumented_wall_seconds": 0.5003528999513946,
+        "metadata": {
+          "K_bad_pairs": 0,
+          "derivative_bad_pairs": 0,
+          "derivative_pairs_checked": 49,
+          "wall_seconds": 0.5001164000132121
+        },
+        "negative": "none",
+        "no_q_index": null,
+        "output_sha256": "01fa07cd1ce82d9f814f5eaab3a7d66e1dcdf94ab7d4989017b906a1f7cf8246",
+        "outputs": {
+          "B_zero_ok": true,
+          "K_bad_pairs": 0,
+          "To_symmetric": true,
+          "derivative_bad_pairs": 0,
+          "derivative_pairs_checked": 49,
+          "eq_ok": true,
+          "etale_geometric_points": 9,
+          "etale_psi3_squarefree": true,
+          "etale_rational_points": 1,
+          "etale_x_roots_Fp2": 4,
+          "frame_y": 15,
+          "multi": 33,
+          "norm_ok": true,
+          "ok": true,
+          "rank_To": 16,
+          "ratio_cols": 4,
+          "ratio_groups": 4,
+          "shift_ok": [
+            true,
+            true,
+            true
+          ],
+          "simple": 32,
+          "t_hat": 7,
+          "zeros": 65
+        },
+        "peak_rss_kib": 47724,
+        "rc": 0,
+        "solver": "baseline",
+        "stage_calls": {
+          "E3_basis": 1,
+          "E3_scan": 2,
+          "K_assertions": 1,
+          "K_derivatives": 1,
+          "K_solve": 1,
+          "frames": 1
+        },
+        "stage_timings_s": {
+          "E3_basis": 0.003864,
+          "E3_scan": 0.01089,
+          "K_assertions": 0.251031,
+          "K_derivatives": 0.000235,
+          "K_solve": 0.248081,
+          "frames": 8.3e-05
+        },
+        "stage_timings_scope": "instrumented counting pass; not used for wall ratio",
+        "structural_counts": {
+          "e3_square_table_entries": 361,
+          "e3_x_candidates_scanned": 361,
+          "k_value_pairs": 169,
+          "label_sum_derivative_directions_per_point": 4,
+          "label_sum_labels_per_point": 81,
+          "label_sum_plane_points": 169,
+          "origin_line_points": 13,
+          "rank_matrix_entries": 6561,
+          "to_entries": 6561
+        },
+        "timing_repeats_equal": true,
+        "two_pass_equal": true,
+        "wall_aggregate": "median",
+        "wall_runs_seconds": [
+          0.3813064999994822,
+          0.3307669999776408,
+          0.31394369999179617
+        ],
+        "wall_scope": "uninstrumented clean solver passes",
+        "wall_seconds": 0.3307669999776408
+      },
+      "candidate": {
+        "D_dD_K_sha256": {
+          "D": "4ab82bff45e134b2c794922f6c4f3db4c220b240df63995405613d1c6b511045",
+          "K": "7fc2d26972a0894984ffcc970779d9bb903fbafca59ebbc7a040f3009a04e5f3",
+          "dD": "dafce5e159bbfbd7dfd142f302923c5802d217d70c9a89acb4da5809afab0ea6"
+        },
+        "command": [
+          "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+          "/home/majorplayer/Projects/owf-curve-research-worktrees/sable-proof/tooling/s3_100x_acceptance_gate.py",
+          "--worker",
+          "--root",
+          "/tmp/owf-s4-integration-gate-bqplif22",
+          "--solver",
+          "route",
+          "--p",
+          "19",
+          "--A",
+          "0",
+          "--B",
+          "2",
+          "--P",
+          "4",
+          "3",
+          "--Q",
+          "8",
+          "1",
+          "--r",
+          "13",
+          "--negative",
+          "none",
+          "--wall-repeats",
+          "3"
+        ],
+        "ec_by_stage": {
+          "B_extract": {
+            "add": 114,
+            "mul": 32,
+            "total": 146
+          },
+          "K_solve": {
+            "add": 82,
+            "mul": 0,
+            "total": 82
+          },
+          "frames": {
+            "add": 59,
+            "mul": 12,
+            "total": 71
+          },
+          "recovery_verify": {
+            "add": 12,
+            "mul": 2,
+            "total": 14
+          }
+        },
+        "ec_counts": {
+          "add": 267,
+          "mul": 46,
+          "total": 313
+        },
+        "f2_by_stage": {
+          "analytic_D_dD": {
+            "add": 0,
+            "inv": 0,
+            "mul": 128,
+            "scale": 209,
+            "sub": 0,
+            "total": 337
+          },
+          "frame_eval": {
+            "add": 312,
+            "inv": 0,
+            "mul": 468,
+            "scale": 0,
+            "sub": 0,
+            "total": 780
+          },
+          "label_sums": {
+            "add": 0,
+            "inv": 2,
+            "mul": 2,
+            "scale": 0,
+            "sub": 0,
+            "total": 4
+          },
+          "solve_body": {
+            "add": 1816,
+            "inv": 166,
+            "mul": 18848,
+            "scale": 378,
+            "sub": 5377,
+            "total": 26585
+          }
+        },
+        "f2_counts": {
+          "add": 2128,
+          "inv": 168,
+          "mul": 19446,
+          "scale": 587,
+          "sub": 5377,
+          "total": 27706
+        },
+        "instrumented_wall_seconds": 0.06464219995541498,
+        "metadata": {
+          "B_extract": {
+            "basis": [
+              [
+                2,
+                2,
+                2,
+                1
+              ],
+              [
+                1,
+                -2,
+                2,
+                -2
+              ],
+              [
+                2,
+                -2,
+                -1,
+                2
+              ],
+              [
+                -2,
+                -1,
+                2,
+                2
+              ]
+            ],
+            "ec_add_calls_total": 57,
+            "lll_steps": 17,
+            "plane_witness": [
+              1,
+              3
+            ],
+            "q": [
+              -2,
+              -2,
+              -2,
+              -1
+            ],
+            "q_in_plane": true
+          },
+          "K_bad_pairs": 0,
+          "K_rank_flint": 323,
+          "K_rows_built": 328,
+          "K_times_seconds": {
+            "rowgen": 0.002660700003616512,
+            "rref": 0.01367680000839755,
+            "total": 0.02450850000604987
+          },
+          "derivative_bad_pairs": 0,
+          "derivative_pairs_checked": 49,
+          "point_table_ec_add_calls": 12,
+          "point_table_q_index": null,
+          "wall_seconds": 0.06449499999871477
+        },
+        "negative": "none",
+        "no_q_index": true,
+        "output_sha256": "01fa07cd1ce82d9f814f5eaab3a7d66e1dcdf94ab7d4989017b906a1f7cf8246",
+        "outputs": {
+          "B_zero_ok": true,
+          "K_bad_pairs": 0,
+          "To_symmetric": true,
+          "derivative_bad_pairs": 0,
+          "derivative_pairs_checked": 49,
+          "eq_ok": true,
+          "etale_geometric_points": 9,
+          "etale_psi3_squarefree": true,
+          "etale_rational_points": 1,
+          "etale_x_roots_Fp2": 4,
+          "frame_y": 15,
+          "multi": 33,
+          "norm_ok": true,
+          "ok": true,
+          "rank_To": 16,
+          "ratio_cols": 4,
+          "ratio_groups": 4,
+          "shift_ok": [
+            true,
+            true,
+            true
+          ],
+          "simple": 32,
+          "t_hat": 7,
+          "zeros": 65
+        },
+        "peak_rss_kib": 98292,
+        "rc": 0,
+        "solver": "route",
+        "stage_calls": {
+          "B_extract": 2,
+          "E3_algebraic": 2,
+          "K_assertions": 1,
+          "K_solve": 1,
+          "analytic_D_dD": 1,
+          "eval_tables": 1,
+          "frame_eval": 156,
+          "frames": 1,
+          "label_sums": 1,
+          "recovery_verify": 2
+        },
+        "stage_timings_s": {
+          "B_extract": 0.009456,
+          "E3_algebraic": 0.000241,
+          "K_assertions": 0.001725,
+          "K_solve": 0.027427,
+          "analytic_D_dD": 0.000551,
+          "eval_tables": 5.5e-05,
+          "frame_eval": 0.000589,
+          "frames": 0.000135,
+          "label_sums": 0.007183,
+          "recovery_verify": 1.5e-05
+        },
+        "stage_timings_scope": "instrumented counting pass; not used for wall ratio",
+        "structural_counts": {
+          "e3_psi3_degree": 4,
+          "k_derivative_pairs_checked": 49,
+          "k_rank_flint": 323,
+          "k_rows_built": 328,
+          "k_value_pairs": 169,
+          "label_sum_batched_sums": 3,
+          "label_sum_plane_points": 169,
+          "origin_line_points": 13,
+          "rank_matrix_entries": 6561,
+          "to_entries": 6561
+        },
+        "timing_repeats_equal": true,
+        "two_pass_equal": true,
+        "wall_aggregate": "median",
+        "wall_runs_seconds": [
+          0.05346470000222325,
+          0.06296230002772063,
+          0.05879310000455007
+        ],
+        "wall_scope": "uninstrumented clean solver passes",
+        "wall_seconds": 0.05879310000455007
+      },
+      "checks": {
+        "all_21_equal": true,
+        "baseline_timing_repeats_equal": true,
+        "baseline_two_pass_equal": true,
+        "both_ran": true,
+        "candidate_ok": true,
+        "candidate_timing_repeats_equal": true,
+        "candidate_two_pass_equal": true,
+        "key_equality": {
+          "B_zero_ok": true,
+          "K_bad_pairs": true,
+          "To_symmetric": true,
+          "derivative_bad_pairs": true,
+          "derivative_pairs_checked": true,
+          "eq_ok": true,
+          "etale_geometric_points": true,
+          "etale_psi3_squarefree": true,
+          "etale_rational_points": true,
+          "etale_x_roots_Fp2": true,
+          "frame_y": true,
+          "multi": true,
+          "norm_ok": true,
+          "ok": true,
+          "rank_To": true,
+          "ratio_cols": true,
+          "ratio_groups": true,
+          "shift_ok": true,
+          "simple": true,
+          "t_hat": true,
+          "zeros": true
+        },
+        "no_q_index": true,
+        "public_scalar_verified": true,
+        "reference_D_dD_K_equal": true
+      },
+      "deep_reference": {
+        "D_sha256": "4ab82bff45e134b2c794922f6c4f3db4c220b240df63995405613d1c6b511045",
+        "K_sha256": "7fc2d26972a0894984ffcc970779d9bb903fbafca59ebbc7a040f3009a04e5f3",
+        "command": [
+          "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+          "/home/majorplayer/Projects/owf-curve-research-worktrees/sable-proof/tooling/s3_100x_acceptance_gate.py",
+          "--worker",
+          "--root",
+          "/tmp/owf-s4-integration-gate-bqplif22",
+          "--solver",
+          "deep",
+          "--p",
+          "19",
+          "--A",
+          "0",
+          "--B",
+          "2",
+          "--P",
+          "4",
+          "3",
+          "--Q",
+          "8",
+          "1",
+          "--r",
+          "13",
+          "--negative",
+          "none",
+          "--wall-repeats",
+          "1"
+        ],
+        "dD_sha256": "dafce5e159bbfbd7dfd142f302923c5802d217d70c9a89acb4da5809afab0ea6",
+        "outputs": {
+          "B_zero_ok": true,
+          "K_bad_pairs": 0,
+          "To_symmetric": true,
+          "derivative_bad_pairs": 0,
+          "derivative_pairs_checked": 49,
+          "eq_ok": true,
+          "etale_geometric_points": 9,
+          "etale_psi3_squarefree": true,
+          "etale_rational_points": 1,
+          "etale_x_roots_Fp2": 4,
+          "frame_y": 15,
+          "multi": 33,
+          "norm_ok": true,
+          "ok": true,
+          "rank_To": 16,
+          "ratio_cols": 4,
+          "ratio_groups": 4,
+          "shift_ok": [
+            true,
+            true,
+            true
+          ],
+          "simple": 32,
+          "t_hat": 7,
+          "zeros": 65
+        },
+        "peak_rss_kib": 59332,
+        "rc": 0,
+        "solver": "deep",
+        "wall_seconds": 0.08774250000715256
+      },
+      "fixture": {
+        "A": 0,
+        "B": 2,
+        "P": [
+          4,
+          3
+        ],
+        "Q": [
+          8,
+          1
+        ],
+        "p": 19,
+        "r": 13,
+        "role": "primary 100x denominator instance",
+        "t": 7
+      },
+      "ratios": {
+        "f2_add": 38.59304511278196,
+        "f2_inv": 9.31547619047619,
+        "f2_mul": 16.09487812403579,
+        "f2_scale": 52.98637137989778,
+        "f2_sub": 2.3046308350381253,
+        "f2_threshold_max_integer_total": 4401,
+        "f2_total": 15.887064173825165,
+        "wall": 5.625949302759037,
+        "wall_max_observed_pair": 7.13193003951441,
+        "wall_min_observed_pair": 4.986217146666736,
+        "wall_threshold_seconds": 0.003307669999776408
+      }
+    },
+    "p37_r31": {
+      "baseline": {
+        "D_dD_K_sha256": {
+          "D": "not-exposed",
+          "K": "not-exposed",
+          "dD": "not-exposed"
+        },
+        "command": [
+          "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+          "/home/majorplayer/Projects/owf-curve-research-worktrees/sable-proof/tooling/s3_100x_acceptance_gate.py",
+          "--worker",
+          "--root",
+          "/tmp/owf-100x-baseline-wkq65og8",
+          "--solver",
+          "baseline",
+          "--p",
+          "37",
+          "--A",
+          "5",
+          "--B",
+          "11",
+          "--P",
+          "0",
+          "14",
+          "--Q",
+          "21",
+          "33",
+          "--r",
+          "31",
+          "--negative",
+          "none",
+          "--wall-repeats",
+          "3"
+        ],
+        "ec_by_stage": {
+          "K_solve": {
+            "add": 436,
+            "mul": 0,
+            "total": 436
+          },
+          "frames": {
+            "add": 199,
+            "mul": 30,
+            "total": 229
+          },
+          "solve_body": {
+            "add": 715,
+            "mul": 111,
+            "total": 826
+          }
+        },
+        "ec_counts": {
+          "add": 1350,
+          "mul": 141,
+          "total": 1491
+        },
+        "f2_by_stage": {
+          "E3_scan": {
+            "add": 11068,
+            "inv": 5560,
+            "mul": 27682,
+            "scale": 8314,
+            "sub": 27784,
+            "total": 80408
+          },
+          "solve_body": {
+            "add": 439836,
+            "inv": 181,
+            "mul": 1727372,
+            "scale": 158695,
+            "sub": 79441,
+            "total": 2405525
+          }
+        },
+        "f2_counts": {
+          "add": 450904,
+          "inv": 5741,
+          "mul": 1755054,
+          "scale": 167009,
+          "sub": 107225,
+          "total": 2485933
+        },
+        "instrumented_wall_seconds": 1.8426754000247456,
+        "metadata": {
+          "K_bad_pairs": 0,
+          "derivative_bad_pairs": 0,
+          "derivative_pairs_checked": 256,
+          "wall_seconds": 1.8423084000241943
+        },
+        "negative": "none",
+        "no_q_index": null,
+        "output_sha256": "bd93d64b486a5cccf9ff7e016885d010f5aad3faa0fb38ccf3e4e2873933c01e",
+        "outputs": {
+          "B_zero_ok": true,
+          "K_bad_pairs": 0,
+          "To_symmetric": true,
+          "derivative_bad_pairs": 0,
+          "derivative_pairs_checked": 256,
+          "eq_ok": true,
+          "etale_geometric_points": 9,
+          "etale_psi3_squarefree": true,
+          "etale_rational_points": 1,
+          "etale_x_roots_Fp2": 4,
+          "frame_y": 14,
+          "multi": 33,
+          "norm_ok": true,
+          "ok": true,
+          "rank_To": 16,
+          "ratio_cols": 4,
+          "ratio_groups": 4,
+          "shift_ok": [
+            true,
+            true,
+            true
+          ],
+          "simple": 32,
+          "t_hat": 12,
+          "zeros": 65
+        },
+        "peak_rss_kib": 45288,
+        "rc": 0,
+        "solver": "baseline",
+        "stage_calls": {
+          "E3_basis": 1,
+          "E3_scan": 2,
+          "K_assertions": 1,
+          "K_derivatives": 1,
+          "K_solve": 1,
+          "frames": 1
+        },
+        "stage_timings_s": {
+          "E3_basis": 0.02603,
+          "E3_scan": 0.041362,
+          "K_assertions": 0.655796,
+          "K_derivatives": 0.000665,
+          "K_solve": 0.639055,
+          "frames": 0.000208
+        },
+        "stage_timings_scope": "instrumented counting pass; not used for wall ratio",
+        "structural_counts": {
+          "e3_square_table_entries": 1369,
+          "e3_x_candidates_scanned": 1369,
+          "k_value_pairs": 961,
+          "label_sum_derivative_directions_per_point": 4,
+          "label_sum_labels_per_point": 81,
+          "label_sum_plane_points": 961,
+          "origin_line_points": 31,
+          "rank_matrix_entries": 6561,
+          "to_entries": 6561
+        },
+        "timing_repeats_equal": true,
+        "two_pass_equal": true,
+        "wall_aggregate": "median",
+        "wall_runs_seconds": [
+          1.2974362000240944,
+          1.1015410000109114,
+          1.1591228999895975
+        ],
+        "wall_scope": "uninstrumented clean solver passes",
+        "wall_seconds": 1.1591228999895975
+      },
+      "candidate": {
+        "D_dD_K_sha256": {
+          "D": "6dc2a1c2c72b7ba66b936a674668377ab54677e1fa8365a8a1ab4f53fabc7764",
+          "K": "cc8a255d610f3418e12dde64abea90996ba6535f01fc9b6ab16d2ccf4598c137",
+          "dD": "9a590dc6a2f089f59bc0a40ba5c0eb7536f573b7df594e73e9510706d273621f"
+        },
+        "command": [
+          "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+          "/home/majorplayer/Projects/owf-curve-research-worktrees/sable-proof/tooling/s3_100x_acceptance_gate.py",
+          "--worker",
+          "--root",
+          "/tmp/owf-s4-integration-gate-bqplif22",
+          "--solver",
+          "route",
+          "--p",
+          "37",
+          "--A",
+          "5",
+          "--B",
+          "11",
+          "--P",
+          "0",
+          "14",
+          "--Q",
+          "21",
+          "33",
+          "--r",
+          "31",
+          "--negative",
+          "none",
+          "--wall-repeats",
+          "3"
+        ],
+        "ec_by_stage": {
+          "B_extract": {
+            "add": 208,
+            "mul": 32,
+            "total": 240
+          },
+          "K_solve": {
+            "add": 82,
+            "mul": 0,
+            "total": 82
+          },
+          "frames": {
+            "add": 199,
+            "mul": 30,
+            "total": 229
+          },
+          "recovery_verify": {
+            "add": 12,
+            "mul": 2,
+            "total": 14
+          }
+        },
+        "ec_counts": {
+          "add": 501,
+          "mul": 64,
+          "total": 565
+        },
+        "f2_by_stage": {
+          "analytic_D_dD": {
+            "add": 1296,
+            "inv": 0,
+            "mul": 1296,
+            "scale": 1377,
+            "sub": 0,
+            "total": 3969
+          },
+          "frame_eval": {
+            "add": 744,
+            "inv": 0,
+            "mul": 1116,
+            "scale": 0,
+            "sub": 0,
+            "total": 1860
+          },
+          "label_sums": {
+            "add": 0,
+            "inv": 2,
+            "mul": 2,
+            "scale": 0,
+            "sub": 0,
+            "total": 4
+          },
+          "solve_body": {
+            "add": 3226,
+            "inv": 166,
+            "mul": 99593,
+            "scale": 408,
+            "sub": 79330,
+            "total": 182723
+          }
+        },
+        "f2_counts": {
+          "add": 5266,
+          "inv": 168,
+          "mul": 102007,
+          "scale": 1785,
+          "sub": 79330,
+          "total": 188556
+        },
+        "instrumented_wall_seconds": 0.14785760000813752,
+        "metadata": {
+          "B_extract": {
+            "basis": [
+              [
+                -2,
+                -3,
+                3,
+                3
+              ],
+              [
+                -3,
+                -3,
+                -2,
+                -3
+              ],
+              [
+                3,
+                -2,
+                3,
+                -3
+              ],
+              [
+                -3,
+                3,
+                3,
+                -2
+              ]
+            ],
+            "ec_add_calls_total": 104,
+            "lll_steps": 15,
+            "plane_witness": [
+              12,
+              14
+            ],
+            "q": [
+              -3,
+              -3,
+              -2,
+              -3
+            ],
+            "q_in_plane": true
+          },
+          "K_bad_pairs": 0,
+          "K_rank_flint": 323,
+          "K_rows_built": 328,
+          "K_times_seconds": {
+            "rowgen": 0.003474300028756261,
+            "rref": 0.012655499973334372,
+            "total": 0.021030300005804747
+          },
+          "derivative_bad_pairs": 0,
+          "derivative_pairs_checked": 256,
+          "point_table_ec_add_calls": 30,
+          "point_table_q_index": null,
+          "wall_seconds": 0.14757829997688532
+        },
+        "negative": "none",
+        "no_q_index": true,
+        "output_sha256": "bd93d64b486a5cccf9ff7e016885d010f5aad3faa0fb38ccf3e4e2873933c01e",
+        "outputs": {
+          "B_zero_ok": true,
+          "K_bad_pairs": 0,
+          "To_symmetric": true,
+          "derivative_bad_pairs": 0,
+          "derivative_pairs_checked": 256,
+          "eq_ok": true,
+          "etale_geometric_points": 9,
+          "etale_psi3_squarefree": true,
+          "etale_rational_points": 1,
+          "etale_x_roots_Fp2": 4,
+          "frame_y": 14,
+          "multi": 33,
+          "norm_ok": true,
+          "ok": true,
+          "rank_To": 16,
+          "ratio_cols": 4,
+          "ratio_groups": 4,
+          "shift_ok": [
+            true,
+            true,
+            true
+          ],
+          "simple": 32,
+          "t_hat": 12,
+          "zeros": 65
+        },
+        "peak_rss_kib": 99040,
+        "rc": 0,
+        "solver": "route",
+        "stage_calls": {
+          "B_extract": 2,
+          "E3_algebraic": 2,
+          "K_assertions": 1,
+          "K_solve": 1,
+          "analytic_D_dD": 1,
+          "eval_tables": 1,
+          "frame_eval": 372,
+          "frames": 1,
+          "label_sums": 1,
+          "recovery_verify": 2
+        },
+        "stage_timings_s": {
+          "B_extract": 0.007918,
+          "E3_algebraic": 0.000259,
+          "K_assertions": 0.003985,
+          "K_solve": 0.024774,
+          "analytic_D_dD": 0.00274,
+          "eval_tables": 0.000109,
+          "frame_eval": 0.000821,
+          "frames": 0.000335,
+          "label_sums": 0.01659,
+          "recovery_verify": 2.2e-05
+        },
+        "stage_timings_scope": "instrumented counting pass; not used for wall ratio",
+        "structural_counts": {
+          "e3_psi3_degree": 4,
+          "k_derivative_pairs_checked": 256,
+          "k_rank_flint": 323,
+          "k_rows_built": 328,
+          "k_value_pairs": 961,
+          "label_sum_batched_sums": 3,
+          "label_sum_plane_points": 961,
+          "origin_line_points": 31,
+          "rank_matrix_entries": 6561,
+          "to_entries": 6561
+        },
+        "timing_repeats_equal": true,
+        "two_pass_equal": true,
+        "wall_aggregate": "median",
+        "wall_runs_seconds": [
+          0.09475669998209924,
+          0.09245230001397431,
+          0.09037839999655262
+        ],
+        "wall_scope": "uninstrumented clean solver passes",
+        "wall_seconds": 0.09245230001397431
+      },
+      "checks": {
+        "all_21_equal": true,
+        "baseline_timing_repeats_equal": true,
+        "baseline_two_pass_equal": true,
+        "both_ran": true,
+        "candidate_ok": true,
+        "candidate_timing_repeats_equal": true,
+        "candidate_two_pass_equal": true,
+        "key_equality": {
+          "B_zero_ok": true,
+          "K_bad_pairs": true,
+          "To_symmetric": true,
+          "derivative_bad_pairs": true,
+          "derivative_pairs_checked": true,
+          "eq_ok": true,
+          "etale_geometric_points": true,
+          "etale_psi3_squarefree": true,
+          "etale_rational_points": true,
+          "etale_x_roots_Fp2": true,
+          "frame_y": true,
+          "multi": true,
+          "norm_ok": true,
+          "ok": true,
+          "rank_To": true,
+          "ratio_cols": true,
+          "ratio_groups": true,
+          "shift_ok": true,
+          "simple": true,
+          "t_hat": true,
+          "zeros": true
+        },
+        "no_q_index": true,
+        "public_scalar_verified": true,
+        "reference_D_dD_K_equal": null
+      },
+      "deep_reference": null,
+      "fixture": {
+        "A": 5,
+        "B": 11,
+        "P": [
+          0,
+          14
+        ],
+        "Q": [
+          21,
+          33
+        ],
+        "p": 37,
+        "r": 31,
+        "role": "scaling control",
+        "t": 12
+      },
+      "ratios": {
+        "f2_add": 85.62552221800227,
+        "f2_inv": 34.17261904761905,
+        "f2_mul": 17.205231013557892,
+        "f2_scale": 93.5624649859944,
+        "f2_sub": 1.3516324215303164,
+        "f2_threshold_max_integer_total": 24859,
+        "f2_total": 13.184056725853328,
+        "wall": 12.537523672362875,
+        "wall_max_observed_pair": 14.355600454019807,
+        "wall_min_observed_pair": 11.624940507837511,
+        "wall_threshold_seconds": 0.011591228999895975
+      }
+    },
+    "p67_r73": {
+      "baseline": {
+        "D_dD_K_sha256": {
+          "D": "not-exposed",
+          "K": "not-exposed",
+          "dD": "not-exposed"
+        },
+        "command": [
+          "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+          "/home/majorplayer/Projects/owf-curve-research-worktrees/sable-proof/tooling/s3_100x_acceptance_gate.py",
+          "--worker",
+          "--root",
+          "/tmp/owf-100x-baseline-wkq65og8",
+          "--solver",
+          "baseline",
+          "--p",
+          "67",
+          "--A",
+          "0",
+          "--B",
+          "2",
+          "--P",
+          "2",
+          "12",
+          "--Q",
+          "25",
+          "4",
+          "--r",
+          "73",
+          "--negative",
+          "none",
+          "--wall-repeats",
+          "3"
+        ],
+        "ec_by_stage": {
+          "K_solve": {
+            "add": 1024,
+            "mul": 0,
+            "total": 1024
+          },
+          "frames": {
+            "add": 598,
+            "mul": 72,
+            "total": 670
+          },
+          "solve_body": {
+            "add": 921,
+            "mul": 121,
+            "total": 1042
+          }
+        },
+        "ec_counts": {
+          "add": 2543,
+          "mul": 193,
+          "total": 2736
+        },
+        "f2_by_stage": {
+          "E3_scan": {
+            "add": 36364,
+            "inv": 18376,
+            "mul": 91258,
+            "scale": 27370,
+            "sub": 91864,
+            "total": 265232
+          },
+          "solve_body": {
+            "add": 2423282,
+            "inv": 181,
+            "mul": 9062656,
+            "scale": 869879,
+            "sub": 5497,
+            "total": 12361495
+          }
+        },
+        "f2_counts": {
+          "add": 2459646,
+          "inv": 18557,
+          "mul": 9153914,
+          "scale": 897249,
+          "sub": 97361,
+          "total": 12626727
+        },
+        "instrumented_wall_seconds": 8.552820799988694,
+        "metadata": {
+          "K_bad_pairs": 0,
+          "derivative_bad_pairs": 0,
+          "derivative_pairs_checked": 1369,
+          "wall_seconds": 8.552322200033814
+        },
+        "negative": "none",
+        "no_q_index": null,
+        "output_sha256": "269930d8ea124e289eccbe823a2d5c91b6aa2e6d85c2e5d629d8e9f7777d9d76",
+        "outputs": {
+          "B_zero_ok": true,
+          "K_bad_pairs": 0,
+          "To_symmetric": true,
+          "derivative_bad_pairs": 0,
+          "derivative_pairs_checked": 1369,
+          "eq_ok": true,
+          "etale_geometric_points": 9,
+          "etale_psi3_squarefree": true,
+          "etale_rational_points": 1,
+          "etale_x_roots_Fp2": 4,
+          "frame_y": 6,
+          "multi": 33,
+          "norm_ok": true,
+          "ok": true,
+          "rank_To": 16,
+          "ratio_cols": 4,
+          "ratio_groups": 4,
+          "shift_ok": [
+            true,
+            true,
+            true
+          ],
+          "simple": 32,
+          "t_hat": 3,
+          "zeros": 65
+        },
+        "peak_rss_kib": 45940,
+        "rc": 0,
+        "solver": "baseline",
+        "stage_calls": {
+          "E3_basis": 1,
+          "E3_scan": 2,
+          "K_assertions": 1,
+          "K_derivatives": 1,
+          "K_solve": 1,
+          "frames": 1
+        },
+        "stage_timings_s": {
+          "E3_basis": 0.057764,
+          "E3_scan": 0.118083,
+          "K_assertions": 1.819648,
+          "K_derivatives": 0.001577,
+          "K_solve": 1.732461,
+          "frames": 0.000515
+        },
+        "stage_timings_scope": "instrumented counting pass; not used for wall ratio",
+        "structural_counts": {
+          "e3_square_table_entries": 4489,
+          "e3_x_candidates_scanned": 4489,
+          "k_value_pairs": 5329,
+          "label_sum_derivative_directions_per_point": 4,
+          "label_sum_labels_per_point": 81,
+          "label_sum_plane_points": 5329,
+          "origin_line_points": 73,
+          "rank_matrix_entries": 6561,
+          "to_entries": 6561
+        },
+        "timing_repeats_equal": true,
+        "two_pass_equal": true,
+        "wall_aggregate": "median",
+        "wall_runs_seconds": [
+          4.650672600022517,
+          4.507836900011171,
+          4.606211000005715
+        ],
+        "wall_scope": "uninstrumented clean solver passes",
+        "wall_seconds": 4.606211000005715
+      },
+      "candidate": {
+        "D_dD_K_sha256": {
+          "D": "3fb4835ebfc030fdd7d76ce2688ab60fed75a49366b894d1c27bf34b83c53251",
+          "K": "194b8519064970c8dd8df6c0750a46d0db1d6944151a8a3da641fd7ba5cce678",
+          "dD": "e7f830050921df084c5f411a1363cf4cc75caf54ce8e2989067e01c1eb63102d"
+        },
+        "command": [
+          "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+          "/home/majorplayer/Projects/owf-curve-research-worktrees/sable-proof/tooling/s3_100x_acceptance_gate.py",
+          "--worker",
+          "--root",
+          "/tmp/owf-s4-integration-gate-bqplif22",
+          "--solver",
+          "route",
+          "--p",
+          "67",
+          "--A",
+          "0",
+          "--B",
+          "2",
+          "--P",
+          "2",
+          "12",
+          "--Q",
+          "25",
+          "4",
+          "--r",
+          "73",
+          "--negative",
+          "none",
+          "--wall-repeats",
+          "3"
+        ],
+        "ec_by_stage": {
+          "B_extract": {
+            "add": 286,
+            "mul": 32,
+            "total": 318
+          },
+          "K_solve": {
+            "add": 82,
+            "mul": 0,
+            "total": 82
+          },
+          "frames": {
+            "add": 598,
+            "mul": 72,
+            "total": 670
+          },
+          "recovery_verify": {
+            "add": 8,
+            "mul": 2,
+            "total": 10
+          }
+        },
+        "ec_counts": {
+          "add": 974,
+          "mul": 106,
+          "total": 1080
+        },
+        "f2_by_stage": {
+          "analytic_D_dD": {
+            "add": 0,
+            "inv": 0,
+            "mul": 128,
+            "scale": 209,
+            "sub": 0,
+            "total": 337
+          },
+          "frame_eval": {
+            "add": 1752,
+            "inv": 0,
+            "mul": 2628,
+            "scale": 0,
+            "sub": 0,
+            "total": 4380
+          },
+          "label_sums": {
+            "add": 0,
+            "inv": 2,
+            "mul": 2,
+            "scale": 0,
+            "sub": 0,
+            "total": 4
+          },
+          "solve_body": {
+            "add": 6794,
+            "inv": 166,
+            "mul": 42534,
+            "scale": 617,
+            "sub": 5377,
+            "total": 55488
+          }
+        },
+        "f2_counts": {
+          "add": 8546,
+          "inv": 168,
+          "mul": 45292,
+          "scale": 826,
+          "sub": 5377,
+          "total": 60209
+        },
+        "instrumented_wall_seconds": 0.15864940005121753,
+        "metadata": {
+          "B_extract": {
+            "basis": [
+              [
+                -2,
+                -7,
+                4,
+                2
+              ],
+              [
+                2,
+                -4,
+                -7,
+                2
+              ],
+              [
+                -7,
+                2,
+                -2,
+                4
+              ],
+              [
+                4,
+                2,
+                2,
+                7
+              ]
+            ],
+            "ec_add_calls_total": 143,
+            "lll_steps": 18,
+            "plane_witness": [
+              12,
+              40
+            ],
+            "q": [
+              -7,
+              2,
+              -2,
+              4
+            ],
+            "q_in_plane": true
+          },
+          "K_bad_pairs": 0,
+          "K_rank_flint": 323,
+          "K_rows_built": 328,
+          "K_times_seconds": {
+            "rowgen": 0.002836700004991144,
+            "rref": 0.012054799997713417,
+            "total": 0.022157999977935106
+          },
+          "derivative_bad_pairs": 0,
+          "derivative_pairs_checked": 1369,
+          "point_table_ec_add_calls": 72,
+          "point_table_q_index": null,
+          "wall_seconds": 0.15839080000296235
+        },
+        "negative": "none",
+        "no_q_index": true,
+        "output_sha256": "269930d8ea124e289eccbe823a2d5c91b6aa2e6d85c2e5d629d8e9f7777d9d76",
+        "outputs": {
+          "B_zero_ok": true,
+          "K_bad_pairs": 0,
+          "To_symmetric": true,
+          "derivative_bad_pairs": 0,
+          "derivative_pairs_checked": 1369,
+          "eq_ok": true,
+          "etale_geometric_points": 9,
+          "etale_psi3_squarefree": true,
+          "etale_rational_points": 1,
+          "etale_x_roots_Fp2": 4,
+          "frame_y": 6,
+          "multi": 33,
+          "norm_ok": true,
+          "ok": true,
+          "rank_To": 16,
+          "ratio_cols": 4,
+          "ratio_groups": 4,
+          "shift_ok": [
+            true,
+            true,
+            true
+          ],
+          "simple": 32,
+          "t_hat": 3,
+          "zeros": 65
+        },
+        "peak_rss_kib": 115736,
+        "rc": 0,
+        "solver": "route",
+        "stage_calls": {
+          "B_extract": 2,
+          "E3_algebraic": 2,
+          "K_assertions": 1,
+          "K_solve": 1,
+          "analytic_D_dD": 1,
+          "eval_tables": 1,
+          "frame_eval": 876,
+          "frames": 1,
+          "label_sums": 1,
+          "recovery_verify": 2
+        },
+        "stage_timings_s": {
+          "B_extract": 0.008509,
+          "E3_algebraic": 0.000232,
+          "K_assertions": 0.023668,
+          "K_solve": 0.025113,
+          "analytic_D_dD": 0.000305,
+          "eval_tables": 0.000209,
+          "frame_eval": 0.002658,
+          "frames": 0.000508,
+          "label_sums": 0.062031,
+          "recovery_verify": 1.2e-05
+        },
+        "stage_timings_scope": "instrumented counting pass; not used for wall ratio",
+        "structural_counts": {
+          "e3_psi3_degree": 4,
+          "k_derivative_pairs_checked": 1369,
+          "k_rank_flint": 323,
+          "k_rows_built": 328,
+          "k_value_pairs": 5329,
+          "label_sum_batched_sums": 3,
+          "label_sum_plane_points": 5329,
+          "origin_line_points": 73,
+          "rank_matrix_entries": 6561,
+          "to_entries": 6561
+        },
+        "timing_repeats_equal": true,
+        "two_pass_equal": true,
+        "wall_aggregate": "median",
+        "wall_runs_seconds": [
+          0.15549210004974157,
+          0.14569289999781176,
+          0.13624040002468973
+        ],
+        "wall_scope": "uninstrumented clean solver passes",
+        "wall_seconds": 0.14569289999781176
+      },
+      "checks": {
+        "all_21_equal": true,
+        "baseline_timing_repeats_equal": true,
+        "baseline_two_pass_equal": true,
+        "both_ran": true,
+        "candidate_ok": true,
+        "candidate_timing_repeats_equal": true,
+        "candidate_two_pass_equal": true,
+        "key_equality": {
+          "B_zero_ok": true,
+          "K_bad_pairs": true,
+          "To_symmetric": true,
+          "derivative_bad_pairs": true,
+          "derivative_pairs_checked": true,
+          "eq_ok": true,
+          "etale_geometric_points": true,
+          "etale_psi3_squarefree": true,
+          "etale_rational_points": true,
+          "etale_x_roots_Fp2": true,
+          "frame_y": true,
+          "multi": true,
+          "norm_ok": true,
+          "ok": true,
+          "rank_To": true,
+          "ratio_cols": true,
+          "ratio_groups": true,
+          "shift_ok": true,
+          "simple": true,
+          "t_hat": true,
+          "zeros": true
+        },
+        "no_q_index": true,
+        "public_scalar_verified": true,
+        "reference_D_dD_K_equal": null
+      },
+      "deep_reference": null,
+      "fixture": {
+        "A": 0,
+        "B": 2,
+        "P": [
+          2,
+          12
+        ],
+        "Q": [
+          25,
+          4
+        ],
+        "p": 67,
+        "r": 73,
+        "role": "scaling control",
+        "t": 3
+      },
+      "ratios": {
+        "f2_add": 287.8125438801779,
+        "f2_inv": 110.45833333333333,
+        "f2_mul": 202.10884924489977,
+        "f2_scale": 1086.2578692493946,
+        "f2_sub": 18.10693695369165,
+        "f2_threshold_max_integer_total": 126267,
+        "f2_total": 209.7149429487286,
+        "wall": 31.615892058397478,
+        "wall_max_observed_pair": 34.135782038071774,
+        "wall_min_observed_pair": 28.990777657315864,
+        "wall_threshold_seconds": 0.046062110000057145
+      }
+    }
+  },
+  "fixture_set_sha256": "a0b5cc98c3789cfdb63cda5e76ec867f1c48e0a94995814208993083cab498d5",
+  "fixtures": {
+    "canonical": {
+      "A": 0,
+      "B": 2,
+      "P": [
+        4,
+        3
+      ],
+      "Q": [
+        8,
+        1
+      ],
+      "p": 19,
+      "r": 13,
+      "role": "primary 100x denominator instance",
+      "t": 7
+    },
+    "p37_r31": {
+      "A": 5,
+      "B": 11,
+      "P": [
+        0,
+        14
+      ],
+      "Q": [
+        21,
+        33
+      ],
+      "p": 37,
+      "r": 31,
+      "role": "scaling control",
+      "t": 12
+    },
+    "p67_r73": {
+      "A": 0,
+      "B": 2,
+      "P": [
+        2,
+        12
+      ],
+      "Q": [
+        25,
+        4
+      ],
+      "p": 67,
+      "r": 73,
+      "role": "scaling control",
+      "t": 3
+    }
+  },
+  "gate": "s3-100x-acceptance-gate",
+  "harness_sha256": "2fdb5538228f987fda886e091628c6892e33d392e6c269d2381e7d3312854525",
+  "invocation": "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python /home/majorplayer/Projects/owf-curve-research-worktrees/sable-proof/tooling/s3_100x_acceptance_gate.py --baseline-rev 4db063b8dc1576adcc02ea3759137819d7f728f1 --candidate-rev a4e35792b3db9fdbe421ff7927272a00494384eb --candidate-root /tmp/owf-s4-integration-gate-bqplif22 --wall-repeats 3 --write-json reports/s4-k4-subquadratic-integration-gate.json",
+  "limits": [
+    "finite canonical p=19/r=13 primary instance plus p37/r31 and p67/r73 scaling controls",
+    "F2 counts are exact but partial; full-route wall includes unmeasured F_p/EC/NumPy/FLINT work",
+    "wall time varies by host/run; exact counts and output hashes are deterministic",
+    "current route retains r^2 label sums and r^2 K coherence value pairs",
+    "no asymptotic, 256-bit, upstream-parity, or GPU claim is made"
+  ],
+  "negative_controls": {
+    "mu": {
+      "baseline": {
+        "K_bad_pairs": 0,
+        "derivative_bad_pairs": 0,
+        "eq_ok": false,
+        "multi": 33,
+        "ok": false,
+        "passed": true,
+        "simple": 32,
+        "t_hat": null,
+        "zeros": 65
+      },
+      "candidate": {
+        "K_bad_pairs": 0,
+        "derivative_bad_pairs": 0,
+        "eq_ok": true,
+        "multi": 33,
+        "ok": false,
+        "passed": true,
+        "simple": 32,
+        "t_hat": 7,
+        "zeros": 65
+      },
+      "passed": true
+    },
+    "nonisotropic": {
+      "baseline": {
+        "K_bad_pairs": 0,
+        "derivative_bad_pairs": 0,
+        "eq_ok": false,
+        "multi": 1,
+        "ok": false,
+        "passed": true,
+        "simple": 8,
+        "t_hat": null,
+        "zeros": 9
+      },
+      "candidate": {
+        "K_bad_pairs": 0,
+        "derivative_bad_pairs": 0,
+        "eq_ok": true,
+        "multi": 33,
+        "ok": false,
+        "passed": true,
+        "simple": 32,
+        "t_hat": 7,
+        "zeros": 65
+      },
+      "passed": true
+    }
+  },
+  "schema": "owf-100x-acceptance-v1",
+  "stage_scorecard": [
+    {
+      "baseline": {
+        "f2_calls": 20288,
+        "structural": {
+          "square_table_entries": 361,
+          "x_candidates_scanned": 361
+        },
+        "wall_s": 0.003864
+      },
+      "candidate": {
+        "f2_calls": 0,
+        "structural": {
+          "psi3_degree": 4
+        },
+        "wall_s": 0.000241
+      },
+      "common_exact_unit": false,
+      "stage": "E3 construction / etale"
+    },
+    {
+      "baseline": {
+        "ec_boundary_calls": 184,
+        "f2_calls": 0,
+        "wall_s": 0.248081
+      },
+      "candidate": {
+        "ec_boundary_calls": 82,
+        "f2_calls": 0,
+        "rank_flint": 323,
+        "rows_built": 328,
+        "wall_s": 0.027427
+      },
+      "common_exact_unit": false,
+      "stage": "K solve / K row generation"
+    },
+    {
+      "baseline": {
+        "f2_calls": 0,
+        "r2_value_pairs": 169,
+        "wall_s": 0.251031
+      },
+      "candidate": {
+        "derivative_pairs_checked": 49,
+        "f2_calls": 0,
+        "r2_value_pairs": 169,
+        "wall_s": 0.001725
+      },
+      "common_exact_unit": false,
+      "stage": "K coherence (values + derivatives)"
+    },
+    {
+      "baseline": {
+        "ec_boundary_calls_solve_body": 347,
+        "f2_calls": null,
+        "f2_note": "folded into the inline solve_body count; not separately isolated",
+        "point_table_form": "inline (r-1) repeated scalar multiplications + 8 linear combinations"
+      },
+      "candidate": {
+        "B_extract_ec_adds": 57,
+        "B_extract_lll_steps": 17,
+        "ec_boundary_calls": 146,
+        "f2_calls": 0,
+        "point_table_ec_add_calls": 12,
+        "wall_s": 0.009456
+      },
+      "common_exact_unit": false,
+      "stage": "public point table + plane/B extraction"
+    },
+    {
+      "baseline": {
+        "f2_calls": 0,
+        "wall_s": 8.3e-05
+      },
+      "candidate": {
+        "f2_calls": 0,
+        "wall_s": 0.00019
+      },
+      "common_exact_unit": false,
+      "stage": "frames + Tables"
+    },
+    {
+      "baseline": {
+        "derivatives_per_point": 4,
+        "f2_calls": 419879,
+        "f2_note": "solve_body also contains origin/To/rank/gradients/recovery",
+        "labels_per_point": 81,
+        "r2_plane_points": 169,
+        "wall_s": null
+      },
+      "candidate": {
+        "batched_label_sums": 3,
+        "f2_calls_in_analytic_dD": 337,
+        "f2_calls_in_batch": 4,
+        "r2_plane_points": 169,
+        "wall_s": 0.007734
+      },
+      "common_exact_unit": false,
+      "hidden_r2_in_f2_counter": true,
+      "stage": "label sums / structural D and dD"
+    },
+    {
+      "baseline": {
+        "ec_boundary_calls_solve_body": 347,
+        "f2_calls": 419879,
+        "f2_note": "same combined inline solve_body count as the label-sums row",
+        "origin_line_points": 13,
+        "rank_matrix_entries": 6561,
+        "to_entries": 6561
+      },
+      "candidate": {
+        "frame_eval_f2_calls": 780,
+        "origin_line_points": 13,
+        "rank_matrix_entries": 6561,
+        "recovery_verify_ec_calls": 14,
+        "recovery_verify_f2_calls": 0,
+        "route_body_f2_calls": 26585,
+        "to_entries": 6561
+      },
+      "common_exact_unit": false,
+      "stage": "origin, To, rank, gradients, recovery/verification"
+    }
+  ],
+  "thresholds": {
+    "canonical_f2_exact_fractional_total": 4401.67,
+    "canonical_f2_exact_max_integer_total": 4401,
+    "canonical_f2_exact_ratio_target": 100.0,
+    "canonical_wall_ratio_target": 100.0,
+    "canonical_wall_threshold_seconds": 0.003307669999776408,
+    "note": "wall threshold is host/run dependent; F2 threshold is exact but partial"
+  },
+  "tool_versions": {
+    "numpy": "2.5.5",
+    "platform": "Linux-7.3.6-arch1-2-x86_64-with-glibc2.44",
+    "python": "3.14.10",
+    "python_flint": "0.9.0",
+    "sympy": "1.14.0"
+  },
+  "verdict": {
+    "claim_100x": false,
+    "metric": "none (canonical wall ratio below 100x and no complete homogeneous exact total)",
+    "reason": "canonical full-route wall ratio is 5.625949x and canonical partial F2 ratio is 15.887064x",
+    "status": "Blocked"
+  }
+}
