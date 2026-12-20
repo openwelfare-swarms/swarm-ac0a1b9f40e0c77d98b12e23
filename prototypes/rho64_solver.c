@@ -33,8 +33,9 @@ int main(int argc,char**argv){
  Aff T={strtoull(argv[5],0,10),strtoull(argv[6],0,10)};
  uint64_t N=strtoull(argv[7],0,10); rng=argc>8?strtoull(argv[8],0,10):rng;
  for(int i=0;i<NINC;i++){da[i]=rnd()%R+1;db[i]=rnd()%R+1;inc[i]=ec_add(ec_mul(G,da[i]),ec_mul(T,db[i]));}
- uint64_t s_found=0;int found=0;unsigned long long steps=0;
+ uint64_t s_found=0;int found=0;unsigned long long steps=0,attempts=0;
  while(!found&&steps<N){
+  attempts++;
   uint64_t a0=rnd()%R,b0=rnd()%R;Aff Y=ec_add(ec_mul(G,a0),ec_mul(T,b0));uint64_t a=a0,b=b0;
   uint64_t ta=a,tb=b;Aff X=Y; unsigned long long power=1,lam=0;
   for(;steps<N;){
@@ -48,6 +49,6 @@ int main(int argc,char**argv){
    if(lam==power){X=Y;ta=a;tb=b;power*=2;lam=0;}
   }
  }
- printf("found=%d s=%llu steps=%llu verify=%d\n",found,(unsigned long long)s_found,steps,found&&(ec_mul(G,s_found).x==T.x&&ec_mul(G,s_found).y==T.y));
+ printf("found=%d s=%llu steps=%llu restarts=%llu verify=%d\n",found,(unsigned long long)s_found,steps,(unsigned long long)(attempts?attempts-1:0),found&&(ec_mul(G,s_found).x==T.x&&ec_mul(G,s_found).y==T.y));
  return found?0:1;
 }
