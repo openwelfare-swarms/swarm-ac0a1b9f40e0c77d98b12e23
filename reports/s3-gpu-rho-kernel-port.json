@@ -1,0 +1,146 @@
+{
+  "commands": [
+    "g++ -O2 -Wall -DRHO64_CPU_FALLBACK -x c++ tooling/rho64_gpu_kernel.cu -o /tmp/rho64_gpu_cpu",
+    "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 python tooling/rho64_gpu_probe.py"
+  ],
+  "compile_cpu_fallback": {
+    "rc": 0,
+    "stderr": "",
+    "wall_s": 0.24142749997554347
+  },
+  "compile_cpu_reference": {
+    "rc": 0,
+    "stderr": "",
+    "wall_s": 0.14039199997205287
+  },
+  "fixtures": [
+    {
+      "cpu_reference": {
+        "rc": 0,
+        "stderr": "",
+        "stdout": "found=1 s=2 steps=8 verify=1",
+        "wall_s": 0.0010736000258475542
+      },
+      "fixture": {
+        "P": [
+          4,
+          3
+        ],
+        "T": [
+          18,
+          18
+        ],
+        "max_steps": 100000,
+        "name": "p19_target2",
+        "p": 19,
+        "r": 13,
+        "seed": 1
+      },
+      "gpu_emulator": {
+        "rc": 0,
+        "stderr": "",
+        "stdout": "found=1 s=2 steps=8 verify=1",
+        "wall_s": 0.0018769000307656825
+      },
+      "same_stdout": true
+    },
+    {
+      "cpu_reference": {
+        "rc": 0,
+        "stderr": "",
+        "stdout": "found=1 s=7 steps=6 verify=1",
+        "wall_s": 0.0008740999619476497
+      },
+      "fixture": {
+        "P": [
+          4,
+          3
+        ],
+        "T": [
+          8,
+          1
+        ],
+        "max_steps": 100000,
+        "name": "p19_target7",
+        "p": 19,
+        "r": 13,
+        "seed": 1
+      },
+      "gpu_emulator": {
+        "rc": 0,
+        "stderr": "",
+        "stdout": "found=1 s=7 steps=6 verify=1",
+        "wall_s": 0.0017011999734677374
+      },
+      "same_stdout": true
+    },
+    {
+      "cpu_reference": {
+        "rc": 0,
+        "stderr": "",
+        "stdout": "found=1 s=7 steps=404 verify=1",
+        "wall_s": 0.0009235999896191061
+      },
+      "fixture": {
+        "P": [
+          1931,
+          1838
+        ],
+        "T": [
+          962,
+          823
+        ],
+        "max_steps": 2000000,
+        "name": "p2053_target7",
+        "p": 2053,
+        "r": 2137,
+        "seed": 1
+      },
+      "gpu_emulator": {
+        "rc": 0,
+        "stderr": "",
+        "stdout": "found=1 s=7 steps=404 verify=1",
+        "wall_s": 0.002419200027361512
+      },
+      "same_stdout": true
+    }
+  ],
+  "gate": "s3-gpu-rho-kernel-port",
+  "gpu_probe": {
+    "cuda_library_loadable": false,
+    "gcc": "/usr/bin/gcc",
+    "modal_cli": null,
+    "modal_package": false,
+    "nvcc": null,
+    "nvidia_dev": [],
+    "nvidia_smi": null,
+    "opencl_platforms": {
+      "count": 0,
+      "rc": -1001
+    }
+  },
+  "kernel_source": "/home/majorplayer/Projects/owf-curve-research-worktrees/sable-proof/tooling/rho64_gpu_kernel.cu",
+  "negative_control": [
+    {
+      "gpu_rc": 0,
+      "gpu_stdout": "found=1 s=1 steps=2 verify=1",
+      "name": "wrong_expected_index",
+      "ref_rc": 0,
+      "ref_stdout": "found=1 s=1 steps=2 verify=1"
+    },
+    {
+      "gpu_rc": 1,
+      "gpu_stdout": "found=0 s=0 steps=100000 verify=0",
+      "name": "off_subgroup_target",
+      "ref_rc": 1,
+      "ref_stdout": "found=0 s=0 steps=100000 verify=0"
+    }
+  ],
+  "peak_rss_kib": 17076,
+  "reference_source": "/tmp/sable-proof-swarm8/budget-41c152a/prototypes/rho64_solver.c",
+  "source_sha256": {
+    "tooling/rho64_gpu_kernel.cu": "ed9e87db61e5916d51874ea988692382742a06b3bbcfc8145869741b31abde22",
+    "tooling/rho64_gpu_probe.py": "d28d4b9d88b49c03ec1f7e0cfddeba00b909c7d40a7319381dea5b26831ac503"
+  },
+  "status": "Verified CPU-fallback kernel equivalence; GPU execution Blocked (no CUDA hardware/toolchain/Modal auth)"
+}
