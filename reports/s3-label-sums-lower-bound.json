@@ -1,0 +1,273 @@
+{
+  "commands": [
+    "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 python tooling/label_sums_lower_bound_probe.py /tmp/sable-proof-swarm8/label-18550eb"
+  ],
+  "gate": "s3-label-sums-lower-bound",
+  "limits": [
+    "table-only curve-row function model; does not rule out Fseries/theta structured recurrence or non-bilinear algebraic structure",
+    "fac nonzero is finite-fixture evidence and follows from y in Fp* (p prime) for these instances; no general lower bound for arbitrary structured frame data",
+    "no 100x/asymptotic/256-bit claim"
+  ],
+  "probe_output": {
+    "gate": "s3-label-sums-lower-bound",
+    "model": "table-only exact bilinear contraction; f_i rows arbitrary; fac nonzero",
+    "peak_rss_kib": 97572,
+    "rows": [
+      {
+        "all_fac_nonzero": true,
+        "bilinear_rank_lower_bound_in_table_model": 169,
+        "canonical_batch_vs_direct": true,
+        "degenerate_control_w_eq_v_det_zero": true,
+        "det_coordinate_pairs": {
+          "01": 6,
+          "02": 11,
+          "03": 5,
+          "12": 5,
+          "13": 2,
+          "23": 6
+        },
+        "exhaustive_pairs": true,
+        "map_bijective_check": true,
+        "name": "canonical",
+        "p": 19,
+        "p_bits": 5,
+        "r": 13,
+        "r_bits": 4,
+        "r_prime": true,
+        "rank_two_split": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          6,
+          6
+        ],
+        "tested_pairs": 169,
+        "vmod": [
+          7,
+          3,
+          4,
+          11
+        ],
+        "wall_seconds": 0.02483780001057312,
+        "wmod": [
+          10,
+          7,
+          11,
+          9
+        ],
+        "y": 15,
+        "y_nonzero": true
+      },
+      {
+        "all_fac_nonzero": true,
+        "bilinear_rank_lower_bound_in_table_model": 961,
+        "canonical_batch_vs_direct": null,
+        "degenerate_control_w_eq_v_det_zero": true,
+        "det_coordinate_pairs": {
+          "01": 28,
+          "02": 15,
+          "03": 13,
+          "12": 13,
+          "13": 16,
+          "23": 28
+        },
+        "exhaustive_pairs": true,
+        "map_bijective_check": true,
+        "name": "p37_r31",
+        "p": 37,
+        "p_bits": 6,
+        "r": 31,
+        "r_bits": 5,
+        "r_prime": true,
+        "rank_two_split": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          28,
+          28
+        ],
+        "tested_pairs": 961,
+        "vmod": [
+          16,
+          12,
+          30,
+          23
+        ],
+        "wall_seconds": 0.006212199979927391,
+        "wmod": [
+          19,
+          16,
+          23,
+          1
+        ],
+        "y": 14,
+        "y_nonzero": true
+      },
+      {
+        "all_fac_nonzero": true,
+        "bilinear_rank_lower_bound_in_table_model": 5329,
+        "canonical_batch_vs_direct": null,
+        "degenerate_control_w_eq_v_det_zero": true,
+        "det_coordinate_pairs": {
+          "01": 39,
+          "02": 4,
+          "03": 19,
+          "12": 19,
+          "13": 69,
+          "23": 39
+        },
+        "exhaustive_pairs": true,
+        "map_bijective_check": true,
+        "name": "p67_r73",
+        "p": 67,
+        "p_bits": 7,
+        "r": 73,
+        "r_bits": 7,
+        "r_prime": true,
+        "rank_two_split": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          39,
+          39
+        ],
+        "tested_pairs": 5329,
+        "vmod": [
+          37,
+          35,
+          23,
+          4
+        ],
+        "wall_seconds": 0.011035399977117777,
+        "wmod": [
+          38,
+          37,
+          4,
+          50
+        ],
+        "y": 6,
+        "y_nonzero": true
+      },
+      {
+        "all_fac_nonzero": true,
+        "bilinear_rank_lower_bound_in_table_model": 4566769,
+        "canonical_batch_vs_direct": null,
+        "degenerate_control_w_eq_v_det_zero": true,
+        "det_coordinate_pairs": {
+          "01": 1081,
+          "02": 1036,
+          "03": 722,
+          "12": 722,
+          "13": 1101,
+          "23": 1081
+        },
+        "exhaustive_pairs": false,
+        "map_bijective_check": true,
+        "name": "p2053_r2137",
+        "p": 2053,
+        "p_bits": 12,
+        "r": 2137,
+        "r_bits": 12,
+        "r_prime": true,
+        "rank_two_split": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          1081,
+          1081
+        ],
+        "tested_pairs": 256,
+        "vmod": [
+          1069,
+          1065,
+          1989,
+          1036
+        ],
+        "wall_seconds": 0.04713099997024983,
+        "wmod": [
+          1072,
+          1069,
+          1036,
+          148
+        ],
+        "y": 245,
+        "y_nonzero": true
+      },
+      {
+        "all_fac_nonzero": true,
+        "bilinear_rank_lower_bound_in_table_model": 278656249,
+        "canonical_batch_vs_direct": null,
+        "degenerate_control_w_eq_v_det_zero": true,
+        "det_coordinate_pairs": {
+          "01": 8359,
+          "02": 10375,
+          "03": 2584,
+          "12": 2584,
+          "13": 6318,
+          "23": 8359
+        },
+        "exhaustive_pairs": false,
+        "map_bijective_check": true,
+        "name": "p15_r16693",
+        "p": 16477,
+        "p_bits": 15,
+        "r": 16693,
+        "r_bits": 15,
+        "r_prime": true,
+        "rank_two_split": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          8359,
+          8359
+        ],
+        "tested_pairs": 256,
+        "vmod": [
+          8347,
+          8343,
+          5672,
+          10375
+        ],
+        "wall_seconds": 0.4016820000251755,
+        "wmod": [
+          8350,
+          8347,
+          10375,
+          11021
+        ],
+        "y": 9007,
+        "y_nonzero": true
+      }
+    ],
+    "status": "Verified finite obstruction tests; no sub-r^2 table-only bilinear algorithm for proven rank-two fixtures"
+  },
+  "source_sha256": {
+    "tooling/label_sums_lower_bound_probe.py": "5f1e00518e0d6882344154155883f2ce04cf53d2220dbff2ce360aab8fe6ba7c"
+  },
+  "status": "Verified finite obstruction in table-only bilinear model; no sub-r^2 table algorithm under rank-two nonzero-fac assumptions; no general Fseries claim"
+}
