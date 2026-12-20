@@ -128,6 +128,9 @@ shifted-sum negative controls are detected.
     /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python prototypes/s4_k4_square_root_recursion.py
   ```
 - Exit `0`; wall `17.450 s`; peak RSS `834,688 KiB` on this run.
+- Fresh-archive replay of commit `3360e4e`: exit `0`; wall `17.183 s`; peak
+  RSS `835,176 KiB`; all assertions passed. The replay JSON SHA-256 is
+  `cfe50488...` (timing fields differ from the committed `714d0812...` run).
 - Tool versions: Python `3.14.10`, NumPy `2.5.5`, python-flint `0.9.0`.
 - Input SHA-256s in JSON:
   - `artifacts/prime-field-formal-source/formal.tex` `ef3a31eb...`
