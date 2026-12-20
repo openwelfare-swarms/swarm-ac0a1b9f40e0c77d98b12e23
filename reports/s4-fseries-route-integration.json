@@ -1,0 +1,7103 @@
+{
+  "all_parity_checks": true,
+  "baseline_revision": "4db063b8dc1576adcc02ea3759137819d7f728f1",
+  "candidate_revision": "c878f7be1a4a66d63e7814a469b4225b0a8bcb6b",
+  "created_utc_epoch": 1797747144.1962228,
+  "environment": {
+    "LEAN_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "RAYON_NUM_THREADS": "1"
+  },
+  "gate": {
+    "checks": {
+      "all_scaling_controls_equal": true,
+      "canonical_correctness": true,
+      "canonical_f2_only_ratio_ge_100": false,
+      "canonical_wall_ratio_ge_100": false,
+      "full_route_100x_pass": false,
+      "homogeneous_exact_operation_total_complete": false,
+      "instrumentation_two_pass_equal": true,
+      "negative_controls_pass": true,
+      "no_q_index": true,
+      "partial_f2_crosses_100_but_wall_below_100": [
+        "p67_r73"
+      ],
+      "r2_work_explicitly_manifested": true,
+      "r2_work_present": true,
+      "r2_work_visible_outside_f2_counter": true,
+      "same_instance": true,
+      "timing_repeat_outputs_equal": true
+    },
+    "command": [
+      "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+      "/home/majorplayer/Projects/owf-curve-research-worktrees/sable-proof/tooling/s3_100x_acceptance_gate.py",
+      "--baseline-rev",
+      "4db063b8dc1576adcc02ea3759137819d7f728f1",
+      "--candidate-rev",
+      "c878f7be1a4a66d63e7814a469b4225b0a8bcb6b",
+      "--candidate-root",
+      "/tmp/owf-s4-integration-gate-dtg1deb7",
+      "--wall-repeats",
+      "3",
+      "--write-json",
+      "reports/s4-fseries-route-integration-gate.json"
+    ],
+    "fixture_f2": {
+      "canonical": {
+        "baseline": {
+          "add": 82126,
+          "inv": 1565,
+          "mul": 312981,
+          "scale": 31103,
+          "sub": 12392,
+          "total": 440167
+        },
+        "candidate": {
+          "add": 2128,
+          "inv": 166,
+          "mul": 19444,
+          "scale": 587,
+          "sub": 5377,
+          "total": 27702
+        }
+      },
+      "p37_r31": {
+        "baseline": {
+          "add": 450904,
+          "inv": 5741,
+          "mul": 1755054,
+          "scale": 167009,
+          "sub": 107225,
+          "total": 2485933
+        },
+        "candidate": {
+          "add": 5266,
+          "inv": 166,
+          "mul": 102005,
+          "scale": 1785,
+          "sub": 79330,
+          "total": 188552
+        }
+      },
+      "p67_r73": {
+        "baseline": {
+          "add": 2459646,
+          "inv": 18557,
+          "mul": 9153914,
+          "scale": 897249,
+          "sub": 97361,
+          "total": 12626727
+        },
+        "candidate": {
+          "add": 8546,
+          "inv": 166,
+          "mul": 45290,
+          "scale": 826,
+          "sub": 5377,
+          "total": 60205
+        }
+      }
+    },
+    "fixture_ratios": {
+      "canonical": {
+        "f2_add": 38.59304511278196,
+        "f2_inv": 9.427710843373495,
+        "f2_mul": 16.096533635054517,
+        "f2_scale": 52.98637137989778,
+        "f2_sub": 2.3046308350381253,
+        "f2_threshold_max_integer_total": 4401,
+        "f2_total": 15.889358169085265,
+        "wall": 7.333524259428262,
+        "wall_max_observed_pair": 8.143080961046687,
+        "wall_min_observed_pair": 6.435576404217191,
+        "wall_threshold_seconds": 0.0039049329998670146
+      },
+      "p37_r31": {
+        "f2_add": 85.62552221800227,
+        "f2_inv": 34.58433734939759,
+        "f2_mul": 17.205568354492428,
+        "f2_scale": 93.5624649859944,
+        "f2_sub": 1.3516324215303164,
+        "f2_threshold_max_integer_total": 24859,
+        "f2_total": 13.184336416479274,
+        "wall": 11.85840557533443,
+        "wall_max_observed_pair": 12.351766586846207,
+        "wall_min_observed_pair": 10.81443614626032,
+        "wall_threshold_seconds": 0.013511158999754115
+      },
+      "p67_r73": {
+        "f2_add": 287.8125438801779,
+        "f2_inv": 111.78915662650603,
+        "f2_mul": 202.1177743431221,
+        "f2_scale": 1086.2578692493946,
+        "f2_sub": 18.10693695369165,
+        "f2_threshold_max_integer_total": 126267,
+        "f2_total": 209.7288763391745,
+        "wall": 23.123467462816198,
+        "wall_max_observed_pair": 26.420690723102798,
+        "wall_min_observed_pair": 18.843989696738813,
+        "wall_threshold_seconds": 0.05494984499993734
+      }
+    },
+    "overlay": {
+      "integration_module_sha256": "af81f0aab26a044a09cd4e1529e5befcf86f9b3a78332a0728085f110deb8fb4",
+      "provider": "full-box",
+      "route_path": "/tmp/owf-s4-integration-gate-dtg1deb7/scripts/s3_b_full_route.py",
+      "route_sha256": "149dfecc3edffc2818a1b2931637762daf993a1ab5a1a62518b09279df5b28b3"
+    },
+    "rc": 0,
+    "receipt": "reports/s4-fseries-route-integration-gate.json",
+    "receipt_sha256": "9c98b48c2085cdaaf258cabf575a4d3b8fe3676cbaa575013ff90cdf8688fae2",
+    "source_sha256": {
+      "prototypes/deep_compress_probe.py": "330e370d610f3cdf119fb55ded3b44364de51a25dd943652e17e9d467977dca6",
+      "prototypes/geom_e2e_full.py": "336442b2792b742294f675ed22774fcfb78672e1a84458e8c35a2d4d6e9b68ae",
+      "prototypes/geom_e2e_prototype.py": "5026e6d9ed29281c7f81b05f97ed2e907b2bdacd6f6593d5edd714e554566b0e",
+      "scripts/s3_b_full_route.py": "149dfecc3edffc2818a1b2931637762daf993a1ab5a1a62518b09279df5b28b3",
+      "scripts/s3_scalable_b.py": "e7b859b3f1e1fc3a935ef0689a6fa251b2a6d625c0a881d297783652749912ad"
+    },
+    "thresholds": {
+      "canonical_f2_exact_fractional_total": 4401.67,
+      "canonical_f2_exact_max_integer_total": 4401,
+      "canonical_f2_exact_ratio_target": 100.0,
+      "canonical_wall_ratio_target": 100.0,
+      "canonical_wall_threshold_seconds": 0.0039049329998670146,
+      "note": "wall threshold is host/run dependent; F2 threshold is exact but partial"
+    },
+    "verdict": {
+      "claim_100x": false,
+      "metric": "none (canonical wall ratio below 100x and no complete homogeneous exact total)",
+      "reason": "canonical full-route wall ratio is 7.333524x and canonical partial F2 ratio is 15.889358x",
+      "status": "Blocked"
+    }
+  },
+  "invocation": "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python tooling/s4_fseries_route_integration.py --candidate-rev c878f7be1a4a66d63e7814a469b4225b0a8bcb6b --baseline-rev 4db063b8dc1576adcc02ea3759137819d7f728f1 --provider full-box --run-gate --gate-wall-repeats 3 --write-json reports/s4-fseries-route-integration.json --gate-write-json reports/s4-fseries-route-integration-gate.json",
+  "limits": [
+    "finite curves only; no asymptotic/256-bit claim",
+    "full-box 70f9cfa provider still traverses r^2 points; K4/terminal recursion is a later provider",
+    "wall/F2 counts include only the current provider/route work; use the exact gate receipt for 100x verdict"
+  ],
+  "negatives": {
+    "mu": {
+      "integrated_ok": false,
+      "integrated_outputs": {
+        "B_zero_ok": true,
+        "K_bad_pairs": 0,
+        "To_symmetric": true,
+        "derivative_bad_pairs": 0,
+        "derivative_pairs_checked": 49,
+        "eq_ok": true,
+        "etale_geometric_points": 9,
+        "etale_psi3_squarefree": true,
+        "etale_rational_points": 1,
+        "etale_x_roots_Fp2": 4,
+        "frame_y": 15,
+        "multi": 33,
+        "norm_ok": true,
+        "ok": false,
+        "rank_To": 16,
+        "ratio_cols": 4,
+        "ratio_groups": 4,
+        "shift_ok": [
+          true,
+          true,
+          true
+        ],
+        "simple": 32,
+        "t_hat": 7,
+        "zeros": 65
+      },
+      "outputs_equal": true,
+      "pass": true,
+      "reference_ok": false,
+      "reference_outputs": {
+        "B_zero_ok": true,
+        "K_bad_pairs": 0,
+        "To_symmetric": true,
+        "derivative_bad_pairs": 0,
+        "derivative_pairs_checked": 49,
+        "eq_ok": true,
+        "etale_geometric_points": 9,
+        "etale_psi3_squarefree": true,
+        "etale_rational_points": 1,
+        "etale_x_roots_Fp2": 4,
+        "frame_y": 15,
+        "multi": 33,
+        "norm_ok": true,
+        "ok": false,
+        "rank_To": 16,
+        "ratio_cols": 4,
+        "ratio_groups": 4,
+        "shift_ok": [
+          true,
+          true,
+          true
+        ],
+        "simple": 32,
+        "t_hat": 7,
+        "zeros": 65
+      }
+    },
+    "nonisotropic": {
+      "integrated_ok": false,
+      "integrated_outputs": {
+        "B_zero_ok": true,
+        "K_bad_pairs": 0,
+        "To_symmetric": true,
+        "derivative_bad_pairs": 0,
+        "derivative_pairs_checked": 49,
+        "eq_ok": true,
+        "etale_geometric_points": 9,
+        "etale_psi3_squarefree": true,
+        "etale_rational_points": 1,
+        "etale_x_roots_Fp2": 4,
+        "frame_y": 15,
+        "multi": 33,
+        "norm_ok": true,
+        "ok": false,
+        "rank_To": 40,
+        "ratio_cols": 4,
+        "ratio_groups": 4,
+        "shift_ok": [
+          true,
+          true,
+          true
+        ],
+        "simple": 32,
+        "t_hat": 7,
+        "zeros": 65
+      },
+      "outputs_equal": true,
+      "pass": true,
+      "reference_ok": false,
+      "reference_outputs": {
+        "B_zero_ok": true,
+        "K_bad_pairs": 0,
+        "To_symmetric": true,
+        "derivative_bad_pairs": 0,
+        "derivative_pairs_checked": 49,
+        "eq_ok": true,
+        "etale_geometric_points": 9,
+        "etale_psi3_squarefree": true,
+        "etale_rational_points": 1,
+        "etale_x_roots_Fp2": 4,
+        "frame_y": 15,
+        "multi": 33,
+        "norm_ok": true,
+        "ok": false,
+        "rank_To": 40,
+        "ratio_cols": 4,
+        "ratio_groups": 4,
+        "shift_ok": [
+          true,
+          true,
+          true
+        ],
+        "simple": 32,
+        "t_hat": 7,
+        "zeros": 65
+      }
+    }
+  },
+  "negatives_pass": true,
+  "provider": "full-box",
+  "provider_sources": {
+    "full_box": "/tmp/owf-s4-integration-cand-8mvt8b2k/prototypes/formal_fseries_full_box.py",
+    "route": "/tmp/owf-s4-integration-cand-8mvt8b2k/scripts/s3_b_full_route.py"
+  },
+  "rows": [
+    {
+      "checks": {
+        "B_extract_equal": true,
+        "B_orthogonal": true,
+        "D_equal": true,
+        "K_equal": true,
+        "K_indep_equal": true,
+        "K_rank": 323,
+        "K_rows": 328,
+        "all_21_keys_equal": true,
+        "both_ran": true,
+        "dD_equal": true,
+        "eq_ok": true,
+        "key_equality": {
+          "B_zero_ok": true,
+          "K_bad_pairs": true,
+          "To_symmetric": true,
+          "derivative_bad_pairs": true,
+          "derivative_pairs_checked": true,
+          "eq_ok": true,
+          "etale_geometric_points": true,
+          "etale_psi3_squarefree": true,
+          "etale_rational_points": true,
+          "etale_x_roots_Fp2": true,
+          "frame_y": true,
+          "multi": true,
+          "norm_ok": true,
+          "ok": true,
+          "rank_To": true,
+          "ratio_cols": true,
+          "ratio_groups": true,
+          "shift_ok": true,
+          "simple": true,
+          "t_hat": true,
+          "zeros": true
+        },
+        "no_q_index": true,
+        "ok": true,
+        "plane_witness": true,
+        "provider_calls": 1,
+        "provider_full_box": true,
+        "provider_metadata": {
+          "full_box": true,
+          "points_covered": 169,
+          "provider": "formal_fseries_full_box.full_box_table",
+          "r2_traversed": true,
+          "sub_r2_work": false,
+          "support_keys": 91
+        },
+        "provider_points": 169,
+        "provider_points_full_box": true,
+        "t_hat_expected": true
+      },
+      "fixture": {
+        "A": 0,
+        "B": 2,
+        "P": [
+          4,
+          3
+        ],
+        "Q": [
+          8,
+          1
+        ],
+        "name": "canonical_p19_r13",
+        "p": 19,
+        "r": 13,
+        "t": 7
+      },
+      "integrated": {
+        "B_extract": {
+          "basis": [
+            [
+              2,
+              2,
+              2,
+              1
+            ],
+            [
+              1,
+              -2,
+              2,
+              -2
+            ],
+            [
+              2,
+              -2,
+              -1,
+              2
+            ],
+            [
+              -2,
+              -1,
+              2,
+              2
+            ]
+          ],
+          "ec_add_calls_total": 57,
+          "lll_steps": 17,
+          "plane_witness": [
+            1,
+            3
+          ],
+          "q": [
+            -2,
+            -2,
+            -2,
+            -1
+          ],
+          "q_in_plane": true
+        },
+        "B_orthogonal": true,
+        "D_sha256": "4ab82bff45e134b2c794922f6c4f3db4c220b240df63995405613d1c6b511045",
+        "K_bad_pairs": 0,
+        "K_indep_equal": true,
+        "K_rank": 323,
+        "K_rows": 328,
+        "K_sha256": "7fc2d26972a0894984ffcc970779d9bb903fbafca59ebbc7a040f3009a04e5f3",
+        "command": [
+          "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+          "/home/majorplayer/Projects/owf-curve-research-worktrees/sable-proof/tooling/s4_fseries_route_integration.py",
+          "--worker",
+          "--root",
+          "/tmp/owf-s4-integration-cand-8mvt8b2k",
+          "--mode",
+          "integrated",
+          "--provider",
+          "full-box",
+          "--p",
+          "19",
+          "--A",
+          "0",
+          "--B",
+          "2",
+          "--P",
+          "4",
+          "3",
+          "--Q",
+          "8",
+          "1",
+          "--r",
+          "13",
+          "--negative",
+          "none"
+        ],
+        "dD_sha256": "dafce5e159bbfbd7dfd142f302923c5802d217d70c9a89acb4da5809afab0ea6",
+        "deep_K_sha256": "7fc2d26972a0894984ffcc970779d9bb903fbafca59ebbc7a040f3009a04e5f3",
+        "derivative_bad_pairs": 0,
+        "eq_ok": true,
+        "f2_counts": {
+          "add": 2128,
+          "inv": 166,
+          "mul": 19444,
+          "scale": 587,
+          "sub": 5377
+        },
+        "f2_total": 27702,
+        "mode": "integrated",
+        "multi": 33,
+        "negative": "none",
+        "no_q_index": true,
+        "ok": true,
+        "output_sha256": "01fa07cd1ce82d9f814f5eaab3a7d66e1dcdf94ab7d4989017b906a1f7cf8246",
+        "outputs": {
+          "B_zero_ok": true,
+          "K_bad_pairs": 0,
+          "To_symmetric": true,
+          "derivative_bad_pairs": 0,
+          "derivative_pairs_checked": 49,
+          "eq_ok": true,
+          "etale_geometric_points": 9,
+          "etale_psi3_squarefree": true,
+          "etale_rational_points": 1,
+          "etale_x_roots_Fp2": 4,
+          "frame_y": 15,
+          "multi": 33,
+          "norm_ok": true,
+          "ok": true,
+          "rank_To": 16,
+          "ratio_cols": 4,
+          "ratio_groups": 4,
+          "shift_ok": [
+            true,
+            true,
+            true
+          ],
+          "simple": 32,
+          "t_hat": 7,
+          "zeros": 65
+        },
+        "peak_rss_kib": 96004,
+        "plane_witness": true,
+        "provider": "full-box",
+        "provider_state": {
+          "calls": 1,
+          "last_metadata": {
+            "full_box": true,
+            "points_covered": 169,
+            "provider": "formal_fseries_full_box.full_box_table",
+            "r2_traversed": true,
+            "sub_r2_work": false,
+            "support_keys": 91
+          },
+          "provider_kind": "full-box",
+          "provider_points": 169,
+          "provider_wall_seconds": 0.02093199995579198,
+          "setup": {
+            "C": [
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                4,
+                3
+              ],
+              [
+                7,
+                12,
+                12
+              ],
+              [
+                7,
+                4,
+                2
+              ],
+              [
+                1,
+                9,
+                16
+              ],
+              [
+                12,
+                11,
+                7
+              ],
+              [
+                11,
+                12,
+                8
+              ],
+              [
+                7,
+                18,
+                7
+              ],
+              [
+                12,
+                11,
+                12
+              ],
+              [
+                7,
+                6,
+                2
+              ],
+              [
+                1,
+                6,
+                16
+              ],
+              [
+                7,
+                12,
+                7
+              ],
+              [
+                7,
+                9,
+                17
+              ]
+            ],
+            "dC": [
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                1,
+                17,
+                12
+              ],
+              [
+                17,
+                16,
+                0
+              ],
+              [
+                11,
+                5,
+                18
+              ],
+              [
+                8,
+                2,
+                18
+              ],
+              [
+                3,
+                3,
+                0
+              ],
+              [
+                16,
+                17,
+                0
+              ],
+              [
+                14,
+                3,
+                0
+              ],
+              [
+                16,
+                16,
+                0
+              ],
+              [
+                1,
+                5,
+                12
+              ],
+              [
+                12,
+                2,
+                8
+              ],
+              [
+                2,
+                3,
+                0
+              ],
+              [
+                12,
+                14,
+                8
+              ]
+            ],
+            "hs": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              [
+                [
+                  7,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  8
+                ]
+              ],
+              [
+                [
+                  7,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  11
+                ]
+              ]
+            ],
+            "p": 19,
+            "r": 13,
+            "y": 15
+          }
+        },
+        "rc": 0,
+        "simple": 32,
+        "t_hat": 7,
+        "wall_seconds_counted": 0.07467439997708425,
+        "zeros": 65
+      },
+      "reference": {
+        "B_extract": {
+          "basis": [
+            [
+              2,
+              2,
+              2,
+              1
+            ],
+            [
+              1,
+              -2,
+              2,
+              -2
+            ],
+            [
+              2,
+              -2,
+              -1,
+              2
+            ],
+            [
+              -2,
+              -1,
+              2,
+              2
+            ]
+          ],
+          "ec_add_calls_total": 57,
+          "lll_steps": 17,
+          "plane_witness": [
+            1,
+            3
+          ],
+          "q": [
+            -2,
+            -2,
+            -2,
+            -1
+          ],
+          "q_in_plane": true
+        },
+        "B_orthogonal": true,
+        "D_sha256": "4ab82bff45e134b2c794922f6c4f3db4c220b240df63995405613d1c6b511045",
+        "K_bad_pairs": 0,
+        "K_indep_equal": true,
+        "K_rank": 323,
+        "K_rows": 328,
+        "K_sha256": "7fc2d26972a0894984ffcc970779d9bb903fbafca59ebbc7a040f3009a04e5f3",
+        "command": [
+          "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+          "/home/majorplayer/Projects/owf-curve-research-worktrees/sable-proof/tooling/s4_fseries_route_integration.py",
+          "--worker",
+          "--root",
+          "/tmp/owf-s4-integration-cand-8mvt8b2k",
+          "--mode",
+          "reference",
+          "--provider",
+          "full-box",
+          "--p",
+          "19",
+          "--A",
+          "0",
+          "--B",
+          "2",
+          "--P",
+          "4",
+          "3",
+          "--Q",
+          "8",
+          "1",
+          "--r",
+          "13",
+          "--negative",
+          "none"
+        ],
+        "dD_sha256": "dafce5e159bbfbd7dfd142f302923c5802d217d70c9a89acb4da5809afab0ea6",
+        "deep_K_sha256": "7fc2d26972a0894984ffcc970779d9bb903fbafca59ebbc7a040f3009a04e5f3",
+        "derivative_bad_pairs": 0,
+        "eq_ok": true,
+        "f2_counts": {
+          "add": 2128,
+          "inv": 166,
+          "mul": 19444,
+          "scale": 587,
+          "sub": 5377
+        },
+        "f2_total": 27702,
+        "mode": "reference",
+        "multi": 33,
+        "negative": "none",
+        "no_q_index": true,
+        "ok": true,
+        "output_sha256": "01fa07cd1ce82d9f814f5eaab3a7d66e1dcdf94ab7d4989017b906a1f7cf8246",
+        "outputs": {
+          "B_zero_ok": true,
+          "K_bad_pairs": 0,
+          "To_symmetric": true,
+          "derivative_bad_pairs": 0,
+          "derivative_pairs_checked": 49,
+          "eq_ok": true,
+          "etale_geometric_points": 9,
+          "etale_psi3_squarefree": true,
+          "etale_rational_points": 1,
+          "etale_x_roots_Fp2": 4,
+          "frame_y": 15,
+          "multi": 33,
+          "norm_ok": true,
+          "ok": true,
+          "rank_To": 16,
+          "ratio_cols": 4,
+          "ratio_groups": 4,
+          "shift_ok": [
+            true,
+            true,
+            true
+          ],
+          "simple": 32,
+          "t_hat": 7,
+          "zeros": 65
+        },
+        "peak_rss_kib": 95340,
+        "plane_witness": true,
+        "provider": null,
+        "provider_state": null,
+        "rc": 0,
+        "simple": 32,
+        "t_hat": 7,
+        "wall_seconds_counted": 0.05829570000059903,
+        "zeros": 65
+      }
+    },
+    {
+      "checks": {
+        "B_extract_equal": true,
+        "B_orthogonal": true,
+        "D_equal": true,
+        "K_equal": true,
+        "K_indep_equal": true,
+        "K_rank": 323,
+        "K_rows": 328,
+        "all_21_keys_equal": true,
+        "both_ran": true,
+        "dD_equal": true,
+        "eq_ok": true,
+        "key_equality": {
+          "B_zero_ok": true,
+          "K_bad_pairs": true,
+          "To_symmetric": true,
+          "derivative_bad_pairs": true,
+          "derivative_pairs_checked": true,
+          "eq_ok": true,
+          "etale_geometric_points": true,
+          "etale_psi3_squarefree": true,
+          "etale_rational_points": true,
+          "etale_x_roots_Fp2": true,
+          "frame_y": true,
+          "multi": true,
+          "norm_ok": true,
+          "ok": true,
+          "rank_To": true,
+          "ratio_cols": true,
+          "ratio_groups": true,
+          "shift_ok": true,
+          "simple": true,
+          "t_hat": true,
+          "zeros": true
+        },
+        "no_q_index": true,
+        "ok": true,
+        "plane_witness": true,
+        "provider_calls": 1,
+        "provider_full_box": true,
+        "provider_metadata": {
+          "full_box": true,
+          "points_covered": 961,
+          "provider": "formal_fseries_full_box.full_box_table",
+          "r2_traversed": true,
+          "sub_r2_work": false,
+          "support_keys": 496
+        },
+        "provider_points": 961,
+        "provider_points_full_box": true,
+        "t_hat_expected": true
+      },
+      "fixture": {
+        "A": 5,
+        "B": 11,
+        "P": [
+          0,
+          14
+        ],
+        "Q": [
+          21,
+          33
+        ],
+        "name": "larger_p37_r31",
+        "p": 37,
+        "r": 31,
+        "t": 12
+      },
+      "integrated": {
+        "B_extract": {
+          "basis": [
+            [
+              -2,
+              -3,
+              3,
+              3
+            ],
+            [
+              -3,
+              -3,
+              -2,
+              -3
+            ],
+            [
+              3,
+              -2,
+              3,
+              -3
+            ],
+            [
+              -3,
+              3,
+              3,
+              -2
+            ]
+          ],
+          "ec_add_calls_total": 104,
+          "lll_steps": 15,
+          "plane_witness": [
+            12,
+            14
+          ],
+          "q": [
+            -3,
+            -3,
+            -2,
+            -3
+          ],
+          "q_in_plane": true
+        },
+        "B_orthogonal": true,
+        "D_sha256": "6dc2a1c2c72b7ba66b936a674668377ab54677e1fa8365a8a1ab4f53fabc7764",
+        "K_bad_pairs": 0,
+        "K_indep_equal": true,
+        "K_rank": 323,
+        "K_rows": 328,
+        "K_sha256": "cc8a255d610f3418e12dde64abea90996ba6535f01fc9b6ab16d2ccf4598c137",
+        "command": [
+          "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+          "/home/majorplayer/Projects/owf-curve-research-worktrees/sable-proof/tooling/s4_fseries_route_integration.py",
+          "--worker",
+          "--root",
+          "/tmp/owf-s4-integration-cand-8mvt8b2k",
+          "--mode",
+          "integrated",
+          "--provider",
+          "full-box",
+          "--p",
+          "37",
+          "--A",
+          "5",
+          "--B",
+          "11",
+          "--P",
+          "0",
+          "14",
+          "--Q",
+          "21",
+          "33",
+          "--r",
+          "31",
+          "--negative",
+          "none"
+        ],
+        "dD_sha256": "9a590dc6a2f089f59bc0a40ba5c0eb7536f573b7df594e73e9510706d273621f",
+        "deep_K_sha256": "cc8a255d610f3418e12dde64abea90996ba6535f01fc9b6ab16d2ccf4598c137",
+        "derivative_bad_pairs": 0,
+        "eq_ok": true,
+        "f2_counts": {
+          "add": 5266,
+          "inv": 166,
+          "mul": 102005,
+          "scale": 1785,
+          "sub": 79330
+        },
+        "f2_total": 188552,
+        "mode": "integrated",
+        "multi": 33,
+        "negative": "none",
+        "no_q_index": true,
+        "ok": true,
+        "output_sha256": "bd93d64b486a5cccf9ff7e016885d010f5aad3faa0fb38ccf3e4e2873933c01e",
+        "outputs": {
+          "B_zero_ok": true,
+          "K_bad_pairs": 0,
+          "To_symmetric": true,
+          "derivative_bad_pairs": 0,
+          "derivative_pairs_checked": 256,
+          "eq_ok": true,
+          "etale_geometric_points": 9,
+          "etale_psi3_squarefree": true,
+          "etale_rational_points": 1,
+          "etale_x_roots_Fp2": 4,
+          "frame_y": 14,
+          "multi": 33,
+          "norm_ok": true,
+          "ok": true,
+          "rank_To": 16,
+          "ratio_cols": 4,
+          "ratio_groups": 4,
+          "shift_ok": [
+            true,
+            true,
+            true
+          ],
+          "simple": 32,
+          "t_hat": 12,
+          "zeros": 65
+        },
+        "peak_rss_kib": 100960,
+        "plane_witness": true,
+        "provider": "full-box",
+        "provider_state": {
+          "calls": 1,
+          "last_metadata": {
+            "full_box": true,
+            "points_covered": 961,
+            "provider": "formal_fseries_full_box.full_box_table",
+            "r2_traversed": true,
+            "sub_r2_work": false,
+            "support_keys": 496
+          },
+          "provider_kind": "full-box",
+          "provider_points": 961,
+          "provider_wall_seconds": 0.03430960001423955,
+          "setup": {
+            "C": [
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                14
+              ],
+              [
+                11,
+                34,
+                17
+              ],
+              [
+                26,
+                30,
+                5
+              ],
+              [
+                36,
+                34,
+                4
+              ],
+              [
+                26,
+                7,
+                11
+              ],
+              [
+                26,
+                21,
+                29
+              ],
+              [
+                10,
+                8,
+                7
+              ],
+              [
+                6,
+                23,
+                7
+              ],
+              [
+                26,
+                27,
+                24
+              ],
+              [
+                14,
+                9,
+                16
+              ],
+              [
+                29,
+                3,
+                24
+              ],
+              [
+                27,
+                12,
+                3
+              ],
+              [
+                8,
+                4,
+                13
+              ],
+              [
+                23,
+                29,
+                35
+              ],
+              [
+                6,
+                4,
+                13
+              ],
+              [
+                36,
+                24,
+                33
+              ],
+              [
+                10,
+                11,
+                25
+              ],
+              [
+                11,
+                24,
+                33
+              ],
+              [
+                23,
+                2,
+                18
+              ],
+              [
+                26,
+                18,
+                4
+              ],
+              [
+                27,
+                20,
+                22
+              ],
+              [
+                8,
+                14,
+                4
+              ],
+              [
+                1,
+                10,
+                5
+              ],
+              [
+                23,
+                11,
+                32
+              ],
+              [
+                29,
+                22,
+                26
+              ],
+              [
+                8,
+                5,
+                8
+              ],
+              [
+                6,
+                18,
+                24
+              ],
+              [
+                8,
+                32,
+                7
+              ],
+              [
+                8,
+                18,
+                28
+              ],
+              [
+                6,
+                0,
+                27
+              ]
+            ],
+            "dC": [
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                10,
+                9,
+                24
+              ],
+              [
+                4,
+                12,
+                16
+              ],
+              [
+                24,
+                12,
+                7
+              ],
+              [
+                36,
+                26,
+                36
+              ],
+              [
+                14,
+                33,
+                14
+              ],
+              [
+                0,
+                16,
+                34
+              ],
+              [
+                13,
+                26,
+                25
+              ],
+              [
+                10,
+                12,
+                7
+              ],
+              [
+                10,
+                25,
+                10
+              ],
+              [
+                1,
+                3,
+                1
+              ],
+              [
+                5,
+                1,
+                33
+              ],
+              [
+                36,
+                10,
+                1
+              ],
+              [
+                2,
+                12,
+                22
+              ],
+              [
+                1,
+                31,
+                31
+              ],
+              [
+                23,
+                14,
+                18
+              ],
+              [
+                10,
+                27,
+                34
+              ],
+              [
+                6,
+                1,
+                36
+              ],
+              [
+                25,
+                2,
+                21
+              ],
+              [
+                31,
+                23,
+                31
+              ],
+              [
+                7,
+                31,
+                13
+              ],
+              [
+                6,
+                18,
+                31
+              ],
+              [
+                14,
+                35,
+                23
+              ],
+              [
+                23,
+                35,
+                32
+              ],
+              [
+                33,
+                29,
+                2
+              ],
+              [
+                0,
+                22,
+                18
+              ],
+              [
+                27,
+                24,
+                10
+              ],
+              [
+                31,
+                8,
+                6
+              ],
+              [
+                4,
+                2,
+                5
+              ],
+              [
+                24,
+                35,
+                15
+              ],
+              [
+                14,
+                20,
+                33
+              ]
+            ],
+            "hs": [
+              [
+                [
+                  35,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              [
+                [
+                  23,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  6
+                ]
+              ],
+              [
+                [
+                  23,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  31
+                ]
+              ]
+            ],
+            "p": 37,
+            "r": 31,
+            "y": 14
+          }
+        },
+        "rc": 0,
+        "simple": 32,
+        "t_hat": 12,
+        "wall_seconds_counted": 0.16566299996338785,
+        "zeros": 65
+      },
+      "reference": {
+        "B_extract": {
+          "basis": [
+            [
+              -2,
+              -3,
+              3,
+              3
+            ],
+            [
+              -3,
+              -3,
+              -2,
+              -3
+            ],
+            [
+              3,
+              -2,
+              3,
+              -3
+            ],
+            [
+              -3,
+              3,
+              3,
+              -2
+            ]
+          ],
+          "ec_add_calls_total": 104,
+          "lll_steps": 15,
+          "plane_witness": [
+            12,
+            14
+          ],
+          "q": [
+            -3,
+            -3,
+            -2,
+            -3
+          ],
+          "q_in_plane": true
+        },
+        "B_orthogonal": true,
+        "D_sha256": "6dc2a1c2c72b7ba66b936a674668377ab54677e1fa8365a8a1ab4f53fabc7764",
+        "K_bad_pairs": 0,
+        "K_indep_equal": true,
+        "K_rank": 323,
+        "K_rows": 328,
+        "K_sha256": "cc8a255d610f3418e12dde64abea90996ba6535f01fc9b6ab16d2ccf4598c137",
+        "command": [
+          "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+          "/home/majorplayer/Projects/owf-curve-research-worktrees/sable-proof/tooling/s4_fseries_route_integration.py",
+          "--worker",
+          "--root",
+          "/tmp/owf-s4-integration-cand-8mvt8b2k",
+          "--mode",
+          "reference",
+          "--provider",
+          "full-box",
+          "--p",
+          "37",
+          "--A",
+          "5",
+          "--B",
+          "11",
+          "--P",
+          "0",
+          "14",
+          "--Q",
+          "21",
+          "33",
+          "--r",
+          "31",
+          "--negative",
+          "none"
+        ],
+        "dD_sha256": "9a590dc6a2f089f59bc0a40ba5c0eb7536f573b7df594e73e9510706d273621f",
+        "deep_K_sha256": "cc8a255d610f3418e12dde64abea90996ba6535f01fc9b6ab16d2ccf4598c137",
+        "derivative_bad_pairs": 0,
+        "eq_ok": true,
+        "f2_counts": {
+          "add": 5266,
+          "inv": 166,
+          "mul": 102005,
+          "scale": 1785,
+          "sub": 79330
+        },
+        "f2_total": 188552,
+        "mode": "reference",
+        "multi": 33,
+        "negative": "none",
+        "no_q_index": true,
+        "ok": true,
+        "output_sha256": "bd93d64b486a5cccf9ff7e016885d010f5aad3faa0fb38ccf3e4e2873933c01e",
+        "outputs": {
+          "B_zero_ok": true,
+          "K_bad_pairs": 0,
+          "To_symmetric": true,
+          "derivative_bad_pairs": 0,
+          "derivative_pairs_checked": 256,
+          "eq_ok": true,
+          "etale_geometric_points": 9,
+          "etale_psi3_squarefree": true,
+          "etale_rational_points": 1,
+          "etale_x_roots_Fp2": 4,
+          "frame_y": 14,
+          "multi": 33,
+          "norm_ok": true,
+          "ok": true,
+          "rank_To": 16,
+          "ratio_cols": 4,
+          "ratio_groups": 4,
+          "shift_ok": [
+            true,
+            true,
+            true
+          ],
+          "simple": 32,
+          "t_hat": 12,
+          "zeros": 65
+        },
+        "peak_rss_kib": 95276,
+        "plane_witness": true,
+        "provider": null,
+        "provider_state": null,
+        "rc": 0,
+        "simple": 32,
+        "t_hat": 12,
+        "wall_seconds_counted": 0.13589209999190643,
+        "zeros": 65
+      }
+    },
+    {
+      "checks": {
+        "B_extract_equal": true,
+        "B_orthogonal": true,
+        "D_equal": true,
+        "K_equal": true,
+        "K_indep_equal": true,
+        "K_rank": 323,
+        "K_rows": 328,
+        "all_21_keys_equal": true,
+        "both_ran": true,
+        "dD_equal": true,
+        "eq_ok": true,
+        "key_equality": {
+          "B_zero_ok": true,
+          "K_bad_pairs": true,
+          "To_symmetric": true,
+          "derivative_bad_pairs": true,
+          "derivative_pairs_checked": true,
+          "eq_ok": true,
+          "etale_geometric_points": true,
+          "etale_psi3_squarefree": true,
+          "etale_rational_points": true,
+          "etale_x_roots_Fp2": true,
+          "frame_y": true,
+          "multi": true,
+          "norm_ok": true,
+          "ok": true,
+          "rank_To": true,
+          "ratio_cols": true,
+          "ratio_groups": true,
+          "shift_ok": true,
+          "simple": true,
+          "t_hat": true,
+          "zeros": true
+        },
+        "no_q_index": true,
+        "ok": true,
+        "plane_witness": true,
+        "provider_calls": 1,
+        "provider_full_box": true,
+        "provider_metadata": {
+          "full_box": true,
+          "points_covered": 5329,
+          "provider": "formal_fseries_full_box.full_box_table",
+          "r2_traversed": true,
+          "sub_r2_work": false,
+          "support_keys": 2701
+        },
+        "provider_points": 5329,
+        "provider_points_full_box": true,
+        "t_hat_expected": true
+      },
+      "fixture": {
+        "A": 0,
+        "B": 2,
+        "P": [
+          2,
+          12
+        ],
+        "Q": [
+          25,
+          4
+        ],
+        "name": "larger_p67_r73",
+        "p": 67,
+        "r": 73,
+        "t": 3
+      },
+      "integrated": {
+        "B_extract": {
+          "basis": [
+            [
+              -2,
+              -7,
+              4,
+              2
+            ],
+            [
+              2,
+              -4,
+              -7,
+              2
+            ],
+            [
+              -7,
+              2,
+              -2,
+              4
+            ],
+            [
+              4,
+              2,
+              2,
+              7
+            ]
+          ],
+          "ec_add_calls_total": 143,
+          "lll_steps": 18,
+          "plane_witness": [
+            12,
+            40
+          ],
+          "q": [
+            -7,
+            2,
+            -2,
+            4
+          ],
+          "q_in_plane": true
+        },
+        "B_orthogonal": true,
+        "D_sha256": "3fb4835ebfc030fdd7d76ce2688ab60fed75a49366b894d1c27bf34b83c53251",
+        "K_bad_pairs": 0,
+        "K_indep_equal": true,
+        "K_rank": 323,
+        "K_rows": 328,
+        "K_sha256": "194b8519064970c8dd8df6c0750a46d0db1d6944151a8a3da641fd7ba5cce678",
+        "command": [
+          "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+          "/home/majorplayer/Projects/owf-curve-research-worktrees/sable-proof/tooling/s4_fseries_route_integration.py",
+          "--worker",
+          "--root",
+          "/tmp/owf-s4-integration-cand-8mvt8b2k",
+          "--mode",
+          "integrated",
+          "--provider",
+          "full-box",
+          "--p",
+          "67",
+          "--A",
+          "0",
+          "--B",
+          "2",
+          "--P",
+          "2",
+          "12",
+          "--Q",
+          "25",
+          "4",
+          "--r",
+          "73",
+          "--negative",
+          "none"
+        ],
+        "dD_sha256": "e7f830050921df084c5f411a1363cf4cc75caf54ce8e2989067e01c1eb63102d",
+        "deep_K_sha256": "194b8519064970c8dd8df6c0750a46d0db1d6944151a8a3da641fd7ba5cce678",
+        "derivative_bad_pairs": 0,
+        "eq_ok": true,
+        "f2_counts": {
+          "add": 8546,
+          "inv": 166,
+          "mul": 45290,
+          "scale": 826,
+          "sub": 5377
+        },
+        "f2_total": 60205,
+        "mode": "integrated",
+        "multi": 33,
+        "negative": "none",
+        "no_q_index": true,
+        "ok": true,
+        "output_sha256": "269930d8ea124e289eccbe823a2d5c91b6aa2e6d85c2e5d629d8e9f7777d9d76",
+        "outputs": {
+          "B_zero_ok": true,
+          "K_bad_pairs": 0,
+          "To_symmetric": true,
+          "derivative_bad_pairs": 0,
+          "derivative_pairs_checked": 1369,
+          "eq_ok": true,
+          "etale_geometric_points": 9,
+          "etale_psi3_squarefree": true,
+          "etale_rational_points": 1,
+          "etale_x_roots_Fp2": 4,
+          "frame_y": 6,
+          "multi": 33,
+          "norm_ok": true,
+          "ok": true,
+          "rank_To": 16,
+          "ratio_cols": 4,
+          "ratio_groups": 4,
+          "shift_ok": [
+            true,
+            true,
+            true
+          ],
+          "simple": 32,
+          "t_hat": 3,
+          "zeros": 65
+        },
+        "peak_rss_kib": 131912,
+        "plane_witness": true,
+        "provider": "full-box",
+        "provider_state": {
+          "calls": 1,
+          "last_metadata": {
+            "full_box": true,
+            "points_covered": 5329,
+            "provider": "formal_fseries_full_box.full_box_table",
+            "r2_traversed": true,
+            "sub_r2_work": false,
+            "support_keys": 2701
+          },
+          "provider_kind": "full-box",
+          "provider_points": 5329,
+          "provider_wall_seconds": 0.2157971000415273,
+          "setup": {
+            "C": [
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                2,
+                12
+              ],
+              [
+                22,
+                18,
+                17
+              ],
+              [
+                1,
+                25,
+                4
+              ],
+              [
+                53,
+                37,
+                10
+              ],
+              [
+                9,
+                2,
+                9
+              ],
+              [
+                43,
+                2,
+                54
+              ],
+              [
+                3,
+                18,
+                32
+              ],
+              [
+                24,
+                34,
+                20
+              ],
+              [
+                53,
+                59,
+                34
+              ],
+              [
+                27,
+                8,
+                20
+              ],
+              [
+                58,
+                48,
+                1
+              ],
+              [
+                59,
+                43,
+                28
+              ],
+              [
+                22,
+                50,
+                30
+              ],
+              [
+                53,
+                17,
+                47
+              ],
+              [
+                42,
+                20,
+                40
+              ],
+              [
+                25,
+                32,
+                65
+              ],
+              [
+                9,
+                55,
+                38
+              ],
+              [
+                53,
+                15,
+                23
+              ],
+              [
+                53,
+                45,
+                65
+              ],
+              [
+                3,
+                14,
+                33
+              ],
+              [
+                9,
+                47,
+                62
+              ],
+              [
+                62,
+                24,
+                40
+              ],
+              [
+                59,
+                50,
+                28
+              ],
+              [
+                62,
+                65,
+                47
+              ],
+              [
+                14,
+                35,
+                65
+              ],
+              [
+                25,
+                64,
+                40
+              ],
+              [
+                27,
+                11,
+                26
+              ],
+              [
+                9,
+                58,
+                9
+              ],
+              [
+                14,
+                3,
+                13
+              ],
+              [
+                15,
+                16,
+                14
+              ],
+              [
+                22,
+                41,
+                30
+              ],
+              [
+                8,
+                60,
+                23
+              ],
+              [
+                52,
+                33,
+                15
+              ],
+              [
+                62,
+                38,
+                55
+              ],
+              [
+                45,
+                29,
+                57
+              ],
+              [
+                9,
+                52,
+                16
+              ],
+              [
+                53,
+                1,
+                10
+              ],
+              [
+                25,
+                31,
+                13
+              ],
+              [
+                43,
+                35,
+                4
+              ],
+              [
+                64,
+                20,
+                64
+              ],
+              [
+                9,
+                34,
+                16
+              ],
+              [
+                45,
+                26,
+                30
+              ],
+              [
+                58,
+                44,
+                62
+              ],
+              [
+                3,
+                15,
+                2
+              ],
+              [
+                27,
+                40,
+                40
+              ],
+              [
+                62,
+                60,
+                47
+              ],
+              [
+                27,
+                45,
+                64
+              ],
+              [
+                8,
+                20,
+                49
+              ],
+              [
+                27,
+                51,
+                26
+              ],
+              [
+                42,
+                39,
+                13
+              ],
+              [
+                66,
+                45,
+                59
+              ],
+              [
+                52,
+                11,
+                14
+              ],
+              [
+                64,
+                53,
+                33
+              ],
+              [
+                62,
+                40,
+                39
+              ],
+              [
+                64,
+                8,
+                19
+              ],
+              [
+                27,
+                31,
+                20
+              ],
+              [
+                45,
+                4,
+                17
+              ],
+              [
+                40,
+                35,
+                64
+              ],
+              [
+                59,
+                48,
+                21
+              ],
+              [
+                42,
+                65,
+                28
+              ],
+              [
+                42,
+                59,
+                13
+              ],
+              [
+                25,
+                23,
+                40
+              ],
+              [
+                22,
+                9,
+                11
+              ],
+              [
+                14,
+                8,
+                34
+              ],
+              [
+                66,
+                60,
+                12
+              ],
+              [
+                15,
+                23,
+                41
+              ],
+              [
+                62,
+                6,
+                39
+              ],
+              [
+                43,
+                17,
+                24
+              ],
+              [
+                9,
+                48,
+                16
+              ],
+              [
+                58,
+                43,
+                36
+              ],
+              [
+                42,
+                10,
+                65
+              ],
+              [
+                45,
+                23,
+                63
+              ]
+            ],
+            "dC": [
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                4,
+                51,
+                36
+              ],
+              [
+                9,
+                16,
+                45
+              ],
+              [
+                49,
+                11,
+                63
+              ],
+              [
+                27,
+                57,
+                30
+              ],
+              [
+                24,
+                32,
+                45
+              ],
+              [
+                51,
+                5,
+                3
+              ],
+              [
+                65,
+                58,
+                12
+              ],
+              [
+                37,
+                18,
+                65
+              ],
+              [
+                62,
+                44,
+                45
+              ],
+              [
+                4,
+                53,
+                43
+              ],
+              [
+                44,
+                9,
+                41
+              ],
+              [
+                19,
+                1,
+                49
+              ],
+              [
+                37,
+                18,
+                8
+              ],
+              [
+                61,
+                9,
+                39
+              ],
+              [
+                53,
+                25,
+                57
+              ],
+              [
+                56,
+                6,
+                12
+              ],
+              [
+                40,
+                27,
+                39
+              ],
+              [
+                17,
+                65,
+                49
+              ],
+              [
+                12,
+                42,
+                48
+              ],
+              [
+                38,
+                22,
+                21
+              ],
+              [
+                1,
+                45,
+                15
+              ],
+              [
+                36,
+                42,
+                4
+              ],
+              [
+                15,
+                1,
+                14
+              ],
+              [
+                64,
+                12,
+                44
+              ],
+              [
+                42,
+                42,
+                33
+              ],
+              [
+                63,
+                25,
+                22
+              ],
+              [
+                26,
+                38,
+                24
+              ],
+              [
+                17,
+                32,
+                57
+              ],
+              [
+                55,
+                48,
+                30
+              ],
+              [
+                17,
+                8,
+                54
+              ],
+              [
+                1,
+                18,
+                31
+              ],
+              [
+                12,
+                44,
+                58
+              ],
+              [
+                21,
+                31,
+                36
+              ],
+              [
+                43,
+                59,
+                45
+              ],
+              [
+                60,
+                14,
+                11
+              ],
+              [
+                44,
+                51,
+                33
+              ],
+              [
+                61,
+                57,
+                38
+              ],
+              [
+                56,
+                22,
+                21
+              ],
+              [
+                8,
+                25,
+                15
+              ],
+              [
+                36,
+                34,
+                34
+              ],
+              [
+                20,
+                51,
+                15
+              ],
+              [
+                1,
+                18,
+                36
+              ],
+              [
+                37,
+                45,
+                48
+              ],
+              [
+                60,
+                28,
+                16
+              ],
+              [
+                16,
+                38,
+                37
+              ],
+              [
+                47,
+                12,
+                3
+              ],
+              [
+                7,
+                40,
+                5
+              ],
+              [
+                43,
+                43,
+                38
+              ],
+              [
+                24,
+                38,
+                17
+              ],
+              [
+                62,
+                22,
+                27
+              ],
+              [
+                33,
+                5,
+                41
+              ],
+              [
+                24,
+                8,
+                42
+              ],
+              [
+                38,
+                22,
+                46
+              ],
+              [
+                34,
+                52,
+                65
+              ],
+              [
+                49,
+                10,
+                44
+              ],
+              [
+                14,
+                53,
+                50
+              ],
+              [
+                60,
+                16,
+                35
+              ],
+              [
+                58,
+                40,
+                16
+              ],
+              [
+                13,
+                14,
+                51
+              ],
+              [
+                39,
+                57,
+                64
+              ],
+              [
+                16,
+                22,
+                61
+              ],
+              [
+                18,
+                25,
+                35
+              ],
+              [
+                29,
+                66,
+                40
+              ],
+              [
+                62,
+                44,
+                22
+              ],
+              [
+                49,
+                51,
+                28
+              ],
+              [
+                10,
+                45,
+                60
+              ],
+              [
+                48,
+                52,
+                9
+              ],
+              [
+                64,
+                63,
+                14
+              ],
+              [
+                3,
+                51,
+                19
+              ],
+              [
+                39,
+                32,
+                36
+              ],
+              [
+                62,
+                6,
+                25
+              ],
+              [
+                21,
+                50,
+                12
+              ]
+            ],
+            "hs": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              [
+                [
+                  29,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  6
+                ]
+              ],
+              [
+                [
+                  29,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  61
+                ]
+              ]
+            ],
+            "p": 67,
+            "r": 73,
+            "y": 6
+          }
+        },
+        "rc": 0,
+        "simple": 32,
+        "t_hat": 3,
+        "wall_seconds_counted": 0.3274558000266552,
+        "zeros": 65
+      },
+      "reference": {
+        "B_extract": {
+          "basis": [
+            [
+              -2,
+              -7,
+              4,
+              2
+            ],
+            [
+              2,
+              -4,
+              -7,
+              2
+            ],
+            [
+              -7,
+              2,
+              -2,
+              4
+            ],
+            [
+              4,
+              2,
+              2,
+              7
+            ]
+          ],
+          "ec_add_calls_total": 143,
+          "lll_steps": 18,
+          "plane_witness": [
+            12,
+            40
+          ],
+          "q": [
+            -7,
+            2,
+            -2,
+            4
+          ],
+          "q_in_plane": true
+        },
+        "B_orthogonal": true,
+        "D_sha256": "3fb4835ebfc030fdd7d76ce2688ab60fed75a49366b894d1c27bf34b83c53251",
+        "K_bad_pairs": 0,
+        "K_indep_equal": true,
+        "K_rank": 323,
+        "K_rows": 328,
+        "K_sha256": "194b8519064970c8dd8df6c0750a46d0db1d6944151a8a3da641fd7ba5cce678",
+        "command": [
+          "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+          "/home/majorplayer/Projects/owf-curve-research-worktrees/sable-proof/tooling/s4_fseries_route_integration.py",
+          "--worker",
+          "--root",
+          "/tmp/owf-s4-integration-cand-8mvt8b2k",
+          "--mode",
+          "reference",
+          "--provider",
+          "full-box",
+          "--p",
+          "67",
+          "--A",
+          "0",
+          "--B",
+          "2",
+          "--P",
+          "2",
+          "12",
+          "--Q",
+          "25",
+          "4",
+          "--r",
+          "73",
+          "--negative",
+          "none"
+        ],
+        "dD_sha256": "e7f830050921df084c5f411a1363cf4cc75caf54ce8e2989067e01c1eb63102d",
+        "deep_K_sha256": "194b8519064970c8dd8df6c0750a46d0db1d6944151a8a3da641fd7ba5cce678",
+        "derivative_bad_pairs": 0,
+        "eq_ok": true,
+        "f2_counts": {
+          "add": 8546,
+          "inv": 166,
+          "mul": 45290,
+          "scale": 826,
+          "sub": 5377
+        },
+        "f2_total": 60205,
+        "mode": "reference",
+        "multi": 33,
+        "negative": "none",
+        "no_q_index": true,
+        "ok": true,
+        "output_sha256": "269930d8ea124e289eccbe823a2d5c91b6aa2e6d85c2e5d629d8e9f7777d9d76",
+        "outputs": {
+          "B_zero_ok": true,
+          "K_bad_pairs": 0,
+          "To_symmetric": true,
+          "derivative_bad_pairs": 0,
+          "derivative_pairs_checked": 1369,
+          "eq_ok": true,
+          "etale_geometric_points": 9,
+          "etale_psi3_squarefree": true,
+          "etale_rational_points": 1,
+          "etale_x_roots_Fp2": 4,
+          "frame_y": 6,
+          "multi": 33,
+          "norm_ok": true,
+          "ok": true,
+          "rank_To": 16,
+          "ratio_cols": 4,
+          "ratio_groups": 4,
+          "shift_ok": [
+            true,
+            true,
+            true
+          ],
+          "simple": 32,
+          "t_hat": 3,
+          "zeros": 65
+        },
+        "peak_rss_kib": 96020,
+        "plane_witness": true,
+        "provider": null,
+        "provider_state": null,
+        "rc": 0,
+        "simple": 32,
+        "t_hat": 3,
+        "wall_seconds_counted": 0.11566959996707737,
+        "zeros": 65
+      }
+    },
+    {
+      "checks": {
+        "B_extract_equal": true,
+        "B_orthogonal": true,
+        "D_equal": true,
+        "K_equal": true,
+        "K_indep_equal": true,
+        "K_rank": 323,
+        "K_rows": 328,
+        "all_21_keys_equal": true,
+        "both_ran": true,
+        "dD_equal": true,
+        "eq_ok": true,
+        "key_equality": {
+          "B_zero_ok": true,
+          "K_bad_pairs": true,
+          "To_symmetric": true,
+          "derivative_bad_pairs": true,
+          "derivative_pairs_checked": true,
+          "eq_ok": true,
+          "etale_geometric_points": true,
+          "etale_psi3_squarefree": true,
+          "etale_rational_points": true,
+          "etale_x_roots_Fp2": true,
+          "frame_y": true,
+          "multi": true,
+          "norm_ok": true,
+          "ok": true,
+          "rank_To": true,
+          "ratio_cols": true,
+          "ratio_groups": true,
+          "shift_ok": true,
+          "simple": true,
+          "t_hat": true,
+          "zeros": true
+        },
+        "no_q_index": true,
+        "ok": true,
+        "plane_witness": true,
+        "provider_calls": 1,
+        "provider_full_box": true,
+        "provider_metadata": {
+          "full_box": true,
+          "points_covered": 121801,
+          "provider": "formal_fseries_full_box.full_box_table",
+          "r2_traversed": true,
+          "sub_r2_work": false,
+          "support_keys": 61075
+        },
+        "provider_points": 121801,
+        "provider_points_full_box": true,
+        "t_hat_expected": true
+      },
+      "fixture": {
+        "A": 0,
+        "B": 10,
+        "P": [
+          1,
+          18
+        ],
+        "Q": [
+          299,
+          205
+        ],
+        "name": "larger_p313_r349",
+        "p": 313,
+        "r": 349,
+        "t": 17
+      },
+      "integrated": {
+        "B_extract": {
+          "basis": [
+            [
+              -8,
+              16,
+              5,
+              -2
+            ],
+            [
+              2,
+              5,
+              -16,
+              -8
+            ],
+            [
+              -16,
+              -8,
+              -2,
+              -5
+            ],
+            [
+              5,
+              -2,
+              8,
+              -16
+            ]
+          ],
+          "ec_add_calls_total": 443,
+          "lll_steps": 24,
+          "plane_witness": [
+            61,
+            323
+          ],
+          "q": [
+            -16,
+            -8,
+            -2,
+            -5
+          ],
+          "q_in_plane": true
+        },
+        "B_orthogonal": true,
+        "D_sha256": "4057a2a971f71945f66634098e137750cd61ceca41ad7ffdd194fe6cdd00e8e1",
+        "K_bad_pairs": 0,
+        "K_indep_equal": true,
+        "K_rank": 323,
+        "K_rows": 328,
+        "K_sha256": "93d27f8c4095e71cb7043a41a0bdb5f7218832273a0396ebe9c0df2c4cae5bb7",
+        "command": [
+          "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+          "/home/majorplayer/Projects/owf-curve-research-worktrees/sable-proof/tooling/s4_fseries_route_integration.py",
+          "--worker",
+          "--root",
+          "/tmp/owf-s4-integration-cand-8mvt8b2k",
+          "--mode",
+          "integrated",
+          "--provider",
+          "full-box",
+          "--p",
+          "313",
+          "--A",
+          "0",
+          "--B",
+          "10",
+          "--P",
+          "1",
+          "18",
+          "--Q",
+          "299",
+          "205",
+          "--r",
+          "349",
+          "--negative",
+          "none"
+        ],
+        "dD_sha256": "d39d58ad114715133aaca2b7fca6199a63ab97cfd544c824003324aa2014109a",
+        "deep_K_sha256": "93d27f8c4095e71cb7043a41a0bdb5f7218832273a0396ebe9c0df2c4cae5bb7",
+        "derivative_bad_pairs": 0,
+        "eq_ok": true,
+        "f2_counts": {
+          "add": 37616,
+          "inv": 166,
+          "mul": 238220,
+          "scale": 1699,
+          "sub": 5377
+        },
+        "f2_total": 283078,
+        "mode": "integrated",
+        "multi": 33,
+        "negative": "none",
+        "no_q_index": true,
+        "ok": true,
+        "output_sha256": "2783b3f626737741184e5f1c59e632ab95eefae5d8a7d5b2917e84b4f660fcfc",
+        "outputs": {
+          "B_zero_ok": true,
+          "K_bad_pairs": 0,
+          "To_symmetric": true,
+          "derivative_bad_pairs": 0,
+          "derivative_pairs_checked": 30625,
+          "eq_ok": true,
+          "etale_geometric_points": 9,
+          "etale_psi3_squarefree": true,
+          "etale_rational_points": 1,
+          "etale_x_roots_Fp2": 4,
+          "frame_y": 171,
+          "multi": 33,
+          "norm_ok": true,
+          "ok": true,
+          "rank_To": 16,
+          "ratio_cols": 4,
+          "ratio_groups": 4,
+          "shift_ok": [
+            true,
+            true,
+            true
+          ],
+          "simple": 32,
+          "t_hat": 17,
+          "zeros": 65
+        },
+        "peak_rss_kib": 924160,
+        "plane_witness": true,
+        "provider": "full-box",
+        "provider_state": {
+          "calls": 1,
+          "last_metadata": {
+            "full_box": true,
+            "points_covered": 121801,
+            "provider": "formal_fseries_full_box.full_box_table",
+            "r2_traversed": true,
+            "sub_r2_work": false,
+            "support_keys": 61075
+          },
+          "provider_kind": "full-box",
+          "provider_points": 121801,
+          "provider_wall_seconds": 6.6099285000236705,
+          "setup": {
+            "C": [
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                1,
+                18
+              ],
+              [
+                19,
+                286,
+                27
+              ],
+              [
+                82,
+                176,
+                221
+              ],
+              [
+                162,
+                127,
+                103
+              ],
+              [
+                68,
+                248,
+                138
+              ],
+              [
+                115,
+                208,
+                150
+              ],
+              [
+                52,
+                194,
+                158
+              ],
+              [
+                58,
+                143,
+                202
+              ],
+              [
+                261,
+                153,
+                297
+              ],
+              [
+                161,
+                119,
+                222
+              ],
+              [
+                189,
+                129,
+                242
+              ],
+              [
+                249,
+                42,
+                160
+              ],
+              [
+                8,
+                271,
+                91
+              ],
+              [
+                152,
+                11,
+                99
+              ],
+              [
+                148,
+                44,
+                240
+              ],
+              [
+                111,
+                118,
+                78
+              ],
+              [
+                111,
+                11,
+                219
+              ],
+              [
+                277,
+                222,
+                171
+              ],
+              [
+                161,
+                88,
+                249
+              ],
+              [
+                93,
+                255,
+                28
+              ],
+              [
+                271,
+                182,
+                242
+              ],
+              [
+                231,
+                255,
+                50
+              ],
+              [
+                261,
+                76,
+                205
+              ],
+              [
+                271,
+                161,
+                196
+              ],
+              [
+                27,
+                126,
+                183
+              ],
+              [
+                252,
+                260,
+                174
+              ],
+              [
+                220,
+                148,
+                289
+              ],
+              [
+                36,
+                39,
+                125
+              ],
+              [
+                260,
+                70,
+                174
+              ],
+              [
+                274,
+                272,
+                18
+              ],
+              [
+                111,
+                109,
+                99
+              ],
+              [
+                260,
+                53,
+                154
+              ],
+              [
+                53,
+                86,
+                207
+              ],
+              [
+                242,
+                128,
+                234
+              ],
+              [
+                73,
+                22,
+                250
+              ],
+              [
+                274,
+                17,
+                129
+              ],
+              [
+                199,
+                269,
+                309
+              ],
+              [
+                79,
+                17,
+                70
+              ],
+              [
+                262,
+                135,
+                305
+              ],
+              [
+                261,
+                162,
+                27
+              ],
+              [
+                129,
+                26,
+                176
+              ],
+              [
+                53,
+                148,
+                300
+              ],
+              [
+                308,
+                222,
+                35
+              ],
+              [
+                53,
+                187,
+                238
+              ],
+              [
+                5,
+                205,
+                49
+              ],
+              [
+                255,
+                311,
+                129
+              ],
+              [
+                312,
+                6,
+                67
+              ],
+              [
+                129,
+                113,
+                108
+              ],
+              [
+                240,
+                280,
+                161
+              ],
+              [
+                133,
+                183,
+                66
+              ],
+              [
+                71,
+                186,
+                70
+              ],
+              [
+                53,
+                70,
+                267
+              ],
+              [
+                103,
+                94,
+                139
+              ],
+              [
+                189,
+                62,
+                71
+              ],
+              [
+                48,
+                262,
+                175
+              ],
+              [
+                188,
+                192,
+                28
+              ],
+              [
+                202,
+                149,
+                99
+              ],
+              [
+                5,
+                140,
+                19
+              ],
+              [
+                178,
+                277,
+                145
+              ],
+              [
+                198,
+                42,
+                228
+              ],
+              [
+                195,
+                179,
+                227
+              ],
+              [
+                51,
+                312,
+                127
+              ],
+              [
+                312,
+                39,
+                180
+              ],
+              [
+                52,
+                117,
+                229
+              ],
+              [
+                195,
+                212,
+                272
+              ],
+              [
+                286,
+                172,
+                130
+              ],
+              [
+                30,
+                2,
+                61
+              ],
+              [
+                44,
+                159,
+                203
+              ],
+              [
+                184,
+                55,
+                197
+              ],
+              [
+                198,
+                34,
+                253
+              ],
+              [
+                294,
+                2,
+                23
+              ],
+              [
+                135,
+                85,
+                168
+              ],
+              [
+                188,
+                67,
+                187
+              ],
+              [
+                150,
+                32,
+                53
+              ],
+              [
+                264,
+                143,
+                209
+              ],
+              [
+                25,
+                107,
+                85
+              ],
+              [
+                179,
+                76,
+                3
+              ],
+              [
+                125,
+                221,
+                89
+              ],
+              [
+                44,
+                168,
+                30
+              ],
+              [
+                265,
+                270,
+                193
+              ],
+              [
+                42,
+                146,
+                170
+              ],
+              [
+                240,
+                300,
+                63
+              ],
+              [
+                68,
+                203,
+                138
+              ],
+              [
+                273,
+                218,
+                208
+              ],
+              [
+                5,
+                132,
+                135
+              ],
+              [
+                240,
+                70,
+                243
+              ],
+              [
+                286,
+                250,
+                90
+              ],
+              [
+                118,
+                184,
+                184
+              ],
+              [
+                260,
+                253,
+                274
+              ],
+              [
+                5,
+                307,
+                216
+              ],
+              [
+                269,
+                296,
+                20
+              ],
+              [
+                273,
+                312,
+                34
+              ],
+              [
+                134,
+                201,
+                153
+              ],
+              [
+                240,
+                209,
+                152
+              ],
+              [
+                134,
+                5,
+                90
+              ],
+              [
+                133,
+                38,
+                255
+              ],
+              [
+                260,
+                186,
+                159
+              ],
+              [
+                306,
+                72,
+                261
+              ],
+              [
+                150,
+                188,
+                228
+              ],
+              [
+                218,
+                83,
+                61
+              ],
+              [
+                198,
+                139,
+                306
+              ],
+              [
+                280,
+                42,
+                235
+              ],
+              [
+                234,
+                228,
+                36
+              ],
+              [
+                151,
+                23,
+                295
+              ],
+              [
+                79,
+                192,
+                36
+              ],
+              [
+                305,
+                75,
+                79
+              ],
+              [
+                198,
+                11,
+                306
+              ],
+              [
+                82,
+                205,
+                50
+              ],
+              [
+                49,
+                154,
+                175
+              ],
+              [
+                273,
+                262,
+                166
+              ],
+              [
+                125,
+                86,
+                72
+              ],
+              [
+                255,
+                82,
+                256
+              ],
+              [
+                195,
+                120,
+                227
+              ],
+              [
+                262,
+                214,
+                127
+              ],
+              [
+                288,
+                180,
+                55
+              ],
+              [
+                172,
+                11,
+                26
+              ],
+              [
+                306,
+                162,
+                84
+              ],
+              [
+                234,
+                298,
+                159
+              ],
+              [
+                118,
+                229,
+                274
+              ],
+              [
+                265,
+                212,
+                85
+              ],
+              [
+                35,
+                282,
+                143
+              ],
+              [
+                200,
+                232,
+                157
+              ],
+              [
+                64,
+                12,
+                100
+              ],
+              [
+                216,
+                219,
+                24
+              ],
+              [
+                162,
+                307,
+                113
+              ],
+              [
+                93,
+                248,
+                243
+              ],
+              [
+                42,
+                219,
+                32
+              ],
+              [
+                260,
+                67,
+                39
+              ],
+              [
+                141,
+                240,
+                31
+              ],
+              [
+                305,
+                217,
+                37
+              ],
+              [
+                306,
+                310,
+                120
+              ],
+              [
+                133,
+                93,
+                66
+              ],
+              [
+                175,
+                43,
+                213
+              ],
+              [
+                294,
+                296,
+                141
+              ],
+              [
+                175,
+                100,
+                95
+              ],
+              [
+                172,
+                170,
+                32
+              ],
+              [
+                265,
+                109,
+                98
+              ],
+              [
+                188,
+                250,
+                24
+              ],
+              [
+                151,
+                53,
+                210
+              ],
+              [
+                56,
+                111,
+                114
+              ],
+              [
+                216,
+                64,
+                220
+              ],
+              [
+                133,
+                223,
+                228
+              ],
+              [
+                97,
+                203,
+                33
+              ],
+              [
+                234,
+                95,
+                159
+              ],
+              [
+                242,
+                42,
+                30
+              ],
+              [
+                199,
+                122,
+                190
+              ],
+              [
+                188,
+                199,
+                111
+              ],
+              [
+                138,
+                119,
+                86
+              ],
+              [
+                278,
+                118,
+                281
+              ],
+              [
+                113,
+                140,
+                254
+              ],
+              [
+                198,
+                25,
+                78
+              ],
+              [
+                44,
+                107,
+                182
+              ],
+              [
+                240,
+                292,
+                173
+              ],
+              [
+                165,
+                162,
+                312
+              ],
+              [
+                261,
+                115,
+                84
+              ],
+              [
+                39,
+                150,
+                275
+              ],
+              [
+                172,
+                163,
+                287
+              ],
+              [
+                68,
+                212,
+                156
+              ],
+              [
+                199,
+                62,
+                123
+              ],
+              [
+                138,
+                116,
+                18
+              ],
+              [
+                61,
+                173,
+                6
+              ],
+              [
+                53,
+                250,
+                106
+              ],
+              [
+                261,
+                81,
+                158
+              ],
+              [
+                198,
+                77,
+                253
+              ],
+              [
+                265,
+                207,
+                4
+              ],
+              [
+                161,
+                81,
+                222
+              ],
+              [
+                180,
+                276,
+                247
+              ],
+              [
+                118,
+                282,
+                159
+              ],
+              [
+                231,
+                80,
+                100
+              ],
+              [
+                288,
+                122,
+                156
+              ],
+              [
+                179,
+                180,
+                153
+              ],
+              [
+                138,
+                188,
+                100
+              ],
+              [
+                305,
+                286,
+                127
+              ],
+              [
+                40,
+                43,
+                130
+              ],
+              [
+                138,
+                164,
+                21
+              ],
+              [
+                264,
+                265,
+                122
+              ],
+              [
+                53,
+                172,
+                75
+              ],
+              [
+                141,
+                189,
+                168
+              ],
+              [
+                115,
+                190,
+                29
+              ],
+              [
+                148,
+                77,
+                295
+              ],
+              [
+                118,
+                282,
+                154
+              ],
+              [
+                61,
+                177,
+                158
+              ],
+              [
+                278,
+                309,
+                266
+              ],
+              [
+                312,
+                63,
+                26
+              ],
+              [
+                49,
+                106,
+                233
+              ],
+              [
+                49,
+                26,
+                185
+              ],
+              [
+                283,
+                77,
+                60
+              ],
+              [
+                7,
+                143,
+                261
+              ],
+              [
+                141,
+                241,
+                281
+              ],
+              [
+                242,
+                110,
+                14
+              ],
+              [
+                134,
+                160,
+                24
+              ],
+              [
+                273,
+                64,
+                256
+              ],
+              [
+                151,
+                27,
+                107
+              ],
+              [
+                261,
+                115,
+                229
+              ],
+              [
+                82,
+                274,
+                249
+              ],
+              [
+                220,
+                59,
+                24
+              ],
+              [
+                27,
+                87,
+                244
+              ],
+              [
+                49,
+                71,
+                104
+              ],
+              [
+                44,
+                157,
+                131
+              ],
+              [
+                8,
+                134,
+                100
+              ],
+              [
+                257,
+                301,
+                298
+              ],
+              [
+                56,
+                6,
+                220
+              ],
+              [
+                242,
+                65,
+                299
+              ],
+              [
+                35,
+                138,
+                125
+              ],
+              [
+                113,
+                189,
+                168
+              ],
+              [
+                199,
+                168,
+                113
+              ],
+              [
+                133,
+                223,
+                85
+              ],
+              [
+                261,
+                286,
+                308
+              ],
+              [
+                260,
+                180,
+                52
+              ],
+              [
+                114,
+                125,
+                113
+              ],
+              [
+                271,
+                84,
+                32
+              ],
+              [
+                286,
+                120,
+                297
+              ],
+              [
+                68,
+                140,
+                213
+              ],
+              [
+                56,
+                32,
+                220
+              ],
+              [
+                1,
+                248,
+                271
+              ],
+              [
+                260,
+                46,
+                238
+              ],
+              [
+                124,
+                82,
+                275
+              ],
+              [
+                220,
+                139,
+                239
+              ],
+              [
+                274,
+                158,
+                250
+              ],
+              [
+                141,
+                240,
+                282
+              ],
+              [
+                262,
+                94,
+                305
+              ],
+              [
+                195,
+                279,
+                75
+              ],
+              [
+                178,
+                266,
+                171
+              ],
+              [
+                97,
+                8,
+                255
+              ],
+              [
+                278,
+                221,
+                143
+              ],
+              [
+                200,
+                194,
+                157
+              ],
+              [
+                64,
+                237,
+                100
+              ],
+              [
+                97,
+                84,
+                24
+              ],
+              [
+                36,
+                154,
+                142
+              ],
+              [
+                30,
+                37,
+                307
+              ],
+              [
+                113,
+                69,
+                168
+              ],
+              [
+                5,
+                242,
+                60
+              ],
+              [
+                172,
+                11,
+                287
+              ],
+              [
+                35,
+                61,
+                77
+              ],
+              [
+                188,
+                144,
+                14
+              ],
+              [
+                141,
+                159,
+                67
+              ],
+              [
+                286,
+                308,
+                237
+              ],
+              [
+                129,
+                244,
+                116
+              ],
+              [
+                188,
+                271,
+                29
+              ],
+              [
+                216,
+                187,
+                257
+              ],
+              [
+                111,
+                121,
+                85
+              ],
+              [
+                8,
+                70,
+                73
+              ],
+              [
+                242,
+                157,
+                277
+              ],
+              [
+                200,
+                181,
+                103
+              ],
+              [
+                71,
+                73,
+                166
+              ],
+              [
+                234,
+                228,
+                277
+              ],
+              [
+                234,
+                129,
+                16
+              ],
+              [
+                25,
+                310,
+                189
+              ],
+              [
+                148,
+                243,
+                240
+              ],
+              [
+                113,
+                271,
+                304
+              ],
+              [
+                133,
+                197,
+                264
+              ],
+              [
+                30,
+                190,
+                90
+              ],
+              [
+                5,
+                225,
+                294
+              ],
+              [
+                273,
+                148,
+                153
+              ],
+              [
+                133,
+                78,
+                114
+              ],
+              [
+                172,
+                258,
+                168
+              ],
+              [
+                184,
+                255,
+                219
+              ],
+              [
+                255,
+                191,
+                59
+              ],
+              [
+                5,
+                307,
+                97
+              ],
+              [
+                262,
+                84,
+                8
+              ],
+              [
+                56,
+                273,
+                40
+              ],
+              [
+                19,
+                253,
+                272
+              ],
+              [
+                306,
+                11,
+                11
+              ],
+              [
+                218,
+                309,
+                61
+              ],
+              [
+                188,
+                290,
+                289
+              ],
+              [
+                172,
+                90,
+                56
+              ],
+              [
+                218,
+                116,
+                201
+              ],
+              [
+                125,
+                47,
+                284
+              ],
+              [
+                200,
+                127,
+                126
+              ],
+              [
+                48,
+                41,
+                138
+              ],
+              [
+                179,
+                21,
+                153
+              ],
+              [
+                179,
+                76,
+                310
+              ],
+              [
+                278,
+                38,
+                119
+              ],
+              [
+                242,
+                105,
+                304
+              ],
+              [
+                277,
+                105,
+                188
+              ],
+              [
+                271,
+                15,
+                145
+              ],
+              [
+                252,
+                263,
+                62
+              ],
+              [
+                58,
+                241,
+                202
+              ],
+              [
+                151,
+                86,
+                207
+              ],
+              [
+                188,
+                63,
+                241
+              ],
+              [
+                280,
+                272,
+                74
+              ],
+              [
+                188,
+                96,
+                202
+              ],
+              [
+                312,
+                273,
+                285
+              ],
+              [
+                129,
+                251,
+                239
+              ],
+              [
+                52,
+                117,
+                84
+              ],
+              [
+                64,
+                8,
+                252
+              ],
+              [
+                125,
+                286,
+                14
+              ],
+              [
+                141,
+                245,
+                67
+              ],
+              [
+                49,
+                257,
+                304
+              ],
+              [
+                61,
+                58,
+                251
+              ],
+              [
+                133,
+                281,
+                58
+              ],
+              [
+                290,
+                248,
+                81
+              ],
+              [
+                56,
+                237,
+                298
+              ],
+              [
+                277,
+                273,
+                53
+              ],
+              [
+                308,
+                159,
+                35
+              ],
+              [
+                27,
+                131,
+                76
+              ],
+              [
+                141,
+                263,
+                146
+              ],
+              [
+                71,
+                186,
+                243
+              ],
+              [
+                252,
+                182,
+                155
+              ],
+              [
+                220,
+                48,
+                35
+              ],
+              [
+                257,
+                48,
+                76
+              ],
+              [
+                210,
+                305,
+                298
+              ],
+              [
+                163,
+                38,
+                260
+              ],
+              [
+                133,
+                132,
+                199
+              ],
+              [
+                42,
+                160,
+                24
+              ],
+              [
+                165,
+                186,
+                216
+              ],
+              [
+                195,
+                202,
+                225
+              ],
+              [
+                245,
+                309,
+                3
+              ],
+              [
+                114,
+                6,
+                312
+              ],
+              [
+                260,
+                306,
+                39
+              ],
+              [
+                79,
+                17,
+                243
+              ],
+              [
+                97,
+                312,
+                57
+              ],
+              [
+                199,
+                146,
+                273
+              ],
+              [
+                308,
+                170,
+                60
+              ],
+              [
+                199,
+                38,
+                312
+              ],
+              [
+                245,
+                244,
+                177
+              ],
+              [
+                30,
+                283,
+                223
+              ],
+              [
+                23,
+                110,
+                81
+              ],
+              [
+                35,
+                101,
+                281
+              ],
+              [
+                118,
+                104,
+                287
+              ],
+              [
+                163,
+                307,
+                260
+              ],
+              [
+                240,
+                133,
+                140
+              ],
+              [
+                133,
+                172,
+                169
+              ],
+              [
+                27,
+                126,
+                130
+              ],
+              [
+                184,
+                25,
+                24
+              ],
+              [
+                161,
+                174,
+                99
+              ],
+              [
+                220,
+                64,
+                12
+              ],
+              [
+                56,
+                279,
+                114
+              ],
+              [
+                111,
+                163,
+                219
+              ],
+              [
+                151,
+                275,
+                200
+              ],
+              [
+                1,
+                46,
+                83
+              ],
+              [
+                93,
+                263,
+                28
+              ],
+              [
+                308,
+                68,
+                215
+              ],
+              [
+                218,
+                234,
+                61
+              ],
+              [
+                52,
+                12,
+                205
+              ],
+              [
+                39,
+                30,
+                65
+              ],
+              [
+                249,
+                42,
+                153
+              ],
+              [
+                111,
+                195,
+                151
+              ],
+              [
+                278,
+                83,
+                266
+              ],
+              [
+                25,
+                101,
+                209
+              ],
+              [
+                27,
+                18,
+                165
+              ],
+              [
+                264,
+                70,
+                185
+              ],
+              [
+                242,
+                24,
+                79
+              ],
+              [
+                172,
+                167,
+                56
+              ],
+              [
+                288,
+                191,
+                269
+              ],
+              [
+                95,
+                181,
+                244
+              ],
+              [
+                286,
+                269,
+                269
+              ],
+              [
+                58,
+                58,
+                208
+              ]
+            ],
+            "dC": [
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                88,
+                52,
+                16
+              ],
+              [
+                131,
+                287,
+                104
+              ],
+              [
+                13,
+                189,
+                295
+              ],
+              [
+                226,
+                33,
+                272
+              ],
+              [
+                44,
+                87,
+                64
+              ],
+              [
+                207,
+                137,
+                309
+              ],
+              [
+                144,
+                149,
+                72
+              ],
+              [
+                118,
+                92,
+                71
+              ],
+              [
+                40,
+                131,
+                165
+              ],
+              [
+                26,
+                174,
+                293
+              ],
+              [
+                65,
+                87,
+                41
+              ],
+              [
+                283,
+                267,
+                99
+              ],
+              [
+                235,
+                71,
+                251
+              ],
+              [
+                55,
+                224,
+                227
+              ],
+              [
+                195,
+                94,
+                167
+              ],
+              [
+                28,
+                277,
+                134
+              ],
+              [
+                213,
+                23,
+                307
+              ],
+              [
+                32,
+                191,
+                199
+              ],
+              [
+                78,
+                297,
+                301
+              ],
+              [
+                242,
+                133,
+                311
+              ],
+              [
+                231,
+                80,
+                96
+              ],
+              [
+                183,
+                289,
+                126
+              ],
+              [
+                306,
+                154,
+                102
+              ],
+              [
+                272,
+                26,
+                217
+              ],
+              [
+                25,
+                168,
+                40
+              ],
+              [
+                91,
+                198,
+                130
+              ],
+              [
+                18,
+                191,
+                166
+              ],
+              [
+                103,
+                305,
+                57
+              ],
+              [
+                113,
+                176,
+                243
+              ],
+              [
+                91,
+                164,
+                304
+              ],
+              [
+                120,
+                199,
+                82
+              ],
+              [
+                277,
+                41,
+                51
+              ],
+              [
+                221,
+                45,
+                226
+              ],
+              [
+                246,
+                76,
+                27
+              ],
+              [
+                253,
+                288,
+                272
+              ],
+              [
+                265,
+                100,
+                181
+              ],
+              [
+                130,
+                168,
+                61
+              ],
+              [
+                195,
+                211,
+                142
+              ],
+              [
+                259,
+                251,
+                143
+              ],
+              [
+                61,
+                81,
+                104
+              ],
+              [
+                15,
+                146,
+                194
+              ],
+              [
+                30,
+                33,
+                117
+              ],
+              [
+                51,
+                107,
+                167
+              ],
+              [
+                228,
+                169,
+                13
+              ],
+              [
+                183,
+                206,
+                116
+              ],
+              [
+                309,
+                152,
+                171
+              ],
+              [
+                96,
+                229,
+                249
+              ],
+              [
+                171,
+                174,
+                232
+              ],
+              [
+                211,
+                185,
+                274
+              ],
+              [
+                80,
+                204,
+                148
+              ],
+              [
+                65,
+                92,
+                229
+              ],
+              [
+                94,
+                163,
+                208
+              ],
+              [
+                312,
+                262,
+                188
+              ],
+              [
+                203,
+                226,
+                262
+              ],
+              [
+                20,
+                20,
+                269
+              ],
+              [
+                253,
+                249,
+                162
+              ],
+              [
+                179,
+                199,
+                102
+              ],
+              [
+                257,
+                272,
+                109
+              ],
+              [
+                61,
+                81,
+                216
+              ],
+              [
+                90,
+                246,
+                20
+              ],
+              [
+                129,
+                223,
+                211
+              ],
+              [
+                124,
+                210,
+                8
+              ],
+              [
+                223,
+                20,
+                105
+              ],
+              [
+                158,
+                54,
+                201
+              ],
+              [
+                171,
+                109,
+                149
+              ],
+              [
+                284,
+                145,
+                204
+              ],
+              [
+                261,
+                271,
+                186
+              ],
+              [
+                65,
+                149,
+                255
+              ],
+              [
+                272,
+                150,
+                247
+              ],
+              [
+                28,
+                109,
+                287
+              ],
+              [
+                43,
+                246,
+                311
+              ],
+              [
+                92,
+                232,
+                100
+              ],
+              [
+                269,
+                223,
+                136
+              ],
+              [
+                301,
+                242,
+                113
+              ],
+              [
+                204,
+                162,
+                203
+              ],
+              [
+                129,
+                307,
+                179
+              ],
+              [
+                309,
+                57,
+                64
+              ],
+              [
+                214,
+                293,
+                117
+              ],
+              [
+                23,
+                227,
+                12
+              ],
+              [
+                120,
+                191,
+                83
+              ],
+              [
+                54,
+                116,
+                261
+              ],
+              [
+                246,
+                25,
+                262
+              ],
+              [
+                26,
+                87,
+                237
+              ],
+              [
+                133,
+                252,
+                87
+              ],
+              [
+                303,
+                92,
+                168
+              ],
+              [
+                136,
+                284,
+                186
+              ],
+              [
+                192,
+                268,
+                114
+              ],
+              [
+                11,
+                116,
+                297
+              ],
+              [
+                161,
+                89,
+                275
+              ],
+              [
+                138,
+                91,
+                306
+              ],
+              [
+                225,
+                239,
+                266
+              ],
+              [
+                148,
+                280,
+                289
+              ],
+              [
+                269,
+                254,
+                52
+              ],
+              [
+                231,
+                128,
+                105
+              ],
+              [
+                108,
+                109,
+                93
+              ],
+              [
+                65,
+                224,
+                125
+              ],
+              [
+                192,
+                272,
+                272
+              ],
+              [
+                159,
+                123,
+                94
+              ],
+              [
+                270,
+                258,
+                4
+              ],
+              [
+                160,
+                183,
+                184
+              ],
+              [
+                235,
+                111,
+                189
+              ],
+              [
+                162,
+                149,
+                88
+              ],
+              [
+                236,
+                174,
+                44
+              ],
+              [
+                2,
+                113,
+                39
+              ],
+              [
+                111,
+                174,
+                287
+              ],
+              [
+                269,
+                98,
+                79
+              ],
+              [
+                181,
+                111,
+                55
+              ],
+              [
+                93,
+                289,
+                172
+              ],
+              [
+                121,
+                75,
+                98
+              ],
+              [
+                281,
+                128,
+                54
+              ],
+              [
+                17,
+                58,
+                278
+              ],
+              [
+                81,
+                129,
+                109
+              ],
+              [
+                122,
+                223,
+                20
+              ],
+              [
+                258,
+                210,
+                155
+              ],
+              [
+                37,
+                187,
+                301
+              ],
+              [
+                82,
+                299,
+                205
+              ],
+              [
+                218,
+                242,
+                91
+              ],
+              [
+                98,
+                77,
+                156
+              ],
+              [
+                250,
+                282,
+                173
+              ],
+              [
+                155,
+                267,
+                24
+              ],
+              [
+                8,
+                163,
+                156
+              ],
+              [
+                170,
+                71,
+                287
+              ],
+              [
+                115,
+                115,
+                36
+              ],
+              [
+                156,
+                58,
+                225
+              ],
+              [
+                256,
+                263,
+                232
+              ],
+              [
+                80,
+                249,
+                204
+              ],
+              [
+                55,
+                111,
+                156
+              ],
+              [
+                289,
+                224,
+                6
+              ],
+              [
+                112,
+                102,
+                242
+              ],
+              [
+                170,
+                88,
+                244
+              ],
+              [
+                112,
+                121,
+                96
+              ],
+              [
+                218,
+                204,
+                59
+              ],
+              [
+                57,
+                121,
+                238
+              ],
+              [
+                77,
+                34,
+                232
+              ],
+              [
+                295,
+                68,
+                257
+              ],
+              [
+                283,
+                132,
+                29
+              ],
+              [
+                204,
+                45,
+                150
+              ],
+              [
+                130,
+                5,
+                198
+              ],
+              [
+                75,
+                280,
+                262
+              ],
+              [
+                182,
+                211,
+                152
+              ],
+              [
+                286,
+                178,
+                246
+              ],
+              [
+                220,
+                280,
+                65
+              ],
+              [
+                216,
+                44,
+                222
+              ],
+              [
+                1,
+                77,
+                206
+              ],
+              [
+                209,
+                147,
+                286
+              ],
+              [
+                294,
+                162,
+                17
+              ],
+              [
+                158,
+                175,
+                109
+              ],
+              [
+                94,
+                27,
+                66
+              ],
+              [
+                53,
+                91,
+                294
+              ],
+              [
+                157,
+                102,
+                104
+              ],
+              [
+                123,
+                35,
+                186
+              ],
+              [
+                8,
+                253,
+                99
+              ],
+              [
+                274,
+                123,
+                162
+              ],
+              [
+                153,
+                101,
+                91
+              ],
+              [
+                305,
+                259,
+                180
+              ],
+              [
+                255,
+                190,
+                284
+              ],
+              [
+                102,
+                14,
+                58
+              ],
+              [
+                198,
+                158,
+                18
+              ],
+              [
+                310,
+                151,
+                195
+              ],
+              [
+                146,
+                309,
+                162
+              ],
+              [
+                167,
+                46,
+                207
+              ],
+              [
+                252,
+                268,
+                238
+              ],
+              [
+                142,
+                149,
+                242
+              ],
+              [
+                240,
+                109,
+                269
+              ],
+              [
+                85,
+                271,
+                17
+              ],
+              [
+                243,
+                174,
+                102
+              ],
+              [
+                298,
+                109,
+                207
+              ],
+              [
+                16,
+                203,
+                21
+              ],
+              [
+                226,
+                91,
+                241
+              ],
+              [
+                187,
+                65,
+                181
+              ],
+              [
+                70,
+                254,
+                225
+              ],
+              [
+                48,
+                192,
+                151
+              ],
+              [
+                200,
+                108,
+                111
+              ],
+              [
+                212,
+                187,
+                73
+              ],
+              [
+                145,
+                153,
+                111
+              ],
+              [
+                27,
+                121,
+                93
+              ],
+              [
+                36,
+                144,
+                278
+              ],
+              [
+                83,
+                15,
+                158
+              ],
+              [
+                109,
+                299,
+                169
+              ],
+              [
+                72,
+                65,
+                275
+              ],
+              [
+                297,
+                110,
+                21
+              ],
+              [
+                292,
+                90,
+                211
+              ],
+              [
+                12,
+                310,
+                250
+              ],
+              [
+                83,
+                40,
+                46
+              ],
+              [
+                7,
+                41,
+                163
+              ],
+              [
+                194,
+                14,
+                97
+              ],
+              [
+                308,
+                258,
+                196
+              ],
+              [
+                222,
+                123,
+                229
+              ],
+              [
+                123,
+                181,
+                288
+              ],
+              [
+                76,
+                35,
+                245
+              ],
+              [
+                199,
+                241,
+                238
+              ],
+              [
+                31,
+                127,
+                234
+              ],
+              [
+                48,
+                91,
+                289
+              ],
+              [
+                8,
+                54,
+                180
+              ],
+              [
+                89,
+                204,
+                123
+              ],
+              [
+                114,
+                122,
+                305
+              ],
+              [
+                52,
+                236,
+                139
+              ],
+              [
+                164,
+                151,
+                65
+              ],
+              [
+                166,
+                60,
+                215
+              ],
+              [
+                30,
+                146,
+                58
+              ],
+              [
+                20,
+                79,
+                259
+              ],
+              [
+                206,
+                141,
+                159
+              ],
+              [
+                64,
+                278,
+                222
+              ],
+              [
+                297,
+                143,
+                269
+              ],
+              [
+                255,
+                229,
+                54
+              ],
+              [
+                199,
+                255,
+                65
+              ],
+              [
+                93,
+                33,
+                65
+              ],
+              [
+                150,
+                124,
+                219
+              ],
+              [
+                94,
+                250,
+                35
+              ],
+              [
+                18,
+                255,
+                175
+              ],
+              [
+                69,
+                111,
+                49
+              ],
+              [
+                120,
+                229,
+                280
+              ],
+              [
+                172,
+                57,
+                208
+              ],
+              [
+                156,
+                141,
+                245
+              ],
+              [
+                37,
+                183,
+                169
+              ],
+              [
+                121,
+                169,
+                291
+              ],
+              [
+                178,
+                224,
+                15
+              ],
+              [
+                77,
+                181,
+                247
+              ],
+              [
+                32,
+                197,
+                94
+              ],
+              [
+                201,
+                211,
+                242
+              ],
+              [
+                29,
+                251,
+                242
+              ],
+              [
+                80,
+                133,
+                143
+              ],
+              [
+                207,
+                210,
+                239
+              ],
+              [
+                237,
+                142,
+                108
+              ],
+              [
+                147,
+                163,
+                107
+              ],
+              [
+                71,
+                71,
+                269
+              ],
+              [
+                196,
+                115,
+                192
+              ],
+              [
+                264,
+                58,
+                173
+              ],
+              [
+                38,
+                122,
+                295
+              ],
+              [
+                207,
+                236,
+                166
+              ],
+              [
+                263,
+                229,
+                284
+              ],
+              [
+                111,
+                307,
+                248
+              ],
+              [
+                231,
+                14,
+                205
+              ],
+              [
+                177,
+                74,
+                142
+              ],
+              [
+                233,
+                277,
+                116
+              ],
+              [
+                167,
+                41,
+                183
+              ],
+              [
+                108,
+                172,
+                272
+              ],
+              [
+                10,
+                163,
+                39
+              ],
+              [
+                100,
+                226,
+                247
+              ],
+              [
+                99,
+                289,
+                119
+              ],
+              [
+                252,
+                147,
+                271
+              ],
+              [
+                214,
+                5,
+                37
+              ],
+              [
+                234,
+                304,
+                36
+              ],
+              [
+                135,
+                237,
+                57
+              ],
+              [
+                225,
+                36,
+                151
+              ],
+              [
+                77,
+                139,
+                44
+              ],
+              [
+                39,
+                146,
+                2
+              ],
+              [
+                228,
+                133,
+                95
+              ],
+              [
+                101,
+                94,
+                56
+              ],
+              [
+                47,
+                31,
+                99
+              ],
+              [
+                204,
+                146,
+                92
+              ],
+              [
+                26,
+                89,
+                224
+              ],
+              [
+                167,
+                41,
+                40
+              ],
+              [
+                121,
+                154,
+                61
+              ],
+              [
+                95,
+                96,
+                156
+              ],
+              [
+                234,
+                15,
+                305
+              ],
+              [
+                180,
+                36,
+                173
+              ],
+              [
+                116,
+                126,
+                123
+              ],
+              [
+                175,
+                222,
+                306
+              ],
+              [
+                288,
+                62,
+                241
+              ],
+              [
+                16,
+                311,
+                194
+              ],
+              [
+                309,
+                177,
+                198
+              ],
+              [
+                77,
+                170,
+                65
+              ],
+              [
+                123,
+                183,
+                251
+              ],
+              [
+                93,
+                308,
+                311
+              ],
+              [
+                192,
+                185,
+                176
+              ],
+              [
+                293,
+                199,
+                118
+              ],
+              [
+                197,
+                87,
+                39
+              ],
+              [
+                187,
+                222,
+                228
+              ],
+              [
+                231,
+                293,
+                70
+              ],
+              [
+                287,
+                254,
+                140
+              ],
+              [
+                4,
+                256,
+                64
+              ],
+              [
+                118,
+                242,
+                125
+              ],
+              [
+                126,
+                8,
+                160
+              ],
+              [
+                235,
+                8,
+                48
+              ],
+              [
+                150,
+                193,
+                236
+              ],
+              [
+                183,
+                26,
+                291
+              ],
+              [
+                296,
+                92,
+                72
+              ],
+              [
+                279,
+                203,
+                192
+              ],
+              [
+                212,
+                255,
+                300
+              ],
+              [
+                127,
+                190,
+                200
+              ],
+              [
+                305,
+                138,
+                164
+              ],
+              [
+                117,
+                41,
+                251
+              ],
+              [
+                301,
+                212,
+                296
+              ],
+              [
+                155,
+                259,
+                201
+              ],
+              [
+                187,
+                28,
+                166
+              ],
+              [
+                95,
+                277,
+                216
+              ],
+              [
+                56,
+                41,
+                37
+              ],
+              [
+                120,
+                15,
+                182
+              ],
+              [
+                220,
+                287,
+                278
+              ],
+              [
+                175,
+                89,
+                145
+              ],
+              [
+                118,
+                49,
+                258
+              ],
+              [
+                211,
+                79,
+                288
+              ],
+              [
+                15,
+                15,
+                33
+              ],
+              [
+                272,
+                107,
+                56
+              ],
+              [
+                58,
+                141,
+                262
+              ],
+              [
+                246,
+                27,
+                75
+              ],
+              [
+                248,
+                221,
+                229
+              ],
+              [
+                112,
+                223,
+                231
+              ],
+              [
+                250,
+                13,
+                199
+              ],
+              [
+                16,
+                192,
+                57
+              ],
+              [
+                128,
+                201,
+                294
+              ],
+              [
+                237,
+                71,
+                194
+              ],
+              [
+                15,
+                217,
+                206
+              ],
+              [
+                215,
+                309,
+                217
+              ],
+              [
+                118,
+                88,
+                123
+              ],
+              [
+                179,
+                103,
+                147
+              ],
+              [
+                219,
+                191,
+                235
+              ],
+              [
+                218,
+                310,
+                85
+              ],
+              [
+                185,
+                224,
+                32
+              ],
+              [
+                118,
+                102,
+                142
+              ],
+              [
+                182,
+                110,
+                165
+              ],
+              [
+                44,
+                117,
+                192
+              ],
+              [
+                236,
+                307,
+                110
+              ],
+              [
+                15,
+                310,
+                277
+              ],
+              [
+                130,
+                229,
+                88
+              ],
+              [
+                269,
+                224,
+                42
+              ],
+              [
+                212,
+                49,
+                189
+              ],
+              [
+                186,
+                91,
+                297
+              ],
+              [
+                163,
+                132,
+                209
+              ],
+              [
+                64,
+                71,
+                232
+              ],
+              [
+                208,
+                190,
+                238
+              ],
+              [
+                65,
+                52,
+                86
+              ],
+              [
+                288,
+                145,
+                40
+              ],
+              [
+                193,
+                99,
+                197
+              ],
+              [
+                189,
+                224,
+                250
+              ],
+              [
+                94,
+                157,
+                120
+              ],
+              [
+                308,
+                211,
+                185
+              ],
+              [
+                216,
+                23,
+                38
+              ],
+              [
+                304,
+                50,
+                119
+              ],
+              [
+                140,
+                14,
+                264
+              ],
+              [
+                143,
+                133,
+                198
+              ],
+              [
+                21,
+                286,
+                56
+              ],
+              [
+                30,
+                183,
+                191
+              ],
+              [
+                253,
+                154,
+                20
+              ],
+              [
+                302,
+                6,
+                89
+              ],
+              [
+                30,
+                46,
+                99
+              ],
+              [
+                91,
+                247,
+                193
+              ],
+              [
+                237,
+                310,
+                86
+              ],
+              [
+                260,
+                69,
+                23
+              ],
+              [
+                53,
+                227,
+                114
+              ],
+              [
+                232,
+                14,
+                197
+              ],
+              [
+                253,
+                237,
+                144
+              ],
+              [
+                36,
+                185,
+                33
+              ],
+              [
+                259,
+                150,
+                101
+              ],
+              [
+                88,
+                220,
+                170
+              ],
+              [
+                285,
+                309,
+                297
+              ],
+              [
+                217,
+                114,
+                302
+              ]
+            ],
+            "hs": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              [
+                [
+                  145,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  15
+                ]
+              ],
+              [
+                [
+                  145,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  298
+                ]
+              ]
+            ],
+            "p": 313,
+            "r": 349,
+            "y": 171
+          }
+        },
+        "rc": 0,
+        "simple": 32,
+        "t_hat": 17,
+        "wall_seconds_counted": 7.4539456000202335,
+        "zeros": 65
+      },
+      "reference": {
+        "B_extract": {
+          "basis": [
+            [
+              -8,
+              16,
+              5,
+              -2
+            ],
+            [
+              2,
+              5,
+              -16,
+              -8
+            ],
+            [
+              -16,
+              -8,
+              -2,
+              -5
+            ],
+            [
+              5,
+              -2,
+              8,
+              -16
+            ]
+          ],
+          "ec_add_calls_total": 443,
+          "lll_steps": 24,
+          "plane_witness": [
+            61,
+            323
+          ],
+          "q": [
+            -16,
+            -8,
+            -2,
+            -5
+          ],
+          "q_in_plane": true
+        },
+        "B_orthogonal": true,
+        "D_sha256": "4057a2a971f71945f66634098e137750cd61ceca41ad7ffdd194fe6cdd00e8e1",
+        "K_bad_pairs": 0,
+        "K_indep_equal": true,
+        "K_rank": 323,
+        "K_rows": 328,
+        "K_sha256": "93d27f8c4095e71cb7043a41a0bdb5f7218832273a0396ebe9c0df2c4cae5bb7",
+        "command": [
+          "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+          "/home/majorplayer/Projects/owf-curve-research-worktrees/sable-proof/tooling/s4_fseries_route_integration.py",
+          "--worker",
+          "--root",
+          "/tmp/owf-s4-integration-cand-8mvt8b2k",
+          "--mode",
+          "reference",
+          "--provider",
+          "full-box",
+          "--p",
+          "313",
+          "--A",
+          "0",
+          "--B",
+          "10",
+          "--P",
+          "1",
+          "18",
+          "--Q",
+          "299",
+          "205",
+          "--r",
+          "349",
+          "--negative",
+          "none"
+        ],
+        "dD_sha256": "d39d58ad114715133aaca2b7fca6199a63ab97cfd544c824003324aa2014109a",
+        "deep_K_sha256": "93d27f8c4095e71cb7043a41a0bdb5f7218832273a0396ebe9c0df2c4cae5bb7",
+        "derivative_bad_pairs": 0,
+        "eq_ok": true,
+        "f2_counts": {
+          "add": 37616,
+          "inv": 166,
+          "mul": 238220,
+          "scale": 1699,
+          "sub": 5377
+        },
+        "f2_total": 283078,
+        "mode": "reference",
+        "multi": 33,
+        "negative": "none",
+        "no_q_index": true,
+        "ok": true,
+        "output_sha256": "2783b3f626737741184e5f1c59e632ab95eefae5d8a7d5b2917e84b4f660fcfc",
+        "outputs": {
+          "B_zero_ok": true,
+          "K_bad_pairs": 0,
+          "To_symmetric": true,
+          "derivative_bad_pairs": 0,
+          "derivative_pairs_checked": 30625,
+          "eq_ok": true,
+          "etale_geometric_points": 9,
+          "etale_psi3_squarefree": true,
+          "etale_rational_points": 1,
+          "etale_x_roots_Fp2": 4,
+          "frame_y": 171,
+          "multi": 33,
+          "norm_ok": true,
+          "ok": true,
+          "rank_To": 16,
+          "ratio_cols": 4,
+          "ratio_groups": 4,
+          "shift_ok": [
+            true,
+            true,
+            true
+          ],
+          "simple": 32,
+          "t_hat": 17,
+          "zeros": 65
+        },
+        "peak_rss_kib": 134024,
+        "plane_witness": true,
+        "provider": null,
+        "provider_state": null,
+        "rc": 0,
+        "simple": 32,
+        "t_hat": 17,
+        "wall_seconds_counted": 0.8615572999697179,
+        "zeros": 65
+      }
+    },
+    {
+      "checks": {
+        "B_extract_equal": true,
+        "B_orthogonal": true,
+        "D_equal": true,
+        "K_equal": true,
+        "K_indep_equal": true,
+        "K_rank": 323,
+        "K_rows": 328,
+        "all_21_keys_equal": true,
+        "both_ran": true,
+        "dD_equal": true,
+        "eq_ok": true,
+        "key_equality": {
+          "B_zero_ok": true,
+          "K_bad_pairs": true,
+          "To_symmetric": true,
+          "derivative_bad_pairs": true,
+          "derivative_pairs_checked": true,
+          "eq_ok": true,
+          "etale_geometric_points": true,
+          "etale_psi3_squarefree": true,
+          "etale_rational_points": true,
+          "etale_x_roots_Fp2": true,
+          "frame_y": true,
+          "multi": true,
+          "norm_ok": true,
+          "ok": true,
+          "rank_To": true,
+          "ratio_cols": true,
+          "ratio_groups": true,
+          "shift_ok": true,
+          "simple": true,
+          "t_hat": true,
+          "zeros": true
+        },
+        "no_q_index": true,
+        "ok": true,
+        "plane_witness": true,
+        "provider_calls": 1,
+        "provider_full_box": true,
+        "provider_metadata": {
+          "full_box": true,
+          "points_covered": 169,
+          "provider": "formal_fseries_full_box.full_box_table",
+          "r2_traversed": true,
+          "sub_r2_work": false,
+          "support_keys": 91
+        },
+        "provider_points": 169,
+        "provider_points_full_box": true,
+        "t_hat_expected": true
+      },
+      "fixture": {
+        "A": 0,
+        "B": 2,
+        "P": [
+          4,
+          3
+        ],
+        "Q": [
+          18,
+          1
+        ],
+        "name": "blind_p19_r13_t11",
+        "p": 19,
+        "r": 13,
+        "t": 11
+      },
+      "integrated": {
+        "B_extract": {
+          "basis": [
+            [
+              -2,
+              -2,
+              2,
+              1
+            ],
+            [
+              1,
+              -2,
+              -2,
+              2
+            ],
+            [
+              -2,
+              2,
+              -1,
+              2
+            ],
+            [
+              -2,
+              -1,
+              -2,
+              -2
+            ]
+          ],
+          "ec_add_calls_total": 57,
+          "lll_steps": 17,
+          "plane_witness": [
+            8,
+            6
+          ],
+          "q": [
+            -2,
+            -2,
+            2,
+            1
+          ],
+          "q_in_plane": true
+        },
+        "B_orthogonal": true,
+        "D_sha256": "4ab82bff45e134b2c794922f6c4f3db4c220b240df63995405613d1c6b511045",
+        "K_bad_pairs": 0,
+        "K_indep_equal": true,
+        "K_rank": 323,
+        "K_rows": 328,
+        "K_sha256": "7fc2d26972a0894984ffcc970779d9bb903fbafca59ebbc7a040f3009a04e5f3",
+        "command": [
+          "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+          "/home/majorplayer/Projects/owf-curve-research-worktrees/sable-proof/tooling/s4_fseries_route_integration.py",
+          "--worker",
+          "--root",
+          "/tmp/owf-s4-integration-cand-8mvt8b2k",
+          "--mode",
+          "integrated",
+          "--provider",
+          "full-box",
+          "--p",
+          "19",
+          "--A",
+          "0",
+          "--B",
+          "2",
+          "--P",
+          "4",
+          "3",
+          "--Q",
+          "18",
+          "1",
+          "--r",
+          "13",
+          "--negative",
+          "none"
+        ],
+        "dD_sha256": "3d1cf88d383b42792bd3918a82e5bdcff9791d24f8da7bd26335c23f90bb2d77",
+        "deep_K_sha256": "7fc2d26972a0894984ffcc970779d9bb903fbafca59ebbc7a040f3009a04e5f3",
+        "derivative_bad_pairs": 0,
+        "eq_ok": true,
+        "f2_counts": {
+          "add": 2128,
+          "inv": 166,
+          "mul": 19444,
+          "scale": 587,
+          "sub": 5377
+        },
+        "f2_total": 27702,
+        "mode": "integrated",
+        "multi": 33,
+        "negative": "none",
+        "no_q_index": true,
+        "ok": true,
+        "output_sha256": "e75a5c4221ad2aac419655a5a7ef7b29cfa8f3045a790e94e0e42ef1ea0f3591",
+        "outputs": {
+          "B_zero_ok": true,
+          "K_bad_pairs": 0,
+          "To_symmetric": true,
+          "derivative_bad_pairs": 0,
+          "derivative_pairs_checked": 49,
+          "eq_ok": true,
+          "etale_geometric_points": 9,
+          "etale_psi3_squarefree": true,
+          "etale_rational_points": 1,
+          "etale_x_roots_Fp2": 4,
+          "frame_y": 15,
+          "multi": 33,
+          "norm_ok": true,
+          "ok": true,
+          "rank_To": 16,
+          "ratio_cols": 4,
+          "ratio_groups": 4,
+          "shift_ok": [
+            true,
+            true,
+            true
+          ],
+          "simple": 32,
+          "t_hat": 11,
+          "zeros": 65
+        },
+        "peak_rss_kib": 95084,
+        "plane_witness": true,
+        "provider": "full-box",
+        "provider_state": {
+          "calls": 1,
+          "last_metadata": {
+            "full_box": true,
+            "points_covered": 169,
+            "provider": "formal_fseries_full_box.full_box_table",
+            "r2_traversed": true,
+            "sub_r2_work": false,
+            "support_keys": 91
+          },
+          "provider_kind": "full-box",
+          "provider_points": 169,
+          "provider_wall_seconds": 0.009520899970084429,
+          "setup": {
+            "C": [
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                4,
+                3
+              ],
+              [
+                7,
+                12,
+                12
+              ],
+              [
+                7,
+                4,
+                2
+              ],
+              [
+                1,
+                9,
+                16
+              ],
+              [
+                12,
+                11,
+                7
+              ],
+              [
+                11,
+                12,
+                8
+              ],
+              [
+                7,
+                18,
+                7
+              ],
+              [
+                12,
+                11,
+                12
+              ],
+              [
+                7,
+                6,
+                2
+              ],
+              [
+                1,
+                6,
+                16
+              ],
+              [
+                7,
+                12,
+                7
+              ],
+              [
+                7,
+                9,
+                17
+              ]
+            ],
+            "dC": [
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                1,
+                17,
+                12
+              ],
+              [
+                17,
+                16,
+                0
+              ],
+              [
+                11,
+                5,
+                18
+              ],
+              [
+                8,
+                2,
+                18
+              ],
+              [
+                3,
+                3,
+                0
+              ],
+              [
+                16,
+                17,
+                0
+              ],
+              [
+                14,
+                3,
+                0
+              ],
+              [
+                16,
+                16,
+                0
+              ],
+              [
+                1,
+                5,
+                12
+              ],
+              [
+                12,
+                2,
+                8
+              ],
+              [
+                2,
+                3,
+                0
+              ],
+              [
+                12,
+                14,
+                8
+              ]
+            ],
+            "hs": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              [
+                [
+                  7,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  8
+                ]
+              ],
+              [
+                [
+                  7,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  11
+                ]
+              ]
+            ],
+            "p": 19,
+            "r": 13,
+            "y": 15
+          }
+        },
+        "rc": 0,
+        "simple": 32,
+        "t_hat": 11,
+        "wall_seconds_counted": 0.0650074000004679,
+        "zeros": 65
+      },
+      "reference": {
+        "B_extract": {
+          "basis": [
+            [
+              -2,
+              -2,
+              2,
+              1
+            ],
+            [
+              1,
+              -2,
+              -2,
+              2
+            ],
+            [
+              -2,
+              2,
+              -1,
+              2
+            ],
+            [
+              -2,
+              -1,
+              -2,
+              -2
+            ]
+          ],
+          "ec_add_calls_total": 57,
+          "lll_steps": 17,
+          "plane_witness": [
+            8,
+            6
+          ],
+          "q": [
+            -2,
+            -2,
+            2,
+            1
+          ],
+          "q_in_plane": true
+        },
+        "B_orthogonal": true,
+        "D_sha256": "4ab82bff45e134b2c794922f6c4f3db4c220b240df63995405613d1c6b511045",
+        "K_bad_pairs": 0,
+        "K_indep_equal": true,
+        "K_rank": 323,
+        "K_rows": 328,
+        "K_sha256": "7fc2d26972a0894984ffcc970779d9bb903fbafca59ebbc7a040f3009a04e5f3",
+        "command": [
+          "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+          "/home/majorplayer/Projects/owf-curve-research-worktrees/sable-proof/tooling/s4_fseries_route_integration.py",
+          "--worker",
+          "--root",
+          "/tmp/owf-s4-integration-cand-8mvt8b2k",
+          "--mode",
+          "reference",
+          "--provider",
+          "full-box",
+          "--p",
+          "19",
+          "--A",
+          "0",
+          "--B",
+          "2",
+          "--P",
+          "4",
+          "3",
+          "--Q",
+          "18",
+          "1",
+          "--r",
+          "13",
+          "--negative",
+          "none"
+        ],
+        "dD_sha256": "3d1cf88d383b42792bd3918a82e5bdcff9791d24f8da7bd26335c23f90bb2d77",
+        "deep_K_sha256": "7fc2d26972a0894984ffcc970779d9bb903fbafca59ebbc7a040f3009a04e5f3",
+        "derivative_bad_pairs": 0,
+        "eq_ok": true,
+        "f2_counts": {
+          "add": 2128,
+          "inv": 166,
+          "mul": 19444,
+          "scale": 587,
+          "sub": 5377
+        },
+        "f2_total": 27702,
+        "mode": "reference",
+        "multi": 33,
+        "negative": "none",
+        "no_q_index": true,
+        "ok": true,
+        "output_sha256": "e75a5c4221ad2aac419655a5a7ef7b29cfa8f3045a790e94e0e42ef1ea0f3591",
+        "outputs": {
+          "B_zero_ok": true,
+          "K_bad_pairs": 0,
+          "To_symmetric": true,
+          "derivative_bad_pairs": 0,
+          "derivative_pairs_checked": 49,
+          "eq_ok": true,
+          "etale_geometric_points": 9,
+          "etale_psi3_squarefree": true,
+          "etale_rational_points": 1,
+          "etale_x_roots_Fp2": 4,
+          "frame_y": 15,
+          "multi": 33,
+          "norm_ok": true,
+          "ok": true,
+          "rank_To": 16,
+          "ratio_cols": 4,
+          "ratio_groups": 4,
+          "shift_ok": [
+            true,
+            true,
+            true
+          ],
+          "simple": 32,
+          "t_hat": 11,
+          "zeros": 65
+        },
+        "peak_rss_kib": 95036,
+        "plane_witness": true,
+        "provider": null,
+        "provider_state": null,
+        "rc": 0,
+        "simple": 32,
+        "t_hat": 11,
+        "wall_seconds_counted": 0.05868930002907291,
+        "zeros": 65
+      }
+    }
+  ],
+  "schema": "owf-s4-route-integration-v1",
+  "source_sha256": {
+    "candidate/prototypes/formal_fseries_full_box.py": "25fa0aae863b201735f913344a791ba239d0cd68b0d9049b5c8e257926f14187",
+    "candidate/scripts/s3_b_full_route.py": "61c7ce2f7aafa330f025b32588dbf0a8f77a5b6c303d579fa38175ee22914ee9",
+    "tooling/s4_fseries_route_integration.py": "af81f0aab26a044a09cd4e1529e5befcf86f9b3a78332a0728085f110deb8fb4"
+  },
+  "tool_versions": {
+    "numpy": "2.5.5",
+    "platform": "Linux-7.3.6-arch1-2-x86_64-with-glibc2.44",
+    "python": "3.14.10",
+    "python_flint": "0.9.0",
+    "sympy": "1.14.0"
+  }
+}
