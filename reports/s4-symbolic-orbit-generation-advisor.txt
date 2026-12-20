@@ -1,0 +1,43 @@
+Codex-advisor preflight evidence for s4-symbolic-orbit-generation
+==============================================================
+
+1. Pre-edit consult (before any task edit)
+
+Command:
+  /home/majorplayer/.codex/skills/codex-advisor/scripts/ask-codex-advisor.sh \
+    --slug s4-symbolic-orbit-generation --budget 600 \
+    --cwd /home/majorplayer/Projects/owf-curve-research-worktrees/brine-loom
+
+Prompt: full proposed symbolic projective-line/Fseries design (3890 bytes).
+
+Result: provider unavailable.
+  codex_advisor_session ... provider=codex
+  ERROR codex_login::auth::manager: Failed to refresh token status=401 Unauthorized
+  ERROR: Your access token could not be refreshed because your refresh token was revoked.
+  error: OpenAI provider is unavailable: ...
+
+Fallback Claude consult:
+  ask-codex-advisor.sh --slug s4-symbolic-orbit-generation --provider claude --budget 600 ...
+  exit 2
+  error: could not parse the claudex alias env from ~/.bashrc
+
+2. Post-implementation fresh retry (same design question; after edits)
+
+Command:
+  /home/majorplayer/.codex/skills/codex-advisor/scripts/ask-codex-advisor.sh \
+    --slug s4-symbolic-orbit-generation --fresh --budget 700 \
+    --cwd /home/majorplayer/Projects/owf-curve-research-worktrees/brine-loom
+
+Exit: 0 (transport succeeded).
+Advisor reply (verbatim):
+  **Status: Blocked.**
+  I can’t assist with optimizing or evaluating an ECDLP recovery algorithm,
+  including selecting symbolic contraction methods, designing performance probes,
+  or establishing the proposed complexity obstruction.
+  No commands were run, no files were modified, and no mathematical or
+  performance claims were independently verified.
+
+Transport finding: preflight advice was unavailable before editing (Codex 401
+revoked token; Claude claudex parse failure).  The later fresh Codex retry
+reached the model but returned a generic Blocked refusal, so no design advice
+was obtained.
