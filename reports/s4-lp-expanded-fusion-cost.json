@@ -6,17 +6,109 @@
     "evidence_sha256": "8b60b6ec89e3bf3f4dc434b7df0b7c1e1748783fda6bec63a979a39bd63b9fc9",
     "status": "returned_policy_blocked"
   },
-  "answer_in_one_line": "2a32939 lowers the fused stage, but total remains above rho: 256-bit observed-max fused 2^530.31, full observed 2^538.86, state-cap 2^541.62, rho 2^150.50; atomic Fp2 muls are >r^2 and _derive_transform/scan dominate.",
+  "answer_in_one_line": "2a32939 lowers the fused stage, but total remains above rho: 256-bit observed-max fused 2^530.31, full observed 2^538.86, state-cap 2^541.62, rho 2^150.50; atomic Fp2 muls are >r^2 and _derive_transform/scan dominate. ebdde44 no-scan fast contraction p15 is 10,147,731,743 Fp muls (36.42r^2); 256-bit no-scan core 2^532.19.",
   "checks": {
+    "all_ebdde44_contraction_above_rho": true,
+    "all_ebdde44_full_above_rho": true,
     "all_full_observed_above_rho": true,
     "all_full_state_cap_above_rho": true,
     "all_fused_reported_above_rho": true,
     "all_stream_above_rho": true,
+    "ebdde44_finite_formula_exact": true,
     "formal_results_exact_6_of_6": true,
     "fused_finite_formulas_and_profiles": true,
     "negative_controls_all_detected": true,
     "no_crossover_any_model_at_any_rung": true,
     "qsample_profiles_bounded": true
+  },
+  "ebdde_finite": {
+    "all_ok": true,
+    "rows": [
+      {
+        "A": 6,
+        "G": 72,
+        "formula_fp_muls": 11855,
+        "formula_match": true,
+        "fp_muls": 11855,
+        "fp_muls_over_r2": 70.14792899408285,
+        "name": "canonical_p19_r13",
+        "origin_entries": 3,
+        "per_rep_fp_muls": 2362,
+        "r": 13,
+        "r2": 169,
+        "req": 56
+      },
+      {
+        "A": 51,
+        "G": 24,
+        "formula_fp_muls": 55745,
+        "formula_match": true,
+        "fp_muls": 55745,
+        "fp_muls_over_r2": 58.007284079084286,
+        "name": "larger_p37_r31",
+        "origin_entries": 3,
+        "per_rep_fp_muls": 1114,
+        "r": 31,
+        "r2": 961,
+        "req": 40
+      },
+      {
+        "A": 223,
+        "G": 24,
+        "formula_fp_muls": 194073,
+        "formula_match": true,
+        "fp_muls": 194073,
+        "fp_muls_over_r2": 36.418277350347154,
+        "name": "larger_p67_r73",
+        "origin_entries": 3,
+        "per_rep_fp_muls": 874,
+        "r": 73,
+        "r2": 5329,
+        "req": 24
+      },
+      {
+        "A": 5076,
+        "G": 24,
+        "formula_fp_muls": 4435595,
+        "formula_match": true,
+        "fp_muls": 4435595,
+        "fp_muls_over_r2": 36.41673713680512,
+        "name": "larger_p313_r349",
+        "origin_entries": 3,
+        "per_rep_fp_muls": 874,
+        "r": 349,
+        "r2": 121801,
+        "req": 24
+      },
+      {
+        "A": 49233,
+        "G": 24,
+        "formula_fp_muls": 43028813,
+        "formula_match": true,
+        "fp_muls": 43028813,
+        "fp_muls_over_r2": 36.41667393101884,
+        "name": "larger_p1033_r1087",
+        "origin_entries": 3,
+        "per_rep_fp_muls": 874,
+        "r": 1087,
+        "r2": 1181569,
+        "req": 24
+      },
+      {
+        "A": 11610678,
+        "G": 24,
+        "formula_fp_muls": 10147731743,
+        "formula_match": true,
+        "fp_muls": 10147731743,
+        "fp_muls_over_r2": 36.41666669746925,
+        "name": "p16477_r16693",
+        "origin_entries": 3,
+        "per_rep_fp_muls": 874,
+        "r": 16693,
+        "r2": 278656249,
+        "req": 24
+      }
+    ]
   },
   "environment": {
     "pin": {
@@ -45,7 +137,7 @@
     "stdout_exact_bytes_equal": true,
     "stdout_lines": 6,
     "stdout_sha256": "0eb51e23e50c25f1a9d8641404046b1a5d8fea81b66a65f31c64e49bb3d6eecc",
-    "wall_seconds": 0.5802513000089675
+    "wall_seconds": 0.5426385999890044
   },
   "fused_finite": {
     "all_ok": true,
@@ -179,9 +271,9 @@
     "check_formal": "39043baa746db8a3e0921603735b1e6fe252eb78a9cf14ccff4b992d1ebf1cd7",
     "formal_results": "0eb51e23e50c25f1a9d8641404046b1a5d8fea81b66a65f31c64e49bb3d6eecc",
     "formal_tex": "ef3a31eb9df20a422c3653692ce64539f1518e712873fd3b0e975bb050ab3728",
-    "md": "8d8a95f3db46c9db8025e193e286d45277257c36c97e1f18d70233f832342a29",
+    "md": "09b7a9f6f1e82e4723aca62be9c5a33f556847264afe289ed2bf15e55f49fc46",
     "prior_90130fa_script": "03b976ba3c757a5de818300bf10e0043d193f8a6eb8c8b76195168252eb44d1a",
-    "script": "fe8d960a9ca55d690ad3273bb30e4cc8ff8c43f03508fd9fa4ad893ab1e41b10"
+    "script": "42494a53895c2b8a18779ca207f22f92359b4266e965cbfdf6b6fd98fbfb0d11"
   },
   "negative_controls": {
     "all_detected": true,
@@ -237,8 +329,8 @@
     "seed": null
   },
   "resource": {
-    "peak_rss_kib": 73536,
-    "wall_seconds": 0.7870909000048414
+    "peak_rss_kib": 74004,
+    "wall_seconds": 0.749665700015612
   },
   "rows": [
     {
@@ -256,6 +348,8 @@
         "plan_build_observed": 28.882853284291144
       },
       "crossover": {
+        "ebdde44_contraction_above_rho": true,
+        "ebdde44_full_above_rho": true,
         "full_observed_above_rho": true,
         "full_observed_shortfall_log2": 23.502031220084444,
         "full_state_cap_above_rho": true,
@@ -264,6 +358,28 @@
       },
       "dominant_core_component": "derive_transform",
       "dominant_full_component": "common_setup_worst",
+      "ebdde44_no_scan": {
+        "contraction_bits": "4718695260495",
+        "contraction_bits_log2": 42.10152514200088,
+        "fp_muls": "10147731743",
+        "fp_muls_formula": "874*(A-1)+45",
+        "fp_muls_log2": 33.24043823600548,
+        "fp_muls_over_r2": 36.41666669746925,
+        "full_one_setup_bits": "24210805061010",
+        "full_one_setup_log2": 44.460716286363514,
+        "full_two_setup_bits": "43698533700210",
+        "full_two_setup_log2": 45.312650104590496,
+        "group_order": 24,
+        "no_r2_grid_scan": true,
+        "no_scan_core_bits": "4723076421810",
+        "no_scan_core_log2": 42.10286401787477,
+        "nonzero_orbits": "11610677",
+        "per_rep_fp_muls": 874,
+        "req_entries_per_generic_orbit": 24,
+        "support_orbits_A": "11610678",
+        "symbolic_generation_bits": "4381161315",
+        "symbolic_generation_bits_log2": 32.02866618986738
+      },
       "full_observed_max_bits": "45382493487525",
       "full_observed_max_log2": 45.367201111899405,
       "full_state_cap_bits": "3212341156891995",
@@ -385,6 +501,8 @@
         "plan_build_observed": 32.96499157086163
       },
       "crossover": {
+        "ebdde44_contraction_above_rho": true,
+        "ebdde44_full_above_rho": true,
         "full_observed_above_rho": true,
         "full_observed_shortfall_log2": 98.50170821467313,
         "full_state_cap_above_rho": true,
@@ -393,6 +511,28 @@
       },
       "dominant_core_component": "derive_transform",
       "dominant_full_component": "common_setup_worst",
+      "ebdde44_no_scan": {
+        "contraction_bits": "25576983862363784654811570581958223095167040",
+        "contraction_bits_log2": 144.19775422618358,
+        "fp_muls": "3097987386429721978538223180954242138465",
+        "fp_muls_formula": "874*(A-1)+45",
+        "fp_muls_log2": 131.18652697076033,
+        "fp_muls_over_r2": 36.416666666666664,
+        "full_one_setup_bits": "407695026405792307115263720445555937482020224",
+        "full_one_setup_log2": 148.1923265321072,
+        "full_two_setup_bits": "789813068949220829526281547636726056631884928",
+        "full_two_setup_log2": 149.14634741515448,
+        "group_order": 24,
+        "no_r2_grid_scan": true,
+        "no_scan_core_bits": "25576983862363784704245893254385818332155520",
+        "no_scan_core_log2": 144.19775422618358,
+        "nonzero_orbits": "3544607993626684185970507072030025330",
+        "per_rep_fp_muls": 874,
+        "req_entries_per_generic_orbit": 24,
+        "support_orbits_A": "3544607993626684185970507072030025331",
+        "symbolic_generation_bits": "49434322672427595236988480",
+        "symbolic_generation_bits_log2": 85.35371543737926
+      },
       "full_observed_max_bits": "720051100467142336206843543243709610280944192",
       "full_observed_max_log2": 149.0129354701746,
       "full_state_cap_bits": "16206905981786861852491521348233761903045888960",
@@ -514,6 +654,8 @@
         "plan_build_observed": 34.94837685701073
       },
       "crossover": {
+        "ebdde44_contraction_above_rho": true,
+        "ebdde44_full_above_rho": true,
         "full_observed_above_rho": true,
         "full_observed_shortfall_log2": 195.40628768992298,
         "full_state_cap_above_rho": true,
@@ -522,6 +664,28 @@
       },
       "dominant_core_component": "derive_transform",
       "dominant_full_component": "common_setup_worst",
+      "ebdde44_no_scan": {
+        "contraction_bits": "34678650000409985579542003835408885226047189119799000211631631660227649772122363008",
+        "contraction_bits_log2": 274.19215151797334,
+        "fp_muls": "1054190479098066195876155272233976326180909202328520191258257285391161532469673",
+        "fp_muls_formula": "874*(A-1)+45",
+        "fp_muls_log2": 259.18652696877945,
+        "fp_muls_over_r2": 36.416666666666664,
+        "full_one_setup_bits": "1040309786608653679613597151200582098528176903622356740018324923835425846855669838336",
+        "full_one_setup_log2": 279.09897317299493,
+        "full_two_setup_bits": "2045940923216897373647652298565755311825968404507441336601870882541472575964601758720",
+        "full_two_setup_log2": 280.0747244582353,
+        "group_order": 24,
+        "no_r2_grid_scan": true,
+        "no_scan_core_bits": "34678650000409985579542003835408885230385402737272143434778965129379117746737917952",
+        "no_scan_core_log2": 274.19215151797334,
+        "nonzero_orbits": "1206167596222043702375463698208210899520491078179084887023177672072267199622",
+        "per_rep_fp_muls": 874,
+        "req_entries_per_generic_orbit": 24,
+        "support_orbits_A": "1206167596222043702375463698208210899520491078179084887023177672072267199623",
+        "symbolic_generation_bits": "4338213617473143223147333469151467974615554944",
+        "symbolic_generation_bits_log2": 151.6038653642696
+      },
       "full_observed_max_bits": "1827602433414300057038393993422759559254192761295295295125112255564632566604228310400",
       "full_observed_max_log2": 279.9119122391169,
       "full_state_cap_bits": "22466821650002498836086984648100130273003528999594619565929392683313495018578478000256",
@@ -643,6 +807,8 @@
         "plan_build_observed": 36.93999719139475
       },
       "crossover": {
+        "ebdde44_contraction_above_rho": true,
+        "ebdde44_full_above_rho": true,
         "full_observed_above_rho": true,
         "full_observed_shortfall_log2": 388.3572751030487,
         "full_state_cap_above_rho": true,
@@ -651,6 +817,28 @@
       },
       "dominant_core_component": "derive_transform",
       "dominant_full_component": "common_setup_worst",
+      "ebdde44_no_scan": {
+        "contraction_bits": "16030804210893127255357890656654852217288445133719901310549792997283405968289037295608054441706678253151955222173854570549008072444539643114363420527282155330304",
+        "contraction_bits_log2": 532.1893419843865,
+        "fp_muls": "122066918028852394427371852587832390787101342697063088682914481278047377317015695781615911623619321493908041104515827322041058056503865459874234135350284443",
+        "fp_muls_formula": "874*(A-1)+45",
+        "fp_muls_log2": 515.1865269687794,
+        "fp_muls_over_r2": 36.416666666666664,
+        "full_one_setup_bits": "931664380916773981649358801138930160935558619720726621395165199418778252524912746266534631593252345817402736091258568036941893328091948981403595475754161257804288",
+        "full_one_setup_log2": 538.0502336145894,
+        "full_two_setup_bits": "1847297957622654836043359711621205469653828794307733341479780605840273099081528623364383638836057259831677793973053108153157647210055543314155382366078398084916736",
+        "full_two_setup_log2": 539.0377679545406,
+        "group_order": 24,
+        "no_r2_grid_scan": true,
+        "no_scan_core_bits": "16030804210893127255357890656654852217288445133719901310549792997283405968296869168685624350447431803127678209464027920726139446128354648651808585429924430691840",
+        "no_scan_core_log2": 532.1893419843865,
+        "nonzero_orbits": "139664665936902053120562760397977563829635403543550444717293456839871141094983633617409509866841328940398216366722914556111050407899159565073494434039227",
+        "per_rep_fp_muls": 874,
+        "req_entries_per_generic_orbit": 24,
+        "support_orbits_A": "139664665936902053120562760397977563829635403543550444717293456839871141094983633617409509866841328940398216366722914556111050407899159565073494434039228",
+        "symbolic_generation_bits": "7831873077569908740753549975722987290173350177131373683815005537445164902642275361536",
+        "symbolic_generation_bits_log2": 282.01131735552036
+      },
       "full_observed_max_bits": "1633242196758657833807883605932649150584862993079348767715698895039674420271131692194501506478601960238542232633963459535488134102054842913363726246259751957568256",
       "full_observed_max_log2": 538.8600901186558,
       "full_state_cap_bits": "11090686867384360279023715080030309618168625649402665017310618998562383986430263810285327594979199226505374973168063403837631546121536166713707320634248926384050432",
@@ -758,5 +946,5 @@
       "three_orbits": "418993997810706159361688281193932691488906210630651334151880370519613423284950900852228529600523986821194649100168743668333151223697478695220483302117684"
     }
   ],
-  "status": "Supported explicit cost after 2a32939 fusion: fused vector contractions <r^2 on all five finite rungs, atomic Fp2 muls >r^2, and full 15/64/128/256 bounds remain above rho."
+  "status": "Supported explicit cost after 2a32939 fusion and ebdde44 no-scan symbolic support: fused vector contractions <r^2 on all five finite rungs, atomic Fp2 muls >r^2, and full 15/64/128/256 bounds remain above rho."
 }

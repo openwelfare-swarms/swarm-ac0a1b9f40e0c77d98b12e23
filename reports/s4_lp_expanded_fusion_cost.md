@@ -1,8 +1,8 @@
 # Expanded-entry fused contraction cost and rho verdict
 
 - **Task:** `s4-lp-expanded-fusion-cost`
-- **Status:** Supported explicit cost after 2a32939 fusion: fused vector contractions <r^2 on all five finite rungs, atomic Fp2 muls >r^2, and full 15/64/128/256 bounds remain above rho.
-- **Answer:** 2a32939 lowers the fused stage, but total remains above rho: 256-bit observed-max fused 2^530.31, full observed 2^538.86, state-cap 2^541.62, rho 2^150.50; atomic Fp2 muls are >r^2 and _derive_transform/scan dominate.
+- **Status:** Supported explicit cost after 2a32939 fusion and ebdde44 no-scan symbolic support: fused vector contractions <r^2 on all five finite rungs, atomic Fp2 muls >r^2, and full 15/64/128/256 bounds remain above rho.
+- **Answer:** 2a32939 lowers the fused stage, but total remains above rho: 256-bit observed-max fused 2^530.31, full observed 2^538.86, state-cap 2^541.62, rho 2^150.50; atomic Fp2 muls are >r^2 and _derive_transform/scan dominate. ebdde44 no-scan fast contraction p15 is 10,147,731,743 Fp muls (36.42r^2); 256-bit no-scan core 2^532.19.
 
 ## 1. 2a32939 fusion result versus total work
 
@@ -80,6 +80,39 @@ is smaller than either at 256-bit, so the next structural reduction
 must remove the orbit scan/derive-transform loop, not only tensor
 multiplication.
 
+### ebdde44 no-scan symbolic support
+
+ebdde44 removes the `r^2` grid/seen scan and per-point
+`_derive_transform` calls by generating the order-24 support in
+`O(r)` projective-line orbits.  Its fast contraction, however,
+evaluates `req` tensor entries per representative:
+
+```
+per_rep_fp_muls = 10 + 21|G| + 15*req
+total_fp_muls   = per_rep_fp_muls*(A-1) + 15*origin
+```
+
+| curve | r^2 | G | req | ebdde44 Fp muls | /r^2 | formula |
+|---|---:|---:|---:|---:|---:|---|
+| canonical_p19_r13 | 169 | 72 | 56 | 11855 | 70.148 | True |
+| larger_p37_r31 | 961 | 24 | 40 | 55745 | 58.007 | True |
+| larger_p67_r73 | 5329 | 24 | 24 | 194073 | 36.418 | True |
+| larger_p313_r349 | 121801 | 24 | 24 | 4435595 | 36.417 | True |
+| larger_p1033_r1087 | 1181569 | 24 | 24 | 43028813 | 36.417 | True |
+| p16477_r16693 | 278656249 | 24 | 24 | 10147731743 | 36.417 | True |
+
+| case | ebdde44 Fp muls | /r^2 | contraction log2 | no-scan core log2 | full one-setup log2 | rho log2 |
+|---|---:|---:|---:|---:|---:|---:|
+| p16477_15bit | 10147731743 | 36.417 | 42.10 | 42.10 | 44.46 | 21.87 |
+| 64bit_prevprime | 3097987386429721978538223180954242138465 | 36.417 | 144.20 | 144.20 | 148.19 | 50.51 |
+| 128bit_prevprime | 1054190479098066195876155272233976326180909202328520191258257285391161532469673 | 36.417 | 274.19 | 274.19 | 279.10 | 84.51 |
+| 256bit_prevprime | 122066918028852394427371852587832390787101342697063088682914481278047377317015695781615911623619321493908041104515827322041058056503865459874234135350284443 | 36.417 | 532.19 | 532.19 | 538.05 | 150.50 |
+
+At p15 the ebdde44 formula is exactly `10,147,731,743` Fp muls
+(`36.42 r^2`) and the 256-bit no-scan contraction is still ~`36.42 r^2`
+Fp muls, hence above rho.  Removing the `r^2` scan is not enough;
+cross-orbit Fseries aggregation is required.
+
 ## 3. Checks and limits
 
 - 2a32939 finite counters: `int_muls_formula=5*fp2+scalar`, pair+final
@@ -87,6 +120,9 @@ multiplication.
 - Fused contractions `<r^2` on all five finite rungs; atomic Fp2 muls
   are `>r^2` on all five (p19 171>169 included).
 - p67/p313/p1033 profiles verified from the committed 2a32939 rows.
+- ebdde44 no-scan formula `(10+21|G|+15*req)*(A-1)+15*origin`
+  matches all six committed rows, including p15 `10,147,731,743`
+  Fp muls; no-scan still remains >r^2 and above rho on the ladder.
 - For 15/64/128/256, `A=(r^2+23)/24` and generic plan profiles are
   extrapolated from p67/p313/p1033 and explicitly assumed; the state
   cap model is the conservative fallback.
@@ -104,7 +140,7 @@ multiplication.
 - Command: `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python scripts/s4_lp_expanded_fusion_cost.py --write-json reports/s4-lp-expanded-fusion-cost.json --write-md reports/s4_lp_expanded_fusion_cost.md`
 - Seed: `None` (deterministic)
 - Python: `3.14.10`; SymPy: `1.14.0`
-- Wall: `0.787 s`; peak RSS: `73536 KiB`
+- Wall: `0.750 s`; peak RSS: `74004 KiB`
 - Formal-results exact: `True` (6/6 lines)
 - Advisor evidence: `reports/s4_lp_expanded_fusion_cost_advisor.txt` SHA-256 `8b60b6ec89e3bf3f4dc434b7df0b7c1e1748783fda6bec63a979a39bd63b9fc9` (returned_policy_blocked)
 

@@ -122,6 +122,24 @@ QSAMPLE_FUSED = [
     },
 ]
 
+# ebdde44 symbolic no-scan O(r) support generation + vectorized fast
+# contraction formula: (10 + 21|G| + 15*req)*(A-1) + 15*origin_entries.
+EBDDE_FINITE = [
+    {"name": "canonical_p19_r13", "r": 13, "r2": 169, "A": 6, "G": 72,
+     "req": 56, "origin_entries": 3, "fp_muls": 11855},
+    {"name": "larger_p37_r31", "r": 31, "r2": 961, "A": 51, "G": 24,
+     "req": 40, "origin_entries": 3, "fp_muls": 55745},
+    {"name": "larger_p67_r73", "r": 73, "r2": 5329, "A": 223, "G": 24,
+     "req": 24, "origin_entries": 3, "fp_muls": 194073},
+    {"name": "larger_p313_r349", "r": 349, "r2": 121801, "A": 5076,
+     "G": 24, "req": 24, "origin_entries": 3, "fp_muls": 4435595},
+    {"name": "larger_p1033_r1087", "r": 1087, "r2": 1181569, "A": 49233,
+     "G": 24, "req": 24, "origin_entries": 3, "fp_muls": 43028813},
+    {"name": "p16477_r16693", "r": 16693, "r2": 278656249,
+     "A": 11610678, "G": 24, "req": 24, "origin_entries": 3,
+     "fp_muls": 10147731743},
+]
+
 
 def validate_fused_finite() -> dict:
     rows = []
@@ -198,6 +216,24 @@ def validate_qsamples() -> dict:
             "maxima over successful trials embedded above"
         ),
     }
+
+
+def validate_ebdde_finite() -> dict:
+    rows = []
+    ok = True
+    for x in EBDDE_FINITE:
+        per_rep = 10 + 21 * x["G"] + 15 * x["req"]
+        formula = per_rep * (x["A"] - 1) + 15 * x["origin_entries"]
+        this_ok = formula == x["fp_muls"] and x["fp_muls"] > x["r2"]
+        ok = ok and this_ok
+        rows.append({
+            **x,
+            "per_rep_fp_muls": per_rep,
+            "formula_fp_muls": formula,
+            "formula_match": this_ok,
+            "fp_muls_over_r2": x["fp_muls"] / x["r2"],
+        })
+    return {"rows": rows, "all_ok": ok}
 
 
 def fused_stage_counts(fp2_muls: int, scalar_muls: int, orbits: int) -> dict:
@@ -343,6 +379,21 @@ def cost_for_case(label: str, p: int, r: int, stream_coef: int) -> dict:
     cap_eval = plan_evals["state_cap"]
     cap_full_bits = rem_cap["total_bits"] + cap_eval["fused_stage_bits"] + setup_bits
 
+    # ebdde44: symbolic O(r) line-orbit generation removes the r^2 grid scan
+    # and per-point derive_transform, but the fast per-orbit vector contraction
+    # still uses (10+21|G|+15*req)*(A-1)+15*origin Fp muls.
+    eb_per_rep = 10 + 21 * 24 + 15 * 24
+    eb_fp_muls = eb_per_rep * (A - 1) + 15 * 3
+    eb_contraction_bits = eb_fp_muls * fm
+    # Conservative O(r) symbolic-generation charge: array work + r inversions
+    # for _line_orbit_rep_specs; negligible versus r^2 contraction.
+    symbolic_bits = bits_from_counts(
+        512 * r, 256 * r, r, fm, fa, finv
+    )
+    eb_core_bits = eb_contraction_bits + symbolic_bits
+    eb_full_one_setup_bits = eb_core_bits + setup_bits
+    eb_full_two_setup_bits = eb_core_bits + 2 * setup_bits
+
     # Dominant components in the observed full bound.
     derive_bits = bits_from_counts(
         derive_m, derive_a, derive_inv, fm, fa, finv
@@ -395,6 +446,28 @@ def cost_for_case(label: str, p: int, r: int, stream_coef: int) -> dict:
         "full_observed_max_log2": log2_exactish(full_obs_bits),
         "full_state_cap_bits": str(cap_full_bits),
         "full_state_cap_log2": log2_exactish(cap_full_bits),
+        "ebdde44_no_scan": {
+            "support_orbits_A": str(A),
+            "nonzero_orbits": str(A - 1),
+            "group_order": 24,
+            "req_entries_per_generic_orbit": 24,
+            "per_rep_fp_muls": eb_per_rep,
+            "fp_muls_formula": "874*(A-1)+45",
+            "fp_muls": str(eb_fp_muls),
+            "fp_muls_log2": log2_exactish(eb_fp_muls),
+            "fp_muls_over_r2": eb_fp_muls / r2,
+            "no_r2_grid_scan": True,
+            "contraction_bits": str(eb_contraction_bits),
+            "contraction_bits_log2": log2_exactish(eb_contraction_bits),
+            "symbolic_generation_bits": str(symbolic_bits),
+            "symbolic_generation_bits_log2": log2_exactish(symbolic_bits),
+            "no_scan_core_bits": str(eb_core_bits),
+            "no_scan_core_log2": log2_exactish(eb_core_bits),
+            "full_one_setup_bits": str(eb_full_one_setup_bits),
+            "full_one_setup_log2": log2_exactish(eb_full_one_setup_bits),
+            "full_two_setup_bits": str(eb_full_two_setup_bits),
+            "full_two_setup_log2": log2_exactish(eb_full_two_setup_bits),
+        },
         "old_90130fa_full_bits_log2": log2_exactish(old_full_bits),
         "old_90130fa_lower_bits_log2": log2_exactish(old_lower_bits),
         "actual_stream_bits_log2": log2_exactish(stream_bits),
@@ -410,6 +483,12 @@ def cost_for_case(label: str, p: int, r: int, stream_coef: int) -> dict:
             ),
             "full_observed_above_rho": log2_exactish(full_obs_bits) > rho_bits_log2,
             "full_state_cap_above_rho": log2_exactish(cap_full_bits) > rho_bits_log2,
+            "ebdde44_contraction_above_rho": (
+                log2_exactish(eb_contraction_bits) > rho_bits_log2
+            ),
+            "ebdde44_full_above_rho": (
+                log2_exactish(eb_full_one_setup_bits) > rho_bits_log2
+            ),
             "stream_above_rho": log2_exactish(stream_bits) > rho_bits_log2,
             "full_observed_shortfall_log2": log2_exactish(full_obs_bits) - rho_bits_log2,
         },
@@ -569,6 +648,47 @@ def render_markdown(payload: dict) -> str:
         "must remove the orbit scan/derive-transform loop, not only tensor",
         "multiplication.",
         "",
+        "### ebdde44 no-scan symbolic support",
+        "",
+        "ebdde44 removes the `r^2` grid/seen scan and per-point",
+        "`_derive_transform` calls by generating the order-24 support in",
+        "`O(r)` projective-line orbits.  Its fast contraction, however,",
+        "evaluates `req` tensor entries per representative:",
+        "",
+        "```",
+        "per_rep_fp_muls = 10 + 21|G| + 15*req",
+        "total_fp_muls   = per_rep_fp_muls*(A-1) + 15*origin",
+        "```",
+        "",
+        "| curve | r^2 | G | req | ebdde44 Fp muls | /r^2 | formula |",
+        "|---|---:|---:|---:|---:|---:|---|",
+    ]
+    for x in payload["ebdde_finite"]["rows"]:
+        lines.append(
+            f"| {x['name']} | {x['r2']} | {x['G']} | {x['req']} | "
+            f"{x['fp_muls']} | {x['fp_muls_over_r2']:.3f} | "
+            f"{x['formula_match']} |"
+        )
+    lines += [
+        "",
+        "| case | ebdde44 Fp muls | /r^2 | contraction log2 | no-scan core log2 | full one-setup log2 | rho log2 |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    for x in rows:
+        eb = x["ebdde44_no_scan"]
+        lines.append(
+            f"| {x['label']} | {eb['fp_muls']} | {eb['fp_muls_over_r2']:.3f} | "
+            f"{eb['contraction_bits_log2']:.2f} | {eb['no_scan_core_log2']:.2f} | "
+            f"{eb['full_one_setup_log2']:.2f} | "
+            f"{x['rho_reference']['bits_log2']:.2f} |"
+        )
+    lines += [
+        "",
+        "At p15 the ebdde44 formula is exactly `10,147,731,743` Fp muls",
+        "(`36.42 r^2`) and the 256-bit no-scan contraction is still ~`36.42 r^2`",
+        "Fp muls, hence above rho.  Removing the `r^2` scan is not enough;",
+        "cross-orbit Fseries aggregation is required.",
+        "",
         "## 3. Checks and limits",
         "",
         "- 2a32939 finite counters: `int_muls_formula=5*fp2+scalar`, pair+final",
@@ -576,6 +696,9 @@ def render_markdown(payload: dict) -> str:
         "- Fused contractions `<r^2` on all five finite rungs; atomic Fp2 muls",
         "  are `>r^2` on all five (p19 171>169 included).",
         "- p67/p313/p1033 profiles verified from the committed 2a32939 rows.",
+        "- ebdde44 no-scan formula `(10+21|G|+15*req)*(A-1)+15*origin`",
+        "  matches all six committed rows, including p15 `10,147,731,743`",
+        "  Fp muls; no-scan still remains >r^2 and above rho on the ladder.",
         "- For 15/64/128/256, `A=(r^2+23)/24` and generic plan profiles are",
         "  extrapolated from p67/p313/p1033 and explicitly assumed; the state",
         "  cap model is the conservative fallback.",
@@ -620,6 +743,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     fused_finite = validate_fused_finite()
     qsamples = validate_qsamples()
+    ebdde_finite = validate_ebdde_finite()
 
     rows = [cost_for_case(lab, p, r, coef) for lab, p, r, coef in prior.LADDER]
     negatives = validate_negative_controls(fused_finite, rows)
@@ -630,6 +754,7 @@ def main(argv: list[str] | None = None) -> int:
             fused_finite["all_ok"] and fused_finite["generic_profiles_ok"]
         ),
         "qsample_profiles_bounded": qsamples["all_ok"],
+        "ebdde44_finite_formula_exact": ebdde_finite["all_ok"],
         "negative_controls_all_detected": negatives["all_detected"],
         "all_fused_reported_above_rho": all(
             x["crossover"]["fused_reported_above_rho"] for x in rows
@@ -643,10 +768,18 @@ def main(argv: list[str] | None = None) -> int:
         "all_stream_above_rho": all(
             x["crossover"]["stream_above_rho"] for x in rows
         ),
+        "all_ebdde44_contraction_above_rho": all(
+            x["crossover"]["ebdde44_contraction_above_rho"] for x in rows
+        ),
+        "all_ebdde44_full_above_rho": all(
+            x["crossover"]["ebdde44_full_above_rho"] for x in rows
+        ),
         "no_crossover_any_model_at_any_rung": all(
             x["crossover"]["fused_reported_above_rho"]
             and x["crossover"]["full_observed_above_rho"]
             and x["crossover"]["full_state_cap_above_rho"]
+            and x["crossover"]["ebdde44_contraction_above_rho"]
+            and x["crossover"]["ebdde44_full_above_rho"]
             and x["crossover"]["stream_above_rho"]
             for x in rows
         ),
@@ -677,27 +810,32 @@ def main(argv: list[str] | None = None) -> int:
     }
 
     x256 = rows[-1]
+    p15_eb = next(x for x in ebdde_finite["rows"] if x["r"] == 16693)
     answer = (
         "2a32939 lowers the fused stage, but total remains above rho: "
         f"256-bit observed-max fused 2^{x256['plans']['observed_max']['fused_stage_bits_log2']:.2f}, "
         f"full observed 2^{x256['full_observed_max_log2']:.2f}, "
         f"state-cap 2^{x256['full_state_cap_log2']:.2f}, "
         f"rho 2^{x256['rho_reference']['bits_log2']:.2f}; atomic Fp2 muls are >r^2 "
-        "and _derive_transform/scan dominate."
+        "and _derive_transform/scan dominate. ebdde44 no-scan fast contraction "
+        f"p15 is {p15_eb['fp_muls']:,} Fp muls ({p15_eb['fp_muls_over_r2']:.2f}r^2); "
+        f"256-bit no-scan core 2^{x256['ebdde44_no_scan']['no_scan_core_log2']:.2f}."
     )
 
     payload = {
         "gate": "s4-lp-expanded-fusion-cost",
         "status": (
-            "Supported explicit cost after 2a32939 fusion: fused vector "
-            "contractions <r^2 on all five finite rungs, atomic Fp2 muls >r^2, "
-            "and full 15/64/128/256 bounds remain above rho."
+            "Supported explicit cost after 2a32939 fusion and ebdde44 no-scan "
+            "symbolic support: fused vector contractions <r^2 on all five "
+            "finite rungs, atomic Fp2 muls >r^2, and full 15/64/128/256 "
+            "bounds remain above rho."
         ),
         "answer_in_one_line": answer,
         "checks": checks,
         "formal_results": formal,
         "fused_finite": fused_finite,
         "qsample_fused": qsamples,
+        "ebdde_finite": ebdde_finite,
         "negative_controls": negatives,
         "advisor_gate": advisor_gate,
         "rows": rows,
