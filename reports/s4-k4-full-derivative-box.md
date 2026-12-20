@@ -111,6 +111,9 @@ All four full-box rows satisfy:
     /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python prototypes/s4_k4_full_derivative_box.py
   ```
 - Exit `0`; wall `69.382 s`; peak RSS `654,792 KiB` on this run.
+- Fresh-archive replay of commit `bd9231a`: exit `0`; wall `72.277 s`; peak
+  RSS `652,776 KiB`; all assertions passed. The replay JSON SHA-256 is
+  `09fca75d...` (timing fields differ from the committed `5a6f1294...` run).
 - Tool versions: Python `3.14.10`, NumPy `2.5.5`, python-flint `0.9.0`.
 - Input SHA-256s in JSON:
   - `artifacts/prime-field-formal-source/formal.tex` `ef3a31eb...`
