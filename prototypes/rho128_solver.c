@@ -9,6 +9,7 @@
 #include <stdlib.h>
 #include <stdint.h>
 #include <string.h>
+#include <time.h>
 
 typedef unsigned __int128 u128;
 typedef uint64_t u64;
@@ -234,6 +235,10 @@ static Jac jmul(const Mod *m, Aff G, u128 k) {
     return R;
 }
 
+static void print_u128(u128 x){char b[40];int n=0;if(!x){putchar('0');return;}while(x){b[n++]='0'+(int)(x%10);x/=10;}while(n)putchar(b[--n]);}
+
+static double now_s(void){struct timespec t;clock_gettime(CLOCK_MONOTONIC,&t);return t.tv_sec+t.tv_nsec*1e-9;}
+
 static u128 parse_u128(const char *s) {
     u128 x = 0;
     while (*s) {
@@ -284,6 +289,10 @@ static inline void step(const Mod *P, const Mod *R, Aff *X, u128 *a, u128 *b) {
 }
 
 int main(int argc, char **argv) {
+    if (argc >= 2 && strcmp(argv[1], "--selftest") == 0) {
+        u128 x = argc >= 3 ? parse_u128(argv[2]) : ((u128)1 << 65) + (u128)12345678901234567ULL;
+        print_u128(x); putchar('\n'); return 0;
+    }
     if (argc < 8) return 2;
     u128 p = parse_u128(argv[1]);
     u128 r = parse_u128(argv[2]);
@@ -294,6 +303,9 @@ int main(int argc, char **argv) {
     unsigned long long N = strtoull(argv[7], 0, 10);
     rng = argc > 8 ? strtoull(argv[8], 0, 10) : 0x123456789abcdefULL;
     if (rng == 0) rng = 0x123456789abcdefULL;
+    unsigned long long tlim = argc > 9 ? strtoull(argv[9], 0, 10) : 0;
+    double deadline = tlim ? now_s() + tlim / 1000.0 : 0;
+    int timedout = 0;
 
     Mod mp, mr;
     mod_init(&mp, p);
@@ -320,7 +332,7 @@ int main(int argc, char **argv) {
     u128 s_found = 0;
     int found = 0;
     unsigned long long steps = 0, attempts = 0, verify = 0;
-    while (!found && steps < N) {
+    while (!found && steps < N && !timedout) {
         attempts++;
         u128 a0 = rnd128() % r;
         u128 b0 = rnd128() % r;
@@ -333,6 +345,7 @@ int main(int argc, char **argv) {
         for (; steps < N;) {
             step(&mp, &mr, &Y, &a, &b);
             steps++;
+            if (tlim && (steps & 0xfff) == 0 && now_s() >= deadline) { timedout = 1; break; }
             lam++;
             if (Y.x == X.x && Y.y == X.y) {
                 u128 dbd = subp(b, tb, r);
@@ -360,9 +373,6 @@ int main(int argc, char **argv) {
             }
         }
     }
-    printf("found=%d s=%llu steps=%llu restarts=%llu verify=%d orderok=%d\n",
-           found, (unsigned long long)s_found, steps,
-           (unsigned long long)(attempts ? attempts - 1 : 0),
-           (int)verify, orderok);
+    printf("found=%d s=", found); print_u128(s_found); printf(" steps=%llu restarts=%llu verify=%d orderok=%d timeout=%d\n", steps, (unsigned long long)(attempts ? attempts - 1 : 0), (int)verify, orderok, timedout);
     return found ? 0 : 1;
 }

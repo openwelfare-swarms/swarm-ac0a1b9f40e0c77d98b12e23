@@ -49,11 +49,11 @@ RUNGS = [
     {"bits": 64, "p": 9223372037854778803, "r": 9223372043186831161,
      "P": (2956600822393573338, 6122711628536858124), "budget_seconds": 900},
     {"bits": 72, "p": 2361183241435822607173, "r": 2361183241510625264539,
-     "P": (1546818682512361200823, 1935466826294283791320), "budget_seconds": 120},
+     "P": (1546818682512361200823, 1935466826294283791320), "budget_seconds": 600},
     {"bits": 80, "p": 604462909807315587356893, "r": 604462909807592329608967,
-     "P": (588565748149609680184670, 91093921588234772682579), "budget_seconds": 120},
+     "P": (588565748149609680184670, 91093921588234772682579), "budget_seconds": 600},
     {"bits": 96, "p": 39614081257132168797771989581, "r": 39614081257132382897612079151,
-     "P": (5809743479627913455666931664, 33526146359667110201076134866), "budget_seconds": 120},
+     "P": (5809743479627913455666931664, 33526146359667110201076134866), "budget_seconds": 600},
     {"bits": 128, "p": 170141183460469231731687303716884124779,
      "r": 170141183460469231734973934507085022423,
      "P": (114271021061219906634707438653657430450,
@@ -99,7 +99,8 @@ def run_worker(task):
     t = trial_secret(seed, r)
     Q = full._ec_mul_fp(p, A, t, P)
     uv, av, bv, aw, bw = olr._quat_basis(r)
-    coord = next(i for i in range(4) if bv[i] % r)
+    coord = next((i for i in range(4) if av[i] % r and bv[i] % r),
+                 next(i for i in range(4) if bv[i] % r))
     Tv = full._ec_add_fp(
         p, A,
         full._ec_mul_fp(p, A, av[coord], P),
@@ -111,11 +112,12 @@ def run_worker(task):
     cmd = [
         str(solver), str(p), str(r), str(P[0]), str(P[1]),
         str(Tv[0]), str(Tv[1]), str(MAX_STEPS), str(seed),
+        str(int(round(rung["budget_seconds"] * 1000))),
     ]
     t0 = time.perf_counter()
     timeout = rung["budget_seconds"]
     try:
-        proc = subprocess.run(cmd, text=True, capture_output=True, timeout=timeout)
+        proc = subprocess.run(cmd, text=True, capture_output=True, timeout=timeout + 5)
         wall = time.perf_counter() - t0
         timed_out = False
     except subprocess.TimeoutExpired:
@@ -132,16 +134,26 @@ def run_worker(task):
     }
     if timed_out:
         return base
+    parts = parse_stdout(proc.stdout)
+    if proc.returncode != 0 and parts.get("timeout") == 1:
+        st = parts.get("steps")
+        base.update({
+            "status": "timeout", "steps": st,
+            "restarts": parts.get("restarts"), "rho_verify": 0,
+            "orderok": parts.get("orderok"),
+            "throughput_steps_per_second": (st / wall) if st and wall else None,
+            "timedout_cleanly": True,
+        })
+        return base
     if proc.returncode != 0:
         base.update({"status": "fail", "returncode": proc.returncode,
                      "stdout_tail": proc.stdout[-500:], "stderr_tail": proc.stderr[-500:]})
         return base
-    parts = parse_stdout(proc.stdout)
     s = parts.get("s")
     if parts.get("found") != 1 or parts.get("verify") != 1 or s is None:
         base.update({"status": "fail", "stdout_tail": proc.stdout[-500:]})
         return base
-    t_hat = s * pow(bv[coord] % r, -1, r) % r
+    t_hat = ((s - av[coord]) % r) * pow(bv[coord] % r, -1, r) % r
     vmod = [(av[i] + bv[i] * t_hat) % r for i in range(4)]
     wmod = [(aw[i] + bw[i] * t_hat) % r for i in range(4)]
     basis, lll_steps = olr.plane_lattice_basis(vmod, wmod, r)
@@ -165,6 +177,7 @@ def run_worker(task):
         "positive_exact": exact, "steps": steps,
         "restarts": parts.get("restarts"),
         "rho_verify": parts.get("verify"),
+        "orderok": parts.get("orderok"),
         "throughput_steps_per_second": (steps / wall) if wall and steps else None,
         "lll_steps": lll_steps, "norm_candidates": len(cands),
         "B_q": list(qvec),
@@ -193,6 +206,25 @@ def main():
         raise SystemExit("no matching rungs")
 
     compile_solvers()
+    selftest_expected = str((1 << 65) + 12345678901234567)
+    selftest_proc = subprocess.run([str(SOLVER128), "--selftest"], text=True, capture_output=True)
+    if selftest_proc.returncode != 0 or selftest_proc.stdout.strip() != selftest_expected:
+        raise RuntimeError(f"128-bit scalar output selftest failed: {selftest_proc.stdout!r}")
+    k72 = (1 << 65) + 12345
+    r72 = RUNGS[1]["r"]
+    p72, P72 = RUNGS[1]["p"], RUNGS[1]["P"]
+    A72 = 0
+    Q72 = full._ec_mul_fp(p72, A72, k72, P72)
+    _, av72, bv72, _, _ = olr._quat_basis(r72)
+    c72 = next((i for i in range(4) if av72[i] % r72 and bv72[i] % r72), 0)
+    s72 = (av72[c72] + bv72[c72] * k72) % r72
+    assert full._ec_mul_fp(p72, A72, s72, P72) == full._ec_add_fp(
+        p72, A72, full._ec_mul_fp(p72, A72, av72[c72], P72),
+        full._ec_mul_fp(p72, A72, bv72[c72], Q72))
+    reconstructed_k = ((s72 - av72[c72]) % r72) * pow(bv72[c72] % r72, -1, r72) % r72
+    assert reconstructed_k == k72
+    s72_print = subprocess.run([str(SOLVER128), "--selftest", str(s72)], text=True, capture_output=True)
+    assert s72_print.returncode == 0 and s72_print.stdout.strip() == str(s72)
     sage = subprocess.run(["sage", str(SAGE_VALIDATOR)], text=True, capture_output=True)
     if sage.returncode != 0:
         raise RuntimeError(f"Sage validation failed: {sage.stderr[-1000:]}")
@@ -224,6 +256,10 @@ def main():
             "worker_wall_sum_seconds": total_worker_wall,
             "median_worker_wall_seconds": statistics.median(x["wall_seconds"] for x in rows),
             "peak_child_rss_kib": max(x["child_rss_kib"] for x in rows),
+            "sqrt_r": math.sqrt(r),
+            "aggregate_steps_per_worker_sqrt_r": (
+                (total_steps / args.workers) / math.sqrt(r) if total_steps else 0.0
+            ),
         }
         results.append({"bits": rung["bits"], "p": p, "r": r, "P": list(P),
                         "budget_seconds": rung["budget_seconds"],
@@ -278,7 +314,7 @@ def main():
             "gcc -O3 -march=native prototypes/rho128_solver.c -o reports/.build/rho128_solver",
             "sage scripts/validate_multicore_rho_curves.sage",
             "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 "
-            "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python scripts/s3_multicore_rho_scale.py --workers 8",
+            "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python scripts/s3_multicore_rho_scale.py --workers 8 --bits 64 72 80 96",
         ],
         "source_sha256": {
             "prototypes/rho64_solver.c": sha(SOLVER64_SRC),
@@ -286,6 +322,19 @@ def main():
             "scripts/s3_multicore_rho_scale.py": sha(__file__),
             "scripts/validate_multicore_rho_curves.sage": sha(SAGE_VALIDATOR),
             "reports/s3-rho-multiseed-benchmark.json": sha(ROOT / "reports" / "s3-rho-multiseed-benchmark.json"),
+        },
+        "scalar_selftest": {
+            "u128_value": selftest_expected,
+            "output": selftest_proc.stdout.strip(),
+            "passed": selftest_proc.returncode == 0 and selftest_proc.stdout.strip() == selftest_expected,
+            "known_72bit_s": str(s72),
+            "known_72bit_s_output": s72_print.stdout.strip(),
+            "known_72bit_s_passed": s72_print.returncode == 0 and s72_print.stdout.strip() == str(s72),
+        },
+        "known_72bit_scalar_equation": {
+            "k": k72, "coord": c72, "s": s72, "reconstructed_k": reconstructed_k,
+            "passed": reconstructed_k == k72,
+            "identity": "[s]P == [av]P + [bv]Q and k == (s-av)*bv^{-1} mod r",
         },
         "sage_validation": {
             "command": "sage scripts/validate_multicore_rho_curves.sage",
