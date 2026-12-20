@@ -1,0 +1,725 @@
+{
+  "archive_sha256": "ed38bf88b1669b91325bf2782166ccef0b12b68cb632e61c27df4266f2a5014e",
+  "commands": [
+    "git archive d6099c6 | tar -x -C /tmp/replay_rho_verify",
+    "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python scripts/s3_rho_multiseed_benchmark.py --seeds 20 --jobs 4",
+    "sage scripts/validate_rho_multiseed_curves.sage",
+    "python scripts/s3_rho_multiseed_verify.py --archive /tmp/replay_rho_verify --original reports/s3-rho-multiseed-benchmark.json --replay /tmp/replay_rho_verify/reports/s3-rho-multiseed-benchmark.json --output reports/s3-rho-multiseed-independent-verify.json"
+  ],
+  "deterministic_comparison": [
+    {
+      "bits": 32,
+      "field_diffs": [],
+      "overlapping_passes": 20,
+      "step_diffs_on_overlapping_passes": [],
+      "trials": 20
+    },
+    {
+      "bits": 40,
+      "field_diffs": [],
+      "overlapping_passes": 20,
+      "step_diffs_on_overlapping_passes": [],
+      "trials": 20
+    },
+    {
+      "bits": 48,
+      "field_diffs": [],
+      "overlapping_passes": 20,
+      "step_diffs_on_overlapping_passes": [],
+      "trials": 20
+    },
+    {
+      "bits": 52,
+      "field_diffs": [],
+      "overlapping_passes": 20,
+      "step_diffs_on_overlapping_passes": [],
+      "trials": 20
+    },
+    {
+      "bits": 56,
+      "field_diffs": [],
+      "overlapping_passes": 6,
+      "step_diffs_on_overlapping_passes": [],
+      "trials": 20
+    },
+    {
+      "bits": 60,
+      "field_diffs": [
+        {
+          "field": "plane_target_index",
+          "original": null,
+          "replay": 249072250017954418,
+          "trial": 11
+        },
+        {
+          "field": "t_hat",
+          "original": null,
+          "replay": 78316252358520593,
+          "trial": 11
+        },
+        {
+          "field": "B_q",
+          "original": null,
+          "replay": [
+            -502553640,
+            -310229167,
+            84395532,
+            469612446
+          ],
+          "trial": 11
+        },
+        {
+          "field": "lll_steps",
+          "original": null,
+          "replay": 128,
+          "trial": 11
+        },
+        {
+          "field": "norm_candidates",
+          "original": null,
+          "replay": 4,
+          "trial": 11
+        },
+        {
+          "field": "eq_ok",
+          "original": null,
+          "replay": true,
+          "trial": 11
+        },
+        {
+          "field": "orth_ok",
+          "original": null,
+          "replay": true,
+          "trial": 11
+        },
+        {
+          "field": "q_in_plane",
+          "original": null,
+          "replay": true,
+          "trial": 11
+        },
+        {
+          "field": "t_from_B_ok",
+          "original": null,
+          "replay": true,
+          "trial": 11
+        },
+        {
+          "field": "plane_target_index",
+          "original": null,
+          "replay": 388600629675892211,
+          "trial": 16
+        },
+        {
+          "field": "t_hat",
+          "original": null,
+          "replay": 375720245437074436,
+          "trial": 16
+        },
+        {
+          "field": "B_q",
+          "original": null,
+          "replay": [
+            -679933550,
+            -9459437,
+            -258404002,
+            217460366
+          ],
+          "trial": 16
+        },
+        {
+          "field": "lll_steps",
+          "original": null,
+          "replay": 127,
+          "trial": 16
+        },
+        {
+          "field": "norm_candidates",
+          "original": null,
+          "replay": 4,
+          "trial": 16
+        },
+        {
+          "field": "eq_ok",
+          "original": null,
+          "replay": true,
+          "trial": 16
+        },
+        {
+          "field": "orth_ok",
+          "original": null,
+          "replay": true,
+          "trial": 16
+        },
+        {
+          "field": "q_in_plane",
+          "original": null,
+          "replay": true,
+          "trial": 16
+        },
+        {
+          "field": "t_from_B_ok",
+          "original": null,
+          "replay": true,
+          "trial": 16
+        }
+      ],
+      "overlapping_passes": 12,
+      "step_diffs_on_overlapping_passes": [],
+      "trials": 20
+    },
+    {
+      "bits": 64,
+      "field_diffs": [],
+      "overlapping_passes": 3,
+      "step_diffs_on_overlapping_passes": [],
+      "trials": 20
+    }
+  ],
+  "discrepancies": [
+    {
+      "finding": "says 'All 81 successful trials' but committed receipt has 101 passes (20+20+20+20+6+12+3) across 140 trials; replay has 103 passes because two additional 60-bit trials finish within 300s on this host.",
+      "kind": "report_count",
+      "path": "reports/s3_rho_multiseed_benchmark.md line 20"
+    },
+    {
+      "finding": "'median steps/s' values are throughput_steps_per_second_p50 from the JSON, not median iteration counts; actual iterations_median is recorded in the receipt JSON and differs.",
+      "kind": "report_column_label",
+      "path": "reports/s3_rho_multiseed_benchmark.md result table header"
+    },
+    {
+      "finding": "Original receipt timed out at 300s; replay completed with exact deterministic outputs (steps 1,793,090,039 and 1,740,610,774). Same seed/t/Q; this is host/load timing, not deterministic disagreement.",
+      "kind": "timing_boundary_variance",
+      "path": "60-bit rung trials 11 and 16"
+    }
+  ],
+  "gate": "s3-rho-multiseed-independent-verify",
+  "input_original_json_sha256": "b6740db7815acf63068a9a69ed8a551bab77e28206177c2f34df1442c450a3b9",
+  "input_replay_json_sha256": "6d912b4b52b031e8e5bcd96836c1664b124f524671006b12de441949b5e1cdfb",
+  "limits": [
+    "Fresh replay uses the same public deterministic seed schedule and runs four single-thread children in parallel; wall times are host/load dependent.",
+    "Exact deterministic fields match on every overlapping pass; timeout/pass status can change at the fixed wall boundary.",
+    "Sage fixture validation is the explicit exact curve-order check; no Mathlib/Lean claim is involved.",
+    "Generic Pollard-rho reference oracle only; no 100x/asymptotic/256-bit claim; full 21-key geometric invariants not rerun at 64-bit."
+  ],
+  "negative_controls": [
+    {
+      "bits": 32,
+      "controls": {
+        "available": true,
+        "perturbed_B_fails_orth": true,
+        "positive_eq_ok": true,
+        "wrong_Q_plus_P_fails": true,
+        "wrong_t_fails": true
+      }
+    },
+    {
+      "bits": 40,
+      "controls": {
+        "available": true,
+        "perturbed_B_fails_orth": true,
+        "positive_eq_ok": true,
+        "wrong_Q_plus_P_fails": true,
+        "wrong_t_fails": true
+      }
+    },
+    {
+      "bits": 48,
+      "controls": {
+        "available": true,
+        "perturbed_B_fails_orth": true,
+        "positive_eq_ok": true,
+        "wrong_Q_plus_P_fails": true,
+        "wrong_t_fails": true
+      }
+    },
+    {
+      "bits": 52,
+      "controls": {
+        "available": true,
+        "perturbed_B_fails_orth": true,
+        "positive_eq_ok": true,
+        "wrong_Q_plus_P_fails": true,
+        "wrong_t_fails": true
+      }
+    },
+    {
+      "bits": 56,
+      "controls": {
+        "available": true,
+        "perturbed_B_fails_orth": true,
+        "positive_eq_ok": true,
+        "wrong_Q_plus_P_fails": true,
+        "wrong_t_fails": true
+      }
+    },
+    {
+      "bits": 60,
+      "controls": {
+        "available": true,
+        "perturbed_B_fails_orth": true,
+        "positive_eq_ok": true,
+        "wrong_Q_plus_P_fails": true,
+        "wrong_t_fails": true
+      }
+    },
+    {
+      "bits": 64,
+      "controls": {
+        "available": true,
+        "perturbed_B_fails_orth": true,
+        "positive_eq_ok": true,
+        "wrong_Q_plus_P_fails": true,
+        "wrong_t_fails": true
+      }
+    }
+  ],
+  "recomputed_summary_mismatches": [],
+  "replay_archive_json_sha256": "6d912b4b52b031e8e5bcd96836c1664b124f524671006b12de441949b5e1cdfb",
+  "replay_sage": {
+    "returncode": 0,
+    "stderr_tail": "",
+    "stdout_lines": [
+      "32 32 32 Validated 2148560233",
+      "40 40 40 Validated 550756518721",
+      "48 48 48 Validated 140738471653657",
+      "52 52 52 Validated 2251800723645883",
+      "56 56 56 Validated 36028798358001313",
+      "60 60 60 Validated 576460752394429429",
+      "64 64 64 Validated 9223372043186831161"
+    ],
+    "stdout_sha256": "8dd226a2b0dafd20f94096c2a464c637f848bacc2f346f869ad21af4ebdcc318"
+  },
+  "source_commit": "d6099c6dfbc73e876e01f51ef1fe6d643c265bfc",
+  "status": "Verified independent replay and audit; report-label discrepancies noted",
+  "summary": {
+    "original_fail_total": 0,
+    "original_pass_total": 101,
+    "original_rungs": [
+      {
+        "bits": 32,
+        "matches_reported": true,
+        "recomputed": {
+          "all_attempt_wall_seconds_p10": 0.029797030001645908,
+          "all_attempt_wall_seconds_p50": 0.04578064999077469,
+          "all_attempt_wall_seconds_p90": 0.07092167001683267,
+          "eq_ok_all_pass": true,
+          "fail": 0,
+          "iterations_median": 99257.0,
+          "iterations_over_sqrt_r_p10": 1.0960407602094369,
+          "iterations_over_sqrt_r_p50": 2.1413486208078467,
+          "iterations_over_sqrt_r_p90": 3.335739926495575,
+          "orth_ok_all_pass": true,
+          "pass": 20,
+          "q_in_plane_all_pass": true,
+          "restarts_max": 0,
+          "restarts_median": 0.0,
+          "restarts_total": 0,
+          "rho_verify_all_pass": true,
+          "success_probability_within_budget": 1.0,
+          "t_from_B_ok_all_pass": true,
+          "throughput_steps_per_second_p10": 876296.6752166355,
+          "throughput_steps_per_second_p50": 1848991.2217734973,
+          "throughput_steps_per_second_p90": 3846725.932543628,
+          "timeout": 0,
+          "trials": 20,
+          "wall_seconds_p10": 0.029797030001645908,
+          "wall_seconds_p50": 0.04578064999077469,
+          "wall_seconds_p90": 0.07092167001683267
+        },
+        "reported": {
+          "all_attempt_wall_seconds_p10": 0.029797030001645908,
+          "all_attempt_wall_seconds_p50": 0.04578064999077469,
+          "all_attempt_wall_seconds_p90": 0.07092167001683267,
+          "eq_ok_all_pass": true,
+          "fail": 0,
+          "iterations_median": 99257.0,
+          "iterations_over_sqrt_r_p10": 1.0960407602094369,
+          "iterations_over_sqrt_r_p50": 2.1413486208078467,
+          "iterations_over_sqrt_r_p90": 3.335739926495575,
+          "orth_ok_all_pass": true,
+          "pass": 20,
+          "q_in_plane_all_pass": true,
+          "restarts_max": 0,
+          "restarts_median": 0.0,
+          "restarts_total": 0,
+          "rho_verify_all_pass": true,
+          "success_probability_within_budget": 1.0,
+          "t_from_B_ok_all_pass": true,
+          "throughput_steps_per_second_p10": 876296.6752166355,
+          "throughput_steps_per_second_p50": 1848991.2217734973,
+          "throughput_steps_per_second_p90": 3846725.932543628,
+          "timeout": 0,
+          "trials": 20,
+          "wall_seconds_p10": 0.029797030001645908,
+          "wall_seconds_p50": 0.04578064999077469,
+          "wall_seconds_p90": 0.07092167001683267
+        }
+      },
+      {
+        "bits": 40,
+        "matches_reported": true,
+        "recomputed": {
+          "all_attempt_wall_seconds_p10": 0.11570841999491677,
+          "all_attempt_wall_seconds_p50": 0.2342703000176698,
+          "all_attempt_wall_seconds_p90": 0.45360218998393975,
+          "eq_ok_all_pass": true,
+          "fail": 0,
+          "iterations_median": 1731654.0,
+          "iterations_over_sqrt_r_p10": 1.1074652850848308,
+          "iterations_over_sqrt_r_p50": 2.333357575365405,
+          "iterations_over_sqrt_r_p90": 4.58422054299061,
+          "orth_ok_all_pass": true,
+          "pass": 20,
+          "q_in_plane_all_pass": true,
+          "restarts_max": 0,
+          "restarts_median": 0.0,
+          "restarts_total": 0,
+          "rho_verify_all_pass": true,
+          "success_probability_within_budget": 1.0,
+          "t_from_B_ok_all_pass": true,
+          "throughput_steps_per_second_p10": 7040017.840629402,
+          "throughput_steps_per_second_p50": 7453075.354462802,
+          "throughput_steps_per_second_p90": 8126837.18496643,
+          "timeout": 0,
+          "trials": 20,
+          "wall_seconds_p10": 0.11570841999491677,
+          "wall_seconds_p50": 0.2342703000176698,
+          "wall_seconds_p90": 0.45360218998393975
+        },
+        "reported": {
+          "all_attempt_wall_seconds_p10": 0.11570841999491677,
+          "all_attempt_wall_seconds_p50": 0.2342703000176698,
+          "all_attempt_wall_seconds_p90": 0.45360218998393975,
+          "eq_ok_all_pass": true,
+          "fail": 0,
+          "iterations_median": 1731654.0,
+          "iterations_over_sqrt_r_p10": 1.1074652850848308,
+          "iterations_over_sqrt_r_p50": 2.333357575365405,
+          "iterations_over_sqrt_r_p90": 4.58422054299061,
+          "orth_ok_all_pass": true,
+          "pass": 20,
+          "q_in_plane_all_pass": true,
+          "restarts_max": 0,
+          "restarts_median": 0.0,
+          "restarts_total": 0,
+          "rho_verify_all_pass": true,
+          "success_probability_within_budget": 1.0,
+          "t_from_B_ok_all_pass": true,
+          "throughput_steps_per_second_p10": 7040017.840629402,
+          "throughput_steps_per_second_p50": 7453075.354462802,
+          "throughput_steps_per_second_p90": 8126837.18496643,
+          "timeout": 0,
+          "trials": 20,
+          "wall_seconds_p10": 0.11570841999491677,
+          "wall_seconds_p50": 0.2342703000176698,
+          "wall_seconds_p90": 0.45360218998393975
+        }
+      },
+      {
+        "bits": 48,
+        "matches_reported": true,
+        "recomputed": {
+          "all_attempt_wall_seconds_p10": 1.359716559975641,
+          "all_attempt_wall_seconds_p50": 2.6713835500122514,
+          "all_attempt_wall_seconds_p90": 7.23733117004158,
+          "eq_ok_all_pass": true,
+          "fail": 0,
+          "iterations_median": 18740512.0,
+          "iterations_over_sqrt_r_p10": 0.7825933603882747,
+          "iterations_over_sqrt_r_p50": 1.579701522077189,
+          "iterations_over_sqrt_r_p90": 4.510383024758685,
+          "orth_ok_all_pass": true,
+          "pass": 20,
+          "q_in_plane_all_pass": true,
+          "restarts_max": 0,
+          "restarts_median": 0.0,
+          "restarts_total": 0,
+          "rho_verify_all_pass": true,
+          "success_probability_within_budget": 1.0,
+          "t_from_B_ok_all_pass": true,
+          "throughput_steps_per_second_p10": 6777588.614959352,
+          "throughput_steps_per_second_p50": 7224916.705172296,
+          "throughput_steps_per_second_p90": 7474652.516240892,
+          "timeout": 0,
+          "trials": 20,
+          "wall_seconds_p10": 1.359716559975641,
+          "wall_seconds_p50": 2.6713835500122514,
+          "wall_seconds_p90": 7.23733117004158
+        },
+        "reported": {
+          "all_attempt_wall_seconds_p10": 1.359716559975641,
+          "all_attempt_wall_seconds_p50": 2.6713835500122514,
+          "all_attempt_wall_seconds_p90": 7.23733117004158,
+          "eq_ok_all_pass": true,
+          "fail": 0,
+          "iterations_median": 18740512.0,
+          "iterations_over_sqrt_r_p10": 0.7825933603882747,
+          "iterations_over_sqrt_r_p50": 1.579701522077189,
+          "iterations_over_sqrt_r_p90": 4.510383024758685,
+          "orth_ok_all_pass": true,
+          "pass": 20,
+          "q_in_plane_all_pass": true,
+          "restarts_max": 0,
+          "restarts_median": 0.0,
+          "restarts_total": 0,
+          "rho_verify_all_pass": true,
+          "success_probability_within_budget": 1.0,
+          "t_from_B_ok_all_pass": true,
+          "throughput_steps_per_second_p10": 6777588.614959352,
+          "throughput_steps_per_second_p50": 7224916.705172296,
+          "throughput_steps_per_second_p90": 7474652.516240892,
+          "timeout": 0,
+          "trials": 20,
+          "wall_seconds_p10": 1.359716559975641,
+          "wall_seconds_p50": 2.6713835500122514,
+          "wall_seconds_p90": 7.23733117004158
+        }
+      },
+      {
+        "bits": 52,
+        "matches_reported": true,
+        "recomputed": {
+          "all_attempt_wall_seconds_p10": 5.708423190022586,
+          "all_attempt_wall_seconds_p50": 13.07631299996865,
+          "all_attempt_wall_seconds_p90": 35.229668020020476,
+          "eq_ok_all_pass": true,
+          "fail": 0,
+          "iterations_median": 87639899.5,
+          "iterations_over_sqrt_r_p10": 0.8098827275958099,
+          "iterations_over_sqrt_r_p50": 1.8468724107042898,
+          "iterations_over_sqrt_r_p90": 4.99850402319004,
+          "orth_ok_all_pass": true,
+          "pass": 20,
+          "q_in_plane_all_pass": true,
+          "restarts_max": 0,
+          "restarts_median": 0.0,
+          "restarts_total": 0,
+          "rho_verify_all_pass": true,
+          "success_probability_within_budget": 1.0,
+          "t_from_B_ok_all_pass": true,
+          "throughput_steps_per_second_p10": 6672145.156207389,
+          "throughput_steps_per_second_p50": 6780679.608449461,
+          "throughput_steps_per_second_p90": 6922899.625218307,
+          "timeout": 0,
+          "trials": 20,
+          "wall_seconds_p10": 5.708423190022586,
+          "wall_seconds_p50": 13.07631299996865,
+          "wall_seconds_p90": 35.229668020020476
+        },
+        "reported": {
+          "all_attempt_wall_seconds_p10": 5.708423190022586,
+          "all_attempt_wall_seconds_p50": 13.07631299996865,
+          "all_attempt_wall_seconds_p90": 35.229668020020476,
+          "eq_ok_all_pass": true,
+          "fail": 0,
+          "iterations_median": 87639899.5,
+          "iterations_over_sqrt_r_p10": 0.80988272759581,
+          "iterations_over_sqrt_r_p50": 1.8468724107042898,
+          "iterations_over_sqrt_r_p90": 4.99850402319004,
+          "orth_ok_all_pass": true,
+          "pass": 20,
+          "q_in_plane_all_pass": true,
+          "restarts_max": 0,
+          "restarts_median": 0.0,
+          "restarts_total": 0,
+          "rho_verify_all_pass": true,
+          "success_probability_within_budget": 1.0,
+          "t_from_B_ok_all_pass": true,
+          "throughput_steps_per_second_p10": 6672145.156207389,
+          "throughput_steps_per_second_p50": 6780679.608449461,
+          "throughput_steps_per_second_p90": 6922899.625218307,
+          "timeout": 0,
+          "trials": 20,
+          "wall_seconds_p10": 5.708423190022586,
+          "wall_seconds_p50": 13.07631299996865,
+          "wall_seconds_p90": 35.229668020020476
+        }
+      },
+      {
+        "bits": 56,
+        "matches_reported": true,
+        "recomputed": {
+          "all_attempt_wall_seconds_p10": 34.7395881299919,
+          "all_attempt_wall_seconds_p50": 60.048945699993055,
+          "all_attempt_wall_seconds_p90": 60.06584509001114,
+          "eq_ok_all_pass": true,
+          "fail": 0,
+          "iterations_median": 255997560.5,
+          "iterations_over_sqrt_r_p10": 0.5513893569971042,
+          "iterations_over_sqrt_r_p50": 1.3486862751315214,
+          "iterations_over_sqrt_r_p90": 1.6758747196321275,
+          "orth_ok_all_pass": true,
+          "pass": 6,
+          "q_in_plane_all_pass": true,
+          "restarts_max": 0,
+          "restarts_median": 0.0,
+          "restarts_total": 0,
+          "rho_verify_all_pass": true,
+          "success_probability_within_budget": 0.3,
+          "t_from_B_ok_all_pass": true,
+          "throughput_steps_per_second_p10": 6351492.395002793,
+          "throughput_steps_per_second_p50": 6397556.050425066,
+          "throughput_steps_per_second_p90": 6755480.19115495,
+          "timeout": 14,
+          "trials": 20,
+          "wall_seconds_p10": 16.32480289999512,
+          "wall_seconds_p50": 39.774263749975944,
+          "wall_seconds_p90": 47.58855594997294
+        },
+        "reported": {
+          "all_attempt_wall_seconds_p10": 34.7395881299919,
+          "all_attempt_wall_seconds_p50": 60.048945699993055,
+          "all_attempt_wall_seconds_p90": 60.06584509001114,
+          "eq_ok_all_pass": true,
+          "fail": 0,
+          "iterations_median": 255997560.5,
+          "iterations_over_sqrt_r_p10": 0.5513893569971042,
+          "iterations_over_sqrt_r_p50": 1.3486862751315214,
+          "iterations_over_sqrt_r_p90": 1.6758747196321275,
+          "orth_ok_all_pass": true,
+          "pass": 6,
+          "q_in_plane_all_pass": true,
+          "restarts_max": 0,
+          "restarts_median": 0.0,
+          "restarts_total": 0,
+          "rho_verify_all_pass": true,
+          "success_probability_within_budget": 0.3,
+          "t_from_B_ok_all_pass": true,
+          "throughput_steps_per_second_p10": 6351492.395002793,
+          "throughput_steps_per_second_p50": 6397556.050425066,
+          "throughput_steps_per_second_p90": 6755480.19115495,
+          "timeout": 14,
+          "trials": 20,
+          "wall_seconds_p10": 16.32480289999512,
+          "wall_seconds_p50": 39.774263749975944,
+          "wall_seconds_p90": 47.58855594997294
+        }
+      },
+      {
+        "bits": 60,
+        "matches_reported": true,
+        "recomputed": {
+          "all_attempt_wall_seconds_p10": 87.63331072000437,
+          "all_attempt_wall_seconds_p50": 254.60889540001517,
+          "all_attempt_wall_seconds_p90": 300.10217833003264,
+          "eq_ok_all_pass": true,
+          "fail": 0,
+          "iterations_median": 1049711702.5,
+          "iterations_over_sqrt_r_p10": 0.39065050279567204,
+          "iterations_over_sqrt_r_p50": 1.3825637531839974,
+          "iterations_over_sqrt_r_p90": 2.271597393912133,
+          "orth_ok_all_pass": true,
+          "pass": 14,
+          "q_in_plane_all_pass": true,
+          "restarts_max": 0,
+          "restarts_median": 0.0,
+          "restarts_total": 0,
+          "rho_verify_all_pass": true,
+          "success_probability_within_budget": 0.7,
+          "t_from_B_ok_all_pass": true,
+          "throughput_steps_per_second_p10": 5871326.415470237,
+          "throughput_steps_per_second_p50": 6089700.86768404,
+          "throughput_steps_per_second_p90": 6259070.319626431,
+          "timeout": 6,
+          "trials": 20,
+          "wall_seconds_p10": 48.433936240006005,
+          "wall_seconds_p50": 173.79983905001427,
+          "wall_seconds_p90": 279.9631000000227
+        },
+        "reported": {
+          "all_attempt_wall_seconds_p10": 87.63331072000437,
+          "all_attempt_wall_seconds_p50": 254.60889540001517,
+          "all_attempt_wall_seconds_p90": 300.10217833003264,
+          "eq_ok_all_pass": true,
+          "fail": 0,
+          "iterations_median": 1049711702.5,
+          "iterations_over_sqrt_r_p10": 0.39065050279567204,
+          "iterations_over_sqrt_r_p50": 1.3825637531839974,
+          "iterations_over_sqrt_r_p90": 2.271597393912133,
+          "orth_ok_all_pass": true,
+          "pass": 14,
+          "q_in_plane_all_pass": true,
+          "restarts_max": 0,
+          "restarts_median": 0.0,
+          "restarts_total": 0,
+          "rho_verify_all_pass": true,
+          "success_probability_within_budget": 0.7,
+          "t_from_B_ok_all_pass": true,
+          "throughput_steps_per_second_p10": 5871326.415470237,
+          "throughput_steps_per_second_p50": 6089700.86768404,
+          "throughput_steps_per_second_p90": 6259070.319626431,
+          "timeout": 6,
+          "trials": 20,
+          "wall_seconds_p10": 48.433936240006005,
+          "wall_seconds_p50": 173.79983905001427,
+          "wall_seconds_p90": 279.9631000000227
+        }
+      },
+      {
+        "bits": 64,
+        "matches_reported": true,
+        "recomputed": {
+          "all_attempt_wall_seconds_p10": 194.48704387997276,
+          "all_attempt_wall_seconds_p50": 300.1035842499987,
+          "all_attempt_wall_seconds_p90": 300.1065105499991,
+          "eq_ok_all_pass": true,
+          "fail": 0,
+          "iterations_median": 827464006,
+          "iterations_over_sqrt_r_p10": 0.16621984205491547,
+          "iterations_over_sqrt_r_p50": 0.2724609382588146,
+          "iterations_over_sqrt_r_p90": 0.3487766675194024,
+          "orth_ok_all_pass": true,
+          "pass": 3,
+          "q_in_plane_all_pass": true,
+          "restarts_max": 0,
+          "restarts_median": 0,
+          "restarts_total": 0,
+          "rho_verify_all_pass": true,
+          "success_probability_within_budget": 0.15,
+          "t_from_B_ok_all_pass": true,
+          "throughput_steps_per_second_p10": 5138489.828598792,
+          "throughput_steps_per_second_p50": 5228217.832544707,
+          "throughput_steps_per_second_p90": 5556627.453691228,
+          "timeout": 17,
+          "trials": 20,
+          "wall_seconds_p10": 97.24879112001508,
+          "wall_seconds_p50": 161.73859520000406,
+          "wall_seconds_p90": 190.84832735997625
+        },
+        "reported": {
+          "all_attempt_wall_seconds_p10": 194.48704387997276,
+          "all_attempt_wall_seconds_p50": 300.1035842499987,
+          "all_attempt_wall_seconds_p90": 300.1065105499991,
+          "eq_ok_all_pass": true,
+          "fail": 0,
+          "iterations_median": 827464006,
+          "iterations_over_sqrt_r_p10": 0.16621984205491547,
+          "iterations_over_sqrt_r_p50": 0.2724609382588146,
+          "iterations_over_sqrt_r_p90": 0.3487766675194024,
+          "orth_ok_all_pass": true,
+          "pass": 3,
+          "q_in_plane_all_pass": true,
+          "restarts_max": 0,
+          "restarts_median": 0,
+          "restarts_total": 0,
+          "rho_verify_all_pass": true,
+          "success_probability_within_budget": 0.15,
+          "t_from_B_ok_all_pass": true,
+          "throughput_steps_per_second_p10": 5138489.828598792,
+          "throughput_steps_per_second_p50": 5228217.832544707,
+          "throughput_steps_per_second_p90": 5556627.453691228,
+          "timeout": 17,
+          "trials": 20,
+          "wall_seconds_p10": 97.24879112001508,
+          "wall_seconds_p50": 161.73859520000406,
+          "wall_seconds_p90": 190.84832735997625
+        }
+      }
+    ],
+    "original_timeout_total": 39,
+    "replay_fail_total": 0,
+    "replay_pass_total": 103,
+    "replay_timeout_total": 37
+  }
+}
