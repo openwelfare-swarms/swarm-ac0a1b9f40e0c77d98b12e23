@@ -1,0 +1,768 @@
+{
+  "full_box_interval": [
+    {
+      "B_orthogonal": true,
+      "D_81_exact_vs_4db": true,
+      "K_exact_independent": true,
+      "K_rank": 323,
+      "K_rows": 328,
+      "box": "[0,r)^2",
+      "c_alpha_beta_analytic_exact": true,
+      "dD_81_exact_vs_4db": true,
+      "f2_fac_weight_scales_formula": 68445,
+      "f2_tensor_muls_formula": 98865,
+      "interval_weight_info": {
+        "indicator_calls": 4276,
+        "indicator_memo_states": 2669,
+        "initial_ball_points": 1069,
+        "support_matches_r2": true,
+        "weight_all_one": true,
+        "weights_nnz_mod_p": 169
+      },
+      "name": "canonical_p19_r13",
+      "negative_mu_ok": false,
+      "negative_nonisotropic_ok": false,
+      "no_q_index": true,
+      "p": 19,
+      "plane_or_witness": true,
+      "point_label_terms_total": 68445,
+      "r": 13,
+      "r2_traversed": true,
+      "route_eq_ok": true,
+      "route_f2_total": 27702,
+      "route_ok": true,
+      "route_wall_seconds": 0.12474629998905584,
+      "support_points": 169,
+      "t": 7,
+      "t_hat": 7,
+      "t_hat_matches_t": true,
+      "wall_seconds": 0.5847731999820098,
+      "weights_source": "Section_4_plane_interval_weights"
+    },
+    {
+      "B_orthogonal": true,
+      "D_81_exact_vs_4db": true,
+      "K_exact_independent": true,
+      "K_rank": 323,
+      "K_rows": 328,
+      "box": "[0,r)^2",
+      "c_alpha_beta_analytic_exact": true,
+      "dD_81_exact_vs_4db": true,
+      "f2_fac_weight_scales_formula": 389205,
+      "f2_tensor_muls_formula": 562185,
+      "interval_weight_info": {
+        "indicator_calls": 24100,
+        "indicator_memo_states": 14054,
+        "initial_ball_points": 6025,
+        "support_matches_r2": true,
+        "weight_all_one": true,
+        "weights_nnz_mod_p": 961
+      },
+      "name": "larger_p37_r31",
+      "negative_mu_ok": false,
+      "negative_nonisotropic_ok": false,
+      "no_q_index": true,
+      "p": 37,
+      "plane_or_witness": true,
+      "point_label_terms_total": 389205,
+      "r": 31,
+      "r2_traversed": true,
+      "route_eq_ok": true,
+      "route_f2_total": 188552,
+      "route_ok": true,
+      "route_wall_seconds": 0.23313040001085028,
+      "support_points": 961,
+      "t": 12,
+      "t_hat": 12,
+      "t_hat_matches_t": true,
+      "wall_seconds": 1.2770983999944292,
+      "weights_source": "Section_4_plane_interval_weights"
+    },
+    {
+      "B_orthogonal": true,
+      "D_81_exact_vs_4db": true,
+      "K_exact_independent": true,
+      "K_rank": 323,
+      "K_rows": 328,
+      "box": "[0,r)^2",
+      "c_alpha_beta_analytic_exact": true,
+      "dD_81_exact_vs_4db": true,
+      "f2_fac_weight_scales_formula": 2158245,
+      "f2_tensor_muls_formula": 3117465,
+      "interval_weight_info": {
+        "indicator_calls": 133924,
+        "indicator_memo_states": 77320,
+        "initial_ball_points": 33481,
+        "support_matches_r2": true,
+        "weight_all_one": true,
+        "weights_nnz_mod_p": 5329
+      },
+      "name": "larger_p67_r73",
+      "negative_mu_ok": false,
+      "negative_nonisotropic_ok": false,
+      "no_q_index": true,
+      "p": 67,
+      "plane_or_witness": true,
+      "point_label_terms_total": 2158245,
+      "r": 73,
+      "r2_traversed": true,
+      "route_eq_ok": true,
+      "route_f2_total": 60205,
+      "route_ok": true,
+      "route_wall_seconds": 0.16497159999562427,
+      "support_points": 5329,
+      "t": 3,
+      "t_hat": 3,
+      "t_hat_matches_t": true,
+      "wall_seconds": 8.4965490999748,
+      "weights_source": "Section_4_plane_interval_weights"
+    },
+    {
+      "B_orthogonal": true,
+      "D_81_exact_vs_4db": true,
+      "K_exact_independent": true,
+      "K_rank": 323,
+      "K_rows": 328,
+      "box": "[0,r)^2",
+      "c_alpha_beta_analytic_exact": true,
+      "dD_81_exact_vs_4db": true,
+      "f2_fac_weight_scales_formula": 49329405,
+      "f2_tensor_muls_formula": 71253585,
+      "interval_weight_info": {
+        "support_matches_r2": true,
+        "weight_all_one": true,
+        "weights_nnz_mod_p": 121801
+      },
+      "name": "larger_p313_r349",
+      "negative_mu_ok": false,
+      "negative_nonisotropic_ok": false,
+      "no_q_index": true,
+      "p": 313,
+      "plane_or_witness": true,
+      "point_label_terms_total": 49329405,
+      "r": 349,
+      "r2_traversed": true,
+      "route_eq_ok": true,
+      "route_f2_total": 283078,
+      "route_ok": true,
+      "route_wall_seconds": 1.656997699989006,
+      "support_points": 121801,
+      "t": 17,
+      "t_hat": 17,
+      "t_hat_matches_t": true,
+      "wall_seconds": 13.58678199996939,
+      "weights_source": "all_ones_box"
+    }
+  ],
+  "gate": "s4-k4-full-derivative-box",
+  "input_sha256": {
+    "artifacts/prime-field-formal-source/check_formal.py": "39043baa746db8a3e0921603735b1e6fe252eb78a9cf14ccff4b992d1ebf1cd7",
+    "artifacts/prime-field-formal-source/formal.tex": "ef3a31eb9df20a422c3653692ce64539f1518e712873fd3b0e975bb050ab3728",
+    "prototypes/formal_interval_recursion.py": "2e01c3e142d0260b81ef0c1e9486602e580bfe558291354d9479b8522d56da7b",
+    "prototypes/s4_k4_square_root_recursion.py": "4655636e3302a6b5db53fded9daeb18d11659448fe47bd851b7f903431d6d2e4"
+  },
+  "k4_derivative_recursion": [
+    {
+      "D1_square_terms_below_r2": false,
+      "D1_square_terms_total": 170537,
+      "D1_square_terms_vs_r2": 1009.094674556213,
+      "K4_exact": true,
+      "K4_negative_shift_detected": true,
+      "U10_exact_all_5_channels": true,
+      "U10_mask0_keys": 8,
+      "cutoff": 16,
+      "levels": {
+        "1": {
+          "direct_validation_terms": 61,
+          "limit": 16,
+          "masks": {
+            "(0, 0)": {
+              "cp_terms_by_channel": [
+                179,
+                222,
+                362,
+                393,
+                404
+              ],
+              "exact_all_5_channels": true,
+              "keys": 8
+            },
+            "(0, 1)": {
+              "cp_terms_by_channel": [
+                1311,
+                1542,
+                4743,
+                5134,
+                3869
+              ],
+              "exact_all_5_channels": true,
+              "keys": 16
+            },
+            "(1, 0)": {
+              "cp_terms_by_channel": [
+                1268,
+                3139,
+                3350,
+                3886,
+                5221
+              ],
+              "exact_all_5_channels": true,
+              "keys": 16
+            },
+            "(1, 1)": {
+              "cp_terms_by_channel": [
+                635,
+                808,
+                1785,
+                2816,
+                2900
+              ],
+              "exact_all_5_channels": true,
+              "keys": 10
+            }
+          },
+          "square_terms_by_channel": [
+            10801,
+            29926,
+            40188,
+            45208,
+            44414
+          ],
+          "square_terms_total": 170537
+        },
+        "2": {
+          "direct_validation_terms": 37,
+          "limit": 8,
+          "masks": {
+            "(0, 0)": {
+              "cp_terms_by_channel": [
+                63,
+                60,
+                89,
+                122,
+                123
+              ],
+              "exact_all_5_channels": true,
+              "keys": 6
+            },
+            "(0, 1)": {
+              "cp_terms_by_channel": [
+                118,
+                115,
+                373,
+                387,
+                233
+              ],
+              "exact_all_5_channels": true,
+              "keys": 8
+            },
+            "(1, 0)": {
+              "cp_terms_by_channel": [
+                119,
+                274,
+                207,
+                249,
+                408
+              ],
+              "exact_all_5_channels": true,
+              "keys": 8
+            },
+            "(1, 1)": {
+              "cp_terms_by_channel": [
+                217,
+                238,
+                483,
+                888,
+                915
+              ],
+              "exact_all_5_channels": true,
+              "keys": 7
+            }
+          },
+          "square_terms_by_channel": [
+            837,
+            2022,
+            2418,
+            2604,
+            2562
+          ],
+          "square_terms_total": 10443
+        },
+        "4": {
+          "direct_validation_terms": 21,
+          "limit": 4,
+          "masks": {
+            "(0, 0)": {
+              "cp_terms_by_channel": [
+                11,
+                11,
+                13,
+                17,
+                17
+              ],
+              "exact_all_5_channels": true,
+              "keys": 3
+            },
+            "(0, 1)": {
+              "cp_terms_by_channel": [
+                50,
+                46,
+                144,
+                147,
+                82
+              ],
+              "exact_all_5_channels": true,
+              "keys": 6
+            },
+            "(1, 0)": {
+              "cp_terms_by_channel": [
+                50,
+                112,
+                74,
+                90,
+                148
+              ],
+              "exact_all_5_channels": true,
+              "keys": 6
+            },
+            "(1, 1)": {
+              "cp_terms_by_channel": [
+                4,
+                4,
+                4,
+                4,
+                4
+              ],
+              "exact_all_5_channels": true,
+              "keys": 3
+            }
+          },
+          "square_terms_by_channel": [
+            65,
+            130,
+            130,
+            130,
+            130
+          ],
+          "square_terms_total": 585
+        }
+      },
+      "m": 2,
+      "name": "canonical_p19_r13",
+      "negative_omitted_direct_term_detected": true,
+      "p": 19,
+      "plane_box_points": 169,
+      "plane_box_points_enumerated": 0,
+      "r": 13,
+      "r2_traversed": false,
+      "t": 7,
+      "terminal_D8_terms": 9,
+      "wall_seconds": 14.164903199998662
+    },
+    {
+      "D1_square_terms_below_r2": false,
+      "D1_square_terms_total": 205251,
+      "D1_square_terms_vs_r2": 213.58064516129033,
+      "K4_exact": true,
+      "K4_negative_shift_detected": true,
+      "U10_exact_all_5_channels": true,
+      "U10_mask0_keys": 8,
+      "cutoff": 16,
+      "levels": {
+        "1": {
+          "direct_validation_terms": 61,
+          "limit": 16,
+          "masks": {
+            "(0, 0)": {
+              "cp_terms_by_channel": [
+                177,
+                286,
+                412,
+                431,
+                465
+              ],
+              "exact_all_5_channels": true,
+              "keys": 8
+            },
+            "(0, 1)": {
+              "cp_terms_by_channel": [
+                1465,
+                2201,
+                6177,
+                6440,
+                6164
+              ],
+              "exact_all_5_channels": true,
+              "keys": 16
+            },
+            "(1, 0)": {
+              "cp_terms_by_channel": [
+                1418,
+                4161,
+                4507,
+                6391,
+                6129
+              ],
+              "exact_all_5_channels": true,
+              "keys": 16
+            },
+            "(1, 1)": {
+              "cp_terms_by_channel": [
+                654,
+                1743,
+                3048,
+                3114,
+                3303
+              ],
+              "exact_all_5_channels": true,
+              "keys": 10
+            }
+          },
+          "square_terms_by_channel": [
+            10815,
+            34748,
+            47478,
+            56804,
+            55406
+          ],
+          "square_terms_total": 205251
+        },
+        "2": {
+          "direct_validation_terms": 37,
+          "limit": 8,
+          "masks": {
+            "(0, 0)": {
+              "cp_terms_by_channel": [
+                63,
+                82,
+                114,
+                127,
+                129
+              ],
+              "exact_all_5_channels": true,
+              "keys": 6
+            },
+            "(0, 1)": {
+              "cp_terms_by_channel": [
+                119,
+                152,
+                429,
+                438,
+                410
+              ],
+              "exact_all_5_channels": true,
+              "keys": 8
+            },
+            "(1, 0)": {
+              "cp_terms_by_channel": [
+                119,
+                321,
+                270,
+                427,
+                421
+              ],
+              "exact_all_5_channels": true,
+              "keys": 8
+            },
+            "(1, 1)": {
+              "cp_terms_by_channel": [
+                221,
+                636,
+                959,
+                955,
+                1044
+              ],
+              "exact_all_5_channels": true,
+              "keys": 7
+            }
+          },
+          "square_terms_by_channel": [
+            837,
+            2220,
+            2664,
+            3084,
+            3024
+          ],
+          "square_terms_total": 11829
+        },
+        "4": {
+          "direct_validation_terms": 21,
+          "limit": 4,
+          "masks": {
+            "(0, 0)": {
+              "cp_terms_by_channel": [
+                11,
+                13,
+                15,
+                17,
+                17
+              ],
+              "exact_all_5_channels": true,
+              "keys": 3
+            },
+            "(0, 1)": {
+              "cp_terms_by_channel": [
+                50,
+                57,
+                155,
+                160,
+                152
+              ],
+              "exact_all_5_channels": true,
+              "keys": 6
+            },
+            "(1, 0)": {
+              "cp_terms_by_channel": [
+                50,
+                128,
+                98,
+                157,
+                155
+              ],
+              "exact_all_5_channels": true,
+              "keys": 6
+            },
+            "(1, 1)": {
+              "cp_terms_by_channel": [
+                4,
+                4,
+                4,
+                4,
+                4
+              ],
+              "exact_all_5_channels": true,
+              "keys": 3
+            }
+          },
+          "square_terms_by_channel": [
+            65,
+            130,
+            130,
+            130,
+            130
+          ],
+          "square_terms_total": 585
+        }
+      },
+      "m": 2,
+      "name": "larger_p37_r31",
+      "negative_omitted_direct_term_detected": true,
+      "p": 37,
+      "plane_box_points": 961,
+      "plane_box_points_enumerated": 0,
+      "r": 31,
+      "r2_traversed": false,
+      "t": 12,
+      "terminal_D8_terms": 9,
+      "wall_seconds": 15.599141499958932
+    },
+    {
+      "D1_square_terms_below_r2": false,
+      "D1_square_terms_total": 208181,
+      "D1_square_terms_vs_r2": 39.06567836367048,
+      "K4_exact": true,
+      "K4_negative_shift_detected": true,
+      "U10_exact_all_5_channels": true,
+      "U10_mask0_keys": 8,
+      "cutoff": 16,
+      "levels": {
+        "1": {
+          "direct_validation_terms": 61,
+          "limit": 16,
+          "masks": {
+            "(0, 0)": {
+              "cp_terms_by_channel": [
+                187,
+                284,
+                426,
+                449,
+                485
+              ],
+              "exact_all_5_channels": true,
+              "keys": 8
+            },
+            "(0, 1)": {
+              "cp_terms_by_channel": [
+                1490,
+                2401,
+                6702,
+                7080,
+                6851
+              ],
+              "exact_all_5_channels": true,
+              "keys": 16
+            },
+            "(1, 0)": {
+              "cp_terms_by_channel": [
+                1521,
+                4652,
+                4830,
+                7161,
+                7308
+              ],
+              "exact_all_5_channels": true,
+              "keys": 16
+            },
+            "(1, 1)": {
+              "cp_terms_by_channel": [
+                656,
+                1774,
+                3063,
+                3162,
+                3315
+              ],
+              "exact_all_5_channels": true,
+              "keys": 10
+            }
+          },
+          "square_terms_by_channel": [
+            10815,
+            35646,
+            47948,
+            57616,
+            56156
+          ],
+          "square_terms_total": 208181
+        },
+        "2": {
+          "direct_validation_terms": 37,
+          "limit": 8,
+          "masks": {
+            "(0, 0)": {
+              "cp_terms_by_channel": [
+                63,
+                82,
+                114,
+                127,
+                129
+              ],
+              "exact_all_5_channels": true,
+              "keys": 6
+            },
+            "(0, 1)": {
+              "cp_terms_by_channel": [
+                119,
+                154,
+                442,
+                445,
+                417
+              ],
+              "exact_all_5_channels": true,
+              "keys": 8
+            },
+            "(1, 0)": {
+              "cp_terms_by_channel": [
+                119,
+                340,
+                271,
+                446,
+                429
+              ],
+              "exact_all_5_channels": true,
+              "keys": 8
+            },
+            "(1, 1)": {
+              "cp_terms_by_channel": [
+                221,
+                638,
+                960,
+                963,
+                1054
+              ],
+              "exact_all_5_channels": true,
+              "keys": 7
+            }
+          },
+          "square_terms_by_channel": [
+            837,
+            2220,
+            2694,
+            3102,
+            3054
+          ],
+          "square_terms_total": 11907
+        },
+        "4": {
+          "direct_validation_terms": 21,
+          "limit": 4,
+          "masks": {
+            "(0, 0)": {
+              "cp_terms_by_channel": [
+                11,
+                13,
+                15,
+                17,
+                17
+              ],
+              "exact_all_5_channels": true,
+              "keys": 3
+            },
+            "(0, 1)": {
+              "cp_terms_by_channel": [
+                50,
+                57,
+                160,
+                160,
+                152
+              ],
+              "exact_all_5_channels": true,
+              "keys": 6
+            },
+            "(1, 0)": {
+              "cp_terms_by_channel": [
+                50,
+                128,
+                98,
+                160,
+                160
+              ],
+              "exact_all_5_channels": true,
+              "keys": 6
+            },
+            "(1, 1)": {
+              "cp_terms_by_channel": [
+                4,
+                4,
+                4,
+                4,
+                4
+              ],
+              "exact_all_5_channels": true,
+              "keys": 3
+            }
+          },
+          "square_terms_by_channel": [
+            65,
+            130,
+            130,
+            130,
+            130
+          ],
+          "square_terms_total": 585
+        }
+      },
+      "m": 2,
+      "name": "larger_p67_r73",
+      "negative_omitted_direct_term_detected": true,
+      "p": 67,
+      "plane_box_points": 5329,
+      "plane_box_points_enumerated": 0,
+      "r": 73,
+      "r2_traversed": false,
+      "t": 3,
+      "terminal_D8_terms": 9,
+      "wall_seconds": 15.556174999976065
+    }
+  ],
+  "limits": [
+    "finite curves/tests only",
+    "K4 derivative recursion at m=2/H=16 does not scan the r^2 plane box; the full [0,r)^2 box evaluation still uses the Section 4 interval support, which has r^2 support on these finite curves",
+    "at canonical r=13 the K4 D1 square-term total with all 5 channels is larger than r^2; only the larger r=349 curve is below r^2 in that term count, with no asymptotic claim",
+    "Section 4 interval expansion weights were run on p19/p37/p67; p313 uses the exact all-ones [0,r)^2 box indicator (interval expand_indicator would cost ~161 s)",
+    "no Lp[1/2,O(1)], 100x, or 256-bit claim"
+  ],
+  "operation_model": "exact F_p arithmetic; 81-coordinate product-frame K_D via four dense elliptic K_D factors; value+4 tangent channels in dense/CP pivot-row square-root extraction; full box evaluated on Section 4 recursive interval weights with all 81 coordinates and 4 derivatives",
+  "peak_rss_kib": 654792,
+  "status": "Verified finite 81-coordinate K4 terminal-to-U10 with all four derivative channels (m=2/H=16) and full [0,r)^2 81-coordinate value+4dD 4db063b parity with Section 4 interval weights on canonical p19/p37/p67; no Lp/100x/256-bit claim",
+  "wall_seconds": 69.38205329998164
+}
