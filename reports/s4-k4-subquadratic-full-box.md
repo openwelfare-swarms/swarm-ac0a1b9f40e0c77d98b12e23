@@ -82,6 +82,9 @@ box.
     /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python prototypes/s4_k4_subquadratic_full_box_probe.py
   ```
 - Exit `0`; wall `5.530 s`; peak RSS `422,440 KiB` on this run.
+- Fresh-archive replay of commit `f6e1d85`: exit `0`; wall `5.337 s`; peak
+  RSS `197,044 KiB`; all assertions passed. Replay JSON SHA-256 is
+  `ddc2f359...` (timing fields differ from the committed `e6ae69bd...` run).
 - Tool versions: Python `3.14.10`, NumPy `2.5.5`, python-flint `0.9.0`.
 - Input SHA-256s in JSON:
   - `prototypes/s4_k4_full_derivative_box.py` `2f22c14a...`
