@@ -1,0 +1,904 @@
+{
+  "a3_fast_regression": {
+    "K4_entries": 455625,
+    "K8_entries": 47403225,
+    "K_shapes": {
+      "1": [
+        9,
+        36
+      ],
+      "2": [
+        36,
+        225
+      ],
+      "4": [
+        225,
+        2025
+      ],
+      "8": [
+        2025,
+        23409
+      ]
+    },
+    "cutoff": 40,
+    "exact_every_level_mask": true,
+    "fast_replay_wall_s": 22.822779900045134,
+    "k4_frame_exact": true,
+    "k4_negative_shift_detected": true,
+    "m": 2,
+    "max_degree_used": 8,
+    "p": 19,
+    "r": 13,
+    "seen_coefficient_vectors": 208,
+    "square_terms": 2304,
+    "terminal_table_keys": 21,
+    "test": "dense_a3_m2_H40",
+    "wall_seconds": 22.822681099991314
+  },
+  "candidate_commit": "c878f7be1a4a66d63e7814a469b4225b0a8bcb6b",
+  "candidate_script_sha256": "4655636e3302a6b5db53fded9daeb18d11659448fe47bd851b7f903431d6d2e4",
+  "curves": [
+    {
+      "K1_K2_K4_equal": {
+        "1": true,
+        "2": true,
+        "4": true
+      },
+      "after": {
+        "fast_get_tensor_stats": {
+          "K_shape": [
+            3,
+            3,
+            6,
+            6
+          ],
+          "basis_rows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "calls": 2,
+          "raw_pair_entries": 324,
+          "row_pairs": 36,
+          "rows_scanned": 6
+        },
+        "fast_recursion_inner_inverse_calls": 0,
+        "fast_recursion_norm_w_calls": 0,
+        "fast_recursion_norm_w_p2_pairs": 0,
+        "get_tensor_wall_s": 0.0007181999972090125,
+        "setup_e3_points_available": 8,
+        "setup_e3_sample_points": 3,
+        "setup_norm_w_equals_slow": true,
+        "setup_norm_w_mode": "e3_points",
+        "setup_norm_w_p2_pairs": 0,
+        "setup_wall_s": 0.01111049996688962
+      },
+      "after_recursion_wall_s": 1.6967006999766454,
+      "before": {
+        "get_tensor_inner_inverse_calls": [
+          {
+            "elimination_passes": 6,
+            "reduced_entries": 247,
+            "reduced_shape": [
+              13,
+              19
+            ],
+            "shape": [
+              13,
+              6
+            ]
+          }
+        ],
+        "get_tensor_r2_ab_entries": 1014,
+        "get_tensor_r2_values_entries": 1521,
+        "get_tensor_wall_s": 0.001733899989631027,
+        "setup_inner_inverse_calls": [],
+        "setup_norm_w_calls": [
+          {
+            "p": 19,
+            "p_squared_pairs": 361,
+            "sq_prebuilt": false
+          }
+        ],
+        "setup_norm_w_p2_pairs": 361,
+        "setup_wall_s": 0.027951200027018785
+      },
+      "before_recursion_wall_s": 2.760481900011655,
+      "name": "canonical_p19_r13",
+      "p": 19,
+      "r": 13,
+      "r_squared": 169,
+      "recursion_stats": {
+        "K4_entries_per_factor": 455625,
+        "K_shapes": {
+          "1": [
+            9,
+            36
+          ],
+          "2": [
+            36,
+            225
+          ],
+          "4": [
+            225,
+            2025
+          ]
+        },
+        "U10_exact_all_masks": true,
+        "U10_mask0_cp_terms": 260,
+        "U10_mask0_keys": 8,
+        "cutoff": 16,
+        "dense_81_K4_ambient_81_shape": [
+          3722974109001,
+          4131521869665093687729
+        ],
+        "dense_81_K4_materialized_bytes_lower_bound": 344762617774658203125000,
+        "dense_81_K4_product_section_shape": [
+          2562890625,
+          16815125390625
+        ],
+        "dense_81_row_entries_checked": 303750,
+        "dense_81_row_length": 50625,
+        "dense_81_row_negative_shift_detected": true,
+        "dense_81_rows_checked": 6,
+        "dense_81_rows_exact": true,
+        "direct_table_terms_used_for_validation": 119,
+        "k4_frame_exact": true,
+        "k4_negative_shift_detected": true,
+        "levels": {
+          "1": {
+            "limit": 16,
+            "masks": {
+              "(0, 0)": {
+                "cp_terms": 260,
+                "exact_vs_direct": true,
+                "keys": 8
+              },
+              "(0, 1)": {
+                "cp_terms": 3506,
+                "exact_vs_direct": true,
+                "keys": 16
+              },
+              "(1, 0)": {
+                "cp_terms": 3506,
+                "exact_vs_direct": true,
+                "keys": 16
+              },
+              "(1, 1)": {
+                "cp_terms": 1775,
+                "exact_vs_direct": true,
+                "keys": 10
+              }
+            },
+            "square_terms": 11515
+          },
+          "2": {
+            "limit": 8,
+            "masks": {
+              "(0, 0)": {
+                "cp_terms": 70,
+                "exact_vs_direct": true,
+                "keys": 6
+              },
+              "(0, 1)": {
+                "cp_terms": 144,
+                "exact_vs_direct": true,
+                "keys": 8
+              },
+              "(1, 0)": {
+                "cp_terms": 144,
+                "exact_vs_direct": true,
+                "keys": 8
+              },
+              "(1, 1)": {
+                "cp_terms": 358,
+                "exact_vs_direct": true,
+                "keys": 7
+              }
+            },
+            "square_terms": 837
+          },
+          "4": {
+            "limit": 4,
+            "masks": {
+              "(0, 0)": {
+                "cp_terms": 11,
+                "exact_vs_direct": true,
+                "keys": 3
+              },
+              "(0, 1)": {
+                "cp_terms": 50,
+                "exact_vs_direct": true,
+                "keys": 6
+              },
+              "(1, 0)": {
+                "cp_terms": 50,
+                "exact_vs_direct": true,
+                "keys": 6
+              },
+              "(1, 1)": {
+                "cp_terms": 4,
+                "exact_vs_direct": true,
+                "keys": 3
+              }
+            },
+            "square_terms": 65
+          }
+        },
+        "m": 2,
+        "name": "canonical_p19_r13",
+        "negative_omitted_direct_term_detected": true,
+        "p": 19,
+        "plane_box_points": 169,
+        "plane_box_points_enumerated": 0,
+        "r": 13,
+        "r2_traversed": false,
+        "square_terms_by_level": {
+          "1": 11515,
+          "2": 837,
+          "4": 65
+        },
+        "stored_K4_kronecker_factors": 4,
+        "t": 7,
+        "terminal_minimum_terms_D8": 9
+      },
+      "setup_fields_equal": true,
+      "stats_exact_equal_excluding_wall": true,
+      "t": 7,
+      "tables_exact_equal": true
+    },
+    {
+      "K1_K2_K4_equal": {
+        "1": true,
+        "2": true,
+        "4": true
+      },
+      "after": {
+        "fast_get_tensor_stats": {
+          "K_shape": [
+            3,
+            3,
+            6,
+            6
+          ],
+          "basis_rows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "calls": 2,
+          "raw_pair_entries": 324,
+          "row_pairs": 36,
+          "rows_scanned": 6
+        },
+        "fast_recursion_inner_inverse_calls": 0,
+        "fast_recursion_norm_w_calls": 0,
+        "fast_recursion_norm_w_p2_pairs": 0,
+        "get_tensor_wall_s": 0.0012442999868653715,
+        "setup_e3_points_available": 8,
+        "setup_e3_sample_points": 3,
+        "setup_norm_w_equals_slow": true,
+        "setup_norm_w_mode": "e3_points",
+        "setup_norm_w_p2_pairs": 0,
+        "setup_wall_s": 0.008965899993199855
+      },
+      "after_recursion_wall_s": 2.17906509997556,
+      "before": {
+        "get_tensor_inner_inverse_calls": [
+          {
+            "elimination_passes": 6,
+            "reduced_entries": 1147,
+            "reduced_shape": [
+              31,
+              37
+            ],
+            "shape": [
+              31,
+              6
+            ]
+          }
+        ],
+        "get_tensor_r2_ab_entries": 5766,
+        "get_tensor_r2_values_entries": 8649,
+        "get_tensor_wall_s": 0.0010680999839678407,
+        "setup_inner_inverse_calls": [],
+        "setup_norm_w_calls": [
+          {
+            "p": 37,
+            "p_squared_pairs": 1369,
+            "sq_prebuilt": false
+          }
+        ],
+        "setup_norm_w_p2_pairs": 1369,
+        "setup_wall_s": 0.015462799987290055
+      },
+      "before_recursion_wall_s": 1.5721998999943025,
+      "name": "larger_p37_r31",
+      "p": 37,
+      "r": 31,
+      "r_squared": 961,
+      "recursion_stats": {
+        "K4_entries_per_factor": 455625,
+        "K_shapes": {
+          "1": [
+            9,
+            36
+          ],
+          "2": [
+            36,
+            225
+          ],
+          "4": [
+            225,
+            2025
+          ]
+        },
+        "U10_exact_all_masks": true,
+        "U10_mask0_cp_terms": 260,
+        "U10_mask0_keys": 8,
+        "cutoff": 16,
+        "dense_81_K4_ambient_81_shape": [
+          3722974109001,
+          4131521869665093687729
+        ],
+        "dense_81_K4_materialized_bytes_lower_bound": 344762617774658203125000,
+        "dense_81_K4_product_section_shape": [
+          2562890625,
+          16815125390625
+        ],
+        "dense_81_row_entries_checked": 303750,
+        "dense_81_row_length": 50625,
+        "dense_81_row_negative_shift_detected": true,
+        "dense_81_rows_checked": 6,
+        "dense_81_rows_exact": true,
+        "direct_table_terms_used_for_validation": 119,
+        "k4_frame_exact": true,
+        "k4_negative_shift_detected": true,
+        "levels": {
+          "1": {
+            "limit": 16,
+            "masks": {
+              "(0, 0)": {
+                "cp_terms": 260,
+                "exact_vs_direct": true,
+                "keys": 8
+              },
+              "(0, 1)": {
+                "cp_terms": 3506,
+                "exact_vs_direct": true,
+                "keys": 16
+              },
+              "(1, 0)": {
+                "cp_terms": 3506,
+                "exact_vs_direct": true,
+                "keys": 16
+              },
+              "(1, 1)": {
+                "cp_terms": 1775,
+                "exact_vs_direct": true,
+                "keys": 10
+              }
+            },
+            "square_terms": 11515
+          },
+          "2": {
+            "limit": 8,
+            "masks": {
+              "(0, 0)": {
+                "cp_terms": 70,
+                "exact_vs_direct": true,
+                "keys": 6
+              },
+              "(0, 1)": {
+                "cp_terms": 144,
+                "exact_vs_direct": true,
+                "keys": 8
+              },
+              "(1, 0)": {
+                "cp_terms": 144,
+                "exact_vs_direct": true,
+                "keys": 8
+              },
+              "(1, 1)": {
+                "cp_terms": 358,
+                "exact_vs_direct": true,
+                "keys": 7
+              }
+            },
+            "square_terms": 837
+          },
+          "4": {
+            "limit": 4,
+            "masks": {
+              "(0, 0)": {
+                "cp_terms": 11,
+                "exact_vs_direct": true,
+                "keys": 3
+              },
+              "(0, 1)": {
+                "cp_terms": 50,
+                "exact_vs_direct": true,
+                "keys": 6
+              },
+              "(1, 0)": {
+                "cp_terms": 50,
+                "exact_vs_direct": true,
+                "keys": 6
+              },
+              "(1, 1)": {
+                "cp_terms": 4,
+                "exact_vs_direct": true,
+                "keys": 3
+              }
+            },
+            "square_terms": 65
+          }
+        },
+        "m": 2,
+        "name": "larger_p37_r31",
+        "negative_omitted_direct_term_detected": true,
+        "p": 37,
+        "plane_box_points": 961,
+        "plane_box_points_enumerated": 0,
+        "r": 31,
+        "r2_traversed": false,
+        "square_terms_by_level": {
+          "1": 11515,
+          "2": 837,
+          "4": 65
+        },
+        "stored_K4_kronecker_factors": 4,
+        "t": 12,
+        "terminal_minimum_terms_D8": 9
+      },
+      "setup_fields_equal": true,
+      "stats_exact_equal_excluding_wall": true,
+      "t": 12,
+      "tables_exact_equal": true
+    },
+    {
+      "K1_K2_K4_equal": {
+        "1": true,
+        "2": true,
+        "4": true
+      },
+      "after": {
+        "fast_get_tensor_stats": {
+          "K_shape": [
+            3,
+            3,
+            6,
+            6
+          ],
+          "basis_rows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "calls": 2,
+          "raw_pair_entries": 324,
+          "row_pairs": 36,
+          "rows_scanned": 6
+        },
+        "fast_recursion_inner_inverse_calls": 0,
+        "fast_recursion_norm_w_calls": 0,
+        "fast_recursion_norm_w_p2_pairs": 0,
+        "get_tensor_wall_s": 0.001195400021970272,
+        "setup_e3_points_available": 8,
+        "setup_e3_sample_points": 3,
+        "setup_norm_w_equals_slow": true,
+        "setup_norm_w_mode": "e3_points",
+        "setup_norm_w_p2_pairs": 0,
+        "setup_wall_s": 0.006855699990410358
+      },
+      "after_recursion_wall_s": 1.7011385000078008,
+      "before": {
+        "get_tensor_inner_inverse_calls": [
+          {
+            "elimination_passes": 6,
+            "reduced_entries": 5767,
+            "reduced_shape": [
+              73,
+              79
+            ],
+            "shape": [
+              73,
+              6
+            ]
+          }
+        ],
+        "get_tensor_r2_ab_entries": 31974,
+        "get_tensor_r2_values_entries": 47961,
+        "get_tensor_wall_s": 0.0021523000323213637,
+        "setup_inner_inverse_calls": [],
+        "setup_norm_w_calls": [
+          {
+            "p": 67,
+            "p_squared_pairs": 4489,
+            "sq_prebuilt": false
+          }
+        ],
+        "setup_norm_w_p2_pairs": 4489,
+        "setup_wall_s": 0.009537500038277358
+      },
+      "before_recursion_wall_s": 1.4517666999599896,
+      "name": "larger_p67_r73",
+      "p": 67,
+      "r": 73,
+      "r_squared": 5329,
+      "recursion_stats": {
+        "K4_entries_per_factor": 455625,
+        "K_shapes": {
+          "1": [
+            9,
+            36
+          ],
+          "2": [
+            36,
+            225
+          ],
+          "4": [
+            225,
+            2025
+          ]
+        },
+        "U10_exact_all_masks": true,
+        "U10_mask0_cp_terms": 260,
+        "U10_mask0_keys": 8,
+        "cutoff": 16,
+        "dense_81_K4_ambient_81_shape": [
+          3722974109001,
+          4131521869665093687729
+        ],
+        "dense_81_K4_materialized_bytes_lower_bound": 344762617774658203125000,
+        "dense_81_K4_product_section_shape": [
+          2562890625,
+          16815125390625
+        ],
+        "dense_81_row_entries_checked": 303750,
+        "dense_81_row_length": 50625,
+        "dense_81_row_negative_shift_detected": true,
+        "dense_81_rows_checked": 6,
+        "dense_81_rows_exact": true,
+        "direct_table_terms_used_for_validation": 119,
+        "k4_frame_exact": true,
+        "k4_negative_shift_detected": true,
+        "levels": {
+          "1": {
+            "limit": 16,
+            "masks": {
+              "(0, 0)": {
+                "cp_terms": 260,
+                "exact_vs_direct": true,
+                "keys": 8
+              },
+              "(0, 1)": {
+                "cp_terms": 3506,
+                "exact_vs_direct": true,
+                "keys": 16
+              },
+              "(1, 0)": {
+                "cp_terms": 3506,
+                "exact_vs_direct": true,
+                "keys": 16
+              },
+              "(1, 1)": {
+                "cp_terms": 1775,
+                "exact_vs_direct": true,
+                "keys": 10
+              }
+            },
+            "square_terms": 11515
+          },
+          "2": {
+            "limit": 8,
+            "masks": {
+              "(0, 0)": {
+                "cp_terms": 70,
+                "exact_vs_direct": true,
+                "keys": 6
+              },
+              "(0, 1)": {
+                "cp_terms": 144,
+                "exact_vs_direct": true,
+                "keys": 8
+              },
+              "(1, 0)": {
+                "cp_terms": 144,
+                "exact_vs_direct": true,
+                "keys": 8
+              },
+              "(1, 1)": {
+                "cp_terms": 358,
+                "exact_vs_direct": true,
+                "keys": 7
+              }
+            },
+            "square_terms": 837
+          },
+          "4": {
+            "limit": 4,
+            "masks": {
+              "(0, 0)": {
+                "cp_terms": 11,
+                "exact_vs_direct": true,
+                "keys": 3
+              },
+              "(0, 1)": {
+                "cp_terms": 50,
+                "exact_vs_direct": true,
+                "keys": 6
+              },
+              "(1, 0)": {
+                "cp_terms": 50,
+                "exact_vs_direct": true,
+                "keys": 6
+              },
+              "(1, 1)": {
+                "cp_terms": 4,
+                "exact_vs_direct": true,
+                "keys": 3
+              }
+            },
+            "square_terms": 65
+          }
+        },
+        "m": 2,
+        "name": "larger_p67_r73",
+        "negative_omitted_direct_term_detected": true,
+        "p": 67,
+        "plane_box_points": 5329,
+        "plane_box_points_enumerated": 0,
+        "r": 73,
+        "r2_traversed": false,
+        "square_terms_by_level": {
+          "1": 11515,
+          "2": 837,
+          "4": 65
+        },
+        "stored_K4_kronecker_factors": 4,
+        "t": 3,
+        "terminal_minimum_terms_D8": 9
+      },
+      "setup_fields_equal": true,
+      "stats_exact_equal_excluding_wall": true,
+      "t": 3,
+      "tables_exact_equal": true
+    },
+    {
+      "K1_K2_K4_equal": {
+        "1": true,
+        "2": true,
+        "4": true
+      },
+      "after": {
+        "fast_get_tensor_stats": {
+          "K_shape": [
+            3,
+            3,
+            6,
+            6
+          ],
+          "basis_rows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "calls": 2,
+          "raw_pair_entries": 324,
+          "row_pairs": 36,
+          "rows_scanned": 6
+        },
+        "fast_recursion_inner_inverse_calls": 0,
+        "fast_recursion_norm_w_calls": 0,
+        "fast_recursion_norm_w_p2_pairs": 0,
+        "get_tensor_wall_s": 0.007703099981881678,
+        "setup_e3_points_available": 8,
+        "setup_e3_sample_points": 3,
+        "setup_norm_w_equals_slow": true,
+        "setup_norm_w_mode": "e3_points",
+        "setup_norm_w_p2_pairs": 0,
+        "setup_wall_s": 0.026170500030275434
+      },
+      "after_recursion_wall_s": 1.7779470999957994,
+      "before": {
+        "get_tensor_inner_inverse_calls": [
+          {
+            "elimination_passes": 6,
+            "reduced_entries": 123895,
+            "reduced_shape": [
+              349,
+              355
+            ],
+            "shape": [
+              349,
+              6
+            ]
+          }
+        ],
+        "get_tensor_r2_ab_entries": 730806,
+        "get_tensor_r2_values_entries": 1096209,
+        "get_tensor_wall_s": 0.1388260999810882,
+        "setup_inner_inverse_calls": [],
+        "setup_norm_w_calls": [
+          {
+            "p": 313,
+            "p_squared_pairs": 97969,
+            "sq_prebuilt": false
+          }
+        ],
+        "setup_norm_w_p2_pairs": 97969,
+        "setup_wall_s": 0.11150860000634566
+      },
+      "before_recursion_wall_s": 1.7545116999535821,
+      "name": "larger_p313_r349",
+      "p": 313,
+      "r": 349,
+      "r_squared": 121801,
+      "recursion_stats": {
+        "K4_entries_per_factor": 455625,
+        "K_shapes": {
+          "1": [
+            9,
+            36
+          ],
+          "2": [
+            36,
+            225
+          ],
+          "4": [
+            225,
+            2025
+          ]
+        },
+        "U10_exact_all_masks": true,
+        "U10_mask0_cp_terms": 260,
+        "U10_mask0_keys": 8,
+        "cutoff": 16,
+        "dense_81_K4_ambient_81_shape": [
+          3722974109001,
+          4131521869665093687729
+        ],
+        "dense_81_K4_materialized_bytes_lower_bound": 344762617774658203125000,
+        "dense_81_K4_product_section_shape": [
+          2562890625,
+          16815125390625
+        ],
+        "dense_81_row_entries_checked": 303750,
+        "dense_81_row_length": 50625,
+        "dense_81_row_negative_shift_detected": true,
+        "dense_81_rows_checked": 6,
+        "dense_81_rows_exact": true,
+        "direct_table_terms_used_for_validation": 119,
+        "k4_frame_exact": true,
+        "k4_negative_shift_detected": true,
+        "levels": {
+          "1": {
+            "limit": 16,
+            "masks": {
+              "(0, 0)": {
+                "cp_terms": 260,
+                "exact_vs_direct": true,
+                "keys": 8
+              },
+              "(0, 1)": {
+                "cp_terms": 3506,
+                "exact_vs_direct": true,
+                "keys": 16
+              },
+              "(1, 0)": {
+                "cp_terms": 3506,
+                "exact_vs_direct": true,
+                "keys": 16
+              },
+              "(1, 1)": {
+                "cp_terms": 1775,
+                "exact_vs_direct": true,
+                "keys": 10
+              }
+            },
+            "square_terms": 11515
+          },
+          "2": {
+            "limit": 8,
+            "masks": {
+              "(0, 0)": {
+                "cp_terms": 70,
+                "exact_vs_direct": true,
+                "keys": 6
+              },
+              "(0, 1)": {
+                "cp_terms": 144,
+                "exact_vs_direct": true,
+                "keys": 8
+              },
+              "(1, 0)": {
+                "cp_terms": 144,
+                "exact_vs_direct": true,
+                "keys": 8
+              },
+              "(1, 1)": {
+                "cp_terms": 358,
+                "exact_vs_direct": true,
+                "keys": 7
+              }
+            },
+            "square_terms": 837
+          },
+          "4": {
+            "limit": 4,
+            "masks": {
+              "(0, 0)": {
+                "cp_terms": 11,
+                "exact_vs_direct": true,
+                "keys": 3
+              },
+              "(0, 1)": {
+                "cp_terms": 50,
+                "exact_vs_direct": true,
+                "keys": 6
+              },
+              "(1, 0)": {
+                "cp_terms": 50,
+                "exact_vs_direct": true,
+                "keys": 6
+              },
+              "(1, 1)": {
+                "cp_terms": 4,
+                "exact_vs_direct": true,
+                "keys": 3
+              }
+            },
+            "square_terms": 65
+          }
+        },
+        "m": 2,
+        "name": "larger_p313_r349",
+        "negative_omitted_direct_term_detected": true,
+        "p": 313,
+        "plane_box_points": 121801,
+        "plane_box_points_enumerated": 0,
+        "r": 349,
+        "r2_traversed": false,
+        "square_terms_by_level": {
+          "1": 11515,
+          "2": 837,
+          "4": 65
+        },
+        "stored_K4_kronecker_factors": 4,
+        "t": 17,
+        "terminal_minimum_terms_D8": 9
+      },
+      "setup_fields_equal": true,
+      "stats_exact_equal_excluding_wall": true,
+      "t": 17,
+      "tables_exact_equal": true
+    }
+  ],
+  "findings": [
+    "Original get_tensor/inner_inverse is eliminated: only 6 independent rows of S are scanned and 36 pairs are evaluated, recovering the identical K1/K2/K4 matrices on all four curves with no r x (r+6) augmented matrix or r^2 a/b/values arrays.",
+    "Original norm_W p^2 square-map is eliminated in fast_plane_label_setup: norm_W is recovered from three already-computed E[3] points (or route.fast_norm_w fallback), with zero p^2 pair iterations in the tested curves.",
+    "K4 terminal-to-U_{1,0} tables and all stats are bit-identical before/after replacement on p19/r13, p37/r31, p67/r73 and p313/r349; fast path makes zero original inner_inverse and norm_W calls.",
+    "Remaining fixed CP term costs are unchanged: D=1 square 11,515, U10 mask-0 CP 260, dense rows 6x50,625=303,750; r^2 plane-box scan remains absent but no sub-r^2 raw-work claim is made."
+  ],
+  "gate": "s4-k4-hidden-setup-elimination",
+  "limits": [
+    "The fixed-grid lift inversions (15x15/45x45/153x153) remain constant in r; fast_get_tensor uses exact int64 with an explicit p^2*dim overflow guard for tested p<=313.",
+    "Fast norm_W uses already-computed E[3] points; if no three usable E[3] points exist it falls back to route.fast_norm_w, whose worst-case search fallback remains p^2 (not exercised on the four tested curves).",
+    "No Lp[1/2,O(1)], 100x, or 256-bit claim."
+  ],
+  "peak_rss_kib": 908116,
+  "wall_seconds": 14.893811599875335
+}
