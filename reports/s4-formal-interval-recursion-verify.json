@@ -1,0 +1,87 @@
+{
+  "audit_conclusion": "All 3 curves exact parity, negative residue mismatch true, support still r^2, smoke 301; no Lp/100x/256-bit claim",
+  "audited_commit": "0e2c3f7",
+  "curves": [
+    {
+      "B_orthogonal": true,
+      "D_dD_formal_vs_4db": true,
+      "K_exact_independent": true,
+      "K_rank": 323,
+      "K_rows": 328,
+      "label_f2_ratio_direct_over_interval": 4.506666666666667,
+      "label_interval_vs_direct": true,
+      "name": "canonical_p19_r13",
+      "negative_mu_ok": false,
+      "negative_nonisotropic_ok": false,
+      "negative_residue_mismatch": true,
+      "p": 19,
+      "plane_or_witness": true,
+      "r": 13,
+      "route_f2_total": 27702,
+      "t_hat_matches_t": true
+    },
+    {
+      "B_orthogonal": true,
+      "D_dD_formal_vs_4db": true,
+      "K_exact_independent": true,
+      "K_rank": 323,
+      "K_rows": 328,
+      "label_f2_ratio_direct_over_interval": 4.884848484848485,
+      "label_interval_vs_direct": true,
+      "name": "larger_p37_r31",
+      "negative_mu_ok": false,
+      "negative_nonisotropic_ok": false,
+      "negative_residue_mismatch": true,
+      "p": 37,
+      "plane_or_witness": true,
+      "r": 31,
+      "route_f2_total": 188552,
+      "t_hat_matches_t": true
+    },
+    {
+      "B_orthogonal": true,
+      "D_dD_formal_vs_4db": true,
+      "K_exact_independent": true,
+      "K_rank": 323,
+      "K_rows": 328,
+      "label_f2_ratio_direct_over_interval": 5.061333333333334,
+      "label_interval_vs_direct": true,
+      "name": "larger_p67_r73",
+      "negative_mu_ok": false,
+      "negative_nonisotropic_ok": false,
+      "negative_residue_mismatch": true,
+      "p": 67,
+      "plane_or_witness": true,
+      "r": 73,
+      "route_f2_total": 60205,
+      "t_hat_matches_t": true
+    }
+  ],
+  "discrepancies": [
+    "wall/rss differ host-run: committed report 11.45s/422440KiB vs fresh replay 15.24s/111128KiB; counts unchanged"
+  ],
+  "fresh_archive": true,
+  "fresh_peak_rss_kib": 111128,
+  "fresh_wall_seconds": 15.243891899997834,
+  "gate": "s4-formal-interval-recursion-verify",
+  "r_squared": [
+    169,
+    961,
+    5329
+  ],
+  "smoke_ok": [
+    true,
+    true,
+    true
+  ],
+  "smoke_points": [
+    301,
+    301,
+    301
+  ],
+  "support_weights_nnz": [
+    169,
+    961,
+    5329
+  ]
+}
