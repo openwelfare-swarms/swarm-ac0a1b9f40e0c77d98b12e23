@@ -1,0 +1,481 @@
+{
+  "advisor_gate": {
+    "concrete_falsification": "p19/p37 support_stats.orbit_sizes is simplified {G:A-1}, and global req_list evaluated entries 283/2003 exceed minimal 155/1673; generic p67/313/1087/p15 obstruction E=r^2+2 exact.",
+    "evidence_path": "reports/s4_symbolic_orbit_generation_verify_advisor.txt",
+    "evidence_sha256": "51425d949448cd7e8a8294ea6f673839acd08562ada7cc46e812bd4c88eaa6fd",
+    "response": "Default Astra returned policy Blocked (ECDLP scope refusal), no repository inspection and no recommendation.",
+    "status": "returned_policy_blocked"
+  },
+  "candidate": {
+    "code_commit": "e4c16a5efabccdda94208b4d2f9b09c265e08b43",
+    "committed_json_sha256": "30de7dc89a5a599ca8a391bcb833a4383018225d5e94f52132b211e3d73c1104",
+    "replay_deterministic_equal": true,
+    "replay_json_sha256": "a7dbb0fe6cc8c9f3b937999d32dece45f4877f8d2ea89cb2246eab28ef56bb02",
+    "replay_peak_rss_kib": 245248,
+    "replay_stdout_sha256": "87add461fb9db254c6777741b41c4cd9ef827117bbf4b7397005aae88377ffa1",
+    "replay_wall_seconds": 109.62436529999832,
+    "report_commit": "ebdde44",
+    "script_sha256": "87d9005078110d80c056f1b94c741d9a4cfb23072fa4449661be211a68e1fb18"
+  },
+  "checks": {
+    "all_counters_zero": true,
+    "all_routes_exact": true,
+    "clean_replay_deterministic_equal": true,
+    "formal_results_exact_6_of_6": true,
+    "independent_counts_and_formulas_match": true,
+    "no_r2_scan_source_and_counters": true,
+    "p15_fp_muls_exact": true,
+    "slope_last_pair_ge_1_999": true
+  },
+  "environment": {
+    "platform": "Linux-7.3.6-arch1-2-x86_64-with-glibc2.44",
+    "python": "3.14.10"
+  },
+  "formal_results": {
+    "expected_sha256": "0eb51e23e50c25f1a9d8641404046b1a5d8fea81b66a65f31c64e49bb3d6eecc",
+    "line_count": 6,
+    "returncode": 0,
+    "six_lines_exact": true,
+    "stdout_exact": true,
+    "stdout_sha256": "0eb51e23e50c25f1a9d8641404046b1a5d8fea81b66a65f31c64e49bb3d6eecc"
+  },
+  "gate": "s4-symbolic-orbit-generation-verify",
+  "hashes": {
+    "md": "c5db68e9b831425b672adac03aea2c0b5df4da9aebb47ee53ff534e57df1d779",
+    "script": "6755c8bb2ae90d744a41228b8a325d792c6f450dce1c6e2cb766ade85465f68c"
+  },
+  "histogram_discrepancies": [
+    "canonical_p19_r13",
+    "larger_p37_r31"
+  ],
+  "no_scan": {
+    "all_source_checks": true,
+    "checks": {
+      "batch_no_r_squared_grid": true,
+      "fast_no_meshgrid": true,
+      "fast_no_nested_r_grid": true,
+      "line_no_r_squared_grid": true,
+      "line_uses_np_arange_r": true,
+      "line_uses_range_r_plus_1": true
+    },
+    "note": "No r^2 grid scan; symbolic line/coset tables are O(r). The contraction still generates r^2/24 representative points and evaluates req entries per representative.",
+    "projective_line_and_coset_tables_le_2r": true,
+    "r2_scan_counters_zero_all_rows": true,
+    "source_file": "/tmp/ebdde-verify.Lm4GCN/scripts/s4_k4_stream_noquadratic.py",
+    "source_sha256": "c631c9cb69ed5c6be449226fa06764300e4b414896b6bc3f3b5986581fe8f56a"
+  },
+  "p15_fp_muls": 10147731743,
+  "p15_fp_ratio": 36.41666669746925,
+  "reproduction": "Extract e4c16a5 and ebdde44 fresh, run candidate scripts/s4_symbolic_orbit_generation.py --out-json replay.json, then scripts/s4_symbolic_orbit_generation_verify.py --candidate-root <e4c16a5> --candidate-json replay.json --committed-json reports/s4-symbolic-orbit-generation.json --candidate-stdout candidate.stdout",
+  "resource": {
+    "peak_rss_kib": 114956,
+    "wall_seconds": 3.1562530999653973
+  },
+  "row_checks": {
+    "all_counts_and_routes_ok": true,
+    "counters_zero_all": true,
+    "obstruction_rows": [
+      {
+        "A_formula_match": true,
+        "entries_r2_plus_2": true,
+        "f2_muls_formula": 15993,
+        "fp_muls_over_r2": 36.418277350347154,
+        "free_order24": true,
+        "p15_fp_muls_formula": null,
+        "r": 73,
+        "req_24": true
+      },
+      {
+        "A_formula_match": true,
+        "entries_r2_plus_2": true,
+        "f2_muls_formula": 365409,
+        "fp_muls_over_r2": 36.41673713680512,
+        "free_order24": true,
+        "p15_fp_muls_formula": null,
+        "r": 349,
+        "req_24": true
+      },
+      {
+        "A_formula_match": true,
+        "entries_r2_plus_2": true,
+        "f2_muls_formula": 3544713,
+        "fp_muls_over_r2": 36.41667393101884,
+        "free_order24": true,
+        "p15_fp_muls_formula": null,
+        "r": 1087,
+        "req_24": true
+      },
+      {
+        "A_formula_match": true,
+        "entries_r2_plus_2": true,
+        "f2_muls_formula": 835968753,
+        "fp_muls_over_r2": 36.41666669746925,
+        "free_order24": true,
+        "p15_fp_muls_formula": 10147731743,
+        "r": 16693,
+        "req_24": true
+      }
+    ],
+    "route_ok_all": true,
+    "rows": [
+      {
+        "counters_zero": true,
+        "counts_match": true,
+        "expanded_entries_formula": 283,
+        "free_order24": false,
+        "group_order": 72,
+        "independent_line_counts": {
+          "nonzero_orbit_representatives": 5,
+          "projective_line_orbits": 3,
+          "special_line_orbits": 1,
+          "support_orbits": 6
+        },
+        "multiplier_lambdas": [
+          1,
+          3,
+          4,
+          9,
+          10,
+          12
+        ],
+        "name": "canonical_p19_r13",
+        "nonidentity_fixed_lines": 16,
+        "obstruction": null,
+        "operation_formula_match": true,
+        "orbit_histogram": {
+          "candidate_evaluated_entries": 283,
+          "candidate_nonzero_histogram": {
+            "72": 5
+          },
+          "direct_minimal_expanded_entries": 155,
+          "true_nonzero_histogram": {
+            "24": 4,
+            "72": 1
+          },
+          "true_orbits_including_origin": {
+            "1": 1,
+            "24": 4,
+            "72": 1
+          }
+        },
+        "orbit_histogram_exact": false,
+        "origin_required_entries": 3,
+        "p": 19,
+        "per_rep_fp_muls_formula": 2362,
+        "r": 13,
+        "r2": 169,
+        "required_entries_per_generic_orbit": 56,
+        "route_ok": true,
+        "t_hat": 7,
+        "t_hat_P_equals_Q": true,
+        "total_f2_muls_formula": 849,
+        "total_fp_muls_formula": 11855
+      },
+      {
+        "counters_zero": true,
+        "counts_match": true,
+        "expanded_entries_formula": 2003,
+        "free_order24": false,
+        "group_order": 24,
+        "independent_line_counts": {
+          "nonzero_orbit_representatives": 50,
+          "projective_line_orbits": 4,
+          "special_line_orbits": 1,
+          "support_orbits": 51
+        },
+        "multiplier_lambdas": [
+          1,
+          30
+        ],
+        "name": "larger_p37_r31",
+        "nonidentity_fixed_lines": 8,
+        "obstruction": null,
+        "operation_formula_match": true,
+        "orbit_histogram": {
+          "candidate_evaluated_entries": 2003,
+          "candidate_nonzero_histogram": {
+            "24": 50
+          },
+          "direct_minimal_expanded_entries": 1673,
+          "true_nonzero_histogram": {
+            "24": 35,
+            "8": 15
+          },
+          "true_orbits_including_origin": {
+            "1": 1,
+            "24": 35,
+            "8": 15
+          }
+        },
+        "orbit_histogram_exact": false,
+        "origin_required_entries": 3,
+        "p": 37,
+        "per_rep_fp_muls_formula": 1114,
+        "r": 31,
+        "r2": 961,
+        "required_entries_per_generic_orbit": 40,
+        "route_ok": true,
+        "t_hat": 12,
+        "t_hat_P_equals_Q": true,
+        "total_f2_muls_formula": 6009,
+        "total_fp_muls_formula": 55745
+      },
+      {
+        "counters_zero": true,
+        "counts_match": true,
+        "expanded_entries_formula": 5331,
+        "free_order24": true,
+        "group_order": 24,
+        "independent_line_counts": {
+          "nonzero_orbit_representatives": 222,
+          "projective_line_orbits": 20,
+          "special_line_orbits": 3,
+          "support_orbits": 223
+        },
+        "multiplier_lambdas": [
+          1,
+          8,
+          9,
+          64,
+          65,
+          72
+        ],
+        "name": "larger_p67_r73",
+        "nonidentity_fixed_lines": 0,
+        "obstruction": {
+          "A_formula_match": true,
+          "entries_r2_plus_2": true,
+          "f2_muls_formula": 15993,
+          "fp_muls_over_r2": 36.418277350347154,
+          "free_order24": true,
+          "p15_fp_muls_formula": null,
+          "r": 73,
+          "req_24": true
+        },
+        "operation_formula_match": true,
+        "orbit_histogram": {
+          "candidate_evaluated_entries": 5331,
+          "candidate_nonzero_histogram": {
+            "24": 222
+          },
+          "direct_minimal_expanded_entries": 5331,
+          "true_nonzero_histogram": {
+            "24": 222
+          },
+          "true_orbits_including_origin": {
+            "1": 1,
+            "24": 222
+          }
+        },
+        "orbit_histogram_exact": true,
+        "origin_required_entries": 3,
+        "p": 67,
+        "per_rep_fp_muls_formula": 874,
+        "r": 73,
+        "r2": 5329,
+        "required_entries_per_generic_orbit": 24,
+        "route_ok": true,
+        "t_hat": 3,
+        "t_hat_P_equals_Q": true,
+        "total_f2_muls_formula": 15993,
+        "total_fp_muls_formula": 194073
+      },
+      {
+        "counters_zero": true,
+        "counts_match": true,
+        "expanded_entries_formula": 121803,
+        "free_order24": true,
+        "group_order": 24,
+        "independent_line_counts": {
+          "nonzero_orbit_representatives": 5075,
+          "projective_line_orbits": 89,
+          "special_line_orbits": 3,
+          "support_orbits": 5076
+        },
+        "multiplier_lambdas": [
+          1,
+          122,
+          123,
+          226,
+          227,
+          348
+        ],
+        "name": "larger_p313_r349",
+        "nonidentity_fixed_lines": 0,
+        "obstruction": {
+          "A_formula_match": true,
+          "entries_r2_plus_2": true,
+          "f2_muls_formula": 365409,
+          "fp_muls_over_r2": 36.41673713680512,
+          "free_order24": true,
+          "p15_fp_muls_formula": null,
+          "r": 349,
+          "req_24": true
+        },
+        "operation_formula_match": true,
+        "orbit_histogram": {
+          "candidate_evaluated_entries": 121803,
+          "candidate_nonzero_histogram": {
+            "24": 5075
+          },
+          "direct_minimal_expanded_entries": 121803,
+          "true_nonzero_histogram": {
+            "24": 5075
+          },
+          "true_orbits_including_origin": {
+            "1": 1,
+            "24": 5075
+          }
+        },
+        "orbit_histogram_exact": true,
+        "origin_required_entries": 3,
+        "p": 313,
+        "per_rep_fp_muls_formula": 874,
+        "r": 349,
+        "r2": 121801,
+        "required_entries_per_generic_orbit": 24,
+        "route_ok": true,
+        "t_hat": 17,
+        "t_hat_P_equals_Q": true,
+        "total_f2_muls_formula": 365409,
+        "total_fp_muls_formula": 4435595
+      },
+      {
+        "counters_zero": true,
+        "counts_match": true,
+        "expanded_entries_formula": 1181571,
+        "free_order24": true,
+        "group_order": 24,
+        "independent_line_counts": {
+          "nonzero_orbit_representatives": 49232,
+          "projective_line_orbits": 272,
+          "special_line_orbits": 0,
+          "support_orbits": 49233
+        },
+        "multiplier_lambdas": [
+          1,
+          257,
+          258,
+          829,
+          830,
+          1086
+        ],
+        "name": "p1033_r1087",
+        "nonidentity_fixed_lines": 0,
+        "obstruction": {
+          "A_formula_match": true,
+          "entries_r2_plus_2": true,
+          "f2_muls_formula": 3544713,
+          "fp_muls_over_r2": 36.41667393101884,
+          "free_order24": true,
+          "p15_fp_muls_formula": null,
+          "r": 1087,
+          "req_24": true
+        },
+        "operation_formula_match": true,
+        "orbit_histogram": null,
+        "orbit_histogram_exact": null,
+        "origin_required_entries": 3,
+        "p": 1033,
+        "per_rep_fp_muls_formula": 874,
+        "r": 1087,
+        "r2": 1181569,
+        "required_entries_per_generic_orbit": 24,
+        "route_ok": true,
+        "t_hat": 7,
+        "t_hat_P_equals_Q": true,
+        "total_f2_muls_formula": 3544713,
+        "total_fp_muls_formula": 43028813
+      },
+      {
+        "counters_zero": true,
+        "counts_match": true,
+        "expanded_entries_formula": 278656251,
+        "free_order24": true,
+        "group_order": 24,
+        "independent_line_counts": {
+          "nonzero_orbit_representatives": 11610677,
+          "projective_line_orbits": 4175,
+          "special_line_orbits": 3,
+          "support_orbits": 11610678
+        },
+        "multiplier_lambdas": [
+          1,
+          5153,
+          5154,
+          11539,
+          11540,
+          16692
+        ],
+        "name": "p16477_r16693",
+        "nonidentity_fixed_lines": 0,
+        "obstruction": {
+          "A_formula_match": true,
+          "entries_r2_plus_2": true,
+          "f2_muls_formula": 835968753,
+          "fp_muls_over_r2": 36.41666669746925,
+          "free_order24": true,
+          "p15_fp_muls_formula": 10147731743,
+          "r": 16693,
+          "req_24": true
+        },
+        "operation_formula_match": true,
+        "orbit_histogram": null,
+        "orbit_histogram_exact": null,
+        "origin_required_entries": 3,
+        "p": 16477,
+        "per_rep_fp_muls_formula": 874,
+        "r": 16693,
+        "r2": 278656249,
+        "required_entries_per_generic_orbit": 24,
+        "route_ok": true,
+        "t_hat": 7,
+        "t_hat_P_equals_Q": true,
+        "total_f2_muls_formula": 835968753,
+        "total_fp_muls_formula": 10147731743
+      }
+    ]
+  },
+  "slopes": {
+    "candidate_scaling": {
+      "below_2": true,
+      "fit_rungs": [
+        31,
+        73,
+        349,
+        1087,
+        16693
+      ],
+      "fp_mul_log_slope": 1.9498198366922128,
+      "last_pair": {
+        "fp_mul_exponent": 1.9999999272824507,
+        "r_pair": [
+          1087,
+          16693
+        ],
+        "support_orbit_exponent": 1.9999929041066236
+      },
+      "support_orbit_log_slope": 1.9736135090039177
+    },
+    "fit_rungs": [
+      31,
+      73,
+      349,
+      1087,
+      16693
+    ],
+    "fp_mul_ols_slope": 1.9498198366922121,
+    "last_pair": {
+      "fp_mul_exponent": 1.9999999272824507,
+      "r_pair": [
+        1087,
+        16693
+      ],
+      "support_orbit_exponent": 1.9999929041066236
+    },
+    "support_orbit_ols_slope": 1.9736135090039175
+  },
+  "status": "Verified: O(r) symbolic support tables and no-r^2 grid scan, exact route through p15, and generic 24-entry Omega(r^2) obstruction; metadata discrepancies recorded for p19/p37 orbit histograms/global req counts.",
+  "verdict": "Verified for counts, no-scan generation, route parity, and obstruction. Refuted only the stronger false reading that p19/p37 support_stats histograms or evaluated counts are minimal orbit histograms/entries.",
+  "verification_script": "scripts/s4_symbolic_orbit_generation_verify.py"
+}
