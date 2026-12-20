@@ -1,0 +1,611 @@
+{
+  "fifteen_bit": {
+    "ball_H40": {
+      "arrays_compared_81x5": 105,
+      "ball_points": 37,
+      "ball_values_direct": [
+        [
+          8901,
+          0
+        ],
+        [
+          13130,
+          0
+        ],
+        [
+          5371,
+          0
+        ]
+      ],
+      "ball_values_recurrence_convention": [
+        [
+          8901,
+          0
+        ],
+        [
+          13130,
+          0
+        ],
+        [
+          5371,
+          0
+        ]
+      ],
+      "exact_all_81x5_channels": true,
+      "exact_all_three_specs": true,
+      "fast_K_no_inner_inverse": true,
+      "fast_norm_W_no_p2": true,
+      "jet_pairs": 3355,
+      "jet_terms": 37,
+      "key_mismatch_count": 0,
+      "legacy_K_parity": null,
+      "mismatch_81x5": 0,
+      "negative_omit_key_detected": true,
+      "support_keys": 21,
+      "wall_seconds": 5.64717200002633
+    },
+    "counters": {
+      "cf_get_tensor": 0,
+      "find_E3_points": 0,
+      "full_box_table": 0,
+      "inner_inverse": 0,
+      "meshgrid": 0,
+      "original_norm_W": 0
+    },
+    "name": "p16477_r16693",
+    "orbit_comparison": {
+      "all_exact": true,
+      "fields": {
+        "D_total": true,
+        "alpha": true,
+        "beta": true,
+        "c": true,
+        "dD_totals": true
+      },
+      "orbit_provider_wall_seconds": 108.82473900000332,
+      "orbit_support_points": 139328125
+    },
+    "p": 16477,
+    "peak_rss_kib": 411644,
+    "r": 16693,
+    "r2": 278656249,
+    "required_terms": {
+      "brine_orbit_selected_tensor_terms": 835968747,
+      "composed_stream_label_terms": 835968747,
+      "ead964e_stream_label_terms": 835968747,
+      "inversion_pairs_used": 0,
+      "r2_plane_points_streamed": 278656249
+    },
+    "route": {
+      "K_bad_pairs": 0,
+      "K_certificate": true,
+      "K_rank_flint": 323,
+      "K_rows_built": 328,
+      "To_symmetric": true,
+      "derivative_bad_pairs": 0,
+      "derivative_pairs_checked": 6,
+      "eq_ok": true,
+      "multi": 33,
+      "negatives": {},
+      "no_q_index": true,
+      "ok": true,
+      "rank_To": 16,
+      "ratio_groups": 4,
+      "simple": 32,
+      "t_hat": 7,
+      "t_hat_check": true,
+      "wall_seconds": 110.84095270000398,
+      "zeros": 65
+    },
+    "stream_stats": {
+      "exact_fp_ops_formula": 108675937110,
+      "factor_evals": 3343874988,
+      "full_81_plane_tables_materialized": 0,
+      "inversion_pairs_used": 0,
+      "label_terms": 835968747,
+      "plane_arrays_allocated": 0,
+      "plane_points_streamed": 278656249,
+      "stream_batches": 1063,
+      "stream_chunk_points": 262144,
+      "weight_arrays_allocated": 0
+    },
+    "wall_seconds": 225.3428622999927
+  },
+  "gate": "s4-frontier-compose-wren",
+  "limits": [
+    "full-box contraction remains Theta(r^2) scalar work: r^2 points, 3r^2 label terms, 0 inversion pairs",
+    "47755f8 recurrence derivative channels use fixed-K shift_forms and are validated on the H=40 ball; route dD uses physical dC_cf via the streamed labels",
+    "no sub-r^2, Lp[1/2,O(1)], 100x or 256-bit claim"
+  ],
+  "operation_model": "exact Fp/Fp2 arithmetic; fused K4 jet-CP recurrence with fast O(r) K and E3-derived norm_W; direct [0,r)^2 physical-label stream with O(chunk) live vectors; deep.analytic_dl reconstructs D/dD",
+  "peak_rss_kib": 411644,
+  "provenance": {
+    "brine_orbit_provider": "636907b",
+    "sable_preaudit": "a85d4e5",
+    "wren_cp_compression": "47755f8236648fda1fe8e757d68c6a0253441bcc",
+    "wren_fusion": "ead964ee001472fcc1fc2d35ea680c8d54b1b417"
+  },
+  "rows": [
+    {
+      "ball_H40": {
+        "arrays_compared_81x5": 105,
+        "ball_points": 37,
+        "ball_values_direct": [
+          [
+            11,
+            0
+          ],
+          [
+            17,
+            0
+          ],
+          [
+            11,
+            0
+          ]
+        ],
+        "ball_values_recurrence_convention": [
+          [
+            11,
+            0
+          ],
+          [
+            17,
+            0
+          ],
+          [
+            11,
+            0
+          ]
+        ],
+        "exact_all_81x5_channels": true,
+        "exact_all_three_specs": true,
+        "fast_K_no_inner_inverse": true,
+        "fast_norm_W_no_p2": true,
+        "jet_pairs": 3355,
+        "jet_terms": 37,
+        "key_mismatch_count": 0,
+        "legacy_K_parity": {
+          "K1_equal": true,
+          "K2_equal": true,
+          "K4_equal": true,
+          "all_equal": true
+        },
+        "mismatch_81x5": 0,
+        "negative_omit_key_detected": true,
+        "support_keys": 21,
+        "wall_seconds": 0.531654599995818
+      },
+      "counters": {
+        "cf_get_tensor": 0,
+        "find_E3_points": 0,
+        "full_box_table": 0,
+        "inner_inverse": 0,
+        "meshgrid": 0,
+        "original_norm_W": 0
+      },
+      "name": "canonical_p19_r13",
+      "orbit_comparison": {
+        "all_exact": true,
+        "fields": {
+          "D_total": true,
+          "alpha": true,
+          "beta": true,
+          "c": true,
+          "dD_totals": true
+        },
+        "orbit_provider_wall_seconds": 0.007265200023539364,
+        "orbit_support_points": 85
+      },
+      "p": 19,
+      "peak_rss_kib": 105384,
+      "r": 13,
+      "r2": 169,
+      "required_terms": {
+        "brine_orbit_selected_tensor_terms": 507,
+        "composed_stream_label_terms": 507,
+        "ead964e_stream_label_terms": 507,
+        "inversion_pairs_used": 0,
+        "r2_plane_points_streamed": 169
+      },
+      "route": {
+        "K_bad_pairs": 0,
+        "K_certificate": false,
+        "K_rank_flint": 323,
+        "K_rows_built": 328,
+        "To_symmetric": true,
+        "derivative_bad_pairs": 0,
+        "derivative_pairs_checked": 49,
+        "eq_ok": true,
+        "multi": 33,
+        "negatives": {
+          "negative_mu": {
+            "eq_ok": true,
+            "expected_fail": true,
+            "ok": false
+          },
+          "negative_nonisotropic": {
+            "eq_ok": true,
+            "expected_fail": true,
+            "ok": false
+          }
+        },
+        "no_q_index": true,
+        "ok": true,
+        "rank_To": 16,
+        "ratio_groups": 4,
+        "simple": 32,
+        "t_hat": 7,
+        "t_hat_check": true,
+        "wall_seconds": 0.044144999992568046,
+        "zeros": 65
+      },
+      "stream_stats": {
+        "exact_fp_ops_formula": 65910,
+        "factor_evals": 2028,
+        "full_81_plane_tables_materialized": 0,
+        "inversion_pairs_used": 0,
+        "label_terms": 507,
+        "plane_arrays_allocated": 0,
+        "plane_points_streamed": 169,
+        "stream_batches": 13,
+        "stream_chunk_points": 14,
+        "weight_arrays_allocated": 0
+      },
+      "wall_seconds": 0.8335581999854185
+    },
+    {
+      "ball_H40": {
+        "arrays_compared_81x5": 105,
+        "ball_points": 37,
+        "ball_values_direct": [
+          [
+            12,
+            0
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            17,
+            0
+          ]
+        ],
+        "ball_values_recurrence_convention": [
+          [
+            12,
+            0
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            17,
+            0
+          ]
+        ],
+        "exact_all_81x5_channels": true,
+        "exact_all_three_specs": true,
+        "fast_K_no_inner_inverse": true,
+        "fast_norm_W_no_p2": true,
+        "jet_pairs": 3355,
+        "jet_terms": 37,
+        "key_mismatch_count": 0,
+        "legacy_K_parity": {
+          "K1_equal": true,
+          "K2_equal": true,
+          "K4_equal": true,
+          "all_equal": true
+        },
+        "mismatch_81x5": 0,
+        "negative_omit_key_detected": true,
+        "support_keys": 21,
+        "wall_seconds": 0.5415372000425123
+      },
+      "counters": {
+        "cf_get_tensor": 0,
+        "find_E3_points": 0,
+        "full_box_table": 0,
+        "inner_inverse": 0,
+        "meshgrid": 0,
+        "original_norm_W": 0
+      },
+      "name": "larger_p37_r31",
+      "orbit_comparison": {
+        "all_exact": true,
+        "fields": {
+          "D_total": true,
+          "alpha": true,
+          "beta": true,
+          "c": true,
+          "dD_totals": true
+        },
+        "orbit_provider_wall_seconds": 0.006452200002968311,
+        "orbit_support_points": 481
+      },
+      "p": 37,
+      "peak_rss_kib": 105624,
+      "r": 31,
+      "r2": 961,
+      "required_terms": {
+        "brine_orbit_selected_tensor_terms": 2883,
+        "composed_stream_label_terms": 2883,
+        "ead964e_stream_label_terms": 2883,
+        "inversion_pairs_used": 0,
+        "r2_plane_points_streamed": 961
+      },
+      "route": {
+        "K_bad_pairs": 0,
+        "K_certificate": false,
+        "K_rank_flint": 323,
+        "K_rows_built": 328,
+        "To_symmetric": true,
+        "derivative_bad_pairs": 0,
+        "derivative_pairs_checked": 256,
+        "eq_ok": true,
+        "multi": 33,
+        "negatives": {},
+        "no_q_index": true,
+        "ok": true,
+        "rank_To": 16,
+        "ratio_groups": 4,
+        "simple": 32,
+        "t_hat": 12,
+        "t_hat_check": true,
+        "wall_seconds": 0.09865709999576211,
+        "zeros": 65
+      },
+      "stream_stats": {
+        "exact_fp_ops_formula": 374790,
+        "factor_evals": 11532,
+        "full_81_plane_tables_materialized": 0,
+        "inversion_pairs_used": 0,
+        "label_terms": 2883,
+        "plane_arrays_allocated": 0,
+        "plane_points_streamed": 961,
+        "stream_batches": 13,
+        "stream_chunk_points": 80,
+        "weight_arrays_allocated": 0
+      },
+      "wall_seconds": 0.7378272000350989
+    },
+    {
+      "ball_H40": {
+        "arrays_compared_81x5": 105,
+        "ball_points": 37,
+        "ball_values_direct": [
+          [
+            40,
+            0
+          ],
+          [
+            61,
+            0
+          ],
+          [
+            57,
+            0
+          ]
+        ],
+        "ball_values_recurrence_convention": [
+          [
+            40,
+            0
+          ],
+          [
+            61,
+            0
+          ],
+          [
+            57,
+            0
+          ]
+        ],
+        "exact_all_81x5_channels": true,
+        "exact_all_three_specs": true,
+        "fast_K_no_inner_inverse": true,
+        "fast_norm_W_no_p2": true,
+        "jet_pairs": 3355,
+        "jet_terms": 37,
+        "key_mismatch_count": 0,
+        "legacy_K_parity": {
+          "K1_equal": true,
+          "K2_equal": true,
+          "K4_equal": true,
+          "all_equal": true
+        },
+        "mismatch_81x5": 0,
+        "negative_omit_key_detected": true,
+        "support_keys": 21,
+        "wall_seconds": 0.5941723000141792
+      },
+      "counters": {
+        "cf_get_tensor": 0,
+        "find_E3_points": 0,
+        "full_box_table": 0,
+        "inner_inverse": 0,
+        "meshgrid": 0,
+        "original_norm_W": 0
+      },
+      "name": "larger_p67_r73",
+      "orbit_comparison": {
+        "all_exact": true,
+        "fields": {
+          "D_total": true,
+          "alpha": true,
+          "beta": true,
+          "c": true,
+          "dD_totals": true
+        },
+        "orbit_provider_wall_seconds": 0.010969299997668713,
+        "orbit_support_points": 2665
+      },
+      "p": 67,
+      "peak_rss_kib": 106152,
+      "r": 73,
+      "r2": 5329,
+      "required_terms": {
+        "brine_orbit_selected_tensor_terms": 15987,
+        "composed_stream_label_terms": 15987,
+        "ead964e_stream_label_terms": 15987,
+        "inversion_pairs_used": 0,
+        "r2_plane_points_streamed": 5329
+      },
+      "route": {
+        "K_bad_pairs": 0,
+        "K_certificate": false,
+        "K_rank_flint": 323,
+        "K_rows_built": 328,
+        "To_symmetric": true,
+        "derivative_bad_pairs": 0,
+        "derivative_pairs_checked": 1369,
+        "eq_ok": true,
+        "multi": 33,
+        "negatives": {},
+        "no_q_index": true,
+        "ok": true,
+        "rank_To": 16,
+        "ratio_groups": 4,
+        "simple": 32,
+        "t_hat": 3,
+        "t_hat_check": true,
+        "wall_seconds": 0.09685509995324537,
+        "zeros": 65
+      },
+      "stream_stats": {
+        "exact_fp_ops_formula": 2078310,
+        "factor_evals": 63948,
+        "full_81_plane_tables_materialized": 0,
+        "inversion_pairs_used": 0,
+        "label_terms": 15987,
+        "plane_arrays_allocated": 0,
+        "plane_points_streamed": 5329,
+        "stream_batches": 13,
+        "stream_chunk_points": 444,
+        "weight_arrays_allocated": 0
+      },
+      "wall_seconds": 0.7852559000020847
+    },
+    {
+      "ball_H40": {
+        "arrays_compared_81x5": 105,
+        "ball_points": 37,
+        "ball_values_direct": [
+          [
+            168,
+            0
+          ],
+          [
+            92,
+            0
+          ],
+          [
+            237,
+            0
+          ]
+        ],
+        "ball_values_recurrence_convention": [
+          [
+            168,
+            0
+          ],
+          [
+            92,
+            0
+          ],
+          [
+            237,
+            0
+          ]
+        ],
+        "exact_all_81x5_channels": true,
+        "exact_all_three_specs": true,
+        "fast_K_no_inner_inverse": true,
+        "fast_norm_W_no_p2": true,
+        "jet_pairs": 3355,
+        "jet_terms": 37,
+        "key_mismatch_count": 0,
+        "legacy_K_parity": {
+          "K1_equal": true,
+          "K2_equal": true,
+          "K4_equal": true,
+          "all_equal": true
+        },
+        "mismatch_81x5": 0,
+        "negative_omit_key_detected": true,
+        "support_keys": 21,
+        "wall_seconds": 0.6233062000246719
+      },
+      "counters": {
+        "cf_get_tensor": 0,
+        "find_E3_points": 0,
+        "full_box_table": 0,
+        "inner_inverse": 0,
+        "meshgrid": 0,
+        "original_norm_W": 0
+      },
+      "name": "larger_p313_r349",
+      "orbit_comparison": {
+        "all_exact": true,
+        "fields": {
+          "D_total": true,
+          "alpha": true,
+          "beta": true,
+          "c": true,
+          "dD_totals": true
+        },
+        "orbit_provider_wall_seconds": 0.06421700003556907,
+        "orbit_support_points": 60901
+      },
+      "p": 313,
+      "peak_rss_kib": 144288,
+      "r": 349,
+      "r2": 121801,
+      "required_terms": {
+        "brine_orbit_selected_tensor_terms": 365403,
+        "composed_stream_label_terms": 365403,
+        "ead964e_stream_label_terms": 365403,
+        "inversion_pairs_used": 0,
+        "r2_plane_points_streamed": 121801
+      },
+      "route": {
+        "K_bad_pairs": 0,
+        "K_certificate": false,
+        "K_rank_flint": 323,
+        "K_rows_built": 328,
+        "To_symmetric": true,
+        "derivative_bad_pairs": 0,
+        "derivative_pairs_checked": 30625,
+        "eq_ok": true,
+        "multi": 33,
+        "negatives": {},
+        "no_q_index": true,
+        "ok": true,
+        "rank_To": 16,
+        "ratio_groups": 4,
+        "simple": 32,
+        "t_hat": 17,
+        "t_hat_check": true,
+        "wall_seconds": 0.6653371999855153,
+        "zeros": 65
+      },
+      "stream_stats": {
+        "exact_fp_ops_formula": 47502390,
+        "factor_evals": 1461612,
+        "full_81_plane_tables_materialized": 0,
+        "inversion_pairs_used": 0,
+        "label_terms": 365403,
+        "plane_arrays_allocated": 0,
+        "plane_points_streamed": 121801,
+        "stream_batches": 13,
+        "stream_chunk_points": 10150,
+        "weight_arrays_allocated": 0
+      },
+      "wall_seconds": 1.5219893000321463
+    }
+  ],
+  "status": "exact composed route: wren fused jet-CP H=40 ball + no-inversion physical three-label full-box stream, zero p^2/r^2 arrays/fallback",
+  "wall_seconds": 229.22444910003105
+}
