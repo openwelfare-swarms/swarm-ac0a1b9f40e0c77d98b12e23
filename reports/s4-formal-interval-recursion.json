@@ -1,0 +1,541 @@
+{
+  "curves": [
+    {
+      "B_orthogonal": true,
+      "B_q": [
+        -2,
+        -2,
+        -2,
+        -1
+      ],
+      "D_dD_formal_vs_4db": true,
+      "K_exact_independent": true,
+      "K_rank": 323,
+      "K_rows": 328,
+      "c_route_vs_formal": true,
+      "diagonal_section4_2": {
+        "H_formula_matches": true,
+        "H_section4_2": 1441792,
+        "M0_prime": 128,
+        "diagonal_weights": [
+          16384,
+          16,
+          16,
+          4,
+          4,
+          4,
+          4,
+          1,
+          1,
+          1,
+          1
+        ],
+        "formula_H": 1441792,
+        "half_lattice_smoke_H": 256,
+        "half_lattice_smoke_m": 2,
+        "half_lattice_smoke_points": 301,
+        "half_lattice_support_ok": true,
+        "l": 4,
+        "m": 11
+      },
+      "direct_label_est": {
+        "direct_plane_points": 169,
+        "func_eval_points": 507
+      },
+      "direct_label_f2": {
+        "add": 4563,
+        "inv": 0,
+        "mul": 8112,
+        "scale": 507,
+        "sub": 0
+      },
+      "direct_label_f2_total": 13182,
+      "interval_label_est": {
+        "frame_table_entries": 78,
+        "func_eval_points": 169,
+        "support_points": 169
+      },
+      "interval_label_f2": {
+        "add": 663,
+        "inv": 0,
+        "mul": 1755,
+        "scale": 507,
+        "sub": 0
+      },
+      "interval_label_f2_total": 2925,
+      "interval_schedule": {
+        "B": 13,
+        "W_seq": [
+          26,
+          44,
+          63,
+          80,
+          93
+        ],
+        "d": 2,
+        "expected_sum_mod_p": 17,
+        "indicator_calls": 4276,
+        "indicator_memo_states": 2669,
+        "initial_ball_points": 1069,
+        "l": 4,
+        "r_squared": 169,
+        "steps": [
+          {
+            "H": 108,
+            "W": 26,
+            "b": 3,
+            "residue_nnz_c": 3,
+            "residue_rank": 3,
+            "step": 0
+          },
+          {
+            "H": 341,
+            "W": 44,
+            "b": 4,
+            "residue_nnz_c": 6,
+            "residue_rank": 6,
+            "step": 1
+          },
+          {
+            "H": 341,
+            "W": 63,
+            "b": 4,
+            "residue_nnz_c": 6,
+            "residue_rank": 6,
+            "step": 2
+          },
+          {
+            "H": 833,
+            "W": 80,
+            "b": 5,
+            "residue_nnz_c": 6,
+            "residue_rank": 6,
+            "step": 3
+          },
+          {
+            "W": 93,
+            "step": 4,
+            "terminal": true,
+            "terminal_nonneg_ball_radius_sq": 17298
+          }
+        ],
+        "sum_weights_mod_p": 17,
+        "support_matches_r2": true,
+        "weight_all_one": true,
+        "weights_nnz_mod_p": 169
+      },
+      "label_f2_ratio_direct_over_interval": 4.506666666666667,
+      "label_interval_vs_direct": true,
+      "name": "canonical_p19_r13",
+      "negative_mu_ok": false,
+      "negative_nonisotropic_ok": false,
+      "negative_residue_mismatch": true,
+      "no_q_index": true,
+      "p": 19,
+      "p_bits": 5,
+      "plane_or_witness": true,
+      "plane_witness": [
+        1,
+        3
+      ],
+      "r": 13,
+      "r_bits": 4,
+      "route_eq_ok": true,
+      "route_f2": {
+        "add": 2128,
+        "inv": 166,
+        "mul": 19444,
+        "scale": 587,
+        "sub": 5377
+      },
+      "route_f2_total": 27702,
+      "route_ok": true,
+      "route_wall_seconds": 0.06376629997976124,
+      "t": 7,
+      "t_hat": 7,
+      "t_hat_matches_t": true,
+      "theta_formal": {
+        "coefficient_vectors": 324,
+        "levels_through_D": 4,
+        "line": "p=19 r=13 dimension=3 levels through D=4 coefficient vectors=324 vanishing unmarked minima=0",
+        "vanishing_unmarked_minima": 0,
+        "wall_seconds": 0.27046520001022145
+      }
+    },
+    {
+      "B_orthogonal": true,
+      "B_q": [
+        -3,
+        -3,
+        -2,
+        -3
+      ],
+      "D_dD_formal_vs_4db": true,
+      "K_exact_independent": true,
+      "K_rank": 323,
+      "K_rows": 328,
+      "c_route_vs_formal": true,
+      "diagonal_section4_2": {
+        "H_formula_matches": true,
+        "H_section4_2": 1703936,
+        "M0_prime": 128,
+        "diagonal_weights": [
+          16384,
+          4,
+          4,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "formula_H": 1703936,
+        "half_lattice_smoke_H": 256,
+        "half_lattice_smoke_m": 2,
+        "half_lattice_smoke_points": 301,
+        "half_lattice_support_ok": true,
+        "l": 5,
+        "m": 13
+      },
+      "direct_label_est": {
+        "direct_plane_points": 961,
+        "func_eval_points": 2883
+      },
+      "direct_label_f2": {
+        "add": 25947,
+        "inv": 0,
+        "mul": 46128,
+        "scale": 2883,
+        "sub": 0
+      },
+      "direct_label_f2_total": 74958,
+      "interval_label_est": {
+        "frame_table_entries": 186,
+        "func_eval_points": 961,
+        "support_points": 961
+      },
+      "interval_label_f2": {
+        "add": 3255,
+        "inv": 0,
+        "mul": 9207,
+        "scale": 2883,
+        "sub": 0
+      },
+      "interval_label_f2_total": 15345,
+      "interval_schedule": {
+        "B": 31,
+        "W_seq": [
+          62,
+          79,
+          93,
+          103,
+          110,
+          115
+        ],
+        "d": 2,
+        "expected_sum_mod_p": 36,
+        "indicator_calls": 24100,
+        "indicator_memo_states": 14054,
+        "initial_ball_points": 6025,
+        "l": 5,
+        "r_squared": 961,
+        "steps": [
+          {
+            "H": 341,
+            "W": 62,
+            "b": 4,
+            "residue_nnz_c": 6,
+            "residue_rank": 6,
+            "step": 0
+          },
+          {
+            "H": 833,
+            "W": 79,
+            "b": 5,
+            "residue_nnz_c": 6,
+            "residue_rank": 6,
+            "step": 1
+          },
+          {
+            "H": 833,
+            "W": 93,
+            "b": 5,
+            "residue_nnz_c": 6,
+            "residue_rank": 6,
+            "step": 2
+          },
+          {
+            "H": 833,
+            "W": 103,
+            "b": 5,
+            "residue_nnz_c": 6,
+            "residue_rank": 6,
+            "step": 3
+          },
+          {
+            "H": 833,
+            "W": 110,
+            "b": 5,
+            "residue_nnz_c": 6,
+            "residue_rank": 6,
+            "step": 4
+          },
+          {
+            "W": 115,
+            "step": 5,
+            "terminal": true,
+            "terminal_nonneg_ball_radius_sq": 26450
+          }
+        ],
+        "sum_weights_mod_p": 36,
+        "support_matches_r2": true,
+        "weight_all_one": true,
+        "weights_nnz_mod_p": 961
+      },
+      "label_f2_ratio_direct_over_interval": 4.884848484848485,
+      "label_interval_vs_direct": true,
+      "name": "larger_p37_r31",
+      "negative_mu_ok": false,
+      "negative_nonisotropic_ok": false,
+      "negative_residue_mismatch": true,
+      "no_q_index": true,
+      "p": 37,
+      "p_bits": 6,
+      "plane_or_witness": true,
+      "plane_witness": [
+        12,
+        14
+      ],
+      "r": 31,
+      "r_bits": 5,
+      "route_eq_ok": true,
+      "route_f2": {
+        "add": 5266,
+        "inv": 166,
+        "mul": 102005,
+        "scale": 1785,
+        "sub": 79330
+      },
+      "route_f2_total": 188552,
+      "route_ok": true,
+      "route_wall_seconds": 0.13795309996930882,
+      "t": 12,
+      "t_hat": 12,
+      "t_hat_matches_t": true,
+      "theta_formal": {
+        "coefficient_vectors": 219,
+        "levels_through_D": 4,
+        "line": "p=37 r=31 dimension=3 levels through D=4 coefficient vectors=219 vanishing unmarked minima=1",
+        "vanishing_unmarked_minima": 1,
+        "wall_seconds": 0.18904639995889738
+      }
+    },
+    {
+      "B_orthogonal": true,
+      "B_q": [
+        -7,
+        2,
+        -2,
+        4
+      ],
+      "D_dD_formal_vs_4db": true,
+      "K_exact_independent": true,
+      "K_rank": 323,
+      "K_rows": 328,
+      "c_route_vs_formal": true,
+      "diagonal_section4_2": {
+        "H_formula_matches": true,
+        "H_section4_2": 7864320,
+        "M0_prime": 256,
+        "diagonal_weights": [
+          65536,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          4,
+          4
+        ],
+        "formula_H": 7864320,
+        "half_lattice_smoke_H": 256,
+        "half_lattice_smoke_m": 2,
+        "half_lattice_smoke_points": 301,
+        "half_lattice_support_ok": true,
+        "l": 6,
+        "m": 15
+      },
+      "direct_label_est": {
+        "direct_plane_points": 5329,
+        "func_eval_points": 15987
+      },
+      "direct_label_f2": {
+        "add": 143883,
+        "inv": 0,
+        "mul": 255792,
+        "scale": 15987,
+        "sub": 0
+      },
+      "direct_label_f2_total": 415662,
+      "interval_label_est": {
+        "frame_table_entries": 438,
+        "func_eval_points": 5329,
+        "support_points": 5329
+      },
+      "interval_label_f2": {
+        "add": 16863,
+        "inv": 0,
+        "mul": 49275,
+        "scale": 15987,
+        "sub": 0
+      },
+      "interval_label_f2_total": 82125,
+      "interval_schedule": {
+        "B": 73,
+        "W_seq": [
+          146,
+          139,
+          135,
+          132,
+          130,
+          129,
+          128
+        ],
+        "d": 2,
+        "expected_sum_mod_p": 36,
+        "indicator_calls": 133924,
+        "indicator_memo_states": 77320,
+        "initial_ball_points": 33481,
+        "l": 6,
+        "r_squared": 5329,
+        "steps": [
+          {
+            "H": 1728,
+            "W": 146,
+            "b": 6,
+            "residue_nnz_c": 10,
+            "residue_rank": 10,
+            "step": 0
+          },
+          {
+            "H": 1728,
+            "W": 139,
+            "b": 6,
+            "residue_nnz_c": 10,
+            "residue_rank": 10,
+            "step": 1
+          },
+          {
+            "H": 1728,
+            "W": 135,
+            "b": 6,
+            "residue_nnz_c": 10,
+            "residue_rank": 10,
+            "step": 2
+          },
+          {
+            "H": 1728,
+            "W": 132,
+            "b": 6,
+            "residue_nnz_c": 10,
+            "residue_rank": 10,
+            "step": 3
+          },
+          {
+            "H": 1728,
+            "W": 130,
+            "b": 6,
+            "residue_nnz_c": 10,
+            "residue_rank": 10,
+            "step": 4
+          },
+          {
+            "H": 1728,
+            "W": 129,
+            "b": 6,
+            "residue_nnz_c": 10,
+            "residue_rank": 10,
+            "step": 5
+          },
+          {
+            "W": 128,
+            "step": 6,
+            "terminal": true,
+            "terminal_nonneg_ball_radius_sq": 32768
+          }
+        ],
+        "sum_weights_mod_p": 36,
+        "support_matches_r2": true,
+        "weight_all_one": true,
+        "weights_nnz_mod_p": 5329
+      },
+      "label_f2_ratio_direct_over_interval": 5.061333333333334,
+      "label_interval_vs_direct": true,
+      "name": "larger_p67_r73",
+      "negative_mu_ok": false,
+      "negative_nonisotropic_ok": false,
+      "negative_residue_mismatch": true,
+      "no_q_index": true,
+      "p": 67,
+      "p_bits": 7,
+      "plane_or_witness": true,
+      "plane_witness": [
+        12,
+        40
+      ],
+      "r": 73,
+      "r_bits": 7,
+      "route_eq_ok": true,
+      "route_f2": {
+        "add": 8546,
+        "inv": 166,
+        "mul": 45290,
+        "scale": 826,
+        "sub": 5377
+      },
+      "route_f2_total": 60205,
+      "route_ok": true,
+      "route_wall_seconds": 0.10689240001374856,
+      "t": 3,
+      "t_hat": 3,
+      "t_hat_matches_t": true,
+      "theta_formal": {
+        "coefficient_vectors": 55,
+        "levels_through_D": 2,
+        "line": "p=67 r=73 dimension=2 levels through D=2 coefficient vectors=55 vanishing unmarked minima=0",
+        "vanishing_unmarked_minima": 0,
+        "wall_seconds": 0.012534699984826148
+      }
+    }
+  ],
+  "gate": "s4-formal-interval-recursion",
+  "input_sha256": {
+    "artifacts/prime-field-formal-source/check_formal.py": "39043baa746db8a3e0921603735b1e6fe252eb78a9cf14ccff4b992d1ebf1cd7",
+    "artifacts/prime-field-formal-source/formal.tex": "ef3a31eb9df20a422c3653692ce64539f1518e712873fd3b0e975bb050ab3728",
+    "prototypes/formal_theta_interval_engine.py": "2626ddbd5e4b9745abbdf025bed54ce2d47ea4e9c05ef63e78465eadac9b1c77",
+    "scripts/s3_b_full_route.py": "61c7ce2f7aafa330f025b32588dbf0a8f77a5b6c303d579fa38175ee22914ee9",
+    "src/box_residue.py": "b788e520b06be0e80f3fee6dc1bd5d6d658d392db6effe1ec5cd3a7e4d5d9ab8"
+  },
+  "limits": [
+    "finite curves p19/r13, p37/r31, p67/r73 only",
+    "support of Section 4 box weights still equals r^2 on these finite boxes; this prototype implements the recursive sign/residue expansion but not the Fseries tensor-doubling step that reduces box support asymptotically",
+    "no 100x, sub-sqrt, asymptotic, or 256-bit claim",
+    "F2 operation counts measure the prototype label evaluation path, not total Python wall runtime"
+  ],
+  "operation_model": "exact F_p/F_p2 arithmetic; Section 4 sign-shrinking recursion with residue weights c_R, W_j recurrence, diagonal weights w_i=(M0'/M_i)^2, H=4md(M0')^2; label sum evaluated on recursive support; exact F2 operation counts recorded; no asymptotic extrapolation",
+  "peak_rss_kib": 422440,
+  "status": "Verified finite Section 4 interval/sign expansion parity with 4db063b; no Lp/100x/256-bit claim",
+  "wall_seconds": 11.45236619998468
+}
