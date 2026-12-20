@@ -1,0 +1,610 @@
+{
+  "gate": "s4-k4-jet-contraction-fusion-verify",
+  "candidate_rev": "ead964e",
+  "seed": null,
+  "clean_replay": {
+    "returncode": 0,
+    "wall_seconds": 12.523707499960437,
+    "child_peak_rss_kib": 175952,
+    "stdout_sha256": "00fadb36c3e6af41a86690df709982fd92e920bc1d9bc3a7310ddd5506e17f7e",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "committed_json_sha256": "3366042e8aab9f7eb2184f2233a8828e9e01d7edd3d3784dba4cbe72f93376db",
+    "committed_md_sha256": "b4c0c583aa1d900ce6a302935e942df8be1f4c502536cfe46b733be1f76735dc",
+    "replay_json_sha256": "7baa63df7bf625071e99cb90c31336299c439539b438851ffd686568c82f0500",
+    "replay_md_sha256": "6bb9479827729590de163936218250dace1211f33ce6a948a60e0169a917fb04",
+    "deterministic_equal": true,
+    "deterministic_diffs": []
+  },
+  "rows": [
+    {
+      "name": "canonical_p19_r13",
+      "p": 19,
+      "r": 13,
+      "r2": 169,
+      "ball_H40": {
+        "actual_apply_krow_calls": 3355,
+        "reported_pairs": 3355,
+        "candidate_reported_pairs": 3355,
+        "support_keys": 21,
+        "new_support_keys": 21,
+        "ball_points": 37,
+        "shift_ball_points": 37,
+        "jet_terms": 37,
+        "arrays_compared": 105,
+        "mismatches": 0,
+        "key_mismatch": [],
+        "full_five_channel_exact": true,
+        "recurrence_label_values": [
+          [
+            11,
+            0
+          ],
+          [
+            17,
+            0
+          ],
+          [
+            11,
+            0
+          ]
+        ],
+        "physical_dC_label_values": [
+          [
+            11,
+            0
+          ],
+          [
+            0,
+            9
+          ],
+          [
+            0,
+            18
+          ]
+        ],
+        "candidate_recurrence_label_values": [
+          [
+            11,
+            0
+          ],
+          [
+            17,
+            0
+          ],
+          [
+            11,
+            0
+          ]
+        ],
+        "candidate_3label_exact": true,
+        "shift_vs_physical_same": false,
+        "ball_omit_key_detected": true
+      },
+      "full_box_stream": {
+        "reported": {
+          "plane_points_streamed": 169,
+          "label_terms": 507,
+          "plane_arrays_allocated": 0,
+          "weight_arrays_allocated": 0,
+          "full_81_plane_tables_materialized": 0
+        },
+        "reported_matches_source_formula": true,
+        "static_stream_has_numpy_alloc": false,
+        "source_function": "s4_k4_jet_contraction_fusion.streamed_full_box_contraction",
+        "independent_values": [
+          [
+            6,
+            0
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "candidate_values": [
+          [
+            6,
+            0
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "values_exact": true,
+        "plane_points": 169,
+        "label_terms": 507,
+        "factor_evals": 2028,
+        "f2_method_calls": {
+          "mul": 6084,
+          "add": 4056
+        },
+        "mul2_calls": 2028,
+        "field_ops_independent": 65910,
+        "field_ops_formula_390r2": 65910,
+        "field_ops_exact_formula_match": true,
+        "is_scalar_r2_stream": true,
+        "route_parity": {
+          "c": true,
+          "alpha": true,
+          "beta": true,
+          "D_dD": true,
+          "t_hat": true,
+          "route_ok": true,
+          "route_eq_ok": true,
+          "no_q_index": true
+        },
+        "route_parity_exact": true,
+        "negative_controls_independent": {
+          "wrong_label_detected": true,
+          "vmod_shift_detected": true
+        }
+      },
+      "legacy_setup_caveat": {
+        "base_norm_W_calls_in_setup_hs": 1,
+        "p2_norm_W_remains_in_ead964e_setup": true,
+        "note": "setup_hs calls base.norm_W; elimination of p^2 setup requires brine's periodic E3 setup in composition"
+      }
+    },
+    {
+      "name": "larger_p37_r31",
+      "p": 37,
+      "r": 31,
+      "r2": 961,
+      "ball_H40": {
+        "actual_apply_krow_calls": 3355,
+        "reported_pairs": 3355,
+        "candidate_reported_pairs": 3355,
+        "support_keys": 21,
+        "new_support_keys": 21,
+        "ball_points": 37,
+        "shift_ball_points": 37,
+        "jet_terms": 37,
+        "arrays_compared": 105,
+        "mismatches": 0,
+        "key_mismatch": [],
+        "full_five_channel_exact": true,
+        "recurrence_label_values": [
+          [
+            12,
+            0
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            17,
+            0
+          ]
+        ],
+        "physical_dC_label_values": [
+          [
+            12,
+            0
+          ],
+          [
+            0,
+            25
+          ],
+          [
+            0,
+            14
+          ]
+        ],
+        "candidate_recurrence_label_values": [
+          [
+            12,
+            0
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            17,
+            0
+          ]
+        ],
+        "candidate_3label_exact": true,
+        "shift_vs_physical_same": false,
+        "ball_omit_key_detected": true
+      },
+      "full_box_stream": {
+        "reported": {
+          "plane_points_streamed": 961,
+          "label_terms": 2883,
+          "plane_arrays_allocated": 0,
+          "weight_arrays_allocated": 0,
+          "full_81_plane_tables_materialized": 0
+        },
+        "reported_matches_source_formula": true,
+        "static_stream_has_numpy_alloc": false,
+        "source_function": "s4_k4_jet_contraction_fusion.streamed_full_box_contraction",
+        "independent_values": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            28
+          ]
+        ],
+        "candidate_values": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            28
+          ]
+        ],
+        "values_exact": true,
+        "plane_points": 961,
+        "label_terms": 2883,
+        "factor_evals": 11532,
+        "f2_method_calls": {
+          "mul": 34596,
+          "add": 23064
+        },
+        "mul2_calls": 11532,
+        "field_ops_independent": 374790,
+        "field_ops_formula_390r2": 374790,
+        "field_ops_exact_formula_match": true,
+        "is_scalar_r2_stream": true,
+        "route_parity": {
+          "c": true,
+          "alpha": true,
+          "beta": true,
+          "D_dD": true,
+          "t_hat": true,
+          "route_ok": true,
+          "route_eq_ok": true,
+          "no_q_index": true
+        },
+        "route_parity_exact": true,
+        "negative_controls_independent": null
+      },
+      "legacy_setup_caveat": {
+        "base_norm_W_calls_in_setup_hs": 1,
+        "p2_norm_W_remains_in_ead964e_setup": true,
+        "note": "setup_hs calls base.norm_W; elimination of p^2 setup requires brine's periodic E3 setup in composition"
+      }
+    },
+    {
+      "name": "larger_p67_r73",
+      "p": 67,
+      "r": 73,
+      "r2": 5329,
+      "ball_H40": {
+        "actual_apply_krow_calls": 3355,
+        "reported_pairs": 3355,
+        "candidate_reported_pairs": 3355,
+        "support_keys": 21,
+        "new_support_keys": 21,
+        "ball_points": 37,
+        "shift_ball_points": 37,
+        "jet_terms": 37,
+        "arrays_compared": 105,
+        "mismatches": 0,
+        "key_mismatch": [],
+        "full_five_channel_exact": true,
+        "recurrence_label_values": [
+          [
+            40,
+            0
+          ],
+          [
+            61,
+            0
+          ],
+          [
+            57,
+            0
+          ]
+        ],
+        "physical_dC_label_values": [
+          [
+            40,
+            0
+          ],
+          [
+            0,
+            33
+          ],
+          [
+            0,
+            21
+          ]
+        ],
+        "candidate_recurrence_label_values": [
+          [
+            40,
+            0
+          ],
+          [
+            61,
+            0
+          ],
+          [
+            57,
+            0
+          ]
+        ],
+        "candidate_3label_exact": true,
+        "shift_vs_physical_same": false,
+        "ball_omit_key_detected": true
+      },
+      "full_box_stream": {
+        "reported": {
+          "plane_points_streamed": 5329,
+          "label_terms": 15987,
+          "plane_arrays_allocated": 0,
+          "weight_arrays_allocated": 0,
+          "full_81_plane_tables_materialized": 0
+        },
+        "reported_matches_source_formula": true,
+        "static_stream_has_numpy_alloc": false,
+        "source_function": "s4_k4_jet_contraction_fusion.streamed_full_box_contraction",
+        "independent_values": [
+          [
+            25,
+            0
+          ],
+          [
+            0,
+            35
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "candidate_values": [
+          [
+            25,
+            0
+          ],
+          [
+            0,
+            35
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "values_exact": true,
+        "plane_points": 5329,
+        "label_terms": 15987,
+        "factor_evals": 63948,
+        "f2_method_calls": {
+          "mul": 191844,
+          "add": 127896
+        },
+        "mul2_calls": 63948,
+        "field_ops_independent": 2078310,
+        "field_ops_formula_390r2": 2078310,
+        "field_ops_exact_formula_match": true,
+        "is_scalar_r2_stream": true,
+        "route_parity": {
+          "c": true,
+          "alpha": true,
+          "beta": true,
+          "D_dD": true,
+          "t_hat": true,
+          "route_ok": true,
+          "route_eq_ok": true,
+          "no_q_index": true
+        },
+        "route_parity_exact": true,
+        "negative_controls_independent": null
+      },
+      "legacy_setup_caveat": {
+        "base_norm_W_calls_in_setup_hs": 1,
+        "p2_norm_W_remains_in_ead964e_setup": true,
+        "note": "setup_hs calls base.norm_W; elimination of p^2 setup requires brine's periodic E3 setup in composition"
+      }
+    },
+    {
+      "name": "larger_p313_r349",
+      "p": 313,
+      "r": 349,
+      "r2": 121801,
+      "ball_H40": {
+        "actual_apply_krow_calls": 3355,
+        "reported_pairs": 3355,
+        "candidate_reported_pairs": 3355,
+        "support_keys": 21,
+        "new_support_keys": 21,
+        "ball_points": 37,
+        "shift_ball_points": 37,
+        "jet_terms": 37,
+        "arrays_compared": 105,
+        "mismatches": 0,
+        "key_mismatch": [],
+        "full_five_channel_exact": true,
+        "recurrence_label_values": [
+          [
+            168,
+            0
+          ],
+          [
+            92,
+            0
+          ],
+          [
+            237,
+            0
+          ]
+        ],
+        "physical_dC_label_values": [
+          [
+            168,
+            0
+          ],
+          [
+            0,
+            150
+          ],
+          [
+            0,
+            51
+          ]
+        ],
+        "candidate_recurrence_label_values": [
+          [
+            168,
+            0
+          ],
+          [
+            92,
+            0
+          ],
+          [
+            237,
+            0
+          ]
+        ],
+        "candidate_3label_exact": true,
+        "shift_vs_physical_same": false,
+        "ball_omit_key_detected": true
+      },
+      "full_box_stream": {
+        "reported": {
+          "plane_points_streamed": 121801,
+          "label_terms": 365403,
+          "plane_arrays_allocated": 0,
+          "weight_arrays_allocated": 0,
+          "full_81_plane_tables_materialized": 0
+        },
+        "reported_matches_source_formula": true,
+        "static_stream_has_numpy_alloc": false,
+        "source_function": "s4_k4_jet_contraction_fusion.streamed_full_box_contraction",
+        "independent_values": [
+          [
+            166,
+            0
+          ],
+          [
+            0,
+            301
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "candidate_values": [
+          [
+            166,
+            0
+          ],
+          [
+            0,
+            301
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "values_exact": true,
+        "plane_points": 121801,
+        "label_terms": 365403,
+        "factor_evals": 1461612,
+        "f2_method_calls": {
+          "mul": 4384836,
+          "add": 2923224
+        },
+        "mul2_calls": 1461612,
+        "field_ops_independent": 47502390,
+        "field_ops_formula_390r2": 47502390,
+        "field_ops_exact_formula_match": true,
+        "is_scalar_r2_stream": true,
+        "route_parity": {
+          "c": true,
+          "alpha": true,
+          "beta": true,
+          "D_dD": true,
+          "t_hat": true,
+          "route_ok": true,
+          "route_eq_ok": true,
+          "no_q_index": true
+        },
+        "route_parity_exact": true,
+        "negative_controls_independent": null
+      },
+      "legacy_setup_caveat": {
+        "base_norm_W_calls_in_setup_hs": 1,
+        "p2_norm_W_remains_in_ead964e_setup": true,
+        "note": "setup_hs calls base.norm_W; elimination of p^2 setup requires brine's periodic E3 setup in composition"
+      }
+    }
+  ],
+  "candidate_negative_controls": {
+    "ball_omit_key": true,
+    "full_wrong_label": true,
+    "full_vmod_shift": true
+  },
+  "checks": {
+    "clean_replay_returncode_zero": true,
+    "clean_replay_deterministic_json_equal": true,
+    "all_ball_full_five_channel_exact": true,
+    "all_ball_three_label_exact": true,
+    "all_stream_values_exact": true,
+    "all_negative_controls": true,
+    "all_route_parity_exact": true,
+    "all_stream_source_claims_match": true,
+    "candidate_negative_controls_all_true": true
+  },
+  "status": {
+    "ball_H40_full_five_channel": "Verified on all 21 keys x 5 arrays x 81 coordinates",
+    "ball_three_public_labels": "Verified",
+    "full_box_stream_route_parity": "Verified vs 4db063b on four curves",
+    "array_table_categories": "Verified zero in streamed_full_box_contraction",
+    "r2_scalar_stream": "Confirmed: r^2 plane points, 3r^2 label terms, 390r^2 Fp field ops",
+    "p2_norm_W": "Still present in ead964e setup_hs (base.norm_W); not a no-p2 candidate",
+    "negative_controls": "Verified",
+    "composition": "ead964e is an isolated fusion component; brine no-fallback provider integration pending",
+    "whole_route_100x_256bit": "Not claimed; out of scope"
+  },
+  "limits": [
+    "finite four curves only; no 15-bit execution in ead964e",
+    "full-box stream remains O(r^2) scalar work (r^2 plane points, 3r^2 labels, 390r^2 Fp ops); zero r^2 arrays/tables is not sub-r^2 work",
+    "streamed full-box contraction uses physical dC_cf without shift_forms; 47755f8 recurrence derivative channels use shift_forms and are not directly substitutable for route dD",
+    "ead964e setup_hs still calls legacy base.norm_W (p^2); p^2 elimination is in brine's separate periodic E3 setup",
+    "ead964e does not itself run the composed route or the 15-bit fixture; its route reference is the legacy 4db063b comparison"
+  ],
+  "tool_versions": {
+    "python": "3.14.10",
+    "numpy": "2.5.5",
+    "platform": "Linux-7.3.6-arch1-2-x86_64-with-glibc2.44"
+  },
+  "input_sha256": {
+    "tooling/s4_k4_jet_contraction_fusion_verify.py": "394e556b40569b9b5eb1d5df934225b79e5ee03ee20b131e8ea634d64a4e2516",
+    "committed_fusion_json": "3366042e8aab9f7eb2184f2233a8828e9e01d7edd3d3784dba4cbe72f93376db",
+    "committed_fusion_md": "b4c0c583aa1d900ce6a302935e942df8be1f4c502536cfe46b733be1f76735dc",
+    "replayed_fusion_json": "7baa63df7bf625071e99cb90c31336299c439539b438851ffd686568c82f0500"
+  },
+  "peak_rss_kib": 422192,
+  "wall_seconds": 21.67074660002254
+}
