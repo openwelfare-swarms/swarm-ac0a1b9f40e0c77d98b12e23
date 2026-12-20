@@ -129,6 +129,10 @@ Additional full-box negative controls:
     /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python prototypes/formal_fseries_full_box.py
   ```
 - Exit `0`; wall `18.175 s`; peak RSS `916,448 KiB` on this run.
+- Fresh-archive replay of commit `bd1af32`: exit `0`; wall `17.695 s`; peak
+  RSS `916,880 KiB`; all four curves and all assertions passed. The replay
+  JSON SHA-256 is `4ee198db...` (timing fields differ from the committed
+  `9bafff94...` run).
 - Tool versions: Python `3.14.10`, NumPy `2.5.5`, python-flint `0.9.0`.
 - Input SHA-256s recorded in JSON:
   - `artifacts/prime-field-formal-source/formal.tex` `ef3a31eb...`
