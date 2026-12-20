@@ -141,11 +141,13 @@ def _dedup_kron(terms, p):
     return out
 
 
-def recursion_81_derivatives(curve, cutoff=16):
+def recursion_81_derivatives(curve, cutoff=16, Q=None):
     """Value + four derivative channels for the 81-coordinate m=2/H recursion."""
     t0 = time.perf_counter()
-    p, A, B, P, r, t = (curve[k] for k in ("p", "A", "B", "P", "r", "t"))
-    Q = full._ec_mul_fp(p, A, t, P)
+    p, A, B, P, r = (curve[k] for k in ("p", "A", "B", "P", "r"))
+    t = curve.get("t")
+    if Q is None:
+        Q = full._ec_mul_fp(p, A, t, P)
     F, y, C_route, dC, hs, vmod, wmod, q, cols, ex = old._plane_label_setup(
         p, A, B, P, Q, r
     )
@@ -453,25 +455,18 @@ def recursion_81_derivatives(curve, cutoff=16):
     }
 
 
-def full_box_interval_weighted(curve, expanded_weights=True):
-    """Full [0,r)^2 weighted 81-coordinate value+4dD table and 4db parity."""
-    t0 = time.perf_counter()
-    p, A, B, P, r, t = (curve[k] for k in ("p", "A", "B", "P", "r", "t"))
-    Q = full._ec_mul_fp(p, A, t, P)
-    res, f2, route_wall = old.counted_route(p, A, B, P, Q, r)
-    F, y, C, dC, hs, vmod, wmod, q, cols, ex = old._plane_label_setup(
-        p, A, B, P, Q, r
+def recursion_81_derivatives_setup(p, A, B, P, Q, r, cutoff=16):
+    """Public setup-based K4 recursion provider (no secret scalar)."""
+    return recursion_81_derivatives(
+        {"name": f"setup_p{p}_r{r}", "p": p, "A": A, "B": B, "P": P, "r": r},
+        cutoff=cutoff,
+        Q=Q,
     )
-    specs, prodS, col0dd0 = fbf.plane_specs(p, cols)
-    if expanded_weights:
-        weights, winfo = fir.plane_interval_weights(r, p)
-    else:
-        weights = {(h, j): 1 for h in range(r) for j in range(r)}
-        winfo = {"mode": "all_ones_box_indicator",
-                 "weights_nnz_mod_p": r * r,
-                 "weight_all_one": True,
-                 "support_matches_r2": True}
-    # Vectorized full-box evaluation with all 81 coordinates and 4 derivatives.
+
+
+def _eval_full_box_setup(p, F, y, C, dC, hs, vmod, wmod, r, specs,
+                         prodS, col0dd0, weights):
+    """Vectorized full-box 81-coordinate value+4dD evaluation on weights."""
     safe = 4 * (p ** 3) < (1 << 63)
     assert safe
     r2 = r * r
@@ -514,14 +509,111 @@ def full_box_interval_weighted(curve, expanded_weights=True):
 
     D_total = weighted_sum(None)
     dD_totals = [weighted_sum(dd) for dd in range(4)]
-    D_exact = D_total == res["_D"]
-    dD_exact = all(dD_totals[dd] == [row[dd] for row in res["_dD"]] for dd in range(4))
     (k0, _), (kz, dd0_spec), (k1, idxS_spec) = specs
     cval = D_total[fbf.LABEL_INDEX[k0]]
     gcomp = dD_totals[dd0_spec][fbf.LABEL_INDEX[kz]]
     g1 = dD_totals[idxS_spec][fbf.LABEL_INDEX[k1]]
     alpha = F.mul(gcomp, F.inv((col0dd0, 0)))
     beta = F.mul(g1, F.inv((prodS, 0)))
+    return {
+        "D_total": D_total,
+        "dD_totals": dD_totals,
+        "cval": cval,
+        "gcomp": gcomp,
+        "g1": g1,
+        "alpha": alpha,
+        "beta": beta,
+        "support_points": r2,
+    }
+
+
+def full_box_provider(p, A, B, P, Q, r, weights=None, expanded_weights=False):
+    """Public setup-based full-box c/gcomp/g1 provider (no secret scalar).
+
+    Returns the full 81-coordinate value vector, all four derivative vectors,
+    and the public label sums c, gcomp, g1 plus alpha/beta.  The default
+    `weights=None` uses the exact all-ones [0,r)^2 box indicator; pass
+    `expanded_weights=True` to run Section 4 `plane_interval_weights(r, p)`.
+    """
+    F, y, C, dC, hs, vmod, wmod, q, cols, ex = old._plane_label_setup(
+        p, A, B, P, Q, r
+    )
+    specs, prodS, col0dd0 = fbf.plane_specs(p, cols)
+    if weights is None:
+        if expanded_weights:
+            weights, winfo = fir.plane_interval_weights(r, p)
+            source = "Section_4_plane_interval_weights"
+        else:
+            weights = {(h, j): 1 for h in range(r) for j in range(r)}
+            winfo = {"mode": "all_ones_box_indicator",
+                     "weights_nnz_mod_p": r * r,
+                     "weight_all_one": True,
+                     "support_matches_r2": True}
+            source = "all_ones_box"
+    else:
+        winfo = {"weights_nnz_mod_p": len(weights)}
+        source = "caller_weights"
+    ev = _eval_full_box_setup(
+        p, F, y, C, dC, hs, vmod, wmod, r, specs, prodS, col0dd0, weights
+    )
+    return {
+        "provider": "full_box_provider",
+        "p": p, "A": A, "B": B, "P": P, "Q": Q, "r": r,
+        "box": "[0,r)^2",
+        "weights_source": source,
+        "interval_weight_info": winfo,
+        "specs": specs,
+        "prodS": prodS,
+        "col0dd0": col0dd0,
+        "cols": cols,
+        "support_points": ev["support_points"],
+        "r2_traversed": True,
+        "plane_box_points_enumerated": ev["support_points"],
+        "point_label_terms_total": ev["support_points"] * 81 * 5,
+        "f2_tensor_muls_formula": 5 * ev["support_points"] * 117,
+        "f2_fac_weight_scales_formula": 5 * ev["support_points"] * 81,
+        "full_box_table_fallback_used": False,
+        "c": ev["cval"],
+        "cval": ev["cval"],
+        "gcomp": ev["gcomp"],
+        "g1": ev["g1"],
+        "alpha": ev["alpha"],
+        "beta": ev["beta"],
+        "D_total": ev["D_total"],
+        "dD_totals": ev["dD_totals"],
+        **ev,
+    }
+
+
+def full_box_interval_weighted(curve, expanded_weights=True):
+    """Full [0,r)^2 weighted 81-coordinate value+4dD table and 4db parity."""
+    t0 = time.perf_counter()
+    p, A, B, P, r, t = (curve[k] for k in ("p", "A", "B", "P", "r", "t"))
+    Q = full._ec_mul_fp(p, A, t, P)
+    res, f2, route_wall = old.counted_route(p, A, B, P, Q, r)
+    F, y, C, dC, hs, vmod, wmod, q, cols, ex = old._plane_label_setup(
+        p, A, B, P, Q, r
+    )
+    specs, prodS, col0dd0 = fbf.plane_specs(p, cols)
+    if expanded_weights:
+        weights, winfo = fir.plane_interval_weights(r, p)
+    else:
+        weights = {(h, j): 1 for h in range(r) for j in range(r)}
+        winfo = {"mode": "all_ones_box_indicator",
+                 "weights_nnz_mod_p": r * r,
+                 "weight_all_one": True,
+                 "support_matches_r2": True}
+    ev = _eval_full_box_setup(
+        p, F, y, C, dC, hs, vmod, wmod, r, specs, prodS, col0dd0, weights
+    )
+    D_total = ev["D_total"]
+    dD_totals = ev["dD_totals"]
+    cval = ev["cval"]
+    gcomp = ev["gcomp"]
+    g1 = ev["g1"]
+    alpha = ev["alpha"]
+    beta = ev["beta"]
+    r2 = ev["support_points"]
     D_an, dD_an = deep.analytic_dl(p, cols, cval, alpha, beta)
     analytic_exact = (D_an == res["_D"] and dD_an == res["_dD"]
                       and cval == res["_c"])

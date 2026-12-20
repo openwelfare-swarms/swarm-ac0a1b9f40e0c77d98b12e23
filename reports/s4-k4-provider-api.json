@@ -1,0 +1,176 @@
+{
+  "curves": [
+    {
+      "D_exact_vs_4db": true,
+      "alpha": [
+        0,
+        6
+      ],
+      "analytic_exact_vs_4db": true,
+      "beta": [
+        0,
+        0
+      ],
+      "c": [
+        6,
+        0
+      ],
+      "dD_exact_vs_4db": true,
+      "f2_tensor_muls_formula": 98865,
+      "full_box_table_fallback_calls": 0,
+      "full_box_table_fallback_used": false,
+      "g1": [
+        0,
+        0
+      ],
+      "gcomp": [
+        0,
+        7
+      ],
+      "name": "canonical_p19_r13",
+      "negative_mu_ok": false,
+      "negative_nonisotropic_ok": false,
+      "negative_weight_perturbation_detected": true,
+      "p": 19,
+      "point_label_terms_total": 68445,
+      "provider_has_secret_t_parameter": false,
+      "provider_signature": "(p, A, B, P, Q, r, weights=None, expanded_weights=False)",
+      "r": 13,
+      "r2_traversed": true,
+      "route_f2_total": 27702,
+      "route_wall_seconds": 0.14994309999747202,
+      "support_points": 169,
+      "t_hat": 7,
+      "weights_nnz": 169,
+      "weights_source": "Section_4_plane_interval_weights"
+    },
+    {
+      "D_exact_vs_4db": true,
+      "alpha": [
+        0,
+        35
+      ],
+      "analytic_exact_vs_4db": true,
+      "beta": [
+        0,
+        33
+      ],
+      "c": [
+        4,
+        0
+      ],
+      "dD_exact_vs_4db": true,
+      "f2_tensor_muls_formula": 562185,
+      "full_box_table_fallback_calls": 0,
+      "full_box_table_fallback_used": false,
+      "g1": [
+        0,
+        28
+      ],
+      "gcomp": [
+        0,
+        6
+      ],
+      "name": "larger_p37_r31",
+      "negative_mu_ok": false,
+      "negative_nonisotropic_ok": false,
+      "negative_weight_perturbation_detected": true,
+      "p": 37,
+      "point_label_terms_total": 389205,
+      "provider_has_secret_t_parameter": false,
+      "provider_signature": "(p, A, B, P, Q, r, weights=None, expanded_weights=False)",
+      "r": 31,
+      "r2_traversed": true,
+      "route_f2_total": 188552,
+      "route_wall_seconds": 0.364817000052426,
+      "support_points": 961,
+      "t_hat": 12,
+      "weights_nnz": 961,
+      "weights_source": "Section_4_plane_interval_weights"
+    },
+    {
+      "D_exact_vs_4db": true,
+      "alpha": [
+        0,
+        62
+      ],
+      "analytic_exact_vs_4db": true,
+      "beta": [
+        0,
+        0
+      ],
+      "c": [
+        25,
+        0
+      ],
+      "dD_exact_vs_4db": true,
+      "f2_tensor_muls_formula": 3117465,
+      "full_box_table_fallback_calls": 0,
+      "full_box_table_fallback_used": false,
+      "g1": [
+        0,
+        0
+      ],
+      "gcomp": [
+        0,
+        35
+      ],
+      "name": "larger_p67_r73",
+      "negative_mu_ok": false,
+      "negative_nonisotropic_ok": false,
+      "negative_weight_perturbation_detected": true,
+      "p": 67,
+      "point_label_terms_total": 2158245,
+      "provider_has_secret_t_parameter": false,
+      "provider_signature": "(p, A, B, P, Q, r, weights=None, expanded_weights=False)",
+      "r": 73,
+      "r2_traversed": true,
+      "route_f2_total": 60205,
+      "route_wall_seconds": 0.23323959996923804,
+      "support_points": 5329,
+      "t_hat": 3,
+      "weights_nnz": 5329,
+      "weights_source": "all_ones_box"
+    }
+  ],
+  "gate": "s4-k4-provider-api",
+  "input_sha256": {
+    "prototypes/formal_fseries_full_box.py": "25fa0aae863b201735f913344a791ba239d0cd68b0d9049b5c8e257926f14187",
+    "prototypes/formal_interval_recursion.py": "2e01c3e142d0260b81ef0c1e9486602e580bfe558291354d9479b8522d56da7b",
+    "prototypes/s4_k4_full_derivative_box.py": "4e55a09b80348efb0a5ac6969785254690ffe9b7139e2d7507d2db008178f471",
+    "scripts/s3_b_full_route.py": "61c7ce2f7aafa330f025b32588dbf0a8f77a5b6c303d579fa38175ee22914ee9"
+  },
+  "limits": [
+    "finite curves/tests only",
+    "the provider's full-box evaluation traverses r^2 support on these curves (r2_traversed=true); it does not claim a sub-r^2 full-box result",
+    "the provider is the setup-based full-box c/gcomp/g1 API; the separate setup-based K4 recursion API recursion_81_derivatives_setup is exposed for truncated H=16 tables",
+    "no Lp[1/2,O(1)], 100x, or 256-bit claim"
+  ],
+  "operation_model": "exact F_p/F_p2 arithmetic; vectorized 81-coordinate value+4dD full-box evaluation on supplied box weights; public setup arguments only; no full_box_table fallback",
+  "peak_rss_kib": 422440,
+  "provider_api": {
+    "full_box_table_fallback_used": false,
+    "function": "prototypes/s4_k4_full_derivative_box.py::full_box_provider",
+    "r2_traversed": true,
+    "returns": [
+      "c",
+      "gcomp",
+      "g1",
+      "alpha",
+      "beta",
+      "D_total",
+      "dD_totals",
+      "specs",
+      "cols",
+      "support_points",
+      "point_label_terms_total",
+      "r2_traversed"
+    ],
+    "secret_t_parameter": false,
+    "setup_only": true,
+    "signature": "(p, A, B, P, Q, r, weights=None, expanded_weights=False)"
+  },
+  "same_box_interval_vs_all_ones_p19": true,
+  "status": "Verified setup-based full_box_provider API: public (p,A,B,P,Q,r) only, returns c/gcomp/g1/alpha/beta plus full 81-coordinate D/dD and provenance; exact 4db063b parity and negatives on p19/p37/p67; no full_box_table fallback; r2_traversed=true",
+  "wall_seconds": 4.836457299999893
+}
