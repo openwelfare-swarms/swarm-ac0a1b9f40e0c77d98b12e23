@@ -1,0 +1,909 @@
+{
+  "cases": [
+    {
+      "B": "512",
+      "B_exp": 9,
+      "B_inequality_exact": true,
+      "B_is_power_of_two": true,
+      "Fcost_exact_status": "asymptotic only; O(m), O_a(1), C, I, and V constants unspecified",
+      "Fcost_form": "2^{O(m)} (1+H+V+I)^{O_a(1)}, a=81",
+      "Fcost_unambiguous_minimum_parts": {
+        "H": "125829120",
+        "V_upper_audit_bits": 688,
+        "mask_pairs_4_pow_m": "1073741824",
+        "two_pow_m": "32768",
+        "two_pow_m_bits": 16
+      },
+      "H": "125829120",
+      "H_bits": 27,
+      "M0_prime": 1024,
+      "M_variables_count": 15,
+      "V_draft_bound": "V <= (m*d+1)^{O(l+1)}(B+1)^{O(1)} (constants unspecified)",
+      "V_upper_audit": {
+        "B_eff": 512,
+        "L_bound": 13312,
+        "R_X": 93272011702272,
+        "R_Y": 199680,
+        "R_Z": 13,
+        "V_upper": "666297475090747241646869584653527215982994555344969118684478213567002577172211146210642133709745555161721840423528269708517558737232353331710259928751279843502269390726977297468397340318455573130291748046875",
+        "V_upper_bits": 688,
+        "b_laurent": 16,
+        "b_max": 11,
+        "ceil_sqrt_5md": 13,
+        "ceil_sqrt_d_Wl": 215,
+        "formula": "V_upper=(2R_X+1)^(2l+2)*(2R_Z+1)*(2R_Y+1)",
+        "label": "audited conservative upper bound; formal.tex O-constants are not fixed",
+        "log2_V_upper": 687.0533539733744,
+        "num_X_quadratic_labels": 14,
+        "num_Y_labels": 1,
+        "num_Z_linear_labels": 1
+      },
+      "W_l": 152,
+      "W_max": 1024,
+      "W_seq_first3": [
+        1024,
+        508,
+        319
+      ],
+      "W_seq_last3": [
+        190,
+        166,
+        152
+      ],
+      "W_sequence": [
+        "1024",
+        "508",
+        "319",
+        "234",
+        "190",
+        "166",
+        "152"
+      ],
+      "a_coordinates": 81,
+      "b_seq": [
+        11,
+        8,
+        7,
+        7,
+        6,
+        6,
+        6
+      ],
+      "boxes_per_sum_upper_d_plus_1": 3,
+      "ceil_log2_p": 15,
+      "d": 2,
+      "diagonal_weights_distinct": 4,
+      "diagonal_weights_max": "1048576",
+      "diagonal_weights_min": "1",
+      "diagonal_weights_sum": "1048722",
+      "known_fixture_r": 16693,
+      "l": 6,
+      "label": "p16477_15bit",
+      "log2_V_scale_unit_constant_diagnostic": 43.68218918831518,
+      "log_B_4p_exact_upper": 2,
+      "log_B_4p_float": 1.7786851079599038,
+      "long_sum_multiplier_upper": 9,
+      "m": 15,
+      "mask_count_2_pow_m": "32768",
+      "mask_pairs_4_pow_m": "1073741824",
+      "mask_pairs_log2": 30,
+      "max_D_power_le_H": "67108864",
+      "max_mask_pair_evaluations_bits": 35,
+      "max_mask_pair_evaluations_log2": 34.75488750216347,
+      "max_mask_pair_evaluations_upper": "28991029248",
+      "n": 19,
+      "n_log2_n": 80.71062275542812,
+      "nonterminal_levels_D_le_H": 27,
+      "odd_period_definition": "N=p^2 r for first variations",
+      "p": "16477",
+      "p_bits": 15,
+      "p_box_premise_holds": true,
+      "p_box_premise_threshold": 13,
+      "period_bits_upper": 45,
+      "period_r_upper": "65908",
+      "sqrt_n_log2_n": 8.983909102135224,
+      "square_zero_parameters_c": 4,
+      "terminal_min_vector_levels": 1,
+      "total_levels": 28,
+      "vector_sums": 3
+    },
+    {
+      "B": "2097152",
+      "B_exp": 21,
+      "B_inequality_exact": true,
+      "B_is_power_of_two": true,
+      "Fcost_exact_status": "asymptotic only; O(m), O_a(1), C, I, and V constants unspecified",
+      "Fcost_form": "2^{O(m)} (1+H+V+I)^{O_a(1)}, a=81",
+      "Fcost_unambiguous_minimum_parts": {
+        "H": "10414574138294272",
+        "V_upper_audit_bits": 1814,
+        "mask_pairs_4_pow_m": "18889465931478580854784",
+        "two_pow_m": "137438953472",
+        "two_pow_m_bits": 38
+      },
+      "H": "10414574138294272",
+      "H_bits": 54,
+      "M0_prime": 4194304,
+      "M_variables_count": 37,
+      "V_draft_bound": "V <= (m*d+1)^{O(l+1)}(B+1)^{O(1)} (constants unspecified)",
+      "V_upper_audit": {
+        "B_eff": 2097152,
+        "L_bound": 117440512,
+        "R_X": 242636479095947363588279107584,
+        "R_Y": 4345298944,
+        "R_Z": 28,
+        "V_upper": "1103250539715166586988262149070986728664467772038835532761220410116494143463925473436223336482989112953453844247827778130056001833828582298342023900037524712867252489067060367450195112633709900132581667189600165981939527984399662412877339901558864634882968631695731333815563126541773655344409139639411517132954494607725045845791825962877758484745198886063837262323847215291268576560858677240154750326992553000518683994365640072272771047671876012561014251419221850472034896738687302734776231540942428040615989416702490474881325652312993414917390393",
+        "V_upper_bits": 1814,
+        "b_laurent": 20,
+        "b_max": 162,
+        "ceil_sqrt_5md": 28,
+        "ceil_sqrt_d_Wl": 378,
+        "formula": "V_upper=(2R_X+1)^(2l+2)*(2R_Z+1)*(2R_Y+1)",
+        "label": "audited conservative upper bound; formal.tex O-constants are not fixed",
+        "log2_V_upper": 1813.914500261587,
+        "num_X_quadratic_labels": 18,
+        "num_Y_labels": 1,
+        "num_Z_linear_labels": 1
+      },
+      "W_l": 189,
+      "W_max": 4194304,
+      "W_seq_first3": [
+        4194304,
+        130040,
+        12834
+      ],
+      "W_seq_last3": [
+        313,
+        231,
+        189
+      ],
+      "W_sequence": [
+        "4194304",
+        "130040",
+        "12834",
+        "2741",
+        "980",
+        "494",
+        "313",
+        "231",
+        "189"
+      ],
+      "a_coordinates": 81,
+      "b_seq": [
+        162,
+        51,
+        24,
+        14,
+        10,
+        8,
+        7,
+        7,
+        6
+      ],
+      "boxes_per_sum_upper_d_plus_1": 5,
+      "ceil_log2_p": 64,
+      "d": 4,
+      "diagonal_weights_distinct": 8,
+      "diagonal_weights_max": "17592186044416",
+      "diagonal_weights_min": "1",
+      "diagonal_weights_sum": "17594941968388",
+      "known_fixture_r": null,
+      "l": 8,
+      "label": "64bit_prevprime",
+      "log2_V_scale_unit_constant_diagnostic": 85.97251737208988,
+      "log_B_4p_exact_upper": 4,
+      "log_B_4p_float": 3.142857142857143,
+      "long_sum_multiplier_upper": 15,
+      "m": 37,
+      "mask_count_2_pow_m": "137438953472",
+      "mask_pairs_4_pow_m": "18889465931478580854784",
+      "mask_pairs_log2": 74,
+      "max_D_power_le_H": "9007199254740992",
+      "max_mask_pair_evaluations_bits": 80,
+      "max_mask_pair_evaluations_log2": 79.75488750216347,
+      "max_mask_pair_evaluations_upper": "1020031160299843366158336",
+      "n": 68,
+      "n_log2_n": 413.9474732050231,
+      "nonterminal_levels_D_le_H": 54,
+      "odd_period_definition": "N=p^2 r for first variations",
+      "p": "18446744073709551557",
+      "p_bits": 64,
+      "p_box_premise_holds": true,
+      "p_box_premise_threshold": 164,
+      "period_bits_upper": 194,
+      "period_r_upper": "73786976294838206228",
+      "sqrt_n_log2_n": 20.345699132864002,
+      "square_zero_parameters_c": 4,
+      "terminal_min_vector_levels": 1,
+      "total_levels": 55,
+      "vector_sums": 3
+    },
+    {
+      "B": "4194304",
+      "B_exp": 22,
+      "B_inequality_exact": true,
+      "B_is_power_of_two": true,
+      "Fcost_exact_status": "asymptotic only; O(m), O_a(1), C, I, and V constants unspecified",
+      "Fcost_form": "2^{O(m)} (1+H+V+I)^{O_a(1)}, a=81",
+      "Fcost_unambiguous_minimum_parts": {
+        "H": "41658296553177088",
+        "V_upper_audit_bits": 1887,
+        "mask_pairs_4_pow_m": "18889465931478580854784",
+        "two_pow_m": "137438953472",
+        "two_pow_m_bits": 38
+      },
+      "H": "41658296553177088",
+      "H_bits": 56,
+      "M0_prime": 8388608,
+      "M_variables_count": 37,
+      "V_draft_bound": "V <= (m*d+1)^{O(l+1)}(B+1)^{O(1)} (constants unspecified)",
+      "V_upper_audit": {
+        "B_eff": 4194304,
+        "L_bound": 234881024,
+        "R_X": 3882181814366834503366318489600,
+        "R_Y": 8690597888,
+        "R_Z": 28,
+        "V_upper": "10419817306956853567158916443410590426350552880100805287567223958021556802676571893736918206521818445010614099655551185632694733610640716374893885693411243358442021833848377113655057787263864681288675438454550600543319013895616308541614260848158038578794789189863850705920809764912500923107463833855626997730432193556023480991958193316106272457092861309505152492878724320436349494590263742440108059484121343284204614185648564596398569090044615134645128228788764847750872543733581460181587782444584954309301613917840900834854832321054176958013535112214997489148999237689",
+        "V_upper_bits": 1887,
+        "b_laurent": 20,
+        "b_max": 204,
+        "ceil_sqrt_5md": 28,
+        "ceil_sqrt_d_Wl": 388,
+        "formula": "V_upper=(2R_X+1)^(2l+2)*(2R_Z+1)*(2R_Y+1)",
+        "label": "audited conservative upper bound; formal.tex O-constants are not fixed",
+        "log2_V_upper": 1886.9144878787574,
+        "num_X_quadratic_labels": 18,
+        "num_Y_labels": 1,
+        "num_Z_linear_labels": 1
+      },
+      "W_l": 194,
+      "W_max": 8388608,
+      "W_seq_first3": [
+        8388608,
+        206426,
+        17465
+      ],
+      "W_seq_last3": [
+        332,
+        240,
+        194
+      ],
+      "W_sequence": [
+        "8388608",
+        "206426",
+        "17465",
+        "3366",
+        "1123",
+        "541",
+        "332",
+        "240",
+        "194"
+      ],
+      "a_coordinates": 81,
+      "b_seq": [
+        204,
+        60,
+        26,
+        15,
+        11,
+        9,
+        7,
+        7,
+        6
+      ],
+      "boxes_per_sum_upper_d_plus_1": 5,
+      "ceil_log2_p": 72,
+      "d": 4,
+      "diagonal_weights_distinct": 9,
+      "diagonal_weights_max": "70368744177664",
+      "diagonal_weights_min": "1",
+      "diagonal_weights_sum": "70378760441860",
+      "known_fixture_r": null,
+      "l": 8,
+      "label": "72bit_prevprime",
+      "log2_V_scale_unit_constant_diagnostic": 86.97251702812471,
+      "log_B_4p_exact_upper": 4,
+      "log_B_4p_float": 3.3636363636363638,
+      "long_sum_multiplier_upper": 15,
+      "m": 37,
+      "mask_count_2_pow_m": "137438953472",
+      "mask_pairs_4_pow_m": "18889465931478580854784",
+      "mask_pairs_log2": 74,
+      "max_D_power_le_H": "36028797018963968",
+      "max_mask_pair_evaluations_bits": 80,
+      "max_mask_pair_evaluations_log2": 79.8073549220576,
+      "max_mask_pair_evaluations_upper": "1057810092162800527867904",
+      "n": 76,
+      "n_log2_n": 474.8424910217125,
+      "nonterminal_levels_D_le_H": 56,
+      "odd_period_definition": "N=p^2 r for first variations",
+      "p": "4722366482869645213603",
+      "p_bits": 72,
+      "p_box_premise_holds": true,
+      "p_box_premise_threshold": 206,
+      "period_bits_upper": 218,
+      "period_r_upper": "18889465931478580854412",
+      "sqrt_n_log2_n": 21.790880914311668,
+      "square_zero_parameters_c": 4,
+      "terminal_min_vector_levels": 1,
+      "total_levels": 57,
+      "vector_sums": 3
+    },
+    {
+      "B": "2147483648",
+      "B_exp": 31,
+      "B_inequality_exact": true,
+      "B_is_power_of_two": true,
+      "Fcost_exact_status": "asymptotic only; O(m), O_a(1), C, I, and V constants unspecified",
+      "Fcost_form": "2^{O(m)} (1+H+V+I)^{O_a(1)}, a=81",
+      "Fcost_unambiguous_minimum_parts": {
+        "H": "27006033323910783565824",
+        "V_upper_audit_bits": 2860,
+        "mask_pairs_4_pow_m": "5316911983139663491615228241121378304",
+        "two_pow_m": "2305843009213693952",
+        "two_pow_m_bits": 62
+      },
+      "H": "27006033323910783565824",
+      "H_bits": 75,
+      "M0_prime": 4294967296,
+      "M_variables_count": 61,
+      "V_draft_bound": "V <= (m*d+1)^{O(l+1)}(B+1)^{O(1)} (constants unspecified)",
+      "V_upper_audit": {
+        "B_eff": 2147483648,
+        "L_bound": 184683593728,
+        "R_X": 943773145534180063553566213728519485128704,
+        "R_Y": 11265699217408,
+        "R_Z": 43,
+        "V_upper": "646040322974419945964027603309258979768122284477685616284749290471067878522577524797584211033590427867182396256081918991412769843163645631129745262341554034967575051209349610902952283547740127240638119506248551616300764905209974731111573341032716359126784398386053277879571418019538425733270959919394003828747534838013028494083524312380380443032595183833527032442882079359118570089580786014132786307320057661568362108648077418660274873972099723392412057824206913011780582668046347703930383198706864155879068907320045313848035213110217898707990591133307149753754391176582182118350960533985822361215665097590926266742939538413897300326084905112320424981181016357857357916424805633945056436703273605336410366660924664943019731401177798835255710524430289766693311067222507932296173429328202790834111217460802167337662585423246871340709916779619548022450155203592279",
+        "V_upper_bits": 2860,
+        "b_laurent": 22,
+        "b_max": 1626,
+        "ceil_sqrt_5md": 43,
+        "ceil_sqrt_d_Wl": 483,
+        "formula": "V_upper=(2R_X+1)^(2l+2)*(2R_Z+1)*(2R_Y+1)",
+        "label": "audited conservative upper bound; formal.tex O-constants are not fixed",
+        "log2_V_upper": 2859.549785817493,
+        "num_X_quadratic_labels": 20,
+        "num_Y_labels": 1,
+        "num_Z_linear_labels": 1
+      },
+      "W_l": 197,
+      "W_max": 4294967296,
+      "W_seq_first3": [
+        4294967296,
+        13211230,
+        279426
+      ],
+      "W_seq_last3": [
+        346,
+        247,
+        197
+      ],
+      "W_sequence": [
+        "4294967296",
+        "13211230",
+        "279426",
+        "21371",
+        "3851",
+        "1229",
+        "574",
+        "346",
+        "247",
+        "197"
+      ],
+      "a_coordinates": 81,
+      "b_seq": [
+        1626,
+        237,
+        66,
+        28,
+        16,
+        11,
+        9,
+        8,
+        7,
+        6
+      ],
+      "boxes_per_sum_upper_d_plus_1": 7,
+      "ceil_log2_p": 128,
+      "d": 6,
+      "diagonal_weights_distinct": 10,
+      "diagonal_weights_max": "18446744073709551616",
+      "diagonal_weights_min": "1",
+      "diagonal_weights_sum": "18450682627842506758",
+      "known_fixture_r": null,
+      "l": 9,
+      "label": "128bit_prevprime",
+      "log2_V_scale_unit_constant_diagnostic": 116.19636252910394,
+      "log_B_4p_exact_upper": 5,
+      "log_B_4p_float": 4.193548387096774,
+      "long_sum_multiplier_upper": 21,
+      "m": 61,
+      "mask_count_2_pow_m": "2305843009213693952",
+      "mask_pairs_4_pow_m": "5316911983139663491615228241121378304",
+      "mask_pairs_log2": 122,
+      "max_D_power_le_H": "18889465931478580854784",
+      "max_mask_pair_evaluations_bits": 129,
+      "max_mask_pair_evaluations_log2": 128.22881869049587,
+      "max_mask_pair_evaluations_upper": "398768398735474761871142118084103372800",
+      "n": 132,
+      "n_log2_n": 929.8600237553159,
+      "nonterminal_levels_D_le_H": 75,
+      "odd_period_definition": "N=p^2 r for first variations",
+      "p": "340282366920938463463374607431768211297",
+      "p_bits": 128,
+      "p_box_premise_holds": true,
+      "p_box_premise_threshold": 1628,
+      "period_bits_upper": 386,
+      "period_r_upper": "1361129467683753853853498429727072845188",
+      "sqrt_n_log2_n": 30.49360627664947,
+      "square_zero_parameters_c": 4,
+      "terminal_min_vector_levels": 1,
+      "total_levels": 76,
+      "vector_sums": 3
+    },
+    {
+      "B": "70368744177664",
+      "B_exp": 46,
+      "B_inequality_exact": true,
+      "B_is_power_of_two": true,
+      "Fcost_exact_status": "asymptotic only; O(m), O_a(1), C, I, and V constants unspecified",
+      "Fcost_form": "2^{O(m)} (1+H+V+I)^{O_a(1)}, a=81",
+      "Fcost_unambiguous_minimum_parts": {
+        "H": "31849721330734263712604668035072",
+        "V_upper_audit_bits": 4479,
+        "mask_pairs_4_pow_m": "21778071482940061661655974875633165533184",
+        "two_pow_m": "147573952589676412928",
+        "two_pow_m_bits": 68
+      },
+      "H": "31849721330734263712604668035072",
+      "H_bits": 105,
+      "M0_prime": 140737488355328,
+      "M_variables_count": 67,
+      "V_draft_bound": "V <= (m*d+1)^{O(l+1)}(B+1)^{O(1)} (constants unspecified)",
+      "V_upper_audit": {
+        "B_eff": 70368744177664,
+        "L_bound": 6333186975989760,
+        "R_X": 1191668532577349045516220916936632172191136051549396008960000,
+        "R_Y": 424323527391313920,
+        "R_Z": 45,
+        "V_upper": "15340827157612295572845271014849756149519676008603433414321790311092704720312651928284333627938605436471465409001683332471198161515303085422502818034523471025632335119512078474568122360669817834467000588026236215509971765874238274909240288142741080645272479514395012208340966339162321461789502832087056427883047873009036273994602656740602326812862205286176916132452326076233429422736822533470603580460612727687896713795364670258428691253408366000517296614445996348115667121413061500479644241732855387446771815689561501341542357002951301977304444394171405006991362579273049418804401049148679465329196709839975380668719963579586213718568936774100141772736271057836292629497871341845337144366778044213437730161882036753806215707760124869774894552469528706858853356356307953849504987898207571481736770291444624610387961791637793561241114901150422099480802148897329574541955456417724110621259415421737133437581566870061532198250388918826500098867629150411772256387447329598399302408252351350275282192018792928921241277586253663553635254230057597543788299366688505213734796599713259940398567830739754676997300030529152236854423166476703806045062262944681223677924215780720565300960950136333588250327970034068583230543535768982857298648418546276355313983276388607579339056169310683309600901247778784572334774329173507667151721149455557015418025882880573531",
+        "V_upper_bits": 4479,
+        "b_laurent": 24,
+        "b_max": 52016,
+        "ceil_sqrt_5md": 45,
+        "ceil_sqrt_d_Wl": 498,
+        "formula": "V_upper=(2R_X+1)^(2l+2)*(2R_Z+1)*(2R_Y+1)",
+        "label": "audited conservative upper bound; formal.tex O-constants are not fixed",
+        "log2_V_upper": 4478.5764481813585,
+        "num_X_quadratic_labels": 22,
+        "num_Y_labels": 1,
+        "num_Z_linear_labels": 1
+      },
+      "W_l": 203,
+      "W_max": 140737488355328,
+      "W_seq_first3": [
+        140737488355328,
+        13528299263,
+        28387827
+      ],
+      "W_seq_last3": [
+        370,
+        258,
+        203
+      ],
+      "W_sequence": [
+        "140737488355328",
+        "13528299263",
+        "28387827",
+        "465292",
+        "30023",
+        "4830",
+        "1429",
+        "635",
+        "370",
+        "258",
+        "203"
+      ],
+      "a_coordinates": 81,
+      "b_seq": [
+        52016,
+        2383,
+        306,
+        78,
+        32,
+        17,
+        12,
+        9,
+        8,
+        7,
+        6
+      ],
+      "boxes_per_sum_upper_d_plus_1": 7,
+      "ceil_log2_p": 256,
+      "d": 6,
+      "diagonal_weights_distinct": 11,
+      "diagonal_weights_max": "19807040628566084398385987584",
+      "diagonal_weights_min": "1",
+      "diagonal_weights_sum": "19809904264655050039506239494",
+      "known_fixture_r": null,
+      "l": 10,
+      "label": "256bit_prevprime",
+      "log2_V_scale_unit_constant_diagnostic": 141.20099631380768,
+      "log_B_4p_exact_upper": 6,
+      "log_B_4p_float": 5.608695652173913,
+      "long_sum_multiplier_upper": 21,
+      "m": 67,
+      "mask_count_2_pow_m": "147573952589676412928",
+      "mask_pairs_4_pow_m": "21778071482940061661655974875633165533184",
+      "mask_pairs_log2": 134,
+      "max_D_power_le_H": "20282409603651670423947251286016",
+      "max_mask_pair_evaluations_bits": 141,
+      "max_mask_pair_evaluations_log2": 140.71424551766611,
+      "max_mask_pair_evaluations_upper": "2286697505708706474473877361941482380984320",
+      "n": 260,
+      "n_log2_n": 2085.8156313873983,
+      "nonterminal_levels_D_le_H": 105,
+      "odd_period_definition": "N=p^2 r for first variations",
+      "p": "115792089237316195423570985008687907853269984665640564039457584007913129639747",
+      "p_bits": 256,
+      "p_box_premise_holds": true,
+      "p_box_premise_threshold": 52018,
+      "period_bits_upper": 770,
+      "period_r_upper": "463168356949264781694283940034751631413079938662562256157830336031652518558988",
+      "sqrt_n_log2_n": 45.67073057645781,
+      "square_zero_parameters_c": 4,
+      "terminal_min_vector_levels": 1,
+      "total_levels": 106,
+      "vector_sums": 3
+    }
+  ],
+  "child_peak_rss_kib": 73460,
+  "degree_mask_counts": {
+    "a": 81,
+    "generic_formula": "b_D=binom(D+80,80); b_2D=binom(2D+80,80); K_D dense matrix db_2D^2 by b_D^2",
+    "generic_levels": [
+      {
+        "D": 1,
+        "K_D_entries_b2D_sq_bD_sq": "72361538001",
+        "K_D_entries_bits": 37,
+        "b_2D": "3321",
+        "b_2D_bits": 12,
+        "b_D": "81",
+        "b_D_bits": 7,
+        "dense_unknowns_b2D_sq": "11029041",
+        "dense_unknowns_bits": 24,
+        "greedy_products_bD_b2D_sq": "893352321",
+        "greedy_products_bits": 30
+      },
+      {
+        "D": 2,
+        "K_D_entries_b2D_sq_bD_sq": "41060834090110498041",
+        "K_D_entries_bits": 66,
+        "b_2D": "1929501",
+        "b_2D_bits": 21,
+        "b_D": "3321",
+        "b_D_bits": 12,
+        "dense_unknowns_b2D_sq": "3722974109001",
+        "dense_unknowns_bits": 42,
+        "greedy_products_bD_b2D_sq": "12363997015992321",
+        "greedy_products_bits": 54
+      },
+      {
+        "D": 4,
+        "K_D_entries_b2D_sq_bD_sq": "15381548951534547822344063102148729",
+        "K_D_entries_bits": 114,
+        "b_2D": "64276915527",
+        "b_2D_bits": 36,
+        "b_D": "1929501",
+        "b_D_bits": 21,
+        "dense_unknowns_b2D_sq": "4131521869665093687729",
+        "dense_unknowns_bits": 72,
+        "greedy_products_bD_b2D_sq": "7971775579040667935566793229",
+        "greedy_products_bits": 93
+      },
+      {
+        "D": 8,
+        "K_D_entries_b2D_sq_bD_sq": "1811993868418904415228447698640867930923498964878292620484",
+        "K_D_entries_bits": 191,
+        "b_2D": "662252084388541314",
+        "b_2D_bits": 60,
+        "b_D": "64276915527",
+        "b_D_bits": 36,
+        "dense_unknowns_b2D_sq": "438577823276967645984161104684846596",
+        "dense_unknowns_bits": 119,
+        "greedy_products_bD_b2D_sq": "28190429698789183705635964105786888608045496092",
+        "greedy_products_bits": 155
+      },
+      {
+        "D": 16,
+        "K_D_entries_b2D_sq_bD_sq": "48213096076926847432161412305137959456787158566174499122101335725989354466484323509250793284",
+        "K_D_entries_bits": 305,
+        "b_2D": "10484776488844408407191115273",
+        "b_2D_bits": 94,
+        "b_D": "662252084388541314",
+        "b_D_bits": 60,
+        "dense_unknowns_b2D_sq": "109930538021024480972686896631831238783491125269573864529",
+        "dense_unknowns_bits": 187,
+        "greedy_products_bD_b2D_sq": "72801727942377254030596055837218583548582506248465756895842761980155651106",
+        "greedy_products_bits": 246
+      },
+      {
+        "D": 32,
+        "K_D_entries_b2D_sq_bD_sq": "41063982333707900152903596117231992300754180767566187547133919749971567401017249667974338758087498029753230324095718979949184078716996180100",
+        "K_D_entries_bits": 464,
+        "b_2D": "611183126073716185075980829608639654603630",
+        "b_2D_bits": 139,
+        "b_D": "10484776488844408407191115273",
+        "b_D_bits": 94,
+        "dense_unknowns_b2D_sq": "373544813597240052868499097854719740205954751916971713911657176774566025052409176900",
+        "dense_unknowns_bits": 278,
+        "greedy_products_bD_b2D_sq": "3916533879134109589071663828704032520391801311936460535650246076008891033680951660269060097112726217450948793700",
+        "greedy_products_bits": 371
+      }
+    ],
+    "structured_product_frame": {
+      "a_per_factor": 3,
+      "factors": 4,
+      "levels": [
+        {
+          "D": 1,
+          "b_D_a3": 3,
+          "elliptic_K_D_shape": [
+            9,
+            36
+          ],
+          "product_frame_dim_bD_a3_pow4": 81
+        },
+        {
+          "D": 2,
+          "b_D_a3": 6,
+          "elliptic_K_D_shape": [
+            36,
+            225
+          ],
+          "product_frame_dim_bD_a3_pow4": 1296
+        },
+        {
+          "D": 4,
+          "b_D_a3": 15,
+          "elliptic_K_D_shape": [
+            225,
+            2025
+          ],
+          "product_frame_dim_bD_a3_pow4": 50625
+        },
+        {
+          "D": 8,
+          "b_D_a3": 45,
+          "elliptic_K_D_shape": [
+            2025,
+            23409
+          ],
+          "product_frame_dim_bD_a3_pow4": 4100625
+        }
+      ],
+      "note": "K4 code implements the tensor power of four a=3 frames, not the generic a=81 dense table; D=1 gives the 81-entry column"
+    }
+  },
+  "finite_evidence_vs_asymptotic": {
+    "formal_results_txt": {
+      "exact_bytes_equal": true,
+      "lines": 6,
+      "status": "Verified"
+    },
+    "fseries_support_prototype": {
+      "coverage": "m=2, H=20/40; (T,Y) keys 12/21; terminal ball counts; not full 81-coordinate box",
+      "source": "reports/s4-formal-fseries-support.md"
+    },
+    "k4_product_frame": {
+      "coverage": "five-channel product-frame D=1,2,4,8; r<=1087; CP terms <r^2 at r=1087 but total field work >r^2",
+      "source": "reports/s4_k4_total_work_ledger.md (e3b2b8a)"
+    },
+    "not_evidence": "None of these finite runs proves Lp[1/2,O(1)] or a 256-bit cost/break.",
+    "section4_interval_prototype": {
+      "coverage": "d=2, B=r in {13,31,73}, l=4/5/6; exact parity; support remained r^2",
+      "source": "reports/s4-formal-interval-recursion.md (a4e3579 lineage)"
+    },
+    "small_formal_doubling": {
+      "coverage": "3 curves, dimensions 2/3, D through 4; vectors 324/97/219; no 81-coordinate/high-d run",
+      "source": "artifacts/prime-field-formal-source/check_formal.py"
+    }
+  },
+  "formal_results_verification": {
+    "expected_sha256": "0eb51e23e50c25f1a9d8641404046b1a5d8fea81b66a65f31c64e49bb3d6eecc",
+    "lines": [
+      "p=19 r=13 dimension=3 levels through D=4 coefficient vectors=324 vanishing unmarked minima=0",
+      "p=31 r=37 dimension=2 levels through D=4 coefficient vectors=97 vanishing unmarked minima=0",
+      "p=37 r=31 dimension=3 levels through D=4 coefficient vectors=219 vanishing unmarked minima=1",
+      "p=19 modulus=3 residue classes=9 rank=3 sign pairs=841",
+      "p=31 modulus=4 residue classes=16 rank=6 sign pairs=2809",
+      "p=37 modulus=5 residue classes=25 rank=6 sign pairs=5929"
+    ],
+    "returncode": 0,
+    "status": "Verified",
+    "stdout_exact_bytes_equal": true,
+    "stdout_lines": 6,
+    "stdout_sha256": "0eb51e23e50c25f1a9d8641404046b1a5d8fea81b66a65f31c64e49bb3d6eecc",
+    "wall_seconds": 0.8038771999999881
+  },
+  "gaps": [
+    {
+      "detail": "Fcost = 2^{O(m)}(1+H+V+I)^{O_a(1)}. At a=81 the exponent O_81(1) is unspecified; dense a=81 degree counts already reach K_D matrix sizes O(D^320), so hidden constants can be very large. No concrete total bit-operation count can be read from formal.tex.",
+      "id": "G1_Fcost_exponents",
+      "source": "formal.tex eq. Fcost (~line 327), Section 10 (~lines 1616-1620)",
+      "status": "Supported, not verified"
+    },
+    {
+      "detail": "Fvol states V <= (md+1)^{O(l+1)}(B+1)^{O(1)}, with no constants for per-variable radii R_j, the enlargement C^b, or the O(l+1) and O(1) exponents. Our V_upper_audit fixes one conservative reading; it is an audit bound, not a constant supplied by the draft.",
+      "id": "G2_Fvol_constants",
+      "source": "formal.tex eq. Fvol (~line 665), Section 4.2 (~lines 630-660)",
+      "status": "Supported, not verified"
+    },
+    {
+      "detail": "At each level there are 2^m masks and up to 4^m mask pairs; a=81 generic monomials have b_D=binom(D+80,80), b_2D=binom(2D+80,80). For 256-bit p, m=67 gives 4^m=2^134 pairs per level and 105 nonterminal levels, ~2^140.7 pair evaluations upper bound before table entry cost. These factors are hidden in 2^{O(m)} and O_81(1).",
+      "id": "G3_degree_mask_explosion",
+      "source": "formal.tex Section 2 (~lines 266, 308), Section 10 (~line 1619)",
+      "status": "Verified exact arithmetic; cost consequence open"
+    },
+    {
+      "detail": "Fcost is stated for one box and one sum; Section 4.3 decomposes the domain into at most d+1 boxes, and Section 8.2 uses three vector sums (value+4 derivatives). A schedule-level upper bound needs the 3(d+1) multiplier (or an explicit argument absorbing it).",
+      "id": "G4_box_sum_multipliers",
+      "source": "formal.tex Section 4.3 (~lines 677-689), Section 8.2 (~lines 1336-1358)",
+      "status": "Exact multiplier omitted from Fcost as printed"
+    },
+    {
+      "detail": "I is not given an exact encoding; deterministic preprocessing includes Schoof point counting, E[3]/frame and tensor setup, Section 3 residue-weight linear algebra, W_j/M_i/form construction, and output lattice search. Their costs are assumed within Fcost but not instantiated at the 81-coordinate scale.",
+      "id": "G5_input_preprocessing",
+      "source": "formal.tex Section 1 (~lines 140-170), Sections 3-4",
+      "status": "Blocked on explicit input-size/preprocessing accounting"
+    },
+    {
+      "detail": "The residue identity proof invokes Deligne-Rapoport VII Cor. 3.12 via Zywina Proposition 4.4, a determinant exponent, Gamma_1(N_0) index bounds, and level-one basis contradiction. Finite residue checks (b=2..100/30, d in {2,4,6,8}) validate arithmetic only; the deep valuation theorem is not independently proved here.",
+      "id": "G6_section3_modular_forms",
+      "source": "formal.tex Section 3 (~lines 371-528)",
+      "status": "Supported, not verified"
+    },
+    {
+      "detail": "Coherent frames, product embedding, quaternion ideal/B, theta descent and symmetric splittings, injectivity on A[3], finite etale E[3], simple-zero ratios and final t verification are specified but not all independently proved or executed in one 81-coordinate formal engine. The finite route uses a different plane-index/root pipeline and K4 product-frame specialization.",
+      "id": "G7_geometry_and_frames",
+      "source": "formal.tex Sections 5-10 (~lines 698-1558)",
+      "status": "Supported, not verified"
+    },
+    {
+      "detail": "check_formal.py covers only three small curves, m<=3, D<=4 (324/97/219 coefficient vectors). formal_interval_recursion uses d=2 and B=r small, with full r^2 support still. formal_fseries_support runs m=2, H=20/40 only. K4 recursion runs product-frame D=1,2,4,8 and r<=1087 with five channels but not the full formal 2^m mask-pair / level schedule. No full 81-coordinate formal table or full interval expansion exists.",
+      "id": "G8_full_81_formal_instantiation",
+      "source": "formal.tex Section 10 (~lines 1559-1625); reports/s4-formal-*; reports/s4-k4-*",
+      "status": "Blocked / not executed"
+    },
+    {
+      "detail": "Evaluation F(x) is assumed polynomial in input and bit length x; first variations use odd period N=p^2 r (O(log p) bits) and square-zero ring with c=4 parameters. The arbitrary quadratic phase correction is optional and not covered by full 81-coordinate tests.",
+      "id": "G9_evaluation_and_phase",
+      "source": "formal.tex Section 1 (~lines 127-165), Section 5.3 (~lines 808-830), Section 2.5 (~lines 263-370)",
+      "status": "Assumption / untested optional branch"
+    },
+    {
+      "detail": "The box modulus premise p > 2 + ceil(max(2B,216)^{1/3}) holds for p=16477 and all four bit examples; small B exceptions require direct computation as the draft states.",
+      "id": "G10_box_premise_scope",
+      "source": "formal.tex Section 4.1 (~lines 529-545), Section 4.3 (~lines 672-690)",
+      "status": "Verified for listed cases"
+    }
+  ],
+  "gate": "s4-formal-lp-scaling-gate",
+  "input_sha256": {
+    "check_formal.py": "39043baa746db8a3e0921603735b1e6fe252eb78a9cf14ccff4b992d1ebf1cd7",
+    "formal-results.txt": "0eb51e23e50c25f1a9d8641404046b1a5d8fea81b66a65f31c64e49bb3d6eecc",
+    "formal.tex": "ef3a31eb9df20a422c3653692ce64539f1518e712873fd3b0e975bb050ab3728"
+  },
+  "limits": [
+    "B,d,l,m,M_i,H are exact deterministic formulas; V and total Fcost are not fully specified by formal.tex because O-constants/exponents are hidden",
+    "V_upper_audit uses the paper's stated 2l+2 quadratic, 1 linear, 1 Y label reading and explicit square-sum bounds; it is a conservative audit bound, not a proved tight volume",
+    "finite tests verify small exact identities only; no asymptotic or 256-bit benchmark claim",
+    "the p=16477 case uses B=512,d=2,l=6,m=15,H=125,829,120; the earlier B=r=16693 finite prototype is a different schedule"
+  ],
+  "next_decisive_gate": "Gate Lp-EXPLICIT-81: fix and machine-check explicit constants/exponents in Fvol and Fcost for a=81 (including 4^m mask-pairs and b_D=binom(D+80,80)), then execute one complete Section-2/4 81-coordinate schedule (all masks, levels, interval steps) and verify exact output and total bit-cost against the bound. Until then Lp[1/2,O(1)] is an asymptotic proof sketch, not a concrete cost or 256-bit benchmark.",
+  "operation_model": "exact integer schedule/degree/mask arithmetic; check_formal.py run in a clean child process under pinned single-thread environment; log2 displays are informative; V_upper_audit is an explicitly declared conservative upper bound from the paper's Section 4.2 bounds, not a hidden constant claimed by the draft",
+  "peak_rss_kib": 74612,
+  "prototype_crosscheck": {
+    "all_match": true,
+    "rows": [
+      {
+        "B": 13,
+        "box_residue_helper_matches": true,
+        "d": 2,
+        "expected": {
+          "H": 1441792,
+          "M0p": 128,
+          "W_l": 93,
+          "l": 4,
+          "m": 11
+        },
+        "got": {
+          "H": 1441792,
+          "M0p": 128,
+          "W_l": 93,
+          "l": 4,
+          "m": 11
+        },
+        "matches_committed_prototype": true
+      },
+      {
+        "B": 31,
+        "box_residue_helper_matches": true,
+        "d": 2,
+        "expected": {
+          "H": 1703936,
+          "M0p": 128,
+          "W_l": 115,
+          "l": 5,
+          "m": 13
+        },
+        "got": {
+          "H": 1703936,
+          "M0p": 128,
+          "W_l": 115,
+          "l": 5,
+          "m": 13
+        },
+        "matches_committed_prototype": true
+      },
+      {
+        "B": 73,
+        "box_residue_helper_matches": true,
+        "d": 2,
+        "expected": {
+          "H": 7864320,
+          "M0p": 256,
+          "W_l": 128,
+          "l": 6,
+          "m": 15
+        },
+        "got": {
+          "H": 7864320,
+          "M0p": 256,
+          "W_l": 128,
+          "l": 6,
+          "m": 15
+        },
+        "matches_committed_prototype": true
+      },
+      {
+        "B": 200,
+        "box_residue_helper_matches": true,
+        "d": 2,
+        "expected": {
+          "H": 31457280,
+          "M0p": 512,
+          "W_l": 140,
+          "l": 6,
+          "m": 15
+        },
+        "got": {
+          "H": 31457280,
+          "M0p": 512,
+          "W_l": 140,
+          "l": 6,
+          "m": 15
+        },
+        "matches_committed_prototype": true
+      }
+    ],
+    "status": "Verified"
+  },
+  "receipt_sha256": "2d02fb255fe2825cf7cc4d7d582bee8df29c57e80ddf10dbf4c6ad893dac7f89",
+  "status": {
+    "Fcost": "Supported/Blocked: asymptotic formula with hidden O_81(1), O(m), C, I, V constants",
+    "Lp_half_O1_theorem": "Supported, not verified (proof sketch + external deep theorems + no full 81-coordinate execution)",
+    "V_audit": "Supported explicit conservative upper bound; formal draft constants unspecified",
+    "formal_results_txt": "Verified byte-for-byte (6/6 lines)",
+    "schedule_B_d_l_m_H": "Verified exact integer formulas on listed cases"
+  },
+  "tool_versions": {
+    "numpy": "2.5.5",
+    "platform": "Linux-7.3.6-arch1-2-x86_64-with-glibc2.44",
+    "python": "3.14.10",
+    "python_flint": "0.9.0",
+    "sympy": "1.14.0"
+  },
+  "wall_seconds": 1.0745088999974541
+}
