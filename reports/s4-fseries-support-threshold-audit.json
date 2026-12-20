@@ -1,0 +1,395 @@
+{
+  "commands": [
+    "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 python tooling/fseries_threshold_audit.py /tmp/sable-proof-swarm8/fseries-0e2c3f7"
+  ],
+  "gate": "s4-fseries-support-threshold-audit",
+  "probe": {
+    "gate": "s4-fseries-support-threshold-audit",
+    "limits": [
+      "W_l is terminal radius bound, not support count; plane-box support is r^2 because residue (h,j) has representative (h,j) in initial ball",
+      "formal Fvol has hidden exponents/constants; no exact threshold from formula without fixing them",
+      "plane_interval_weights exact support checked only through r=200; larger support not independently enumerated"
+    ],
+    "plane_box_support": [
+      {
+        "W_l": 93,
+        "l": 4,
+        "nnz": 169,
+        "p": 19,
+        "r": 13,
+        "r2": 169,
+        "strictly_less": false,
+        "wall_s": 0.06785260001197457
+      },
+      {
+        "W_l": 115,
+        "l": 5,
+        "nnz": 961,
+        "p": 37,
+        "r": 31,
+        "r2": 961,
+        "strictly_less": false,
+        "wall_s": 0.5247560000279918
+      },
+      {
+        "W_l": 128,
+        "l": 6,
+        "nnz": 5329,
+        "p": 67,
+        "r": 73,
+        "r2": 5329,
+        "strictly_less": false,
+        "wall_s": 4.891126000031363
+      },
+      {
+        "W_l": 137,
+        "l": 6,
+        "nnz": 22500,
+        "p": 1000003,
+        "r": 150,
+        "r2": 22500,
+        "strictly_less": false,
+        "wall_s": 22.28541850001784
+      },
+      {
+        "W_l": 140,
+        "l": 6,
+        "nnz": 40000,
+        "p": 1000003,
+        "r": 200,
+        "r2": 40000,
+        "strictly_less": false,
+        "wall_s": 50.527321200002916
+      }
+    ],
+    "rows": [
+      {
+        "B": 13,
+        "H_section4_2": 1441792,
+        "M0_prime": 128,
+        "W_l": 93,
+        "W_l_less_than_B": false,
+        "W_seq": [
+          26,
+          44,
+          63,
+          80,
+          93
+        ],
+        "l": 4,
+        "m": 11,
+        "max_weight": 16384,
+        "min_weight": 1,
+        "r2": 169,
+        "terminal_nonneg_ball_count": 169,
+        "terminal_strictly_less": false
+      },
+      {
+        "B": 31,
+        "H_section4_2": 1703936,
+        "M0_prime": 128,
+        "W_l": 115,
+        "W_l_less_than_B": false,
+        "W_seq": [
+          62,
+          79,
+          93,
+          103,
+          110,
+          115
+        ],
+        "l": 5,
+        "m": 13,
+        "max_weight": 16384,
+        "min_weight": 1,
+        "r2": 961,
+        "terminal_nonneg_ball_count": 961,
+        "terminal_strictly_less": false
+      },
+      {
+        "B": 73,
+        "H_section4_2": 7864320,
+        "M0_prime": 256,
+        "W_l": 128,
+        "W_l_less_than_B": false,
+        "W_seq": [
+          146,
+          139,
+          135,
+          132,
+          130,
+          129,
+          128
+        ],
+        "l": 6,
+        "m": 15,
+        "max_weight": 65536,
+        "min_weight": 1,
+        "r2": 5329,
+        "terminal_nonneg_ball_count": 5329,
+        "terminal_strictly_less": false
+      },
+      {
+        "B": 100,
+        "H_section4_2": 7864320,
+        "M0_prime": 256,
+        "W_l": 132,
+        "W_l_less_than_B": false,
+        "W_seq": [
+          200,
+          171,
+          155,
+          145,
+          139,
+          135,
+          132
+        ],
+        "l": 6,
+        "m": 15,
+        "max_weight": 65536,
+        "min_weight": 1,
+        "r2": 10000,
+        "terminal_nonneg_ball_count": 10000,
+        "terminal_strictly_less": false
+      },
+      {
+        "B": 136,
+        "H_section4_2": 31457280,
+        "M0_prime": 512,
+        "W_l": 135,
+        "W_l_less_than_B": true,
+        "W_seq": [
+          272,
+          210,
+          177,
+          158,
+          147,
+          140,
+          135
+        ],
+        "l": 6,
+        "m": 15,
+        "max_weight": 262144,
+        "min_weight": 1,
+        "r2": 18496,
+        "terminal_nonneg_ball_count": 18496,
+        "terminal_strictly_less": false
+      },
+      {
+        "B": 137,
+        "H_section4_2": 31457280,
+        "M0_prime": 512,
+        "W_l": 135,
+        "W_l_less_than_B": true,
+        "W_seq": [
+          274,
+          211,
+          178,
+          159,
+          147,
+          140,
+          135
+        ],
+        "l": 6,
+        "m": 15,
+        "max_weight": 262144,
+        "min_weight": 1,
+        "r2": 18769,
+        "terminal_nonneg_ball_count": 18764,
+        "terminal_strictly_less": true
+      },
+      {
+        "B": 138,
+        "H_section4_2": 31457280,
+        "M0_prime": 512,
+        "W_l": 135,
+        "W_l_less_than_B": true,
+        "W_seq": [
+          276,
+          212,
+          178,
+          159,
+          147,
+          140,
+          135
+        ],
+        "l": 6,
+        "m": 15,
+        "max_weight": 262144,
+        "min_weight": 1,
+        "r2": 19044,
+        "terminal_nonneg_ball_count": 19030,
+        "terminal_strictly_less": true
+      },
+      {
+        "B": 140,
+        "H_section4_2": 31457280,
+        "M0_prime": 512,
+        "W_l": 135,
+        "W_l_less_than_B": true,
+        "W_seq": [
+          280,
+          214,
+          179,
+          159,
+          147,
+          140,
+          135
+        ],
+        "l": 6,
+        "m": 15,
+        "max_weight": 262144,
+        "min_weight": 1,
+        "r2": 19600,
+        "terminal_nonneg_ball_count": 19556,
+        "terminal_strictly_less": true
+      },
+      {
+        "B": 150,
+        "H_section4_2": 31457280,
+        "M0_prime": 512,
+        "W_l": 137,
+        "W_l_less_than_B": true,
+        "W_seq": [
+          300,
+          225,
+          185,
+          163,
+          150,
+          142,
+          137
+        ],
+        "l": 6,
+        "m": 15,
+        "max_weight": 262144,
+        "min_weight": 1,
+        "r2": 22500,
+        "terminal_nonneg_ball_count": 22174,
+        "terminal_strictly_less": true
+      },
+      {
+        "B": 200,
+        "H_section4_2": 31457280,
+        "M0_prime": 512,
+        "W_l": 140,
+        "W_l_less_than_B": true,
+        "W_seq": [
+          400,
+          272,
+          210,
+          177,
+          158,
+          147,
+          140
+        ],
+        "l": 6,
+        "m": 15,
+        "max_weight": 262144,
+        "min_weight": 1,
+        "r2": 40000,
+        "terminal_nonneg_ball_count": 30973,
+        "terminal_strictly_less": true
+      },
+      {
+        "B": 500,
+        "H_section4_2": 125829120,
+        "M0_prime": 1024,
+        "W_l": 151,
+        "W_l_less_than_B": true,
+        "W_seq": [
+          1000,
+          500,
+          315,
+          232,
+          189,
+          165,
+          151
+        ],
+        "l": 6,
+        "m": 15,
+        "max_weight": 1048576,
+        "min_weight": 1,
+        "r2": 250000,
+        "terminal_nonneg_ball_count": null,
+        "terminal_strictly_less": null
+      },
+      {
+        "B": 1000,
+        "H_section4_2": 503316480,
+        "M0_prime": 2048,
+        "W_l": 160,
+        "W_l_less_than_B": true,
+        "W_seq": [
+          2000,
+          794,
+          429,
+          285,
+          217,
+          181,
+          160
+        ],
+        "l": 6,
+        "m": 15,
+        "max_weight": 4194304,
+        "min_weight": 1,
+        "r2": 1000000,
+        "terminal_nonneg_ball_count": null,
+        "terminal_strictly_less": null
+      },
+      {
+        "B": 16693,
+        "H_section4_2": 584115552256,
+        "M0_prime": 65536,
+        "W_l": 174,
+        "W_l_less_than_B": true,
+        "W_seq": [
+          33386,
+          5185,
+          1498,
+          655,
+          378,
+          262,
+          205,
+          174
+        ],
+        "l": 7,
+        "m": 17,
+        "max_weight": 4294967296,
+        "min_weight": 1,
+        "r2": 278656249,
+        "terminal_nonneg_ball_count": null,
+        "terminal_strictly_less": null
+      },
+      {
+        "B": 1000000,
+        "H_section4_2": 668503069687808,
+        "M0_prime": 2097152,
+        "W_l": 183,
+        "W_l_less_than_B": true,
+        "W_seq": [
+          2000000,
+          79371,
+          9235,
+          2201,
+          847,
+          448,
+          293,
+          221,
+          183
+        ],
+        "l": 8,
+        "m": 19,
+        "max_weight": 4398046511104,
+        "min_weight": 1,
+        "r2": 1000000000000,
+        "terminal_nonneg_ball_count": null,
+        "terminal_strictly_less": null
+      }
+    ]
+  },
+  "source_sha256": {
+    "tooling/fseries_threshold_audit.py": "650054f9c0886a4e0f948b9217a25c3ed77b4ab470649f064dfa6a1981f03646"
+  },
+  "status": "Verified exact recurrence/threshold proxy; Fseries support threshold open; no 100x/256-bit claim",
+  "target": "0e2c3f7"
+}
