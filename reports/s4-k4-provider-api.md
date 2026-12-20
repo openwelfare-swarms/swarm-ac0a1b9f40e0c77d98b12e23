@@ -77,6 +77,9 @@ The all-ones box and Section 4 interval weights agree on canonical
     /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python prototypes/s4_k4_provider_api_probe.py
   ```
 - Exit `0`; wall `4.836 s`; peak RSS `422,440 KiB` on this run.
+- Fresh-archive replay of commit `c2ef1ee`: exit `0`; wall `2.577 s`; peak
+  RSS `111,776 KiB`; all assertions passed. Replay JSON SHA-256 is
+  `0e798cef...` (timing fields differ from the committed `ee820974...` run).
 - Tool versions: Python `3.14.10`, NumPy `2.5.5`, python-flint `0.9.0`.
 - Input SHA-256s in JSON:
   - `prototypes/s4_k4_full_derivative_box.py` `4e55a09b...`
