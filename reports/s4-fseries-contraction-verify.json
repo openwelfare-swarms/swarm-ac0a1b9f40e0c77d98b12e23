@@ -1,0 +1,937 @@
+{
+  "audited_commit": "c2ca4d2e5259796c83978fd55f5903054740dbb7",
+  "ball_key_stats": {
+    "H40": {
+      "H": 40,
+      "ball_points": 37,
+      "duplicate_groups": [
+        {
+          "key": [
+            4,
+            -2
+          ],
+          "points": [
+            [
+              -1,
+              0
+            ],
+            [
+              0,
+              -1
+            ]
+          ]
+        },
+        {
+          "key": [
+            4,
+            2
+          ],
+          "points": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "key": [
+            8,
+            0
+          ],
+          "points": [
+            [
+              -1,
+              1
+            ],
+            [
+              1,
+              -1
+            ]
+          ]
+        },
+        {
+          "key": [
+            16,
+            -4
+          ],
+          "points": [
+            [
+              -2,
+              0
+            ],
+            [
+              0,
+              -2
+            ]
+          ]
+        },
+        {
+          "key": [
+            16,
+            4
+          ],
+          "points": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "key": [
+            20,
+            -6
+          ],
+          "points": [
+            [
+              -2,
+              -1
+            ],
+            [
+              -1,
+              -2
+            ]
+          ]
+        },
+        {
+          "key": [
+            20,
+            -2
+          ],
+          "points": [
+            [
+              -2,
+              1
+            ],
+            [
+              1,
+              -2
+            ]
+          ]
+        },
+        {
+          "key": [
+            20,
+            2
+          ],
+          "points": [
+            [
+              -1,
+              2
+            ],
+            [
+              2,
+              -1
+            ]
+          ]
+        }
+      ],
+      "multiplicity_histogram": {
+        "1": 5,
+        "2": 16
+      },
+      "support_keys": 21
+    },
+    "H56": {
+      "H": 56,
+      "ball_points": 45,
+      "duplicate_groups": [
+        {
+          "key": [
+            4,
+            -2
+          ],
+          "points": [
+            [
+              -1,
+              0
+            ],
+            [
+              0,
+              -1
+            ]
+          ]
+        },
+        {
+          "key": [
+            4,
+            2
+          ],
+          "points": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "key": [
+            8,
+            0
+          ],
+          "points": [
+            [
+              -1,
+              1
+            ],
+            [
+              1,
+              -1
+            ]
+          ]
+        },
+        {
+          "key": [
+            16,
+            -4
+          ],
+          "points": [
+            [
+              -2,
+              0
+            ],
+            [
+              0,
+              -2
+            ]
+          ]
+        },
+        {
+          "key": [
+            16,
+            4
+          ],
+          "points": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "key": [
+            20,
+            -6
+          ],
+          "points": [
+            [
+              -2,
+              -1
+            ],
+            [
+              -1,
+              -2
+            ]
+          ]
+        },
+        {
+          "key": [
+            20,
+            -2
+          ],
+          "points": [
+            [
+              -2,
+              1
+            ],
+            [
+              1,
+              -2
+            ]
+          ]
+        },
+        {
+          "key": [
+            20,
+            2
+          ],
+          "points": [
+            [
+              -1,
+              2
+            ],
+            [
+              2,
+              -1
+            ]
+          ]
+        }
+      ],
+      "multiplicity_histogram": {
+        "1": 5,
+        "2": 20
+      },
+      "support_keys": 25
+    }
+  },
+  "candidate_report_contraction_rows": 2,
+  "candidate_report_route_rows": 2,
+  "candidate_report_sha256": "23f5ab803532306f157e2506609bb5f10b065aa084bfbc2fbf0575b80669f49e",
+  "candidate_script_sha256": "c56f0f580119be9ddff42ba0cd09ca6fda086dd1b5599741e1749cd2a172b27e",
+  "curves": [
+    {
+      "H": 40,
+      "alpha_exact_from_contraction": true,
+      "beta_exact_from_contraction": true,
+      "candidate_negative_detected": true,
+      "full_route_check_all_f2_total": 457669,
+      "labels": [
+        {
+          "ball_points": 37,
+          "ev_calls": 296,
+          "exact_equal": true,
+          "f2_counts": {
+            "add": 1295,
+            "inv": 17,
+            "mul": 2273,
+            "scale": 285,
+            "sub": 112
+          },
+          "f2_total": 3982,
+          "f_eval_loop_visits": 74,
+          "label": "c",
+          "norm_w_calls": 1,
+          "norm_w_sq_prebuilt": false,
+          "sub_r2_work": true,
+          "support_keys": 21,
+          "support_vs_r2": 4.5675675675675675,
+          "value_nonzero": true
+        },
+        {
+          "ball_points": 37,
+          "ev_calls": 296,
+          "exact_equal": true,
+          "f2_counts": {
+            "add": 1295,
+            "inv": 17,
+            "mul": 2273,
+            "scale": 285,
+            "sub": 112
+          },
+          "f2_total": 3982,
+          "f_eval_loop_visits": 74,
+          "label": "gcomp",
+          "norm_w_calls": 1,
+          "norm_w_sq_prebuilt": false,
+          "sub_r2_work": true,
+          "support_keys": 21,
+          "support_vs_r2": 4.5675675675675675,
+          "value_nonzero": true
+        },
+        {
+          "ball_points": 37,
+          "ev_calls": 296,
+          "exact_equal": true,
+          "f2_counts": {
+            "add": 1295,
+            "inv": 17,
+            "mul": 2273,
+            "scale": 285,
+            "sub": 112
+          },
+          "f2_total": 3982,
+          "f_eval_loop_visits": 74,
+          "label": "g1",
+          "norm_w_calls": 1,
+          "norm_w_sq_prebuilt": false,
+          "sub_r2_work": true,
+          "support_keys": 21,
+          "support_vs_r2": 4.5675675675675675,
+          "value_nonzero": true
+        }
+      ],
+      "name": "canonical_p19_r13",
+      "negative_rows": [
+        {
+          "H": 40,
+          "ball_points": 37,
+          "exact_equal": true,
+          "support_keys": 21
+        },
+        {
+          "H": 56,
+          "ball_points": 45,
+          "exact_equal": true,
+          "support_keys": 25
+        }
+      ],
+      "p": 19,
+      "r": 13,
+      "representative_rows": [
+        {
+          "groups": 21,
+          "label": "c",
+          "nonconstant_groups": 14,
+          "representative_sum_equals_direct": false
+        },
+        {
+          "groups": 21,
+          "label": "gcomp",
+          "nonconstant_groups": 16,
+          "representative_sum_equals_direct": false
+        },
+        {
+          "groups": 21,
+          "label": "g1",
+          "nonconstant_groups": 16,
+          "representative_sum_equals_direct": false
+        }
+      ],
+      "route": {
+        "B_orthogonal": true,
+        "D_dD_formal_vs_4db": true,
+        "K_exact_independent": true,
+        "c_route_vs_formal": true,
+        "name": "canonical_p19_r13",
+        "negative_mu_ok": false,
+        "negative_nonisotropic_ok": false,
+        "no_q_index": true,
+        "p": 19,
+        "plane_or_witness": true,
+        "r": 13,
+        "route_eq_ok": true,
+        "route_f2_total": 27702,
+        "route_ok": true,
+        "route_wall_seconds": 0.11715340003138408,
+        "t": 7,
+        "t_hat": 7,
+        "t_hat_matches_t": true
+      },
+      "route_eval_one_label_calls": 3,
+      "route_eval_one_label_r2_points": 507,
+      "route_fast_norm_w_f2_total": 26376,
+      "route_fast_norm_w_same_D_dD_K_ok_t": true,
+      "route_norm_w_calls": 4,
+      "route_norm_w_sq_prebuilt": false,
+      "route_slow_direct_f2_total": 27702,
+      "t": 7
+    },
+    {
+      "H": 40,
+      "alpha_exact_from_contraction": true,
+      "beta_exact_from_contraction": true,
+      "candidate_negative_detected": true,
+      "full_route_check_all_f2_total": 10848993,
+      "labels": [
+        {
+          "ball_points": 37,
+          "ev_calls": 296,
+          "exact_equal": true,
+          "f2_counts": {
+            "add": 1503,
+            "inv": 17,
+            "mul": 100089,
+            "scale": 389,
+            "sub": 112
+          },
+          "f2_total": 102110,
+          "f_eval_loop_visits": 74,
+          "label": "c",
+          "norm_w_calls": 1,
+          "norm_w_sq_prebuilt": false,
+          "sub_r2_work": true,
+          "support_keys": 21,
+          "support_vs_r2": 3291.9189189189187,
+          "value_nonzero": true
+        },
+        {
+          "ball_points": 37,
+          "ev_calls": 296,
+          "exact_equal": true,
+          "f2_counts": {
+            "add": 1503,
+            "inv": 17,
+            "mul": 100089,
+            "scale": 389,
+            "sub": 112
+          },
+          "f2_total": 102110,
+          "f_eval_loop_visits": 74,
+          "label": "gcomp",
+          "norm_w_calls": 1,
+          "norm_w_sq_prebuilt": false,
+          "sub_r2_work": true,
+          "support_keys": 21,
+          "support_vs_r2": 3291.9189189189187,
+          "value_nonzero": true
+        },
+        {
+          "ball_points": 37,
+          "ev_calls": 296,
+          "exact_equal": true,
+          "f2_counts": {
+            "add": 1503,
+            "inv": 17,
+            "mul": 100089,
+            "scale": 389,
+            "sub": 112
+          },
+          "f2_total": 102110,
+          "f_eval_loop_visits": 74,
+          "label": "g1",
+          "norm_w_calls": 1,
+          "norm_w_sq_prebuilt": false,
+          "sub_r2_work": true,
+          "support_keys": 21,
+          "support_vs_r2": 3291.9189189189187,
+          "value_nonzero": true
+        }
+      ],
+      "name": "larger_p313_r349",
+      "negative_rows": [
+        {
+          "H": 40,
+          "ball_points": 37,
+          "exact_equal": true,
+          "support_keys": 21
+        },
+        {
+          "H": 56,
+          "ball_points": 45,
+          "exact_equal": true,
+          "support_keys": 25
+        }
+      ],
+      "p": 313,
+      "r": 349,
+      "representative_rows": [
+        {
+          "groups": 21,
+          "label": "c",
+          "nonconstant_groups": 16,
+          "representative_sum_equals_direct": false
+        },
+        {
+          "groups": 21,
+          "label": "gcomp",
+          "nonconstant_groups": 16,
+          "representative_sum_equals_direct": false
+        },
+        {
+          "groups": 21,
+          "label": "g1",
+          "nonconstant_groups": 16,
+          "representative_sum_equals_direct": false
+        }
+      ],
+      "route": {
+        "B_orthogonal": true,
+        "D_dD_formal_vs_4db": true,
+        "K_exact_independent": true,
+        "c_route_vs_formal": true,
+        "name": "larger_p313_r349",
+        "negative_mu_ok": false,
+        "negative_nonisotropic_ok": false,
+        "no_q_index": true,
+        "p": 313,
+        "plane_or_witness": true,
+        "r": 349,
+        "route_eq_ok": true,
+        "route_f2_total": 283078,
+        "route_ok": true,
+        "route_wall_seconds": 1.5146334000164643,
+        "t": 17,
+        "t_hat": 17,
+        "t_hat_matches_t": true
+      },
+      "route_eval_one_label_calls": 3,
+      "route_eval_one_label_r2_points": 365403,
+      "route_fast_norm_w_f2_total": 183619,
+      "route_fast_norm_w_same_D_dD_K_ok_t": true,
+      "route_norm_w_calls": 4,
+      "route_norm_w_sq_prebuilt": false,
+      "route_slow_direct_f2_total": 283078,
+      "t": 17
+    },
+    {
+      "H": 40,
+      "alpha_exact_from_contraction": true,
+      "beta_exact_from_contraction": true,
+      "candidate_negative_detected": true,
+      "full_route_check_all_f2_total": 883571,
+      "labels": [
+        {
+          "ball_points": 37,
+          "ev_calls": 296,
+          "exact_equal": true,
+          "f2_counts": {
+            "add": 1247,
+            "inv": 17,
+            "mul": 3233,
+            "scale": 261,
+            "sub": 112
+          },
+          "f2_total": 4870,
+          "f_eval_loop_visits": 74,
+          "label": "c",
+          "norm_w_calls": 1,
+          "norm_w_sq_prebuilt": false,
+          "sub_r2_work": true,
+          "support_keys": 21,
+          "support_vs_r2": 25.972972972972972,
+          "value_nonzero": true
+        },
+        {
+          "ball_points": 37,
+          "ev_calls": 296,
+          "exact_equal": true,
+          "f2_counts": {
+            "add": 1247,
+            "inv": 17,
+            "mul": 3233,
+            "scale": 261,
+            "sub": 112
+          },
+          "f2_total": 4870,
+          "f_eval_loop_visits": 74,
+          "label": "gcomp",
+          "norm_w_calls": 1,
+          "norm_w_sq_prebuilt": false,
+          "sub_r2_work": true,
+          "support_keys": 21,
+          "support_vs_r2": 25.972972972972972,
+          "value_nonzero": true
+        },
+        {
+          "ball_points": 37,
+          "ev_calls": 296,
+          "exact_equal": true,
+          "f2_counts": {
+            "add": 1247,
+            "inv": 17,
+            "mul": 3233,
+            "scale": 261,
+            "sub": 112
+          },
+          "f2_total": 4870,
+          "f_eval_loop_visits": 74,
+          "label": "g1",
+          "norm_w_calls": 1,
+          "norm_w_sq_prebuilt": false,
+          "sub_r2_work": true,
+          "support_keys": 21,
+          "support_vs_r2": 25.972972972972972,
+          "value_nonzero": true
+        }
+      ],
+      "name": "larger_p37_r31",
+      "negative_rows": [
+        {
+          "H": 40,
+          "ball_points": 37,
+          "exact_equal": true,
+          "support_keys": 21
+        },
+        {
+          "H": 56,
+          "ball_points": 45,
+          "exact_equal": true,
+          "support_keys": 25
+        }
+      ],
+      "p": 37,
+      "r": 31,
+      "representative_rows": [
+        {
+          "groups": 21,
+          "label": "c",
+          "nonconstant_groups": 16,
+          "representative_sum_equals_direct": false
+        },
+        {
+          "groups": 21,
+          "label": "gcomp",
+          "nonconstant_groups": 16,
+          "representative_sum_equals_direct": false
+        },
+        {
+          "groups": 21,
+          "label": "g1",
+          "nonconstant_groups": 16,
+          "representative_sum_equals_direct": false
+        }
+      ],
+      "route": {
+        "B_orthogonal": true,
+        "D_dD_formal_vs_4db": true,
+        "K_exact_independent": true,
+        "c_route_vs_formal": true,
+        "name": "larger_p37_r31",
+        "negative_mu_ok": false,
+        "negative_nonisotropic_ok": false,
+        "no_q_index": true,
+        "p": 37,
+        "plane_or_witness": true,
+        "r": 31,
+        "route_eq_ok": true,
+        "route_f2_total": 188552,
+        "route_ok": true,
+        "route_wall_seconds": 0.31470280000939965,
+        "t": 12,
+        "t_hat": 12,
+        "t_hat_matches_t": true
+      },
+      "route_eval_one_label_calls": 3,
+      "route_eval_one_label_r2_points": 2883,
+      "route_fast_norm_w_f2_total": 186338,
+      "route_fast_norm_w_same_D_dD_K_ok_t": true,
+      "route_norm_w_calls": 4,
+      "route_norm_w_sq_prebuilt": false,
+      "route_slow_direct_f2_total": 188552,
+      "t": 12
+    },
+    {
+      "H": 40,
+      "alpha_exact_from_contraction": true,
+      "beta_exact_from_contraction": true,
+      "candidate_negative_detected": true,
+      "full_route_check_all_f2_total": 986867,
+      "labels": [
+        {
+          "ball_points": 37,
+          "ev_calls": 296,
+          "exact_equal": true,
+          "f2_counts": {
+            "add": 1413,
+            "inv": 17,
+            "mul": 6519,
+            "scale": 344,
+            "sub": 112
+          },
+          "f2_total": 8405,
+          "f_eval_loop_visits": 74,
+          "label": "c",
+          "norm_w_calls": 1,
+          "norm_w_sq_prebuilt": false,
+          "sub_r2_work": true,
+          "support_keys": 21,
+          "support_vs_r2": 144.02702702702703,
+          "value_nonzero": true
+        },
+        {
+          "ball_points": 37,
+          "ev_calls": 296,
+          "exact_equal": true,
+          "f2_counts": {
+            "add": 1413,
+            "inv": 17,
+            "mul": 6519,
+            "scale": 344,
+            "sub": 112
+          },
+          "f2_total": 8405,
+          "f_eval_loop_visits": 74,
+          "label": "gcomp",
+          "norm_w_calls": 1,
+          "norm_w_sq_prebuilt": false,
+          "sub_r2_work": true,
+          "support_keys": 21,
+          "support_vs_r2": 144.02702702702703,
+          "value_nonzero": true
+        },
+        {
+          "ball_points": 37,
+          "ev_calls": 296,
+          "exact_equal": true,
+          "f2_counts": {
+            "add": 1413,
+            "inv": 17,
+            "mul": 6519,
+            "scale": 344,
+            "sub": 112
+          },
+          "f2_total": 8405,
+          "f_eval_loop_visits": 74,
+          "label": "g1",
+          "norm_w_calls": 1,
+          "norm_w_sq_prebuilt": false,
+          "sub_r2_work": true,
+          "support_keys": 21,
+          "support_vs_r2": 144.02702702702703,
+          "value_nonzero": true
+        }
+      ],
+      "name": "larger_p67_r73",
+      "negative_rows": [
+        {
+          "H": 40,
+          "ball_points": 37,
+          "exact_equal": true,
+          "support_keys": 21
+        },
+        {
+          "H": 56,
+          "ball_points": 45,
+          "exact_equal": true,
+          "support_keys": 25
+        }
+      ],
+      "p": 67,
+      "r": 73,
+      "representative_rows": [
+        {
+          "groups": 21,
+          "label": "c",
+          "nonconstant_groups": 16,
+          "representative_sum_equals_direct": false
+        },
+        {
+          "groups": 21,
+          "label": "gcomp",
+          "nonconstant_groups": 14,
+          "representative_sum_equals_direct": false
+        },
+        {
+          "groups": 21,
+          "label": "g1",
+          "nonconstant_groups": 16,
+          "representative_sum_equals_direct": false
+        }
+      ],
+      "route": {
+        "B_orthogonal": true,
+        "D_dD_formal_vs_4db": true,
+        "K_exact_independent": true,
+        "c_route_vs_formal": true,
+        "name": "larger_p67_r73",
+        "negative_mu_ok": false,
+        "negative_nonisotropic_ok": false,
+        "no_q_index": true,
+        "p": 67,
+        "plane_or_witness": true,
+        "r": 73,
+        "route_eq_ok": true,
+        "route_f2_total": 60205,
+        "route_ok": true,
+        "route_wall_seconds": 0.19472659996245056,
+        "t": 3,
+        "t_hat": 3,
+        "t_hat_matches_t": true
+      },
+      "route_eval_one_label_calls": 3,
+      "route_eval_one_label_r2_points": 15987,
+      "route_fast_norm_w_f2_total": 54456,
+      "route_fast_norm_w_same_D_dD_K_ok_t": true,
+      "route_norm_w_calls": 4,
+      "route_norm_w_sq_prebuilt": false,
+      "route_slow_direct_f2_total": 60205,
+      "t": 3
+    }
+  ],
+  "findings": [
+    "H=40 ball has 37 points and 21 (T,Y) support keys; 16 of 21 keys occur twice (5 keys once).",
+    "c/gcomp/g1 are not constant on the 21 keys: representative-per-key evaluation fails direct equality for all sampled curves/labels.",
+    "contract_label_sum_ball evaluates f twice per ball point (74 f loop visits, 296 _ev calls per label) and grouping is post-hoc; the 21 keys are not a 21-evaluation algorithm.",
+    "candidate JSON route_parity has 2 rows; markdown/status claims 4. Independent full_route_check on p37/r31 and p67/r73 passes exact parity with F2 188,552 and 60,205.",
+    "contraction-only work calls base.norm_W 5 times per curve (10 in whole candidate main), each building an F.sq p^2 square map; at p=313 this is 489,845 pair iterations in contraction alone, and its slow norm_W costs 100,110 F2 ops per call vs 2,000 F2 ops for the actual 37-point label loop (102,110 total).",
+    "route parity full-plane label scans use route._eval_one_label 3 times per curve (r^2 each); D/dD/K/B/plane/t_hat parity is full-plane, not derived from the 37-point ball contraction.",
+    "candidate route F2 totals include slow norm_W (p^2 square map): slow vs fast_norm_w is 27,702 vs 26,376 (p19), 188,552 vs 186,338 (p37), 60,205 vs 54,456 (p67), 283,078 vs 183,619 (p313), with exact D/dD/K/ok/t_hat unchanged.",
+    "component negative_control_ball_shift_detected is only support-key cardinality 21 vs 25, not a value-mismatch test; route negatives negative_nonisotropic and negative_mu both fail as expected."
+  ],
+  "gate": "s4-fseries-contraction-verify",
+  "limits": [
+    "declared H=40 ball is not the full [0,r)^2 plane box (37 vs 169 at r=13; 37 vs 121,801 at r=349)",
+    "no full 81-coordinate K_4 Fseries table is constructed",
+    "no Lp[1/2,O(1)], 100x, or 256-bit claim"
+  ],
+  "norm_w_accounting": [
+    {
+      "candidate_main_includes_curve": true,
+      "candidate_main_norm_w_calls_per_curve": 10,
+      "candidate_main_norm_w_f2_total_per_curve": 19820,
+      "candidate_main_norm_w_pair_iterations_per_curve": 3610,
+      "contraction_only_norm_w_calls_per_curve": 5,
+      "contraction_only_norm_w_pair_iterations_per_curve": 1805,
+      "norm_w_f2_per_call": {
+        "add": 581,
+        "inv": 17,
+        "mul": 1062,
+        "scale": 211,
+        "sub": 111
+      },
+      "norm_w_f2_total_per_call": 1982,
+      "note": "compute_W builds F.sq over all p^2 pairs on every fresh F; norm_W is not cached/fast in the candidate pipeline",
+      "p": 19,
+      "p_squared_pair_iterations_per_norm_w_call": 361,
+      "r": 13
+    },
+    {
+      "candidate_main_includes_curve": true,
+      "candidate_main_norm_w_calls_per_curve": 10,
+      "candidate_main_norm_w_f2_total_per_curve": 1001100,
+      "candidate_main_norm_w_pair_iterations_per_curve": 979690,
+      "contraction_only_norm_w_calls_per_curve": 5,
+      "contraction_only_norm_w_pair_iterations_per_curve": 489845,
+      "norm_w_f2_per_call": {
+        "add": 789,
+        "inv": 17,
+        "mul": 98878,
+        "scale": 315,
+        "sub": 111
+      },
+      "norm_w_f2_total_per_call": 100110,
+      "note": "compute_W builds F.sq over all p^2 pairs on every fresh F; norm_W is not cached/fast in the candidate pipeline",
+      "p": 313,
+      "p_squared_pair_iterations_per_norm_w_call": 97969,
+      "r": 349
+    },
+    {
+      "candidate_main_includes_curve": false,
+      "candidate_main_norm_w_calls_per_curve": 10,
+      "candidate_main_norm_w_f2_total_per_curve": 28700,
+      "candidate_main_norm_w_pair_iterations_per_curve": 13690,
+      "contraction_only_norm_w_calls_per_curve": 5,
+      "contraction_only_norm_w_pair_iterations_per_curve": 6845,
+      "norm_w_f2_per_call": {
+        "add": 533,
+        "inv": 17,
+        "mul": 2022,
+        "scale": 187,
+        "sub": 111
+      },
+      "norm_w_f2_total_per_call": 2870,
+      "note": "compute_W builds F.sq over all p^2 pairs on every fresh F; norm_W is not cached/fast in the candidate pipeline",
+      "p": 37,
+      "p_squared_pair_iterations_per_norm_w_call": 1369,
+      "r": 31
+    },
+    {
+      "candidate_main_includes_curve": false,
+      "candidate_main_norm_w_calls_per_curve": 10,
+      "candidate_main_norm_w_f2_total_per_curve": 64050,
+      "candidate_main_norm_w_pair_iterations_per_curve": 44890,
+      "contraction_only_norm_w_calls_per_curve": 5,
+      "contraction_only_norm_w_pair_iterations_per_curve": 22445,
+      "norm_w_f2_per_call": {
+        "add": 699,
+        "inv": 17,
+        "mul": 5308,
+        "scale": 270,
+        "sub": 111
+      },
+      "norm_w_f2_total_per_call": 6405,
+      "note": "compute_W builds F.sq over all p^2 pairs on every fresh F; norm_W is not cached/fast in the candidate pipeline",
+      "p": 67,
+      "p_squared_pair_iterations_per_norm_w_call": 4489,
+      "r": 73
+    }
+  ],
+  "peak_rss_kib": 179952,
+  "wall_seconds": 19.356995499983896
+}
