@@ -1,0 +1,1493 @@
+{
+  "all_pass": true,
+  "builds": {
+    "cpu_fallback": {
+      "binary": "/tmp/rho128_verify_build_6kyr8h9v/rho128_gpu_cpu",
+      "binary_sha256": "59722c2eaceaf87e6392caab0d9aafa9d5643e11b7f010666d1414bcb9fce160",
+      "command": [
+        "/usr/bin/g++",
+        "-O2",
+        "-DRHO128_CPU_FALLBACK",
+        "-x",
+        "c++",
+        "/tmp/owf-rho128-verify-c28ohhg9/tooling/rho128_gpu_kernel.cu",
+        "-o",
+        "/tmp/rho128_verify_build_6kyr8h9v/rho128_gpu_cpu"
+      ],
+      "rc": 0,
+      "stderr": "",
+      "stdout": "",
+      "wall_seconds": 1.3829354000044987
+    },
+    "cpu_reference": {
+      "binary": "/tmp/rho128_verify_build_6kyr8h9v/rho128_ref",
+      "binary_sha256": "901b3fc3a27f1aba6373ba99ce9e57acdd4e3ac394ac4d22363124495e4dae57",
+      "command": [
+        "/usr/bin/gcc",
+        "-O3",
+        "/tmp/owf-rho128-verify-c28ohhg9/prototypes/rho128_solver.c",
+        "-o",
+        "/tmp/rho128_verify_build_6kyr8h9v/rho128_ref"
+      ],
+      "rc": 0,
+      "stderr": "",
+      "stdout": "",
+      "wall_seconds": 2.8163454000023194
+    }
+  },
+  "comparisons": {
+    "gpu_cpu_fallback": {
+      "all_pass": true,
+      "exact_output_equal_to_reference": true,
+      "mismatches": [],
+      "negatives_ok": true,
+      "order_one_step_ok": true,
+      "plane_target_ok": true,
+      "recovery_all_found": true,
+      "selftests_exact": true,
+      "timeout_ms_parity": true
+    },
+    "gpu_host_stub_cuda_branch": {
+      "all_pass": true,
+      "exact_output_equal_to_reference": true,
+      "mismatches": [],
+      "negatives_ok": true,
+      "order_one_step_ok": true,
+      "plane_target_ok": true,
+      "recovery_all_found": true,
+      "selftests_exact": true,
+      "timeout_ms_parity": false
+    }
+  },
+  "created_utc_epoch": 1797750874.6234841,
+  "environment": {
+    "LEAN_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "RAYON_NUM_THREADS": "1"
+  },
+  "fixture_checks": {
+    "order_128b": {
+      "P_on_curve": true,
+      "T_on_curve": true,
+      "rP_infinity": true,
+      "rT_infinity": true
+    },
+    "order_64b": {
+      "P_on_curve": true,
+      "T_on_curve": true,
+      "rP_infinity": true,
+      "rT_infinity": true
+    },
+    "order_72b": {
+      "P_on_curve": true,
+      "T_on_curve": true,
+      "rP_infinity": true,
+      "rT_infinity": true
+    },
+    "order_80b": {
+      "P_on_curve": true,
+      "T_on_curve": true,
+      "rP_infinity": true,
+      "rT_infinity": true
+    },
+    "order_96b": {
+      "P_on_curve": true,
+      "T_on_curve": true,
+      "rP_infinity": true,
+      "rT_infinity": true
+    },
+    "p19_plane_target_t7": {
+      "P_on_curve": true,
+      "T_on_curve": true,
+      "plane_tP_equals_Q": true,
+      "plane_t_hat": true,
+      "rP_infinity": true,
+      "rT_infinity": true,
+      "sP_equals_T": true
+    },
+    "p19_t1": {
+      "P_on_curve": true,
+      "T_on_curve": true,
+      "rP_infinity": true,
+      "rT_infinity": true,
+      "sP_equals_T": true
+    },
+    "p19_t2": {
+      "P_on_curve": true,
+      "T_on_curve": true,
+      "rP_infinity": true,
+      "rT_infinity": true,
+      "sP_equals_T": true
+    },
+    "p19_t7": {
+      "P_on_curve": true,
+      "T_on_curve": true,
+      "rP_infinity": true,
+      "rT_infinity": true,
+      "sP_equals_T": true
+    },
+    "p2053_t7": {
+      "P_on_curve": true,
+      "T_on_curve": true,
+      "rP_infinity": true,
+      "rT_infinity": true,
+      "sP_equals_T": true
+    }
+  },
+  "fixture_checks_all_pass": true,
+  "gate": "s3-gpu-rho-128-verify",
+  "gpu_benchmark": {
+    "device_allocation_note": "kernel allocates 16 Aff, 16 int, two 16xU128 increment arrays and one SolveOut (small static device buffers)",
+    "measured_throughput": "not measured (no real GPU execution)",
+    "reason": "real nvcc/CUDA device unavailable locally",
+    "single_thread_kernel": "<<<1, 1>>>",
+    "status": "Blocked"
+  },
+  "gpu_build": {
+    "available": false,
+    "reason": {
+      "cuda_library_loadable": false,
+      "nvcc": null,
+      "nvidia_dev": [],
+      "nvidia_smi": null
+    },
+    "status": "Blocked: no local nvcc/CUDA device (nvidia-smi/nvcc/libcuda//dev/nvidia*)"
+  },
+  "hardware": {
+    "clang": "/usr/bin/clang",
+    "cuda_library_loadable": false,
+    "g++": "/usr/bin/g++",
+    "gcc": "/usr/bin/gcc",
+    "modal_cli": null,
+    "modal_package": false,
+    "nvcc": null,
+    "nvidia_dev": [],
+    "nvidia_smi": null,
+    "opencl_platforms": {
+      "count": 0,
+      "rc": -1001
+    },
+    "platform": "Linux-7.3.6-arch1-2-x86_64-with-glibc2.44",
+    "python": "3.14.10",
+    "real_gpu_available": false
+  },
+  "host_stub_cuda_build": {
+    "binary": "/tmp/rho128_verify_build_6kyr8h9v/rho128_gpu_host_stub",
+    "binary_sha256": "9e1eb7fbcf3c479f7a7d401180d0cd4b45bbae4e6f9c2ca8f2f0e04e6101c54f",
+    "command": [
+      "/usr/bin/g++",
+      "-O2",
+      "-D__CUDACC__",
+      "-I/tmp/rho128_verify_build_6kyr8h9v/cuda_stub",
+      "-x",
+      "c++",
+      "/tmp/rho128_verify_build_6kyr8h9v/rho128_gpu_host_stub.cpp",
+      "-o",
+      "/tmp/rho128_verify_build_6kyr8h9v/rho128_gpu_host_stub"
+    ],
+    "kind": "host-stub CUDA-branch simulation (not nvcc/GPU)",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "wall_seconds": 1.2098021999699995
+  },
+  "limits": [
+    "host-stub CUDA-branch execution is a source-path simulation, not nvcc/device execution",
+    "GPU throughput/VRAM and real 64/72/96/128-bit recovery are Blocked locally until a CUDA device endpoint is available",
+    "no 128-bit recovery or GPU throughput claim without measured hardware execution"
+  ],
+  "peak_child_rss_kib": 93028,
+  "revision": "fe578683511f0ac1d6877d3a7ace721c59f8cc2b",
+  "root": "/tmp/owf-rho128-verify-c28ohhg9",
+  "schema": "owf-gpu-rho128-verify-v1",
+  "source_sha256": {
+    "prototypes/rho128_solver.c": "eb70674793322dfedbf71860622c73278b5f03778b75ee90ff89fd0e78ee4c8b",
+    "tooling/rho128_gpu_kernel.cu": "1e7b0bd95391ebd90bbdc1d8789a49064d9223f53f043ad0964992224b9a765e",
+    "tooling/s3_gpu_rho128_verify.py": "daeb5a83362f4b4a03f413d40a9da41ea5958e013df300e9292b68fa0bc604f8"
+  },
+  "suites": {
+    "gpu_cpu_fallback": {
+      "label": "gpu_cpu_fallback",
+      "negatives": [
+        {
+          "args": [
+            "19",
+            "13",
+            "4",
+            "3",
+            "1",
+            "1",
+            "100000",
+            "1"
+          ],
+          "fails_as_expected": true,
+          "fields": {
+            "found": 0,
+            "orderok": 0,
+            "restarts": 0,
+            "s": 0,
+            "steps": 0,
+            "verify": 0
+          },
+          "name": "off_curve_target",
+          "rc": 3,
+          "sha256_stdout": "ae9b813c2dc30853639182f88093b74e72491665eb39df0cee74003b0cc87f56",
+          "stderr": "",
+          "stdout": "found=0 s=0 steps=0 restarts=0 verify=0 orderok=0\n",
+          "wall_seconds": 0.00999329995829612
+        },
+        {
+          "args": [
+            "604462909807315587356893",
+            "604462469807592329608967",
+            "588565748149609680184670",
+            "91093921588234772682579",
+            "310587277548609593691038",
+            "509879140483953891066004",
+            "1",
+            "1"
+          ],
+          "fails_as_expected": true,
+          "fields": {
+            "found": 0,
+            "orderok": 0,
+            "restarts": 0,
+            "s": 0,
+            "steps": 0,
+            "verify": 0
+          },
+          "name": "wrong_order_80b",
+          "rc": 3,
+          "sha256_stdout": "ae9b813c2dc30853639182f88093b74e72491665eb39df0cee74003b0cc87f56",
+          "stderr": "",
+          "stdout": "found=0 s=0 steps=0 restarts=0 verify=0 orderok=0\n",
+          "wall_seconds": 0.005827599961776286
+        },
+        {
+          "detected": true,
+          "name": "wrong_expected_index_detected",
+          "observed_s": 1,
+          "wrong_expected": 3
+        }
+      ],
+      "order_one_step": [
+        {
+          "args": [
+            "9223372037854778803",
+            "9223372043186831161",
+            "2956600822393573338",
+            "6122711628536858124",
+            "2956600822393573338",
+            "6122711628536858124",
+            "1",
+            "1"
+          ],
+          "bits": 64,
+          "fields": {
+            "found": 0,
+            "orderok": 1,
+            "restarts": 0,
+            "s": 0,
+            "steps": 1,
+            "timeout": 0,
+            "verify": 0
+          },
+          "rP_infinity": true,
+          "rT_infinity": true,
+          "rc": 1,
+          "sha256_stdout": "649e9149fc12878bee329a014800ce9aa6131d81564b1e4177d8071454cb8a60",
+          "stderr": "",
+          "stdout": "found=0 s=0 steps=1 restarts=0 verify=0 orderok=1 timeout=0\n",
+          "wall_seconds": 0.010317099979147315
+        },
+        {
+          "args": [
+            "2361183241435822607173",
+            "2361183241510625264539",
+            "1546818682512361200823",
+            "1935466826294283791320",
+            "2296463264030646646368",
+            "1074842338056368356328",
+            "1",
+            "1"
+          ],
+          "bits": 72,
+          "fields": {
+            "found": 0,
+            "orderok": 1,
+            "restarts": 0,
+            "s": 0,
+            "steps": 1,
+            "timeout": 0,
+            "verify": 0
+          },
+          "rP_infinity": true,
+          "rT_infinity": true,
+          "rc": 1,
+          "sha256_stdout": "649e9149fc12878bee329a014800ce9aa6131d81564b1e4177d8071454cb8a60",
+          "stderr": "",
+          "stdout": "found=0 s=0 steps=1 restarts=0 verify=0 orderok=1 timeout=0\n",
+          "wall_seconds": 0.01414179999846965
+        },
+        {
+          "args": [
+            "604462909807315587356893",
+            "604462909807592329608967",
+            "588565748149609680184670",
+            "91093921588234772682579",
+            "310587277548609593691038",
+            "509879140483953891066004",
+            "1",
+            "1"
+          ],
+          "bits": 80,
+          "fields": {
+            "found": 0,
+            "orderok": 1,
+            "restarts": 0,
+            "s": 0,
+            "steps": 1,
+            "timeout": 0,
+            "verify": 0
+          },
+          "rP_infinity": true,
+          "rT_infinity": true,
+          "rc": 1,
+          "sha256_stdout": "649e9149fc12878bee329a014800ce9aa6131d81564b1e4177d8071454cb8a60",
+          "stderr": "",
+          "stdout": "found=0 s=0 steps=1 restarts=0 verify=0 orderok=1 timeout=0\n",
+          "wall_seconds": 0.011268300004303455
+        },
+        {
+          "args": [
+            "39614081257132168797771989581",
+            "39614081257132382897612079151",
+            "5809743479627913455666931664",
+            "33526146359667110201076134866",
+            "18363701241447856191748669309",
+            "26873290205371494084462336708",
+            "1",
+            "1"
+          ],
+          "bits": 96,
+          "fields": {
+            "found": 0,
+            "orderok": 1,
+            "restarts": 0,
+            "s": 0,
+            "steps": 1,
+            "timeout": 0,
+            "verify": 0
+          },
+          "rP_infinity": true,
+          "rT_infinity": true,
+          "rc": 1,
+          "sha256_stdout": "649e9149fc12878bee329a014800ce9aa6131d81564b1e4177d8071454cb8a60",
+          "stderr": "",
+          "stdout": "found=0 s=0 steps=1 restarts=0 verify=0 orderok=1 timeout=0\n",
+          "wall_seconds": 0.01252099999692291
+        },
+        {
+          "args": [
+            "170141183460469231731687303716884124779",
+            "170141183460469231734973934507085022423",
+            "114271021061219906634707438653657430450",
+            "147763124574146453749472437442551049400",
+            "23774109284141400681134694515971720289",
+            "1361303199705162342032193002557271675",
+            "1",
+            "1"
+          ],
+          "bits": 128,
+          "fields": {
+            "found": 0,
+            "orderok": 1,
+            "restarts": 0,
+            "s": 0,
+            "steps": 1,
+            "timeout": 0,
+            "verify": 0
+          },
+          "rP_infinity": true,
+          "rT_infinity": true,
+          "rc": 1,
+          "sha256_stdout": "649e9149fc12878bee329a014800ce9aa6131d81564b1e4177d8071454cb8a60",
+          "stderr": "",
+          "stdout": "found=0 s=0 steps=1 restarts=0 verify=0 orderok=1 timeout=0\n",
+          "wall_seconds": 0.014908600016497076
+        }
+      ],
+      "recovery": [
+        {
+          "args": [
+            "19",
+            "13",
+            "4",
+            "3",
+            "4",
+            "3",
+            "100000",
+            "1"
+          ],
+          "fields": {
+            "found": 1,
+            "orderok": 1,
+            "restarts": 0,
+            "s": 1,
+            "steps": 2,
+            "timeout": 0,
+            "verify": 1
+          },
+          "name": "p19_t1",
+          "plane_target_ok": null,
+          "rc": 0,
+          "sP_equals_T": true,
+          "s_equals_expected": true,
+          "sha256_stdout": "b6d3580aa218fa0197728e5a216bb89852e5e1eb7331f279245d38e1b55cb376",
+          "stderr": "",
+          "stdout": "found=1 s=1 steps=2 restarts=0 verify=1 orderok=1 timeout=0\n",
+          "steps_per_second": 151.76234020299896,
+          "t_hat": null,
+          "wall_seconds": 0.013178499997593462
+        },
+        {
+          "args": [
+            "19",
+            "13",
+            "4",
+            "3",
+            "18",
+            "18",
+            "100000",
+            "1"
+          ],
+          "fields": {
+            "found": 1,
+            "orderok": 1,
+            "restarts": 0,
+            "s": 2,
+            "steps": 1,
+            "timeout": 0,
+            "verify": 1
+          },
+          "name": "p19_t2",
+          "plane_target_ok": null,
+          "rc": 0,
+          "sP_equals_T": true,
+          "s_equals_expected": true,
+          "sha256_stdout": "a5ab52a11a39765f4614ecf80d11d42a78e6dfdc38b72226ab821e11ba47ff80",
+          "stderr": "",
+          "stdout": "found=1 s=2 steps=1 restarts=0 verify=1 orderok=1 timeout=0\n",
+          "steps_per_second": 114.68416008169527,
+          "t_hat": null,
+          "wall_seconds": 0.008719599980395287
+        },
+        {
+          "args": [
+            "19",
+            "13",
+            "4",
+            "3",
+            "8",
+            "1",
+            "100000",
+            "1"
+          ],
+          "fields": {
+            "found": 1,
+            "orderok": 1,
+            "restarts": 0,
+            "s": 7,
+            "steps": 3,
+            "timeout": 0,
+            "verify": 1
+          },
+          "name": "p19_t7",
+          "plane_target_ok": null,
+          "rc": 0,
+          "sP_equals_T": true,
+          "s_equals_expected": true,
+          "sha256_stdout": "13fb2bb3531ca90b60c7ac324f980d4b7419deaa6b0ea8242cbd8fce56f35699",
+          "stderr": "",
+          "stdout": "found=1 s=7 steps=3 restarts=0 verify=1 orderok=1 timeout=0\n",
+          "steps_per_second": 332.693822719474,
+          "t_hat": null,
+          "wall_seconds": 0.009017299977131188
+        },
+        {
+          "args": [
+            "19",
+            "13",
+            "4",
+            "3",
+            "6",
+            "16",
+            "100000",
+            "1"
+          ],
+          "fields": {
+            "found": 1,
+            "orderok": 1,
+            "restarts": 0,
+            "s": 10,
+            "steps": 4,
+            "timeout": 0,
+            "verify": 1
+          },
+          "name": "p19_plane_target_t7",
+          "plane_target_ok": true,
+          "rc": 0,
+          "sP_equals_T": true,
+          "s_equals_expected": true,
+          "sha256_stdout": "6ec8a803865b8e957ffa50bd2a656883860c0c8b190be20408b93c9c132bf0ce",
+          "stderr": "",
+          "stdout": "found=1 s=10 steps=4 restarts=0 verify=1 orderok=1 timeout=0\n",
+          "steps_per_second": 420.6098841774048,
+          "t_hat": 7,
+          "wall_seconds": 0.009510000003501773
+        },
+        {
+          "args": [
+            "2053",
+            "2137",
+            "1931",
+            "1838",
+            "962",
+            "823",
+            "2000000",
+            "1"
+          ],
+          "fields": {
+            "found": 1,
+            "orderok": 1,
+            "restarts": 0,
+            "s": 7,
+            "steps": 60,
+            "timeout": 0,
+            "verify": 1
+          },
+          "name": "p2053_t7",
+          "plane_target_ok": null,
+          "rc": 0,
+          "sP_equals_T": true,
+          "s_equals_expected": true,
+          "sha256_stdout": "8724d643e38806264877ce1bf23a2eb93a8a7ad010eedbc1040dec68696455cc",
+          "stderr": "",
+          "stdout": "found=1 s=7 steps=60 restarts=0 verify=1 orderok=1 timeout=0\n",
+          "steps_per_second": 6181.679572970065,
+          "t_hat": null,
+          "wall_seconds": 0.009706099983304739
+        }
+      ],
+      "selftests": [
+        {
+          "args": [
+            "--selftest"
+          ],
+          "fields": {},
+          "rc": 0,
+          "sha256_stdout": "b54fc80cb45158f6cbf9934698790795f71f3e0a409be1c11311ccd2957c205e",
+          "stderr": "",
+          "stdout": "36905833826320337799\n",
+          "wall_seconds": 0.005797999969217926
+        },
+        {
+          "args": [
+            "--selftest",
+            "1251273800946979862135"
+          ],
+          "fields": {},
+          "rc": 0,
+          "sha256_stdout": "c4839e43c97e54f77e660ba38e68a201a0fe43df9874a5b302b09d5692c49264",
+          "stderr": "",
+          "stdout": "1251273800946979862135\n",
+          "wall_seconds": 0.006168699997942895
+        }
+      ],
+      "timeout_case": {
+        "args": [
+          "170141183460469231731687303716884124779",
+          "170141183460469231734973934507085022423",
+          "114271021061219906634707438653657430450",
+          "147763124574146453749472437442551049400",
+          "23774109284141400681134694515971720289",
+          "1361303199705162342032193002557271675",
+          "100000",
+          "1",
+          "1"
+        ],
+        "fields": {
+          "found": 0,
+          "orderok": 1,
+          "restarts": 0,
+          "s": 0,
+          "steps": 4096,
+          "timeout": 1,
+          "verify": 0
+        },
+        "fixture": "order_128b_timeout_ms_1",
+        "rc": 1,
+        "sha256_stdout": "45b90cc555dc4843e120c30f106b3a650f17488c0a3cd3472b5d8844e1337e81",
+        "stderr": "",
+        "stdout": "found=0 s=0 steps=4096 restarts=0 verify=0 orderok=1 timeout=1\n",
+        "wall_seconds": 0.07270389999030158
+      }
+    },
+    "gpu_host_stub_cuda_branch": {
+      "label": "gpu_host_stub_cuda_branch",
+      "negatives": [
+        {
+          "args": [
+            "19",
+            "13",
+            "4",
+            "3",
+            "1",
+            "1",
+            "100000",
+            "1"
+          ],
+          "fails_as_expected": true,
+          "fields": {
+            "found": 0,
+            "orderok": 0,
+            "restarts": 0,
+            "s": 0,
+            "steps": 0,
+            "verify": 0
+          },
+          "name": "off_curve_target",
+          "rc": 3,
+          "sha256_stdout": "ae9b813c2dc30853639182f88093b74e72491665eb39df0cee74003b0cc87f56",
+          "stderr": "",
+          "stdout": "found=0 s=0 steps=0 restarts=0 verify=0 orderok=0\n",
+          "wall_seconds": 0.007228499976918101
+        },
+        {
+          "args": [
+            "604462909807315587356893",
+            "604462469807592329608967",
+            "588565748149609680184670",
+            "91093921588234772682579",
+            "310587277548609593691038",
+            "509879140483953891066004",
+            "1",
+            "1"
+          ],
+          "fails_as_expected": true,
+          "fields": {
+            "found": 0,
+            "orderok": 0,
+            "restarts": 0,
+            "s": 0,
+            "steps": 0,
+            "verify": 0
+          },
+          "name": "wrong_order_80b",
+          "rc": 3,
+          "sha256_stdout": "ae9b813c2dc30853639182f88093b74e72491665eb39df0cee74003b0cc87f56",
+          "stderr": "",
+          "stdout": "found=0 s=0 steps=0 restarts=0 verify=0 orderok=0\n",
+          "wall_seconds": 0.004458599956706166
+        },
+        {
+          "detected": true,
+          "name": "wrong_expected_index_detected",
+          "observed_s": 1,
+          "wrong_expected": 3
+        }
+      ],
+      "order_one_step": [
+        {
+          "args": [
+            "9223372037854778803",
+            "9223372043186831161",
+            "2956600822393573338",
+            "6122711628536858124",
+            "2956600822393573338",
+            "6122711628536858124",
+            "1",
+            "1"
+          ],
+          "bits": 64,
+          "fields": {
+            "found": 0,
+            "orderok": 1,
+            "restarts": 0,
+            "s": 0,
+            "steps": 1,
+            "timeout": 0,
+            "verify": 0
+          },
+          "rP_infinity": true,
+          "rT_infinity": true,
+          "rc": 1,
+          "sha256_stdout": "649e9149fc12878bee329a014800ce9aa6131d81564b1e4177d8071454cb8a60",
+          "stderr": "",
+          "stdout": "found=0 s=0 steps=1 restarts=0 verify=0 orderok=1 timeout=0\n",
+          "wall_seconds": 0.010179499979130924
+        },
+        {
+          "args": [
+            "2361183241435822607173",
+            "2361183241510625264539",
+            "1546818682512361200823",
+            "1935466826294283791320",
+            "2296463264030646646368",
+            "1074842338056368356328",
+            "1",
+            "1"
+          ],
+          "bits": 72,
+          "fields": {
+            "found": 0,
+            "orderok": 1,
+            "restarts": 0,
+            "s": 0,
+            "steps": 1,
+            "timeout": 0,
+            "verify": 0
+          },
+          "rP_infinity": true,
+          "rT_infinity": true,
+          "rc": 1,
+          "sha256_stdout": "649e9149fc12878bee329a014800ce9aa6131d81564b1e4177d8071454cb8a60",
+          "stderr": "",
+          "stdout": "found=0 s=0 steps=1 restarts=0 verify=0 orderok=1 timeout=0\n",
+          "wall_seconds": 0.012174999981652945
+        },
+        {
+          "args": [
+            "604462909807315587356893",
+            "604462909807592329608967",
+            "588565748149609680184670",
+            "91093921588234772682579",
+            "310587277548609593691038",
+            "509879140483953891066004",
+            "1",
+            "1"
+          ],
+          "bits": 80,
+          "fields": {
+            "found": 0,
+            "orderok": 1,
+            "restarts": 0,
+            "s": 0,
+            "steps": 1,
+            "timeout": 0,
+            "verify": 0
+          },
+          "rP_infinity": true,
+          "rT_infinity": true,
+          "rc": 1,
+          "sha256_stdout": "649e9149fc12878bee329a014800ce9aa6131d81564b1e4177d8071454cb8a60",
+          "stderr": "",
+          "stdout": "found=0 s=0 steps=1 restarts=0 verify=0 orderok=1 timeout=0\n",
+          "wall_seconds": 0.012152399984188378
+        },
+        {
+          "args": [
+            "39614081257132168797771989581",
+            "39614081257132382897612079151",
+            "5809743479627913455666931664",
+            "33526146359667110201076134866",
+            "18363701241447856191748669309",
+            "26873290205371494084462336708",
+            "1",
+            "1"
+          ],
+          "bits": 96,
+          "fields": {
+            "found": 0,
+            "orderok": 1,
+            "restarts": 0,
+            "s": 0,
+            "steps": 1,
+            "timeout": 0,
+            "verify": 0
+          },
+          "rP_infinity": true,
+          "rT_infinity": true,
+          "rc": 1,
+          "sha256_stdout": "649e9149fc12878bee329a014800ce9aa6131d81564b1e4177d8071454cb8a60",
+          "stderr": "",
+          "stdout": "found=0 s=0 steps=1 restarts=0 verify=0 orderok=1 timeout=0\n",
+          "wall_seconds": 0.01097719999961555
+        },
+        {
+          "args": [
+            "170141183460469231731687303716884124779",
+            "170141183460469231734973934507085022423",
+            "114271021061219906634707438653657430450",
+            "147763124574146453749472437442551049400",
+            "23774109284141400681134694515971720289",
+            "1361303199705162342032193002557271675",
+            "1",
+            "1"
+          ],
+          "bits": 128,
+          "fields": {
+            "found": 0,
+            "orderok": 1,
+            "restarts": 0,
+            "s": 0,
+            "steps": 1,
+            "timeout": 0,
+            "verify": 0
+          },
+          "rP_infinity": true,
+          "rT_infinity": true,
+          "rc": 1,
+          "sha256_stdout": "649e9149fc12878bee329a014800ce9aa6131d81564b1e4177d8071454cb8a60",
+          "stderr": "",
+          "stdout": "found=0 s=0 steps=1 restarts=0 verify=0 orderok=1 timeout=0\n",
+          "wall_seconds": 0.015917700016871095
+        }
+      ],
+      "recovery": [
+        {
+          "args": [
+            "19",
+            "13",
+            "4",
+            "3",
+            "4",
+            "3",
+            "100000",
+            "1"
+          ],
+          "fields": {
+            "found": 1,
+            "orderok": 1,
+            "restarts": 0,
+            "s": 1,
+            "steps": 2,
+            "timeout": 0,
+            "verify": 1
+          },
+          "name": "p19_t1",
+          "plane_target_ok": null,
+          "rc": 0,
+          "sP_equals_T": true,
+          "s_equals_expected": true,
+          "sha256_stdout": "b6d3580aa218fa0197728e5a216bb89852e5e1eb7331f279245d38e1b55cb376",
+          "stderr": "",
+          "stdout": "found=1 s=1 steps=2 restarts=0 verify=1 orderok=1 timeout=0\n",
+          "steps_per_second": 210.62386766894477,
+          "t_hat": null,
+          "wall_seconds": 0.00949560001026839
+        },
+        {
+          "args": [
+            "19",
+            "13",
+            "4",
+            "3",
+            "18",
+            "18",
+            "100000",
+            "1"
+          ],
+          "fields": {
+            "found": 1,
+            "orderok": 1,
+            "restarts": 0,
+            "s": 2,
+            "steps": 1,
+            "timeout": 0,
+            "verify": 1
+          },
+          "name": "p19_t2",
+          "plane_target_ok": null,
+          "rc": 0,
+          "sP_equals_T": true,
+          "s_equals_expected": true,
+          "sha256_stdout": "a5ab52a11a39765f4614ecf80d11d42a78e6dfdc38b72226ab821e11ba47ff80",
+          "stderr": "",
+          "stdout": "found=1 s=2 steps=1 restarts=0 verify=1 orderok=1 timeout=0\n",
+          "steps_per_second": 104.97144763437466,
+          "t_hat": null,
+          "wall_seconds": 0.009526400011964142
+        },
+        {
+          "args": [
+            "19",
+            "13",
+            "4",
+            "3",
+            "8",
+            "1",
+            "100000",
+            "1"
+          ],
+          "fields": {
+            "found": 1,
+            "orderok": 1,
+            "restarts": 0,
+            "s": 7,
+            "steps": 3,
+            "timeout": 0,
+            "verify": 1
+          },
+          "name": "p19_t7",
+          "plane_target_ok": null,
+          "rc": 0,
+          "sP_equals_T": true,
+          "s_equals_expected": true,
+          "sha256_stdout": "13fb2bb3531ca90b60c7ac324f980d4b7419deaa6b0ea8242cbd8fce56f35699",
+          "stderr": "",
+          "stdout": "found=1 s=7 steps=3 restarts=0 verify=1 orderok=1 timeout=0\n",
+          "steps_per_second": 402.03159917546856,
+          "t_hat": null,
+          "wall_seconds": 0.007462100009433925
+        },
+        {
+          "args": [
+            "19",
+            "13",
+            "4",
+            "3",
+            "6",
+            "16",
+            "100000",
+            "1"
+          ],
+          "fields": {
+            "found": 1,
+            "orderok": 1,
+            "restarts": 0,
+            "s": 10,
+            "steps": 4,
+            "timeout": 0,
+            "verify": 1
+          },
+          "name": "p19_plane_target_t7",
+          "plane_target_ok": true,
+          "rc": 0,
+          "sP_equals_T": true,
+          "s_equals_expected": true,
+          "sha256_stdout": "6ec8a803865b8e957ffa50bd2a656883860c0c8b190be20408b93c9c132bf0ce",
+          "stderr": "",
+          "stdout": "found=1 s=10 steps=4 restarts=0 verify=1 orderok=1 timeout=0\n",
+          "steps_per_second": 480.7750080501743,
+          "t_hat": 7,
+          "wall_seconds": 0.008319900021888316
+        },
+        {
+          "args": [
+            "2053",
+            "2137",
+            "1931",
+            "1838",
+            "962",
+            "823",
+            "2000000",
+            "1"
+          ],
+          "fields": {
+            "found": 1,
+            "orderok": 1,
+            "restarts": 0,
+            "s": 7,
+            "steps": 60,
+            "timeout": 0,
+            "verify": 1
+          },
+          "name": "p2053_t7",
+          "plane_target_ok": null,
+          "rc": 0,
+          "sP_equals_T": true,
+          "s_equals_expected": true,
+          "sha256_stdout": "8724d643e38806264877ce1bf23a2eb93a8a7ad010eedbc1040dec68696455cc",
+          "stderr": "",
+          "stdout": "found=1 s=7 steps=60 restarts=0 verify=1 orderok=1 timeout=0\n",
+          "steps_per_second": 6048.509054284467,
+          "t_hat": null,
+          "wall_seconds": 0.009919799980707467
+        }
+      ],
+      "selftests": [
+        {
+          "args": [
+            "--selftest"
+          ],
+          "fields": {},
+          "rc": 0,
+          "sha256_stdout": "b54fc80cb45158f6cbf9934698790795f71f3e0a409be1c11311ccd2957c205e",
+          "stderr": "",
+          "stdout": "36905833826320337799\n",
+          "wall_seconds": 0.005140299967024475
+        },
+        {
+          "args": [
+            "--selftest",
+            "1251273800946979862135"
+          ],
+          "fields": {},
+          "rc": 0,
+          "sha256_stdout": "c4839e43c97e54f77e660ba38e68a201a0fe43df9874a5b302b09d5692c49264",
+          "stderr": "",
+          "stdout": "1251273800946979862135\n",
+          "wall_seconds": 0.006397999997716397
+        }
+      ],
+      "timeout_case": {
+        "args": [
+          "170141183460469231731687303716884124779",
+          "170141183460469231734973934507085022423",
+          "114271021061219906634707438653657430450",
+          "147763124574146453749472437442551049400",
+          "23774109284141400681134694515971720289",
+          "1361303199705162342032193002557271675",
+          "100000",
+          "1",
+          "1"
+        ],
+        "fields": {
+          "found": 0,
+          "orderok": 1,
+          "restarts": 0,
+          "s": 0,
+          "steps": 100000,
+          "timeout": 0,
+          "verify": 0
+        },
+        "fixture": "order_128b_timeout_ms_1",
+        "rc": 1,
+        "sha256_stdout": "87e9a4b9fdd7b1699a7092f6113f068dc14e7db5a7d138e4df35056b4c9a4fed",
+        "stderr": "",
+        "stdout": "found=0 s=0 steps=100000 restarts=0 verify=0 orderok=1 timeout=0\n",
+        "wall_seconds": 1.3774305999977514
+      }
+    },
+    "reference": {
+      "label": "reference",
+      "negatives": [
+        {
+          "args": [
+            "19",
+            "13",
+            "4",
+            "3",
+            "1",
+            "1",
+            "100000",
+            "1"
+          ],
+          "fails_as_expected": true,
+          "fields": {
+            "found": 0,
+            "orderok": 0,
+            "restarts": 0,
+            "s": 0,
+            "steps": 0,
+            "verify": 0
+          },
+          "name": "off_curve_target",
+          "rc": 3,
+          "sha256_stdout": "ae9b813c2dc30853639182f88093b74e72491665eb39df0cee74003b0cc87f56",
+          "stderr": "",
+          "stdout": "found=0 s=0 steps=0 restarts=0 verify=0 orderok=0\n",
+          "wall_seconds": 0.0028901000041514635
+        },
+        {
+          "args": [
+            "604462909807315587356893",
+            "604462469807592329608967",
+            "588565748149609680184670",
+            "91093921588234772682579",
+            "310587277548609593691038",
+            "509879140483953891066004",
+            "1",
+            "1"
+          ],
+          "fails_as_expected": true,
+          "fields": {
+            "found": 0,
+            "orderok": 0,
+            "restarts": 0,
+            "s": 0,
+            "steps": 0,
+            "verify": 0
+          },
+          "name": "wrong_order_80b",
+          "rc": 3,
+          "sha256_stdout": "ae9b813c2dc30853639182f88093b74e72491665eb39df0cee74003b0cc87f56",
+          "stderr": "",
+          "stdout": "found=0 s=0 steps=0 restarts=0 verify=0 orderok=0\n",
+          "wall_seconds": 0.00443729996914044
+        },
+        {
+          "detected": true,
+          "name": "wrong_expected_index_detected",
+          "observed_s": 1,
+          "wrong_expected": 3
+        }
+      ],
+      "order_one_step": [
+        {
+          "args": [
+            "9223372037854778803",
+            "9223372043186831161",
+            "2956600822393573338",
+            "6122711628536858124",
+            "2956600822393573338",
+            "6122711628536858124",
+            "1",
+            "1"
+          ],
+          "bits": 64,
+          "fields": {
+            "found": 0,
+            "orderok": 1,
+            "restarts": 0,
+            "s": 0,
+            "steps": 1,
+            "timeout": 0,
+            "verify": 0
+          },
+          "rP_infinity": true,
+          "rT_infinity": true,
+          "rc": 1,
+          "sha256_stdout": "649e9149fc12878bee329a014800ce9aa6131d81564b1e4177d8071454cb8a60",
+          "stderr": "",
+          "stdout": "found=0 s=0 steps=1 restarts=0 verify=0 orderok=1 timeout=0\n",
+          "wall_seconds": 0.003920899995137006
+        },
+        {
+          "args": [
+            "2361183241435822607173",
+            "2361183241510625264539",
+            "1546818682512361200823",
+            "1935466826294283791320",
+            "2296463264030646646368",
+            "1074842338056368356328",
+            "1",
+            "1"
+          ],
+          "bits": 72,
+          "fields": {
+            "found": 0,
+            "orderok": 1,
+            "restarts": 0,
+            "s": 0,
+            "steps": 1,
+            "timeout": 0,
+            "verify": 0
+          },
+          "rP_infinity": true,
+          "rT_infinity": true,
+          "rc": 1,
+          "sha256_stdout": "649e9149fc12878bee329a014800ce9aa6131d81564b1e4177d8071454cb8a60",
+          "stderr": "",
+          "stdout": "found=0 s=0 steps=1 restarts=0 verify=0 orderok=1 timeout=0\n",
+          "wall_seconds": 0.005581999954301864
+        },
+        {
+          "args": [
+            "604462909807315587356893",
+            "604462909807592329608967",
+            "588565748149609680184670",
+            "91093921588234772682579",
+            "310587277548609593691038",
+            "509879140483953891066004",
+            "1",
+            "1"
+          ],
+          "bits": 80,
+          "fields": {
+            "found": 0,
+            "orderok": 1,
+            "restarts": 0,
+            "s": 0,
+            "steps": 1,
+            "timeout": 0,
+            "verify": 0
+          },
+          "rP_infinity": true,
+          "rT_infinity": true,
+          "rc": 1,
+          "sha256_stdout": "649e9149fc12878bee329a014800ce9aa6131d81564b1e4177d8071454cb8a60",
+          "stderr": "",
+          "stdout": "found=0 s=0 steps=1 restarts=0 verify=0 orderok=1 timeout=0\n",
+          "wall_seconds": 0.004910699964966625
+        },
+        {
+          "args": [
+            "39614081257132168797771989581",
+            "39614081257132382897612079151",
+            "5809743479627913455666931664",
+            "33526146359667110201076134866",
+            "18363701241447856191748669309",
+            "26873290205371494084462336708",
+            "1",
+            "1"
+          ],
+          "bits": 96,
+          "fields": {
+            "found": 0,
+            "orderok": 1,
+            "restarts": 0,
+            "s": 0,
+            "steps": 1,
+            "timeout": 0,
+            "verify": 0
+          },
+          "rP_infinity": true,
+          "rT_infinity": true,
+          "rc": 1,
+          "sha256_stdout": "649e9149fc12878bee329a014800ce9aa6131d81564b1e4177d8071454cb8a60",
+          "stderr": "",
+          "stdout": "found=0 s=0 steps=1 restarts=0 verify=0 orderok=1 timeout=0\n",
+          "wall_seconds": 0.006379600032232702
+        },
+        {
+          "args": [
+            "170141183460469231731687303716884124779",
+            "170141183460469231734973934507085022423",
+            "114271021061219906634707438653657430450",
+            "147763124574146453749472437442551049400",
+            "23774109284141400681134694515971720289",
+            "1361303199705162342032193002557271675",
+            "1",
+            "1"
+          ],
+          "bits": 128,
+          "fields": {
+            "found": 0,
+            "orderok": 1,
+            "restarts": 0,
+            "s": 0,
+            "steps": 1,
+            "timeout": 0,
+            "verify": 0
+          },
+          "rP_infinity": true,
+          "rT_infinity": true,
+          "rc": 1,
+          "sha256_stdout": "649e9149fc12878bee329a014800ce9aa6131d81564b1e4177d8071454cb8a60",
+          "stderr": "",
+          "stdout": "found=0 s=0 steps=1 restarts=0 verify=0 orderok=1 timeout=0\n",
+          "wall_seconds": 0.004608299990650266
+        }
+      ],
+      "recovery": [
+        {
+          "args": [
+            "19",
+            "13",
+            "4",
+            "3",
+            "4",
+            "3",
+            "100000",
+            "1"
+          ],
+          "fields": {
+            "found": 1,
+            "orderok": 1,
+            "restarts": 0,
+            "s": 1,
+            "steps": 2,
+            "timeout": 0,
+            "verify": 1
+          },
+          "name": "p19_t1",
+          "plane_target_ok": null,
+          "rc": 0,
+          "sP_equals_T": true,
+          "s_equals_expected": true,
+          "sha256_stdout": "b6d3580aa218fa0197728e5a216bb89852e5e1eb7331f279245d38e1b55cb376",
+          "stderr": "",
+          "stdout": "found=1 s=1 steps=2 restarts=0 verify=1 orderok=1 timeout=0\n",
+          "steps_per_second": 526.7038892181836,
+          "t_hat": null,
+          "wall_seconds": 0.003797199984546751
+        },
+        {
+          "args": [
+            "19",
+            "13",
+            "4",
+            "3",
+            "18",
+            "18",
+            "100000",
+            "1"
+          ],
+          "fields": {
+            "found": 1,
+            "orderok": 1,
+            "restarts": 0,
+            "s": 2,
+            "steps": 1,
+            "timeout": 0,
+            "verify": 1
+          },
+          "name": "p19_t2",
+          "plane_target_ok": null,
+          "rc": 0,
+          "sP_equals_T": true,
+          "s_equals_expected": true,
+          "sha256_stdout": "a5ab52a11a39765f4614ecf80d11d42a78e6dfdc38b72226ab821e11ba47ff80",
+          "stderr": "",
+          "stdout": "found=1 s=2 steps=1 restarts=0 verify=1 orderok=1 timeout=0\n",
+          "steps_per_second": 324.80186621456727,
+          "t_hat": null,
+          "wall_seconds": 0.0030788000440225005
+        },
+        {
+          "args": [
+            "19",
+            "13",
+            "4",
+            "3",
+            "8",
+            "1",
+            "100000",
+            "1"
+          ],
+          "fields": {
+            "found": 1,
+            "orderok": 1,
+            "restarts": 0,
+            "s": 7,
+            "steps": 3,
+            "timeout": 0,
+            "verify": 1
+          },
+          "name": "p19_t7",
+          "plane_target_ok": null,
+          "rc": 0,
+          "sP_equals_T": true,
+          "s_equals_expected": true,
+          "sha256_stdout": "13fb2bb3531ca90b60c7ac324f980d4b7419deaa6b0ea8242cbd8fce56f35699",
+          "stderr": "",
+          "stdout": "found=1 s=7 steps=3 restarts=0 verify=1 orderok=1 timeout=0\n",
+          "steps_per_second": 886.0011822034392,
+          "t_hat": null,
+          "wall_seconds": 0.0033859999966807663
+        },
+        {
+          "args": [
+            "19",
+            "13",
+            "4",
+            "3",
+            "6",
+            "16",
+            "100000",
+            "1"
+          ],
+          "fields": {
+            "found": 1,
+            "orderok": 1,
+            "restarts": 0,
+            "s": 10,
+            "steps": 4,
+            "timeout": 0,
+            "verify": 1
+          },
+          "name": "p19_plane_target_t7",
+          "plane_target_ok": true,
+          "rc": 0,
+          "sP_equals_T": true,
+          "s_equals_expected": true,
+          "sha256_stdout": "6ec8a803865b8e957ffa50bd2a656883860c0c8b190be20408b93c9c132bf0ce",
+          "stderr": "",
+          "stdout": "found=1 s=10 steps=4 restarts=0 verify=1 orderok=1 timeout=0\n",
+          "steps_per_second": 860.2890652859339,
+          "t_hat": 7,
+          "wall_seconds": 0.004649599955882877
+        },
+        {
+          "args": [
+            "2053",
+            "2137",
+            "1931",
+            "1838",
+            "962",
+            "823",
+            "2000000",
+            "1"
+          ],
+          "fields": {
+            "found": 1,
+            "orderok": 1,
+            "restarts": 0,
+            "s": 7,
+            "steps": 60,
+            "timeout": 0,
+            "verify": 1
+          },
+          "name": "p2053_t7",
+          "plane_target_ok": null,
+          "rc": 0,
+          "sP_equals_T": true,
+          "s_equals_expected": true,
+          "sha256_stdout": "8724d643e38806264877ce1bf23a2eb93a8a7ad010eedbc1040dec68696455cc",
+          "stderr": "",
+          "stdout": "found=1 s=7 steps=60 restarts=0 verify=1 orderok=1 timeout=0\n",
+          "steps_per_second": 14361.281876492703,
+          "t_hat": null,
+          "wall_seconds": 0.004177900031208992
+        }
+      ],
+      "selftests": [
+        {
+          "args": [
+            "--selftest"
+          ],
+          "fields": {},
+          "rc": 0,
+          "sha256_stdout": "b54fc80cb45158f6cbf9934698790795f71f3e0a409be1c11311ccd2957c205e",
+          "stderr": "",
+          "stdout": "36905833826320337799\n",
+          "wall_seconds": 0.0025788999628275633
+        },
+        {
+          "args": [
+            "--selftest",
+            "1251273800946979862135"
+          ],
+          "fields": {},
+          "rc": 0,
+          "sha256_stdout": "c4839e43c97e54f77e660ba38e68a201a0fe43df9874a5b302b09d5692c49264",
+          "stderr": "",
+          "stdout": "1251273800946979862135\n",
+          "wall_seconds": 0.0031721999985165894
+        }
+      ],
+      "timeout_case": {
+        "args": [
+          "170141183460469231731687303716884124779",
+          "170141183460469231734973934507085022423",
+          "114271021061219906634707438653657430450",
+          "147763124574146453749472437442551049400",
+          "23774109284141400681134694515971720289",
+          "1361303199705162342032193002557271675",
+          "100000",
+          "1",
+          "1"
+        ],
+        "fields": {
+          "found": 0,
+          "orderok": 1,
+          "restarts": 0,
+          "s": 0,
+          "steps": 4096,
+          "timeout": 1,
+          "verify": 0
+        },
+        "fixture": "order_128b_timeout_ms_1",
+        "rc": 1,
+        "sha256_stdout": "45b90cc555dc4843e120c30f106b3a650f17488c0a3cd3472b5d8844e1337e81",
+        "stderr": "",
+        "stdout": "found=0 s=0 steps=4096 restarts=0 verify=0 orderok=1 timeout=1\n",
+        "wall_seconds": 0.017319600039627403
+      }
+    }
+  },
+  "wall_seconds": 7.357467600028031
+}
