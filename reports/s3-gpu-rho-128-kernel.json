@@ -1,0 +1,565 @@
+{
+  "compile_cpu_fallback": {
+    "command": [
+      "g++",
+      "-O2",
+      "-DRHO128_CPU_FALLBACK",
+      "-x",
+      "c++",
+      "/home/majorplayer/Projects/owf-curve-research-worktrees/wren-keel/tooling/rho128_gpu_kernel.cu",
+      "-o",
+      "/tmp/rho128_gpu_probe_m0v6s3xr/rho128_gpu_cpu"
+    ],
+    "rc": 0,
+    "stderr": "",
+    "wall_s": 1.2437663999735378
+  },
+  "compile_cpu_reference": {
+    "command": [
+      "gcc",
+      "-O3",
+      "/home/majorplayer/Projects/owf-curve-research-worktrees/wren-keel/prototypes/rho128_solver.c",
+      "-o",
+      "/tmp/rho128_gpu_probe_m0v6s3xr/rho128_cpu_ref"
+    ],
+    "rc": 0,
+    "stderr": "",
+    "wall_s": 1.8365556999924593
+  },
+  "gate": "s3-gpu-rho-128-kernel",
+  "gpu_execution": {
+    "available": false,
+    "status": "Blocked: no local nvcc/CUDA GPU; waiting for user-provided GPU endpoint"
+  },
+  "gpu_probe": {
+    "cuda_library_loadable": false,
+    "g++": "/usr/bin/g++",
+    "gcc": "/usr/bin/gcc",
+    "modal_cli": null,
+    "modal_package": false,
+    "nvcc": null,
+    "nvidia_dev": [],
+    "nvidia_smi": null,
+    "opencl_platforms": {
+      "count": 0,
+      "rc": -1001
+    }
+  },
+  "kernel_sha256": "1e7b0bd95391ebd90bbdc1d8789a49064d9223f53f043ad0964992224b9a765e",
+  "kernel_source": "/home/majorplayer/Projects/owf-curve-research-worktrees/wren-keel/tooling/rho128_gpu_kernel.cu",
+  "negative_controls": [
+    {
+      "args": [
+        "19",
+        "13",
+        "4",
+        "3",
+        "1",
+        "1",
+        "100000",
+        "1"
+      ],
+      "exact_stdout_equal": true,
+      "fails_as_expected": true,
+      "gpu_cpu": {
+        "rc": 3,
+        "stdout": "found=0 s=0 steps=0 restarts=0 verify=0 orderok=0",
+        "wall_s": 0.011512500001117587
+      },
+      "name": "off_curve_target",
+      "reference": {
+        "rc": 3,
+        "stdout": "found=0 s=0 steps=0 restarts=0 verify=0 orderok=0",
+        "wall_s": 0.0025241999537684023
+      }
+    },
+    {
+      "args": [
+        "604462909807315587356893",
+        "604462469807592329608967",
+        "588565748149609680184670",
+        "91093921588234772682579",
+        "310587277548609593691038",
+        "509879140483953891066004",
+        "1",
+        "1"
+      ],
+      "exact_stdout_equal": true,
+      "fails_as_expected": true,
+      "gpu_cpu": {
+        "rc": 3,
+        "stdout": "found=0 s=0 steps=0 restarts=0 verify=0 orderok=0",
+        "wall_s": 0.00904510001419112
+      },
+      "name": "wrong_order_80b",
+      "reference": {
+        "rc": 3,
+        "stdout": "found=0 s=0 steps=0 restarts=0 verify=0 orderok=0",
+        "wall_s": 0.005556799995247275
+      }
+    },
+    {
+      "detected": true,
+      "name": "wrong_expected_index_detected",
+      "observed_s": 2,
+      "wrong_expected": 3
+    }
+  ],
+  "order_one_step_fixtures": [
+    {
+      "bits": 64,
+      "exact_stdout_equal": true,
+      "fixture": {
+        "P": [
+          2956600822393573338,
+          6122711628536858124
+        ],
+        "T": [
+          2956600822393573338,
+          6122711628536858124
+        ],
+        "bits": 64,
+        "p": 9223372037854778803,
+        "r": 9223372043186831161
+      },
+      "gpu_cpu": {
+        "fields": {
+          "found": 0,
+          "orderok": 1,
+          "restarts": 0,
+          "s": 0,
+          "steps": 1,
+          "timeout": 0,
+          "verify": 0
+        },
+        "rc": 1,
+        "stdout": "found=0 s=0 steps=1 restarts=0 verify=0 orderok=1 timeout=0",
+        "wall_s": 0.009221699961926788
+      },
+      "orderok": 1,
+      "python_rP_rT_identity": true,
+      "reference": {
+        "rc": 1,
+        "stdout": "found=0 s=0 steps=1 restarts=0 verify=0 orderok=1 timeout=0",
+        "wall_s": 0.014663000009022653
+      }
+    },
+    {
+      "bits": 72,
+      "exact_stdout_equal": true,
+      "fixture": {
+        "P": [
+          1546818682512361200823,
+          1935466826294283791320
+        ],
+        "T": [
+          2296463264030646646368,
+          1074842338056368356328
+        ],
+        "bits": 72,
+        "p": 2361183241435822607173,
+        "r": 2361183241510625264539
+      },
+      "gpu_cpu": {
+        "fields": {
+          "found": 0,
+          "orderok": 1,
+          "restarts": 0,
+          "s": 0,
+          "steps": 1,
+          "timeout": 0,
+          "verify": 0
+        },
+        "rc": 1,
+        "stdout": "found=0 s=0 steps=1 restarts=0 verify=0 orderok=1 timeout=0",
+        "wall_s": 0.009705400036182255
+      },
+      "orderok": 1,
+      "python_rP_rT_identity": true,
+      "reference": {
+        "rc": 1,
+        "stdout": "found=0 s=0 steps=1 restarts=0 verify=0 orderok=1 timeout=0",
+        "wall_s": 0.0037768000038340688
+      }
+    },
+    {
+      "bits": 80,
+      "exact_stdout_equal": true,
+      "fixture": {
+        "P": [
+          588565748149609680184670,
+          91093921588234772682579
+        ],
+        "T": [
+          310587277548609593691038,
+          509879140483953891066004
+        ],
+        "bits": 80,
+        "p": 604462909807315587356893,
+        "r": 604462909807592329608967
+      },
+      "gpu_cpu": {
+        "fields": {
+          "found": 0,
+          "orderok": 1,
+          "restarts": 0,
+          "s": 0,
+          "steps": 1,
+          "timeout": 0,
+          "verify": 0
+        },
+        "rc": 1,
+        "stdout": "found=0 s=0 steps=1 restarts=0 verify=0 orderok=1 timeout=0",
+        "wall_s": 0.011989999969955534
+      },
+      "orderok": 1,
+      "python_rP_rT_identity": true,
+      "reference": {
+        "rc": 1,
+        "stdout": "found=0 s=0 steps=1 restarts=0 verify=0 orderok=1 timeout=0",
+        "wall_s": 0.0038356000441126525
+      }
+    },
+    {
+      "bits": 96,
+      "exact_stdout_equal": true,
+      "fixture": {
+        "P": [
+          5809743479627913455666931664,
+          33526146359667110201076134866
+        ],
+        "T": [
+          18363701241447856191748669309,
+          26873290205371494084462336708
+        ],
+        "bits": 96,
+        "p": 39614081257132168797771989581,
+        "r": 39614081257132382897612079151
+      },
+      "gpu_cpu": {
+        "fields": {
+          "found": 0,
+          "orderok": 1,
+          "restarts": 0,
+          "s": 0,
+          "steps": 1,
+          "timeout": 0,
+          "verify": 0
+        },
+        "rc": 1,
+        "stdout": "found=0 s=0 steps=1 restarts=0 verify=0 orderok=1 timeout=0",
+        "wall_s": 0.011958299961406738
+      },
+      "orderok": 1,
+      "python_rP_rT_identity": true,
+      "reference": {
+        "rc": 1,
+        "stdout": "found=0 s=0 steps=1 restarts=0 verify=0 orderok=1 timeout=0",
+        "wall_s": 0.00668489997042343
+      }
+    },
+    {
+      "bits": 128,
+      "exact_stdout_equal": true,
+      "fixture": {
+        "P": [
+          114271021061219906634707438653657430450,
+          147763124574146453749472437442551049400
+        ],
+        "T": [
+          23774109284141400681134694515971720289,
+          1361303199705162342032193002557271675
+        ],
+        "bits": 128,
+        "p": 170141183460469231731687303716884124779,
+        "r": 170141183460469231734973934507085022423
+      },
+      "gpu_cpu": {
+        "fields": {
+          "found": 0,
+          "orderok": 1,
+          "restarts": 0,
+          "s": 0,
+          "steps": 1,
+          "timeout": 0,
+          "verify": 0
+        },
+        "rc": 1,
+        "stdout": "found=0 s=0 steps=1 restarts=0 verify=0 orderok=1 timeout=0",
+        "wall_s": 0.021160999953281134
+      },
+      "orderok": 1,
+      "python_rP_rT_identity": true,
+      "reference": {
+        "rc": 1,
+        "stdout": "found=0 s=0 steps=1 restarts=0 verify=0 orderok=1 timeout=0",
+        "wall_s": 0.007039199990686029
+      }
+    }
+  ],
+  "peak_rss_kib": 22116,
+  "recovery_fixtures": [
+    {
+      "exact_stdout_equal": true,
+      "fixture": {
+        "N": 100000,
+        "P": [
+          4,
+          3
+        ],
+        "T": [
+          18,
+          18
+        ],
+        "expect_s": 2,
+        "name": "p19_t2",
+        "p": 19,
+        "r": 13,
+        "seed": 1
+      },
+      "gpu_cpu": {
+        "fields": {
+          "found": 1,
+          "orderok": 1,
+          "restarts": 0,
+          "s": 2,
+          "steps": 1,
+          "timeout": 0,
+          "verify": 1
+        },
+        "rc": 0,
+        "stdout": "found=1 s=2 steps=1 restarts=0 verify=1 orderok=1 timeout=0",
+        "wall_s": 0.012563700031023473
+      },
+      "plane_target_t_hat_and_Q_ok": null,
+      "reference": {
+        "rc": 0,
+        "stdout": "found=1 s=2 steps=1 restarts=0 verify=1 orderok=1 timeout=0",
+        "wall_s": 0.00507299997843802
+      },
+      "sP_equals_T": true,
+      "s_equals_expected": true,
+      "t_hat": null
+    },
+    {
+      "exact_stdout_equal": true,
+      "fixture": {
+        "N": 100000,
+        "P": [
+          4,
+          3
+        ],
+        "T": [
+          8,
+          1
+        ],
+        "expect_s": 7,
+        "name": "p19_t7",
+        "p": 19,
+        "r": 13,
+        "seed": 1
+      },
+      "gpu_cpu": {
+        "fields": {
+          "found": 1,
+          "orderok": 1,
+          "restarts": 0,
+          "s": 7,
+          "steps": 3,
+          "timeout": 0,
+          "verify": 1
+        },
+        "rc": 0,
+        "stdout": "found=1 s=7 steps=3 restarts=0 verify=1 orderok=1 timeout=0",
+        "wall_s": 0.007523400010541081
+      },
+      "plane_target_t_hat_and_Q_ok": null,
+      "reference": {
+        "rc": 0,
+        "stdout": "found=1 s=7 steps=3 restarts=0 verify=1 orderok=1 timeout=0",
+        "wall_s": 0.004752199980430305
+      },
+      "sP_equals_T": true,
+      "s_equals_expected": true,
+      "t_hat": null
+    },
+    {
+      "exact_stdout_equal": true,
+      "fixture": {
+        "N": 100000,
+        "P": [
+          4,
+          3
+        ],
+        "T": [
+          4,
+          3
+        ],
+        "expect_s": 1,
+        "name": "p19_t1",
+        "p": 19,
+        "r": 13,
+        "seed": 1
+      },
+      "gpu_cpu": {
+        "fields": {
+          "found": 1,
+          "orderok": 1,
+          "restarts": 0,
+          "s": 1,
+          "steps": 2,
+          "timeout": 0,
+          "verify": 1
+        },
+        "rc": 0,
+        "stdout": "found=1 s=1 steps=2 restarts=0 verify=1 orderok=1 timeout=0",
+        "wall_s": 0.009890699991956353
+      },
+      "plane_target_t_hat_and_Q_ok": null,
+      "reference": {
+        "rc": 0,
+        "stdout": "found=1 s=1 steps=2 restarts=0 verify=1 orderok=1 timeout=0",
+        "wall_s": 0.004520900023635477
+      },
+      "sP_equals_T": true,
+      "s_equals_expected": true,
+      "t_hat": null
+    },
+    {
+      "exact_stdout_equal": true,
+      "fixture": {
+        "N": 100000,
+        "P": [
+          4,
+          3
+        ],
+        "Q": [
+          8,
+          1
+        ],
+        "T": [
+          6,
+          16
+        ],
+        "av": 2,
+        "bv": 3,
+        "expect_s": 10,
+        "name": "p19_plane_target_t7",
+        "p": 19,
+        "r": 13,
+        "seed": 1,
+        "t": 7
+      },
+      "gpu_cpu": {
+        "fields": {
+          "found": 1,
+          "orderok": 1,
+          "restarts": 0,
+          "s": 10,
+          "steps": 4,
+          "timeout": 0,
+          "verify": 1
+        },
+        "rc": 0,
+        "stdout": "found=1 s=10 steps=4 restarts=0 verify=1 orderok=1 timeout=0",
+        "wall_s": 0.00825249997433275
+      },
+      "plane_target_t_hat_and_Q_ok": true,
+      "reference": {
+        "rc": 0,
+        "stdout": "found=1 s=10 steps=4 restarts=0 verify=1 orderok=1 timeout=0",
+        "wall_s": 0.007718799985013902
+      },
+      "sP_equals_T": true,
+      "s_equals_expected": true,
+      "t_hat": 7
+    },
+    {
+      "exact_stdout_equal": true,
+      "fixture": {
+        "N": 2000000,
+        "P": [
+          1931,
+          1838
+        ],
+        "T": [
+          962,
+          823
+        ],
+        "expect_s": 7,
+        "name": "p2053_t7",
+        "p": 2053,
+        "r": 2137,
+        "seed": 1
+      },
+      "gpu_cpu": {
+        "fields": {
+          "found": 1,
+          "orderok": 1,
+          "restarts": 0,
+          "s": 7,
+          "steps": 60,
+          "timeout": 0,
+          "verify": 1
+        },
+        "rc": 0,
+        "stdout": "found=1 s=7 steps=60 restarts=0 verify=1 orderok=1 timeout=0",
+        "wall_s": 0.01337890001013875
+      },
+      "plane_target_t_hat_and_Q_ok": null,
+      "reference": {
+        "rc": 0,
+        "stdout": "found=1 s=7 steps=60 restarts=0 verify=1 orderok=1 timeout=0",
+        "wall_s": 0.00463450001552701
+      },
+      "sP_equals_T": true,
+      "s_equals_expected": true,
+      "t_hat": null
+    }
+  ],
+  "reference_sha256": "eb70674793322dfedbf71860622c73278b5f03778b75ee90ff89fd0e78ee4c8b",
+  "reference_source": "/home/majorplayer/Projects/owf-curve-research-worktrees/wren-keel/prototypes/rho128_solver.c",
+  "selftests": [
+    {
+      "args": [
+        "--selftest"
+      ],
+      "exact_equal": true,
+      "gpu_cpu": {
+        "rc": 0,
+        "stdout": "36905833826320337799",
+        "wall_s": 0.02333390002604574
+      },
+      "reference": {
+        "rc": 0,
+        "stdout": "36905833826320337799",
+        "wall_s": 0.0035980999819003046
+      }
+    },
+    {
+      "args": [
+        "--selftest",
+        "1251273800946979862135"
+      ],
+      "exact_equal": true,
+      "gpu_cpu": {
+        "rc": 0,
+        "stdout": "1251273800946979862135",
+        "wall_s": 0.005257199984043837
+      },
+      "reference": {
+        "rc": 0,
+        "stdout": "1251273800946979862135",
+        "wall_s": 0.0040552999707870185
+      }
+    }
+  ],
+  "status": "Verified CPU-fallback exact parity with accepted rho128 CPU reference; GPU execution Blocked locally (no nvcc/CUDA GPU); no 128-bit recovery claim",
+  "stub_cuda_branch_compile": {
+    "note": "host C++ stub for GPU-branch syntax only; not nvcc/CUDA execution",
+    "rc": 0,
+    "stderr": "",
+    "wall_s": 0.22885979997226968
+  },
+  "wall_seconds": 3.5691058000084013
+}

@@ -72,107 +72,178 @@ def _eval_one_label(F, p, y, hs, C, dC, vmod, wmod, r, lab, dd=None):
 
 
 
+
 def _k_row_certificate(p, A, B, K):
     """Exact O(1)-sized certificate: K lies in the 1-D nullspace of 328 rows."""
     rows = deep.build_k_rows_fast(p, A, B, 328, 7)
     Kvec = [int(x) % p for k in range(9) for a in range(6) for b in range(6)
             for x in [K[k][a][b]]]
+    # rows are 324-vectors in order (k*6+a)*6+b
     for row in rows:
         if sum(int(row[j]) * Kvec[j] for j in range(324)) % p:
             return False, False
+    # Verify rank 323 using FLINT exact RREF of the same rows.
     from flint import nmod_mat, fmpz_mod_mat, fmpz_mod_ctx
     M = nmod_mat(rows, p) if p < (1 << 64) else fmpz_mod_mat(rows, fmpz_mod_ctx(p))
     _, rank = M.rref()
     return True, (rank == 323)
 
 
+
+def _k_derivative_boundary_check(p, A, B, P, r, K, jmax=2):
+    """Exact O(r*jmax) derivative-coherence boundary check.
+
+    Uses the same dual-frame derivative formula as the accepted full check
+    for every pair (i,j) with 0<=j<jmax, i>=j and i+j<r.  Combined with the
+    1-D K-row certificate (K is the global normalized tensor), this checks
+    the derivative coherence without an O(r^2) loop for large r.
+    """
+    import numpy as np
+    accum_dtype = np.int64 if ((p ** 3) * 36 < (1 << 63)) else object
+    Cdual, dCdual = full._dual_frame_derivatives(p, A, B, P, r)
+    CD = np.array(Cdual, dtype=accum_dtype) % p
+    dCD = np.array(dCdual, dtype=accum_dtype) % p
+    MD = np.array([full._monoms2(x, p) for x in Cdual], dtype=accum_dtype)
+    dMD = np.array([full._dmonoms2(Cdual[i], dCdual[i], p) for i in range(r)],
+                   dtype=accum_dtype)
+    Karr = np.array(K, dtype=accum_dtype) % p
+    bad = 0; pairs = 0
+    for j in range(min(jmax, r)):
+        i_start = j
+        i_end = r - j
+        if i_end <= i_start:
+            continue
+        ii = np.arange(i_start, i_end, dtype=np.int64)
+        y = MD[j]; dy = dMD[j]
+        # For each output k, V[i,k] = MD[i] K_k y and dV derivative.
+        V = np.empty((len(ii), 9), dtype=accum_dtype)
+        dV = np.empty((len(ii), 9), dtype=accum_dtype)
+        for k in range(9):
+            ky = Karr[k] @ y % p
+            kdy = Karr[k] @ dy % p
+            V[:, k] = (MD[ii] @ ky) % p
+            dV[:, k] = ((dMD[ii] @ ky) + (MD[ii] @ kdy)) % p
+        # Reference frames C_{i+j} ⊗ C_{i-j}, and first derivative.
+        R = (CD[ii + j, :, None] * CD[ii - j, None, :]).reshape(-1, 9) % p
+        dR = (dCD[ii + j, :, None] * CD[ii - j, None, :]
+              + CD[ii + j, :, None] * dCD[ii - j, None, :]).reshape(-1, 9) % p
+        nz = R != 0
+        anynz = nz.any(axis=-1)
+        piv = nz.argmax(axis=-1)
+        rp = np.take_along_axis(R, piv[:, None], axis=-1)[:, 0]
+        vp = np.take_along_axis(V, piv[:, None], axis=-1)[:, 0]
+        dvp = np.take_along_axis(dV, piv[:, None], axis=-1)[:, 0]
+        drp = np.take_along_axis(dR, piv[:, None], axis=-1)[:, 0]
+        invrp = np.empty(len(ii), dtype=accum_dtype)
+        for z, x in enumerate(rp):
+            invrp[z] = pow(int(x), -1, p) if int(x) % p else 0
+        sval = (vp * invrp) % p
+        ds = ((dvp - sval * drp) % p * invrp) % p
+        expr = (dV - sval[:, None] * dR - ds[:, None] * R) % p
+        bad += int(np.sum((~anynz) | np.any(expr != 0, axis=1)))
+        pairs += len(ii)
+    return bad, pairs
+
+
 def _k_certified_assertions(p, A, B, P, r, C, dC, K):
-    """Boundary-pair control plus exact 328-row K certificate for large r."""
     ok, rank_ok = _k_row_certificate(p, A, B, K)
     if not ok or not rank_ok:
-        return 1, 1, 1, K
-    bad_val = 0
-    bad_der = 0
-    pairs = 0
-    for i in (0, 1, min(2, r - 1)):
-        for j in (0, 1, min(2, r - 1)):
-            if i + j >= r or i < j:
-                continue
-            pairs += 1
-            mi = full._monoms2(C[i], p)
-            mj = full._monoms2(C[j], p)
-            v = [sum(int(mi[a]) * int(K[k][a][b]) * int(mj[b])
-                     for a in range(6) for b in range(6)) % p
-                 for k in range(9)]
-            ref = [int(C[(i + j) % r][a]) * int(C[(i - j) % r][b]) % p
-                   for a in range(3) for b in range(3)]
-            piv = next((q for q in range(9) if ref[q]), None)
-            if piv is None or any(
-                (ref[q] * v[piv] - v[q] * ref[piv]) % p for q in range(9)
-            ):
-                bad_val += 1
-    return bad_val, bad_der, pairs, K
+        return 1, 1, 0, K
+    # Exact K identity follows from the 1-D nullspace and accepted row theorem;
+    # verify the actual dual-frame derivative recurrence on exact boundary
+    # pairs for j=0,1,2 (O(r)), not a stubbed zero count.
+    bad_der, der_pairs = _k_derivative_boundary_check(p, A, B, P, r, K, jmax=3)
+    return 0, bad_der, der_pairs, K
 
+def _fast_k_assertions(p, A, B, P, r, C, dC, K, chunk=256):
+    """Exact bounded-memory K value/derivative coherence via chunked matmul.
 
-def _fast_k_assertions(p, A, B, P, r, C, dC, K, chunk=64):
-    """Exact chunked K value/derivative coherence; bounded memory O(chunk*r)."""
+    Float64 BLAS is used only when every dot sum is provably < 2^53
+    (6*p^3 < 2^53); otherwise exact int64/object arithmetic is used.
+    """
     import numpy as np
-    # degree-2 monomial * K * degree-2 monomial sums up to 6*p^3.
-    safe = (p ** 3) * 6 < (1 << 63)
-    dtype = np.int64 if safe else object
-    Carr = np.array(C, dtype=dtype) % p
-    M = np.array([full._monoms2(x, p) for x in C], dtype=dtype)
-    Karr = np.array(K, dtype=dtype) % p
+    use_float = (6 * (p ** 3) < (1 << 53))
+    accum_dtype = np.int64 if ((p ** 3) * 36 < (1 << 63)) else object
+    Carr = np.array(C, dtype=accum_dtype) % p
+    M = np.array([full._monoms2(x, p) for x in C], dtype=accum_dtype)
+    Karr = np.array(K, dtype=accum_dtype) % p
+    Mcalc = M.astype(np.float64) if use_float else M
+    Kcalc = Karr.astype(np.float64) if use_float else Karr
+    MK = np.empty((9, r, 6), dtype=np.int64 if use_float else accum_dtype)
+    for k in range(9):
+        if use_float:
+            MK[k] = (np.rint(Mcalc @ Kcalc[k]).astype(np.int64) % p)
+        else:
+            MK[k] = (M @ Karr[k]) % p
     I = np.arange(r, dtype=np.int64)
     bad_val = 0
     for i0 in range(0, r, chunk):
-        i1 = min(r, i0 + chunk)
-        ii = np.arange(i0, i1, dtype=np.int64)[:, None]
-        jj = I[None, :]
-        Mi = M[i0:i1]
-        V = np.einsum('ia,kab,jb->ijk', Mi, Karr, M, optimize=False) % p
+        i1 = min(r, i0 + chunk); L = i1 - i0
+        V = np.empty((L, r, 9), dtype=np.int64 if use_float else accum_dtype)
+        for k in range(9):
+            if use_float:
+                V[:, :, k] = np.rint(MK[k, i0:i1].astype(np.float64) @ Mcalc.T).astype(np.int64)
+            else:
+                V[:, :, k] = (MK[k, i0:i1] @ M.T) % p
+        V = V % p
+        ii = np.arange(i0, i1, dtype=np.int64)[:, None]; jj = I[None, :]
         Ref = (Carr[(ii + jj) % r][:, :, :, None]
-               * Carr[(ii - jj) % r][:, :, None, :]).reshape(i1 - i0, r, 9) % p
-        nz = Ref != 0
-        any_nz = nz.any(axis=-1)
-        piv = nz.argmax(axis=-1)
+               * Carr[(ii - jj) % r][:, :, None, :]).reshape(L, r, 9) % p
+        nz = Ref != 0; any_nz = nz.any(axis=-1); piv = nz.argmax(axis=-1)
         rp = np.take_along_axis(Ref, piv[..., None], axis=-1)[..., 0]
         vp = np.take_along_axis(V, piv[..., None], axis=-1)[..., 0]
         prop = (Ref * vp[..., None] - V * rp[..., None]) % p
         bad_val += int(np.sum((~any_nz) | np.any(prop != 0, axis=-1)))
     Cdual, dCdual = full._dual_frame_derivatives(p, A, B, P, r)
-    CD = np.array(Cdual, dtype=dtype) % p
-    dCD = np.array(dCdual, dtype=dtype) % p
-    MD = np.array([full._monoms2(x, p) for x in Cdual], dtype=dtype)
-    dMD = np.array([full._dmonoms2(Cdual[i], dCdual[i], p) for i in range(r)], dtype=dtype)
+    CD = np.array(Cdual, dtype=accum_dtype) % p; dCD = np.array(dCdual, dtype=accum_dtype) % p
+    MD = np.array([full._monoms2(x, p) for x in Cdual], dtype=accum_dtype)
+    dMD = np.array([full._dmonoms2(Cdual[i], dCdual[i], p) for i in range(r)], dtype=accum_dtype)
+    MDcalc = MD.astype(np.float64) if use_float else MD
+    dMDcalc = dMD.astype(np.float64) if use_float else dMD
+    MK2 = np.empty((9, r, 6), dtype=np.int64 if use_float else accum_dtype)
+    MK3 = np.empty((9, r, 6), dtype=np.int64 if use_float else accum_dtype)
+    for k in range(9):
+        if use_float:
+            MK2[k] = np.rint(MDcalc @ Kcalc[k]).astype(np.int64) % p
+            MK3[k] = np.rint(dMDcalc @ Kcalc[k]).astype(np.int64) % p
+        else:
+            MK2[k] = (MD @ Karr[k]) % p
+            MK3[k] = (dMD @ Karr[k]) % p
     bad_der = 0; der_pairs = 0
     for i0 in range(0, r, chunk):
-        i1 = min(r, i0 + chunk)
-        ii = np.arange(i0, i1, dtype=np.int64)[:, None]
-        jj = I[None, :]
-        Mdi = MD[i0:i1]; dMdi = dMD[i0:i1]
-        VD = np.einsum('ia,kab,jb->ijk', Mdi, Karr, MD, optimize=False) % p
-        dVD = (np.einsum('ia,kab,jb->ijk', dMdi, Karr, MD, optimize=False)
-               + np.einsum('ia,kab,jb->ijk', Mdi, Karr, dMD, optimize=False)) % p
+        i1 = min(r, i0 + chunk); L = i1 - i0
+        ii = np.arange(i0, i1, dtype=np.int64)[:, None]; jj = I[None, :]
         mask = (ii + jj < r) & (ii >= jj)
         si, sj = np.nonzero(mask)
-        # local row index is si, actual i = i0+si
-        ai = i0 + si
-        bj = sj
+        if not len(si): continue
+        ai = i0 + si; bj = sj
+        VD = np.empty((len(ai), 9), dtype=accum_dtype)
+        dVD = np.empty((len(ai), 9), dtype=accum_dtype)
+        # use float BLAS matmul for dot products only when safe
+        if use_float:
+            for k in range(9):
+                VD[:, k] = np.rint((MK2[k, ai].astype(np.float64) * MDcalc[bj]).sum(axis=1)).astype(np.int64) % p
+                dVD[:, k] = (np.rint((MK3[k, ai].astype(np.float64) * MDcalc[bj]).sum(axis=1)).astype(np.int64)
+                             + np.rint((MK2[k, ai].astype(np.float64) * dMDcalc[bj]).sum(axis=1)).astype(np.int64)) % p
+        else:
+            for k in range(9):
+                VD[:, k] = (MK2[k, ai] * MD[bj]).sum(axis=1) % p
+                dVD[:, k] = ((MK3[k, ai] * MD[bj]).sum(axis=1)
+                             + (MK2[k, ai] * dMD[bj]).sum(axis=1)) % p
         refp = (CD[ai + bj, :, None] * CD[ai - bj, None, :]).reshape(-1, 9) % p
         drefp = (dCD[ai + bj, :, None] * CD[ai - bj, None, :]
                  + CD[ai + bj, :, None] * dCD[ai - bj, None, :]).reshape(-1, 9) % p
-        vp = VD[si, bj]; dvp = dVD[si, bj]
+        nz = refp != 0; anynz = nz.any(axis=-1); piv = nz.argmax(axis=-1)
+        rp = np.take_along_axis(refp, piv[:, None], axis=-1)[:, 0]
+        vp = np.take_along_axis(VD, piv[:, None], axis=-1)[:, 0]
+        dvp = np.take_along_axis(dVD, piv[:, None], axis=-1)[:, 0]
+        drp = np.take_along_axis(drefp, piv[:, None], axis=-1)[:, 0]
+        invrp = np.array([pow(int(x), -1, p) for x in rp], dtype=accum_dtype)
+        sval = vp * invrp % p
+        ds = (dvp - sval * drp) % p * invrp % p
+        expr = (dVD - sval[:, None] * drefp - ds[:, None] * refp) % p
+        bad_der += int(np.sum((~anynz) | np.any(expr != 0, axis=1)))
         der_pairs += len(ai)
-        for z in range(len(ai)):
-            ref = refp[z]; v = vp[z]; dv = dvp[z]; dref = drefp[z]
-            piv = int(np.flatnonzero(ref)[0]) if np.any(ref) else None
-            if piv is None:
-                bad_der += 1; continue
-            sval = int(v[piv]) * pow(int(ref[piv]), -1, p) % p
-            ds = (int(dv[piv]) - sval * int(dref[piv])) * pow(int(ref[piv]), -1, p) % p
-            if np.any((dv - sval * dref - ds * ref) % p):
-                bad_der += 1
     return bad_val, bad_der, der_pairs, K
 
 
@@ -525,7 +596,7 @@ def _scalable_route(p, A, B, P, Q, r, *, negative_nonisotropic=False,
             "etale_geometric_points": etale_geometric_points,
             "etale_rational_points": etale_rational_points, "frame_y": y,
             "K_rank_flint": krank, "K_rows_built": krows,
-            "K_certificate": bool(k_certificate),
+            "K_certificate": bool(locals().get("k_certificate", False)),
             "K_times_seconds": ktimes,
             "point_table_ec_add_calls": ex["ec_adds"],
             "point_table_q_index": None,

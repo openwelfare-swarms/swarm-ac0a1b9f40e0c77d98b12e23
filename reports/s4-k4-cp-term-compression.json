@@ -1,0 +1,1609 @@
+{
+  "gate": "s4-k4-cp-term-compression",
+  "receipt_command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python scripts/s4_k4_cp_term_compression.py --candidate-root <bd9231a-archive> --out-json reports/s4-k4-cp-term-compression.json --out-md reports/s4-k4-cp-term-compression.md",
+  "seed": null,
+  "determinism": "no random sampling; fixed curve fixtures and integer enumeration",
+  "operation_model": "exact F_p arithmetic; first-order jet CP terms (value + four factor derivatives); selected sparse K_D pivot-row blocks; normalized value factors and pure-derivative fallback; all five channels preserved",
+  "candidate_commit": "bd9231a",
+  "candidate_replay_commit": "db07187",
+  "cutoff": 16,
+  "merge_self_check_p19": {
+    "merge_exact": true,
+    "merge_negative_detected": true,
+    "cancellation_pure_derivative_exact": true
+  },
+  "input_sha256": {
+    "scripts/s4_k4_cp_term_compression.py": "e53a0ee7e94242441609112eda36330051d7d9b472d11daa8c95afe8fc4ce0fb",
+    "artifacts/prime-field-formal-source/check_formal.py": "39043baa746db8a3e0921603735b1e6fe252eb78a9cf14ccff4b992d1ebf1cd7",
+    "prototypes/geom_e2e_full.py": "336442b2792b742294f675ed22774fcfb78672e1a84458e8c35a2d4d6e9b68ae",
+    "prototypes/geom_e2e_prototype.py": "5026e6d9ed29281c7f81b05f97ed2e907b2bdacd6f6593d5edd714e554566b0e"
+  },
+  "rows": [
+    {
+      "name": "canonical_p19_r13",
+      "p": 19,
+      "r": 13,
+      "t": 7,
+      "cutoff": 16,
+      "r2": 169,
+      "D1_square_jet_pairs_total": 521,
+      "D1_square_jet_pairs_vs_r2": 3.0828402366863905,
+      "D1_square_jet_pairs_below_r2": false,
+      "D1_square_channel_equiv_before_norm_total": 2431,
+      "D1_square_channel_equiv_after_norm_total": 1992,
+      "D1_square_channel_equiv_after_norm_by_channel": [
+        424,
+        381,
+        381,
+        402,
+        404
+      ],
+      "D1_square_channel_equiv_after_norm_below_r2": false,
+      "D1_final_table_jets_total": 61,
+      "D1_final_table_jets_below_r2": true,
+      "D1_final_table_channel_equiv_total": 277,
+      "D1_final_table_channel_equiv_below_r2": false,
+      "D1_mask00_final_jets": 13,
+      "D1_mask00_final_channel_equiv": [
+        13,
+        8,
+        8,
+        10,
+        12
+      ],
+      "U10_mask0_keys": 8,
+      "levels": {
+        "4": {
+          "limit": 4,
+          "square_jet_pairs_total": 65,
+          "square_channel_equiv_before_norm_by_channel": [
+            65,
+            50,
+            50,
+            58,
+            58
+          ],
+          "square_channel_equiv_before_norm_total": 281,
+          "square_jets_before_norm_by_mask": {
+            "(0, 0)": 9,
+            "(0, 1)": 20,
+            "(1, 0)": 20,
+            "(1, 1)": 16
+          },
+          "square_jets_after_norm_by_mask": {
+            "(0, 0)": 7,
+            "(0, 1)": 20,
+            "(1, 0)": 20,
+            "(1, 1)": 12
+          },
+          "square_jets_after_norm_total": 59,
+          "square_channel_equiv_after_norm_by_channel": [
+            59,
+            46,
+            46,
+            56,
+            54
+          ],
+          "square_channel_equiv_after_norm_total": 261,
+          "sparse_krow_multiplies": 1425840,
+          "selected_block_dense_multiplies": 23692500,
+          "selected_krow_sparse_nnz_by_mask": {
+            "(0, 0)": 7312,
+            "(0, 1)": 7312,
+            "(1, 0)": 7312,
+            "(1, 1)": 7312
+          },
+          "selected_krow_dense_entries_by_mask": {
+            "(0, 0)": 121500,
+            "(0, 1)": 121500,
+            "(1, 0)": 121500,
+            "(1, 1)": 121500
+          },
+          "masks": {
+            "(0, 0)": {
+              "keys": 3,
+              "final_jet_terms": 5,
+              "final_channel_equiv_by_channel": [
+                5,
+                2,
+                2,
+                4,
+                4
+              ],
+              "exact_all_5_channels": true
+            },
+            "(0, 1)": {
+              "keys": 6,
+              "final_jet_terms": 6,
+              "final_channel_equiv_by_channel": [
+                6,
+                4,
+                6,
+                6,
+                4
+              ],
+              "exact_all_5_channels": true
+            },
+            "(1, 0)": {
+              "keys": 6,
+              "final_jet_terms": 6,
+              "final_channel_equiv_by_channel": [
+                6,
+                6,
+                4,
+                6,
+                6
+              ],
+              "exact_all_5_channels": true
+            },
+            "(1, 1)": {
+              "keys": 3,
+              "final_jet_terms": 4,
+              "final_channel_equiv_by_channel": [
+                4,
+                4,
+                4,
+                2,
+                4
+              ],
+              "exact_all_5_channels": true
+            }
+          },
+          "dense_pivot_checks": 10,
+          "final_table_jets_total": 21,
+          "final_table_channel_equiv_by_channel": [
+            21,
+            16,
+            16,
+            18,
+            18
+          ],
+          "final_table_channel_equiv_total": 89
+        },
+        "2": {
+          "limit": 8,
+          "square_jet_pairs_total": 201,
+          "square_channel_equiv_before_norm_by_channel": [
+            201,
+            170,
+            170,
+            176,
+            186
+          ],
+          "square_channel_equiv_before_norm_total": 903,
+          "square_jets_before_norm_by_mask": {
+            "(0, 0)": 33,
+            "(0, 1)": 44,
+            "(1, 0)": 44,
+            "(1, 1)": 80
+          },
+          "square_jets_after_norm_by_mask": {
+            "(0, 0)": 22,
+            "(0, 1)": 44,
+            "(1, 0)": 44,
+            "(1, 1)": 52
+          },
+          "square_jets_after_norm_total": 162,
+          "square_channel_equiv_after_norm_by_channel": [
+            162,
+            137,
+            137,
+            150,
+            150
+          ],
+          "square_channel_equiv_after_norm_total": 736,
+          "sparse_krow_multiplies": 282204,
+          "selected_block_dense_multiplies": 3256200,
+          "selected_krow_sparse_nnz_by_mask": {
+            "(0, 0)": 468,
+            "(0, 1)": 468,
+            "(1, 0)": 468,
+            "(1, 1)": 468
+          },
+          "selected_krow_dense_entries_by_mask": {
+            "(0, 0)": 5400,
+            "(0, 1)": 5400,
+            "(1, 0)": 5400,
+            "(1, 1)": 5400
+          },
+          "masks": {
+            "(0, 0)": {
+              "keys": 6,
+              "final_jet_terms": 9,
+              "final_channel_equiv_by_channel": [
+                9,
+                6,
+                6,
+                6,
+                8
+              ],
+              "exact_all_5_channels": true
+            },
+            "(0, 1)": {
+              "keys": 8,
+              "final_jet_terms": 8,
+              "final_channel_equiv_by_channel": [
+                8,
+                4,
+                8,
+                8,
+                6
+              ],
+              "exact_all_5_channels": true
+            },
+            "(1, 0)": {
+              "keys": 8,
+              "final_jet_terms": 8,
+              "final_channel_equiv_by_channel": [
+                8,
+                8,
+                4,
+                8,
+                8
+              ],
+              "exact_all_5_channels": true
+            },
+            "(1, 1)": {
+              "keys": 7,
+              "final_jet_terms": 12,
+              "final_channel_equiv_by_channel": [
+                12,
+                12,
+                12,
+                10,
+                12
+              ],
+              "exact_all_5_channels": true
+            }
+          },
+          "dense_pivot_checks": 21,
+          "final_table_jets_total": 37,
+          "final_table_channel_equiv_by_channel": [
+            37,
+            30,
+            30,
+            32,
+            34
+          ],
+          "final_table_channel_equiv_total": 163
+        },
+        "1": {
+          "limit": 16,
+          "square_jet_pairs_total": 521,
+          "square_channel_equiv_before_norm_by_channel": [
+            521,
+            470,
+            470,
+            474,
+            496
+          ],
+          "square_channel_equiv_before_norm_total": 2431,
+          "square_jets_before_norm_by_mask": {
+            "(0, 0)": 89,
+            "(0, 1)": 128,
+            "(1, 0)": 128,
+            "(1, 1)": 176
+          },
+          "square_jets_after_norm_by_mask": {
+            "(0, 0)": 60,
+            "(0, 1)": 128,
+            "(1, 0)": 128,
+            "(1, 1)": 108
+          },
+          "square_jets_after_norm_total": 424,
+          "square_channel_equiv_after_norm_by_channel": [
+            424,
+            381,
+            381,
+            402,
+            404
+          ],
+          "square_channel_equiv_after_norm_total": 1992,
+          "sparse_krow_multiplies": 100032,
+          "selected_block_dense_multiplies": 675216,
+          "selected_krow_sparse_nnz_by_mask": {
+            "(0, 0)": 64,
+            "(0, 1)": 64,
+            "(1, 0)": 64,
+            "(1, 1)": 64
+          },
+          "selected_krow_dense_entries_by_mask": {
+            "(0, 0)": 432,
+            "(0, 1)": 432,
+            "(1, 0)": 432,
+            "(1, 1)": 432
+          },
+          "masks": {
+            "(0, 0)": {
+              "keys": 8,
+              "final_jet_terms": 13,
+              "final_channel_equiv_by_channel": [
+                13,
+                8,
+                8,
+                10,
+                12
+              ],
+              "exact_all_5_channels": true
+            },
+            "(0, 1)": {
+              "keys": 16,
+              "final_jet_terms": 16,
+              "final_channel_equiv_by_channel": [
+                16,
+                12,
+                16,
+                16,
+                14
+              ],
+              "exact_all_5_channels": true
+            },
+            "(1, 0)": {
+              "keys": 16,
+              "final_jet_terms": 16,
+              "final_channel_equiv_by_channel": [
+                16,
+                16,
+                12,
+                16,
+                16
+              ],
+              "exact_all_5_channels": true
+            },
+            "(1, 1)": {
+              "keys": 10,
+              "final_jet_terms": 16,
+              "final_channel_equiv_by_channel": [
+                16,
+                16,
+                16,
+                12,
+                16
+              ],
+              "exact_all_5_channels": true
+            }
+          },
+          "dense_pivot_checks": 42,
+          "final_table_jets_total": 61,
+          "final_table_channel_equiv_by_channel": [
+            61,
+            52,
+            52,
+            54,
+            58
+          ],
+          "final_table_channel_equiv_total": 277
+        }
+      },
+      "terminal_D8_terms": 8,
+      "negative_controls": {
+        "corrupt_direct_value_detected": true,
+        "drop_direct_derivative_component_detected": true,
+        "K4_frame_exact": true,
+        "K4_frame_negative_shift_detected": true,
+        "factorized_dense_row_check": {
+          "dense_81_rows_checked": 6,
+          "dense_81_row_length": 50625,
+          "old_dense_entries_checked": 303750,
+          "factor_entries_checked": 360,
+          "dense_81_rows_exact": true,
+          "dense_81_row_negative_shift_detected": true
+        }
+      },
+      "wall_seconds": 0.4723832000163384,
+      "candidate_baseline": {
+        "candidate_commit": "bd9231a",
+        "candidate_prototype_sha256": "9ac836ba646324a641b19929bb0d6a02eea9058323805e432b8842cf1790db93",
+        "D1_square_terms_total": 170537,
+        "D1_final_cp_terms_total": 43967,
+        "D1_square_terms_vs_r2": 1009.094674556213,
+        "candidate_wall_seconds": 6.719250900030602,
+        "parity_all_5_channels": {
+          "mask_keys_match": true,
+          "keys_compared": 50,
+          "arrays_compared": 250,
+          "mismatches": []
+        }
+      },
+      "ratios": {
+        "baseline_square_terms_over_jet_pairs": 327.32629558541265,
+        "baseline_square_terms_over_channel_equiv_after_norm": 85.6109437751004,
+        "baseline_final_cp_terms_over_final_jets": 720.7704918032787,
+        "baseline_final_cp_terms_over_final_channel_equiv": 158.72563176895306
+      }
+    },
+    {
+      "name": "larger_p37_r31",
+      "p": 37,
+      "r": 31,
+      "t": 12,
+      "cutoff": 16,
+      "r2": 961,
+      "D1_square_jet_pairs_total": 521,
+      "D1_square_jet_pairs_vs_r2": 0.5421436004162331,
+      "D1_square_jet_pairs_below_r2": true,
+      "D1_square_channel_equiv_before_norm_total": 2521,
+      "D1_square_channel_equiv_after_norm_total": 2061,
+      "D1_square_channel_equiv_after_norm_by_channel": [
+        424,
+        403,
+        403,
+        412,
+        419
+      ],
+      "D1_square_channel_equiv_after_norm_below_r2": false,
+      "D1_final_table_jets_total": 61,
+      "D1_final_table_jets_below_r2": true,
+      "D1_final_table_channel_equiv_total": 277,
+      "D1_final_table_channel_equiv_below_r2": true,
+      "D1_mask00_final_jets": 13,
+      "D1_mask00_final_channel_equiv": [
+        13,
+        8,
+        8,
+        10,
+        12
+      ],
+      "U10_mask0_keys": 8,
+      "levels": {
+        "4": {
+          "limit": 4,
+          "square_jet_pairs_total": 65,
+          "square_channel_equiv_before_norm_by_channel": [
+            65,
+            56,
+            56,
+            60,
+            64
+          ],
+          "square_channel_equiv_before_norm_total": 301,
+          "square_jets_before_norm_by_mask": {
+            "(0, 0)": 9,
+            "(0, 1)": 20,
+            "(1, 0)": 20,
+            "(1, 1)": 16
+          },
+          "square_jets_after_norm_by_mask": {
+            "(0, 0)": 7,
+            "(0, 1)": 20,
+            "(1, 0)": 20,
+            "(1, 1)": 12
+          },
+          "square_jets_after_norm_total": 59,
+          "square_channel_equiv_after_norm_by_channel": [
+            59,
+            52,
+            52,
+            56,
+            58
+          ],
+          "square_channel_equiv_after_norm_total": 277,
+          "sparse_krow_multiplies": 5413200,
+          "selected_block_dense_multiplies": 23692500,
+          "selected_krow_sparse_nnz_by_mask": {
+            "(0, 0)": 27760,
+            "(0, 1)": 27760,
+            "(1, 0)": 27760,
+            "(1, 1)": 27760
+          },
+          "selected_krow_dense_entries_by_mask": {
+            "(0, 0)": 121500,
+            "(0, 1)": 121500,
+            "(1, 0)": 121500,
+            "(1, 1)": 121500
+          },
+          "masks": {
+            "(0, 0)": {
+              "keys": 3,
+              "final_jet_terms": 5,
+              "final_channel_equiv_by_channel": [
+                5,
+                2,
+                2,
+                4,
+                4
+              ],
+              "exact_all_5_channels": true
+            },
+            "(0, 1)": {
+              "keys": 6,
+              "final_jet_terms": 6,
+              "final_channel_equiv_by_channel": [
+                6,
+                4,
+                6,
+                6,
+                4
+              ],
+              "exact_all_5_channels": true
+            },
+            "(1, 0)": {
+              "keys": 6,
+              "final_jet_terms": 6,
+              "final_channel_equiv_by_channel": [
+                6,
+                6,
+                4,
+                6,
+                6
+              ],
+              "exact_all_5_channels": true
+            },
+            "(1, 1)": {
+              "keys": 3,
+              "final_jet_terms": 4,
+              "final_channel_equiv_by_channel": [
+                4,
+                4,
+                4,
+                2,
+                4
+              ],
+              "exact_all_5_channels": true
+            }
+          },
+          "dense_pivot_checks": 10,
+          "final_table_jets_total": 21,
+          "final_table_channel_equiv_by_channel": [
+            21,
+            16,
+            16,
+            18,
+            18
+          ],
+          "final_table_channel_equiv_total": 89
+        },
+        "2": {
+          "limit": 8,
+          "square_jet_pairs_total": 201,
+          "square_channel_equiv_before_norm_by_channel": [
+            201,
+            180,
+            180,
+            192,
+            196
+          ],
+          "square_channel_equiv_before_norm_total": 949,
+          "square_jets_before_norm_by_mask": {
+            "(0, 0)": 33,
+            "(0, 1)": 44,
+            "(1, 0)": 44,
+            "(1, 1)": 80
+          },
+          "square_jets_after_norm_by_mask": {
+            "(0, 0)": 22,
+            "(0, 1)": 44,
+            "(1, 0)": 44,
+            "(1, 1)": 52
+          },
+          "square_jets_after_norm_total": 162,
+          "square_channel_equiv_after_norm_by_channel": [
+            162,
+            147,
+            147,
+            156,
+            157
+          ],
+          "square_channel_equiv_after_norm_total": 769,
+          "sparse_krow_multiplies": 803196,
+          "selected_block_dense_multiplies": 3256200,
+          "selected_krow_sparse_nnz_by_mask": {
+            "(0, 0)": 1332,
+            "(0, 1)": 1332,
+            "(1, 0)": 1332,
+            "(1, 1)": 1332
+          },
+          "selected_krow_dense_entries_by_mask": {
+            "(0, 0)": 5400,
+            "(0, 1)": 5400,
+            "(1, 0)": 5400,
+            "(1, 1)": 5400
+          },
+          "masks": {
+            "(0, 0)": {
+              "keys": 6,
+              "final_jet_terms": 9,
+              "final_channel_equiv_by_channel": [
+                9,
+                6,
+                6,
+                6,
+                8
+              ],
+              "exact_all_5_channels": true
+            },
+            "(0, 1)": {
+              "keys": 8,
+              "final_jet_terms": 8,
+              "final_channel_equiv_by_channel": [
+                8,
+                4,
+                8,
+                8,
+                6
+              ],
+              "exact_all_5_channels": true
+            },
+            "(1, 0)": {
+              "keys": 8,
+              "final_jet_terms": 8,
+              "final_channel_equiv_by_channel": [
+                8,
+                8,
+                4,
+                8,
+                8
+              ],
+              "exact_all_5_channels": true
+            },
+            "(1, 1)": {
+              "keys": 7,
+              "final_jet_terms": 12,
+              "final_channel_equiv_by_channel": [
+                12,
+                12,
+                12,
+                10,
+                12
+              ],
+              "exact_all_5_channels": true
+            }
+          },
+          "dense_pivot_checks": 21,
+          "final_table_jets_total": 37,
+          "final_table_channel_equiv_by_channel": [
+            37,
+            30,
+            30,
+            32,
+            34
+          ],
+          "final_table_channel_equiv_total": 163
+        },
+        "1": {
+          "limit": 16,
+          "square_jet_pairs_total": 521,
+          "square_channel_equiv_before_norm_by_channel": [
+            521,
+            492,
+            492,
+            500,
+            516
+          ],
+          "square_channel_equiv_before_norm_total": 2521,
+          "square_jets_before_norm_by_mask": {
+            "(0, 0)": 89,
+            "(0, 1)": 128,
+            "(1, 0)": 128,
+            "(1, 1)": 176
+          },
+          "square_jets_after_norm_by_mask": {
+            "(0, 0)": 60,
+            "(0, 1)": 128,
+            "(1, 0)": 128,
+            "(1, 1)": 108
+          },
+          "square_jets_after_norm_total": 424,
+          "square_channel_equiv_after_norm_by_channel": [
+            424,
+            403,
+            403,
+            412,
+            419
+          ],
+          "square_channel_equiv_after_norm_total": 2061,
+          "sparse_krow_multiplies": 200064,
+          "selected_block_dense_multiplies": 675216,
+          "selected_krow_sparse_nnz_by_mask": {
+            "(0, 0)": 128,
+            "(0, 1)": 128,
+            "(1, 0)": 128,
+            "(1, 1)": 128
+          },
+          "selected_krow_dense_entries_by_mask": {
+            "(0, 0)": 432,
+            "(0, 1)": 432,
+            "(1, 0)": 432,
+            "(1, 1)": 432
+          },
+          "masks": {
+            "(0, 0)": {
+              "keys": 8,
+              "final_jet_terms": 13,
+              "final_channel_equiv_by_channel": [
+                13,
+                8,
+                8,
+                10,
+                12
+              ],
+              "exact_all_5_channels": true
+            },
+            "(0, 1)": {
+              "keys": 16,
+              "final_jet_terms": 16,
+              "final_channel_equiv_by_channel": [
+                16,
+                12,
+                16,
+                16,
+                14
+              ],
+              "exact_all_5_channels": true
+            },
+            "(1, 0)": {
+              "keys": 16,
+              "final_jet_terms": 16,
+              "final_channel_equiv_by_channel": [
+                16,
+                16,
+                12,
+                16,
+                16
+              ],
+              "exact_all_5_channels": true
+            },
+            "(1, 1)": {
+              "keys": 10,
+              "final_jet_terms": 16,
+              "final_channel_equiv_by_channel": [
+                16,
+                16,
+                16,
+                12,
+                16
+              ],
+              "exact_all_5_channels": true
+            }
+          },
+          "dense_pivot_checks": 42,
+          "final_table_jets_total": 61,
+          "final_table_channel_equiv_by_channel": [
+            61,
+            52,
+            52,
+            54,
+            58
+          ],
+          "final_table_channel_equiv_total": 277
+        }
+      },
+      "terminal_D8_terms": 8,
+      "negative_controls": {
+        "corrupt_direct_value_detected": true,
+        "drop_direct_derivative_component_detected": true,
+        "K4_frame_exact": true,
+        "K4_frame_negative_shift_detected": true,
+        "factorized_dense_row_check": {
+          "dense_81_rows_checked": 6,
+          "dense_81_row_length": 50625,
+          "old_dense_entries_checked": 303750,
+          "factor_entries_checked": 360,
+          "dense_81_rows_exact": true,
+          "dense_81_row_negative_shift_detected": true
+        }
+      },
+      "wall_seconds": 0.5348020000383258,
+      "candidate_baseline": {
+        "candidate_commit": "bd9231a",
+        "candidate_prototype_sha256": "9ac836ba646324a641b19929bb0d6a02eea9058323805e432b8842cf1790db93",
+        "D1_square_terms_total": 205251,
+        "D1_final_cp_terms_total": 58686,
+        "D1_square_terms_vs_r2": 213.58064516129033,
+        "candidate_wall_seconds": 8.389076100022066,
+        "parity_all_5_channels": {
+          "mask_keys_match": true,
+          "keys_compared": 50,
+          "arrays_compared": 250,
+          "mismatches": []
+        }
+      },
+      "ratios": {
+        "baseline_square_terms_over_jet_pairs": 393.95585412667947,
+        "baseline_square_terms_over_channel_equiv_after_norm": 99.58806404657933,
+        "baseline_final_cp_terms_over_final_jets": 962.0655737704918,
+        "baseline_final_cp_terms_over_final_channel_equiv": 211.86281588447653
+      }
+    },
+    {
+      "name": "larger_p67_r73",
+      "p": 67,
+      "r": 73,
+      "t": 3,
+      "cutoff": 16,
+      "r2": 5329,
+      "D1_square_jet_pairs_total": 521,
+      "D1_square_jet_pairs_vs_r2": 0.0977669356352036,
+      "D1_square_jet_pairs_below_r2": true,
+      "D1_square_channel_equiv_before_norm_total": 2517,
+      "D1_square_channel_equiv_after_norm_total": 2061,
+      "D1_square_channel_equiv_after_norm_by_channel": [
+        424,
+        403,
+        403,
+        412,
+        419
+      ],
+      "D1_square_channel_equiv_after_norm_below_r2": true,
+      "D1_final_table_jets_total": 61,
+      "D1_final_table_jets_below_r2": true,
+      "D1_final_table_channel_equiv_total": 277,
+      "D1_final_table_channel_equiv_below_r2": true,
+      "D1_mask00_final_jets": 13,
+      "D1_mask00_final_channel_equiv": [
+        13,
+        8,
+        8,
+        10,
+        12
+      ],
+      "U10_mask0_keys": 8,
+      "levels": {
+        "4": {
+          "limit": 4,
+          "square_jet_pairs_total": 65,
+          "square_channel_equiv_before_norm_by_channel": [
+            65,
+            56,
+            56,
+            60,
+            64
+          ],
+          "square_channel_equiv_before_norm_total": 301,
+          "square_jets_before_norm_by_mask": {
+            "(0, 0)": 9,
+            "(0, 1)": 20,
+            "(1, 0)": 20,
+            "(1, 1)": 16
+          },
+          "square_jets_after_norm_by_mask": {
+            "(0, 0)": 7,
+            "(0, 1)": 20,
+            "(1, 0)": 20,
+            "(1, 1)": 12
+          },
+          "square_jets_after_norm_total": 59,
+          "square_channel_equiv_after_norm_by_channel": [
+            59,
+            52,
+            52,
+            56,
+            58
+          ],
+          "square_channel_equiv_after_norm_total": 277,
+          "sparse_krow_multiplies": 1425840,
+          "selected_block_dense_multiplies": 23692500,
+          "selected_krow_sparse_nnz_by_mask": {
+            "(0, 0)": 7312,
+            "(0, 1)": 7312,
+            "(1, 0)": 7312,
+            "(1, 1)": 7312
+          },
+          "selected_krow_dense_entries_by_mask": {
+            "(0, 0)": 121500,
+            "(0, 1)": 121500,
+            "(1, 0)": 121500,
+            "(1, 1)": 121500
+          },
+          "masks": {
+            "(0, 0)": {
+              "keys": 3,
+              "final_jet_terms": 5,
+              "final_channel_equiv_by_channel": [
+                5,
+                2,
+                2,
+                4,
+                4
+              ],
+              "exact_all_5_channels": true
+            },
+            "(0, 1)": {
+              "keys": 6,
+              "final_jet_terms": 6,
+              "final_channel_equiv_by_channel": [
+                6,
+                4,
+                6,
+                6,
+                4
+              ],
+              "exact_all_5_channels": true
+            },
+            "(1, 0)": {
+              "keys": 6,
+              "final_jet_terms": 6,
+              "final_channel_equiv_by_channel": [
+                6,
+                6,
+                4,
+                6,
+                6
+              ],
+              "exact_all_5_channels": true
+            },
+            "(1, 1)": {
+              "keys": 3,
+              "final_jet_terms": 4,
+              "final_channel_equiv_by_channel": [
+                4,
+                4,
+                4,
+                2,
+                4
+              ],
+              "exact_all_5_channels": true
+            }
+          },
+          "dense_pivot_checks": 10,
+          "final_table_jets_total": 21,
+          "final_table_channel_equiv_by_channel": [
+            21,
+            16,
+            16,
+            18,
+            18
+          ],
+          "final_table_channel_equiv_total": 89
+        },
+        "2": {
+          "limit": 8,
+          "square_jet_pairs_total": 201,
+          "square_channel_equiv_before_norm_by_channel": [
+            201,
+            180,
+            180,
+            188,
+            196
+          ],
+          "square_channel_equiv_before_norm_total": 945,
+          "square_jets_before_norm_by_mask": {
+            "(0, 0)": 33,
+            "(0, 1)": 44,
+            "(1, 0)": 44,
+            "(1, 1)": 80
+          },
+          "square_jets_after_norm_by_mask": {
+            "(0, 0)": 22,
+            "(0, 1)": 44,
+            "(1, 0)": 44,
+            "(1, 1)": 52
+          },
+          "square_jets_after_norm_total": 162,
+          "square_channel_equiv_after_norm_by_channel": [
+            162,
+            147,
+            147,
+            156,
+            157
+          ],
+          "square_channel_equiv_after_norm_total": 769,
+          "sparse_krow_multiplies": 282204,
+          "selected_block_dense_multiplies": 3256200,
+          "selected_krow_sparse_nnz_by_mask": {
+            "(0, 0)": 468,
+            "(0, 1)": 468,
+            "(1, 0)": 468,
+            "(1, 1)": 468
+          },
+          "selected_krow_dense_entries_by_mask": {
+            "(0, 0)": 5400,
+            "(0, 1)": 5400,
+            "(1, 0)": 5400,
+            "(1, 1)": 5400
+          },
+          "masks": {
+            "(0, 0)": {
+              "keys": 6,
+              "final_jet_terms": 9,
+              "final_channel_equiv_by_channel": [
+                9,
+                6,
+                6,
+                6,
+                8
+              ],
+              "exact_all_5_channels": true
+            },
+            "(0, 1)": {
+              "keys": 8,
+              "final_jet_terms": 8,
+              "final_channel_equiv_by_channel": [
+                8,
+                4,
+                8,
+                8,
+                6
+              ],
+              "exact_all_5_channels": true
+            },
+            "(1, 0)": {
+              "keys": 8,
+              "final_jet_terms": 8,
+              "final_channel_equiv_by_channel": [
+                8,
+                8,
+                4,
+                8,
+                8
+              ],
+              "exact_all_5_channels": true
+            },
+            "(1, 1)": {
+              "keys": 7,
+              "final_jet_terms": 12,
+              "final_channel_equiv_by_channel": [
+                12,
+                12,
+                12,
+                10,
+                12
+              ],
+              "exact_all_5_channels": true
+            }
+          },
+          "dense_pivot_checks": 21,
+          "final_table_jets_total": 37,
+          "final_table_channel_equiv_by_channel": [
+            37,
+            30,
+            30,
+            32,
+            34
+          ],
+          "final_table_channel_equiv_total": 163
+        },
+        "1": {
+          "limit": 16,
+          "square_jet_pairs_total": 521,
+          "square_channel_equiv_before_norm_by_channel": [
+            521,
+            492,
+            492,
+            496,
+            516
+          ],
+          "square_channel_equiv_before_norm_total": 2517,
+          "square_jets_before_norm_by_mask": {
+            "(0, 0)": 89,
+            "(0, 1)": 128,
+            "(1, 0)": 128,
+            "(1, 1)": 176
+          },
+          "square_jets_after_norm_by_mask": {
+            "(0, 0)": 60,
+            "(0, 1)": 128,
+            "(1, 0)": 128,
+            "(1, 1)": 108
+          },
+          "square_jets_after_norm_total": 424,
+          "square_channel_equiv_after_norm_by_channel": [
+            424,
+            403,
+            403,
+            412,
+            419
+          ],
+          "square_channel_equiv_after_norm_total": 2061,
+          "sparse_krow_multiplies": 100032,
+          "selected_block_dense_multiplies": 675216,
+          "selected_krow_sparse_nnz_by_mask": {
+            "(0, 0)": 64,
+            "(0, 1)": 64,
+            "(1, 0)": 64,
+            "(1, 1)": 64
+          },
+          "selected_krow_dense_entries_by_mask": {
+            "(0, 0)": 432,
+            "(0, 1)": 432,
+            "(1, 0)": 432,
+            "(1, 1)": 432
+          },
+          "masks": {
+            "(0, 0)": {
+              "keys": 8,
+              "final_jet_terms": 13,
+              "final_channel_equiv_by_channel": [
+                13,
+                8,
+                8,
+                10,
+                12
+              ],
+              "exact_all_5_channels": true
+            },
+            "(0, 1)": {
+              "keys": 16,
+              "final_jet_terms": 16,
+              "final_channel_equiv_by_channel": [
+                16,
+                12,
+                16,
+                16,
+                14
+              ],
+              "exact_all_5_channels": true
+            },
+            "(1, 0)": {
+              "keys": 16,
+              "final_jet_terms": 16,
+              "final_channel_equiv_by_channel": [
+                16,
+                16,
+                12,
+                16,
+                16
+              ],
+              "exact_all_5_channels": true
+            },
+            "(1, 1)": {
+              "keys": 10,
+              "final_jet_terms": 16,
+              "final_channel_equiv_by_channel": [
+                16,
+                16,
+                16,
+                12,
+                16
+              ],
+              "exact_all_5_channels": true
+            }
+          },
+          "dense_pivot_checks": 42,
+          "final_table_jets_total": 61,
+          "final_table_channel_equiv_by_channel": [
+            61,
+            52,
+            52,
+            54,
+            58
+          ],
+          "final_table_channel_equiv_total": 277
+        }
+      },
+      "terminal_D8_terms": 8,
+      "negative_controls": {
+        "corrupt_direct_value_detected": true,
+        "drop_direct_derivative_component_detected": true,
+        "K4_frame_exact": true,
+        "K4_frame_negative_shift_detected": true,
+        "factorized_dense_row_check": {
+          "dense_81_rows_checked": 6,
+          "dense_81_row_length": 50625,
+          "old_dense_entries_checked": 303750,
+          "factor_entries_checked": 360,
+          "dense_81_rows_exact": true,
+          "dense_81_row_negative_shift_detected": true
+        }
+      },
+      "wall_seconds": 0.5265212999656796,
+      "candidate_baseline": {
+        "candidate_commit": "bd9231a",
+        "candidate_prototype_sha256": "9ac836ba646324a641b19929bb0d6a02eea9058323805e432b8842cf1790db93",
+        "D1_square_terms_total": 208181,
+        "D1_final_cp_terms_total": 63797,
+        "D1_square_terms_vs_r2": 39.06567836367048,
+        "candidate_wall_seconds": 8.46184489998268,
+        "parity_all_5_channels": {
+          "mask_keys_match": true,
+          "keys_compared": 50,
+          "arrays_compared": 250,
+          "mismatches": []
+        }
+      },
+      "ratios": {
+        "baseline_square_terms_over_jet_pairs": 399.5796545105566,
+        "baseline_square_terms_over_channel_equiv_after_norm": 101.00970402717128,
+        "baseline_final_cp_terms_over_final_jets": 1045.8524590163934,
+        "baseline_final_cp_terms_over_final_channel_equiv": 230.31407942238266
+      }
+    },
+    {
+      "name": "larger_p313_r349",
+      "p": 313,
+      "r": 349,
+      "t": 17,
+      "cutoff": 16,
+      "r2": 121801,
+      "D1_square_jet_pairs_total": 521,
+      "D1_square_jet_pairs_vs_r2": 0.004277468986297321,
+      "D1_square_jet_pairs_below_r2": true,
+      "D1_square_channel_equiv_before_norm_total": 2521,
+      "D1_square_channel_equiv_after_norm_total": 2061,
+      "D1_square_channel_equiv_after_norm_by_channel": [
+        424,
+        403,
+        403,
+        412,
+        419
+      ],
+      "D1_square_channel_equiv_after_norm_below_r2": true,
+      "D1_final_table_jets_total": 61,
+      "D1_final_table_jets_below_r2": true,
+      "D1_final_table_channel_equiv_total": 277,
+      "D1_final_table_channel_equiv_below_r2": true,
+      "D1_mask00_final_jets": 13,
+      "D1_mask00_final_channel_equiv": [
+        13,
+        8,
+        8,
+        10,
+        12
+      ],
+      "U10_mask0_keys": 8,
+      "levels": {
+        "4": {
+          "limit": 4,
+          "square_jet_pairs_total": 65,
+          "square_channel_equiv_before_norm_by_channel": [
+            65,
+            56,
+            56,
+            60,
+            64
+          ],
+          "square_channel_equiv_before_norm_total": 301,
+          "square_jets_before_norm_by_mask": {
+            "(0, 0)": 9,
+            "(0, 1)": 20,
+            "(1, 0)": 20,
+            "(1, 1)": 16
+          },
+          "square_jets_after_norm_by_mask": {
+            "(0, 0)": 7,
+            "(0, 1)": 20,
+            "(1, 0)": 20,
+            "(1, 1)": 12
+          },
+          "square_jets_after_norm_total": 59,
+          "square_channel_equiv_after_norm_by_channel": [
+            59,
+            52,
+            52,
+            56,
+            58
+          ],
+          "square_channel_equiv_after_norm_total": 277,
+          "sparse_krow_multiplies": 1425840,
+          "selected_block_dense_multiplies": 23692500,
+          "selected_krow_sparse_nnz_by_mask": {
+            "(0, 0)": 7312,
+            "(0, 1)": 7312,
+            "(1, 0)": 7312,
+            "(1, 1)": 7312
+          },
+          "selected_krow_dense_entries_by_mask": {
+            "(0, 0)": 121500,
+            "(0, 1)": 121500,
+            "(1, 0)": 121500,
+            "(1, 1)": 121500
+          },
+          "masks": {
+            "(0, 0)": {
+              "keys": 3,
+              "final_jet_terms": 5,
+              "final_channel_equiv_by_channel": [
+                5,
+                2,
+                2,
+                4,
+                4
+              ],
+              "exact_all_5_channels": true
+            },
+            "(0, 1)": {
+              "keys": 6,
+              "final_jet_terms": 6,
+              "final_channel_equiv_by_channel": [
+                6,
+                4,
+                6,
+                6,
+                4
+              ],
+              "exact_all_5_channels": true
+            },
+            "(1, 0)": {
+              "keys": 6,
+              "final_jet_terms": 6,
+              "final_channel_equiv_by_channel": [
+                6,
+                6,
+                4,
+                6,
+                6
+              ],
+              "exact_all_5_channels": true
+            },
+            "(1, 1)": {
+              "keys": 3,
+              "final_jet_terms": 4,
+              "final_channel_equiv_by_channel": [
+                4,
+                4,
+                4,
+                2,
+                4
+              ],
+              "exact_all_5_channels": true
+            }
+          },
+          "dense_pivot_checks": 10,
+          "final_table_jets_total": 21,
+          "final_table_channel_equiv_by_channel": [
+            21,
+            16,
+            16,
+            18,
+            18
+          ],
+          "final_table_channel_equiv_total": 89
+        },
+        "2": {
+          "limit": 8,
+          "square_jet_pairs_total": 201,
+          "square_channel_equiv_before_norm_by_channel": [
+            201,
+            180,
+            180,
+            192,
+            196
+          ],
+          "square_channel_equiv_before_norm_total": 949,
+          "square_jets_before_norm_by_mask": {
+            "(0, 0)": 33,
+            "(0, 1)": 44,
+            "(1, 0)": 44,
+            "(1, 1)": 80
+          },
+          "square_jets_after_norm_by_mask": {
+            "(0, 0)": 22,
+            "(0, 1)": 44,
+            "(1, 0)": 44,
+            "(1, 1)": 52
+          },
+          "square_jets_after_norm_total": 162,
+          "square_channel_equiv_after_norm_by_channel": [
+            162,
+            147,
+            147,
+            156,
+            157
+          ],
+          "square_channel_equiv_after_norm_total": 769,
+          "sparse_krow_multiplies": 282204,
+          "selected_block_dense_multiplies": 3256200,
+          "selected_krow_sparse_nnz_by_mask": {
+            "(0, 0)": 468,
+            "(0, 1)": 468,
+            "(1, 0)": 468,
+            "(1, 1)": 468
+          },
+          "selected_krow_dense_entries_by_mask": {
+            "(0, 0)": 5400,
+            "(0, 1)": 5400,
+            "(1, 0)": 5400,
+            "(1, 1)": 5400
+          },
+          "masks": {
+            "(0, 0)": {
+              "keys": 6,
+              "final_jet_terms": 9,
+              "final_channel_equiv_by_channel": [
+                9,
+                6,
+                6,
+                6,
+                8
+              ],
+              "exact_all_5_channels": true
+            },
+            "(0, 1)": {
+              "keys": 8,
+              "final_jet_terms": 8,
+              "final_channel_equiv_by_channel": [
+                8,
+                4,
+                8,
+                8,
+                6
+              ],
+              "exact_all_5_channels": true
+            },
+            "(1, 0)": {
+              "keys": 8,
+              "final_jet_terms": 8,
+              "final_channel_equiv_by_channel": [
+                8,
+                8,
+                4,
+                8,
+                8
+              ],
+              "exact_all_5_channels": true
+            },
+            "(1, 1)": {
+              "keys": 7,
+              "final_jet_terms": 12,
+              "final_channel_equiv_by_channel": [
+                12,
+                12,
+                12,
+                10,
+                12
+              ],
+              "exact_all_5_channels": true
+            }
+          },
+          "dense_pivot_checks": 21,
+          "final_table_jets_total": 37,
+          "final_table_channel_equiv_by_channel": [
+            37,
+            30,
+            30,
+            32,
+            34
+          ],
+          "final_table_channel_equiv_total": 163
+        },
+        "1": {
+          "limit": 16,
+          "square_jet_pairs_total": 521,
+          "square_channel_equiv_before_norm_by_channel": [
+            521,
+            492,
+            492,
+            500,
+            516
+          ],
+          "square_channel_equiv_before_norm_total": 2521,
+          "square_jets_before_norm_by_mask": {
+            "(0, 0)": 89,
+            "(0, 1)": 128,
+            "(1, 0)": 128,
+            "(1, 1)": 176
+          },
+          "square_jets_after_norm_by_mask": {
+            "(0, 0)": 60,
+            "(0, 1)": 128,
+            "(1, 0)": 128,
+            "(1, 1)": 108
+          },
+          "square_jets_after_norm_total": 424,
+          "square_channel_equiv_after_norm_by_channel": [
+            424,
+            403,
+            403,
+            412,
+            419
+          ],
+          "square_channel_equiv_after_norm_total": 2061,
+          "sparse_krow_multiplies": 100032,
+          "selected_block_dense_multiplies": 675216,
+          "selected_krow_sparse_nnz_by_mask": {
+            "(0, 0)": 64,
+            "(0, 1)": 64,
+            "(1, 0)": 64,
+            "(1, 1)": 64
+          },
+          "selected_krow_dense_entries_by_mask": {
+            "(0, 0)": 432,
+            "(0, 1)": 432,
+            "(1, 0)": 432,
+            "(1, 1)": 432
+          },
+          "masks": {
+            "(0, 0)": {
+              "keys": 8,
+              "final_jet_terms": 13,
+              "final_channel_equiv_by_channel": [
+                13,
+                8,
+                8,
+                10,
+                12
+              ],
+              "exact_all_5_channels": true
+            },
+            "(0, 1)": {
+              "keys": 16,
+              "final_jet_terms": 16,
+              "final_channel_equiv_by_channel": [
+                16,
+                12,
+                16,
+                16,
+                14
+              ],
+              "exact_all_5_channels": true
+            },
+            "(1, 0)": {
+              "keys": 16,
+              "final_jet_terms": 16,
+              "final_channel_equiv_by_channel": [
+                16,
+                16,
+                12,
+                16,
+                16
+              ],
+              "exact_all_5_channels": true
+            },
+            "(1, 1)": {
+              "keys": 10,
+              "final_jet_terms": 16,
+              "final_channel_equiv_by_channel": [
+                16,
+                16,
+                16,
+                12,
+                16
+              ],
+              "exact_all_5_channels": true
+            }
+          },
+          "dense_pivot_checks": 42,
+          "final_table_jets_total": 61,
+          "final_table_channel_equiv_by_channel": [
+            61,
+            52,
+            52,
+            54,
+            58
+          ],
+          "final_table_channel_equiv_total": 277
+        }
+      },
+      "terminal_D8_terms": 8,
+      "negative_controls": {
+        "corrupt_direct_value_detected": true,
+        "drop_direct_derivative_component_detected": true,
+        "K4_frame_exact": true,
+        "K4_frame_negative_shift_detected": true,
+        "factorized_dense_row_check": {
+          "dense_81_rows_checked": 6,
+          "dense_81_row_length": 50625,
+          "old_dense_entries_checked": 303750,
+          "factor_entries_checked": 360,
+          "dense_81_rows_exact": true,
+          "dense_81_row_negative_shift_detected": true
+        }
+      },
+      "wall_seconds": 0.7865598000353202,
+      "candidate_baseline": {
+        "candidate_commit": "bd9231a",
+        "candidate_prototype_sha256": "9ac836ba646324a641b19929bb0d6a02eea9058323805e432b8842cf1790db93",
+        "D1_square_terms_total": 207833,
+        "D1_final_cp_terms_total": 68936,
+        "D1_square_terms_vs_r2": 1.706332460324628,
+        "candidate_wall_seconds": 9.672261499974411,
+        "parity_all_5_channels": {
+          "mask_keys_match": true,
+          "keys_compared": 50,
+          "arrays_compared": 250,
+          "mismatches": []
+        }
+      },
+      "ratios": {
+        "baseline_square_terms_over_jet_pairs": 398.91170825335894,
+        "baseline_square_terms_over_channel_equiv_after_norm": 100.84085395439108,
+        "baseline_final_cp_terms_over_final_jets": 1130.0983606557377,
+        "baseline_final_cp_terms_over_final_channel_equiv": 248.8664259927798
+      }
+    }
+  ],
+  "peak_rss_kib": 475192,
+  "peak_rss_scope": "process including bd9231a parity replay when --candidate-root is supplied",
+  "wall_seconds": 35.810780700005125,
+  "tool_versions": {
+    "python": "3.14.10",
+    "numpy": "2.5.5"
+  },
+  "limits": [
+    "finite checked curves only (p=19/37/67/313), cutoff H=16, fixed K4 linear shift convention",
+    "D1 square jet-pair count is 521 (constant at these cutoffs) and is below r^2 at p37/p67/p313, not at p19/r13",
+    "final D1 table has 61 jet terms (<169=r^2 at p19) and 277 channel-equivalent components",
+    "no Lp[1/2,O(1)], no 100x, no 256-bit, and no whole-route claim"
+  ],
+  "status": "Verified finite exact five-channel K4 jet-CP compression on p19/p37/p67/p313; exact vs independent direct enumeration at D=4/2/1 and vs bd9231a D1 tables; D1 square jet pairs 521 vs 170537/205251/208181/207833; final D1 jets 61, channel-equiv 277"
+}

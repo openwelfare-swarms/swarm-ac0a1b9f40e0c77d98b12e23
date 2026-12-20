@@ -1,0 +1,112 @@
+{
+  "fixtures": {
+    "canonical": {
+      "p": 19,
+      "r": 13
+    },
+    "p15": {
+      "p": 16477,
+      "r": 16693
+    },
+    "p2053": {
+      "p": 2053,
+      "r": 2137
+    }
+  },
+  "gate": "s3-15bit-stage-profile",
+  "limits": [
+    "profile stage sums omit To/rank/recovery residual; route_total from prior exact route run",
+    "p2053 k_assert uses full pair check because r<=2500; p15 uses O(r) certificate",
+    "host-dependent wall"
+  ],
+  "rows": [
+    {
+      "checks": {
+        "K_rank": 323,
+        "K_rows": 328,
+        "k_bad": 0,
+        "k_der_bad": 0,
+        "no_q_index": true
+      },
+      "label_share_of_route": 0.001,
+      "name": "canonical",
+      "p": 19,
+      "peak_rss_kib": 90380,
+      "r": 13,
+      "residual_unprofiled_s": 1.053,
+      "route_total_wall_s": 1.1,
+      "stages_s": {
+        "b_extract": 0.0078,
+        "dD_synth": 0.0005,
+        "e3": 0.0006,
+        "eval_tables": 0.0001,
+        "frames": 0.0001,
+        "k_assert": 0.0025,
+        "k_solve": 0.0327,
+        "label_sums": 0.0006,
+        "norm_w": 0.0004,
+        "origin_O_r": 0.0019
+      },
+      "total_profile_s": 0.047
+    },
+    {
+      "checks": {
+        "K_rank": 323,
+        "K_rows": 328,
+        "k_bad": 0,
+        "k_der_bad": 0,
+        "no_q_index": true
+      },
+      "label_share_of_route": 0.206,
+      "name": "p2053",
+      "p": 2053,
+      "peak_rss_kib": 356584,
+      "r": 2137,
+      "residual_unprofiled_s": 1.247,
+      "route_total_wall_s": 8.18,
+      "stages_s": {
+        "b_extract": 0.011,
+        "dD_synth": 0.0005,
+        "e3": 0.0002,
+        "eval_tables": 0.0079,
+        "frames": 0.0417,
+        "k_assert": 4.8215,
+        "k_solve": 0.0448,
+        "label_sums": 1.6859,
+        "norm_w": 0.0004,
+        "origin_O_r": 0.319
+      },
+      "total_profile_s": 6.933
+    },
+    {
+      "checks": {
+        "K_rank": 323,
+        "K_rows": 328,
+        "k_bad": 0,
+        "k_der_bad": 0,
+        "no_q_index": true
+      },
+      "label_share_of_route": 0.881,
+      "name": "p15",
+      "p": 16477,
+      "peak_rss_kib": 564740,
+      "r": 16693,
+      "residual_unprofiled_s": 15.281,
+      "route_total_wall_s": 166.84,
+      "stages_s": {
+        "b_extract": 0.0273,
+        "dD_synth": 0.0003,
+        "e3": 0.0001,
+        "eval_tables": 0.0946,
+        "frames": 0.3095,
+        "k_assert": 1.6672,
+        "k_solve": 0.0628,
+        "label_sums": 146.9537,
+        "norm_w": 0.0003,
+        "origin_O_r": 2.4431
+      },
+      "total_profile_s": 151.559
+    }
+  ],
+  "status": "Verified finite stage profile; p15 label_sums is dominant ~97% of measured stage time; no 100x/asymptotic/256-bit claim"
+}

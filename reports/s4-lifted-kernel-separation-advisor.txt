@@ -1,0 +1,65 @@
+codex_advisor_prompt bytes_total=1036
+codex_advisor_session raw_slug=s4-lifted-kernel-separation normalized_slug=s4-lifted-kernel-separation mode=create sid_prefix=pending- phase=none model=gpt-6.3-astra provider=codex
+codex_advisor_provider_stderr bytes=10976 shown=tail
+col,P[i],-x)
+    else:
+        assert col[len(W)] == (96 if t==16 else 0)
+assert len(P)==13
+
+exec
+/bin/bash -lc "sed -i 's/col=W+/W.append(1)\\n    col=W+/' .workflow-probes/check.py; timeout 30 python .workflow-probes/check.py" in /tmp/astra_lifted_scratch
+ succeeded in 1402ms:
+codex
+**1. Linear readout.** No universal linear readout exists under the stated hypotheses, even for fixed \(C,K\) and varying \(L\).
+
+The exact criterion is
+\[
+\ker A\subseteq\ker D,
+\]
+where columns of \(A\) concatenate the vectorized paired and derivative sums for admissible instances, and corresponding columns of \(D\) are their unpaired sums. Equivalently, stacking \(D\) beneath \(A\) must preserve rank.
+
+The sign argument alone is insufficient: negating \(C\) leaves its fourfold tensor unchanged, so admissibility of \(-T\) needs proof.
+
+**Concrete falsification (verified by exact modular elimination).** Take \(r=17,p=103\), and
+\[
+C_b(u)=8^{u^2+bu},\qquad b\in\{-1,0,1\},
+\]
+with exponents modulo 17 and \(dC=0\). These vectors are distinct. For output \((b,c)\), select quadratic monomials of weights \(b+c,b-c\) respectively; the nine distinct selections give rank-nine \(K\) and satisfy the identity.
+
+Use \(v=(1,t,0,0)\), \(w=(0,0,1,4)\), for all 17 slopes \(t\). The paired matrix has rank **13**; adjoining just the unpaired coordinate indexed by \((-1,-1,0,0)\) raises rank to **14**. Even an affine readout fails.
+
+**2. Scalar kernel.** For \(P=UV^\top+E\), with \(R\) columns and \(B=|\operatorname{supp}E|\), the sharp universal bound is
+\[
+B\ge\max(0,\operatorname{rank}P-R).
+\]
+This follows from rank subadditivity and is attained by splitting an identity matrix into complementary diagonal blocks.
+
+Thus full rank permits \(R=o(r)\), \(B=O(r)\) simultaneously. The proposed quadratic bound is false generally. Excluding such decompositions requires a matrix-rigidity lower bound for the particular required kernel, whose defining relationship to \(S\) remains unspecified.
+tokens used
+15,913
+codex_advisor_complete status=0 provider=codex
+**1. Linear readout.** No universal linear readout exists under the stated hypotheses, even for fixed \(C,K\) and varying \(L\).
+
+The exact criterion is
+\[
+\ker A\subseteq\ker D,
+\]
+where columns of \(A\) concatenate the vectorized paired and derivative sums for admissible instances, and corresponding columns of \(D\) are their unpaired sums. Equivalently, stacking \(D\) beneath \(A\) must preserve rank.
+
+The sign argument alone is insufficient: negating \(C\) leaves its fourfold tensor unchanged, so admissibility of \(-T\) needs proof.
+
+**Concrete falsification (verified by exact modular elimination).** Take \(r=17,p=103\), and
+\[
+C_b(u)=8^{u^2+bu},\qquad b\in\{-1,0,1\},
+\]
+with exponents modulo 17 and \(dC=0\). These vectors are distinct. For output \((b,c)\), select quadratic monomials of weights \(b+c,b-c\) respectively; the nine distinct selections give rank-nine \(K\) and satisfy the identity.
+
+Use \(v=(1,t,0,0)\), \(w=(0,0,1,4)\), for all 17 slopes \(t\). The paired matrix has rank **13**; adjoining just the unpaired coordinate indexed by \((-1,-1,0,0)\) raises rank to **14**. Even an affine readout fails.
+
+**2. Scalar kernel.** For \(P=UV^\top+E\), with \(R\) columns and \(B=|\operatorname{supp}E|\), the sharp universal bound is
+\[
+B\ge\max(0,\operatorname{rank}P-R).
+\]
+This follows from rank subadditivity and is attained by splitting an identity matrix into complementary diagonal blocks.
+
+Thus full rank permits \(R=o(r)\), \(B=O(r)\) simultaneously. The proposed quadratic bound is false generally. Excluding such decompositions requires a matrix-rigidity lower bound for the particular required kernel, whose defining relationship to \(S\) remains unspecified.

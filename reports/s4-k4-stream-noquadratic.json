@@ -1,0 +1,393 @@
+{
+  "gate": "s4-k4-stream-noquadratic",
+  "status": "Supported, not verified (independent replay pending): exact extended-symmetry support contraction for full [0,r)^2 on p19/p37/p67/p313; orbit support 6/51/223/5076 strictly below r^2=169/961/5329/121801; exact 4db063b c/alpha/beta/D/dD/route parity and negatives. Expanded required tensor entries 155/1673/5331/121803 vs 3r^2 baseline; only p19 is below r^2 at expanded-entry level.",
+  "operation_model": "exact F_p/F_p2 arithmetic; full [0,r)^2 complete residue grid; exact multiplier group from C[lambda u]=s_lambda(u)X_lambda C[u] and dC[lambda u]=c_lambda(u)X_lambda dC[u]; orbit decomposition under matrices M with a_f M=lambda_f a_pi(f); evaluation of only the required selected tensor entries at each orbit representative; analytic_dl D/dD; no r^2 plane/weight arrays, no 81 table, no q_index, no p^2 base.norm_W",
+  "interface": {
+    "function": "support_route_labels(p, A, B, P, Q, r, verify_transforms=True)",
+    "secret_scalar_input": false,
+    "returns": [
+      "c",
+      "gcomp",
+      "g1",
+      "alpha",
+      "beta",
+      "D",
+      "dD",
+      "support_orbits",
+      "total_required_entries",
+      "counters"
+    ]
+  },
+  "rows": [
+    {
+      "name": "canonical_p19_r13",
+      "p": 19,
+      "r": 13,
+      "t": 7,
+      "r2": 169,
+      "multiplier_lambdas": [
+        1,
+        3,
+        4,
+        9,
+        10,
+        12
+      ],
+      "symmetry_group_order": 72,
+      "support_orbits": 6,
+      "origin_orbit_required_entries": 3,
+      "orbit_size_distribution": {
+        "1": 1,
+        "24": 4,
+        "72": 1
+      },
+      "support_orbits_below_r2": true,
+      "support_reduction_vs_r2": 28.166666666666668,
+      "support_label_work_3_per_orbit": 18,
+      "support_label_work_below_r2": true,
+      "required_entry_count_distribution": {
+        "3": 1,
+        "24": 4,
+        "56": 1
+      },
+      "expanded_required_tensor_entries": 155,
+      "baseline_selected_tensor_entries_3r2": 507,
+      "expanded_entry_reduction_vs_3r2": 3.270967741935484,
+      "expanded_required_entries_below_r2": true,
+      "bulk_required_entries_excluding_origin": 152,
+      "bulk_required_entries_below_r2": true,
+      "factor_eval_table_entries": 156,
+      "tensor_entry_fp2_muls": 465,
+      "reconstruction_scalar_fp_muls": 1014,
+      "transform_checks": 36504,
+      "transform_identity_exact": true,
+      "c": [
+        6,
+        0
+      ],
+      "gcomp": [
+        0,
+        7
+      ],
+      "g1": [
+        0,
+        0
+      ],
+      "c_exact_vs_4db": true,
+      "alpha_exact_vs_4db": true,
+      "beta_exact_vs_4db": true,
+      "D_dD_exact_vs_4db": true,
+      "route_ok": true,
+      "route_eq_ok": true,
+      "t_hat": 7,
+      "t_hat_matches_t": true,
+      "no_q_index": true,
+      "norm_w_source": "e3_points",
+      "e3_points": 8,
+      "counters": {
+        "base_norm_W": 0,
+        "inner_inverse": 0,
+        "base_find_E3": 0
+      },
+      "negative_omit_orbit_detected": true,
+      "negative_corrupt_transform_detected": true,
+      "negative_wrong_label_detected": true,
+      "negative_vmod_shift_detected": true,
+      "r2_plane_arrays_allocated": 0,
+      "r2_weight_arrays_allocated": 0,
+      "full_81_plane_tables_materialized": 0,
+      "wall_seconds": 0.2811341999913566
+    },
+    {
+      "name": "larger_p37_r31",
+      "p": 37,
+      "r": 31,
+      "t": 12,
+      "r2": 961,
+      "multiplier_lambdas": [
+        1,
+        30
+      ],
+      "symmetry_group_order": 24,
+      "support_orbits": 51,
+      "origin_orbit_required_entries": 3,
+      "orbit_size_distribution": {
+        "1": 1,
+        "8": 15,
+        "24": 35
+      },
+      "support_orbits_below_r2": true,
+      "support_reduction_vs_r2": 18.84313725490196,
+      "support_label_work_3_per_orbit": 153,
+      "support_label_work_below_r2": true,
+      "required_entry_count_distribution": {
+        "3": 1,
+        "18": 15,
+        "40": 35
+      },
+      "expanded_required_tensor_entries": 1673,
+      "baseline_selected_tensor_entries_3r2": 2883,
+      "expanded_entry_reduction_vs_3r2": 1.7232516437537357,
+      "expanded_required_entries_below_r2": false,
+      "bulk_required_entries_excluding_origin": 1670,
+      "bulk_required_entries_below_r2": false,
+      "factor_eval_table_entries": 372,
+      "tensor_entry_fp2_muls": 5019,
+      "reconstruction_scalar_fp_muls": 5766,
+      "transform_checks": 69192,
+      "transform_identity_exact": true,
+      "c": [
+        4,
+        0
+      ],
+      "gcomp": [
+        0,
+        6
+      ],
+      "g1": [
+        0,
+        28
+      ],
+      "c_exact_vs_4db": true,
+      "alpha_exact_vs_4db": true,
+      "beta_exact_vs_4db": true,
+      "D_dD_exact_vs_4db": true,
+      "route_ok": true,
+      "route_eq_ok": true,
+      "t_hat": 12,
+      "t_hat_matches_t": true,
+      "no_q_index": true,
+      "norm_w_source": "e3_points",
+      "e3_points": 8,
+      "counters": {
+        "base_norm_W": 0,
+        "inner_inverse": 0,
+        "base_find_E3": 0
+      },
+      "negative_omit_orbit_detected": true,
+      "negative_corrupt_transform_detected": true,
+      "negative_wrong_label_detected": true,
+      "negative_vmod_shift_detected": true,
+      "r2_plane_arrays_allocated": 0,
+      "r2_weight_arrays_allocated": 0,
+      "full_81_plane_tables_materialized": 0,
+      "wall_seconds": 0.45149920001858845
+    },
+    {
+      "name": "larger_p67_r73",
+      "p": 67,
+      "r": 73,
+      "t": 3,
+      "r2": 5329,
+      "multiplier_lambdas": [
+        1,
+        8,
+        9,
+        64,
+        65,
+        72
+      ],
+      "symmetry_group_order": 24,
+      "support_orbits": 223,
+      "origin_orbit_required_entries": 3,
+      "orbit_size_distribution": {
+        "1": 1,
+        "24": 222
+      },
+      "support_orbits_below_r2": true,
+      "support_reduction_vs_r2": 23.896860986547086,
+      "support_label_work_3_per_orbit": 669,
+      "support_label_work_below_r2": true,
+      "required_entry_count_distribution": {
+        "3": 1,
+        "24": 222
+      },
+      "expanded_required_tensor_entries": 5331,
+      "baseline_selected_tensor_entries_3r2": 15987,
+      "expanded_entry_reduction_vs_3r2": 2.9988745075970735,
+      "expanded_required_entries_below_r2": false,
+      "bulk_required_entries_excluding_origin": 5328,
+      "bulk_required_entries_below_r2": true,
+      "factor_eval_table_entries": 876,
+      "tensor_entry_fp2_muls": 15993,
+      "reconstruction_scalar_fp_muls": 31974,
+      "transform_checks": 383688,
+      "transform_identity_exact": true,
+      "c": [
+        25,
+        0
+      ],
+      "gcomp": [
+        0,
+        35
+      ],
+      "g1": [
+        0,
+        0
+      ],
+      "c_exact_vs_4db": true,
+      "alpha_exact_vs_4db": true,
+      "beta_exact_vs_4db": true,
+      "D_dD_exact_vs_4db": true,
+      "route_ok": true,
+      "route_eq_ok": true,
+      "t_hat": 3,
+      "t_hat_matches_t": true,
+      "no_q_index": true,
+      "norm_w_source": "e3_points",
+      "e3_points": 8,
+      "counters": {
+        "base_norm_W": 0,
+        "inner_inverse": 0,
+        "base_find_E3": 0
+      },
+      "negative_omit_orbit_detected": true,
+      "negative_corrupt_transform_detected": true,
+      "negative_wrong_label_detected": true,
+      "negative_vmod_shift_detected": true,
+      "r2_plane_arrays_allocated": 0,
+      "r2_weight_arrays_allocated": 0,
+      "full_81_plane_tables_materialized": 0,
+      "wall_seconds": 2.2325238999910653
+    },
+    {
+      "name": "larger_p313_r349",
+      "p": 313,
+      "r": 349,
+      "t": 17,
+      "r2": 121801,
+      "multiplier_lambdas": [
+        1,
+        122,
+        123,
+        226,
+        227,
+        348
+      ],
+      "symmetry_group_order": 24,
+      "support_orbits": 5076,
+      "origin_orbit_required_entries": 3,
+      "orbit_size_distribution": {
+        "1": 1,
+        "24": 5075
+      },
+      "support_orbits_below_r2": true,
+      "support_reduction_vs_r2": 23.99546887312845,
+      "support_label_work_3_per_orbit": 15228,
+      "support_label_work_below_r2": true,
+      "required_entry_count_distribution": {
+        "3": 1,
+        "24": 5075
+      },
+      "expanded_required_tensor_entries": 121803,
+      "baseline_selected_tensor_entries_3r2": 365403,
+      "expanded_entry_reduction_vs_3r2": 2.9999507401295533,
+      "expanded_required_entries_below_r2": false,
+      "bulk_required_entries_excluding_origin": 121800,
+      "bulk_required_entries_below_r2": true,
+      "factor_eval_table_entries": 4188,
+      "tensor_entry_fp2_muls": 365409,
+      "reconstruction_scalar_fp_muls": 730806,
+      "transform_checks": 12600,
+      "transform_identity_exact": true,
+      "c": [
+        166,
+        0
+      ],
+      "gcomp": [
+        0,
+        301
+      ],
+      "g1": [
+        0,
+        0
+      ],
+      "c_exact_vs_4db": true,
+      "alpha_exact_vs_4db": true,
+      "beta_exact_vs_4db": true,
+      "D_dD_exact_vs_4db": true,
+      "route_ok": true,
+      "route_eq_ok": true,
+      "t_hat": 17,
+      "t_hat_matches_t": true,
+      "no_q_index": true,
+      "norm_w_source": "e3_points",
+      "e3_points": 8,
+      "counters": {
+        "base_norm_W": 0,
+        "inner_inverse": 0,
+        "base_find_E3": 0
+      },
+      "negative_omit_orbit_detected": true,
+      "negative_corrupt_transform_detected": true,
+      "negative_wrong_label_detected": true,
+      "negative_vmod_shift_detected": true,
+      "r2_plane_arrays_allocated": 0,
+      "r2_weight_arrays_allocated": 0,
+      "full_81_plane_tables_materialized": 0,
+      "wall_seconds": 2.568563000007998
+    }
+  ],
+  "negative_controls": {
+    "omit_orbit": true,
+    "corrupt_transform": true,
+    "wrong_label": true,
+    "vmod_shift": true,
+    "transform_identity_all_checked": true
+  },
+  "prior_receipt_corrections": {
+    "source_commit": "a4f2e2d/47755f8 audit correction",
+    "p37_sparse_nnz_D4_D2_D1": [
+      27760,
+      1332,
+      128
+    ],
+    "other_curves_sparse_nnz_D4_D2_D1": [
+      7312,
+      468,
+      64
+    ],
+    "D1_sparse_muls": {
+      "p19": 100032,
+      "p37": 200064,
+      "p67": 100032,
+      "p313": 100032
+    },
+    "input_outer_charge": 56268,
+    "vectorized_subtotal_charge": {
+      "p19": 156300,
+      "p37": 256332,
+      "p67": 156300,
+      "p313": 156300
+    },
+    "ead964e_H40_pair_breakdown_D4_D2_D1": [
+      201,
+      665,
+      2489
+    ],
+    "ead964e_H40_dense_krow_muls": 87263244,
+    "ead964e_H40_input_outer_muls": 7755048,
+    "ead964e_H40_total_vectorized_muls": 95018292
+  },
+  "limits": [
+    "the sub-r^2 claim is for the orbit-support count: 6/51/223/5076 < r^2=169/961/5329/121801; 3 labels per orbit is 18/153/669/15228 < r^2",
+    "expanded required tensor entries are 155/1673/5331/121803 vs 3r^2=507/2883/15987/365403: p19 is 155<169, p37 is 1673>961, p67 is 5331=5329+2, p313 is 121803=121801+2",
+    "the +2 at p67/p313 is the fixed origin orbit (0,0) needing 3 entries; excluding that O(1) origin orbit gives bulk 5328<5329 and 121800<121801, but bulk p37 is 1670>961",
+    "no claim that expanded Fp/Fp2 multiplication count is < r^2 on p37/p67/p313; exact Fp2/Fp formulas are reported in the JSON",
+    "transform identity was checked on every point for r<=73 and a deterministic 128-point sample for r=349; exact full-route parity is checked on all four curves",
+    "no Lp[1/2,O(1)], 100x, or 256-bit claim"
+  ],
+  "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python scripts/s4_k4_stream_noquadratic.py --out-json reports/s4-k4-stream-noquadratic.json --out-md reports/s4-k4-stream-noquadratic.md",
+  "seed": null,
+  "tool_versions": {
+    "python": "3.14.10",
+    "numpy": "2.5.5"
+  },
+  "input_sha256": {
+    "scripts/s4_k4_stream_noquadratic.py": "cacff89201c4a5d18cdb15b0456b910b6e6b6b006185368bdfca2e0e4f1e8d02",
+    "scripts/s4_k4_jet_contraction_fusion.py": "ed91be9b58d97523234c42951c5c5187b7d8266fa21cb83f6b4e17ae3f423325",
+    "artifacts/prime-field-formal-source/check_formal.py": "39043baa746db8a3e0921603735b1e6fe252eb78a9cf14ccff4b992d1ebf1cd7"
+  },
+  "peak_rss_kib": 159284,
+  "wall_seconds": 5.541647300007753
+}

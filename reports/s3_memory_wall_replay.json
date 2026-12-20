@@ -1,0 +1,12 @@
+{
+  "gate": "s3-memory-wall-replay",
+  "audited_head": "178209af3c7da1ad9dcd1600f18deb4d8612ba2d",
+  "parent": "4db063b8dc1576adcc02ea3759137819d7f728f1",
+  "fresh_canonical": {"all_21_equal": true, "D_dD_exact_vs_deep": true, "K_exact_vs_deep": true, "t_hat": 7, "eq_ok": true, "ok": true, "no_q_index": true},
+  "fresh_account": {"baseline_f2_total": 440167, "route_f2_total": 27702, "f2_ratio": 15.889358169085265},
+  "p67": {"ok": true, "eq_ok": true, "t_hat": 3, "wall_seconds": 0.087},
+  "p2053_r2137": {"ok": true, "eq_ok": true, "t_hat": 7, "rank_To": 16, "K_bad_pairs": 0, "derivative_bad_pairs": 0, "wall_seconds": 7.536, "peak_rss_kib": 356248},
+  "bounded_memory": {"claim": "no (r,r,9) allocation; O(r) MK and O(chunk*r) temporaries; float64 guard 6*p^3 < 2^53", "verified_by_source": true},
+  "limits": ["Theta(r^2) time remains; p16477/r16693 full route >300s", "finite instances only", "no 100x/256-bit claim"],
+  "status": "Verified finite replay"
+}

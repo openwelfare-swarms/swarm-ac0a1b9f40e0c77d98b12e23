@@ -1,0 +1,340 @@
+{
+  "gate": "s4-k4-jet-contraction-fusion",
+  "status": "Verified finite fused jet-CP declared-ball 5-channel contraction (H=40, 21 support keys) and streamed full-box c/gcomp/g1 + analytic_dl D/dD parity vs 4db063b on p19/37/67/313; zero 81-coordinate plane table materializations and zero r^2 weight/plane arrays",
+  "operation_model": "exact F_p/F_p2 arithmetic; 47755f8 K4 jet-CP recurrence at H=40 with support-filtered jets-only pivot extraction (no dense 81-coordinate vectors); label-only Fp2 contraction at three public labels; full [0,r)^2 streamed label contraction over C_cf/dC_cf with no plane/weight arrays; deep.analytic_dl reconstructs D/dD from c/alpha/beta",
+  "cutoff_ball": 40,
+  "rows": [
+    {
+      "name": "canonical_p19_r13",
+      "p": 19,
+      "r": 13,
+      "t": 7,
+      "r2": 169,
+      "ball_H40": {
+        "ball_points": 37,
+        "support_keys": 21,
+        "jet_pairs": 3355,
+        "jet_terms": 37,
+        "c_gcomp_g1_recurrence_convention": [
+          [
+            11,
+            0
+          ],
+          [
+            17,
+            0
+          ],
+          [
+            11,
+            0
+          ]
+        ],
+        "c_gcomp_g1_direct_five_channel": [
+          [
+            11,
+            0
+          ],
+          [
+            17,
+            0
+          ],
+          [
+            11,
+            0
+          ]
+        ],
+        "exact_all_five_channels": true,
+        "c_ball_value_route_exact": true,
+        "wall_seconds": 0.5576944000204094,
+        "negative_omit_key_detected": true
+      },
+      "full_box_stream": {
+        "plane_points_streamed": 169,
+        "label_terms": 507,
+        "plane_arrays_allocated": 0,
+        "weight_arrays_allocated": 0,
+        "full_81_plane_tables_materialized": 0,
+        "c": [
+          6,
+          0
+        ],
+        "gcomp": [
+          0,
+          7
+        ],
+        "g1": [
+          0,
+          0
+        ],
+        "alpha_exact_vs_4db": true,
+        "beta_exact_vs_4db": true,
+        "c_exact_vs_4db": true,
+        "D_dD_exact_vs_4db": true,
+        "route_ok": true,
+        "route_eq_ok": true,
+        "t_hat": 7,
+        "t_hat_matches_t": true,
+        "no_q_index": true,
+        "negative_wrong_label_detected": true,
+        "negative_vmod_shift_detected": true
+      },
+      "wall_seconds": 0.632464499969501
+    },
+    {
+      "name": "larger_p37_r31",
+      "p": 37,
+      "r": 31,
+      "t": 12,
+      "r2": 961,
+      "ball_H40": {
+        "ball_points": 37,
+        "support_keys": 21,
+        "jet_pairs": 3355,
+        "jet_terms": 37,
+        "c_gcomp_g1_recurrence_convention": [
+          [
+            12,
+            0
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            17,
+            0
+          ]
+        ],
+        "c_gcomp_g1_direct_five_channel": [
+          [
+            12,
+            0
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            17,
+            0
+          ]
+        ],
+        "exact_all_five_channels": true,
+        "c_ball_value_route_exact": true,
+        "wall_seconds": 0.4974138999823481,
+        "negative_omit_key_detected": true
+      },
+      "full_box_stream": {
+        "plane_points_streamed": 961,
+        "label_terms": 2883,
+        "plane_arrays_allocated": 0,
+        "weight_arrays_allocated": 0,
+        "full_81_plane_tables_materialized": 0,
+        "c": [
+          4,
+          0
+        ],
+        "gcomp": [
+          0,
+          6
+        ],
+        "g1": [
+          0,
+          28
+        ],
+        "alpha_exact_vs_4db": true,
+        "beta_exact_vs_4db": true,
+        "c_exact_vs_4db": true,
+        "D_dD_exact_vs_4db": true,
+        "route_ok": true,
+        "route_eq_ok": true,
+        "t_hat": 12,
+        "t_hat_matches_t": true,
+        "no_q_index": true,
+        "negative_wrong_label_detected": true,
+        "negative_vmod_shift_detected": true
+      },
+      "wall_seconds": 0.6320521000307053
+    },
+    {
+      "name": "larger_p67_r73",
+      "p": 67,
+      "r": 73,
+      "t": 3,
+      "r2": 5329,
+      "ball_H40": {
+        "ball_points": 37,
+        "support_keys": 21,
+        "jet_pairs": 3355,
+        "jet_terms": 37,
+        "c_gcomp_g1_recurrence_convention": [
+          [
+            40,
+            0
+          ],
+          [
+            61,
+            0
+          ],
+          [
+            57,
+            0
+          ]
+        ],
+        "c_gcomp_g1_direct_five_channel": [
+          [
+            40,
+            0
+          ],
+          [
+            61,
+            0
+          ],
+          [
+            57,
+            0
+          ]
+        ],
+        "exact_all_five_channels": true,
+        "c_ball_value_route_exact": true,
+        "wall_seconds": 0.4486367999925278,
+        "negative_omit_key_detected": true
+      },
+      "full_box_stream": {
+        "plane_points_streamed": 5329,
+        "label_terms": 15987,
+        "plane_arrays_allocated": 0,
+        "weight_arrays_allocated": 0,
+        "full_81_plane_tables_materialized": 0,
+        "c": [
+          25,
+          0
+        ],
+        "gcomp": [
+          0,
+          35
+        ],
+        "g1": [
+          0,
+          0
+        ],
+        "alpha_exact_vs_4db": true,
+        "beta_exact_vs_4db": true,
+        "c_exact_vs_4db": true,
+        "D_dD_exact_vs_4db": true,
+        "route_ok": true,
+        "route_eq_ok": true,
+        "t_hat": 3,
+        "t_hat_matches_t": true,
+        "no_q_index": true,
+        "negative_wrong_label_detected": true,
+        "negative_vmod_shift_detected": true
+      },
+      "wall_seconds": 0.8543905999977142
+    },
+    {
+      "name": "larger_p313_r349",
+      "p": 313,
+      "r": 349,
+      "t": 17,
+      "r2": 121801,
+      "ball_H40": {
+        "ball_points": 37,
+        "support_keys": 21,
+        "jet_pairs": 3355,
+        "jet_terms": 37,
+        "c_gcomp_g1_recurrence_convention": [
+          [
+            168,
+            0
+          ],
+          [
+            92,
+            0
+          ],
+          [
+            237,
+            0
+          ]
+        ],
+        "c_gcomp_g1_direct_five_channel": [
+          [
+            168,
+            0
+          ],
+          [
+            92,
+            0
+          ],
+          [
+            237,
+            0
+          ]
+        ],
+        "exact_all_five_channels": true,
+        "c_ball_value_route_exact": true,
+        "wall_seconds": 0.6963380000088364,
+        "negative_omit_key_detected": true
+      },
+      "full_box_stream": {
+        "plane_points_streamed": 121801,
+        "label_terms": 365403,
+        "plane_arrays_allocated": 0,
+        "weight_arrays_allocated": 0,
+        "full_81_plane_tables_materialized": 0,
+        "c": [
+          166,
+          0
+        ],
+        "gcomp": [
+          0,
+          301
+        ],
+        "g1": [
+          0,
+          0
+        ],
+        "alpha_exact_vs_4db": true,
+        "beta_exact_vs_4db": true,
+        "c_exact_vs_4db": true,
+        "D_dD_exact_vs_4db": true,
+        "route_ok": true,
+        "route_eq_ok": true,
+        "t_hat": 17,
+        "t_hat_matches_t": true,
+        "no_q_index": true,
+        "negative_wrong_label_detected": true,
+        "negative_vmod_shift_detected": true
+      },
+      "wall_seconds": 8.64786379999714
+    }
+  ],
+  "negative_controls": {
+    "ball_omit_key": true,
+    "full_wrong_label": true,
+    "full_vmod_shift": true
+  },
+  "limits": [
+    "declared-ball recurrence contraction is H=40 (21 keys, 37 plane points), not full [0,r)^2",
+    "47755f8 derivative channels are fixed-K linear-shift formal channels; route gcomp/g1/D/dD use physical factor dC_cf from the streamed label contraction",
+    "streamed full-box contraction is O(r^2) scalar label work (no r^2 arrays/81 table), not sub-r^2 work",
+    "no Lp[1/2,O(1)], 100x, or 256-bit claim"
+  ],
+  "deviations": [
+    "The 47755f8 recurrence derivative channels cannot be substituted directly for physical route dD: its direct convention uses shift_forms, while route dD uses dC_cf with no lattice-linear factor. The fused ball check validates the recurrence's own five channels; full-route gcomp/g1 use the physical streamed contraction."
+  ],
+  "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python scripts/s4_k4_jet_contraction_fusion.py --out-json reports/s4-k4-jet-contraction-fusion.json --out-md reports/s4-k4-jet-contraction-fusion.md",
+  "seed": null,
+  "tool_versions": {
+    "python": "3.14.10",
+    "numpy": "2.5.5"
+  },
+  "input_sha256": {
+    "scripts/s4_k4_jet_contraction_fusion.py": "ed91be9b58d97523234c42951c5c5187b7d8266fa21cb83f6b4e17ae3f423325",
+    "scripts/s4_k4_cp_term_compression.py": "e53a0ee7e94242441609112eda36330051d7d9b472d11daa8c95afe8fc4ce0fb",
+    "artifacts/prime-field-formal-source/check_formal.py": "39043baa746db8a3e0921603735b1e6fe252eb78a9cf14ccff4b992d1ebf1cd7",
+    "prototypes/geom_e2e_full.py": "336442b2792b742294f675ed22774fcfb78672e1a84458e8c35a2d4d6e9b68ae"
+  },
+  "peak_rss_kib": 174224,
+  "wall_seconds": 10.779996299999766
+}
