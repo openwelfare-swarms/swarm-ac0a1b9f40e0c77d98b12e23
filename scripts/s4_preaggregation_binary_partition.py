@@ -396,6 +396,16 @@ def _probe_curve(curve: dict) -> dict:
     }
 
 
+def preaggregation_partition_check(curve: dict) -> dict:
+    """Public brine interface: full factor/color rank, decoder and mask audit."""
+    return _probe_curve(curve)
+
+
+def preaggregation_coloring_check(P, T, a, b, colors, p: int) -> dict:
+    """Public brine interface: check one address coloring and its masked reconstruction."""
+    return _check_coloring(P, T, a, b, colors, p)
+
+
 def _parity_check_curve(curve: dict) -> dict:
     t0 = time.perf_counter()
     info = opt.curve_setup(curve)
@@ -533,6 +543,12 @@ def main():
             ),
         },
         "preaggregation_masked_results": preagg_fail,
+        "provider": {
+            "module": "scripts/s4_preaggregation_binary_partition.py",
+            "callable": "preaggregation_partition_check(curve)",
+            "coloring_callable": "preaggregation_coloring_check(P,T,a,b,colors,p)",
+            "note": "returns per-factor singleton/K feasibility, decoder counts and pre/post-aggregation mask mismatches",
+        },
         "advisor_preflight": {
             "session": "after-paired-readout-refutation",
             "session_file": ADVISOR_SESSION,
@@ -584,6 +600,7 @@ def main():
            "- p67 f=2 K=9 sparse decoder nnz 535,718; p37 K=2 sparse decoder nnz 98,261; optimistic two-color dense bound 405*1458=590,490 >> r^2=5,329.",
            "- p37: binary block partition feasible (496/465 full column rank), but pre-aggregation masking loses cross-color pairs and two-decoder reconstruction mismatches.",
            "- No sub-r^2, 100x, Lp, or 256-bit claim.",
+           "- Provider: `preaggregation_partition_check(curve)` and `preaggregation_coloring_check(P,T,a,b,colors,p)`.",
            "", f"Advisor preflight: `after-paired-readout-refutation` (`{ADVISOR_SESSION}`).",
            "", f"Peak RSS: {peak_rss} KiB; wall: {wall:.3f}s.", ""]
     Path(args.out_md).write_text("\n".join(md).rstrip("\n") + "\n")
