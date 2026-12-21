@@ -1,0 +1,1371 @@
+{
+  "advisor": {
+    "advice": [
+      "Feasibility is exactly ker(P_C) subset ker(T_C) / rank condition; a failed singleton witness persists in every containing color and rules out every partition of that factor.",
+      "p67 K=9 is only the minimum in the tested round-robin family, not a proved global minimum; any K<=8 coloring has a color with >=10 addresses (>=730 columns >729 paired rows), but that alone does not prove infeasibility.",
+      "Pre-aggregation masking selects u_f^+ in color for target and both u_f^+,u_f^- in color for paired kernel; residual is omitted cross-color target. Dropped columns formula r^2-sum |C|^2 requires endpoint bijection.",
+      "405*1458=590,490 is an upper bound for two uncompressed 729-wide decoders, not a universal lower bound; conditional rank-compressed 405*837=338,985 still >> r^2. Sparse nnz is decoder-choice dependent.",
+      "Lifted masked mismatch 6495/6561 is one frame/factor/mask counterexample; p19..p313 108 rows and p15 6/6 parity cover only enumerated cases."
+    ],
+    "codename": "s4-preagg-partition-verify-clean",
+    "evidence": "reports/s4_preaggregation_binary_partition_verify_advisor.txt",
+    "model": "gpt-6.3-astra",
+    "provider": "openai",
+    "resolution": "Independently reconstructed P/T on p19/p37/p67, recomputed all singleton and round-robin ranks, reproduced RREF decoders/masking counts, checked endpoint bijection and dropped-column formula, recomputed p19..p313/p15 parity, reproduced lifted masked/unmasked/empty controls, and exercised provider calls.",
+    "scratch": "/tmp/astra-preagg-partition-verify.FBIW9L",
+    "session_id": "01a29923-1c39-7550-b8f2-3d96f5f0714c",
+    "sha256": "59133d5d4d57c9370f4ee7ede1efa6bf62f442d05aca0f60431b16e0f8a1251d",
+    "status": "official_astra_clean_scratch_returned_advice",
+    "transport": "codex"
+  },
+  "all_rows_match": true,
+  "all_singletons_verified": true,
+  "candidate_replay": {
+    "json_sha256": "0d0607b00ebb30b993226bb4a881c5890980ec34f5723993e23e6dd210c0d84b",
+    "returncode": 0,
+    "stderr_tail": "",
+    "stdout_sha256": "50fc9b015920f4c566d8b32e5b635bcad4dfa88d07e4f202fcace43718ffbc0a"
+  },
+  "checks": {
+    "advisor_preflight_recorded": true,
+    "candidate_advisor_session_sha_exact": true,
+    "candidate_replay_non_timing_equal": true,
+    "curve_rows_exact": true,
+    "endpoint_bijection_and_drop_formula": true,
+    "lifted_mask_exact": true,
+    "p15_bounded_probe_exact": true,
+    "parity_p19_p313_exact": true,
+    "preaggregation_list_exact": true,
+    "provider_exact": true,
+    "round_robin_feasibility_exact": true,
+    "script_hash_exact": true,
+    "singleton_obstructions_verified": true,
+    "verdict_fields_exact": true
+  },
+  "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 python scripts/s4_preaggregation_binary_partition_verify.py --candidate-root <5a6b2c8-archive> --write-json reports/s4-preaggregation-binary-partition-verify.json --write-md reports/s4-preaggregation-binary-partition-verify.md",
+  "curve_audit": [
+    {
+      "factor_audit": [
+        {
+          "dropped_formula": 84,
+          "endpoint_bijective": true,
+          "factor": 1,
+          "feasible_K": 2,
+          "fiber_counts_a": [
+            13,
+            13
+          ],
+          "fiber_counts_b": [
+            13,
+            13
+          ],
+          "singleton_rank_min": 13
+        },
+        {
+          "dropped_formula": 84,
+          "endpoint_bijective": true,
+          "factor": 2,
+          "feasible_K": 2,
+          "fiber_counts_a": [
+            13,
+            13
+          ],
+          "fiber_counts_b": [
+            13,
+            13
+          ],
+          "singleton_rank_min": 13
+        },
+        {
+          "dropped_formula": 84,
+          "endpoint_bijective": true,
+          "factor": 3,
+          "feasible_K": 2,
+          "fiber_counts_a": [
+            13,
+            13
+          ],
+          "fiber_counts_b": [
+            13,
+            13
+          ],
+          "singleton_rank_min": 13
+        }
+      ],
+      "name": "canonical_p19_r13"
+    },
+    {
+      "factor_audit": [
+        {
+          "dropped_formula": 480,
+          "endpoint_bijective": true,
+          "factor": 1,
+          "feasible_K": 2,
+          "fiber_counts_a": [
+            31,
+            31
+          ],
+          "fiber_counts_b": [
+            31,
+            31
+          ],
+          "singleton_rank_min": 31
+        },
+        {
+          "dropped_formula": 480,
+          "endpoint_bijective": true,
+          "factor": 2,
+          "feasible_K": 2,
+          "fiber_counts_a": [
+            31,
+            31
+          ],
+          "fiber_counts_b": [
+            31,
+            31
+          ],
+          "singleton_rank_min": 31
+        },
+        {
+          "dropped_formula": 480,
+          "endpoint_bijective": true,
+          "factor": 3,
+          "feasible_K": 2,
+          "fiber_counts_a": [
+            31,
+            31
+          ],
+          "fiber_counts_b": [
+            31,
+            31
+          ],
+          "singleton_rank_min": 31
+        }
+      ],
+      "name": "larger_p37_r31"
+    },
+    {
+      "factor_audit": [
+        {
+          "dropped_formula": null,
+          "endpoint_bijective": true,
+          "factor": 1,
+          "feasible_K": null,
+          "fiber_counts_a": [
+            73,
+            73
+          ],
+          "fiber_counts_b": [
+            73,
+            73
+          ],
+          "singleton_rank_min": 43
+        },
+        {
+          "dropped_formula": 4736,
+          "endpoint_bijective": true,
+          "factor": 2,
+          "feasible_K": 9,
+          "fiber_counts_a": [
+            73,
+            73
+          ],
+          "fiber_counts_b": [
+            73,
+            73
+          ],
+          "singleton_rank_min": 73
+        },
+        {
+          "dropped_formula": null,
+          "endpoint_bijective": true,
+          "factor": 3,
+          "feasible_K": null,
+          "fiber_counts_a": [
+            73,
+            73
+          ],
+          "fiber_counts_b": [
+            73,
+            73
+          ],
+          "singleton_rank_min": 43
+        }
+      ],
+      "name": "larger_p67_r73"
+    }
+  ],
+  "curve_rows": [
+    {
+      "constant_coloring": {
+        "deficit": 0,
+        "rank_P": 169,
+        "rank_PT": 169,
+        "reproduces_108_deficit": false
+      },
+      "factors": [
+        {
+          "factor": 1,
+          "feasible_K": 2,
+          "feasible_partition": {
+            "K": 2,
+            "colors": [
+              {
+                "addresses": 7,
+                "color": 0,
+                "columns": 91,
+                "decoder_nnz": 6917,
+                "rank_P": 91,
+                "rank_PT": 91,
+                "rank_ok": true,
+                "solved_decoder": true
+              },
+              {
+                "addresses": 6,
+                "color": 1,
+                "columns": 78,
+                "decoder_nnz": 6879,
+                "rank_P": 78,
+                "rank_PT": 78,
+                "rank_ok": true,
+                "solved_decoder": true
+              }
+            ],
+            "dense_decoder_products": 68445,
+            "feasible": true,
+            "preaggregation": {
+              "P_mask_mismatch_entries": 423,
+              "P_mask_same_color": false,
+              "T_same_color_equals_full": false,
+              "cross_color_target_nonzero_rows": 79,
+              "decoder_parity_on_pre_masks": [
+                true,
+                true
+              ],
+              "decoder_pivot_columns_405xM_projected": 169,
+              "dropped_cross_color_columns": 84,
+              "masked_reconstruction_mismatch_entries": 79,
+              "post_columns": 169,
+              "pre_same_color_columns": 85,
+              "two_decoder_masked_reconstruction_exact": false
+            },
+            "sparse_decoder_nnz": 13796
+          },
+          "fiber_counts_min_max": [
+            13,
+            13
+          ],
+          "first_failing_singleton": null,
+          "round_robin_feasibility": [
+            {
+              "K": 2,
+              "color_rks": [
+                [
+                  91,
+                  91,
+                  91
+                ],
+                [
+                  78,
+                  78,
+                  78
+                ]
+              ],
+              "feasible": true
+            }
+          ],
+          "singleton_obstruction": false,
+          "singleton_ok": 13,
+          "singleton_total": 13
+        },
+        {
+          "factor": 2,
+          "feasible_K": 2,
+          "feasible_partition": {
+            "K": 2,
+            "colors": [
+              {
+                "addresses": 7,
+                "color": 0,
+                "columns": 91,
+                "decoder_nnz": 7137,
+                "rank_P": 91,
+                "rank_PT": 91,
+                "rank_ok": true,
+                "solved_decoder": true
+              },
+              {
+                "addresses": 6,
+                "color": 1,
+                "columns": 78,
+                "decoder_nnz": 7040,
+                "rank_P": 78,
+                "rank_PT": 78,
+                "rank_ok": true,
+                "solved_decoder": true
+              }
+            ],
+            "dense_decoder_products": 68445,
+            "feasible": true,
+            "preaggregation": {
+              "P_mask_mismatch_entries": 553,
+              "P_mask_same_color": false,
+              "T_same_color_equals_full": false,
+              "cross_color_target_nonzero_rows": 99,
+              "decoder_parity_on_pre_masks": [
+                true,
+                true
+              ],
+              "decoder_pivot_columns_405xM_projected": 169,
+              "dropped_cross_color_columns": 84,
+              "masked_reconstruction_mismatch_entries": 99,
+              "post_columns": 169,
+              "pre_same_color_columns": 85,
+              "two_decoder_masked_reconstruction_exact": false
+            },
+            "sparse_decoder_nnz": 14177
+          },
+          "fiber_counts_min_max": [
+            13,
+            13
+          ],
+          "first_failing_singleton": null,
+          "round_robin_feasibility": [
+            {
+              "K": 2,
+              "color_rks": [
+                [
+                  91,
+                  91,
+                  91
+                ],
+                [
+                  78,
+                  78,
+                  78
+                ]
+              ],
+              "feasible": true
+            }
+          ],
+          "singleton_obstruction": false,
+          "singleton_ok": 13,
+          "singleton_total": 13
+        },
+        {
+          "factor": 3,
+          "feasible_K": 2,
+          "feasible_partition": {
+            "K": 2,
+            "colors": [
+              {
+                "addresses": 7,
+                "color": 0,
+                "columns": 91,
+                "decoder_nnz": 6946,
+                "rank_P": 91,
+                "rank_PT": 91,
+                "rank_ok": true,
+                "solved_decoder": true
+              },
+              {
+                "addresses": 6,
+                "color": 1,
+                "columns": 78,
+                "decoder_nnz": 6854,
+                "rank_P": 78,
+                "rank_PT": 78,
+                "rank_ok": true,
+                "solved_decoder": true
+              }
+            ],
+            "dense_decoder_products": 68445,
+            "feasible": true,
+            "preaggregation": {
+              "P_mask_mismatch_entries": 418,
+              "P_mask_same_color": false,
+              "T_same_color_equals_full": false,
+              "cross_color_target_nonzero_rows": 80,
+              "decoder_parity_on_pre_masks": [
+                true,
+                true
+              ],
+              "decoder_pivot_columns_405xM_projected": 169,
+              "dropped_cross_color_columns": 84,
+              "masked_reconstruction_mismatch_entries": 80,
+              "post_columns": 169,
+              "pre_same_color_columns": 85,
+              "two_decoder_masked_reconstruction_exact": false
+            },
+            "sparse_decoder_nnz": 13800
+          },
+          "fiber_counts_min_max": [
+            13,
+            13
+          ],
+          "first_failing_singleton": null,
+          "round_robin_feasibility": [
+            {
+              "K": 2,
+              "color_rks": [
+                [
+                  91,
+                  91,
+                  91
+                ],
+                [
+                  78,
+                  78,
+                  78
+                ]
+              ],
+              "feasible": true
+            }
+          ],
+          "singleton_obstruction": false,
+          "singleton_ok": 13,
+          "singleton_total": 13
+        }
+      ],
+      "name": "canonical_p19_r13",
+      "p": 19,
+      "r": 13,
+      "r2": 169
+    },
+    {
+      "constant_coloring": {
+        "deficit": 108,
+        "rank_P": 729,
+        "rank_PT": 837,
+        "reproduces_108_deficit": true
+      },
+      "factors": [
+        {
+          "factor": 1,
+          "feasible_K": 2,
+          "feasible_partition": {
+            "K": 2,
+            "colors": [
+              {
+                "addresses": 16,
+                "color": 0,
+                "columns": 496,
+                "decoder_nnz": 49402,
+                "rank_P": 496,
+                "rank_PT": 496,
+                "rank_ok": true,
+                "solved_decoder": true
+              },
+              {
+                "addresses": 15,
+                "color": 1,
+                "columns": 465,
+                "decoder_nnz": 48859,
+                "rank_P": 465,
+                "rank_PT": 465,
+                "rank_ok": true,
+                "solved_decoder": true
+              }
+            ],
+            "dense_decoder_products": 389205,
+            "feasible": true,
+            "preaggregation": {
+              "P_mask_mismatch_entries": 555,
+              "P_mask_same_color": false,
+              "T_same_color_equals_full": false,
+              "cross_color_target_nonzero_rows": 105,
+              "decoder_parity_on_pre_masks": [
+                true,
+                true
+              ],
+              "decoder_pivot_columns_405xM_projected": 961,
+              "dropped_cross_color_columns": 480,
+              "masked_reconstruction_mismatch_entries": 105,
+              "post_columns": 961,
+              "pre_same_color_columns": 481,
+              "two_decoder_masked_reconstruction_exact": false
+            },
+            "sparse_decoder_nnz": 98261
+          },
+          "fiber_counts_min_max": [
+            31,
+            31
+          ],
+          "first_failing_singleton": null,
+          "round_robin_feasibility": [
+            {
+              "K": 2,
+              "color_rks": [
+                [
+                  496,
+                  496,
+                  496
+                ],
+                [
+                  465,
+                  465,
+                  465
+                ]
+              ],
+              "feasible": true
+            }
+          ],
+          "singleton_obstruction": false,
+          "singleton_ok": 31,
+          "singleton_total": 31
+        },
+        {
+          "factor": 2,
+          "feasible_K": 2,
+          "feasible_partition": {
+            "K": 2,
+            "colors": [
+              {
+                "addresses": 16,
+                "color": 0,
+                "columns": 496,
+                "decoder_nnz": 51024,
+                "rank_P": 496,
+                "rank_PT": 496,
+                "rank_ok": true,
+                "solved_decoder": true
+              },
+              {
+                "addresses": 15,
+                "color": 1,
+                "columns": 465,
+                "decoder_nnz": 47816,
+                "rank_P": 465,
+                "rank_PT": 465,
+                "rank_ok": true,
+                "solved_decoder": true
+              }
+            ],
+            "dense_decoder_products": 389205,
+            "feasible": true,
+            "preaggregation": {
+              "P_mask_mismatch_entries": 557,
+              "P_mask_same_color": false,
+              "T_same_color_equals_full": false,
+              "cross_color_target_nonzero_rows": 103,
+              "decoder_parity_on_pre_masks": [
+                true,
+                true
+              ],
+              "decoder_pivot_columns_405xM_projected": 961,
+              "dropped_cross_color_columns": 480,
+              "masked_reconstruction_mismatch_entries": 103,
+              "post_columns": 961,
+              "pre_same_color_columns": 481,
+              "two_decoder_masked_reconstruction_exact": false
+            },
+            "sparse_decoder_nnz": 98840
+          },
+          "fiber_counts_min_max": [
+            31,
+            31
+          ],
+          "first_failing_singleton": null,
+          "round_robin_feasibility": [
+            {
+              "K": 2,
+              "color_rks": [
+                [
+                  496,
+                  496,
+                  496
+                ],
+                [
+                  465,
+                  465,
+                  465
+                ]
+              ],
+              "feasible": true
+            }
+          ],
+          "singleton_obstruction": false,
+          "singleton_ok": 31,
+          "singleton_total": 31
+        },
+        {
+          "factor": 3,
+          "feasible_K": 2,
+          "feasible_partition": {
+            "K": 2,
+            "colors": [
+              {
+                "addresses": 16,
+                "color": 0,
+                "columns": 496,
+                "decoder_nnz": 50862,
+                "rank_P": 496,
+                "rank_PT": 496,
+                "rank_ok": true,
+                "solved_decoder": true
+              },
+              {
+                "addresses": 15,
+                "color": 1,
+                "columns": 465,
+                "decoder_nnz": 47758,
+                "rank_P": 465,
+                "rank_PT": 465,
+                "rank_ok": true,
+                "solved_decoder": true
+              }
+            ],
+            "dense_decoder_products": 389205,
+            "feasible": true,
+            "preaggregation": {
+              "P_mask_mismatch_entries": 558,
+              "P_mask_same_color": false,
+              "T_same_color_equals_full": false,
+              "cross_color_target_nonzero_rows": 105,
+              "decoder_parity_on_pre_masks": [
+                true,
+                true
+              ],
+              "decoder_pivot_columns_405xM_projected": 961,
+              "dropped_cross_color_columns": 480,
+              "masked_reconstruction_mismatch_entries": 105,
+              "post_columns": 961,
+              "pre_same_color_columns": 481,
+              "two_decoder_masked_reconstruction_exact": false
+            },
+            "sparse_decoder_nnz": 98620
+          },
+          "fiber_counts_min_max": [
+            31,
+            31
+          ],
+          "first_failing_singleton": null,
+          "round_robin_feasibility": [
+            {
+              "K": 2,
+              "color_rks": [
+                [
+                  496,
+                  496,
+                  496
+                ],
+                [
+                  465,
+                  465,
+                  465
+                ]
+              ],
+              "feasible": true
+            }
+          ],
+          "singleton_obstruction": false,
+          "singleton_ok": 31,
+          "singleton_total": 31
+        }
+      ],
+      "name": "larger_p37_r31",
+      "p": 37,
+      "r": 31,
+      "r2": 961
+    },
+    {
+      "constant_coloring": {
+        "deficit": 108,
+        "rank_P": 729,
+        "rank_PT": 837,
+        "reproduces_108_deficit": true
+      },
+      "factors": [
+        {
+          "factor": 1,
+          "fiber_counts_min_max": [
+            73,
+            73
+          ],
+          "first_failing_singleton": {
+            "address": 0,
+            "columns": 73,
+            "rank_P": 43,
+            "rank_PT": 67,
+            "witness": {
+              "Pv_max_abs_mod_p": 0,
+              "found": true,
+              "free_col": 43,
+              "kernel_dimension": 30,
+              "target_nonzero_rows": 32,
+              "witness_nonzero_coords": 44,
+              "witness_sha256": "b68de585cd05e6860ae52ab5a707f4d47dc4e33db1f091247829b9dc29d21b62"
+            }
+          },
+          "post_aggregation_witness_persists_in_full": true,
+          "singleton_obstruction": true,
+          "singleton_ok": 0,
+          "singleton_total": 73,
+          "singleton_witness_sha256": "b68de585cd05e6860ae52ab5a707f4d47dc4e33db1f091247829b9dc29d21b62",
+          "singleton_witness_target_nonzero_rows": 32
+        },
+        {
+          "factor": 2,
+          "feasible_K": 9,
+          "feasible_partition": {
+            "K": 9,
+            "colors": [
+              {
+                "addresses": 9,
+                "color": 0,
+                "columns": 657,
+                "decoder_nnz": 69736,
+                "rank_P": 657,
+                "rank_PT": 657,
+                "rank_ok": true,
+                "solved_decoder": true
+              },
+              {
+                "addresses": 8,
+                "color": 1,
+                "columns": 584,
+                "decoder_nnz": 62129,
+                "rank_P": 584,
+                "rank_PT": 584,
+                "rank_ok": true,
+                "solved_decoder": true
+              },
+              {
+                "addresses": 8,
+                "color": 2,
+                "columns": 584,
+                "decoder_nnz": 62088,
+                "rank_P": 584,
+                "rank_PT": 584,
+                "rank_ok": true,
+                "solved_decoder": true
+              },
+              {
+                "addresses": 8,
+                "color": 3,
+                "columns": 584,
+                "decoder_nnz": 62140,
+                "rank_P": 584,
+                "rank_PT": 584,
+                "rank_ok": true,
+                "solved_decoder": true
+              },
+              {
+                "addresses": 8,
+                "color": 4,
+                "columns": 584,
+                "decoder_nnz": 62173,
+                "rank_P": 584,
+                "rank_PT": 584,
+                "rank_ok": true,
+                "solved_decoder": true
+              },
+              {
+                "addresses": 8,
+                "color": 5,
+                "columns": 584,
+                "decoder_nnz": 31051,
+                "rank_P": 584,
+                "rank_PT": 584,
+                "rank_ok": true,
+                "solved_decoder": true
+              },
+              {
+                "addresses": 8,
+                "color": 6,
+                "columns": 584,
+                "decoder_nnz": 62173,
+                "rank_P": 584,
+                "rank_PT": 584,
+                "rank_ok": true,
+                "solved_decoder": true
+              },
+              {
+                "addresses": 8,
+                "color": 7,
+                "columns": 584,
+                "decoder_nnz": 62140,
+                "rank_P": 584,
+                "rank_PT": 584,
+                "rank_ok": true,
+                "solved_decoder": true
+              },
+              {
+                "addresses": 8,
+                "color": 8,
+                "columns": 584,
+                "decoder_nnz": 62088,
+                "rank_P": 584,
+                "rank_PT": 584,
+                "rank_ok": true,
+                "solved_decoder": true
+              }
+            ],
+            "dense_decoder_products": 2158245,
+            "feasible": true,
+            "preaggregation": {
+              "P_mask_mismatch_entries": 565,
+              "P_mask_same_color": false,
+              "T_same_color_equals_full": false,
+              "cross_color_target_nonzero_rows": 107,
+              "decoder_parity_on_pre_masks": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "decoder_pivot_columns_405xM_projected": 5329,
+              "dropped_cross_color_columns": 4736,
+              "masked_reconstruction_mismatch_entries": 107,
+              "post_columns": 5329,
+              "pre_same_color_columns": 593,
+              "two_decoder_masked_reconstruction_exact": false
+            },
+            "sparse_decoder_nnz": 535718
+          },
+          "fiber_counts_min_max": [
+            73,
+            73
+          ],
+          "first_failing_singleton": null,
+          "round_robin_feasibility": [
+            {
+              "K": 2,
+              "color_rks": [
+                [
+                  2701,
+                  729,
+                  837
+                ],
+                [
+                  2628,
+                  729,
+                  837
+                ]
+              ],
+              "feasible": false
+            },
+            {
+              "K": 3,
+              "color_rks": [
+                [
+                  1825,
+                  729,
+                  837
+                ],
+                [
+                  1752,
+                  729,
+                  837
+                ],
+                [
+                  1752,
+                  729,
+                  837
+                ]
+              ],
+              "feasible": false
+            },
+            {
+              "K": 4,
+              "color_rks": [
+                [
+                  1387,
+                  729,
+                  837
+                ],
+                [
+                  1314,
+                  729,
+                  837
+                ],
+                [
+                  1314,
+                  729,
+                  837
+                ],
+                [
+                  1314,
+                  729,
+                  837
+                ]
+              ],
+              "feasible": false
+            },
+            {
+              "K": 5,
+              "color_rks": [
+                [
+                  1095,
+                  729,
+                  837
+                ],
+                [
+                  1095,
+                  729,
+                  837
+                ],
+                [
+                  1095,
+                  729,
+                  837
+                ],
+                [
+                  1022,
+                  729,
+                  837
+                ],
+                [
+                  1022,
+                  729,
+                  837
+                ]
+              ],
+              "feasible": false
+            },
+            {
+              "K": 6,
+              "color_rks": [
+                [
+                  949,
+                  729,
+                  837
+                ],
+                [
+                  876,
+                  729,
+                  837
+                ],
+                [
+                  876,
+                  729,
+                  837
+                ],
+                [
+                  876,
+                  729,
+                  837
+                ],
+                [
+                  876,
+                  729,
+                  837
+                ],
+                [
+                  876,
+                  729,
+                  837
+                ]
+              ],
+              "feasible": false
+            },
+            {
+              "K": 7,
+              "color_rks": [
+                [
+                  803,
+                  729,
+                  803
+                ],
+                [
+                  803,
+                  729,
+                  803
+                ],
+                [
+                  803,
+                  729,
+                  803
+                ],
+                [
+                  730,
+                  729,
+                  730
+                ],
+                [
+                  730,
+                  729,
+                  730
+                ],
+                [
+                  730,
+                  729,
+                  730
+                ],
+                [
+                  730,
+                  729,
+                  730
+                ]
+              ],
+              "feasible": false
+            },
+            {
+              "K": 8,
+              "color_rks": [
+                [
+                  730,
+                  729,
+                  730
+                ],
+                [
+                  657,
+                  657,
+                  657
+                ],
+                [
+                  657,
+                  657,
+                  657
+                ],
+                [
+                  657,
+                  657,
+                  657
+                ],
+                [
+                  657,
+                  657,
+                  657
+                ],
+                [
+                  657,
+                  657,
+                  657
+                ],
+                [
+                  657,
+                  657,
+                  657
+                ],
+                [
+                  657,
+                  657,
+                  657
+                ]
+              ],
+              "feasible": false
+            },
+            {
+              "K": 9,
+              "color_rks": [
+                [
+                  657,
+                  657,
+                  657
+                ],
+                [
+                  584,
+                  584,
+                  584
+                ],
+                [
+                  584,
+                  584,
+                  584
+                ],
+                [
+                  584,
+                  584,
+                  584
+                ],
+                [
+                  584,
+                  584,
+                  584
+                ],
+                [
+                  584,
+                  584,
+                  584
+                ],
+                [
+                  584,
+                  584,
+                  584
+                ],
+                [
+                  584,
+                  584,
+                  584
+                ],
+                [
+                  584,
+                  584,
+                  584
+                ]
+              ],
+              "feasible": true
+            }
+          ],
+          "singleton_obstruction": false,
+          "singleton_ok": 73,
+          "singleton_total": 73
+        },
+        {
+          "factor": 3,
+          "fiber_counts_min_max": [
+            73,
+            73
+          ],
+          "first_failing_singleton": {
+            "address": 0,
+            "columns": 73,
+            "rank_P": 43,
+            "rank_PT": 67,
+            "witness": {
+              "Pv_max_abs_mod_p": 0,
+              "found": true,
+              "free_col": 43,
+              "kernel_dimension": 30,
+              "target_nonzero_rows": 36,
+              "witness_nonzero_coords": 44,
+              "witness_sha256": "b68de585cd05e6860ae52ab5a707f4d47dc4e33db1f091247829b9dc29d21b62"
+            }
+          },
+          "post_aggregation_witness_persists_in_full": true,
+          "singleton_obstruction": true,
+          "singleton_ok": 0,
+          "singleton_total": 73,
+          "singleton_witness_sha256": "b68de585cd05e6860ae52ab5a707f4d47dc4e33db1f091247829b9dc29d21b62",
+          "singleton_witness_target_nonzero_rows": 36
+        }
+      ],
+      "name": "larger_p67_r73",
+      "p": 67,
+      "r": 73,
+      "r2": 5329
+    }
+  ],
+  "dropped_formula_all": true,
+  "endpoint_bijection_all": true,
+  "environment": {
+    "numpy": "2.5.5",
+    "platform": "Linux-7.3.6-arch1-2-x86_64-with-glibc2.44",
+    "python": "3.14.10"
+  },
+  "gate": "s4-preaggregation-binary-partition-verify",
+  "hashes": {
+    "advisor": "59133d5d4d57c9370f4ee7ede1efa6bf62f442d05aca0f60431b16e0f8a1251d",
+    "candidate_json": "231650f60b755f1be4302fb2a2936c2c2844c38d2013f05cc4797878e40e9df7",
+    "md": "1cc2b3c7f0461707d2f29550364e71b149bee35ef713772d08fd46e5bf75872b"
+  },
+  "input_integrity": {
+    "candidate_commit": "5a6b2c85b5168a6d7f7b3f8e1b26ca44adf095af",
+    "candidate_json": "231650f60b755f1be4302fb2a2936c2c2844c38d2013f05cc4797878e40e9df7",
+    "lifted_script": "5c363202bc954581b2333799ac0bef067698e5621049e0740b13c2cd8f9846d7",
+    "mod_script": "988eb7ae0258f216cb7245dea472328e4f1fa73be07b03bdee0ee024d68f51a7",
+    "script": "8cf24dd6d2311bbb9a6f9e5a770f3e487e4fd13fbf20306962faf9fdd536413f",
+    "script_hash_exact": true
+  },
+  "lifted": {
+    "K_identity_exact": true,
+    "K_rank": 9,
+    "candidate_match": true,
+    "deep_K_rank": 323,
+    "empty_mask_equal": true,
+    "empty_mask_is_zero": true,
+    "expected": {
+      "curve": "canonical_p19_r13",
+      "factor": 1,
+      "lifted_masked_equals_direct": false,
+      "lifted_mismatch_entries": 6495,
+      "mask_S": [
+        0,
+        1
+      ],
+      "total_entries": 6561
+    },
+    "unmasked_equal": true
+  },
+  "narrowed": "p67 K=9 is minimum only in the tested round-robin family, not a global minimum; K<=8 forces a >=730-column color but does not alone prove infeasibility. p67 f1/f3 singleton failure is exact for every partition. 405*1458=590,490 is an upper bound for two uncompressed decoders, not a lower bound; conditional rank-compressed 405*837=338,985 still >r^2=5,329. Sparse nnz is pivot-decoder dependent. Masked parity/lift checks cover enumerated frames/cases; p67 f2 K=9 cost remains >>r^2.",
+  "p15": {
+    "all_exact": true,
+    "block": [
+      0,
+      0,
+      6179,
+      0,
+      0,
+      0
+    ],
+    "curve": "p15_p16477_r16693",
+    "direct": [
+      0,
+      0,
+      6179,
+      0,
+      0,
+      0
+    ],
+    "p": 16477,
+    "parity": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "probe": "slot0=e0 triple (0,0,0) x 6 slot3 variants",
+    "r": 16693
+  },
+  "p15_match": true,
+  "parity": [
+    {
+      "checked_rows": 108,
+      "curve": "canonical_p19_r13",
+      "exact": true,
+      "mismatches": 0,
+      "p": 19,
+      "r": 13,
+      "r2": 169
+    },
+    {
+      "checked_rows": 108,
+      "curve": "larger_p37_r31",
+      "exact": true,
+      "mismatches": 0,
+      "p": 37,
+      "r": 31,
+      "r2": 961
+    },
+    {
+      "checked_rows": 108,
+      "curve": "larger_p67_r73",
+      "exact": true,
+      "mismatches": 0,
+      "p": 67,
+      "r": 73,
+      "r2": 5329
+    },
+    {
+      "checked_rows": 108,
+      "curve": "larger_p313_r349",
+      "exact": true,
+      "mismatches": 0,
+      "p": 313,
+      "r": 349,
+      "r2": 121801
+    }
+  ],
+  "preagg_list_match": true,
+  "preagg_results": [
+    {
+      "K": 2,
+      "curve": "canonical_p19_r13",
+      "dense_decoder_products": 68445,
+      "dropped_cross_color_columns": 84,
+      "exact": false,
+      "factor": 1,
+      "mismatch": 79,
+      "sparse_decoder_nnz": 13796
+    },
+    {
+      "K": 2,
+      "curve": "canonical_p19_r13",
+      "dense_decoder_products": 68445,
+      "dropped_cross_color_columns": 84,
+      "exact": false,
+      "factor": 2,
+      "mismatch": 99,
+      "sparse_decoder_nnz": 14177
+    },
+    {
+      "K": 2,
+      "curve": "canonical_p19_r13",
+      "dense_decoder_products": 68445,
+      "dropped_cross_color_columns": 84,
+      "exact": false,
+      "factor": 3,
+      "mismatch": 80,
+      "sparse_decoder_nnz": 13800
+    },
+    {
+      "K": 2,
+      "curve": "larger_p37_r31",
+      "dense_decoder_products": 389205,
+      "dropped_cross_color_columns": 480,
+      "exact": false,
+      "factor": 1,
+      "mismatch": 105,
+      "sparse_decoder_nnz": 98261
+    },
+    {
+      "K": 2,
+      "curve": "larger_p37_r31",
+      "dense_decoder_products": 389205,
+      "dropped_cross_color_columns": 480,
+      "exact": false,
+      "factor": 2,
+      "mismatch": 103,
+      "sparse_decoder_nnz": 98840
+    },
+    {
+      "K": 2,
+      "curve": "larger_p37_r31",
+      "dense_decoder_products": 389205,
+      "dropped_cross_color_columns": 480,
+      "exact": false,
+      "factor": 3,
+      "mismatch": 105,
+      "sparse_decoder_nnz": 98620
+    },
+    {
+      "K": 9,
+      "curve": "larger_p67_r73",
+      "dense_decoder_products": 2158245,
+      "dropped_cross_color_columns": 4736,
+      "exact": false,
+      "factor": 2,
+      "mismatch": 107,
+      "sparse_decoder_nnz": 535718
+    }
+  ],
+  "provider": {
+    "all_exact": true,
+    "rows": [
+      {
+        "coloring_provider_exact": true,
+        "curve": "canonical_p19_r13",
+        "partition_provider_exact": true
+      },
+      {
+        "coloring_provider_exact": true,
+        "curve": "larger_p37_r31",
+        "partition_provider_exact": true
+      },
+      {
+        "coloring_provider_exact": true,
+        "curve": "larger_p67_r73",
+        "partition_provider_exact": true
+      }
+    ]
+  },
+  "resource": {
+    "peak_rss_kib": 501092,
+    "wall_seconds": 130.13169319997542
+  },
+  "seed": 20261222,
+  "status": "Verified 5a6b2c8 pre-aggregation partition audit: p67 singleton obstructions and K=9 round-robin, exact decoder/masking counts, p37 masking mismatch, p19..p313/p15 parity and lifted mask control. No sub-r\u00b2/100x/Lp/256-bit claim.",
+  "verdict_expected": {
+    "lifted_kernel_masked_identity_exact": false,
+    "p19_binary_feasible": true,
+    "p37_binary_feasible": true,
+    "p67_factor1_no_partition_any_K": true,
+    "p67_factor1_singleton_obstruction": true,
+    "p67_factor2_binary_feasible": false,
+    "p67_factor2_min_feasible_tested_K": 9,
+    "p67_factor3_no_partition_any_K": true,
+    "p67_factor3_singleton_obstruction": true,
+    "preaggregation_masked_two_decoder_exact": false,
+    "sub_r2_or_100x": false
+  },
+  "verdict_match": true,
+  "verified": "All p19/p37/p67 rank/constant-coloring rows and singleton/round-robin results match; p67 f1/f3 singleton witness persists (0/73), p67 f2 round-robin K=9 feasible; RREF decoders and preaggregation mismatch/dropped/dense/sparse counts exact; endpoint bijection and drop formula exact; parity 108/108 p19..p313 and 6/6 p15 exact; lifted masked mismatch 6495/6561 with unmasked/empty controls; provider exact."
+}

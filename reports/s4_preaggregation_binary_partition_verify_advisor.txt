@@ -1,0 +1,45 @@
+## Independent verification
+
+**Evidence boundary:** The checkout and scratch directory contain no frame definitions, matrices, candidate implementation, or numerical receipts. I independently checked the algebra and combinatorial arithmetic, but cannot certify the reported matrix ranks, decoder sparsities, or empirical mismatch counts.
+
+### 1. Feasibility and singleton obstruction
+
+**Correct over \(\mathbb F_p\).** A linear decoder exists precisely when
+\[
+\ker P_C\subseteq\ker T_C
+\iff \operatorname{row}(T_C)\subseteq\operatorname{row}(P_C)
+\iff \operatorname{rank}\binom{P_C}{T_C}=\operatorname{rank}P_C.
+\]
+
+If a singleton admits \(x\) with \(P_sx=0\) and \(T_sx\ne0\), zero-extension preserves that witness in every containing color. Consequently, even one failed singleton rules out every partition of that factor.
+
+Independent numerical proof requires:
+
+- Regenerate actual columns and addresses, checking complete, disjoint coverage and 73 columns per singleton.
+- Compute both ranks by exact modular elimination for all 219 p67 singleton blocks. Retain explicit nullspace witnesses for failed blocks and verify both products independently.
+- For each round-robin \(K=2,\ldots,8\), retain at least one failing color witness. For \(K=9\), verify all nine ranks and every entry of \(D_CP_C-T_C\). Expected widths are one 657 and eight 584.
+- Recount decoder nonzeros after modular normalization; sparsity generally depends on decoder choice.
+
+### 2. Minimum color count
+
+**Major — consequence coverage:** Nine is the minimum reported within the tested round-robin family, not a proved global minimum.
+
+Any \(K\le8\) coloring has a color containing at least ten addresses, hence at least 730 columns against 729 paired rows. Its kernel is necessarily nontrivial, but that does **not** establish infeasibility: the target might annihilate that kernel.
+
+Proving every ten-address subset infeasible would suffice, by heredity. There are 621,324,937,376 such subsets. Neither the reported singleton nor round-robin results establish that proposition. Conditional on the reported ranks, factor 2 has global minimum between 2 and 9 inclusive.
+
+### 3. Pre-aggregation masking and cost
+
+Given one unpaired occurrence at \(u^+\) and paired occurrences at both endpoints, the respective column multipliers are \(m_C(u^+)\) and \(m_C(u^+)m_C(u^-)\).
+
+Thus exact color decoders reconstruct the target restricted to same-color endpoint pairs. The residual is exactly the omitted cross-color target contribution, independently of decoder choice.
+
+I verified dropped-column counts **84, 480, 4,736** using \(r^2-\sum_C|C|^2\), conditional on the endpoint map being bijective (\(-2v_fw_f\) invertible modulo \(r\)). Numerical mismatch counts require actual weighted contractions and independent residual comparisons. The p67 reconstruction must sum nine decoders, not two.
+
+**Major — cost interpretation:** \(405(1458)=590,490\) is an **upper bound** for rank-compressed two-color dense decoding, exact for two uncompressed 729-wide decoders, not a universal lower bound. Conditional on feasibility and stacked rank 837, the rank-compressed dense product count is at least \(405(837)=338,985\). Neither establishes a general sparse-circuit or asymptotic impossibility.
+
+### 4. Lifted and parity receipts
+
+The 6,495/6,561 mismatch requires direct masked lifted-K4 evaluation against the independently evaluated reference, including unmasked and empty-mask controls. Report it as one frame/factor/mask counterexample.
+
+The 108/108 active-row and 6/6 bounded checks establish only their enumerated cases, not unrestricted parity, masked correctness, or scaling. If p15 denotes composite modulus 15, field-rank reasoning additionally requires separate justification.
