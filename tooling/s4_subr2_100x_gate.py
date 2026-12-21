@@ -533,6 +533,14 @@ def render_md(out):
          f"`{out['subr2_mixed_cut']['total_sub_r2']}`.")
         if out.get("subr2_mixed_cut") else
         "- Mixed-cut ledger: not available.",
+        (f"- Brine integration `2826010` confirms production direct81 total "
+         f"`{out['integration_2826010_confirmation']['p15_production_total_counter_units']}` "
+         f"(`{out['integration_2826010_confirmation']['p15_production_total_over_r2']:.3f} r²`), "
+         f"all exact `{out['integration_2826010_confirmation']['all_exact']}`, "
+         f"legacy zero `{out['integration_2826010_confirmation']['all_legacy_active_zero']}`, "
+         f"mixed-cut target reached `{out['integration_2826010_confirmation']['mixed_cut_target_reached']}`.")
+        if out.get("integration_2826010_confirmation") else
+        "- Brine 2826010 integration confirmation: not available.",
         "",
         "## Verdicts",
         "",
@@ -774,6 +782,26 @@ def main(argv=None):
         mixed_cut = mixed_cut_ledger(json.loads(mc_raw))
     except Exception:
         mixed_cut = None
+    integ_confirm = None
+    try:
+        integ_raw = subprocess.check_output(
+            ["git", "show", "2826010:reports/s4-mixed-cut-route-integration.json"],
+            cwd=repo,
+        )
+        integ = json.loads(integ_raw)
+        summ = integ.get("summary") or {}
+        mt = summ.get("mixed_cut_target_p15") or {}
+        integ_confirm = {
+            "source": "2826010:reports/s4-mixed-cut-route-integration.json",
+            "p15_production_total_counter_units": summ.get("p15_production_total_counter_units"),
+            "p15_production_total_over_r2": summ.get("p15_production_total_over_r2"),
+            "all_exact": summ.get("all_exact"),
+            "all_legacy_active_zero": summ.get("all_legacy_active_zero"),
+            "mixed_cut_target_lhs": mt.get("lhs"),
+            "mixed_cut_target_reached": mt.get("reached"),
+        }
+    except Exception:
+        integ_confirm = None
     subr2_verdict = (
         "Verified" if sub["total_sub_r2_charge_4"] else "Blocked"
     )
@@ -827,10 +855,11 @@ def main(argv=None):
         "auxiliary_2ebe194_ledger": aux2_ledger,
         "auxiliary_2ebe194_one_delta": aux2_one_delta,
         "subr2_mixed_cut": mixed_cut,
+        "integration_2826010_confirmation": integ_confirm,
         "mixed_cut_output_status": (
             "48b6c2f (work/38) mixed-cut sub-r^2 target charged and Blocked; "
-            "full-route 100x measured on afe2439 direct-batch+downstream "
-            "(brine mixed-cut integration not landed at gate time)"
+            "2826010 (work/39) integration confirms production 47r^2+27540 and "
+            "legacy-zero; full-route 100x measured on afe2439 direct-batch+downstream"
             if mixed_cut else
             "not landed in work/38 or work/39 at gate time; afe2439 evaluated"
         ),

@@ -895,12 +895,21 @@
   "gate": "s4-subr2-100x-gate",
   "gate_peak_rss_kib": 422192,
   "gate_wall_seconds": 788.5240216000238,
+  "integration_2826010_confirmation": {
+    "all_exact": true,
+    "all_legacy_active_zero": true,
+    "mixed_cut_target_lhs": 292656604,
+    "mixed_cut_target_reached": false,
+    "p15_production_total_counter_units": 13096871243,
+    "p15_production_total_over_r2": 47.00009883144591,
+    "source": "2826010:reports/s4-mixed-cut-route-integration.json"
+  },
   "memfix_vs_solve_public_keys": {
     "canonical_p19_r13": true,
     "p37_r31": true,
     "p67_r73": true
   },
-  "mixed_cut_output_status": "48b6c2f (work/38) mixed-cut sub-r^2 target charged and Blocked; full-route 100x measured on afe2439 direct-batch+downstream (brine mixed-cut integration not landed at gate time)",
+  "mixed_cut_output_status": "48b6c2f (work/38) mixed-cut sub-r^2 target charged and Blocked; 2826010 (work/39) integration confirms production 47r^2+27540 and legacy-zero; full-route 100x measured on afe2439 direct-batch+downstream",
   "negative_controls": {
     "all_fail_as_required": true,
     "runs": {

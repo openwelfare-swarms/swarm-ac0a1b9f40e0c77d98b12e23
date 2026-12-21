@@ -33,13 +33,14 @@
 ## Sub-r² operation ledger (p15)
 
 - Candidate report: `afe2439:reports/s4-frontier-compose-all.json`.
-- Provider terms: `{'direct81_fp_mul_total': 10867621251, 'direct81_fp_mul_index_mod_r': 2229249992, 'delta_naive_fp2_muls': 5140980000, 'paired_lifted_fp_muls': 73437804}`.
-- Mandatory downstream/setup terms: `{'K_rowgen_rref_and_row_cert': '36000000', 'K_boundary_checks_600r': '10015800', 'eval_table_precompute_156r': '2604108', 'B_extraction_400r': '6677200', 'origin_To_rank_729r': '12169197', 'direct81_action_nullspace_setup': '20000000', 'recovery_verification': '1000', 'production_ball_checks': '49500', 'dechirped_interface_O_r': '16693000', 'delta_table_prep': '52728000'}` (sum `156937805`).
+- Provider terms: `{'delta_naive_fp2_muls': 5140980000, 'direct81_fp_mul_index_mod_r': 2229249992, 'direct81_fp_mul_total': 10867621251, 'paired_lifted_fp_muls': 73437804}`.
+- Mandatory downstream/setup terms: `{'B_extraction_400r': '6677200', 'K_boundary_checks_600r': '10015800', 'K_rowgen_rref_and_row_cert': '36000000', 'dechirped_interface_O_r': '16693000', 'delta_table_prep': '52728000', 'direct81_action_nullspace_setup': '20000000', 'eval_table_precompute_156r': '2604108', 'origin_To_rank_729r': '12169197', 'production_ball_checks': '49500', 'recovery_verification': '1000'}` (sum `156937805`).
 - Total Fp-equivalent muls (charge 3 / 4): `28750186852` / `33891166852` vs `r²=278656249`; over-r² `103.174x` / `121.624x`.
 - Sub-r² verdict: charge-3 `False`, charge-4 `False`, provider-only `False` -> **Blocked**.
 - Auxiliary `2ebe194` Delta-optimized circuit (p15 all-405 schoolbook): `291471521305` (`1045.990x r²`); one-delta `3114332000`; still > r².
-- Mixed-cut output at gate time: `48b6c2f (work/38) mixed-cut sub-r^2 target charged and Blocked; full-route 100x measured on afe2439 direct-batch+downstream (brine mixed-cut integration not landed at gate time)`; the gate accepts `--candidate-rev`/`--candidate-report` when the mixed-cut commit lands.
+- Mixed-cut output at gate time: `48b6c2f (work/38) mixed-cut sub-r^2 target charged and Blocked; 2826010 (work/39) integration confirms production 47r^2+27540 and legacy-zero; full-route 100x measured on afe2439 direct-batch+downstream`; the gate accepts `--candidate-rev`/`--candidate-report` when the mixed-cut commit lands.
 - Mixed-cut `48b6c2f` candidate-reported p15 target `27q+405h+L = 292656604 (1.050x r²)`; with charged downstream/setup `360123909 (1.292x r²)`; provider-only `False`, total `False`.
+- Brine integration `2826010` confirms production direct81 total `13096871243` (`47.000 r²`), all exact `True`, legacy zero `True`, mixed-cut target reached `False`.
 
 ## Verdicts
 
