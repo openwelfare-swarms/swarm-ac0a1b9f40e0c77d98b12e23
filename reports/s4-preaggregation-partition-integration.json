@@ -1,0 +1,1695 @@
+{
+  "gate": "s4-preaggregation-partition-integration",
+  "status": "Supported, not verified (independent replay pending): block rank partitions feasible on p19/p37 and p67 factor2 K9, but pre-aggregation masked two-decoder reconstruction fails (cross-color paired columns lost); p67 factors1/3 have singleton obstruction; lifted masked K4 mismatch 6495/6561; no sub-r2/100x.",
+  "branch": "work/brine-address-modulated-route",
+  "base_commit": "f9e866f",
+  "wren_source_commit": "52893e6 (cherry-picked 6ef55c4)",
+  "operation_model": "Exact Fp/Fp2 seam for pre-aggregation masking: T(x)=D0 P(x|S0)+D1 P(x|S1), with masking applied to factor entries before contraction. Feasibility per color: rank([P_C;T_C])=rank(P_C). Complete work ledger charges 2 paired evaluations, mask/setup, sparse decoder products/nnz, row additions and final accumulation. Wren p67 K9 sparse nnz=535,718 and p37 K2 sparse nnz=98,261 already exceed r^2; dense 405x1458=590,490 alone disqualifies p67.",
+  "rows": [
+    {
+      "name": "canonical_p19_r13",
+      "p": 19,
+      "r": 13,
+      "r2": 169,
+      "constant_coloring": {
+        "rank_P": 169,
+        "rank_PT": 169,
+        "deficit": 0,
+        "reproduces_108_deficit": false
+      },
+      "factors": [
+        {
+          "factor": 1,
+          "fiber_counts_min_max": [
+            13,
+            13
+          ],
+          "singleton_ok": 13,
+          "singleton_total": 13,
+          "singleton_obstruction": false,
+          "first_failing_singleton": null,
+          "round_robin_feasibility": [
+            {
+              "K": 2,
+              "feasible": true,
+              "color_rks": [
+                [
+                  91,
+                  91,
+                  91
+                ],
+                [
+                  78,
+                  78,
+                  78
+                ]
+              ]
+            }
+          ],
+          "feasible_partition": {
+            "K": 2,
+            "feasible": true,
+            "colors": [
+              {
+                "color": 0,
+                "addresses": 7,
+                "columns": 91,
+                "rank_P": 91,
+                "rank_PT": 91,
+                "rank_ok": true,
+                "solved_decoder": true,
+                "decoder_nnz": 6917
+              },
+              {
+                "color": 1,
+                "addresses": 6,
+                "columns": 78,
+                "rank_P": 78,
+                "rank_PT": 78,
+                "rank_ok": true,
+                "solved_decoder": true,
+                "decoder_nnz": 6879
+              }
+            ],
+            "dense_decoder_products": 68445,
+            "sparse_decoder_nnz": 13796,
+            "preaggregation": {
+              "P_mask_same_color": false,
+              "P_mask_mismatch_entries": 423,
+              "dropped_cross_color_columns": 84,
+              "post_columns": 169,
+              "pre_same_color_columns": 85,
+              "T_same_color_equals_full": false,
+              "cross_color_target_nonzero_rows": 79,
+              "decoder_parity_on_pre_masks": [
+                true,
+                true
+              ],
+              "two_decoder_masked_reconstruction_exact": false,
+              "masked_reconstruction_mismatch_entries": 79,
+              "decoder_pivot_columns_405xM_projected": 169
+            }
+          },
+          "feasible_K": 2
+        },
+        {
+          "factor": 2,
+          "fiber_counts_min_max": [
+            13,
+            13
+          ],
+          "singleton_ok": 13,
+          "singleton_total": 13,
+          "singleton_obstruction": false,
+          "first_failing_singleton": null,
+          "round_robin_feasibility": [
+            {
+              "K": 2,
+              "feasible": true,
+              "color_rks": [
+                [
+                  91,
+                  91,
+                  91
+                ],
+                [
+                  78,
+                  78,
+                  78
+                ]
+              ]
+            }
+          ],
+          "feasible_partition": {
+            "K": 2,
+            "feasible": true,
+            "colors": [
+              {
+                "color": 0,
+                "addresses": 7,
+                "columns": 91,
+                "rank_P": 91,
+                "rank_PT": 91,
+                "rank_ok": true,
+                "solved_decoder": true,
+                "decoder_nnz": 7137
+              },
+              {
+                "color": 1,
+                "addresses": 6,
+                "columns": 78,
+                "rank_P": 78,
+                "rank_PT": 78,
+                "rank_ok": true,
+                "solved_decoder": true,
+                "decoder_nnz": 7040
+              }
+            ],
+            "dense_decoder_products": 68445,
+            "sparse_decoder_nnz": 14177,
+            "preaggregation": {
+              "P_mask_same_color": false,
+              "P_mask_mismatch_entries": 553,
+              "dropped_cross_color_columns": 84,
+              "post_columns": 169,
+              "pre_same_color_columns": 85,
+              "T_same_color_equals_full": false,
+              "cross_color_target_nonzero_rows": 99,
+              "decoder_parity_on_pre_masks": [
+                true,
+                true
+              ],
+              "two_decoder_masked_reconstruction_exact": false,
+              "masked_reconstruction_mismatch_entries": 99,
+              "decoder_pivot_columns_405xM_projected": 169
+            }
+          },
+          "feasible_K": 2
+        },
+        {
+          "factor": 3,
+          "fiber_counts_min_max": [
+            13,
+            13
+          ],
+          "singleton_ok": 13,
+          "singleton_total": 13,
+          "singleton_obstruction": false,
+          "first_failing_singleton": null,
+          "round_robin_feasibility": [
+            {
+              "K": 2,
+              "feasible": true,
+              "color_rks": [
+                [
+                  91,
+                  91,
+                  91
+                ],
+                [
+                  78,
+                  78,
+                  78
+                ]
+              ]
+            }
+          ],
+          "feasible_partition": {
+            "K": 2,
+            "feasible": true,
+            "colors": [
+              {
+                "color": 0,
+                "addresses": 7,
+                "columns": 91,
+                "rank_P": 91,
+                "rank_PT": 91,
+                "rank_ok": true,
+                "solved_decoder": true,
+                "decoder_nnz": 6946
+              },
+              {
+                "color": 1,
+                "addresses": 6,
+                "columns": 78,
+                "rank_P": 78,
+                "rank_PT": 78,
+                "rank_ok": true,
+                "solved_decoder": true,
+                "decoder_nnz": 6854
+              }
+            ],
+            "dense_decoder_products": 68445,
+            "sparse_decoder_nnz": 13800,
+            "preaggregation": {
+              "P_mask_same_color": false,
+              "P_mask_mismatch_entries": 418,
+              "dropped_cross_color_columns": 84,
+              "post_columns": 169,
+              "pre_same_color_columns": 85,
+              "T_same_color_equals_full": false,
+              "cross_color_target_nonzero_rows": 80,
+              "decoder_parity_on_pre_masks": [
+                true,
+                true
+              ],
+              "two_decoder_masked_reconstruction_exact": false,
+              "masked_reconstruction_mismatch_entries": 80,
+              "decoder_pivot_columns_405xM_projected": 169
+            }
+          },
+          "feasible_K": 2
+        }
+      ],
+      "wall_seconds": 0.441
+    },
+    {
+      "name": "larger_p37_r31",
+      "p": 37,
+      "r": 31,
+      "r2": 961,
+      "constant_coloring": {
+        "rank_P": 729,
+        "rank_PT": 837,
+        "deficit": 108,
+        "reproduces_108_deficit": true
+      },
+      "factors": [
+        {
+          "factor": 1,
+          "fiber_counts_min_max": [
+            31,
+            31
+          ],
+          "singleton_ok": 31,
+          "singleton_total": 31,
+          "singleton_obstruction": false,
+          "first_failing_singleton": null,
+          "round_robin_feasibility": [
+            {
+              "K": 2,
+              "feasible": true,
+              "color_rks": [
+                [
+                  496,
+                  496,
+                  496
+                ],
+                [
+                  465,
+                  465,
+                  465
+                ]
+              ]
+            }
+          ],
+          "feasible_partition": {
+            "K": 2,
+            "feasible": true,
+            "colors": [
+              {
+                "color": 0,
+                "addresses": 16,
+                "columns": 496,
+                "rank_P": 496,
+                "rank_PT": 496,
+                "rank_ok": true,
+                "solved_decoder": true,
+                "decoder_nnz": 49402
+              },
+              {
+                "color": 1,
+                "addresses": 15,
+                "columns": 465,
+                "rank_P": 465,
+                "rank_PT": 465,
+                "rank_ok": true,
+                "solved_decoder": true,
+                "decoder_nnz": 48859
+              }
+            ],
+            "dense_decoder_products": 389205,
+            "sparse_decoder_nnz": 98261,
+            "preaggregation": {
+              "P_mask_same_color": false,
+              "P_mask_mismatch_entries": 555,
+              "dropped_cross_color_columns": 480,
+              "post_columns": 961,
+              "pre_same_color_columns": 481,
+              "T_same_color_equals_full": false,
+              "cross_color_target_nonzero_rows": 105,
+              "decoder_parity_on_pre_masks": [
+                true,
+                true
+              ],
+              "two_decoder_masked_reconstruction_exact": false,
+              "masked_reconstruction_mismatch_entries": 105,
+              "decoder_pivot_columns_405xM_projected": 961
+            }
+          },
+          "feasible_K": 2
+        },
+        {
+          "factor": 2,
+          "fiber_counts_min_max": [
+            31,
+            31
+          ],
+          "singleton_ok": 31,
+          "singleton_total": 31,
+          "singleton_obstruction": false,
+          "first_failing_singleton": null,
+          "round_robin_feasibility": [
+            {
+              "K": 2,
+              "feasible": true,
+              "color_rks": [
+                [
+                  496,
+                  496,
+                  496
+                ],
+                [
+                  465,
+                  465,
+                  465
+                ]
+              ]
+            }
+          ],
+          "feasible_partition": {
+            "K": 2,
+            "feasible": true,
+            "colors": [
+              {
+                "color": 0,
+                "addresses": 16,
+                "columns": 496,
+                "rank_P": 496,
+                "rank_PT": 496,
+                "rank_ok": true,
+                "solved_decoder": true,
+                "decoder_nnz": 51024
+              },
+              {
+                "color": 1,
+                "addresses": 15,
+                "columns": 465,
+                "rank_P": 465,
+                "rank_PT": 465,
+                "rank_ok": true,
+                "solved_decoder": true,
+                "decoder_nnz": 47816
+              }
+            ],
+            "dense_decoder_products": 389205,
+            "sparse_decoder_nnz": 98840,
+            "preaggregation": {
+              "P_mask_same_color": false,
+              "P_mask_mismatch_entries": 557,
+              "dropped_cross_color_columns": 480,
+              "post_columns": 961,
+              "pre_same_color_columns": 481,
+              "T_same_color_equals_full": false,
+              "cross_color_target_nonzero_rows": 103,
+              "decoder_parity_on_pre_masks": [
+                true,
+                true
+              ],
+              "two_decoder_masked_reconstruction_exact": false,
+              "masked_reconstruction_mismatch_entries": 103,
+              "decoder_pivot_columns_405xM_projected": 961
+            }
+          },
+          "feasible_K": 2
+        },
+        {
+          "factor": 3,
+          "fiber_counts_min_max": [
+            31,
+            31
+          ],
+          "singleton_ok": 31,
+          "singleton_total": 31,
+          "singleton_obstruction": false,
+          "first_failing_singleton": null,
+          "round_robin_feasibility": [
+            {
+              "K": 2,
+              "feasible": true,
+              "color_rks": [
+                [
+                  496,
+                  496,
+                  496
+                ],
+                [
+                  465,
+                  465,
+                  465
+                ]
+              ]
+            }
+          ],
+          "feasible_partition": {
+            "K": 2,
+            "feasible": true,
+            "colors": [
+              {
+                "color": 0,
+                "addresses": 16,
+                "columns": 496,
+                "rank_P": 496,
+                "rank_PT": 496,
+                "rank_ok": true,
+                "solved_decoder": true,
+                "decoder_nnz": 50862
+              },
+              {
+                "color": 1,
+                "addresses": 15,
+                "columns": 465,
+                "rank_P": 465,
+                "rank_PT": 465,
+                "rank_ok": true,
+                "solved_decoder": true,
+                "decoder_nnz": 47758
+              }
+            ],
+            "dense_decoder_products": 389205,
+            "sparse_decoder_nnz": 98620,
+            "preaggregation": {
+              "P_mask_same_color": false,
+              "P_mask_mismatch_entries": 558,
+              "dropped_cross_color_columns": 480,
+              "post_columns": 961,
+              "pre_same_color_columns": 481,
+              "T_same_color_equals_full": false,
+              "cross_color_target_nonzero_rows": 105,
+              "decoder_parity_on_pre_masks": [
+                true,
+                true
+              ],
+              "two_decoder_masked_reconstruction_exact": false,
+              "masked_reconstruction_mismatch_entries": 105,
+              "decoder_pivot_columns_405xM_projected": 961
+            }
+          },
+          "feasible_K": 2
+        }
+      ],
+      "wall_seconds": 3.682
+    },
+    {
+      "name": "larger_p67_r73",
+      "p": 67,
+      "r": 73,
+      "r2": 5329,
+      "constant_coloring": {
+        "rank_P": 729,
+        "rank_PT": 837,
+        "deficit": 108,
+        "reproduces_108_deficit": true
+      },
+      "factors": [
+        {
+          "factor": 1,
+          "fiber_counts_min_max": [
+            73,
+            73
+          ],
+          "singleton_ok": 0,
+          "singleton_total": 73,
+          "singleton_obstruction": true,
+          "first_failing_singleton": {
+            "address": 0,
+            "columns": 73,
+            "rank_P": 43,
+            "rank_PT": 67,
+            "witness": {
+              "found": true,
+              "free_col": 43,
+              "kernel_dimension": 30,
+              "witness_nonzero_coords": 44,
+              "witness_sha256": "b68de585cd05e6860ae52ab5a707f4d47dc4e33db1f091247829b9dc29d21b62",
+              "target_nonzero_rows": 32,
+              "Pv_max_abs_mod_p": 0
+            }
+          },
+          "post_aggregation_witness_persists_in_full": true,
+          "singleton_witness_sha256": "b68de585cd05e6860ae52ab5a707f4d47dc4e33db1f091247829b9dc29d21b62",
+          "singleton_witness_target_nonzero_rows": 32
+        },
+        {
+          "factor": 2,
+          "fiber_counts_min_max": [
+            73,
+            73
+          ],
+          "singleton_ok": 73,
+          "singleton_total": 73,
+          "singleton_obstruction": false,
+          "first_failing_singleton": null,
+          "round_robin_feasibility": [
+            {
+              "K": 2,
+              "feasible": false,
+              "color_rks": [
+                [
+                  2701,
+                  729,
+                  837
+                ],
+                [
+                  2628,
+                  729,
+                  837
+                ]
+              ]
+            },
+            {
+              "K": 3,
+              "feasible": false,
+              "color_rks": [
+                [
+                  1825,
+                  729,
+                  837
+                ],
+                [
+                  1752,
+                  729,
+                  837
+                ],
+                [
+                  1752,
+                  729,
+                  837
+                ]
+              ]
+            },
+            {
+              "K": 4,
+              "feasible": false,
+              "color_rks": [
+                [
+                  1387,
+                  729,
+                  837
+                ],
+                [
+                  1314,
+                  729,
+                  837
+                ],
+                [
+                  1314,
+                  729,
+                  837
+                ],
+                [
+                  1314,
+                  729,
+                  837
+                ]
+              ]
+            },
+            {
+              "K": 5,
+              "feasible": false,
+              "color_rks": [
+                [
+                  1095,
+                  729,
+                  837
+                ],
+                [
+                  1095,
+                  729,
+                  837
+                ],
+                [
+                  1095,
+                  729,
+                  837
+                ],
+                [
+                  1022,
+                  729,
+                  837
+                ],
+                [
+                  1022,
+                  729,
+                  837
+                ]
+              ]
+            },
+            {
+              "K": 6,
+              "feasible": false,
+              "color_rks": [
+                [
+                  949,
+                  729,
+                  837
+                ],
+                [
+                  876,
+                  729,
+                  837
+                ],
+                [
+                  876,
+                  729,
+                  837
+                ],
+                [
+                  876,
+                  729,
+                  837
+                ],
+                [
+                  876,
+                  729,
+                  837
+                ],
+                [
+                  876,
+                  729,
+                  837
+                ]
+              ]
+            },
+            {
+              "K": 7,
+              "feasible": false,
+              "color_rks": [
+                [
+                  803,
+                  729,
+                  803
+                ],
+                [
+                  803,
+                  729,
+                  803
+                ],
+                [
+                  803,
+                  729,
+                  803
+                ],
+                [
+                  730,
+                  729,
+                  730
+                ],
+                [
+                  730,
+                  729,
+                  730
+                ],
+                [
+                  730,
+                  729,
+                  730
+                ],
+                [
+                  730,
+                  729,
+                  730
+                ]
+              ]
+            },
+            {
+              "K": 8,
+              "feasible": false,
+              "color_rks": [
+                [
+                  730,
+                  729,
+                  730
+                ],
+                [
+                  657,
+                  657,
+                  657
+                ],
+                [
+                  657,
+                  657,
+                  657
+                ],
+                [
+                  657,
+                  657,
+                  657
+                ],
+                [
+                  657,
+                  657,
+                  657
+                ],
+                [
+                  657,
+                  657,
+                  657
+                ],
+                [
+                  657,
+                  657,
+                  657
+                ],
+                [
+                  657,
+                  657,
+                  657
+                ]
+              ]
+            },
+            {
+              "K": 9,
+              "feasible": true,
+              "color_rks": [
+                [
+                  657,
+                  657,
+                  657
+                ],
+                [
+                  584,
+                  584,
+                  584
+                ],
+                [
+                  584,
+                  584,
+                  584
+                ],
+                [
+                  584,
+                  584,
+                  584
+                ],
+                [
+                  584,
+                  584,
+                  584
+                ],
+                [
+                  584,
+                  584,
+                  584
+                ],
+                [
+                  584,
+                  584,
+                  584
+                ],
+                [
+                  584,
+                  584,
+                  584
+                ],
+                [
+                  584,
+                  584,
+                  584
+                ]
+              ]
+            }
+          ],
+          "feasible_partition": {
+            "K": 9,
+            "feasible": true,
+            "colors": [
+              {
+                "color": 0,
+                "addresses": 9,
+                "columns": 657,
+                "rank_P": 657,
+                "rank_PT": 657,
+                "rank_ok": true,
+                "solved_decoder": true,
+                "decoder_nnz": 69736
+              },
+              {
+                "color": 1,
+                "addresses": 8,
+                "columns": 584,
+                "rank_P": 584,
+                "rank_PT": 584,
+                "rank_ok": true,
+                "solved_decoder": true,
+                "decoder_nnz": 62129
+              },
+              {
+                "color": 2,
+                "addresses": 8,
+                "columns": 584,
+                "rank_P": 584,
+                "rank_PT": 584,
+                "rank_ok": true,
+                "solved_decoder": true,
+                "decoder_nnz": 62088
+              },
+              {
+                "color": 3,
+                "addresses": 8,
+                "columns": 584,
+                "rank_P": 584,
+                "rank_PT": 584,
+                "rank_ok": true,
+                "solved_decoder": true,
+                "decoder_nnz": 62140
+              },
+              {
+                "color": 4,
+                "addresses": 8,
+                "columns": 584,
+                "rank_P": 584,
+                "rank_PT": 584,
+                "rank_ok": true,
+                "solved_decoder": true,
+                "decoder_nnz": 62173
+              },
+              {
+                "color": 5,
+                "addresses": 8,
+                "columns": 584,
+                "rank_P": 584,
+                "rank_PT": 584,
+                "rank_ok": true,
+                "solved_decoder": true,
+                "decoder_nnz": 31051
+              },
+              {
+                "color": 6,
+                "addresses": 8,
+                "columns": 584,
+                "rank_P": 584,
+                "rank_PT": 584,
+                "rank_ok": true,
+                "solved_decoder": true,
+                "decoder_nnz": 62173
+              },
+              {
+                "color": 7,
+                "addresses": 8,
+                "columns": 584,
+                "rank_P": 584,
+                "rank_PT": 584,
+                "rank_ok": true,
+                "solved_decoder": true,
+                "decoder_nnz": 62140
+              },
+              {
+                "color": 8,
+                "addresses": 8,
+                "columns": 584,
+                "rank_P": 584,
+                "rank_PT": 584,
+                "rank_ok": true,
+                "solved_decoder": true,
+                "decoder_nnz": 62088
+              }
+            ],
+            "dense_decoder_products": 2158245,
+            "sparse_decoder_nnz": 535718,
+            "preaggregation": {
+              "P_mask_same_color": false,
+              "P_mask_mismatch_entries": 565,
+              "dropped_cross_color_columns": 4736,
+              "post_columns": 5329,
+              "pre_same_color_columns": 593,
+              "T_same_color_equals_full": false,
+              "cross_color_target_nonzero_rows": 107,
+              "decoder_parity_on_pre_masks": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "two_decoder_masked_reconstruction_exact": false,
+              "masked_reconstruction_mismatch_entries": 107,
+              "decoder_pivot_columns_405xM_projected": 5329
+            }
+          },
+          "feasible_K": 9
+        },
+        {
+          "factor": 3,
+          "fiber_counts_min_max": [
+            73,
+            73
+          ],
+          "singleton_ok": 0,
+          "singleton_total": 73,
+          "singleton_obstruction": true,
+          "first_failing_singleton": {
+            "address": 0,
+            "columns": 73,
+            "rank_P": 43,
+            "rank_PT": 67,
+            "witness": {
+              "found": true,
+              "free_col": 43,
+              "kernel_dimension": 30,
+              "witness_nonzero_coords": 44,
+              "witness_sha256": "b68de585cd05e6860ae52ab5a707f4d47dc4e33db1f091247829b9dc29d21b62",
+              "target_nonzero_rows": 36,
+              "Pv_max_abs_mod_p": 0
+            }
+          },
+          "post_aggregation_witness_persists_in_full": true,
+          "singleton_witness_sha256": "b68de585cd05e6860ae52ab5a707f4d47dc4e33db1f091247829b9dc29d21b62",
+          "singleton_witness_target_nonzero_rows": 36
+        }
+      ],
+      "wall_seconds": 26.524
+    }
+  ],
+  "partition_cost_rows": [
+    {
+      "name": "canonical_p19_r13",
+      "p": 19,
+      "r": 13,
+      "r2": 169,
+      "factor": 1,
+      "K": 2,
+      "singleton_ok": 13,
+      "singleton_total": 13,
+      "C_P_naive": 21796524,
+      "two_paired_mul_ops": 43593048,
+      "dense_decoder_products": 68445,
+      "sparse_decoder_nnz": 13796,
+      "two_paired_plus_sparse_lower_bound": 43606844,
+      "lower_bound_over_r2": 258028.6627218935,
+      "lower_bound_direct81_ratio": 0.0008137025463250677,
+      "block_feasible": true,
+      "preaggregation_masked_exact": false,
+      "masked_mismatch_entries": 79,
+      "dropped_cross_color_columns": 84,
+      "preaggregation": {
+        "P_mask_same_color": false,
+        "P_mask_mismatch_entries": 423,
+        "dropped_cross_color_columns": 84,
+        "post_columns": 169,
+        "pre_same_color_columns": 85,
+        "T_same_color_equals_full": false,
+        "cross_color_target_nonzero_rows": 79,
+        "decoder_parity_on_pre_masks": [
+          true,
+          true
+        ],
+        "two_decoder_masked_reconstruction_exact": false,
+        "masked_reconstruction_mismatch_entries": 79,
+        "decoder_pivot_columns_405xM_projected": 169
+      }
+    },
+    {
+      "name": "canonical_p19_r13",
+      "p": 19,
+      "r": 13,
+      "r2": 169,
+      "factor": 2,
+      "K": 2,
+      "singleton_ok": 13,
+      "singleton_total": 13,
+      "C_P_naive": 21796524,
+      "two_paired_mul_ops": 43593048,
+      "dense_decoder_products": 68445,
+      "sparse_decoder_nnz": 14177,
+      "two_paired_plus_sparse_lower_bound": 43607225,
+      "lower_bound_over_r2": 258030.9171597633,
+      "lower_bound_direct81_ratio": 0.0008136954369373423,
+      "block_feasible": true,
+      "preaggregation_masked_exact": false,
+      "masked_mismatch_entries": 99,
+      "dropped_cross_color_columns": 84,
+      "preaggregation": {
+        "P_mask_same_color": false,
+        "P_mask_mismatch_entries": 553,
+        "dropped_cross_color_columns": 84,
+        "post_columns": 169,
+        "pre_same_color_columns": 85,
+        "T_same_color_equals_full": false,
+        "cross_color_target_nonzero_rows": 99,
+        "decoder_parity_on_pre_masks": [
+          true,
+          true
+        ],
+        "two_decoder_masked_reconstruction_exact": false,
+        "masked_reconstruction_mismatch_entries": 99,
+        "decoder_pivot_columns_405xM_projected": 169
+      }
+    },
+    {
+      "name": "canonical_p19_r13",
+      "p": 19,
+      "r": 13,
+      "r2": 169,
+      "factor": 3,
+      "K": 2,
+      "singleton_ok": 13,
+      "singleton_total": 13,
+      "C_P_naive": 21796524,
+      "two_paired_mul_ops": 43593048,
+      "dense_decoder_products": 68445,
+      "sparse_decoder_nnz": 13800,
+      "two_paired_plus_sparse_lower_bound": 43606848,
+      "lower_bound_over_r2": 258028.68639053253,
+      "lower_bound_direct81_ratio": 0.0008137024716851812,
+      "block_feasible": true,
+      "preaggregation_masked_exact": false,
+      "masked_mismatch_entries": 80,
+      "dropped_cross_color_columns": 84,
+      "preaggregation": {
+        "P_mask_same_color": false,
+        "P_mask_mismatch_entries": 418,
+        "dropped_cross_color_columns": 84,
+        "post_columns": 169,
+        "pre_same_color_columns": 85,
+        "T_same_color_equals_full": false,
+        "cross_color_target_nonzero_rows": 80,
+        "decoder_parity_on_pre_masks": [
+          true,
+          true
+        ],
+        "two_decoder_masked_reconstruction_exact": false,
+        "masked_reconstruction_mismatch_entries": 80,
+        "decoder_pivot_columns_405xM_projected": 169
+      }
+    },
+    {
+      "name": "larger_p37_r31",
+      "p": 37,
+      "r": 31,
+      "r2": 961,
+      "factor": 1,
+      "K": 2,
+      "singleton_ok": 31,
+      "singleton_total": 31,
+      "C_P_naive": 21852252,
+      "two_paired_mul_ops": 43704504,
+      "dense_decoder_products": 389205,
+      "sparse_decoder_nnz": 98261,
+      "two_paired_plus_sparse_lower_bound": 43802765,
+      "lower_bound_over_r2": 45580.40062434963,
+      "lower_bound_direct81_ratio": 0.0016598723847684044,
+      "block_feasible": true,
+      "preaggregation_masked_exact": false,
+      "masked_mismatch_entries": 105,
+      "dropped_cross_color_columns": 480,
+      "preaggregation": {
+        "P_mask_same_color": false,
+        "P_mask_mismatch_entries": 555,
+        "dropped_cross_color_columns": 480,
+        "post_columns": 961,
+        "pre_same_color_columns": 481,
+        "T_same_color_equals_full": false,
+        "cross_color_target_nonzero_rows": 105,
+        "decoder_parity_on_pre_masks": [
+          true,
+          true
+        ],
+        "two_decoder_masked_reconstruction_exact": false,
+        "masked_reconstruction_mismatch_entries": 105,
+        "decoder_pivot_columns_405xM_projected": 961
+      }
+    },
+    {
+      "name": "larger_p37_r31",
+      "p": 37,
+      "r": 31,
+      "r2": 961,
+      "factor": 2,
+      "K": 2,
+      "singleton_ok": 31,
+      "singleton_total": 31,
+      "C_P_naive": 21852252,
+      "two_paired_mul_ops": 43704504,
+      "dense_decoder_products": 389205,
+      "sparse_decoder_nnz": 98840,
+      "two_paired_plus_sparse_lower_bound": 43803344,
+      "lower_bound_over_r2": 45581.00312174818,
+      "lower_bound_direct81_ratio": 0.0016598504442948466,
+      "block_feasible": true,
+      "preaggregation_masked_exact": false,
+      "masked_mismatch_entries": 103,
+      "dropped_cross_color_columns": 480,
+      "preaggregation": {
+        "P_mask_same_color": false,
+        "P_mask_mismatch_entries": 557,
+        "dropped_cross_color_columns": 480,
+        "post_columns": 961,
+        "pre_same_color_columns": 481,
+        "T_same_color_equals_full": false,
+        "cross_color_target_nonzero_rows": 103,
+        "decoder_parity_on_pre_masks": [
+          true,
+          true
+        ],
+        "two_decoder_masked_reconstruction_exact": false,
+        "masked_reconstruction_mismatch_entries": 103,
+        "decoder_pivot_columns_405xM_projected": 961
+      }
+    },
+    {
+      "name": "larger_p37_r31",
+      "p": 37,
+      "r": 31,
+      "r2": 961,
+      "factor": 3,
+      "K": 2,
+      "singleton_ok": 31,
+      "singleton_total": 31,
+      "C_P_naive": 21852252,
+      "two_paired_mul_ops": 43704504,
+      "dense_decoder_products": 389205,
+      "sparse_decoder_nnz": 98620,
+      "two_paired_plus_sparse_lower_bound": 43803124,
+      "lower_bound_over_r2": 45580.77419354839,
+      "lower_bound_direct81_ratio": 0.0016598587808485988,
+      "block_feasible": true,
+      "preaggregation_masked_exact": false,
+      "masked_mismatch_entries": 105,
+      "dropped_cross_color_columns": 480,
+      "preaggregation": {
+        "P_mask_same_color": false,
+        "P_mask_mismatch_entries": 558,
+        "dropped_cross_color_columns": 480,
+        "post_columns": 961,
+        "pre_same_color_columns": 481,
+        "T_same_color_equals_full": false,
+        "cross_color_target_nonzero_rows": 105,
+        "decoder_parity_on_pre_masks": [
+          true,
+          true
+        ],
+        "two_decoder_masked_reconstruction_exact": false,
+        "masked_reconstruction_mismatch_entries": 105,
+        "decoder_pivot_columns_405xM_projected": 961
+      }
+    },
+    {
+      "name": "larger_p67_r73",
+      "p": 67,
+      "r": 73,
+      "r2": 5329,
+      "factor": 1,
+      "singleton_ok": 0,
+      "singleton_total": 73,
+      "singleton_obstruction": true,
+      "no_partition": true,
+      "C_P_naive": 21982284,
+      "two_paired_mul_ops": 43964568
+    },
+    {
+      "name": "larger_p67_r73",
+      "p": 67,
+      "r": 73,
+      "r2": 5329,
+      "factor": 2,
+      "K": 9,
+      "singleton_ok": 73,
+      "singleton_total": 73,
+      "C_P_naive": 21982284,
+      "two_paired_mul_ops": 43964568,
+      "dense_decoder_products": 2158245,
+      "sparse_decoder_nnz": 535718,
+      "two_paired_plus_sparse_lower_bound": 44500286,
+      "lower_bound_over_r2": 8350.588478138488,
+      "lower_bound_direct81_ratio": 0.006247218276305011,
+      "block_feasible": true,
+      "preaggregation_masked_exact": false,
+      "masked_mismatch_entries": 107,
+      "dropped_cross_color_columns": 4736,
+      "preaggregation": {
+        "P_mask_same_color": false,
+        "P_mask_mismatch_entries": 565,
+        "dropped_cross_color_columns": 4736,
+        "post_columns": 5329,
+        "pre_same_color_columns": 593,
+        "T_same_color_equals_full": false,
+        "cross_color_target_nonzero_rows": 107,
+        "decoder_parity_on_pre_masks": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "two_decoder_masked_reconstruction_exact": false,
+        "masked_reconstruction_mismatch_entries": 107,
+        "decoder_pivot_columns_405xM_projected": 5329
+      }
+    },
+    {
+      "name": "larger_p67_r73",
+      "p": 67,
+      "r": 73,
+      "r2": 5329,
+      "factor": 3,
+      "singleton_ok": 0,
+      "singleton_total": 73,
+      "singleton_obstruction": true,
+      "no_partition": true,
+      "C_P_naive": 21982284,
+      "two_paired_mul_ops": 43964568
+    }
+  ],
+  "wren_parity_p19_p313": [
+    {
+      "curve": "canonical_p19_r13",
+      "p": 19,
+      "r": 13,
+      "r2": 169,
+      "checked_rows": 108,
+      "exact": true,
+      "mismatches": 0,
+      "wall_seconds": 0.006
+    },
+    {
+      "curve": "larger_p37_r31",
+      "p": 37,
+      "r": 31,
+      "r2": 961,
+      "checked_rows": 108,
+      "exact": true,
+      "mismatches": 0,
+      "wall_seconds": 0.01
+    },
+    {
+      "curve": "larger_p67_r73",
+      "p": 67,
+      "r": 73,
+      "r2": 5329,
+      "checked_rows": 108,
+      "exact": true,
+      "mismatches": 0,
+      "wall_seconds": 0.028
+    },
+    {
+      "curve": "larger_p313_r349",
+      "p": 313,
+      "r": 349,
+      "r2": 121801,
+      "checked_rows": 108,
+      "exact": true,
+      "mismatches": 0,
+      "wall_seconds": 0.827
+    }
+  ],
+  "wren_p15_bounded_parity": {
+    "curve": "p15_p16477_r16693",
+    "p": 16477,
+    "r": 16693,
+    "probe": "slot0=e0 triple (0,0,0) x 6 slot3 variants",
+    "direct": [
+      0,
+      0,
+      6179,
+      0,
+      0,
+      0
+    ],
+    "block": [
+      0,
+      0,
+      6179,
+      0,
+      0,
+      0
+    ],
+    "parity": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "all_exact": true
+  },
+  "lifted_mask_check": {
+    "curve": "canonical_p19_r13",
+    "factor": 1,
+    "mask_S": [
+      0,
+      1
+    ],
+    "lifted_masked_equals_direct": false,
+    "lifted_mismatch_entries": 6495,
+    "total_entries": 6561
+  },
+  "p15_conditional_cost": {
+    "r": 16693,
+    "r2": 278656249,
+    "two_paired_mul_ops": 146875608,
+    "dense_405x1458_plus_405x729_products": 0,
+    "one_dense_405x1458_products": 590490,
+    "one_dense_405x729_products": 295245,
+    "decoder_products_supplied": 0,
+    "total_fp_mul_ops": 146875608,
+    "total_over_r2": 0.5270852834884747,
+    "direct81_total": 13096871243,
+    "direct81_over_total": 89.16981806128081,
+    "wren_100x_threshold": 108676212.51,
+    "meets_wren_100x": false,
+    "dense_405x1458_total": 147466098,
+    "two_dense_405x1458_total": 148056588,
+    "two_paired_only_total": 146875608,
+    "note": "conditional only; masking/setup not included and dense decoding alone is 590,490 at p67",
+    "C_P_accepted": 73437804,
+    "dense_405x1458_one_total": 147466098,
+    "dense_405x1458_two_total": 148056588,
+    "two_paired_only_over_r2": 0.5270852834884747,
+    "two_paired_only_direct81_ratio": 89.16981806128081,
+    "two_paired_only_meets_wren_100x": false
+  },
+  "seam_synthetic_controls": {
+    "p": 101,
+    "compatible_color": {
+      "rank_P": 5,
+      "rank_PT": 5,
+      "compatible": true,
+      "deficit": 0
+    },
+    "incompatible_color": {
+      "rank_P": 4,
+      "rank_PT": 5,
+      "compatible": false,
+      "deficit": 1
+    },
+    "post_aggregation_control": {
+      "kind": "single_failure_witness_v",
+      "P1_v_zero": true,
+      "T1_v_nonzero": true,
+      "detected": true
+    },
+    "masked_readout_control": {
+      "modulus": 618970019642690137449562111,
+      "output_equal": true,
+      "negative_corrupted_decoder_detected": true,
+      "cost_fields": {
+        "paired_calls": 2,
+        "decoder_products": 36,
+        "sparse_traversal_loads": 36,
+        "final_additions": 6,
+        "total_mul_ops": 109
+      },
+      "cost_matches": true
+    },
+    "all_exact": true
+  },
+  "baseline_route_parity": {
+    "source": "accepted 684e1dd/2826010 direct81 production route (block report references + p15 direct81)",
+    "rows": [
+      {
+        "name": "canonical_p19_r13",
+        "p": 19,
+        "r": 13,
+        "K_323_328": true,
+        "B_orthogonal": true,
+        "plane_witness": [
+          1,
+          3
+        ],
+        "t_hat": 7,
+        "t_hat_point_eq_Q": true,
+        "D_analytic_equal": true,
+        "negatives": {
+          "omit_origin": true,
+          "corrupt_component": true,
+          "wrong_label": true,
+          "vmod_shift": true
+        },
+        "legacy_active_zero": true,
+        "direct81_reference_exact": {
+          "S81_exact": true,
+          "Sd81_exact": true,
+          "D_dD_exact": true,
+          "c_exact": true,
+          "alpha_exact": true,
+          "beta_exact": true,
+          "fp_mul_ops_total": 117456,
+          "wall_seconds": 0.620532600034494
+        }
+      },
+      {
+        "name": "larger_p37_r31",
+        "p": 37,
+        "r": 31,
+        "K_323_328": true,
+        "B_orthogonal": true,
+        "plane_witness": [
+          12,
+          14
+        ],
+        "t_hat": 12,
+        "t_hat_point_eq_Q": true,
+        "D_analytic_equal": true,
+        "negatives": {
+          "omit_origin": true,
+          "corrupt_component": true,
+          "wrong_label": true,
+          "vmod_shift": true
+        },
+        "legacy_active_zero": true,
+        "direct81_reference_exact": {
+          "S81_exact": true,
+          "Sd81_exact": true,
+          "D_dD_exact": true,
+          "c_exact": true,
+          "alpha_exact": true,
+          "beta_exact": true,
+          "fp_mul_ops_total": 67902,
+          "wall_seconds": 0.22290519997477531
+        }
+      },
+      {
+        "name": "larger_p67_r73",
+        "p": 67,
+        "r": 73,
+        "K_323_328": true,
+        "B_orthogonal": true,
+        "plane_witness": [
+          12,
+          40
+        ],
+        "t_hat": 3,
+        "t_hat_point_eq_Q": true,
+        "D_analytic_equal": true,
+        "negatives": {
+          "omit_origin": true,
+          "corrupt_component": true,
+          "wrong_label": true,
+          "vmod_shift": true
+        },
+        "legacy_active_zero": true,
+        "direct81_reference_exact": {
+          "S81_exact": true,
+          "Sd81_exact": true,
+          "D_dD_exact": true,
+          "c_exact": true,
+          "alpha_exact": true,
+          "beta_exact": true,
+          "fp_mul_ops_total": 321231,
+          "wall_seconds": 0.25423289998434484
+        }
+      },
+      {
+        "name": "larger_p313_r349",
+        "p": 313,
+        "r": 349,
+        "K_323_328": true,
+        "B_orthogonal": true,
+        "plane_witness": [
+          61,
+          323
+        ],
+        "t_hat": 17,
+        "t_hat_point_eq_Q": true,
+        "D_analytic_equal": true,
+        "negatives": {
+          "omit_origin": true,
+          "corrupt_component": true,
+          "wrong_label": true,
+          "vmod_shift": true
+        },
+        "legacy_active_zero": true,
+        "direct81_reference_exact": {
+          "S81_exact": true,
+          "Sd81_exact": true,
+          "D_dD_exact": true,
+          "c_exact": true,
+          "alpha_exact": true,
+          "beta_exact": true,
+          "fp_mul_ops_total": 4863639,
+          "wall_seconds": 2.8528807999682613
+        }
+      },
+      {
+        "name": "larger_p1033_r1087",
+        "p": 1033,
+        "r": 1087,
+        "K_323_328": true,
+        "B_orthogonal": true,
+        "plane_witness": [
+          177,
+          124
+        ],
+        "t_hat": 7,
+        "t_hat_point_eq_Q": true,
+        "D_analytic_equal": true,
+        "negatives": {
+          "omit_origin": true,
+          "corrupt_component": true,
+          "wrong_label": true,
+          "vmod_shift": null
+        },
+        "legacy_active_zero": true,
+        "direct81_reference_exact": {
+          "S81_exact": true,
+          "Sd81_exact": true,
+          "D_dD_exact": true,
+          "c_exact": true,
+          "alpha_exact": true,
+          "beta_exact": true,
+          "fp_mul_ops_total": 46108731,
+          "wall_seconds": 0.6339129999978468
+        }
+      },
+      {
+        "name": "p16477_r16693",
+        "p": 16477,
+        "r": 16693,
+        "K_323_328": true,
+        "B_orthogonal": true,
+        "plane_witness": [
+          14015,
+          14664
+        ],
+        "t_hat": 7,
+        "t_hat_point_eq_Q": true,
+        "D_analytic_equal": true,
+        "negatives": {
+          "omit_origin": true,
+          "corrupt_component": true,
+          "wrong_label": true,
+          "vmod_shift": null
+        },
+        "legacy_active_zero": true,
+        "direct81_reference_exact": null
+      }
+    ],
+    "all_exact_route": true,
+    "all_direct81_reference_exact": true,
+    "quick_current_branch": {
+      "rows": [
+        "canonical_p19_r13",
+        "larger_p37_r31"
+      ],
+      "all_exact": true,
+      "wall_seconds": 4.4180449999985285
+    }
+  },
+  "summary": {
+    "block_rank_partitions_p19_p37_feasible": true,
+    "p67_factor1_singleton_obstruction": true,
+    "p67_factor2_min_feasible_K": 9,
+    "p67_factor3_singleton_obstruction": true,
+    "preaggregation_masked_two_decoder_exact": false,
+    "lifted_masked_identity_exact": false,
+    "lifted_mask_mismatch_entries": 6495,
+    "baseline_all_exact": true,
+    "baseline_legacy_active_zero": true,
+    "p15_two_paired_only_mul_ops": 146875608,
+    "p15_two_paired_only_over_r2": 0.5270852834884747,
+    "p15_two_paired_only_meets_100x": false,
+    "p15_dense_405x1458_total": 147466098,
+    "active_sub_r2_claim": false,
+    "full_route_100x_claim": false,
+    "verdict": "p19/p37 block partitions feasible but masked reconstruction false; p67 factors1/3 singleton obstruction, factor2 K9; sparse decoders >r^2; lifted masked K4 mismatch; two paired calls alone exceed p15 100x threshold; no active sub-r2/100x claim."
+  },
+  "advisor_preflight": {
+    "status": "transport_ok_technical_advice",
+    "provider": "codex",
+    "model": "gpt-6.3-astra",
+    "protocol": "official CODEX_HOME=/home/majorplayer/.codex, clean scratch git repo, pure finite-field preaggregation proposal",
+    "evidence": "reports/s4-preaggregation-partition-integration-advisor.txt",
+    "evidence_sha256": "dce3bda94030228f5c63234f19c9746c63cf512562847f42172e016c3c09ba19",
+    "advice": [
+      "Color compatibility iff ker P_C subset ker T_C iff rank([P_C;T_C])=rank(P_C); return explicit decoders or kernel witness; partition obstruction via incompatible subsets/hyperedges.",
+      "Verify pre-aggregation identity P^(C)(x)=P(M_C x)=sum_{s in C} P_s x_s, linearity, no cross-color leakage, M0+M1=I and M0M1=0; freeze blocks/target before search.",
+      "Charge setup, mask, two paired evaluations, coefficient products=nontrivial nnz, row additions=sum max(k_i-1,0), sparse traversal, shared intermediates and final additions; dense 405x1458=590,490 (two decoders 1,180,980).",
+      "Controls: constant coloring reproduces 108 deficit, post-aggregation masking preserves witness, incompatible singleton rejects every partition, corrupted decoder/target fails; stop on singleton/non-two-colorable/mask identity/cost."
+    ],
+    "resolutions": [
+      "Wren exact factor-address partitions: p19/p37 K2 feasible, p67 factor2 K9, p67 factors1/3 singleton obstruction 0/73; p37 preaggregation mask drops480 columns and mismatches105 entries.",
+      "Wren preaggregation P_mask_same_color false, T_same_color_equals_full false; two-decoder masked reconstruction false on all feasible partitions; lifted K4 masked mismatch6495/6561 p19.",
+      "Sparse decoder nnz p67 K9=535,718, p37 K2~98k; two paired calls + sparse lower bounds far above r^2; our seam class/cost explicitly reports these terms.",
+      "p15 two-paired-only lower bound146,875,608 >100x threshold108,676,212.51 and ~0.527r^2; dense405x1458 total147,466,098; no100x/sub-r2 active claim."
+    ]
+  },
+  "limits": [
+    "Block rank feasibility is necessary but not sufficient: p19/p37 K2 and p67 factor2 K9 satisfy color ranks, yet pre-aggregation masking is quadratic (both endpoints must be same color), so cross-color paired columns are lost and reconstruction mismatches remain.",
+    "p67 factors1 and 3 have 73/73 incompatible singletons, ruling out every partition any K; factor2 needs K>=9 and has dense decoder 2,158,245, sparse nnz535,718 >> r^2=5,329.",
+    "Lifted 100538c K4 masked identity fails on p19 mask S=[0,1]: 6495/6561 entries differ; masked factor tables are not valid curve points.",
+    "p15 conditional two-paired-only lower bound 146,875,608 =52.71% r^2, 89.17x below direct81 but > Wren 100x threshold108,676,212.51; dense 405x1458 total147,466,098; theorem/mask exactness fails so arithmetic only.",
+    "Active direct81 baseline p19..p15 exact K/B/plane/t_hat/negatives, zero legacy; no sub-r2/100x/Lp/256 claim."
+  ],
+  "commands": [
+    "scripts/s4_preaggregation_binary_partition.py --out-json /tmp/preagg_final_replay.json --out-md /tmp/preagg_final_replay.md",
+    "scripts/s4_preaggregation_partition.py (seam controls and p15 conditional cost)",
+    "accepted direct81 baseline: reports/s4-block-factor-route-integration.json / 684e1dd"
+  ],
+  "command": "assembled from fresh Wren preaggregation replay, seam controls, and accepted baseline receipt",
+  "input_sha256": {
+    "scripts/s4_preaggregation_partition.py": "7f14d5a5a527d5b60db667228feb7c8b3f9b7ac33142d0df393d26e19b0928ad",
+    "scripts/s4_preaggregation_binary_partition.py": "6452da1fe8767afba26c0321bb7bc99d6c08c2a6c1309c9fbc1ed3a7437b683a",
+    "scripts/s4_address_modulated_paired_readout.py": "988eb7ae0258f216cb7245dea472328e4f1fa73be07b03bdee0ee024d68f51a7",
+    "scripts/s4_mixed_cut_route_integration.py": "2b9a44a3b97373802ea058650e641cf7dba2cdbc52eb867bac14e5bcac940acc",
+    "reports/s4-preaggregation-binary-partition.json": "121dbe6968739f493ebca24ce39d29a114e5128f6781fbc7f567a0a2633a1c1b",
+    "reports/s4-preaggregation-partition-integration-advisor.txt": "dce3bda94030228f5c63234f19c9746c63cf512562847f42172e016c3c09ba19",
+    "reports/s4-block-factor-route-integration.json": "d3dfa299b47b85c7a0a666f18cf54933f6015eeb3d357ff62d7582e96c6165ba",
+    "artifacts/prime-field-formal-source/formal-results.txt": "0eb51e23e50c25f1a9d8641404046b1a5d8fea81b66a65f31c64e49bb3d6eecc"
+  },
+  "tool_versions": {
+    "python": "3.14.10",
+    "numpy": "2.5.5",
+    "python_flint": "0.9.0"
+  },
+  "wall_seconds": 58.733044999998526,
+  "peak_rss_kib": 452264,
+  "checks": {
+    "py_compile": {
+      "exit_code": 0,
+      "files": [
+        "scripts/s4_preaggregation_binary_partition.py",
+        "scripts/s4_preaggregation_partition.py",
+        "scripts/s4_mixed_cut_route_integration.py"
+      ]
+    },
+    "pytest_test_box_residue": {
+      "command": "python -m pytest -q tests/test_box_residue.py",
+      "passed": 5,
+      "failed": 0
+    },
+    "seam_synthetic_controls": {
+      "all_exact": true
+    },
+    "wren_preaggregation_replay": {
+      "wall_seconds": 54.315,
+      "rss_kib": 452264,
+      "p19_binary_feasible": true,
+      "p37_binary_feasible": true,
+      "p67_singletons": true,
+      "preaggregation_masked_exact": false,
+      "lifted_mismatch": 6495
+    },
+    "baseline_quick": {
+      "rows": [
+        "canonical_p19_r13",
+        "larger_p37_r31"
+      ],
+      "all_exact": true,
+      "wall_seconds": 4.4180449999985285
+    },
+    "formal_results": {
+      "lines": 6,
+      "sha256": "0eb51e23e50c25f1a9d8641404046b1a5d8fea81b66a65f31c64e49bb3d6eecc"
+    }
+  }
+}

@@ -1,0 +1,94 @@
+codex_advisor_preflight=s4-preaggregation-partition-integration
+provider=codex model=gpt-6.3-astra CODEX_HOME=/home/majorplayer/.codex exit=0
+scratch_cwd=/tmp/advisor-preagg-scratch-1797863799
+prompt:
+Please give concise technical advice on the pure finite-field pre-aggregation masked paired-evaluation proposal in this scratch repository. Focus on exact color-compatibility certificates, masking semantics, producer record, complete sparse-decoding cost accounting, negative controls and stopping obstructions. No application narrative.
+
+advice:
+## 1. Exact compatibility certificates
+
+For each color \(C\), form the horizontal block concatenations \(P_C,T_C\). Over \(\mathbb F\), the following are equivalent:
+
+\[
+\exists D_C:\ D_CP_C=T_C
+\iff \ker P_C\subseteq\ker T_C
+\iff \operatorname{rank}\binom{P_C}{T_C}
+=\operatorname{rank}P_C.
+\]
+
+- **Positive certificate** — partition and explicit decoder matrices, verified by exact multiplication.
+- **Negative certificate** — a vector \(v\) satisfying \(P_Cv=0,\ T_Cv\ne0\).
+- **Partition obstruction** — extract incompatible subsets as hyperedges requiring both colors. Prove binary infeasibility with a checkable UNSAT certificate. Pairwise compatibility alone is insufficient.
+
+Over a general ring, require exact module solvability. Field rank criteria need separate justification.
+
+## 2. Masking semantics and producer record
+
+Require the producer to establish, for each color,
+
+\[
+P^{(C)}(x)=P(M_Cx)=\sum_{s\in C}P_sx_s,
+\]
+
+with masking applied to the designated factor **before contraction**. Verify linearity, absence of cross-color leakage, and \(M_0+M_1=I,\ M_0M_1=0\).
+
+Freeze the following before searching:
+
+- Field or ring, parameters, basis and coordinate conventions.
+- Factor layout, contraction rule, mask location and paired-output ordering.
+- Exact address-indexed \(P_s,T_s\) blocks or a deterministic reproducer.
+- All 405 target coordinates, including order, normalization, signs and projection.
+- Producer version, artifact hashes and independent reconstruction checks.
+
+The target must remain fixed across every candidate.
+
+## 3. Complete cost accounting
+
+Charge the entire operation:
+
+\[
+W_{\rm total}
+=W_{\rm setup}+W_{\rm mask}
++W_{P_0}+W_{P_1}
++W_{D_0}+W_{D_1}
++W_{\rm accumulate}.
+\]
+
+For each decoder, report:
+
+| Component | Charge |
+|---|---|
+| Coefficient products | Actual nontrivial scalar multiplications |
+| Row reductions | \(\sum_i\max(k_i-1,0)\) additions |
+| Sparse traversal | Indices, coefficient loads and input accesses |
+| Shared intermediates | Construction, storage and reuse |
+| Final combination | Up to 405 additions |
+| Setup | Decoder construction, transforms and preprocessing |
+
+Here \(k_i\) is the number of nonzeros in row \(i\). Account separately for signs, unit coefficients, zero initialization and memory traffic.
+
+A dense \(405\times1458\) decoder requires 590,490 coefficient products. Two such decoders require 1,180,980 before accumulation. Report cold and amortized costs with an explicit reuse count. Establish both paired calls’ linear cost independently.
+
+## 4. Negative controls
+
+Require reproducible exact results for:
+
+- Constant coloring reproducing the stated 108-dimensional deficit.
+- Post-aggregation masking retaining the original kernel witness.
+- An incompatible singleton rejecting every partition.
+- A deliberately corrupted decoder or target coordinate failing verification.
+
+## 5. Stopping obstructions
+
+Stop partition search when any of these is certified:
+
+1. An incompatible singleton exists.
+2. The incompatibility hypergraph is provably non-two-colorable.
+3. The producer violates the required pre-aggregation identity.
+4. An unavoidable operation-cost lower bound exhausts the \(r^2\) budget.
+
+A dense decoder from one elimination run does **not** establish a sparsity lower bound. Likewise, unsuccessful coloring heuristics do not establish infeasibility.
+
+**Recommendation:** Separate algebraic feasibility from computational feasibility. Require independent certificates for both before accepting the proposal.
+
+The scratch repository contains only the proposal. The stated deficit, producer semantics, decoder sparsity and cost bounds remain unverified.
