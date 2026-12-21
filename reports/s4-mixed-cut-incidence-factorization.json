@@ -1,0 +1,597 @@
+{
+  "gate": "s4-mixed-cut-incidence-factorization",
+  "status": "Supported, not verified (independent replay pending)",
+  "digit_incidence_p15": {
+    "n": 130,
+    "r": 16693,
+    "p": 16477,
+    "delta_n2_minus_r": 207,
+    "A_exact": true,
+    "B_exact": true,
+    "sample_exact": true,
+    "terms": [
+      {
+        "term": "all",
+        "coeff": 1,
+        "cut": "13|24",
+        "U_nnz": 16900,
+        "V_nnz": 16900,
+        "monomials": 285610000
+      },
+      {
+        "term": "A1",
+        "coeff": -1,
+        "cut": "13|24",
+        "U_nnz": 77,
+        "V_nnz": 16900,
+        "monomials": 1301300
+      },
+      {
+        "term": "A2",
+        "coeff": -1,
+        "cut": "13|24",
+        "U_nnz": 130,
+        "V_nnz": 16900,
+        "monomials": 2197000
+      },
+      {
+        "term": "B1",
+        "coeff": -1,
+        "cut": "13|24",
+        "U_nnz": 16900,
+        "V_nnz": 130,
+        "monomials": 2197000
+      },
+      {
+        "term": "B2",
+        "coeff": -1,
+        "cut": "12|34",
+        "U_nnz": 130,
+        "V_nnz": 10010,
+        "monomials": 1301300
+      },
+      {
+        "term": "A1B1",
+        "coeff": 1,
+        "cut": "13|24",
+        "U_nnz": 77,
+        "V_nnz": 130,
+        "monomials": 10010
+      },
+      {
+        "term": "A2B1",
+        "coeff": 1,
+        "cut": "13|24",
+        "U_nnz": 130,
+        "V_nnz": 130,
+        "monomials": 16900
+      },
+      {
+        "term": "A1B2",
+        "coeff": 1,
+        "cut": "13|24",
+        "U_nnz": 77,
+        "V_nnz": 77,
+        "monomials": 5929
+      },
+      {
+        "term": "A2B2",
+        "coeff": 1,
+        "cut": "13|24",
+        "U_nnz": 130,
+        "V_nnz": 77,
+        "monomials": 10010
+      }
+    ],
+    "h_terms": 9,
+    "cuts": {
+      "13|24": 8,
+      "12|34": 1
+    },
+    "total_monomial_support": 292649449,
+    "total_support_over_r2": 1.050216709835924,
+    "deleted_collision_mismatches": {
+      "A1": 949,
+      "A2": 1570,
+      "B1": 1523,
+      "B2": 903,
+      "A1B1": 10,
+      "A2B1": 17,
+      "A1B2": 4,
+      "A2B2": 10
+    },
+    "q_column_space_rank": 130,
+    "H_matrix_rank": 130,
+    "cost": {
+      "h": 9,
+      "q_column_space_rank": 130,
+      "H_matrix_rank": 130,
+      "L_support_monomials": 292649449,
+      "27q_plus_405h": 7155,
+      "27q_plus_405h_plus_L": 292656604,
+      "target_r2": 278656249,
+      "can_be_less_than_r2": false
+    }
+  },
+  "address_cut_controls": [
+    {
+      "name": "canonical_p19_r13",
+      "p": 19,
+      "r": 13,
+      "n": 4,
+      "t_norm": 10,
+      "coeffs": [
+        10,
+        1,
+        9,
+        1
+      ],
+      "forms": [
+        [
+          10,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "cuts": [
+        {
+          "cut": "12|34",
+          "pair1_det": 10,
+          "pair2_det": 10,
+          "both_bijective": true,
+          "fixed_cut_rank": 169
+        },
+        {
+          "cut": "13|24",
+          "pair1_det": 1,
+          "pair2_det": 12,
+          "both_bijective": true,
+          "fixed_cut_rank": 169
+        },
+        {
+          "cut": "14|23",
+          "pair1_det": 4,
+          "pair2_det": 4,
+          "both_bijective": true,
+          "fixed_cut_rank": 169
+        }
+      ],
+      "explicit_permutation_check": [
+        {
+          "cut": "12|34",
+          "points": 169,
+          "permutation_bijection": true,
+          "exact_rank": 169
+        },
+        {
+          "cut": "13|24",
+          "points": 169,
+          "permutation_bijection": true,
+          "exact_rank": 169
+        },
+        {
+          "cut": "14|23",
+          "points": 169,
+          "permutation_bijection": true,
+          "exact_rank": 169
+        }
+      ],
+      "all_cuts_rank_r2": true
+    },
+    {
+      "name": "larger_p37_r31",
+      "p": 37,
+      "r": 31,
+      "n": 6,
+      "t_norm": 26,
+      "coeffs": [
+        5,
+        1,
+        25,
+        30
+      ],
+      "forms": [
+        [
+          5,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          25,
+          6
+        ],
+        [
+          30,
+          26
+        ]
+      ],
+      "cuts": [
+        {
+          "cut": "12|34",
+          "pair1_det": 5,
+          "pair2_det": 5,
+          "both_bijective": true,
+          "fixed_cut_rank": 961
+        },
+        {
+          "cut": "13|24",
+          "pair1_det": 30,
+          "pair2_det": 1,
+          "both_bijective": true,
+          "fixed_cut_rank": 961
+        },
+        {
+          "cut": "14|23",
+          "pair1_det": 6,
+          "pair2_det": 6,
+          "both_bijective": true,
+          "fixed_cut_rank": 961
+        }
+      ],
+      "explicit_permutation_check": [
+        {
+          "cut": "12|34",
+          "points": 961,
+          "permutation_bijection": true,
+          "exact_rank": 961
+        },
+        {
+          "cut": "13|24",
+          "points": 961,
+          "permutation_bijection": true,
+          "exact_rank": 961
+        },
+        {
+          "cut": "14|23",
+          "points": 961,
+          "permutation_bijection": true,
+          "exact_rank": 961
+        }
+      ],
+      "all_cuts_rank_r2": true
+    },
+    {
+      "name": "larger_p67_r73",
+      "p": 67,
+      "r": 73,
+      "n": 9,
+      "t_norm": 3,
+      "coeffs": [
+        41,
+        1,
+        68,
+        51
+      ],
+      "forms": [
+        [
+          41,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          68,
+          60
+        ],
+        [
+          51,
+          66
+        ]
+      ],
+      "cuts": [
+        {
+          "cut": "12|34",
+          "pair1_det": 41,
+          "pair2_det": 41,
+          "both_bijective": true,
+          "fixed_cut_rank": 5329
+        },
+        {
+          "cut": "13|24",
+          "pair1_det": 51,
+          "pair2_det": 22,
+          "both_bijective": true,
+          "fixed_cut_rank": 5329
+        },
+        {
+          "cut": "14|23",
+          "pair1_det": 5,
+          "pair2_det": 5,
+          "both_bijective": true,
+          "fixed_cut_rank": 5329
+        }
+      ],
+      "explicit_permutation_check": null,
+      "all_cuts_rank_r2": true
+    },
+    {
+      "name": "larger_p313_r349",
+      "p": 313,
+      "r": 349,
+      "n": 19,
+      "t_norm": 255,
+      "coeffs": [
+        293,
+        1,
+        141,
+        53
+      ],
+      "forms": [
+        [
+          293,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          141,
+          105
+        ],
+        [
+          53,
+          96
+        ]
+      ],
+      "cuts": [
+        {
+          "cut": "12|34",
+          "pair1_det": 293,
+          "pair2_det": 293,
+          "both_bijective": true,
+          "fixed_cut_rank": 121801
+        },
+        {
+          "cut": "13|24",
+          "pair1_det": 53,
+          "pair2_det": 296,
+          "both_bijective": true,
+          "fixed_cut_rank": 121801
+        },
+        {
+          "cut": "14|23",
+          "pair1_det": 208,
+          "pair2_det": 208,
+          "both_bijective": true,
+          "fixed_cut_rank": 121801
+        }
+      ],
+      "explicit_permutation_check": null,
+      "all_cuts_rank_r2": true
+    },
+    {
+      "name": "p15_p16477_r16693",
+      "p": 16477,
+      "r": 16693,
+      "n": 130,
+      "t_norm": 815,
+      "coeffs": [
+        8228,
+        1,
+        3797,
+        1803
+      ],
+      "forms": [
+        [
+          8228,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          3797,
+          830
+        ],
+        [
+          1803,
+          16232
+        ]
+      ],
+      "cuts": [
+        {
+          "cut": "12|34",
+          "pair1_det": 8228,
+          "pair2_det": 8228,
+          "both_bijective": true,
+          "fixed_cut_rank": 278656249
+        },
+        {
+          "cut": "13|24",
+          "pair1_det": 1803,
+          "pair2_det": 14890,
+          "both_bijective": true,
+          "fixed_cut_rank": 278656249
+        },
+        {
+          "cut": "14|23",
+          "pair1_det": 12896,
+          "pair2_det": 12896,
+          "both_bijective": true,
+          "fixed_cut_rank": 278656249
+        }
+      ],
+      "explicit_permutation_check": null,
+      "all_cuts_rank_r2": true
+    }
+  ],
+  "synthetic_r5_elimination": {
+    "r": 5,
+    "p": 19,
+    "t": 1,
+    "n": 3,
+    "fixed_cut_ranks": [
+      {
+        "cut": "12|34",
+        "rank": 25
+      },
+      {
+        "cut": "13|24",
+        "rank": 25
+      },
+      {
+        "cut": "14|23",
+        "rank": 25
+      }
+    ],
+    "line_bundle_terms": 90,
+    "line_bundle_rank": 78,
+    "augmented_rank": 79,
+    "line_bundle_spans_T": false,
+    "point_delta_exact_terms": 25,
+    "exact_min_terms_found": 25,
+    "note": "90 affine line-bundle terms across all three cuts have rank 78 (<79 augmented), so they do not span T_addr; adding point deltas gives the exact h=25 decomposition. No exact F_p sub-r^2 mixed-cut decomposition was found in this seed family."
+  },
+  "provider_405_parity": [
+    {
+      "name": "canonical_p19_r13",
+      "p": 19,
+      "r": 13,
+      "all_405_exact": true,
+      "fp_mul_ops": 176256,
+      "fp_mul_ops_over_r2": 1042.9349112426034,
+      "wall_seconds": 0.032761899987235665,
+      "counts": {
+        "P": 13824,
+        "stage2": 55296,
+        "corr": 55296,
+        "dot": 51840,
+        "triples": 1728,
+        "dots": 51840
+      }
+    },
+    {
+      "name": "larger_p37_r31",
+      "p": 37,
+      "r": 31,
+      "all_405_exact": true,
+      "fp_mul_ops": 804816,
+      "fp_mul_ops_over_r2": 837.4776274713839,
+      "wall_seconds": 0.06944829999702051,
+      "counts": {
+        "P": 69984,
+        "stage2": 279936,
+        "corr": 279936,
+        "dot": 174960,
+        "triples": 3888,
+        "dots": 174960
+      }
+    },
+    {
+      "name": "larger_p67_r73",
+      "p": 67,
+      "r": 73,
+      "all_405_exact": true,
+      "fp_mul_ops": 3621672,
+      "fp_mul_ops_over_r2": 679.6156877462938,
+      "wall_seconds": 0.149833099974785,
+      "counts": {
+        "P": 354294,
+        "stage2": 1417176,
+        "corr": 1259712,
+        "dot": 590490,
+        "triples": 9720,
+        "dots": 590490
+      }
+    },
+    {
+      "name": "larger_p313_r349",
+      "p": 313,
+      "r": 349,
+      "all_405_exact": true,
+      "fp_mul_ops": 67410252,
+      "fp_mul_ops_over_r2": 553.445800937595,
+      "wall_seconds": 0.7808996000094339,
+      "counts": {
+        "P": 7037334,
+        "stage2": 28149336,
+        "corr": 26667792,
+        "dot": 5555790,
+        "triples": 41040,
+        "dots": 5555790
+      }
+    }
+  ],
+  "p15_bounded_probe": {
+    "curve": "p15_p16477_r16693",
+    "p": 16477,
+    "r": 16693,
+    "n": 130,
+    "probe": "value triple (0,0,0) x 6 slot3 variants (3 val + 3 deriv)",
+    "parity": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "counts": {
+      "P": 571220000,
+      "stage2": 571220000,
+      "corr": 1967498000,
+      "dot": 26364000
+    },
+    "bucketed_wall_seconds": 3.92228180001257,
+    "direct_wall_seconds": 11.299924699997064
+  },
+  "target": {
+    "formula": "27q+405h+L < r^2 = 278,656,249",
+    "best_exact_found": {
+      "h": 9,
+      "q_column_space_rank": 130,
+      "H_matrix_rank": 130,
+      "L_support_monomials": 292649449,
+      "27q_plus_405h": 7155,
+      "27q_plus_405h_plus_L": 292656604,
+      "target_r2": 278656249,
+      "can_be_less_than_r2": false
+    },
+    "reached": false,
+    "obstructions": [
+      "9-term exact digit mixed-cut identity has monomial support L=292,649,449 > r^2=278,656,249",
+      "fixed-cut address incidence rank is r^2 in all three cuts (permutation matrices / bijective pair maps)",
+      "bucket-only ideal-MM bound 4*5*1066*130^2=360,308,000 > r^2",
+      "r=5 exact elimination: 90 affine line-bundle terms do not span T_addr (rank 78<79); point-delta exact h=25=r^2"
+    ]
+  },
+  "interface": {
+    "provider": "mixed_cut_component_provider(p, A, B, P, Q, r)",
+    "returns": "component_sums=(S81,Sd81) in original factor order plus exact counts and mixed-cut metadata",
+    "brine_seam": "scripts/s4_mixed_cut_route_integration.py --provider mixed_cut --provider-module s4_mixed_cut_incidence_factorization --provider-function mixed_cut_component_provider"
+  },
+  "limits": [
+    "The 9-term identity is for the two-carry digit incidence tensor, verified by exact A/B pair factorization and 200k sampled quadruples; it is not yet a sub-r^2 contraction circuit because the four slot tables remain non-factorized under the digit map.",
+    "Exact fixed-cut rank r^2 is proven by bijectivity and explicitly checked as a permutation matrix for p19/r13 and p37/r31.",
+    "The r=5 line-bundle exact elimination is a synthetic generic instance; no exact F_p sub-r^2 mixed-cut decomposition was found in this seed family.",
+    "405-output provider parity verified on p19..p313; p15 verified on the bounded 6-output probe only. No 100x/256-bit/Lp claim."
+  ],
+  "wall_seconds": 17.646694700000808,
+  "peak_rss_kib": 340700,
+  "tool_versions": {
+    "python": "3.14.10",
+    "numpy": "2.5.5"
+  },
+  "input_sha256": {
+    "scripts/s4_mixed_cut_incidence_factorization.py": "7c520c17835b378dd65319ad10f25b1018d6c93110891fa39662062fd6894b15",
+    "scripts/s4_delta_optimized_circuit.py": "f5ccb6679a4b2bc9f43aa845903d6da852fccf89e7774640c1a3a0646451d7a1"
+  }
+}
