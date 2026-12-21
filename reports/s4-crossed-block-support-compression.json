@@ -1,0 +1,233 @@
+{
+  "gate": "s4-crossed-block-support-compression",
+  "status": "Supported, not verified (independent replay pending)",
+  "p15_block_accounting": {
+    "n": 130,
+    "r": 16693,
+    "p": 16477,
+    "delta": 207,
+    "r2": 278656249,
+    "blocks_found": 129,
+    "max_block": {
+      "c0": 0,
+      "A_size": 130,
+      "B_size": 16693,
+      "block_size": 2170090,
+      "cut": "13|24"
+    },
+    "block_sizes": {
+      "c0_0": 2170090,
+      "c0_128": 884729
+    },
+    "sample_c0_0_contained": true,
+    "target_L_prime_max": 278649093,
+    "advisor_example_87x87": {
+      "block_cells": 7569,
+      "L_prime": 278648681,
+      "L_prime_le_target": true,
+      "total_27q_405h10_L": 278656241,
+      "below_r2_by": 8,
+      "below_r2": true
+    },
+    "full_c0_0_block": {
+      "block_cells": 2170090,
+      "L_prime": 276486160,
+      "total_27q_405h10_L": 276493720,
+      "below_r2_by": 2162529,
+      "below_r2": true
+    },
+    "all_c0_blocks_partition": {
+      "blocks": 129,
+      "L_prime_charged": 129,
+      "total_27q_405h129_L": 55884,
+      "actual_expanded_monomials": 278656249,
+      "note": "blocks partition S exactly; charged L'=129 if each Cartesian block is charged once; actual expanded monomials stay r^2."
+    },
+    "actual_expanded_monomials": 278656249,
+    "actual_operations_note": "expanding each block cell costs |S|=r^2 monomial evaluations; charging a block once is valid only in the tensor/block-charging model unless table addresses factor (they do not factor in a digit 2+2 cut for all four addresses)."
+  },
+  "small_405_block_parity": [
+    {
+      "name": "canonical_p19_r13",
+      "p": 19,
+      "r": 13,
+      "n": 4,
+      "support_points": 169,
+      "block_cut": "13|24 (c=0 fixed)",
+      "block_cells": 52,
+      "residual_cells": 117,
+      "charged_L_prime": 118,
+      "charged_L_prime_below_r2": true,
+      "actual_monomials": 169,
+      "actual_equals_r2": true,
+      "value_81_exact": true,
+      "deriv_4x81_exact": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "all_405_exact": true,
+      "wall_seconds": 0.005854199989698827
+    },
+    {
+      "name": "larger_p37_r31",
+      "p": 37,
+      "r": 31,
+      "n": 6,
+      "support_points": 961,
+      "block_cut": "13|24 (c=0 fixed)",
+      "block_cells": 186,
+      "residual_cells": 775,
+      "charged_L_prime": 776,
+      "charged_L_prime_below_r2": true,
+      "actual_monomials": 961,
+      "actual_equals_r2": true,
+      "value_81_exact": true,
+      "deriv_4x81_exact": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "all_405_exact": true,
+      "wall_seconds": 0.010806999984197319
+    },
+    {
+      "name": "larger_p67_r73",
+      "p": 67,
+      "r": 73,
+      "n": 9,
+      "support_points": 5329,
+      "block_cut": "13|24 (c=0 fixed)",
+      "block_cells": 657,
+      "residual_cells": 4672,
+      "charged_L_prime": 4673,
+      "charged_L_prime_below_r2": true,
+      "actual_monomials": 5329,
+      "actual_equals_r2": true,
+      "value_81_exact": true,
+      "deriv_4x81_exact": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "all_405_exact": true,
+      "wall_seconds": 0.05133310001110658
+    },
+    {
+      "name": "larger_p313_r349",
+      "p": 313,
+      "r": 349,
+      "n": 19,
+      "support_points": 121801,
+      "block_cut": "13|24 (c=0 fixed)",
+      "block_cells": 6631,
+      "residual_cells": 115170,
+      "charged_L_prime": 115171,
+      "charged_L_prime_below_r2": true,
+      "actual_monomials": 121801,
+      "actual_equals_r2": true,
+      "value_81_exact": true,
+      "deriv_4x81_exact": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "all_405_exact": true,
+      "wall_seconds": 1.0766898999572732
+    }
+  ],
+  "controls": {
+    "independent_basis": {
+      "cut": "12|34",
+      "r2": 169,
+      "rank_before": 169,
+      "rank_after": 169,
+      "rank_is_r2": true,
+      "rank_preserved": true
+    },
+    "diagonal_merge": {
+      "p1": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "p2": [
+        0,
+        3,
+        1,
+        3
+      ],
+      "off_diagonal_cells": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          3
+        ]
+      ],
+      "off_diagonal_residual_values": [
+        0,
+        18
+      ],
+      "off_diagonal_detected": true
+    }
+  },
+  "p15_bounded_probe": {
+    "curve": "p15_p16477_r16693",
+    "p": 16477,
+    "r": 16693,
+    "probe": "value triple (0,0,0) x 6 slot3 variants (3 val + 3 deriv)",
+    "parity": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "counts": {
+      "P": 571220000,
+      "stage2": 571220000,
+      "corr": 1967498000,
+      "dot": 26364000
+    }
+  },
+  "verdict": {
+    "L_prime_below_r2_charged": true,
+    "total_below_r2_87x87": true,
+    "total_below_r2_full_block": true,
+    "actual_expanded_monomials": 278656249,
+    "actual_operations_below_r2": false,
+    "note": "L'<r^2 is achieved in the block-charging model (charged once per exact Cartesian block); actual expanded monomials remain r^2 unless a block's table contraction is further factorized (the four slot addresses do not factor across a digit 2+2 cut)."
+  },
+  "interface": {
+    "function": "p15_crossed_block_accounting() / block_charged_405_small(curve)",
+    "note": "exact 405 block+residual evaluator is exposed for small frames; 2ebe194 mixed_cut_component_provider remains the exact 405 provider for brine's seam."
+  },
+  "limits": [
+    "The 87x87 and full c0=0 blocks are exact Cartesian blocks contained in the p15 digit support; L' is a charged support, not a claim of r^2 actual multiplications.",
+    "405 block+residual parity verified on actual frames p19..p313; p15 uses the analytic block identity plus the already verified bounded 6-output probe.",
+    "Independent-basis and diagonal-merge controls pass on p19/r13; no 100x/256-bit/Lp claim."
+  ],
+  "wall_seconds": 17.073808999964967,
+  "peak_rss_kib": 349516,
+  "tool_versions": {
+    "python": "3.14.10",
+    "numpy": "2.5.5"
+  },
+  "input_sha256": {
+    "scripts/s4_crossed_block_support_compression.py": "c326711f3bc63ec42d7ec9fe2b261fdd0a9eee98eb4d6e3830a91e5077f9502b",
+    "scripts/s4_delta_optimized_circuit.py": "f5ccb6679a4b2bc9f43aa845903d6da852fccf89e7774640c1a3a0646451d7a1"
+  }
+}
