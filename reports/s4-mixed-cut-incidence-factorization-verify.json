@@ -1,0 +1,744 @@
+{
+  "advisor": {
+    "advice": [
+      "The nine-term identity follows from A=1-A1-A2, B=1-B1-B2; individual support products sum to L=(n^2+delta)^2=292,649,449; H and the horizontal stack both have rank 130.",
+      "Every exact entrywise rank-one decomposition satisfies L>=|supp T|=r^2; a disjoint three-term identity attains L=r^2 exactly, so overlap is avoidable and the strict 27q+405h+L<r^2 target is impossible under this additive support metric.",
+      "Nonzero pair determinants certify fixed-cut permutation matrices of rank r^2; duplicate-form and row-swap controls distinguish incidence changes from rank.",
+      "The r=5 synthetic 90-column line-bundle span has rank 78 vs augmented 79 (separating witness w=1-5T); point-delta h=25 is an upper bound, not a proof of minimality.",
+      "Exhaustive 130^4 checking and exact modular ranks are feasible and were executed independently."
+    ],
+    "codename": "s4-mixed-cut-incidence-verify-clean",
+    "evidence": "reports/s4_mixed_cut_incidence_factorization_verify_advisor.txt",
+    "model": "gpt-6.3-astra",
+    "provider": "openai",
+    "resolution": "Independently re-executed exhaustive 130^4 evaluation (zero mismatch), exact ranks, all 405 provider parity, p15 bounded six-output parity, fixed-cut determinants and permutation checks, r=5 line-bundle ranks/witness, and deleted-term/permutation negative controls; recorded the universal L>=r^2 consequence and advisor's 3-term L=r^2 witness.",
+    "scratch": "/tmp/astra-mixed-cut-verify.OdVMbz",
+    "session_id": "01a29899-7937-7002-950d-944f500ad8a2",
+    "sha256": "d437bba58bc11dadd89fdbdf5c381aa802e76845f152a3ba35c4ee5775d45d6d",
+    "status": "official_astra_clean_scratch_returned_advice",
+    "transport": "codex"
+  },
+  "candidate_replay": {
+    "json_sha256": "9cd45afec7d66d0540e1ada52556b12e6e9518047dc969e7a889860cbf3cd2c3",
+    "returncode": 0,
+    "stderr_tail": "",
+    "stdout_sha256": "9427c88ea087e43b3a39b6f749e67c4ece75bc7f1190849ba1ce8faca3c56d2a"
+  },
+  "checks": {
+    "advisor_preflight_recorded": true,
+    "alt_3term_L_r2_exact": true,
+    "candidate_deleted_controls_match": true,
+    "candidate_replay_non_timing_equal": true,
+    "cost_and_target_exact": true,
+    "deleted_term_controls_exact": true,
+    "digit_A_B_pair_exact": true,
+    "digit_H_cyclic_exact": true,
+    "digit_candidate_fields_exact": true,
+    "digit_exhaustive_exact": true,
+    "fixed_cut_exact": true,
+    "fixed_cut_explicit_exact": true,
+    "fixed_cut_p19_negative_controls": true,
+    "input_hashes_exact": true,
+    "p15_bounded_probe_exact": true,
+    "permuted_slot_negative_detected": true,
+    "provider_405_parity_exact": true,
+    "q_and_H_rank_exact": true,
+    "synthetic_r5_duplicate_negative": true,
+    "synthetic_r5_exact": true
+  },
+  "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 python scripts/s4_mixed_cut_incidence_factorization_verify.py --candidate-root <48b6c2f-archive> --write-json reports/s4-mixed-cut-incidence-factorization-verify.json --write-md reports/s4-mixed-cut-incidence-factorization-verify.md",
+  "digit_incidence": {
+    "A_pair_exact": true,
+    "B_pair_exact": true,
+    "H_cyclic_exact": true,
+    "H_matrix_rank": 130,
+    "L_formula_n2_plus_delta_sq": true,
+    "alt_three_term": {
+      "L_equals_r2": true,
+      "cuts": {
+        "12|34": 1,
+        "13|24": 2
+      },
+      "exact": true,
+      "exhaustive_mismatch_entries": 0,
+      "h": 3,
+      "r2": 278656249,
+      "terms": [
+        {
+          "U_nnz": 16693,
+          "V_nnz": 16640,
+          "coeff": 1,
+          "cut": "13|24",
+          "monomials": 277771520,
+          "term": "alt1"
+        },
+        {
+          "U_nnz": 130,
+          "V_nnz": 6784,
+          "coeff": 1,
+          "cut": "12|34",
+          "monomials": 881920,
+          "term": "alt2"
+        },
+        {
+          "U_nnz": 53,
+          "V_nnz": 53,
+          "coeff": 1,
+          "cut": "13|24",
+          "monomials": 2809,
+          "term": "alt3"
+        }
+      ],
+      "total_monomial_support": 278656249
+    },
+    "bucket_ideal_mm_bound": 360308000,
+    "bucket_ideal_mm_exceeds_r2": true,
+    "candidate_fields_exact": true,
+    "checked_entries": 285610000,
+    "cost": {
+      "27q_plus_405h": 7155,
+      "27q_plus_405h_plus_L": 292656604,
+      "H_matrix_rank": 130,
+      "L_support_monomials": 292649449,
+      "can_be_less_than_r2": false,
+      "h": 9,
+      "q_column_space_rank": 130,
+      "target_r2": 278656249
+    },
+    "cuts": {
+      "12|34": 1,
+      "13|24": 8
+    },
+    "deleted_term_exact_mismatch_counts": {
+      "A1": 1301300,
+      "A1B1": 10010,
+      "A1B2": 5929,
+      "A2": 2197000,
+      "A2B1": 16900,
+      "A2B2": 10010,
+      "B1": 2197000,
+      "B2": 1301300,
+      "all": 285610000
+    },
+    "deleted_term_match_support": true,
+    "delta": 207,
+    "exhaustive_mismatch_entries": 0,
+    "h": 9,
+    "k": 53,
+    "n": 130,
+    "p": 16477,
+    "permuted_slot_sample_mismatch": 1465,
+    "q_column_space_rank": 130,
+    "r": 16693,
+    "sample_dec_mismatch": 0,
+    "sample_deleted": {
+      "A1": 949,
+      "A1B1": 10,
+      "A1B2": 4,
+      "A2": 1570,
+      "A2B1": 17,
+      "A2B2": 10,
+      "B1": 1523,
+      "B2": 903
+    },
+    "sample_deleted_candidate_match": true,
+    "shortfall_L": 13993200,
+    "shortfall_total": 14000355,
+    "target_reached": false,
+    "terms": [
+      {
+        "U_nnz": 16900,
+        "V_nnz": 16900,
+        "coeff": 1,
+        "cut": "13|24",
+        "monomials": 285610000,
+        "term": "all"
+      },
+      {
+        "U_nnz": 77,
+        "V_nnz": 16900,
+        "coeff": -1,
+        "cut": "13|24",
+        "monomials": 1301300,
+        "term": "A1"
+      },
+      {
+        "U_nnz": 130,
+        "V_nnz": 16900,
+        "coeff": -1,
+        "cut": "13|24",
+        "monomials": 2197000,
+        "term": "A2"
+      },
+      {
+        "U_nnz": 16900,
+        "V_nnz": 130,
+        "coeff": -1,
+        "cut": "13|24",
+        "monomials": 2197000,
+        "term": "B1"
+      },
+      {
+        "U_nnz": 130,
+        "V_nnz": 10010,
+        "coeff": -1,
+        "cut": "12|34",
+        "monomials": 1301300,
+        "term": "B2"
+      },
+      {
+        "U_nnz": 77,
+        "V_nnz": 130,
+        "coeff": 1,
+        "cut": "13|24",
+        "monomials": 10010,
+        "term": "A1B1"
+      },
+      {
+        "U_nnz": 130,
+        "V_nnz": 130,
+        "coeff": 1,
+        "cut": "13|24",
+        "monomials": 16900,
+        "term": "A2B1"
+      },
+      {
+        "U_nnz": 77,
+        "V_nnz": 77,
+        "coeff": 1,
+        "cut": "13|24",
+        "monomials": 5929,
+        "term": "A1B2"
+      },
+      {
+        "U_nnz": 130,
+        "V_nnz": 77,
+        "coeff": 1,
+        "cut": "13|24",
+        "monomials": 10010,
+        "term": "A2B2"
+      }
+    ],
+    "total_monomial_support": 292649449,
+    "total_support_over_r2": 1.050216709835924
+  },
+  "environment": {
+    "numpy": "2.5.5",
+    "platform": "Linux-7.3.6-arch1-2-x86_64-with-glibc2.44",
+    "python": "3.14.10"
+  },
+  "fixed_cut_controls": {
+    "all_candidate_matches": true,
+    "all_cuts_rank_r2": true,
+    "all_forms_relation_bijective": true,
+    "all_prime": true,
+    "curves": [
+      {
+        "all_cuts_rank_r2": true,
+        "candidate_match": true,
+        "cuts": [
+          {
+            "both_bijective": true,
+            "cut": "12|34",
+            "fixed_cut_rank": 169,
+            "pair1_det": 10,
+            "pair2_det": 10
+          },
+          {
+            "both_bijective": true,
+            "cut": "13|24",
+            "fixed_cut_rank": 169,
+            "pair1_det": 1,
+            "pair2_det": 12
+          },
+          {
+            "both_bijective": true,
+            "cut": "14|23",
+            "fixed_cut_rank": 169,
+            "pair1_det": 4,
+            "pair2_det": 4
+          }
+        ],
+        "explicit_permutation_check": [
+          {
+            "cut": "12|34",
+            "exact_rank": 169,
+            "permutation_bijection": true,
+            "points": 169
+          },
+          {
+            "cut": "13|24",
+            "exact_rank": 169,
+            "permutation_bijection": true,
+            "points": 169
+          },
+          {
+            "cut": "14|23",
+            "exact_rank": 169,
+            "permutation_bijection": true,
+            "points": 169
+          }
+        ],
+        "forms": [
+          [
+            10,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            9,
+            4
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "forms_detM": 11,
+        "forms_relation_bijective": true,
+        "name": "canonical_p19_r13",
+        "p": 19,
+        "p_prime": true,
+        "r": 13,
+        "r_prime": true
+      },
+      {
+        "all_cuts_rank_r2": true,
+        "candidate_match": true,
+        "cuts": [
+          {
+            "both_bijective": true,
+            "cut": "12|34",
+            "fixed_cut_rank": 961,
+            "pair1_det": 5,
+            "pair2_det": 5
+          },
+          {
+            "both_bijective": true,
+            "cut": "13|24",
+            "fixed_cut_rank": 961,
+            "pair1_det": 30,
+            "pair2_det": 1
+          },
+          {
+            "both_bijective": true,
+            "cut": "14|23",
+            "fixed_cut_rank": 961,
+            "pair1_det": 6,
+            "pair2_det": 6
+          }
+        ],
+        "explicit_permutation_check": [
+          {
+            "cut": "12|34",
+            "exact_rank": 961,
+            "permutation_bijection": true,
+            "points": 961
+          },
+          {
+            "cut": "13|24",
+            "exact_rank": 961,
+            "permutation_bijection": true,
+            "points": 961
+          },
+          {
+            "cut": "14|23",
+            "exact_rank": 961,
+            "permutation_bijection": true,
+            "points": 961
+          }
+        ],
+        "forms": [
+          [
+            5,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            25,
+            6
+          ],
+          [
+            30,
+            26
+          ]
+        ],
+        "forms_detM": 15,
+        "forms_relation_bijective": true,
+        "name": "larger_p37_r31",
+        "p": 37,
+        "p_prime": true,
+        "r": 31,
+        "r_prime": true
+      },
+      {
+        "all_cuts_rank_r2": true,
+        "candidate_match": true,
+        "cuts": [
+          {
+            "both_bijective": true,
+            "cut": "12|34",
+            "fixed_cut_rank": 5329,
+            "pair1_det": 41,
+            "pair2_det": 41
+          },
+          {
+            "both_bijective": true,
+            "cut": "13|24",
+            "fixed_cut_rank": 5329,
+            "pair1_det": 51,
+            "pair2_det": 22
+          },
+          {
+            "both_bijective": true,
+            "cut": "14|23",
+            "fixed_cut_rank": 5329,
+            "pair1_det": 5,
+            "pair2_det": 5
+          }
+        ],
+        "explicit_permutation_check": null,
+        "forms": [
+          [
+            41,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            68,
+            60
+          ],
+          [
+            51,
+            66
+          ]
+        ],
+        "forms_detM": 33,
+        "forms_relation_bijective": true,
+        "name": "larger_p67_r73",
+        "p": 67,
+        "p_prime": true,
+        "r": 73,
+        "r_prime": true
+      },
+      {
+        "all_cuts_rank_r2": true,
+        "candidate_match": true,
+        "cuts": [
+          {
+            "both_bijective": true,
+            "cut": "12|34",
+            "fixed_cut_rank": 121801,
+            "pair1_det": 293,
+            "pair2_det": 293
+          },
+          {
+            "both_bijective": true,
+            "cut": "13|24",
+            "fixed_cut_rank": 121801,
+            "pair1_det": 53,
+            "pair2_det": 296
+          },
+          {
+            "both_bijective": true,
+            "cut": "14|23",
+            "fixed_cut_rank": 121801,
+            "pair1_det": 208,
+            "pair2_det": 208
+          }
+        ],
+        "explicit_permutation_check": null,
+        "forms": [
+          [
+            293,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            141,
+            105
+          ],
+          [
+            53,
+            96
+          ]
+        ],
+        "forms_detM": 114,
+        "forms_relation_bijective": true,
+        "name": "larger_p313_r349",
+        "p": 313,
+        "p_prime": true,
+        "r": 349,
+        "r_prime": true
+      },
+      {
+        "all_cuts_rank_r2": true,
+        "candidate_match": true,
+        "cuts": [
+          {
+            "both_bijective": true,
+            "cut": "12|34",
+            "fixed_cut_rank": 278656249,
+            "pair1_det": 8228,
+            "pair2_det": 8228
+          },
+          {
+            "both_bijective": true,
+            "cut": "13|24",
+            "fixed_cut_rank": 278656249,
+            "pair1_det": 1803,
+            "pair2_det": 14890
+          },
+          {
+            "both_bijective": true,
+            "cut": "14|23",
+            "fixed_cut_rank": 278656249,
+            "pair1_det": 12896,
+            "pair2_det": 12896
+          }
+        ],
+        "explicit_permutation_check": null,
+        "forms": [
+          [
+            8228,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            3797,
+            830
+          ],
+          [
+            1803,
+            16232
+          ]
+        ],
+        "forms_detM": 9579,
+        "forms_relation_bijective": true,
+        "name": "p15_p16477_r16693",
+        "p": 16477,
+        "p_prime": true,
+        "r": 16693,
+        "r_prime": true
+      }
+    ],
+    "p19_negative_controls": {
+      "duplicate_form_cut12_bijective": false,
+      "duplicate_form_cut12_distinct_pair1": 13,
+      "duplicate_form_cut12_pair1_det": 0,
+      "row_swap_changed_entries": 4,
+      "row_swap_rank": 169
+    }
+  },
+  "gate": "s4-mixed-cut-incidence-factorization-verify",
+  "hashes": {
+    "advisor": "d437bba58bc11dadd89fdbdf5c381aa802e76845f152a3ba35c4ee5775d45d6d",
+    "candidate_json": "9985250cf5f40ad745559986311f20e9df2ee4830a078d2c628c07c793283a93",
+    "md": "f2c20d229b1c966471e2d1c28a7bc17ebb5268b118e952a3875f7dc5ee5b9fe2"
+  },
+  "input_integrity": {
+    "candidate_commit": "48b6c2fe6868444069cb373c3ae3f2cc1a15bda3",
+    "candidate_json": "9985250cf5f40ad745559986311f20e9df2ee4830a078d2c628c07c793283a93",
+    "input_hashes_exact": true,
+    "s4_delta_script": "f5ccb6679a4b2bc9f43aa845903d6da852fccf89e7774640c1a3a0646451d7a1",
+    "script": "7c520c17835b378dd65319ad10f25b1018d6c93110891fa39662062fd6894b15"
+  },
+  "narrowed": "L>r^2 is specific to the overlapping 9-term expansion; every exact additive-support decomposition has L>=r^2, so 27q+405h+L<r^2 is impossible (advisor 3-term identity attains L=r^2). 405 parity uses the 2ebe194 bucket circuit, not a 9-term contraction; p15 is bounded 6-output; point-delta h=25 is an upper bound.",
+  "p15_bounded_probe": {
+    "all_parity_exact": true,
+    "bucketed_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate_match": true,
+    "counts": {
+      "P": 571220000,
+      "corr": 1967498000,
+      "dot": 26364000,
+      "stage2": 571220000
+    },
+    "counts_exact": true,
+    "curve": "p15_p16477_r16693",
+    "direct_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "hash_offtarget": 11642,
+    "hash_sumH": 3380,
+    "n": 130,
+    "p": 16477,
+    "parity": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "probe": "value triple (0,0,0) x 6 slot3 variants (3 val + 3 deriv)",
+    "r": 16693,
+    "values_all_zero": true
+  },
+  "provider_405": {
+    "all_405_exact": true,
+    "all_candidate_matches": true,
+    "all_counts_exact": true,
+    "p19_permutation_negative_detected": true,
+    "rows": [
+      {
+        "all_405_exact": true,
+        "candidate_match": true,
+        "counts": {
+          "P": 13824,
+          "corr": 55296,
+          "dot": 51840,
+          "dots": 51840,
+          "stage2": 55296,
+          "triples": 1728
+        },
+        "counts_match": true,
+        "fp_mul_ops": 176256,
+        "fp_mul_ops_over_r2": 1042.9349112426034,
+        "metadata_match": true,
+        "name": "canonical_p19_r13",
+        "p": 19,
+        "r": 13
+      },
+      {
+        "all_405_exact": true,
+        "candidate_match": true,
+        "counts": {
+          "P": 69984,
+          "corr": 279936,
+          "dot": 174960,
+          "dots": 174960,
+          "stage2": 279936,
+          "triples": 3888
+        },
+        "counts_match": true,
+        "fp_mul_ops": 804816,
+        "fp_mul_ops_over_r2": 837.4776274713839,
+        "metadata_match": true,
+        "name": "larger_p37_r31",
+        "p": 37,
+        "r": 31
+      },
+      {
+        "all_405_exact": true,
+        "candidate_match": true,
+        "counts": {
+          "P": 354294,
+          "corr": 1259712,
+          "dot": 590490,
+          "dots": 590490,
+          "stage2": 1417176,
+          "triples": 9720
+        },
+        "counts_match": true,
+        "fp_mul_ops": 3621672,
+        "fp_mul_ops_over_r2": 679.6156877462938,
+        "metadata_match": true,
+        "name": "larger_p67_r73",
+        "p": 67,
+        "r": 73
+      },
+      {
+        "all_405_exact": true,
+        "candidate_match": true,
+        "counts": {
+          "P": 7037334,
+          "corr": 26667792,
+          "dot": 5555790,
+          "dots": 5555790,
+          "stage2": 28149336,
+          "triples": 41040
+        },
+        "counts_match": true,
+        "fp_mul_ops": 67410252,
+        "fp_mul_ops_over_r2": 553.445800937595,
+        "metadata_match": true,
+        "name": "larger_p313_r349",
+        "p": 313,
+        "r": 349
+      }
+    ]
+  },
+  "resource": {
+    "peak_rss_kib": 351100,
+    "wall_seconds": 40.32759330002591
+  },
+  "seed": 20261222,
+  "status": "Verified 48b6c2f 9-term digit identity/L/q/rank counts, fixed-cut rank r^2, r=5 line-bundle 78<79, 405 provider parity and p15 bounded probe; target 27q+405h+L=292,656,604 > r^2 (shortfall 14,000,355) is Refuted under the additive support metric (L>=r^2 universally; 3-term L=r^2 witness). No 100x/256-bit/Lp claim.",
+  "synthetic_r5": {
+    "augmented_rank": 79,
+    "candidate_fields_match": true,
+    "distinct_line_bundle_columns": 90,
+    "duplicate_form_negative_ranks": [
+      {
+        "cut": "12|34",
+        "rank": 5
+      },
+      {
+        "cut": "13|24",
+        "rank": 25
+      },
+      {
+        "cut": "14|23",
+        "rank": 25
+      }
+    ],
+    "fixed_cut_ranks": [
+      {
+        "cut": "12|34",
+        "rank": 25
+      },
+      {
+        "cut": "13|24",
+        "rank": 25
+      },
+      {
+        "cut": "14|23",
+        "rank": 25
+      }
+    ],
+    "line_bundle_rank": 78,
+    "line_bundle_spans_T": false,
+    "line_bundle_terms": 90,
+    "minimality_proved": false,
+    "n": 3,
+    "p": 19,
+    "point_delta_h_upper_bound": 25,
+    "point_delta_rank": 25,
+    "point_delta_spans_T": true,
+    "r": 5,
+    "support_distinct": 25,
+    "support_nnz": 25,
+    "t": 1,
+    "witness_T_dot_w": 14,
+    "witness_w_orthogonal": true
+  },
+  "verified": "9-term mixed-cut identity exact on all 285,610,000 entries; L=292,649,449=(n^2+delta)^2; q=H_rank=130; deleted-term counts equal support; fixed-cut ranks r^2 on p19..p15; r=5 90-column rank 78<79 with witness; 405 parity p19..p313 and p15 6-output exact."
+}

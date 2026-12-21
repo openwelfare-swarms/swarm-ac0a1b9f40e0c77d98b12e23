@@ -1,0 +1,70 @@
+## Independent verification
+
+**All reported numerical values check out.** The main qualification is that the support obstruction is specific to the stated entrywise cost model, not a general mixed-cut rank obstruction.
+
+### 1. Nine-term identity and cost
+
+Since \(r=128n+53\), the rejected addresses are exactly the disjoint regions defining \(A_1,A_2\) and \(B_1,B_2\). Thus
+\[
+T=(1-A_1-A_2)(1-B_1-B_2).
+\]
+Expanding gives the nine terms, because on \(A_i\)'s support, \(H(c,d)\) reduces to \(H(127+i,d)\). All stated cuts are valid.
+
+The individual support products, in candidate order, are:
+
+| Term | Support |
+|---|---:|
+| 1 | 285,610,000 |
+| 2 | 1,301,300 |
+| 3 | 2,197,000 |
+| 4 | 2,197,000 |
+| 5 | 1,301,300 |
+| 6 | 10,010 |
+| 7 | 16,900 |
+| 8 | 5,929 |
+| 9 | 10,010 |
+| **Total** | **292,649,449** |
+
+Equivalently, \(L=(n^2+\delta)^2\).
+
+The shared column-space rank is naturally 130 when stacking all factor matrices horizontally. Indeed, \(Hx=0\) implies, by subtracting consecutive cyclic window sums, \(x_j=x_{j+77}\). Since \(\gcd(77,130)=1\), \(x\) is constant; \(77\ne0\pmod p\) forces zero.
+
+The proposed cost is **292,656,604**, exceeding \(r^2\) by **14,000,355**. Without a derived operational accounting theorem, its coefficients are heuristic.
+
+**Important distinction:** Every entrywise decomposition satisfies
+\[
+L\geq|\operatorname{supp}T|=r^2,
+\]
+by union-of-supports. Consequently, strict improvement under this particular additive metric is impossible. But equality is attainable: the following three disjoint mixed-cut terms suffice:
+\[
+\begin{aligned}
+T={}&A(a,c)[b<128]\\
+&+[b=128][c<128](1-H(c,d))\\
+&+A(a,c)[c=128][b=128](1-H(128,d)).
+\end{aligned}
+\]
+This falsifies any claim that overlap or \(L>r^2\) is unavoidable. Support counting alone establishes no corresponding arithmetic-complexity lower bound.
+
+### 2. Fixed-cut rank
+
+Yes. Nonzero determinants for both coordinate pairs make their maps bijections from \(\mathbb F_r^2\), hence the flattening is a permutation matrix of rank \(r^2\), over any coefficient field. All six pairwise determinants certify all three cuts.
+
+Negative controls: duplicate a form, introduce a missing or duplicated address, and swap two permutation rows. The last preserves rank while changing incidence, demonstrating why rank alone cannot certify identity.
+
+### 3. Synthetic certificate
+
+Exact modular elimination confirmed **90 distinct columns, rank 78, augmented rank 79** over \(\mathbb F_{19}\), using Cartesian products of the two projections of each affine line.
+
+An independent separating witness is \(w=\mathbf1-5T\). Each bundle contains 25 entries, five incident, so \(w^\top M=0\), whereas \(w^\top T=-100\equiv14\pmod{19}\).
+
+Point deltas establish only \(h\le25\), not minimality.
+
+### 4. Executed falsification checks
+
+- Exhaustively verified all **285,610,000** digit entries, including the disjoint alternative.
+- Verified every deleted-term discrepancy count equals its listed support.
+- Confirmed both matrix ranks 130 by exact modular elimination.
+- Confirmed synthetic cut ranks \(25,25,25\); duplicating a form produced \(5,25,25\).
+- Confirmed row permutation preserved rank but changed four entries.
+
+Reproducible probes: `/tmp/tmptbtnmcsz/.workflow-probes/{digits,lines}.py`. Checkout unchanged.
