@@ -1,0 +1,4021 @@
+{
+  "gate": "s4-open-row-telescoping",
+  "status": "Refuted on actual p19 row 0 (exact rank certificate); independent replay pending",
+  "certificate": {
+    "equation": "F_x = a_y(F_{x+1}-F_x) + b_y(F_{x+2}-F_{x+1}) for 0<=x<r-2",
+    "boundary_identity": "sum_x F_x = a_y(F_{r-2}-F_0)+b_y(F_{r-1}-F_1)+F_{r-2}+F_{r-1}",
+    "F": "405-output four-factor contribution at grid (x,y) over F_p",
+    "certificate_condition": "rank(A)=rank([A|R]) for A=[D0,D1], R=F_{0..r-3}"
+  },
+  "primary_orientation_results": [
+    {
+      "curve": "canonical_p19_r13",
+      "p": 19,
+      "r": 13,
+      "vary": "h",
+      "consistent_rows": 0,
+      "inconsistent_rows": 13,
+      "total_rows": 13,
+      "first_inconsistent": {
+        "row_y": 0,
+        "rank_A": 2,
+        "rank_aug": 3,
+        "a": 0,
+        "b": 0,
+        "first_bad": {
+          "flat_index": 80,
+          "x": 0,
+          "output_index": 80,
+          "output_label": "value(2, 2, 2, 2)"
+        },
+        "boundary_mismatch_outputs_on_row": 389
+      },
+      "boundary_mismatch_rows": 13,
+      "boundary_mismatch_outputs": 5009,
+      "direct_405_parity": {
+        "exact": true,
+        "mismatches": 0,
+        "checked_outputs": 405
+      },
+      "rows": [
+        {
+          "y": 0,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 0,
+          "b": 0,
+          "first_bad": {
+            "flat_index": 80,
+            "x": 0,
+            "output_index": 80,
+            "output_label": "value(2, 2, 2, 2)"
+          },
+          "boundary_mismatches": 389
+        },
+        {
+          "y": 1,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 18,
+          "b": 18,
+          "first_bad": {
+            "flat_index": 18,
+            "x": 0,
+            "output_index": 18,
+            "output_label": "value(0, 2, 0, 0)"
+          },
+          "boundary_mismatches": 386
+        },
+        {
+          "y": 2,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 18,
+          "b": 0,
+          "first_bad": {
+            "flat_index": 6,
+            "x": 0,
+            "output_index": 6,
+            "output_label": "value(0, 0, 2, 0)"
+          },
+          "boundary_mismatches": 387
+        },
+        {
+          "y": 3,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 16,
+          "b": 0,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 384
+        },
+        {
+          "y": 4,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 18,
+          "b": 18,
+          "first_bad": {
+            "flat_index": 6,
+            "x": 0,
+            "output_index": 6,
+            "output_label": "value(0, 0, 2, 0)"
+          },
+          "boundary_mismatches": 386
+        },
+        {
+          "y": 5,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 17,
+          "b": 16,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 384
+        },
+        {
+          "y": 6,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 15,
+          "b": 2,
+          "first_bad": {
+            "flat_index": 3,
+            "x": 0,
+            "output_index": 3,
+            "output_label": "value(0, 0, 1, 0)"
+          },
+          "boundary_mismatches": 389
+        },
+        {
+          "y": 7,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 18,
+          "b": 0,
+          "first_bad": {
+            "flat_index": 18,
+            "x": 0,
+            "output_index": 18,
+            "output_label": "value(0, 2, 0, 0)"
+          },
+          "boundary_mismatches": 385
+        },
+        {
+          "y": 8,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 17,
+          "b": 11,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 381
+        },
+        {
+          "y": 9,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 18,
+          "b": 18,
+          "first_bad": {
+            "flat_index": 54,
+            "x": 0,
+            "output_index": 54,
+            "output_label": "value(2, 0, 0, 0)"
+          },
+          "boundary_mismatches": 381
+        },
+        {
+          "y": 10,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 8,
+          "b": 16,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 387
+        },
+        {
+          "y": 11,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 18,
+          "b": 0,
+          "first_bad": {
+            "flat_index": 54,
+            "x": 0,
+            "output_index": 54,
+            "output_label": "value(2, 0, 0, 0)"
+          },
+          "boundary_mismatches": 391
+        },
+        {
+          "y": 12,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 18,
+          "b": 18,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 379
+        }
+      ],
+      "wall_seconds": 0.027
+    },
+    {
+      "curve": "larger_p37_r31",
+      "p": 37,
+      "r": 31,
+      "vary": "h",
+      "consistent_rows": 0,
+      "inconsistent_rows": 31,
+      "total_rows": 31,
+      "first_inconsistent": {
+        "row_y": 0,
+        "rank_A": 2,
+        "rank_aug": 3,
+        "a": 0,
+        "b": 0,
+        "first_bad": {
+          "flat_index": 80,
+          "x": 0,
+          "output_index": 80,
+          "output_label": "value(2, 2, 2, 2)"
+        },
+        "boundary_mismatch_outputs_on_row": 389
+      },
+      "boundary_mismatch_rows": 31,
+      "boundary_mismatch_outputs": 12198,
+      "direct_405_parity": {
+        "exact": true,
+        "mismatches": 0,
+        "checked_outputs": 405
+      },
+      "rows": [
+        {
+          "y": 0,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 0,
+          "b": 0,
+          "first_bad": {
+            "flat_index": 80,
+            "x": 0,
+            "output_index": 80,
+            "output_label": "value(2, 2, 2, 2)"
+          },
+          "boundary_mismatches": 389
+        },
+        {
+          "y": 1,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 33,
+          "b": 11,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 384
+        },
+        {
+          "y": 2,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 18,
+          "b": 22,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 393
+        },
+        {
+          "y": 3,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 24,
+          "b": 21,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 397
+        },
+        {
+          "y": 4,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 17,
+          "b": 13,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 394
+        },
+        {
+          "y": 5,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 36,
+          "b": 36,
+          "first_bad": {
+            "flat_index": 54,
+            "x": 0,
+            "output_index": 54,
+            "output_label": "value(2, 0, 0, 0)"
+          },
+          "boundary_mismatches": 392
+        },
+        {
+          "y": 6,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 2,
+          "b": 34,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 391
+        },
+        {
+          "y": 7,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 23,
+          "b": 22,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 394
+        },
+        {
+          "y": 8,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 29,
+          "b": 32,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 397
+        },
+        {
+          "y": 9,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 36,
+          "b": 0,
+          "first_bad": {
+            "flat_index": 6,
+            "x": 0,
+            "output_index": 6,
+            "output_label": "value(0, 0, 2, 0)"
+          },
+          "boundary_mismatches": 395
+        },
+        {
+          "y": 10,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 23,
+          "b": 8,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 395
+        },
+        {
+          "y": 11,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 15,
+          "b": 35,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 396
+        },
+        {
+          "y": 12,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 36,
+          "b": 0,
+          "first_bad": {
+            "flat_index": 18,
+            "x": 0,
+            "output_index": 18,
+            "output_label": "value(0, 2, 0, 0)"
+          },
+          "boundary_mismatches": 391
+        },
+        {
+          "y": 13,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 24,
+          "b": 2,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 398
+        },
+        {
+          "y": 14,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 4,
+          "b": 30,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 393
+        },
+        {
+          "y": 15,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 12,
+          "b": 1,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 396
+        },
+        {
+          "y": 16,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 19,
+          "b": 26,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 391
+        },
+        {
+          "y": 17,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 36,
+          "b": 36,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 390
+        },
+        {
+          "y": 18,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 36,
+          "b": 0,
+          "first_bad": {
+            "flat_index": 54,
+            "x": 0,
+            "output_index": 54,
+            "output_label": "value(2, 0, 0, 0)"
+          },
+          "boundary_mismatches": 394
+        },
+        {
+          "y": 19,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 16,
+          "b": 6,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 393
+        },
+        {
+          "y": 20,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 31,
+          "b": 18,
+          "first_bad": {
+            "flat_index": 0,
+            "x": 0,
+            "output_index": 0,
+            "output_label": "value(0, 0, 0, 0)"
+          },
+          "boundary_mismatches": 392
+        },
+        {
+          "y": 21,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 22,
+          "b": 26,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 393
+        },
+        {
+          "y": 22,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 26,
+          "b": 23,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 394
+        },
+        {
+          "y": 23,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 0,
+          "b": 30,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 396
+        },
+        {
+          "y": 24,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 36,
+          "b": 36,
+          "first_bad": {
+            "flat_index": 18,
+            "x": 0,
+            "output_index": 18,
+            "output_label": "value(0, 2, 0, 0)"
+          },
+          "boundary_mismatches": 394
+        },
+        {
+          "y": 25,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 17,
+          "b": 36,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 393
+        },
+        {
+          "y": 26,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 15,
+          "b": 16,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 391
+        },
+        {
+          "y": 27,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 32,
+          "b": 4,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 398
+        },
+        {
+          "y": 28,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 35,
+          "b": 9,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 394
+        },
+        {
+          "y": 29,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 23,
+          "b": 26,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 392
+        },
+        {
+          "y": 30,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 28,
+          "b": 14,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 398
+        }
+      ],
+      "wall_seconds": 0.07
+    },
+    {
+      "curve": "larger_p67_r73",
+      "p": 67,
+      "r": 73,
+      "vary": "h",
+      "consistent_rows": 0,
+      "inconsistent_rows": 73,
+      "total_rows": 73,
+      "first_inconsistent": {
+        "row_y": 0,
+        "rank_A": 2,
+        "rank_aug": 3,
+        "a": 0,
+        "b": 0,
+        "first_bad": {
+          "flat_index": 80,
+          "x": 0,
+          "output_index": 80,
+          "output_label": "value(2, 2, 2, 2)"
+        },
+        "boundary_mismatch_outputs_on_row": 391
+      },
+      "boundary_mismatch_rows": 73,
+      "boundary_mismatch_outputs": 29075,
+      "direct_405_parity": {
+        "exact": true,
+        "mismatches": 0,
+        "checked_outputs": 405
+      },
+      "rows": [
+        {
+          "y": 0,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 0,
+          "b": 0,
+          "first_bad": {
+            "flat_index": 80,
+            "x": 0,
+            "output_index": 80,
+            "output_label": "value(2, 2, 2, 2)"
+          },
+          "boundary_mismatches": 391
+        },
+        {
+          "y": 1,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 18,
+          "b": 63,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 396
+        },
+        {
+          "y": 2,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 29,
+          "b": 21,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 400
+        },
+        {
+          "y": 3,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 66,
+          "b": 0,
+          "first_bad": {
+            "flat_index": 18,
+            "x": 0,
+            "output_index": 18,
+            "output_label": "value(0, 2, 0, 0)"
+          },
+          "boundary_mismatches": 398
+        },
+        {
+          "y": 4,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 28,
+          "b": 17,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 401
+        },
+        {
+          "y": 5,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 24,
+          "b": 16,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 399
+        },
+        {
+          "y": 6,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 66,
+          "b": 66,
+          "first_bad": {
+            "flat_index": 18,
+            "x": 0,
+            "output_index": 18,
+            "output_label": "value(0, 2, 0, 0)"
+          },
+          "boundary_mismatches": 388
+        },
+        {
+          "y": 7,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 48,
+          "b": 20,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 401
+        },
+        {
+          "y": 8,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 22,
+          "b": 49,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 396
+        },
+        {
+          "y": 9,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 17,
+          "b": 54,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 395
+        },
+        {
+          "y": 10,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 42,
+          "b": 49,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 398
+        },
+        {
+          "y": 11,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 51,
+          "b": 60,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 396
+        },
+        {
+          "y": 12,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 19,
+          "b": 31,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 403
+        },
+        {
+          "y": 13,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 46,
+          "b": 60,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 401
+        },
+        {
+          "y": 14,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 24,
+          "b": 47,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 396
+        },
+        {
+          "y": 15,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 49,
+          "b": 63,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 400
+        },
+        {
+          "y": 16,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 29,
+          "b": 54,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 398
+        },
+        {
+          "y": 17,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 45,
+          "b": 61,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 397
+        },
+        {
+          "y": 18,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 57,
+          "b": 47,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 392
+        },
+        {
+          "y": 19,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 53,
+          "b": 18,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 401
+        },
+        {
+          "y": 20,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 53,
+          "b": 4,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 401
+        },
+        {
+          "y": 21,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 60,
+          "b": 58,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 397
+        },
+        {
+          "y": 22,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 15,
+          "b": 64,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 401
+        },
+        {
+          "y": 23,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 53,
+          "b": 1,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 399
+        },
+        {
+          "y": 24,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 66,
+          "b": 0,
+          "first_bad": {
+            "flat_index": 54,
+            "x": 0,
+            "output_index": 54,
+            "output_label": "value(2, 0, 0, 0)"
+          },
+          "boundary_mismatches": 396
+        },
+        {
+          "y": 25,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 66,
+          "b": 66,
+          "first_bad": {
+            "flat_index": 6,
+            "x": 0,
+            "output_index": 6,
+            "output_label": "value(0, 0, 2, 0)"
+          },
+          "boundary_mismatches": 396
+        },
+        {
+          "y": 26,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 58,
+          "b": 36,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 397
+        },
+        {
+          "y": 27,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 16,
+          "b": 46,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 400
+        },
+        {
+          "y": 28,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 17,
+          "b": 38,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 401
+        },
+        {
+          "y": 29,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 0,
+          "b": 54,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 396
+        },
+        {
+          "y": 30,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 31,
+          "b": 41,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 398
+        },
+        {
+          "y": 31,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 0,
+          "b": 9,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 397
+        },
+        {
+          "y": 32,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 66,
+          "b": 20,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 403
+        },
+        {
+          "y": 33,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 29,
+          "b": 3,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 401
+        },
+        {
+          "y": 34,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 61,
+          "b": 23,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 398
+        },
+        {
+          "y": 35,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 48,
+          "b": 0,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 396
+        },
+        {
+          "y": 36,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 13,
+          "b": 8,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 401
+        },
+        {
+          "y": 37,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 1,
+          "b": 28,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 399
+        },
+        {
+          "y": 38,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 5,
+          "b": 15,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 397
+        },
+        {
+          "y": 39,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 34,
+          "b": 23,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 397
+        },
+        {
+          "y": 40,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 24,
+          "b": 60,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 398
+        },
+        {
+          "y": 41,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 53,
+          "b": 41,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 401
+        },
+        {
+          "y": 42,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 27,
+          "b": 42,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 399
+        },
+        {
+          "y": 43,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 43,
+          "b": 52,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 395
+        },
+        {
+          "y": 44,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 22,
+          "b": 20,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 395
+        },
+        {
+          "y": 45,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 23,
+          "b": 13,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 401
+        },
+        {
+          "y": 46,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 46,
+          "b": 1,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 399
+        },
+        {
+          "y": 47,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 42,
+          "b": 38,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 403
+        },
+        {
+          "y": 48,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 66,
+          "b": 66,
+          "first_bad": {
+            "flat_index": 54,
+            "x": 0,
+            "output_index": 54,
+            "output_label": "value(2, 0, 0, 0)"
+          },
+          "boundary_mismatches": 399
+        },
+        {
+          "y": 49,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 66,
+          "b": 0,
+          "first_bad": {
+            "flat_index": 6,
+            "x": 0,
+            "output_index": 6,
+            "output_label": "value(0, 0, 2, 0)"
+          },
+          "boundary_mismatches": 397
+        },
+        {
+          "y": 50,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 42,
+          "b": 28,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 397
+        },
+        {
+          "y": 51,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 61,
+          "b": 15,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 398
+        },
+        {
+          "y": 52,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 53,
+          "b": 22,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 401
+        },
+        {
+          "y": 53,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 62,
+          "b": 64,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 400
+        },
+        {
+          "y": 54,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 42,
+          "b": 52,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 396
+        },
+        {
+          "y": 55,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 37,
+          "b": 33,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 403
+        },
+        {
+          "y": 56,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 32,
+          "b": 40,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 401
+        },
+        {
+          "y": 57,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 43,
+          "b": 8,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 399
+        },
+        {
+          "y": 58,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 54,
+          "b": 47,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 398
+        },
+        {
+          "y": 59,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 32,
+          "b": 34,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 396
+        },
+        {
+          "y": 60,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 52,
+          "b": 31,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 397
+        },
+        {
+          "y": 61,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 9,
+          "b": 55,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 401
+        },
+        {
+          "y": 62,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 2,
+          "b": 36,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 393
+        },
+        {
+          "y": 63,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 61,
+          "b": 51,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 397
+        },
+        {
+          "y": 64,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 17,
+          "b": 8,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 402
+        },
+        {
+          "y": 65,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 56,
+          "b": 9,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 400
+        },
+        {
+          "y": 66,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 7,
+          "b": 56,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 398
+        },
+        {
+          "y": 67,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 66,
+          "b": 66,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 401
+        },
+        {
+          "y": 68,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 53,
+          "b": 25,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 398
+        },
+        {
+          "y": 69,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 43,
+          "b": 26,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 402
+        },
+        {
+          "y": 70,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 53,
+          "b": 39,
+          "first_bad": {
+            "flat_index": 3,
+            "x": 0,
+            "output_index": 3,
+            "output_label": "value(0, 0, 1, 0)"
+          },
+          "boundary_mismatches": 398
+        },
+        {
+          "y": 71,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 6,
+          "b": 54,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 395
+        },
+        {
+          "y": 72,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 26,
+          "b": 65,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 399
+        }
+      ],
+      "wall_seconds": 0.259
+    },
+    {
+      "curve": "larger_p313_r349",
+      "p": 313,
+      "r": 349,
+      "vary": "h",
+      "consistent_rows": 0,
+      "inconsistent_rows": 349,
+      "total_rows": 349,
+      "first_inconsistent": {
+        "row_y": 0,
+        "rank_A": 2,
+        "rank_aug": 3,
+        "a": 0,
+        "b": 0,
+        "first_bad": {
+          "flat_index": 80,
+          "x": 0,
+          "output_index": 80,
+          "output_label": "value(2, 2, 2, 2)"
+        },
+        "boundary_mismatch_outputs_on_row": 403
+      },
+      "boundary_mismatch_rows": 349,
+      "boundary_mismatch_outputs": 140896,
+      "direct_405_parity": {
+        "exact": true,
+        "mismatches": 0,
+        "checked_outputs": 405
+      },
+      "rows": null,
+      "wall_seconds": 4.091
+    }
+  ],
+  "secondary_orientations": [
+    {
+      "curve": "canonical_p19_r13",
+      "p": 19,
+      "r": 13,
+      "vary": "j",
+      "consistent_rows": 0,
+      "inconsistent_rows": 13,
+      "total_rows": 13,
+      "first_inconsistent": {
+        "row_y": 0,
+        "rank_A": 2,
+        "rank_aug": 3,
+        "a": 0,
+        "b": 0,
+        "first_bad": {
+          "flat_index": 80,
+          "x": 0,
+          "output_index": 80,
+          "output_label": "value(2, 2, 2, 2)"
+        },
+        "boundary_mismatch_outputs_on_row": 389
+      },
+      "boundary_mismatch_rows": 13,
+      "boundary_mismatch_outputs": 5009,
+      "direct_405_parity": null,
+      "rows": [
+        {
+          "y": 0,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 0,
+          "b": 0,
+          "first_bad": {
+            "flat_index": 80,
+            "x": 0,
+            "output_index": 80,
+            "output_label": "value(2, 2, 2, 2)"
+          },
+          "boundary_mismatches": 389
+        },
+        {
+          "y": 1,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 18,
+          "b": 18,
+          "first_bad": {
+            "flat_index": 6,
+            "x": 0,
+            "output_index": 6,
+            "output_label": "value(0, 0, 2, 0)"
+          },
+          "boundary_mismatches": 379
+        },
+        {
+          "y": 2,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 18,
+          "b": 0,
+          "first_bad": {
+            "flat_index": 18,
+            "x": 0,
+            "output_index": 18,
+            "output_label": "value(0, 2, 0, 0)"
+          },
+          "boundary_mismatches": 391
+        },
+        {
+          "y": 3,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 5,
+          "b": 13,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 377
+        },
+        {
+          "y": 4,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 18,
+          "b": 18,
+          "first_bad": {
+            "flat_index": 18,
+            "x": 0,
+            "output_index": 18,
+            "output_label": "value(0, 2, 0, 0)"
+          },
+          "boundary_mismatches": 381
+        },
+        {
+          "y": 5,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 9,
+          "b": 11,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 383
+        },
+        {
+          "y": 6,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 18,
+          "b": 0,
+          "first_bad": {
+            "flat_index": 54,
+            "x": 0,
+            "output_index": 54,
+            "output_label": "value(2, 0, 0, 0)"
+          },
+          "boundary_mismatches": 385
+        },
+        {
+          "y": 7,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 18,
+          "b": 0,
+          "first_bad": {
+            "flat_index": 6,
+            "x": 0,
+            "output_index": 6,
+            "output_label": "value(0, 0, 2, 0)"
+          },
+          "boundary_mismatches": 390
+        },
+        {
+          "y": 8,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 9,
+          "b": 16,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 393
+        },
+        {
+          "y": 9,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 18,
+          "b": 18,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 386
+        },
+        {
+          "y": 10,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 18,
+          "b": 2,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 387
+        },
+        {
+          "y": 11,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 15,
+          "b": 16,
+          "first_bad": {
+            "flat_index": 3,
+            "x": 0,
+            "output_index": 3,
+            "output_label": "value(0, 0, 1, 0)"
+          },
+          "boundary_mismatches": 382
+        },
+        {
+          "y": 12,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 18,
+          "b": 18,
+          "first_bad": {
+            "flat_index": 54,
+            "x": 0,
+            "output_index": 54,
+            "output_label": "value(2, 0, 0, 0)"
+          },
+          "boundary_mismatches": 386
+        }
+      ],
+      "wall_seconds": 0.027
+    },
+    {
+      "curve": "canonical_p19_r13",
+      "p": 19,
+      "r": 13,
+      "basis": "s1s3",
+      "consistent_rows": 0,
+      "inconsistent_rows": 13,
+      "total_rows": 13,
+      "first_inconsistent": {
+        "row_y": 0,
+        "rank_A": 2,
+        "rank_aug": 3,
+        "a": 0,
+        "b": 0,
+        "first_bad": {
+          "flat_index": 80,
+          "x": 0,
+          "output_index": 80,
+          "output_label": "slot_value(2, 2, 2, 2)"
+        }
+      },
+      "boundary_mismatch_outputs": 4566,
+      "wall_seconds": 0.035
+    },
+    {
+      "curve": "larger_p37_r31",
+      "p": 37,
+      "r": 31,
+      "vary": "j",
+      "consistent_rows": 0,
+      "inconsistent_rows": 31,
+      "total_rows": 31,
+      "first_inconsistent": {
+        "row_y": 0,
+        "rank_A": 2,
+        "rank_aug": 3,
+        "a": 0,
+        "b": 0,
+        "first_bad": {
+          "flat_index": 80,
+          "x": 0,
+          "output_index": 80,
+          "output_label": "value(2, 2, 2, 2)"
+        },
+        "boundary_mismatch_outputs_on_row": 389
+      },
+      "boundary_mismatch_rows": 31,
+      "boundary_mismatch_outputs": 12207,
+      "direct_405_parity": null,
+      "rows": [
+        {
+          "y": 0,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 0,
+          "b": 0,
+          "first_bad": {
+            "flat_index": 80,
+            "x": 0,
+            "output_index": 80,
+            "output_label": "value(2, 2, 2, 2)"
+          },
+          "boundary_mismatches": 389
+        },
+        {
+          "y": 1,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 32,
+          "b": 5,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 397
+        },
+        {
+          "y": 2,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 36,
+          "b": 32,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 397
+        },
+        {
+          "y": 3,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 9,
+          "b": 11,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 397
+        },
+        {
+          "y": 4,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 32,
+          "b": 5,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 397
+        },
+        {
+          "y": 5,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 21,
+          "b": 6,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 388
+        },
+        {
+          "y": 6,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 9,
+          "b": 17,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 393
+        },
+        {
+          "y": 7,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 36,
+          "b": 36,
+          "first_bad": {
+            "flat_index": 54,
+            "x": 0,
+            "output_index": 54,
+            "output_label": "value(2, 0, 0, 0)"
+          },
+          "boundary_mismatches": 394
+        },
+        {
+          "y": 8,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 4,
+          "b": 27,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 399
+        },
+        {
+          "y": 9,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 26,
+          "b": 11,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 395
+        },
+        {
+          "y": 10,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 3,
+          "b": 13,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 394
+        },
+        {
+          "y": 11,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 28,
+          "b": 31,
+          "first_bad": {
+            "flat_index": 0,
+            "x": 0,
+            "output_index": 0,
+            "output_label": "value(0, 0, 0, 0)"
+          },
+          "boundary_mismatches": 392
+        },
+        {
+          "y": 12,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 4,
+          "b": 5,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 393
+        },
+        {
+          "y": 13,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 36,
+          "b": 0,
+          "first_bad": {
+            "flat_index": 18,
+            "x": 0,
+            "output_index": 18,
+            "output_label": "value(0, 2, 0, 0)"
+          },
+          "boundary_mismatches": 394
+        },
+        {
+          "y": 14,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 36,
+          "b": 36,
+          "first_bad": {
+            "flat_index": 6,
+            "x": 0,
+            "output_index": 6,
+            "output_label": "value(0, 0, 2, 0)"
+          },
+          "boundary_mismatches": 390
+        },
+        {
+          "y": 15,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 15,
+          "b": 24,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 397
+        },
+        {
+          "y": 16,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 25,
+          "b": 18,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 392
+        },
+        {
+          "y": 17,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 32,
+          "b": 12,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 396
+        },
+        {
+          "y": 18,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 15,
+          "b": 27,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 391
+        },
+        {
+          "y": 19,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 36,
+          "b": 0,
+          "first_bad": {
+            "flat_index": 54,
+            "x": 0,
+            "output_index": 54,
+            "output_label": "value(2, 0, 0, 0)"
+          },
+          "boundary_mismatches": 391
+        },
+        {
+          "y": 20,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 1,
+          "b": 7,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 385
+        },
+        {
+          "y": 21,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 18,
+          "b": 7,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 393
+        },
+        {
+          "y": 22,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 26,
+          "b": 27,
+          "first_bad": {
+            "flat_index": 3,
+            "x": 0,
+            "output_index": 3,
+            "output_label": "value(0, 0, 1, 0)"
+          },
+          "boundary_mismatches": 392
+        },
+        {
+          "y": 23,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 2,
+          "b": 13,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 395
+        },
+        {
+          "y": 24,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 26,
+          "b": 5,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 399
+        },
+        {
+          "y": 25,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 5,
+          "b": 16,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 397
+        },
+        {
+          "y": 26,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 36,
+          "b": 36,
+          "first_bad": {
+            "flat_index": 18,
+            "x": 0,
+            "output_index": 18,
+            "output_label": "value(0, 2, 0, 0)"
+          },
+          "boundary_mismatches": 392
+        },
+        {
+          "y": 27,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 16,
+          "b": 7,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 392
+        },
+        {
+          "y": 28,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 34,
+          "b": 13,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 394
+        },
+        {
+          "y": 29,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 18,
+          "b": 16,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 400
+        },
+        {
+          "y": 30,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 15,
+          "b": 25,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 392
+        }
+      ],
+      "wall_seconds": 0.066
+    },
+    {
+      "curve": "larger_p37_r31",
+      "p": 37,
+      "r": 31,
+      "basis": "s1s3",
+      "consistent_rows": 0,
+      "inconsistent_rows": 31,
+      "total_rows": 31,
+      "first_inconsistent": {
+        "row_y": 0,
+        "rank_A": 2,
+        "rank_aug": 3,
+        "a": 0,
+        "b": 0,
+        "first_bad": {
+          "flat_index": 80,
+          "x": 0,
+          "output_index": 80,
+          "output_label": "slot_value(2, 2, 2, 2)"
+        }
+      },
+      "boundary_mismatch_outputs": 11693,
+      "wall_seconds": 0.187
+    },
+    {
+      "curve": "larger_p67_r73",
+      "p": 67,
+      "r": 73,
+      "vary": "j",
+      "consistent_rows": 0,
+      "inconsistent_rows": 73,
+      "total_rows": 73,
+      "first_inconsistent": {
+        "row_y": 0,
+        "rank_A": 2,
+        "rank_aug": 3,
+        "a": 0,
+        "b": 0,
+        "first_bad": {
+          "flat_index": 80,
+          "x": 0,
+          "output_index": 80,
+          "output_label": "value(2, 2, 2, 2)"
+        },
+        "boundary_mismatch_outputs_on_row": 391
+      },
+      "boundary_mismatch_rows": 73,
+      "boundary_mismatch_outputs": 29085,
+      "direct_405_parity": null,
+      "rows": [
+        {
+          "y": 0,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 0,
+          "b": 0,
+          "first_bad": {
+            "flat_index": 80,
+            "x": 0,
+            "output_index": 80,
+            "output_label": "value(2, 2, 2, 2)"
+          },
+          "boundary_mismatches": 391
+        },
+        {
+          "y": 1,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 33,
+          "b": 13,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 403
+        },
+        {
+          "y": 2,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 59,
+          "b": 47,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 401
+        },
+        {
+          "y": 3,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 66,
+          "b": 0,
+          "first_bad": {
+            "flat_index": 6,
+            "x": 0,
+            "output_index": 6,
+            "output_label": "value(0, 0, 2, 0)"
+          },
+          "boundary_mismatches": 397
+        },
+        {
+          "y": 4,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 42,
+          "b": 38,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 401
+        },
+        {
+          "y": 5,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 57,
+          "b": 30,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 401
+        },
+        {
+          "y": 6,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 66,
+          "b": 66,
+          "first_bad": {
+            "flat_index": 6,
+            "x": 0,
+            "output_index": 6,
+            "output_label": "value(0, 0, 2, 0)"
+          },
+          "boundary_mismatches": 401
+        },
+        {
+          "y": 7,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 17,
+          "b": 50,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 399
+        },
+        {
+          "y": 8,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 6,
+          "b": 45,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 399
+        },
+        {
+          "y": 9,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 50,
+          "b": 38,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 401
+        },
+        {
+          "y": 10,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 37,
+          "b": 35,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 401
+        },
+        {
+          "y": 11,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 6,
+          "b": 40,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 398
+        },
+        {
+          "y": 12,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 14,
+          "b": 55,
+          "first_bad": {
+            "flat_index": 1,
+            "x": 0,
+            "output_index": 1,
+            "output_label": "value(0, 0, 0, 1)"
+          },
+          "boundary_mismatches": 404
+        },
+        {
+          "y": 13,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 4,
+          "b": 31,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 398
+        },
+        {
+          "y": 14,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 32,
+          "b": 63,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 394
+        },
+        {
+          "y": 15,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 50,
+          "b": 22,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 396
+        },
+        {
+          "y": 16,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 35,
+          "b": 8,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 399
+        },
+        {
+          "y": 17,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 51,
+          "b": 10,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 399
+        },
+        {
+          "y": 18,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 22,
+          "b": 27,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 394
+        },
+        {
+          "y": 19,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 10,
+          "b": 60,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 404
+        },
+        {
+          "y": 20,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 39,
+          "b": 26,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 400
+        },
+        {
+          "y": 21,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 45,
+          "b": 6,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 400
+        },
+        {
+          "y": 22,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 65,
+          "b": 47,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 400
+        },
+        {
+          "y": 23,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 64,
+          "b": 50,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 398
+        },
+        {
+          "y": 24,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 45,
+          "b": 63,
+          "first_bad": {
+            "flat_index": 3,
+            "x": 0,
+            "output_index": 3,
+            "output_label": "value(0, 0, 1, 0)"
+          },
+          "boundary_mismatches": 400
+        },
+        {
+          "y": 25,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 66,
+          "b": 66,
+          "first_bad": {
+            "flat_index": 18,
+            "x": 0,
+            "output_index": 18,
+            "output_label": "value(0, 2, 0, 0)"
+          },
+          "boundary_mismatches": 399
+        },
+        {
+          "y": 26,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 25,
+          "b": 15,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 396
+        },
+        {
+          "y": 27,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 46,
+          "b": 8,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 401
+        },
+        {
+          "y": 28,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 42,
+          "b": 49,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 398
+        },
+        {
+          "y": 29,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 16,
+          "b": 17,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 403
+        },
+        {
+          "y": 30,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 50,
+          "b": 20,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 392
+        },
+        {
+          "y": 31,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 36,
+          "b": 24,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 397
+        },
+        {
+          "y": 32,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 18,
+          "b": 24,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 403
+        },
+        {
+          "y": 33,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 27,
+          "b": 38,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 397
+        },
+        {
+          "y": 34,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 7,
+          "b": 22,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 395
+        },
+        {
+          "y": 35,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 0,
+          "b": 51,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 400
+        },
+        {
+          "y": 36,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 66,
+          "b": 34,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 398
+        },
+        {
+          "y": 37,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 31,
+          "b": 49,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 392
+        },
+        {
+          "y": 38,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 56,
+          "b": 51,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 398
+        },
+        {
+          "y": 39,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 1,
+          "b": 40,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 396
+        },
+        {
+          "y": 40,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 47,
+          "b": 15,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 403
+        },
+        {
+          "y": 41,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 59,
+          "b": 32,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 398
+        },
+        {
+          "y": 42,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 53,
+          "b": 8,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 398
+        },
+        {
+          "y": 43,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 52,
+          "b": 26,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 401
+        },
+        {
+          "y": 44,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 10,
+          "b": 22,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 402
+        },
+        {
+          "y": 45,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 4,
+          "b": 63,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 397
+        },
+        {
+          "y": 46,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 39,
+          "b": 42,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 399
+        },
+        {
+          "y": 47,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 29,
+          "b": 63,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 398
+        },
+        {
+          "y": 48,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 66,
+          "b": 66,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 396
+        },
+        {
+          "y": 49,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 66,
+          "b": 0,
+          "first_bad": {
+            "flat_index": 18,
+            "x": 0,
+            "output_index": 18,
+            "output_label": "value(0, 2, 0, 0)"
+          },
+          "boundary_mismatches": 396
+        },
+        {
+          "y": 50,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 34,
+          "b": 49,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 399
+        },
+        {
+          "y": 51,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 48,
+          "b": 30,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 398
+        },
+        {
+          "y": 52,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 52,
+          "b": 58,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 401
+        },
+        {
+          "y": 53,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 12,
+          "b": 33,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 397
+        },
+        {
+          "y": 54,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 37,
+          "b": 10,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 402
+        },
+        {
+          "y": 55,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 12,
+          "b": 28,
+          "first_bad": {
+            "flat_index": 1,
+            "x": 0,
+            "output_index": 1,
+            "output_label": "value(0, 0, 0, 1)"
+          },
+          "boundary_mismatches": 397
+        },
+        {
+          "y": 56,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 28,
+          "b": 18,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 397
+        },
+        {
+          "y": 57,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 12,
+          "b": 3,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 399
+        },
+        {
+          "y": 58,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 53,
+          "b": 35,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 398
+        },
+        {
+          "y": 59,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 45,
+          "b": 6,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 402
+        },
+        {
+          "y": 60,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 52,
+          "b": 31,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 397
+        },
+        {
+          "y": 61,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 26,
+          "b": 18,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 401
+        },
+        {
+          "y": 62,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 4,
+          "b": 49,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 397
+        },
+        {
+          "y": 63,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 42,
+          "b": 35,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 397
+        },
+        {
+          "y": 64,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 54,
+          "b": 25,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 402
+        },
+        {
+          "y": 65,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 56,
+          "b": 26,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 397
+        },
+        {
+          "y": 66,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 11,
+          "b": 51,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 397
+        },
+        {
+          "y": 67,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 66,
+          "b": 66,
+          "first_bad": {
+            "flat_index": 54,
+            "x": 0,
+            "output_index": 54,
+            "output_label": "value(2, 0, 0, 0)"
+          },
+          "boundary_mismatches": 388
+        },
+        {
+          "y": 68,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 1,
+          "b": 58,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 399
+        },
+        {
+          "y": 69,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 38,
+          "b": 49,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 396
+        },
+        {
+          "y": 70,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 66,
+          "b": 0,
+          "first_bad": {
+            "flat_index": 54,
+            "x": 0,
+            "output_index": 54,
+            "output_label": "value(2, 0, 0, 0)"
+          },
+          "boundary_mismatches": 398
+        },
+        {
+          "y": 71,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 13,
+          "b": 6,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 398
+        },
+        {
+          "y": 72,
+          "consistent": false,
+          "rank_A": 2,
+          "rank_aug": 3,
+          "a": 18,
+          "b": 63,
+          "first_bad": {
+            "flat_index": 2,
+            "x": 0,
+            "output_index": 2,
+            "output_label": "value(0, 0, 0, 2)"
+          },
+          "boundary_mismatches": 396
+        }
+      ],
+      "wall_seconds": 0.211
+    },
+    {
+      "curve": "larger_p67_r73",
+      "p": 67,
+      "r": 73,
+      "basis": "s1s3",
+      "consistent_rows": 0,
+      "inconsistent_rows": 73,
+      "total_rows": 73,
+      "first_inconsistent": {
+        "row_y": 0,
+        "rank_A": 2,
+        "rank_aug": 3,
+        "a": 0,
+        "b": 0,
+        "first_bad": {
+          "flat_index": 80,
+          "x": 0,
+          "output_index": 80,
+          "output_label": "slot_value(2, 2, 2, 2)"
+        }
+      },
+      "boundary_mismatch_outputs": 28844,
+      "wall_seconds": 1.048
+    }
+  ],
+  "p15_row0": {
+    "curve": "p15_p16477_r16693",
+    "row_y": 0,
+    "consistent": false,
+    "rank_A": 2,
+    "rank_aug": 3,
+    "a": 0,
+    "b": 0,
+    "first_bad": {
+      "flat_index": 80,
+      "x": 0,
+      "output_index": 80,
+      "output_label": "value(2, 2, 2, 2)"
+    },
+    "wall_seconds": 0.882
+  },
+  "p15_bounded_parity": {
+    "probe": "slot triple (0,0,0) x 6 slot3 variants",
+    "direct": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "block": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "parity": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "all_exact": true
+  },
+  "synthetic_controls": {
+    "valid_synthetic": {
+      "p": 19,
+      "r": 13,
+      "a": 3,
+      "b": 5,
+      "recurrence_exact": true,
+      "four_boundary_identity_exact": true,
+      "solver_consistent": true,
+      "solver_rank_A": 2,
+      "solver_rank_aug": 2
+    },
+    "interior_impulse": {
+      "p": 101,
+      "r": 13,
+      "impulse_position": 5,
+      "boundaries_zero": true,
+      "solver_consistent": false,
+      "rank_A": 2,
+      "rank_aug": 3,
+      "first_bad": {
+        "flat_index": 2025,
+        "x": 5,
+        "output_index": 0,
+        "output_label": "value(0, 0, 0, 0)"
+      },
+      "boundary_formula_sum": 0,
+      "direct_sum": 1,
+      "invalidated": true
+    },
+    "constant_2_mod4": {
+      "r": 13,
+      "constant": 2,
+      "solutions_mod4": [],
+      "consistent_mod4": false,
+      "solutions_mod2": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "consistent_mod2": true,
+      "direct_sum_mod4": 2,
+      "boundary_formula_mod4": 0,
+      "boundary_mismatch_mod4": true,
+      "control_pass": true
+    }
+  },
+  "cost_table": [
+    {
+      "name": "canonical_p19_r13",
+      "r": 13,
+      "r2": 169,
+      "boundary_formula_ops_19_405_r": 100035,
+      "below_r2": false,
+      "H_max_for_r2": -99866
+    },
+    {
+      "name": "larger_p37_r31",
+      "r": 31,
+      "r2": 961,
+      "boundary_formula_ops_19_405_r": 238545,
+      "below_r2": false,
+      "H_max_for_r2": -237584
+    },
+    {
+      "name": "larger_p67_r73",
+      "r": 73,
+      "r2": 5329,
+      "boundary_formula_ops_19_405_r": 561735,
+      "below_r2": false,
+      "H_max_for_r2": -556406
+    },
+    {
+      "name": "larger_p313_r349",
+      "r": 349,
+      "r2": 121801,
+      "boundary_formula_ops_19_405_r": 2685555,
+      "below_r2": false,
+      "H_max_for_r2": -2563754
+    },
+    {
+      "name": "larger_p1033_r1087",
+      "r": 1087,
+      "r2": 1181569,
+      "boundary_formula_ops_19_405_r": 8364465,
+      "below_r2": false,
+      "H_max_for_r2": -7182896
+    },
+    {
+      "name": "p15_p16477_r16693",
+      "r": 16693,
+      "r2": 278656249,
+      "boundary_formula_ops_19_405_r": 128452635,
+      "below_r2": true,
+      "H_max_for_r2": 150203614,
+      "direct81_total_6837dcc": 10867621251,
+      "threshold_100x": 108676212.51,
+      "cost_below_100x_threshold": false,
+      "excess_over_100x_threshold": 19776422.49,
+      "two_point_seven_six_one_pct_direct81": 300055022.74011,
+      "cost_below_2p761pct": true,
+      "frac_of_r2": 0.46097166476966395
+    }
+  ],
+  "verdict": {
+    "certificate_refuted_at_p19": true,
+    "p19_first_inconsistent": {
+      "row_y": 0,
+      "rank_A": 2,
+      "rank_aug": 3,
+      "a": 0,
+      "b": 0,
+      "first_bad": {
+        "flat_index": 80,
+        "x": 0,
+        "output_index": 80,
+        "output_label": "value(2, 2, 2, 2)"
+      },
+      "boundary_mismatch_outputs_on_row": 389
+    },
+    "all_primary_rows_inconsistent_p19_to_p313": true,
+    "direct_405_parity_exact_p19_to_p313": true,
+    "p15_bounded_6_exact": true,
+    "boundary_identity_valid_on_synthetic": true,
+    "interior_impulse_control_pass": true,
+    "constant_2_mod4_control_pass": true,
+    "cost_below_r2_on_p15_only": true,
+    "p15_7695r_below_100x_threshold": false,
+    "no_100x_claim": true,
+    "reason": "p19 row 0 has consistent-equation rank A=2 versus augmented rank 3, so no shared (a_y,b_y) exists even before other rows. The four-boundary identity itself is exact on synthetic recurrence sequences, but the actual frame rows do not satisfy the constant-coefficient recurrence. At p15 7695r=128,452,635<r^2=278,656,249, leaving H<150,203,614, but 7695r already exceeds the 108,676,212.51 100x threshold."
+  },
+  "advisor_preflight": {
+    "session": "after-preaggregation-partition",
+    "session_file": "/home/majorplayer/.codex/sessions/2026/12/22/rollout-2026-12-22T04-14-28-01a2992b-1ac0-7633-ac88-ce35ecfe01eb.jsonl",
+    "session_sha256": "1a64c0ba8f389f1aaba217be8b8580dca5f4b7a5f852ae77e2afc7365648c801"
+  },
+  "provider": {
+    "module": "scripts/s4_open_row_telescoping.py",
+    "callable": "open_row_telescoping_check(curve, vary='h', collect_total=True)",
+    "recurrence_callable": "open_row_recurrence_check(F,p)",
+    "note": "returns per-row a_y,b_y, rank A/Aug, first inconsistent equation, boundary mismatches and 405 parity; no division used"
+  },
+  "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python scripts/s4_open_row_telescoping.py",
+  "tool_versions": {
+    "python": "3.14.10",
+    "numpy": "2.5.5"
+  },
+  "peak_rss_kib": 646836,
+  "wall_seconds": 30.776,
+  "script_sha256": "bb24c3d44392e83985022d67fab1d526c0fc752c0c469b66f10ce0eb62a2afc7"
+}
