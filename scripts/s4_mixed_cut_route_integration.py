@@ -45,7 +45,7 @@ def load_provider(name: str, module_name: str | None, function_name: str | None)
         return None, "direct81_box_81"
     if name == "delta_opt":
         return comp.optimized_delta_component_provider, "delta_opt_405"
-    if name in ("mixed_cut", "block_factor"):
+    if name in ("mixed_cut", "block_factor", "cyclic_translation"):
         if not module_name or not function_name:
             raise SystemExit(f"--provider {name} requires --provider-module and --provider-function")
         mod = importlib.import_module(module_name)
@@ -181,7 +181,7 @@ def summarize_row(row: dict, provider_label: str) -> dict:
 def main():
     started = time.perf_counter()
     ap = argparse.ArgumentParser()
-    ap.add_argument("--provider", choices=("direct81", "delta_opt", "mixed_cut", "block_factor"),
+    ap.add_argument("--provider", choices=("direct81", "delta_opt", "mixed_cut", "block_factor", "cyclic_translation"),
                     default="direct81")
     ap.add_argument("--provider-module", default=None)
     ap.add_argument("--provider-function", default=None)
