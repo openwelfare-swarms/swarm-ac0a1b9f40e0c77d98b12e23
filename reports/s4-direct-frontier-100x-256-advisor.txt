@@ -1,0 +1,122 @@
+codex_advisor_prompt bytes_total=339
+codex_advisor_session raw_slug=s4-direct-frontier-100x-256-vectors normalized_slug=s4-direct-frontier-100x-256-vectors mode=create sid_prefix=pending- phase=none model=gpt-6.3-astra provider=codex
+codex_advisor_provider_stderr bytes=9318 shown=tail
+ance columns \(X=[\operatorname{vec}W_i]\), \(Y=[S_i]\), a common linear readout exists exactly when
+
+\[
+\ker X\subseteq\ker Y
+\iff
+\operatorname{rank}\begin{bmatrix}X\\Y\end{bmatrix}
+=\operatorname{rank}X.
+\]
+
+**Explicit obstruction:** take \(p=7,r=3\), \(v=(1,0,0,0)\), \(w=(1,1,1,1)\), and \(C[u]=q^{u^2}e\), where \(q=2\) or \(4\) and \(e\) is a coordinate vector. Both satisfy the identity with the same full-rank \(K\) mapping \(V_2(e)^{\otimes2}\) to \(e^{\otimes2}\).
+
+Writing \(E=e^{\otimes4}\), both give
+
+\[
+W=4E^{\otimes2},
+\]
+
+but respectively \(S=E\) and \(S=6E\). Thus even a nonlinear universal readout from \(W\) alone fails.
+
+## 3. Status of the claims
+
+- **\(39r^2\):** instance-specific scan count, not a universal bound or optimum.
+- **\(O(r)\) symmetric construction:** algebraically established for \(W\), not the requested outputs.
+- **\(12r^2\):** unsubstantiated without an explicit algorithm, correctness proof and inclusive ledger.
+
+Finite observations establish neither universal invariant dimensions nor asymptotic optimality. Group stability alone does not establish pointwise invariance.
+
+## 4. Identical-workload gate
+
+Compare end-to-end times including setup, tables, indexing, arithmetic, reductions, memory traffic, transforms, reconstruction, both checks and output validation. Match inputs, hardware, concurrency, repetitions and amortization; report cold and warm costs separately.
+
+Even hypothetically, identical indexing reduces the scan-count ratio from \(39/12=3.25\) to \(47/20=2.35\), before shared downstream costs. Neither ratio establishes elapsed-time speedup.
+
+An exact sufficient condition is \(w=tv\pmod r\). Every integrand then depends only on \(h+tj\), each residue occurring \(r\) times. All 405 outputs therefore require only \(r\) evaluations and final scaling: **\(459r+405\) field multiplications plus \(4r\) index multiplications**, assuming supplied tables. This condition is not implied by the stated tensor identity.
+tokens used
+14,865
+codex_advisor_complete status=0 provider=codex
+## 1. Complete multiplication ledger
+
+Let \(n=r^2\), \(m=(r+1)^2/4\), and \(k\in\{24,42,39\}\). Count field multiplications and modular-index multiplications separately.
+
+| Stage | Multiplications |
+|---|---:|
+| Construct \(C,dC\) tables | \(P(r)\) |
+| Determine invariant bases and maps | \(B(r)\) |
+| Compute four indices per pair | \(8n\) (index arithmetic) |
+| Evaluate invariant coordinates | \(kn\) |
+| Fixed 81-term transform | \(F_{81}\) |
+| Reconstruct all 405 coordinates | \(D\) |
+| First identity check | \((c+i)n\) |
+| Derivative identity check | \((d+j)m\) |
+| Remaining normalization and verification | \(L\) |
+
+Here \(c,d\) are field costs per checked pair; \(i,j\) are additional index costs, zero where genuinely reused.
+
+Thus, in unweighted multiplication counts,
+
+\[
+M=P+B+(k+8)r^2+F_{81}+D
+ +(c+i)r^2+(d+j)\frac{(r+1)^2}{4}+L.
+\]
+
+The three indexed scans cost respectively **\(32r^2,50r^2,47r^2\)** before downstream work.
+
+Dense separate reconstruction from invariant dimensions \(a,b\) costs \(81a+324b\), unless already included elsewhere. An 81-term transform does not specify its multiplication count. The README supplies insufficient information for a unique numerical total.
+
+For comparison, unrestricted direct evaluation can use six shared three-by-three outer products and five nine-by-nine outer products: \(54+405=459\) field multiplications per pair.
+
+## 2. What the symmetric construction proves
+
+Define
+
+\[
+A=\sum_h\bigotimes_f V_2(C[hv_f]),\qquad
+B=\sum_j\bigotimes_f V_2(C[jw_f]).
+\]
+
+Up to coordinate permutations,
+
+\[
+W=K^{\otimes4}(A\otimes B).
+\]
+
+The input has separation rank at most one; the fixed map has rank \(9^4=6561\). Neither establishes a readout of \(S\).
+
+For instance columns \(X=[\operatorname{vec}W_i]\), \(Y=[S_i]\), a common linear readout exists exactly when
+
+\[
+\ker X\subseteq\ker Y
+\iff
+\operatorname{rank}\begin{bmatrix}X\\Y\end{bmatrix}
+=\operatorname{rank}X.
+\]
+
+**Explicit obstruction:** take \(p=7,r=3\), \(v=(1,0,0,0)\), \(w=(1,1,1,1)\), and \(C[u]=q^{u^2}e\), where \(q=2\) or \(4\) and \(e\) is a coordinate vector. Both satisfy the identity with the same full-rank \(K\) mapping \(V_2(e)^{\otimes2}\) to \(e^{\otimes2}\).
+
+Writing \(E=e^{\otimes4}\), both give
+
+\[
+W=4E^{\otimes2},
+\]
+
+but respectively \(S=E\) and \(S=6E\). Thus even a nonlinear universal readout from \(W\) alone fails.
+
+## 3. Status of the claims
+
+- **\(39r^2\):** instance-specific scan count, not a universal bound or optimum.
+- **\(O(r)\) symmetric construction:** algebraically established for \(W\), not the requested outputs.
+- **\(12r^2\):** unsubstantiated without an explicit algorithm, correctness proof and inclusive ledger.
+
+Finite observations establish neither universal invariant dimensions nor asymptotic optimality. Group stability alone does not establish pointwise invariance.
+
+## 4. Identical-workload gate
+
+Compare end-to-end times including setup, tables, indexing, arithmetic, reductions, memory traffic, transforms, reconstruction, both checks and output validation. Match inputs, hardware, concurrency, repetitions and amortization; report cold and warm costs separately.
+
+Even hypothetically, identical indexing reduces the scan-count ratio from \(39/12=3.25\) to \(47/20=2.35\), before shared downstream costs. Neither ratio establishes elapsed-time speedup.
+
+An exact sufficient condition is \(w=tv\pmod r\). Every integrand then depends only on \(h+tj\), each residue occurring \(r\) times. All 405 outputs therefore require only \(r\) evaluations and final scaling: **\(459r+405\) field multiplications plus \(4r\) index multiplications**, assuming supplied tables. This condition is not implied by the stated tensor identity.
