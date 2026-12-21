@@ -1,0 +1,834 @@
+{
+  "advisor": {
+    "advice": [
+      "Rank feasibility guarantees the unmasked decoder, not the preaggregation mask; the exact error is the target sum on columns with color(a) != color(b).",
+      "Rank feasibility is necessary for the stated full-column decoder contract, not for unrestricted preaggregation recovery.",
+      "405*sum rank is exact only for reduced-coordinate dense multiplication, not arbitrary native 405x729 decoders; a full route also needs mask/setup, decoder construction, conversions, additions and field reductions.",
+      "p15 C_P arithmetic is 73,437,804 per paired call, 146,875,608 for two, and 147,466,098 with the 405x1458 decoder; both 39r^2 and 47r^2 100x ceilings fail, and p15 feasibility/masking/setup remains unmeasured."
+    ],
+    "protocol": "official Astra, CODEX_HOME=/home/majorplayer/.codex, provider=codex, model=gpt-6.3-astra, clean pure finite-ring scratch",
+    "resolutions": [
+      "Independent provider audit verifies the exact cross-color target mismatch and all mask/decoder counts.",
+      "p15 report is narrowed to arithmetic under the naive lifted upper bound; both 100x denominators are recorded.",
+      "Route mismatch is distinguished as active-slice 79 vs full direct81 reference 138."
+    ],
+    "transcript": "reports/s4-preaggregation-partition-integration-verify-advisor.txt"
+  },
+  "artifact_sha256": {
+    "advisor_txt": "70c04150414e13299b8eed34771f5a3725869fa1e130219a6aeff8559b0b2ebd",
+    "base15_json": "33243765de89137007f1ed67697e399cbc24399e9b8237eb5952b33dd4271ee7",
+    "base5_json": "ab748d2e363bcc872efa7460615e95d198fcbc61d8178a826a6290eb85fcad36",
+    "committed_json": "f76c4dddce3f480fe8b414e6623ed2627c0a111b1d22f6fc328de171d720c59f",
+    "preagg_replay_json": "2ed84885621314a76cdfbfbfbbd15e0b18533f1d7d084cf7cee8ce079c33f8de",
+    "route_stderr": "14fc1ebc4d1c322ebe84e1371a61b319d180eb7572b3e7dc2e74751d98cc533a",
+    "tool": "092d84be5af5ec4e0691fc92c928739624ce2ede8fd446ee07bc7068d8395819"
+  },
+  "baseline": {
+    "all_exact": true,
+    "all_legacy_zero": true,
+    "p15_total": 13096871243,
+    "rows": {
+      "canonical_p19_r13": {
+        "exact_flags": true,
+        "legacy_active_counters": {
+          "legacy_direct_stream": 0,
+          "legacy_full_box_table": 0,
+          "legacy_orbit_provider": 0,
+          "legacy_route_eval_batch": 0,
+          "legacy_support_orbit": 0
+        },
+        "legacy_zero": true,
+        "production_total": 118808
+      },
+      "larger_p1033_r1087": {
+        "exact_flags": true,
+        "legacy_active_counters": {
+          "legacy_direct_stream": 0,
+          "legacy_full_box_table": 0,
+          "legacy_orbit_provider": 0,
+          "legacy_route_eval_batch": 0,
+          "legacy_support_orbit": 0
+        },
+        "legacy_zero": true,
+        "production_total": 55561283
+      },
+      "larger_p313_r349": {
+        "exact_flags": true,
+        "legacy_active_counters": {
+          "legacy_direct_stream": 0,
+          "legacy_full_box_table": 0,
+          "legacy_orbit_provider": 0,
+          "legacy_route_eval_batch": 0,
+          "legacy_support_orbit": 0
+        },
+        "legacy_zero": true,
+        "production_total": 5838047
+      },
+      "larger_p37_r31": {
+        "exact_flags": true,
+        "legacy_active_counters": {
+          "legacy_direct_stream": 0,
+          "legacy_full_box_table": 0,
+          "legacy_orbit_provider": 0,
+          "legacy_route_eval_batch": 0,
+          "legacy_support_orbit": 0
+        },
+        "legacy_zero": true,
+        "production_total": 75590
+      },
+      "larger_p67_r73": {
+        "exact_flags": true,
+        "legacy_active_counters": {
+          "legacy_direct_stream": 0,
+          "legacy_full_box_table": 0,
+          "legacy_orbit_provider": 0,
+          "legacy_route_eval_batch": 0,
+          "legacy_support_orbit": 0
+        },
+        "legacy_zero": true,
+        "production_total": 363863
+      },
+      "p16477_r16693": {
+        "exact_flags": true,
+        "legacy_active_counters": {
+          "legacy_direct_stream": 0,
+          "legacy_full_box_table": 0,
+          "legacy_orbit_provider": 0,
+          "legacy_route_eval_batch": 0,
+          "legacy_support_orbit": 0
+        },
+        "legacy_zero": true,
+        "production_total": 13096871243
+      }
+    }
+  },
+  "candidate": "437e151",
+  "command": "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python /home/majorplayer/Projects/owf-curve-research-worktrees/sable-proof/tooling/s4_preaggregation_partition_integration_verify.py --archive /tmp/sable_437e151 --out-json /home/majorplayer/Projects/owf-curve-research-worktrees/sable-proof/reports/s4-preaggregation-partition-integration-verify.json --out-md /home/majorplayer/Projects/owf-curve-research-worktrees/sable-proof/reports/s4-preaggregation-partition-integration-verify.md",
+  "cross_obstruction": {
+    "canonical_p19_r13:f1": {
+      "P_mask_mismatch_entries": 423,
+      "T_same_color_equals_full": false,
+      "cross_color_target_nonzero_rows": 79,
+      "decoder_parity_on_pre_masks": true
+    },
+    "canonical_p19_r13:f2": {
+      "P_mask_mismatch_entries": 553,
+      "T_same_color_equals_full": false,
+      "cross_color_target_nonzero_rows": 99,
+      "decoder_parity_on_pre_masks": true
+    },
+    "canonical_p19_r13:f3": {
+      "P_mask_mismatch_entries": 418,
+      "T_same_color_equals_full": false,
+      "cross_color_target_nonzero_rows": 80,
+      "decoder_parity_on_pre_masks": true
+    },
+    "larger_p37_r31:f1": {
+      "P_mask_mismatch_entries": 555,
+      "T_same_color_equals_full": false,
+      "cross_color_target_nonzero_rows": 105,
+      "decoder_parity_on_pre_masks": true
+    },
+    "larger_p37_r31:f2": {
+      "P_mask_mismatch_entries": 557,
+      "T_same_color_equals_full": false,
+      "cross_color_target_nonzero_rows": 103,
+      "decoder_parity_on_pre_masks": true
+    },
+    "larger_p37_r31:f3": {
+      "P_mask_mismatch_entries": 558,
+      "T_same_color_equals_full": false,
+      "cross_color_target_nonzero_rows": 105,
+      "decoder_parity_on_pre_masks": true
+    },
+    "larger_p67_r73:f1": {
+      "P_mask_mismatch_entries": 431,
+      "T_same_color_equals_full": false,
+      "cross_color_target_nonzero_rows": 82,
+      "decoder_parity_on_pre_masks": null
+    },
+    "larger_p67_r73:f2": {
+      "P_mask_mismatch_entries": 565,
+      "T_same_color_equals_full": false,
+      "cross_color_target_nonzero_rows": 107,
+      "decoder_parity_on_pre_masks": true
+    },
+    "larger_p67_r73:f3": {
+      "P_mask_mismatch_entries": 441,
+      "T_same_color_equals_full": false,
+      "cross_color_target_nonzero_rows": 84,
+      "decoder_parity_on_pre_masks": null
+    }
+  },
+  "environment": {
+    "LEAN_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTHONHASHSEED": "0",
+    "RAYON_NUM_THREADS": "1"
+  },
+  "formal_results": {
+    "lines": 6,
+    "sha256": "0eb51e23e50c25f1a9d8641404046b1a5d8fea81b66a65f31c64e49bb3d6eecc"
+  },
+  "gate": "s4-preaggregation-partition-integration-verify",
+  "input_hashes": {
+    "artifacts/prime-field-formal-source/formal-results.txt": {
+      "actual": "0eb51e23e50c25f1a9d8641404046b1a5d8fea81b66a65f31c64e49bb3d6eecc",
+      "committed": "0eb51e23e50c25f1a9d8641404046b1a5d8fea81b66a65f31c64e49bb3d6eecc",
+      "equal": true
+    },
+    "reports/s4-block-factor-route-integration.json": {
+      "actual": "d3dfa299b47b85c7a0a666f18cf54933f6015eeb3d357ff62d7582e96c6165ba",
+      "committed": "d3dfa299b47b85c7a0a666f18cf54933f6015eeb3d357ff62d7582e96c6165ba",
+      "equal": true
+    },
+    "reports/s4-preaggregation-binary-partition.json": {
+      "actual": "a700911adcd38bfff4571e6cbbbdce9d53d6f90b77627904a2f040a8fdc0542e",
+      "committed": "a700911adcd38bfff4571e6cbbbdce9d53d6f90b77627904a2f040a8fdc0542e",
+      "equal": true
+    },
+    "reports/s4-preaggregation-partition-integration-advisor.txt": {
+      "actual": "dce3bda94030228f5c63234f19c9746c63cf512562847f42172e016c3c09ba19",
+      "committed": "dce3bda94030228f5c63234f19c9746c63cf512562847f42172e016c3c09ba19",
+      "equal": true
+    },
+    "scripts/s4_address_modulated_paired_readout.py": {
+      "actual": "988eb7ae0258f216cb7245dea472328e4f1fa73be07b03bdee0ee024d68f51a7",
+      "committed": "988eb7ae0258f216cb7245dea472328e4f1fa73be07b03bdee0ee024d68f51a7",
+      "equal": true
+    },
+    "scripts/s4_mixed_cut_route_integration.py": {
+      "actual": "2e9da523f9f899f6f1dd084d6031a89cf60713ba9fb79a18446cdabacb5573b7",
+      "committed": "2e9da523f9f899f6f1dd084d6031a89cf60713ba9fb79a18446cdabacb5573b7",
+      "equal": true
+    },
+    "scripts/s4_preaggregation_binary_partition.py": {
+      "actual": "b35acf04fc46de1d9729d469544c42386bff3bd9e755bc1554049fa16f6481d5",
+      "committed": "b35acf04fc46de1d9729d469544c42386bff3bd9e755bc1554049fa16f6481d5",
+      "equal": true
+    },
+    "scripts/s4_preaggregation_partition.py": {
+      "actual": "dd53eb09b0e2f3b65ed3c41bb5c5b18b63b3c01c524167c6ee22e287f5f7735d",
+      "committed": "dd53eb09b0e2f3b65ed3c41bb5c5b18b63b3c01c524167c6ee22e287f5f7735d",
+      "equal": true
+    }
+  },
+  "input_hashes_all_match": true,
+  "legacy_positive_controls": {
+    "all_five_positive_controls": true,
+    "entry_increments": {
+      "legacy_direct_stream": true,
+      "legacy_full_box_table": true,
+      "legacy_orbit_provider": true,
+      "legacy_route_eval_batch": true,
+      "legacy_support_orbit": true
+    },
+    "full_box_table_counter": 1,
+    "full_box_table_raised": true,
+    "legacy_probe_counter": {
+      "legacy_direct_stream": 1,
+      "legacy_full_box_table": 0,
+      "legacy_orbit_provider": 1,
+      "legacy_route_eval_batch": 1,
+      "legacy_support_orbit": 1
+    }
+  },
+  "lifted_mask_check": {
+    "curve": "canonical_p19_r13",
+    "factor": 1,
+    "lifted_masked_equals_direct": false,
+    "lifted_mismatch_entries": 6495,
+    "mask_S": [
+      0,
+      1
+    ],
+    "total_entries": 6561
+  },
+  "p15": {
+    "C_P": 73437804,
+    "C_P_components": {
+      "C_P": 73437804,
+      "k4_const": 21756276,
+      "outer_2r_muls": 51681528,
+      "per_outer_6vector": 1548
+    },
+    "C_P_is_naive_upper_bound": true,
+    "dense_405x1458_one": 590490,
+    "dense_beats_39x100": false,
+    "dense_beats_47x100": false,
+    "dense_one_total": 147466098,
+    "dense_plus_hs": 147493638,
+    "dense_total_over_r2": 0.5292043459610338,
+    "dense_two_total": 148056588,
+    "direct39_over_two_paired": 73.99200860499587,
+    "direct39r2_plus_27540": 10867621251,
+    "direct47r2_plus_27540": 13096871243,
+    "direct81_over_two_paired": 89.16981806128081,
+    "hs_contraction_counter_units": 27540,
+    "mask_setup_hs_excluded_from_conditional_total": true,
+    "r": 16693,
+    "r2": 278656249,
+    "threshold_100x_from_direct39": 108676212.51,
+    "threshold_100x_from_direct47": 130968712.43,
+    "two_paired_beats_39x100": false,
+    "two_paired_beats_47x100": false,
+    "two_paired_excess_39": 38199395.489999995,
+    "two_paired_excess_47": 15906895.569999993,
+    "two_paired_only": 146875608,
+    "two_paired_over_r2": 0.5270852834884747,
+    "two_paired_plus_hs": 146903148
+  },
+  "p15_compare": {
+    "C_P": true,
+    "dense_one_total": true,
+    "direct81_over_total": true,
+    "direct81_total": true,
+    "two_dense_total": true,
+    "two_paired_mul_ops": true,
+    "two_paired_over_r2": true,
+    "wren_100x_threshold": true
+  },
+  "p15_partition_main": {
+    "decoder_products_supplied": 0,
+    "dense_405x1458_plus_405x729_products": 0,
+    "dense_405x1458_total": 147466098,
+    "direct81_over_total": 89.16981806128081,
+    "direct81_total": 13096871243,
+    "meets_wren_100x": false,
+    "note": "conditional only; masking/setup not included and dense decoding alone is 590,490 at p67",
+    "one_dense_405x1458_products": 590490,
+    "one_dense_405x729_products": 295245,
+    "r": 16693,
+    "r2": 278656249,
+    "total_fp_mul_ops": 146875608,
+    "total_over_r2": 0.5270852834884747,
+    "two_dense_405x1458_total": 148056588,
+    "two_paired_mul_ops": 146875608,
+    "two_paired_only_total": 146875608,
+    "wren_100x_threshold": 108676212.51
+  },
+  "p67_singletons": {
+    "1": {
+      "ok": 0,
+      "total": 73
+    },
+    "3": {
+      "ok": 0,
+      "total": 73
+    }
+  },
+  "partition_controls": {
+    "all_exact": true,
+    "compatible_color": {
+      "compatible": true,
+      "deficit": 0,
+      "rank_P": 5,
+      "rank_PT": 5
+    },
+    "incompatible_color": {
+      "compatible": false,
+      "deficit": 1,
+      "rank_P": 4,
+      "rank_PT": 5
+    },
+    "masked_readout_control": {
+      "cost_fields": {
+        "decoder_products": 36,
+        "final_additions": 6,
+        "paired_calls": 2,
+        "sparse_traversal_loads": 36,
+        "total_mul_ops": 109
+      },
+      "cost_matches": true,
+      "modulus": 618970019642690137449562111,
+      "negative_corrupted_decoder_detected": true,
+      "output_equal": true
+    },
+    "p": 101,
+    "post_aggregation_control": {
+      "P1_v_zero": true,
+      "T1_v_nonzero": true,
+      "detected": true,
+      "kind": "single_failure_witness_v"
+    }
+  },
+  "partition_cost_diffs": [],
+  "peak_rss_kib": 341252,
+  "preagg_replay": {
+    "cmd": [
+      "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+      "scripts/s4_preaggregation_binary_partition.py",
+      "--out-json",
+      "/tmp/sable_437_preagg.json",
+      "--out-md",
+      "/tmp/sable_437_preagg.md"
+    ],
+    "maxrss_kb": 456832,
+    "returncode": 0,
+    "stderr_len": 0,
+    "stdout_len": 563,
+    "wall_s": 72.49659499997506
+  },
+  "provider_audit": [
+    {
+      "K": 2,
+      "P_mask_mismatch_entries": 423,
+      "P_mask_same_color": false,
+      "T_same_color_equals_full": false,
+      "colors_partition_ok": true,
+      "component_sums_ok": true,
+      "cross_color_target_nonzero_rows": 79,
+      "decoded_exact_indep": false,
+      "decoded_mismatch_indep": 79,
+      "decoder_parity_on_pre_masks": true,
+      "dense_decoder_products_indep": 68445,
+      "dense_decoder_products_provider": 68445,
+      "dropped_cross_color_columns_indep": 84,
+      "dropped_cross_color_columns_provider": 84,
+      "factor": 1,
+      "feasible_rank_indep": true,
+      "mask_post_columns": [
+        91,
+        78
+      ],
+      "mask_post_counts_ok": true,
+      "mask_pre_columns": [
+        49,
+        36
+      ],
+      "mask_pre_counts_ok": true,
+      "masked_paired_ok": true,
+      "name": "canonical_p19_r13",
+      "p": 19,
+      "provider_contract_ok": true,
+      "provider_decoded_exact": false,
+      "provider_decoded_mismatch": 79,
+      "provider_feasible_rank": true,
+      "r": 13,
+      "sparse_decoder_nnz_indep": 13796,
+      "sparse_decoder_nnz_provider": 13796
+    },
+    {
+      "K": 2,
+      "P_mask_mismatch_entries": 553,
+      "P_mask_same_color": false,
+      "T_same_color_equals_full": false,
+      "colors_partition_ok": true,
+      "component_sums_ok": true,
+      "cross_color_target_nonzero_rows": 99,
+      "decoded_exact_indep": false,
+      "decoded_mismatch_indep": 99,
+      "decoder_parity_on_pre_masks": true,
+      "dense_decoder_products_indep": 68445,
+      "dense_decoder_products_provider": 68445,
+      "dropped_cross_color_columns_indep": 84,
+      "dropped_cross_color_columns_provider": 84,
+      "factor": 2,
+      "feasible_rank_indep": true,
+      "mask_post_columns": [
+        91,
+        78
+      ],
+      "mask_post_counts_ok": true,
+      "mask_pre_columns": [
+        49,
+        36
+      ],
+      "mask_pre_counts_ok": true,
+      "masked_paired_ok": true,
+      "name": "canonical_p19_r13",
+      "p": 19,
+      "provider_contract_ok": true,
+      "provider_decoded_exact": false,
+      "provider_decoded_mismatch": 99,
+      "provider_feasible_rank": true,
+      "r": 13,
+      "sparse_decoder_nnz_indep": 14177,
+      "sparse_decoder_nnz_provider": 14177
+    },
+    {
+      "K": 2,
+      "P_mask_mismatch_entries": 418,
+      "P_mask_same_color": false,
+      "T_same_color_equals_full": false,
+      "colors_partition_ok": true,
+      "component_sums_ok": true,
+      "cross_color_target_nonzero_rows": 80,
+      "decoded_exact_indep": false,
+      "decoded_mismatch_indep": 80,
+      "decoder_parity_on_pre_masks": true,
+      "dense_decoder_products_indep": 68445,
+      "dense_decoder_products_provider": 68445,
+      "dropped_cross_color_columns_indep": 84,
+      "dropped_cross_color_columns_provider": 84,
+      "factor": 3,
+      "feasible_rank_indep": true,
+      "mask_post_columns": [
+        91,
+        78
+      ],
+      "mask_post_counts_ok": true,
+      "mask_pre_columns": [
+        49,
+        36
+      ],
+      "mask_pre_counts_ok": true,
+      "masked_paired_ok": true,
+      "name": "canonical_p19_r13",
+      "p": 19,
+      "provider_contract_ok": true,
+      "provider_decoded_exact": false,
+      "provider_decoded_mismatch": 80,
+      "provider_feasible_rank": true,
+      "r": 13,
+      "sparse_decoder_nnz_indep": 13800,
+      "sparse_decoder_nnz_provider": 13800
+    },
+    {
+      "K": 2,
+      "P_mask_mismatch_entries": 555,
+      "P_mask_same_color": false,
+      "T_same_color_equals_full": false,
+      "colors_partition_ok": true,
+      "component_sums_ok": true,
+      "cross_color_target_nonzero_rows": 105,
+      "decoded_exact_indep": false,
+      "decoded_mismatch_indep": 105,
+      "decoder_parity_on_pre_masks": true,
+      "dense_decoder_products_indep": 389205,
+      "dense_decoder_products_provider": 389205,
+      "dropped_cross_color_columns_indep": 480,
+      "dropped_cross_color_columns_provider": 480,
+      "factor": 1,
+      "feasible_rank_indep": true,
+      "mask_post_columns": [
+        496,
+        465
+      ],
+      "mask_post_counts_ok": true,
+      "mask_pre_columns": [
+        256,
+        225
+      ],
+      "mask_pre_counts_ok": true,
+      "masked_paired_ok": true,
+      "name": "larger_p37_r31",
+      "p": 37,
+      "provider_contract_ok": true,
+      "provider_decoded_exact": false,
+      "provider_decoded_mismatch": 105,
+      "provider_feasible_rank": true,
+      "r": 31,
+      "sparse_decoder_nnz_indep": 98261,
+      "sparse_decoder_nnz_provider": 98261
+    },
+    {
+      "K": 2,
+      "P_mask_mismatch_entries": 557,
+      "P_mask_same_color": false,
+      "T_same_color_equals_full": false,
+      "colors_partition_ok": true,
+      "component_sums_ok": true,
+      "cross_color_target_nonzero_rows": 103,
+      "decoded_exact_indep": false,
+      "decoded_mismatch_indep": 103,
+      "decoder_parity_on_pre_masks": true,
+      "dense_decoder_products_indep": 389205,
+      "dense_decoder_products_provider": 389205,
+      "dropped_cross_color_columns_indep": 480,
+      "dropped_cross_color_columns_provider": 480,
+      "factor": 2,
+      "feasible_rank_indep": true,
+      "mask_post_columns": [
+        496,
+        465
+      ],
+      "mask_post_counts_ok": true,
+      "mask_pre_columns": [
+        256,
+        225
+      ],
+      "mask_pre_counts_ok": true,
+      "masked_paired_ok": true,
+      "name": "larger_p37_r31",
+      "p": 37,
+      "provider_contract_ok": true,
+      "provider_decoded_exact": false,
+      "provider_decoded_mismatch": 103,
+      "provider_feasible_rank": true,
+      "r": 31,
+      "sparse_decoder_nnz_indep": 98840,
+      "sparse_decoder_nnz_provider": 98840
+    },
+    {
+      "K": 2,
+      "P_mask_mismatch_entries": 558,
+      "P_mask_same_color": false,
+      "T_same_color_equals_full": false,
+      "colors_partition_ok": true,
+      "component_sums_ok": true,
+      "cross_color_target_nonzero_rows": 105,
+      "decoded_exact_indep": false,
+      "decoded_mismatch_indep": 105,
+      "decoder_parity_on_pre_masks": true,
+      "dense_decoder_products_indep": 389205,
+      "dense_decoder_products_provider": 389205,
+      "dropped_cross_color_columns_indep": 480,
+      "dropped_cross_color_columns_provider": 480,
+      "factor": 3,
+      "feasible_rank_indep": true,
+      "mask_post_columns": [
+        496,
+        465
+      ],
+      "mask_post_counts_ok": true,
+      "mask_pre_columns": [
+        256,
+        225
+      ],
+      "mask_pre_counts_ok": true,
+      "masked_paired_ok": true,
+      "name": "larger_p37_r31",
+      "p": 37,
+      "provider_contract_ok": true,
+      "provider_decoded_exact": false,
+      "provider_decoded_mismatch": 105,
+      "provider_feasible_rank": true,
+      "r": 31,
+      "sparse_decoder_nnz_indep": 98620,
+      "sparse_decoder_nnz_provider": 98620
+    },
+    {
+      "K": 2,
+      "P_mask_mismatch_entries": 431,
+      "P_mask_same_color": false,
+      "T_same_color_equals_full": false,
+      "colors_partition_ok": true,
+      "component_sums_ok": true,
+      "cross_color_target_nonzero_rows": 82,
+      "decoded_exact_indep": null,
+      "decoded_mismatch_indep": null,
+      "decoder_parity_on_pre_masks": null,
+      "dense_decoder_products_indep": 590490,
+      "dense_decoder_products_provider": 590490,
+      "dropped_cross_color_columns_indep": 2664,
+      "dropped_cross_color_columns_provider": 2664,
+      "factor": 1,
+      "feasible_rank_indep": false,
+      "mask_post_columns": [
+        2701,
+        2628
+      ],
+      "mask_post_counts_ok": true,
+      "mask_pre_columns": [
+        1369,
+        1296
+      ],
+      "mask_pre_counts_ok": true,
+      "masked_paired_ok": true,
+      "name": "larger_p67_r73",
+      "p": 67,
+      "provider_contract_ok": true,
+      "provider_decoded_exact": null,
+      "provider_decoded_mismatch": null,
+      "provider_feasible_rank": false,
+      "r": 73,
+      "sparse_decoder_nnz_indep": 0,
+      "sparse_decoder_nnz_provider": 0
+    },
+    {
+      "K": 9,
+      "P_mask_mismatch_entries": 565,
+      "P_mask_same_color": false,
+      "T_same_color_equals_full": false,
+      "colors_partition_ok": true,
+      "component_sums_ok": true,
+      "cross_color_target_nonzero_rows": 107,
+      "decoded_exact_indep": false,
+      "decoded_mismatch_indep": 107,
+      "decoder_parity_on_pre_masks": true,
+      "dense_decoder_products_indep": 2158245,
+      "dense_decoder_products_provider": 2158245,
+      "dropped_cross_color_columns_indep": 4736,
+      "dropped_cross_color_columns_provider": 4736,
+      "factor": 2,
+      "feasible_rank_indep": true,
+      "mask_post_columns": [
+        657,
+        584,
+        584,
+        584,
+        584,
+        584,
+        584,
+        584,
+        584
+      ],
+      "mask_post_counts_ok": true,
+      "mask_pre_columns": [
+        81,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "mask_pre_counts_ok": true,
+      "masked_paired_ok": true,
+      "name": "larger_p67_r73",
+      "p": 67,
+      "provider_contract_ok": true,
+      "provider_decoded_exact": false,
+      "provider_decoded_mismatch": 107,
+      "provider_feasible_rank": true,
+      "r": 73,
+      "sparse_decoder_nnz_indep": 535718,
+      "sparse_decoder_nnz_provider": 535718
+    },
+    {
+      "K": 2,
+      "P_mask_mismatch_entries": 441,
+      "P_mask_same_color": false,
+      "T_same_color_equals_full": false,
+      "colors_partition_ok": true,
+      "component_sums_ok": true,
+      "cross_color_target_nonzero_rows": 84,
+      "decoded_exact_indep": null,
+      "decoded_mismatch_indep": null,
+      "decoder_parity_on_pre_masks": null,
+      "dense_decoder_products_indep": 590490,
+      "dense_decoder_products_provider": 590490,
+      "dropped_cross_color_columns_indep": 2664,
+      "dropped_cross_color_columns_provider": 2664,
+      "factor": 3,
+      "feasible_rank_indep": false,
+      "mask_post_columns": [
+        2701,
+        2628
+      ],
+      "mask_post_counts_ok": true,
+      "mask_pre_columns": [
+        1369,
+        1296
+      ],
+      "mask_pre_counts_ok": true,
+      "masked_paired_ok": true,
+      "name": "larger_p67_r73",
+      "p": 67,
+      "provider_contract_ok": true,
+      "provider_decoded_exact": null,
+      "provider_decoded_mismatch": null,
+      "provider_feasible_rank": false,
+      "r": 73,
+      "sparse_decoder_nnz_indep": 0,
+      "sparse_decoder_nnz_provider": 0
+    }
+  ],
+  "provider_audit_diffs": [],
+  "replay": {
+    "base15_rc": 0,
+    "base15_rss": 364156,
+    "base15_wall": 202.7425373000442,
+    "base5_rc": 0,
+    "base5_rss": 489588,
+    "base5_wall": 23.263431300001685,
+    "partition_rc": 0,
+    "partition_rss": 47276,
+    "partition_wall": 0.14053340000100434,
+    "preagg_diff_count": 0,
+    "preagg_rc": 0,
+    "preagg_rss": 456832,
+    "preagg_wall": 72.49659499997506,
+    "replay_commands": {
+      "base15": [
+        "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+        "scripts/s4_mixed_cut_route_integration.py",
+        "--provider",
+        "direct81",
+        "--curves",
+        "p16477_r16693",
+        "--out-json",
+        "/tmp/sable_437_base15.json",
+        "--out-md",
+        "/tmp/sable_437_base15.md"
+      ],
+      "base5": [
+        "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+        "scripts/s4_mixed_cut_route_integration.py",
+        "--provider",
+        "direct81",
+        "--curves",
+        "canonical_p19_r13,larger_p37_r31,larger_p67_r73,larger_p313_r349,larger_p1033_r1087",
+        "--out-json",
+        "/tmp/sable_437_base5.json",
+        "--out-md",
+        "/tmp/sable_437_base5.md"
+      ],
+      "partition_main": [
+        "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+        "scripts/s4_preaggregation_partition.py"
+      ],
+      "preagg": [
+        "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+        "scripts/s4_preaggregation_binary_partition.py",
+        "--out-json",
+        "/tmp/sable_437_preagg.json",
+        "--out-md",
+        "/tmp/sable_437_preagg.md"
+      ],
+      "route_attempt": [
+        "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+        "scripts/s4_mixed_cut_route_integration.py",
+        "--provider",
+        "preaggregation",
+        "--provider-module",
+        "s4_preaggregation_partition",
+        "--provider-function",
+        "preaggregation_route_component_provider",
+        "--curves",
+        "canonical_p19_r13",
+        "--out-json",
+        "/tmp/sable_437_route.json",
+        "--out-md",
+        "/tmp/sable_437_route.md"
+      ]
+    }
+  },
+  "route_seam": {
+    "K": 2,
+    "active_mismatch": 79,
+    "chosen_factor": 1,
+    "error": "direct81 reference parity failed: canonical_p19_r13",
+    "full_direct81_mismatch": 138,
+    "peak_rss_kib": 283612,
+    "provider_fp_mul_ops": 43661493,
+    "provider_legacy": {
+      "legacy_direct_stream": 0,
+      "legacy_full_box_table": 0,
+      "legacy_orbit_provider": 0,
+      "legacy_route_eval_batch": 0,
+      "legacy_support_orbit": 0
+    },
+    "returncode": 1,
+    "s81_mismatch": 24,
+    "sd_mismatch": 114,
+    "wall_seconds": 2.9823458999744616
+  },
+  "tool_versions": {
+    "numpy": "2.5.5",
+    "python": "3.14.10",
+    "python_flint": "0.9.0"
+  },
+  "verdict": {
+    "active_sub_r2_100x": "Refuted",
+    "p15_conditional_arithmetic": "Verified under stated naive C_P model",
+    "preaggregation_masking": "Refuted for all feasible measured partitions; rank feasibility insufficient",
+    "provider_seam": "Verified",
+    "route_adapter_rejection": "Verified (full direct81 mismatch 138; active mismatch 79)"
+  },
+  "wall_seconds": 81.38211050000973
+}

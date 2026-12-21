@@ -1,0 +1,115 @@
+codex_advisor_prompt bytes_total=1825
+codex_advisor_session raw_slug=s4-preaggregation-partition-integration-verify-ring normalized_slug=s4-preaggregation-partition-integration-verify-ring mode=create sid_prefix=pending- phase=none model=gpt-6.3-astra provider=codex
+codex_advisor_provider_stderr bytes=9340 shown=tail
+ the same decoder contract.
+
+## 2. Decoder accounting
+
+For ordinary dense matrix-vector multiplication:
+
+| Case | Rank-coordinate products | Native dense products |
+|---|---:|---:|
+| \(r=13,K=2\) | 68,445 | 590,490 |
+| \(r=31,K=2\) | 389,205 | 590,490 |
+| \(r=73,K=9\) | 2,158,245 | 2,657,205 |
+
+\(405\sum_C\operatorname{rank}(P[:,I_C])\) is exact for dense multiplication **in reduced coordinates**, not arbitrary native \(405\times729\) decoders. Independent-row selection can provide those coordinates directly. Neither count is a general arithmetic lower bound.
+
+A full-route claim additionally needs mask construction, paired evaluations, coordinate extraction or conversion, accumulation, additions, field reductions, data movement, and any cross-color recovery. Rank discovery, decoder construction, and validation are setup costs requiring explicit amortization.
+
+## 3. Independent p15 arithmetic
+
+\[
+r^2=278,656,249
+\]
+
+| Component | Count |
+|---|---:|
+| \(1296^2\) | 1,679,616 |
+| \(36(419904+104976+26244+6561)\) | 20,076,660 |
+| \(2(1548)r\) | 51,681,528 |
+| **One \(C_P\)** | **73,437,804** |
+| Two evaluations | 146,875,608 |
+| Dense decoder | 590,490 |
+| **Combined** | **147,466,098** |
+
+| Baseline | Baseline count | Maximum integer cost for 100× | Nominal speedup | Excess over ceiling |
+|---|---:|---:|---:|---:|
+| \(39r^2+27540\) | 10,867,621,251 | 108,676,212 | 73.70× | 38,789,886 |
+| \(47r^2+27540\) | 13,096,871,243 | 130,968,712 | 88.81× | 16,497,386 |
+
+**Neither threshold is met.** Even eliminating the decoder entirely leaves both thresholds exceeded.
+
+These are arithmetic-model comparisons, not measured speedups. Naive dense upper bounds cannot establish impossibility or guaranteed acceleration. Moreover, explicitly materializing the p15 stacked matrices would require 315,996,186,366 field entries before elimination workspace. No p15 decoder feasibility, masking correctness, or setup amortization follows from the numerical cost calculation.
+tokens used
+17,503
+codex_advisor_complete status=0 provider=codex
+## 1. Masking obstruction
+
+**Yes, conditional on the rank test being performed on restricted matrices rather than literal column sums.** This distinction is essential: a summed column vector has rank at most one, inconsistent with the reported ranks.
+
+Let \(I_C=\{i:a_i\in C\}\), \(J_C=\{i:a_i,b_i\in C\}\), and suppose
+\[
+D_CP[:,I_C]=T[:,I_C].
+\]
+Then the reconstruction error is exactly
+\[
+\begin{aligned}
+E
+&=\sum_iT_i-\sum_C D_C\sum_{i\in J_C}P_i\\
+&=\sum_C\sum_{i\in I_C\setminus J_C}T_i\\
+&=\sum_{i:\,\operatorname{color}(a_i)\ne\operatorname{color}(b_i)}T_i.
+\end{aligned}
+\]
+
+Consequently:
+
+- Rank feasibility guarantees the **unmasked** decoder, not the preaggregation identity.
+- For the fixed aggregate, cross-color contributions can cancel modulo \(p\). Dropped columns alone do not guarantee failure.
+- For arbitrary independent column weights, every dropped target column must individually vanish.
+- Full column rank makes the unmasked feasibility test automatic for arbitrary targets.
+
+**Necessity qualification:** rank feasibility remains necessary for the stipulated full-column decoder contract, but not for unrestricted preaggregation recovery. For example, take \(P=[1,1]\), \(T=[1,0]\), retaining only the first column. The full rank test fails, yet \(D=1\) recovers the masked target exactly.
+
+If the rank test literally uses summed vectors, even the displayed cross-target error identity need not hold.
+
+The reported mismatches are consistent with the obstruction but cannot independently establish it without the matrices. The compatible-singleton failures are stronger: incompatibility persists under adding columns, so 0/73 compatible singletons rules out every nonempty feasible class under the same decoder contract.
+
+## 2. Decoder accounting
+
+For ordinary dense matrix-vector multiplication:
+
+| Case | Rank-coordinate products | Native dense products |
+|---|---:|---:|
+| \(r=13,K=2\) | 68,445 | 590,490 |
+| \(r=31,K=2\) | 389,205 | 590,490 |
+| \(r=73,K=9\) | 2,158,245 | 2,657,205 |
+
+\(405\sum_C\operatorname{rank}(P[:,I_C])\) is exact for dense multiplication **in reduced coordinates**, not arbitrary native \(405\times729\) decoders. Independent-row selection can provide those coordinates directly. Neither count is a general arithmetic lower bound.
+
+A full-route claim additionally needs mask construction, paired evaluations, coordinate extraction or conversion, accumulation, additions, field reductions, data movement, and any cross-color recovery. Rank discovery, decoder construction, and validation are setup costs requiring explicit amortization.
+
+## 3. Independent p15 arithmetic
+
+\[
+r^2=278,656,249
+\]
+
+| Component | Count |
+|---|---:|
+| \(1296^2\) | 1,679,616 |
+| \(36(419904+104976+26244+6561)\) | 20,076,660 |
+| \(2(1548)r\) | 51,681,528 |
+| **One \(C_P\)** | **73,437,804** |
+| Two evaluations | 146,875,608 |
+| Dense decoder | 590,490 |
+| **Combined** | **147,466,098** |
+
+| Baseline | Baseline count | Maximum integer cost for 100× | Nominal speedup | Excess over ceiling |
+|---|---:|---:|---:|---:|
+| \(39r^2+27540\) | 10,867,621,251 | 108,676,212 | 73.70× | 38,789,886 |
+| \(47r^2+27540\) | 13,096,871,243 | 130,968,712 | 88.81× | 16,497,386 |
+
+**Neither threshold is met.** Even eliminating the decoder entirely leaves both thresholds exceeded.
+
+These are arithmetic-model comparisons, not measured speedups. Naive dense upper bounds cannot establish impossibility or guaranteed acceleration. Moreover, explicitly materializing the p15 stacked matrices would require 315,996,186,366 field entries before elimination workspace. No p15 decoder feasibility, masking correctness, or setup amortization follows from the numerical cost calculation.
