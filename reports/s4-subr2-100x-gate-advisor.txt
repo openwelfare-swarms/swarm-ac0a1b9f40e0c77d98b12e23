@@ -1,0 +1,114 @@
+codex_advisor_prompt bytes_total=237
+codex_advisor_session raw_slug=s4-subr2-100x-gate-vectors normalized_slug=s4-subr2-100x-gate-vectors mode=create sid_prefix=pending- phase=none model=gpt-6.3-astra provider=codex
+codex_advisor_provider_stderr bytes=7883 shown=tail
+\qquad D=W_C-P\geq0.
+\]
+
+If \(P>r^2\), and \(P\) is established executed work or a valid lower bound, **the candidate fails**.
+
+- Provider-only excess: \(P-r^2\).
+- Total excess: \(P+D-r^2\).
+- Minimum integer work reduction for strict acceptance: \(P+D-r^2+1\).
+
+If \(D\) is unknown, only the corresponding lower bound on the shortfall is established.
+
+Genuine acceptance requires a demonstrated complete-work upper bound satisfying
+
+\[
+P+D\leq r^2-1
+\]
+
+for integer costs. A target expression alone is neither a measured count nor necessarily a lower bound.
+
+## 3. Rewritten baseline equivalence
+
+Evidence requires:
+
+- Identical mathematical inputs, conventions and required outputs.
+- Exact agreement on overlapping feasible instances, including all 405 coordinates, downstream results and verification checks.
+- A demonstrated correspondence between the original and replacement computations, including collision handling and exceptional cases.
+- Complete resource accounting for the replacement, including setup and peak memory.
+
+At \(r=16693\), the strict threshold is **278,656,249** work units.
+
+Signal 9 establishes termination, not independently its cause. The reported approximately 1.1 GiB and 522 seconds describe the replacement run, not the original implementation or an arithmetic-work certificate. Without a completed original large-instance run, direct large-instance equivalence and comparative speedup remain unmeasured.
+
+## 4. Per-instance and aggregate verdicts
+
+Report each instance’s \(r\), complete work \(W\), ratio \(W/r^2\), threshold and verdict.
+
+If exactly one of \(N\) instances passes, report **one pass and \(N-1\) failures**. An all-instances acceptance criterion fails. A single passing instance establishes only that instance’s result; it establishes neither uniform acceptance nor asymptotic improvement.
+
+A pooled ratio or mean is a separate statistic and cannot replace per-instance acceptance without a predeclared aggregate criterion.
+tokens used
+12,439
+codex_advisor_complete status=0 provider=codex
+## 1. Complete work accounting
+
+Fix a common cost unit and charging convention before evaluating any provider. For provider \(X\in\{A,B,C\}\), the acceptance condition is
+
+\[
+\begin{aligned}
+W_X={}&W_{\rm provider,X}+W_{\rm index,X}
++W_{\rm transform,X}\\
+&+W_{\rm table}+W_{\rm checks}
++W_{\rm rows}+W_{\rm RREF}\\
+&+W_{\rm extraction}+W_{\rm accumulation}
++W_{\rm verification}<r^2.
+\end{aligned}
+\]
+
+Count each executed operation exactly once. The providers are alternatives, not additive stages.
+
+- **A:** The stated scan and index multiplication costs alone give \(32r^2,\ 50r^2,\ 47r^2\), respectively, under equal multiplication charges. All fail before downstream work.
+- **B:** Include digit decomposition, bucket construction, collision corrections, reconstruction and all derivative computations. The choice \(n=\lceil\sqrt r\rceil\) establishes no numerical work bound by itself.
+- **C:** Include \(27q+405h+L\) and every construction, indexing and reconstruction cost omitted from that expression.
+
+Charge \(\mathbb F_{p^2}\) operations by their actual base-field operation counts under the declared representation and implementation. An extension-field multiplication is not automatically one base-field multiplication. Include reduction, constant multiplications, additions and inversions according to the same convention. Report excluded resource classes separately.
+
+Fixed matrix dimensions and \(O(r)\) descriptions do not establish numerical costs.
+
+## 2. Exact rejection and shortfall
+
+Let
+
+\[
+P=27q+405h+L,\qquad D=W_C-P\geq0.
+\]
+
+If \(P>r^2\), and \(P\) is established executed work or a valid lower bound, **the candidate fails**.
+
+- Provider-only excess: \(P-r^2\).
+- Total excess: \(P+D-r^2\).
+- Minimum integer work reduction for strict acceptance: \(P+D-r^2+1\).
+
+If \(D\) is unknown, only the corresponding lower bound on the shortfall is established.
+
+Genuine acceptance requires a demonstrated complete-work upper bound satisfying
+
+\[
+P+D\leq r^2-1
+\]
+
+for integer costs. A target expression alone is neither a measured count nor necessarily a lower bound.
+
+## 3. Rewritten baseline equivalence
+
+Evidence requires:
+
+- Identical mathematical inputs, conventions and required outputs.
+- Exact agreement on overlapping feasible instances, including all 405 coordinates, downstream results and verification checks.
+- A demonstrated correspondence between the original and replacement computations, including collision handling and exceptional cases.
+- Complete resource accounting for the replacement, including setup and peak memory.
+
+At \(r=16693\), the strict threshold is **278,656,249** work units.
+
+Signal 9 establishes termination, not independently its cause. The reported approximately 1.1 GiB and 522 seconds describe the replacement run, not the original implementation or an arithmetic-work certificate. Without a completed original large-instance run, direct large-instance equivalence and comparative speedup remain unmeasured.
+
+## 4. Per-instance and aggregate verdicts
+
+Report each instance’s \(r\), complete work \(W\), ratio \(W/r^2\), threshold and verdict.
+
+If exactly one of \(N\) instances passes, report **one pass and \(N-1\) failures**. An all-instances acceptance criterion fails. A single passing instance establishes only that instance’s result; it establishes neither uniform acceptance nor asymptotic improvement.
+
+A pooled ratio or mean is a separate statistic and cannot replace per-instance acceptance without a predeclared aggregate criterion.
