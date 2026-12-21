@@ -280,9 +280,16 @@ def cyclic_convolution_group(
         W = (h1[:, None] * f2_shift) % p
         if g == 1 and not drop_dense:
             # a_i(x_d) = -zeta^(d-i); H_i[u_d] = a_i(x_d) f1(x_d).
-            exps = d - i_arr
-            coeff = np.array([(-pow(zeta_used, int(e), p)) % p for e in exps], dtype=np.int64)
-            h2 = (coeff * f1_xd) % p
+            if zeta_used == 1:
+                # Measured common root is zeta=1: all dense coefficients are -1.
+                h2 = np.full(i1 - i0, (-f1_xd) % p, dtype=np.int64)
+            else:
+                exps = d - i_arr
+                coeff = np.array(
+                    [(-pow(zeta_used, int(e), p)) % p for e in exps],
+                    dtype=np.int64,
+                )
+                h2 = (coeff * f1_xd) % p
             W = (W + h2[:, None] * f2_shift_d) % p
         for j, f3 in enumerate(f3_list):
             prod = (f3[None, :] * f0_shift) % p
@@ -587,7 +594,10 @@ def main():
             "gcd(F,z^r-1)) for every slot/component table. Convolution contraction "
             "uses exact quotient identity; for measured g in {0,1} each mode H_i "
             "has <=2 nonzeros, so each mode costs a length-r cyclic convolution/dot. "
-            "int64 accumulation bounds checked against 2^63."
+            "int64 accumulation bounds checked against 2^63. Literal fp_muls counts "
+            "field multiplications in the contraction (f1*f2, dense coefficient, "
+            "f3*f0_shift, dot products); indexing, mod reductions and the trivial "
+            "zeta=1 power computation are excluded."
         ),
         "advisor_preflight": {
             "session": "after-block-rank-refutation",
@@ -667,7 +677,7 @@ def main():
         "- For `g=1`, `z^{r-1} mod Q = -sum_{i<r-1} z^i`; every `H_i` has at most two nonzero entries (one delta term plus one dense-origin term at `x_d`).",
         "",
         "## Exact contraction parity (405 outputs p19..p313; p15 bounded 6 outputs)", "",
-        "| curve | exact | modes/405 | literal fp muls | r^2 | sign-rev mismatches | drop-dense mismatches | wall |",
+        "| curve | exact | modes/405 | literal main fp muls | r^2 | sign-rev mismatches | drop-dense mismatches | wall |",
         "|---|---|---:|---:|---:|---:|---:|---:|",
     ]
     for row in small:

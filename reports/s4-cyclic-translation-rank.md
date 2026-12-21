@@ -19,14 +19,14 @@ Status: **Supported, not verified (independent replay pending)**
 
 ## Exact contraction parity (405 outputs p19..p313; p15 bounded 6 outputs)
 
-| curve | exact | modes/405 | literal fp muls | r^2 | sign-rev mismatches | drop-dense mismatches | wall |
+| curve | exact | modes/405 | literal main fp muls | r^2 | sign-rev mismatches | drop-dense mismatches | wall |
 |---|---|---:|---:|---:|---:|---:|---:|
 | canonical_p19_r13 | True (0/405) | 4,995 | 158,418 | 169 | 74 | 267 | 0.025s |
-| larger_p37_r31 | True (0/405) | 12,285 | 930,186 | 961 | 199 | 252 | 0.038s |
-| larger_p67_r73 | True (0/405) | 29,295 | 5,225,778 | 5,329 | 76 | 264 | 0.1s |
-| larger_p313_r349 | True (0/405) | 141,075 | 120,344,274 | 121,801 | 72 | 270 | 2.004s |
-| larger_p1033_r1087 | True (0/405) | 439,965 | 1,169,009,802 | 1,181,569 | 76 | 270 | 14.126s |
-| p15_p16477_r16693 | True (6/6 probe) | 6,760,395 | 275,858,268,498 | 278,656,249 | 1/6 | 6/6 | 48.771s |
+| larger_p37_r31 | True (0/405) | 12,285 | 930,186 | 961 | 199 | 252 | 0.037s |
+| larger_p67_r73 | True (0/405) | 29,295 | 5,225,778 | 5,329 | 76 | 264 | 0.098s |
+| larger_p313_r349 | True (0/405) | 141,075 | 120,344,274 | 121,801 | 72 | 270 | 2.013s |
+| larger_p1033_r1087 | True (0/405) | 439,965 | 1,169,009,802 | 1,181,569 | 76 | 270 | 18.488s |
+| p15_p16477_r16693 | True (6/6 probe) | 6,760,395 | 275,858,268,498 | 278,656,249 | 1/6 | 6/6 | 58.351s |
 
 ## 100x gate at p15/r16693
 
@@ -44,4 +44,4 @@ Status: **Supported, not verified (independent replay pending)**
 
 Advisor preflight: `after-block-rank-refutation` (`/home/majorplayer/.codex/sessions/2026/12/22/rollout-2026-12-22T02-13-43-01a298bc-8c64-7140-a046-09f6d4f2e8bb.jsonl`).
 
-Peak RSS: 462600 KiB; wall: 65.067s.
+Peak RSS: 462868 KiB; wall: 79.021s.

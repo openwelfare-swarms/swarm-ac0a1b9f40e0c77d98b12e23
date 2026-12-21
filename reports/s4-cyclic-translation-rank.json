@@ -1,7 +1,7 @@
 {
   "gate": "s4-cyclic-translation-rank",
   "status": "Supported, not verified (independent replay pending)",
-  "operation_model": "Exact Fp arithmetic. Cyclic translation rank d = deg((z^r-1)/gcd(F,z^r-1)) for every slot/component table. Convolution contraction uses exact quotient identity; for measured g in {0,1} each mode H_i has <=2 nonzeros, so each mode costs a length-r cyclic convolution/dot. int64 accumulation bounds checked against 2^63.",
+  "operation_model": "Exact Fp arithmetic. Cyclic translation rank d = deg((z^r-1)/gcd(F,z^r-1)) for every slot/component table. Convolution contraction uses exact quotient identity; for measured g in {0,1} each mode H_i has <=2 nonzeros, so each mode costs a length-r cyclic convolution/dot. int64 accumulation bounds checked against 2^63. Literal fp_muls counts field multiplications in the contraction (f1*f2, dense coefficient, f3*f0_shift, dot products); indexing, mod reductions and the trivial zeta=1 power computation are excluded.",
   "advisor_preflight": {
     "session": "after-block-rank-refutation",
     "session_file": "/home/majorplayer/.codex/sessions/2026/12/22/rollout-2026-12-22T02-13-43-01a298bc-8c64-7140-a046-09f6d4f2e8bb.jsonl",
@@ -962,7 +962,7 @@
         "mismatches_405": 252,
         "detected": true
       },
-      "wall_seconds": 0.038
+      "wall_seconds": 0.037
     },
     {
       "name": "larger_p67_r73",
@@ -1439,7 +1439,7 @@
         "mismatches_405": 264,
         "detected": true
       },
-      "wall_seconds": 0.1
+      "wall_seconds": 0.098
     },
     {
       "name": "larger_p313_r349",
@@ -1916,7 +1916,7 @@
         "mismatches_405": 270,
         "detected": true
       },
-      "wall_seconds": 2.004
+      "wall_seconds": 2.013
     },
     {
       "name": "larger_p1033_r1087",
@@ -2393,7 +2393,7 @@
         "mismatches_405": 270,
         "detected": true
       },
-      "wall_seconds": 14.126
+      "wall_seconds": 18.488
     }
   ],
   "control_F_1_plus_delta0": {
@@ -2421,7 +2421,7 @@
   },
   "p15": {
     "curve": "p15_p16477_r16693",
-    "wall_seconds": 48.771,
+    "wall_seconds": 58.351,
     "p": 16477,
     "r": 16693,
     "r2": 278656249,
@@ -2980,7 +2980,7 @@
     "python": "3.14.10",
     "numpy": "2.5.5"
   },
-  "peak_rss_kib": 462600,
-  "wall_seconds": 65.067,
-  "script_sha256": "24e0cd5d2e57633565844a099fdc0e42d4a966011e546fb4330d8762850710e3"
+  "peak_rss_kib": 462868,
+  "wall_seconds": 79.021,
+  "script_sha256": "efb47e5e1a3eb5cb24de824b8e421685ef6961d99045f202efbd060d9a9ab170"
 }
