@@ -1,0 +1,283 @@
+{
+  "actual_vs_charged": {
+    "actual_expanded_monomials": 278656249,
+    "actual_operations_below_r2": false,
+    "charged_L_prime_87x87": 278648681,
+    "charged_total_87x87_h10": 278656241,
+    "comparators": {
+      "25a6073_charged_L_prime": 278648681,
+      "2ebe194_all405_total": 291384054000,
+      "48b6c2f_raw_L": 292649449
+    }
+  },
+  "advisor": {
+    "incorporated": [
+      "L'<r^2 proves charged units; total < r^2 iff sum(|B_i|-1)>27q+405h'; actual operations require full cost accounting and E<margin.",
+      "Partition proof m_c=max(0,min(n,r-nc)); |B_c|=m_c*r; Cartesianity is across a and the admissible (b,d) pair.",
+      "All-blocks row uses q=130,h'=129, not h'=10.",
+      "Diagonal-merge is a cellwise counterexample; one nonzero residual suffices; report both cells and membership.",
+      "Finite 405 checks are instance-scoped; rank preservation is not an operation lower bound."
+    ],
+    "protocol": "official Astra, CODEX_HOME=/home/majorplayer/.codex, provider=codex, model=gpt-6.3-astra, clean finite-ring scratch",
+    "transcript": "reports/s4-crossed-block-support-compression-verify-advisor.txt"
+  },
+  "candidate_rev": "25a6073",
+  "clean_replay": {
+    "committed_json_sha256": "0620e02e4514781e0070f78a0b3494e58f629583ea4058147e17779b2a21370e",
+    "diff_count": 0,
+    "diffs": [],
+    "peak_rss_kib": 350692,
+    "rc": 0,
+    "replay_json_sha256": "30230c85e0c85438742e1ca7bbdc34d864d9c21f1108350d99db5c7a01195b96",
+    "stdout_sha256": "ff61545b04c28afd19859b3442670f0b9d1a655464be3baddcb49483dbbc3647",
+    "wall_seconds": 17.770670800004154
+  },
+  "controls": {
+    "diagonal_merge": {
+      "detected": true,
+      "off_diagonal_cells": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          3
+        ]
+      ],
+      "p1": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "p2": [
+        0,
+        3,
+        1,
+        3
+      ],
+      "residual_values": [
+        0,
+        18
+      ]
+    },
+    "independent_basis": {
+      "cut": "12|34",
+      "r2": 169,
+      "rank_after": 169,
+      "rank_before": 169,
+      "rank_is_r2": true,
+      "rank_preserved": true
+    }
+  },
+  "environment": {
+    "LEAN_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTHONHASHSEED": "0",
+    "RAYON_NUM_THREADS": "1"
+  },
+  "gate": "s4-crossed-block-support-compression-verify",
+  "input_hashes": {
+    "scripts/s4_crossed_block_support_compression.py": {
+      "actual": "c326711f3bc63ec42d7ec9fe2b261fdd0a9eee98eb4d6e3830a91e5077f9502b",
+      "committed": "c326711f3bc63ec42d7ec9fe2b261fdd0a9eee98eb4d6e3830a91e5077f9502b",
+      "equal": true
+    },
+    "scripts/s4_delta_optimized_circuit.py": {
+      "actual": "f5ccb6679a4b2bc9f43aa845903d6da852fccf89e7774640c1a3a0646451d7a1",
+      "committed": "f5ccb6679a4b2bc9f43aa845903d6da852fccf89e7774640c1a3a0646451d7a1",
+      "equal": true
+    }
+  },
+  "input_hashes_all_match": true,
+  "p15_bounded_independent": {
+    "all_exact": true,
+    "bucketed_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "counts": {
+      "P": 571220000,
+      "corr": 1967498000,
+      "dot": 26364000,
+      "stage2": 571220000
+    },
+    "independent_direct_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "parity": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "probe": "value triple (0,0,0) x 6 slot3 variants (3 val + 3 deriv)"
+  },
+  "p15_independent": {
+    "all_blocks_charged": {
+      "L_prime_charged": 129,
+      "actual_expanded_monomials": 278656249,
+      "below_r2_by": 278600365,
+      "blocks": 129,
+      "cartesianity": "a x admissible (b,d) pair, not four independent ranges",
+      "h_prime": 129,
+      "q": 130,
+      "total": 55884
+    },
+    "b_size_constant": 16693,
+    "blocks_found": 129,
+    "c0_0": {
+      "A_size": 130,
+      "B_size": 16693,
+      "block_size": 2170090,
+      "c0": 0
+    },
+    "c0_128": {
+      "A_size": 53,
+      "B_size": 16693,
+      "block_size": 884729,
+      "c0": 128
+    },
+    "full_blocks_count": 128,
+    "full_c0_0": {
+      "L_prime": 276486160,
+      "below_r2": true,
+      "below_r2_by": 2162529,
+      "cells": 2170090,
+      "total_h10": 276493720
+    },
+    "n": 130,
+    "p": 16477,
+    "partial_blocks": [
+      {
+        "A_size": 53,
+        "B_size": 16693,
+        "block_size": 884729,
+        "c0": 128
+      }
+    ],
+    "r": 16693,
+    "r2": 278656249,
+    "sample_c0_0_contained": true,
+    "sub_87x87": {
+      "L_prime": 278648681,
+      "L_prime_le_target": true,
+      "below_r2": true,
+      "below_r2_by_h10": 8,
+      "below_r2_by_h9": 413,
+      "cells": 7569,
+      "max_extra_ops_for_strict_total": 7,
+      "total_h10": 278656241,
+      "total_h9": 278655836
+    },
+    "sum_block_sizes": 278656249,
+    "sum_equals_r2": true,
+    "target_L_prime_max": 278649093
+  },
+  "peak_rss_kib": 422192,
+  "small_405_independent": [
+    {
+      "actual_monomials": 169,
+      "all_405_exact": true,
+      "block_cells": 52,
+      "charged_L_prime": 118,
+      "deriv_4x81_exact": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "n": 4,
+      "name": "canonical_p19_r13",
+      "p": 19,
+      "r": 13,
+      "residual_cells": 117,
+      "support_equals_r2": true,
+      "support_points": 169,
+      "value_81_exact": true
+    },
+    {
+      "actual_monomials": 961,
+      "all_405_exact": true,
+      "block_cells": 186,
+      "charged_L_prime": 776,
+      "deriv_4x81_exact": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "n": 6,
+      "name": "larger_p37_r31",
+      "p": 37,
+      "r": 31,
+      "residual_cells": 775,
+      "support_equals_r2": true,
+      "support_points": 961,
+      "value_81_exact": true
+    },
+    {
+      "actual_monomials": 5329,
+      "all_405_exact": true,
+      "block_cells": 657,
+      "charged_L_prime": 4673,
+      "deriv_4x81_exact": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "n": 9,
+      "name": "larger_p67_r73",
+      "p": 67,
+      "r": 73,
+      "residual_cells": 4672,
+      "support_equals_r2": true,
+      "support_points": 5329,
+      "value_81_exact": true
+    },
+    {
+      "actual_monomials": 121801,
+      "all_405_exact": true,
+      "block_cells": 6631,
+      "charged_L_prime": 115171,
+      "deriv_4x81_exact": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "n": 19,
+      "name": "larger_p313_r349",
+      "p": 313,
+      "r": 349,
+      "residual_cells": 115170,
+      "support_equals_r2": true,
+      "support_points": 121801,
+      "value_81_exact": true
+    }
+  ],
+  "tool_versions": {
+    "numpy": "2.5.5",
+    "python": "3.14.10",
+    "python_flint": "0.9.0"
+  },
+  "wall_seconds": 17.909199299989268
+}

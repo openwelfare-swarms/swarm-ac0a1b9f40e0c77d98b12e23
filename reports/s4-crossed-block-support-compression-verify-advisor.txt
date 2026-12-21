@@ -1,0 +1,70 @@
+codex_advisor_prompt bytes_total=238
+codex_advisor_session raw_slug=s4-crossed-block-verify-ring normalized_slug=s4-crossed-block-verify-ring mode=create sid_prefix=pending- phase=none model=gpt-6.3-astra provider=codex
+codex_advisor_provider_stderr bytes=7488 shown=tail
+  m_c=\max(0,\min(n,r-nc)).
+  \]
+  The map \((b,d)\mapsto nb+((c+d)\bmod n)\) enumerates exactly \(r\) admissible values without duplication. Consequently \(|B_c|=m_cr\). Since \(16693=128(130)+53\), there are 128 full blocks and one block of size \(53(16693)=884,729\). Their sum is \(278,656,249\). Cartesianity here is across \(a\) and the admissible **pair** \((b,d)\), not necessarily four independent coordinate ranges.
+- **Outputs:** Independently enumerate the original support and compare every ring-valued output against the block-plus-residual computation, using identical slot semantics, coefficients and modular reductions. Check all 405 outputs per specified small instance and identify the six large-instance outputs explicitly.
+- **Controls:** Verify basis-change invertibility in the actual coefficient ring and compare ranks under the stated rank definition. Matrix dimension \(169\times169\) alone does not establish rank. Independently inspect both off-diagonal cells of the invalid merge.
+- **Counts:** Recompute block cardinalities, residual counts, \(q,h'\), overhead and totals independently of the compression implementation.
+
+**Limits:** Finite output checks establish agreement only for tested inputs and outputs. Rank preservation is not an operation-count lower bound. The README supplies insufficient slot formulas, matrices and output data to certify the experimental results independently.
+
+## 3. Diagonal-merge control
+
+**Yes.** If correctness requires equality cellwise, one nonzero residual suffices to refute the merge. Both residuals need not be nonzero.
+
+Report both coordinates, support membership, expected and obtained coefficients, subtraction convention, modulus and residuals. Over \(\mathbb F_{19}\), the reported pair is \(0,18=-1\): one matching cell and one genuine discrepancy.
+
+Describe this as a **cellwise counterexample**, not necessarily an output-level mismatch: subsequent summation may cancel or annihilate the discrepancy.
+tokens used
+12,643
+codex_advisor_complete status=0 provider=codex
+## 1. What the inequalities prove
+
+Let \(B_1,\ldots,B_k\) be disjoint admissible blocks, with every remaining cell charged individually. Then
+
+\[
+L'=r^2-\sum_{i=1}^{k}(|B_i|-1).
+\]
+
+Thus \(L'<r^2\) proves a reduction in **charged units**, not necessarily arithmetic operations. Including the stated overhead, the exact condition is
+
+\[
+27q+405h'+L'<r^2
+\iff
+\sum_i(|B_i|-1)>27q+405h'.
+\]
+
+The README arithmetic is consistent:
+
+| Compression | \(L'\) | Charged total | Margin below \(r^2\) |
+|---|---:|---:|---:|
+| \(87\times87\) | 278,648,681 | 278,656,241 | 8 |
+| Full \(c=0\) | 276,486,160 | 276,493,720 | 2,162,529 |
+| All 129 blocks | 129 | 55,884 | 278,600,365 |
+
+The last row implicitly uses \(q=130,h'=129\), rather than \(h'=10\).
+
+**An actual operation-count claim requires an exact implementation of each aggregate and a complete cost accounting in the same primitive-operation units as the baseline.** If actual cost equals charged total plus net uncharged work \(E\), then \(E\) must be strictly smaller than the corresponding margin. The first example tolerates at most seven additional integer operations. Expanding every cell already consumes \(r^2\) monomial evaluations before overhead.
+
+## 2. Independent verification
+
+- **Partition:** For fixed \(c\), the number of admissible \(a\)'s is
+  \[
+  m_c=\max(0,\min(n,r-nc)).
+  \]
+  The map \((b,d)\mapsto nb+((c+d)\bmod n)\) enumerates exactly \(r\) admissible values without duplication. Consequently \(|B_c|=m_cr\). Since \(16693=128(130)+53\), there are 128 full blocks and one block of size \(53(16693)=884,729\). Their sum is \(278,656,249\). Cartesianity here is across \(a\) and the admissible **pair** \((b,d)\), not necessarily four independent coordinate ranges.
+- **Outputs:** Independently enumerate the original support and compare every ring-valued output against the block-plus-residual computation, using identical slot semantics, coefficients and modular reductions. Check all 405 outputs per specified small instance and identify the six large-instance outputs explicitly.
+- **Controls:** Verify basis-change invertibility in the actual coefficient ring and compare ranks under the stated rank definition. Matrix dimension \(169\times169\) alone does not establish rank. Independently inspect both off-diagonal cells of the invalid merge.
+- **Counts:** Recompute block cardinalities, residual counts, \(q,h'\), overhead and totals independently of the compression implementation.
+
+**Limits:** Finite output checks establish agreement only for tested inputs and outputs. Rank preservation is not an operation-count lower bound. The README supplies insufficient slot formulas, matrices and output data to certify the experimental results independently.
+
+## 3. Diagonal-merge control
+
+**Yes.** If correctness requires equality cellwise, one nonzero residual suffices to refute the merge. Both residuals need not be nonzero.
+
+Report both coordinates, support membership, expected and obtained coefficients, subtraction convention, modulus and residuals. Over \(\mathbb F_{19}\), the reported pair is \(0,18=-1\): one matching cell and one genuine discrepancy.
+
+Describe this as a **cellwise counterexample**, not necessarily an output-level mismatch: subsequent summation may cancel or annihilate the discrepancy.
