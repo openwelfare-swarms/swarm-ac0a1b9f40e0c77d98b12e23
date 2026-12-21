@@ -1,0 +1,233 @@
+codex_advisor_preflight=s4-open-row-telescoping-integration
+provider=openai model=gpt-6.3-astra CODEX_HOME=/home/majorplayer/.codex exit=0
+scratch_cwd=/tmp/advisor-openrow-brine-1797866781
+prompt:
+Pure finite-ring open-row telescoping seam proposal (README.md in scratch); focus on exact rank consistency witness, corrected operation accounting and H, two-site reformulation, controls, and sub-r^2 condition.
+
+advice:
+**Verdict:** The telescoping identity is exact, but the proposed \(7695r\) accounting omits cross-row accumulation under conventional scalar ring-operation counting. Moreover, the recurrence admits an exact **two-site reduction** whenever it holds. The decisive issue is whether the provider can establish and supply the recurrence without quadratic work.
+
+## 1. Exact consistency certificate
+
+Fix \(y\), suppress it from notation, and define
+
+\[
+D_x=F_{x+1}-F_x.
+\]
+
+Stack equations indexed by \(i=(x,j)\), with \(0\le x\le r-3\) and \(0\le j<405\):
+
+\[
+A_i=(D_{x,j},D_{x+1,j}),\qquad R_i=F_{x,j}.
+\]
+
+The necessary and sufficient condition over \(\mathbb F_p\) is
+
+\[
+\boxed{\operatorname{rank}A=\operatorname{rank}[A\mid R].}
+\]
+
+There are \(405(r-2)\) equations per row but only two unknowns.
+
+| Rank \(A\) | Consistency condition | Solution |
+|---|---|---|
+| 0 | Every \(R_i=0\) | Arbitrary |
+| 1 | Every augmented row is proportional to a nonzero pivot row | Affine line |
+| 2 | Every equation agrees with the unique two-pivot solution | Unique |
+
+**Compact inconsistency witness:** retain at most two independent coefficient rows and the first incompatible equation.
+
+- Rank 0: one equation \(0=R_i\ne0\).
+- Rank 1: two equations with dependent coefficient rows but independent augmented rows.
+- Rank 2: three equations whose augmented \(3\times3\) determinant is nonzero.
+
+Equivalently, supply a sparse left-nullspace certificate
+
+\[
+\lambda^\top A=0,\qquad \lambda^\top R\ne0,
+\qquad |\operatorname{supp}\lambda|\le3.
+\]
+
+Record:
+
+```text
+y, prefix_rank_A, prefix_rank_augmented,
+pivot_indices[], failing_(x,j),
+augmented_rows[], lambda[], nonzero_residual
+```
+
+Use lexicographic \((x,j)\) ordering for reproducibility. The witness alone proves inconsistency; proving **first** failure additionally requires checking the preceding prefix.
+
+All arithmetic must be exact modulo \(p\). This rank criterion is field-specific; it does not automatically generalize to rings with zero divisors.
+
+## 2. Exact operation accounting
+
+Assume four independent four-factor products per coordinate, with factors and \(a_y,b_y\) already available.
+
+| Operation per coordinate per row | Multiplications | Additions/subtractions |
+|---|---:|---:|
+| Four four-factor products | 12 | 0 |
+| Two boundary differences | 0 | 2 |
+| Two scalar weights | 2 | 0 |
+| Combine four terms | 0 | 3 |
+| Accumulate row into output | 0 | 1 |
+| **Total** | **14** | **6** |
+
+Initializing the output with the first row eliminates one addition per coordinate globally.
+
+Thus the conventional implementation costs
+
+\[
+\begin{aligned}
+M&=5670r,\\
+A&=2430r-405,\\
+C_{\rm boundary}&=\boxed{8100r-405}.
+\end{aligned}
+\]
+
+The proposed \(19\) operations account for producing a row result, not accumulating all row results.
+
+If retaining the original accounting convention, explicitly charge \(405(r-1)\) to \(H\).
+
+The corrected gate is
+
+\[
+\boxed{H<r^2-8100r+405.}
+\]
+
+For \(H\ge0\), this requires integer \(r\ge8100\).
+
+**Minimum scope of \(H\):**
+
+- Table construction and factor production.
+- Boundary-site addressing, extraction and conversion where arithmetic is required.
+- Coefficient discovery, provision and validation.
+- Certificate construction and verification attributable to the operation.
+- Field inversions or division, priced explicitly.
+- Index-dependent preprocessing and intermediate transformations.
+- Route contraction, including any remaining sums and products.
+- Output conversion and other arithmetic not already counted.
+
+Report memory traffic, storage and preprocessing separately as well; they are not automatically scalar ring operations.
+
+For a \(100\times\) speedup relative to baseline full-route cost \(B\), require
+
+\[
+100(C_{\rm boundary}+H)<B.
+\]
+
+The subquadratic gate alone does not establish that speedup.
+
+## 3. Controls and stopping rule
+
+| Control | Construction | Expected result |
+|---|---|---|
+| Positive, rank 2 | Independent vector seeds; \(F_{x+2}=F_{x+1}+F_x\) | Accept \(a=0,b=1\) |
+| Positive, rank 1 | \(F_0\ne0,\ F_x=0\) for \(x\ge1\) | Accept nonunique coefficients |
+| Positive, rank 0 | All-zero row | Accept |
+| Negative, rank 0 | Constant nonzero row, \(r\ge3\) | Reject |
+| Negative, rank 2 | \(F_0=e_3,\ D_0=e_1,\ D_1=e_2\), \(r=3\) | Reject with determinant witness |
+| Degenerate | \(a=-1,b=0\), zero interior, arbitrary endpoints | Accept |
+| Boundary | \(r=2,3,4\) | Correct handling of overlapping sites |
+
+Also test coordinate disagreement, last-equation failures, and coefficients shared across coordinates rather than fitted independently.
+
+**Stopping rule:**
+
+1. Reject the universal recurrence immediately upon an independently reproducible inconsistency witness.
+2. Reject the cost proposal immediately when a proven mandatory cost exceeds either budget.
+3. Accept only with an exact all-input proof or exhaustive validation of the stated finite domain, plus complete provider accounting.
+4. Classify successful sampling as supporting evidence only.
+
+A failed recurrence refutes this certificate, not every possible boundary identity.
+
+## 4. Stronger reformulation: two boundary sites
+
+The recurrence is equivalent to
+
+\[
+(1+a)F_x+(b-a)F_{x+1}-bF_{x+2}=0.
+\]
+
+Define
+
+\[
+q(T)=(1+a)+(b-a)T-bT^2,\qquad
+P_r(T)=\sum_{k=0}^{r-1}T^k.
+\]
+
+### Case A: \(b\ne0\)
+
+Compute the polynomial remainder
+
+\[
+P_r(T)\bmod q(T)=u+vT.
+\]
+
+Then exactly
+
+\[
+\boxed{\sum_{x=0}^{r-1}F_x=uF_0+vF_1.}
+\]
+
+Proof: \(P_r-u-vT\) is a multiple of \(q\), and every required shifted recurrence lies inside the certified open interval.
+
+### Case B: \(b=0,\ 1+a\ne0\)
+
+Reverse the row and use the reversed polynomial
+
+\[
+q^*(T)=-b+(b-a)T+(1+a)T^2.
+\]
+
+The same construction uses \(F_{r-1},F_{r-2}\).
+
+### Case C: \(b=0,\ a=-1\)
+
+The recurrence forces every interior vector to vanish. Therefore
+
+\[
+\sum_xF_x=F_0+F_{r-1}.
+\]
+
+These cases exhaust the field.
+
+The generic two-site evaluator costs, per coordinate:
+
+- Six multiplications for two four-factor products.
+- Two scalar-weight multiplications.
+- One addition combining the terms.
+- One cross-row accumulation.
+
+Therefore
+
+\[
+\boxed{C_{\rm two-site}=4050r-405+H_{\rm two-site}.}
+\]
+
+The weights can be computed in \(O(\log r)\) field operations per row by binary powering with geometric-sum composition in the degree-two quotient algebra. Charge that work, including normalization and inversions, to \(H_{\rm two-site}\).
+
+**Executed finite check:** exhaustive enumeration of all valid scalar rows and coefficient pairs for \(p\in\{2,3,5\}\), \(2\le r\le6\), passed all 3,610 cases for both the original and two-site formulas. The polynomial argument supplies the general proof.
+
+## 5. Necessary condition for genuine subquadratic delivery
+
+The provider must supply a structural guarantee rather than rediscover the recurrence through unrestricted interior enumeration.
+
+With arbitrary independent table values, changing one unexamined interior value can change the sum while preserving all observed boundary values. Consequently, no universally exact boundary-only evaluator exists for unrestricted inputs.
+
+For the proposed four-site formula, the strictly weaker necessary and sufficient condition is
+
+\[
+\sum_{x=0}^{r-3}
+\left(F_x-aD_x-bD_{x+1}\right)=0.
+\]
+
+Pointwise recurrence is sufficient but not necessary. However, evaluating this residual sum directly merely restores the original workload.
+
+**Recommendation:** require an exact provider-level structural proof, use the two-site evaluator when the recurrence holds, and enforce both
+
+\[
+4050r-405+H_{\rm two-site}<r^2
+\]
+
+and the independent full-route threshold. If recurrence discovery or certification requires an unrestricted quadratic scan per operation, reject the proposed reduction regardless of its boundary arithmetic savings.
