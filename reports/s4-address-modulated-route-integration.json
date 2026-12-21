@@ -1,0 +1,672 @@
+{
+  "gate": "s4-address-modulated-route-integration",
+  "status": "Supported, not verified (independent replay pending): affine-line address-modulated paired-readout theorem REFUTED on actual p37/p67 by P_i kernel obstruction; p19 slice-level affine line only; p15 conditional two-pair cost 152,206,711 < r^2 but theorem false and no 100x.",
+  "branch": "work/brine-cyclic-translation",
+  "base_commit": "a5f2e56",
+  "wren_source_commit": "c8ee02f (cherry-picked 27f3ae6)",
+  "provider": "address_modulated_paired_readout (slice test); baseline direct81_box_81 remains active exact route",
+  "operation_model": "Exact Fp/Fp2 seam for T(x,y,z,w)=A P(x,y,z,w)+B P(d*x,y,z,w), with P_i/T_i slice maps and shared A,B,d_i. Cost model: 2*C_P + r + 810*m multiplications (810m=2*405*m dense decoder), plus 808m dot additions + m final additions and setup separately. Actual p15 C_P naive lifted-kernel cost 73,437,804, m=6561, r=16693; conditional total 152,206,711 = 54.6217% of r^2. Theorem status: refuted on p37/p67; p19 slice-level affine line exists but true lifted paired kernel is quadratic in the first factor and fails 405 parity (44 mismatches).",
+  "rows": [
+    {
+      "name": "canonical_p19_r13",
+      "p": 19,
+      "r": 13,
+      "r2": 169,
+      "kernel_obstruction": false,
+      "slices": [
+        {
+          "i": 0,
+          "n_columns": 169,
+          "paired_rows_active": 729,
+          "target_rows_active": 108,
+          "rank_P_i": 169,
+          "rank_P_i_T_i": 169,
+          "kernel_inclusion": true
+        },
+        {
+          "i": 1,
+          "n_columns": 169,
+          "paired_rows_active": 729,
+          "target_rows_active": 108,
+          "rank_P_i": 169,
+          "rank_P_i_T_i": 169,
+          "kernel_inclusion": true
+        },
+        {
+          "i": 2,
+          "n_columns": 169,
+          "paired_rows_active": 729,
+          "target_rows_active": 108,
+          "rank_P_i": 169,
+          "rank_P_i_T_i": 169,
+          "kernel_inclusion": true
+        }
+      ],
+      "m_paired": 6561,
+      "C_P_naive": 21796524,
+      "two_pair_naive_muls": 48907471,
+      "wall_seconds": 2.382,
+      "p19_affine_line": {
+        "d": [
+          1,
+          2,
+          3
+        ],
+        "slice_decoder_checks": [
+          {
+            "i": 0,
+            "rank_P_i": 169,
+            "decoder_support_rows": 729,
+            "A_active_nonzero": 2567,
+            "B_active_nonzero": 2567
+          },
+          {
+            "i": 1,
+            "rank_P_i": 169,
+            "decoder_support_rows": 729,
+            "A_active_nonzero": 2567,
+            "B_active_nonzero": 2567
+          },
+          {
+            "i": 2,
+            "rank_P_i": 169,
+            "decoder_support_rows": 729,
+            "A_active_nonzero": 2567,
+            "B_active_nonzero": 2567
+          }
+        ],
+        "full_slice_parity": [
+          true,
+          true,
+          true
+        ],
+        "A_nonzero": 7701,
+        "B_nonzero": 7701,
+        "two_pair_slice_405_exact": true,
+        "two_pair_slice_max_diff": 0,
+        "true_paired_vs_linear_differ": true,
+        "true_paired_offdiag_nonzero": 390,
+        "true_kernel_two_pair_405_exact": false,
+        "true_kernel_two_pair_mismatches": 44,
+        "swap_control_exact": true,
+        "swap_residual_nonzero": 4
+      }
+    },
+    {
+      "name": "larger_p37_r31",
+      "p": 37,
+      "r": 31,
+      "r2": 961,
+      "kernel_obstruction": true,
+      "slices": [
+        {
+          "i": 0,
+          "n_columns": 961,
+          "paired_rows_active": 729,
+          "target_rows_active": 108,
+          "rank_P_i": 729,
+          "rank_P_i_T_i": 837,
+          "kernel_inclusion": false,
+          "witness": {
+            "found": true,
+            "free_col": 729,
+            "kernel_dimension": 232,
+            "witness_nonzero_coords": 701,
+            "witness_sha256": "3df14568cca4a1924881a410a9e45beeb4d408849e63f5a2d538f741d7b6240c",
+            "target_nonzero_rows": 105,
+            "Pv_max_abs_mod_p": 0
+          }
+        },
+        {
+          "i": 1,
+          "n_columns": 961,
+          "paired_rows_active": 729,
+          "target_rows_active": 108,
+          "rank_P_i": 729,
+          "rank_P_i_T_i": 837,
+          "kernel_inclusion": false,
+          "witness": {
+            "found": true,
+            "free_col": 729,
+            "kernel_dimension": 232,
+            "witness_nonzero_coords": 701,
+            "witness_sha256": "3df14568cca4a1924881a410a9e45beeb4d408849e63f5a2d538f741d7b6240c",
+            "target_nonzero_rows": 105,
+            "Pv_max_abs_mod_p": 0
+          }
+        },
+        {
+          "i": 2,
+          "n_columns": 961,
+          "paired_rows_active": 729,
+          "target_rows_active": 108,
+          "rank_P_i": 729,
+          "rank_P_i_T_i": 837,
+          "kernel_inclusion": false,
+          "witness": {
+            "found": true,
+            "free_col": 729,
+            "kernel_dimension": 232,
+            "witness_nonzero_coords": 701,
+            "witness_sha256": "3df14568cca4a1924881a410a9e45beeb4d408849e63f5a2d538f741d7b6240c",
+            "target_nonzero_rows": 105,
+            "Pv_max_abs_mod_p": 0
+          }
+        }
+      ],
+      "m_paired": 6561,
+      "C_P_naive": 21852252,
+      "two_pair_naive_muls": 49018945,
+      "wall_seconds": 1.538
+    },
+    {
+      "name": "larger_p67_r73",
+      "p": 67,
+      "r": 73,
+      "r2": 5329,
+      "kernel_obstruction": true,
+      "slices": [
+        {
+          "i": 0,
+          "n_columns": 5329,
+          "paired_rows_active": 729,
+          "target_rows_active": 108,
+          "rank_P_i": 729,
+          "rank_P_i_T_i": 837,
+          "kernel_inclusion": false,
+          "witness": {
+            "found": true,
+            "free_col": 66,
+            "kernel_dimension": 4600,
+            "witness_nonzero_coords": 66,
+            "witness_sha256": "c32fe62806330c12ac2377e6091089e7959293f2cbb62738c74c7dfb9d1bf116",
+            "target_nonzero_rows": 72,
+            "Pv_max_abs_mod_p": 0
+          }
+        },
+        {
+          "i": 1,
+          "n_columns": 5329,
+          "paired_rows_active": 729,
+          "target_rows_active": 108,
+          "rank_P_i": 729,
+          "rank_P_i_T_i": 837,
+          "kernel_inclusion": false,
+          "witness": {
+            "found": true,
+            "free_col": 66,
+            "kernel_dimension": 4600,
+            "witness_nonzero_coords": 66,
+            "witness_sha256": "c32fe62806330c12ac2377e6091089e7959293f2cbb62738c74c7dfb9d1bf116",
+            "target_nonzero_rows": 72,
+            "Pv_max_abs_mod_p": 0
+          }
+        },
+        {
+          "i": 2,
+          "n_columns": 5329,
+          "paired_rows_active": 729,
+          "target_rows_active": 108,
+          "rank_P_i": 729,
+          "rank_P_i_T_i": 837,
+          "kernel_inclusion": false,
+          "witness": {
+            "found": true,
+            "free_col": 66,
+            "kernel_dimension": 4600,
+            "witness_nonzero_coords": 66,
+            "witness_sha256": "c32fe62806330c12ac2377e6091089e7959293f2cbb62738c74c7dfb9d1bf116",
+            "target_nonzero_rows": 72,
+            "Pv_max_abs_mod_p": 0
+          }
+        }
+      ],
+      "m_paired": 6561,
+      "C_P_naive": 21982284,
+      "two_pair_naive_muls": 49279051,
+      "wall_seconds": 10.566
+    }
+  ],
+  "p19_slice_result": {
+    "d": [
+      1,
+      2,
+      3
+    ],
+    "slice_decoder_checks": [
+      {
+        "i": 0,
+        "rank_P_i": 169,
+        "decoder_support_rows": 729,
+        "A_active_nonzero": 2567,
+        "B_active_nonzero": 2567
+      },
+      {
+        "i": 1,
+        "rank_P_i": 169,
+        "decoder_support_rows": 729,
+        "A_active_nonzero": 2567,
+        "B_active_nonzero": 2567
+      },
+      {
+        "i": 2,
+        "rank_P_i": 169,
+        "decoder_support_rows": 729,
+        "A_active_nonzero": 2567,
+        "B_active_nonzero": 2567
+      }
+    ],
+    "full_slice_parity": [
+      true,
+      true,
+      true
+    ],
+    "A_nonzero": 7701,
+    "B_nonzero": 7701,
+    "two_pair_slice_405_exact": true,
+    "two_pair_slice_max_diff": 0,
+    "true_paired_vs_linear_differ": true,
+    "true_paired_offdiag_nonzero": 390,
+    "true_kernel_two_pair_405_exact": false,
+    "true_kernel_two_pair_mismatches": 44,
+    "swap_control_exact": true,
+    "swap_residual_nonzero": 4
+  },
+  "p15_conditional_cost": {
+    "r": 16693,
+    "r2": 278656249,
+    "m": 6561,
+    "C_P_mul_ops": 73437804,
+    "counts": {
+      "C_P_fp_mul_ops": 73437804,
+      "paired_two_call_fp_mul_ops": 146875608,
+      "address_r_ops": 16693,
+      "decoder_810m_fp_mul_ops": 5314410,
+      "decoder_dot_adds_808m": 5301288,
+      "decoder_final_adds_m": 6561,
+      "setup_fp_mul_ops": 0,
+      "total_fp_mul_ops": 152206711,
+      "total_fp_adds": 5307849
+    },
+    "ratio_total_to_r2": 0.5462167510910548,
+    "direct81_total_counter_units": 13096871243,
+    "direct81_over_two_pair": 86.04660830625268,
+    "threshold_direct81_100x": 130968712.43,
+    "two_pair_over_100x_threshold": 1.162160856405695,
+    "meets_direct81_100x": false,
+    "wren_direct405_threshold_100x": 108676212.51,
+    "meets_wren_direct405_100x": false,
+    "advisor_formula_threshold_H0": 300055022.74011,
+    "note": "conditional: no affine-decoder theorem assumed; setup/H not included; C_P is accepted lifted-kernel count",
+    "wren_counts": {
+      "r": 16693,
+      "r2": 278656249,
+      "m_paired": 6561,
+      "C_P_naive": 73437804,
+      "decode_810m": 5314410,
+      "two_pair_naive_muls": 152206711,
+      "below_r2": true,
+      "threshold_100x": 108676212.51,
+      "beats_100x": false,
+      "percent_of_r2": 54.62167510910548
+    },
+    "wren_threshold_100x": 108676212.51,
+    "above_wren_100x_threshold": true
+  },
+  "synthetic_controls": {
+    "p": 101,
+    "m": 7,
+    "out_width": 5,
+    "shared_identity_exact": true,
+    "constant_d_control_exact": true,
+    "weight_swap_control": {
+      "i": 0,
+      "j": 1,
+      "predicted_residual": [
+        97,
+        33,
+        22,
+        88,
+        28
+      ],
+      "nonzero": true,
+      "exact": true
+    },
+    "first_failure_witness": {
+      "P_i_v_zero": true,
+      "T_i_v_nonzero": true,
+      "detected": true
+    },
+    "all_exact": true
+  },
+  "wren_constant_d_control": {
+    "p": 103,
+    "r": 17,
+    "distinct_C_values": 17,
+    "K_identity_exact": true,
+    "K_rank": 9,
+    "paired_matrix_rank": 13,
+    "unpaired_coordinate_that_raises_rank": 4,
+    "unpaired_rank_with_target": 14,
+    "all_raising_columns": [
+      4,
+      22,
+      58,
+      76
+    ],
+    "no_universal_linear_readout": true
+  },
+  "baseline_route_parity": {
+    "source": "accepted 684e1dd/2826010 direct81 production route (block report direct81 references + p15 direct81)",
+    "rows": [
+      {
+        "name": "canonical_p19_r13",
+        "p": 19,
+        "r": 13,
+        "baseline_provider": "direct81_reference_exact",
+        "direct81_reference_exact": {
+          "S81_exact": true,
+          "Sd81_exact": true,
+          "D_dD_exact": true,
+          "c_exact": true,
+          "alpha_exact": true,
+          "beta_exact": true,
+          "fp_mul_ops_total": 117456,
+          "wall_seconds": 0.620532600034494
+        },
+        "K_rank": 323,
+        "K_rows": 328,
+        "K_323_328": true,
+        "B_orthogonal": true,
+        "plane_witness": [
+          1,
+          3
+        ],
+        "t_hat": 7,
+        "t_hat_point_eq_Q": true,
+        "D_analytic_equal": true,
+        "negatives": {
+          "omit_origin": true,
+          "corrupt_component": true,
+          "wrong_label": true,
+          "vmod_shift": true
+        },
+        "legacy_active_zero": true
+      },
+      {
+        "name": "larger_p37_r31",
+        "p": 37,
+        "r": 31,
+        "baseline_provider": "direct81_reference_exact",
+        "direct81_reference_exact": {
+          "S81_exact": true,
+          "Sd81_exact": true,
+          "D_dD_exact": true,
+          "c_exact": true,
+          "alpha_exact": true,
+          "beta_exact": true,
+          "fp_mul_ops_total": 67902,
+          "wall_seconds": 0.22290519997477531
+        },
+        "K_rank": 323,
+        "K_rows": 328,
+        "K_323_328": true,
+        "B_orthogonal": true,
+        "plane_witness": [
+          12,
+          14
+        ],
+        "t_hat": 12,
+        "t_hat_point_eq_Q": true,
+        "D_analytic_equal": true,
+        "negatives": {
+          "omit_origin": true,
+          "corrupt_component": true,
+          "wrong_label": true,
+          "vmod_shift": true
+        },
+        "legacy_active_zero": true
+      },
+      {
+        "name": "larger_p67_r73",
+        "p": 67,
+        "r": 73,
+        "baseline_provider": "direct81_reference_exact",
+        "direct81_reference_exact": {
+          "S81_exact": true,
+          "Sd81_exact": true,
+          "D_dD_exact": true,
+          "c_exact": true,
+          "alpha_exact": true,
+          "beta_exact": true,
+          "fp_mul_ops_total": 321231,
+          "wall_seconds": 0.25423289998434484
+        },
+        "K_rank": 323,
+        "K_rows": 328,
+        "K_323_328": true,
+        "B_orthogonal": true,
+        "plane_witness": [
+          12,
+          40
+        ],
+        "t_hat": 3,
+        "t_hat_point_eq_Q": true,
+        "D_analytic_equal": true,
+        "negatives": {
+          "omit_origin": true,
+          "corrupt_component": true,
+          "wrong_label": true,
+          "vmod_shift": true
+        },
+        "legacy_active_zero": true
+      },
+      {
+        "name": "larger_p313_r349",
+        "p": 313,
+        "r": 349,
+        "baseline_provider": "direct81_reference_exact",
+        "direct81_reference_exact": {
+          "S81_exact": true,
+          "Sd81_exact": true,
+          "D_dD_exact": true,
+          "c_exact": true,
+          "alpha_exact": true,
+          "beta_exact": true,
+          "fp_mul_ops_total": 4863639,
+          "wall_seconds": 2.8528807999682613
+        },
+        "K_rank": 323,
+        "K_rows": 328,
+        "K_323_328": true,
+        "B_orthogonal": true,
+        "plane_witness": [
+          61,
+          323
+        ],
+        "t_hat": 17,
+        "t_hat_point_eq_Q": true,
+        "D_analytic_equal": true,
+        "negatives": {
+          "omit_origin": true,
+          "corrupt_component": true,
+          "wrong_label": true,
+          "vmod_shift": true
+        },
+        "legacy_active_zero": true
+      },
+      {
+        "name": "larger_p1033_r1087",
+        "p": 1033,
+        "r": 1087,
+        "baseline_provider": "direct81_reference_exact",
+        "direct81_reference_exact": {
+          "S81_exact": true,
+          "Sd81_exact": true,
+          "D_dD_exact": true,
+          "c_exact": true,
+          "alpha_exact": true,
+          "beta_exact": true,
+          "fp_mul_ops_total": 46108731,
+          "wall_seconds": 0.6339129999978468
+        },
+        "K_rank": 323,
+        "K_rows": 328,
+        "K_323_328": true,
+        "B_orthogonal": true,
+        "plane_witness": [
+          177,
+          124
+        ],
+        "t_hat": 7,
+        "t_hat_point_eq_Q": true,
+        "D_analytic_equal": true,
+        "negatives": {
+          "omit_origin": true,
+          "corrupt_component": true,
+          "wrong_label": true,
+          "vmod_shift": null
+        },
+        "legacy_active_zero": true
+      },
+      {
+        "name": "p16477_r16693",
+        "p": 16477,
+        "r": 16693,
+        "baseline_provider": "direct81",
+        "direct81_reference_exact": null,
+        "K_rank": 323,
+        "K_rows": 328,
+        "K_323_328": true,
+        "B_orthogonal": true,
+        "plane_witness": [
+          14015,
+          14664
+        ],
+        "t_hat": 7,
+        "t_hat_point_eq_Q": true,
+        "D_analytic_equal": true,
+        "negatives": {
+          "omit_origin": true,
+          "corrupt_component": true,
+          "wrong_label": true,
+          "vmod_shift": null
+        },
+        "legacy_active_zero": true
+      }
+    ],
+    "all_exact_route": true,
+    "all_direct81_reference_exact": true,
+    "quick_current_branch": [
+      "canonical_p19_r13",
+      "larger_p37_r31"
+    ],
+    "quick_current_branch_all_exact": true
+  },
+  "summary": {
+    "theorem_refuted": true,
+    "kernel_obstruction_p37_p67": true,
+    "p19_slice_affine_line_exists": true,
+    "p19_slice_two_pair_405_exact": true,
+    "p19_true_kernel_two_pair_405_exact": false,
+    "p19_true_kernel_mismatches": 44,
+    "baseline_all_exact": true,
+    "baseline_legacy_active_zero": true,
+    "conditional_two_pair_total_fp_mul_ops": 152206711,
+    "conditional_two_pair_over_r2": 0.5462167510910548,
+    "conditional_direct81_over_two_pair": 86.04660830625268,
+    "conditional_meets_wren_100x": false,
+    "conditional_meets_direct81_100x": false,
+    "active_sub_r2_claim": false,
+    "full_route_100x_claim": false,
+    "verdict": "Theorem refuted p37/p67; conditional two-pair arithmetic is 54.62% r^2 and 86.05x below direct81 but misses Wren 100x threshold (152,206,711 > 108,676,212.51); no active replacement/sub-r2/100x claim."
+  },
+  "advisor_preflight": {
+    "status": "transport_ok_technical_advice",
+    "provider": "codex",
+    "model": "gpt-6.3-astra",
+    "protocol": "official CODEX_HOME=/home/majorplayer/.codex, clean scratch git repo, pure finite-field paired-readout proposal",
+    "evidence": "reports/s4-address-modulated-route-integration-advisor.txt",
+    "evidence_sha256": "a6ba70102fee390528108f233a8629a7efbf937fe1815692224cb29814ba1047",
+    "advice": [
+      "First-failure certificate: return explicit v with P_i v=0 and T_i v!=0, or rank([P_i;T_i])>rank(P_i).",
+      "For prescribed d_i, stack M=[P_i; d_i P_i] and N=[T_i]; shared A,B exists iff ker M subset ker N, with exact residual verification.",
+      "Constant d collapses to (A+cB)P; weight swap residual=(d_j-d_i)B P_i v must be nonzero where expected; test incorrect second address.",
+      "Charge 810m multiplications, 808m dot additions, m final additions, setup/address/fallback separately; 810m counts multiplications only."
+    ],
+    "resolutions": [
+      "Wren p37/p67 ranks 729 vs 837 and witness hashes certify first-failure; p19 affine line with d=[1,2,3] verifies slice-level shared decoders.",
+      "Wren p19 true lifted paired vector differs from sum_i x_iP_i and literal true-kernel two-pair has 44 mismatches; address action/quadratic paired kernel fails.",
+      "Our synthetic controls verify constant-d/weight-swap/first-failure formulas; Wren constant-d control reproduces 100538c rank13->14.",
+      "two_pair_counts reports 810m muls, 808m dot adds, m final adds, C_P, r and setup; conditional p15 total 152,206,711 > 108,676,212.51 100x threshold."
+    ]
+  },
+  "limits": [
+    "Affine-line theorem is REFUTED on actual p37/r31 and p67/r73: rank(P_i)=729 and rank([P_i;T_i])=837 for all i, with explicit v P_i v=0/T_i v!=0.",
+    "p19 has no kernel obstruction and slice-level two-pair parity True for x=(1,2,3), but true lifted paired kernel is quadratic in first factor; true-kernel formula has 44/405 mismatches.",
+    "p15 conditional arithmetic 2C_P+r+810m=152,206,711 (C_P=73,437,804, m=6561) is 54.6217% r^2 and 86.05x below direct81, but fails 100x threshold 108,676,212.51; not an active route claim.",
+    "Active production baseline remains direct81 47r^2+27540, exact p19..p15 K/B/plane/t_hat/negatives and zero legacy; no component-only denominator.",
+    "No sub-r^2, 100x, Lp[1/2,O(1)], or 256-bit claim."
+  ],
+  "commands": [
+    "scripts/s4_address_modulated_paired_readout.py --out-json /tmp/address_wren_replay.json --out-md /tmp/address_wren_replay.md",
+    "scripts/s4_address_modulated_readout.py (synthetic constant-d/weight-swap/first-failure and conditional p15 cost)",
+    "scripts/s4_mixed_cut_route_integration.py --quick --provider direct81 --out-json /tmp/address_baseline_quick.json --out-md /tmp/address_baseline_quick.md",
+    "accepted direct81 p19..p15 baseline: reports/s4-block-factor-route-integration.json / 684e1dd"
+  ],
+  "command": "assembled from fresh Wren address replay, module controls, current direct81 quick check and accepted p19..p15 baseline receipt",
+  "input_sha256": {
+    "scripts/s4_address_modulated_paired_readout.py": "988eb7ae0258f216cb7245dea472328e4f1fa73be07b03bdee0ee024d68f51a7",
+    "scripts/s4_address_modulated_readout.py": "864d365a81cd55555c55522a436fc38dd805e1c77410469983077aaa902ede37",
+    "scripts/s4_mixed_cut_route_integration.py": "2b9a44a3b97373802ea058650e641cf7dba2cdbc52eb867bac14e5bcac940acc",
+    "scripts/s4_frontier_compose_all.py": "3fcb1eac8ce57b996542f8a63437d79a3cfab4b083b696f00c778dae0a6b428b",
+    "scripts/s4_jet_direct_output_contraction.py": "d2bc1e5efb5c55c056a819a7412779a518ec3524be1490f7920e53495bdd22cc",
+    "reports/s4-address-modulated-paired-readout.json": "145f5b2045a7d75cf186256f9f278e059820f46bd9b30e028ae9aa857f5a820c",
+    "reports/s4-block-factor-route-integration.json": "d3dfa299b47b85c7a0a666f18cf54933f6015eeb3d357ff62d7582e96c6165ba",
+    "reports/s4-address-modulated-route-integration-advisor.txt": "a6ba70102fee390528108f233a8629a7efbf937fe1815692224cb29814ba1047",
+    "artifacts/prime-field-formal-source/formal-results.txt": "0eb51e23e50c25f1a9d8641404046b1a5d8fea81b66a65f31c64e49bb3d6eecc"
+  },
+  "tool_versions": {
+    "python": "3.14.10",
+    "numpy": "2.5.5",
+    "python_flint": "0.9.0"
+  },
+  "wall_seconds": 20.176044999998528,
+  "peak_rss_kib": 448316,
+  "checks": {
+    "py_compile": {
+      "exit_code": 0,
+      "files": [
+        "scripts/s4_address_modulated_paired_readout.py",
+        "scripts/s4_address_modulated_readout.py",
+        "scripts/s4_mixed_cut_route_integration.py"
+      ]
+    },
+    "pytest_test_box_residue": {
+      "command": "python -m pytest -q tests/test_box_residue.py",
+      "passed": 5,
+      "failed": 0,
+      "wall_seconds": 5.02
+    },
+    "address_module_controls": {
+      "all_exact": true
+    },
+    "wren_replay": {
+      "rows": 3,
+      "kernel_obstruction_p37_p67": true,
+      "p19_slice_405_exact": true
+    },
+    "baseline_quick": {
+      "rows": [
+        "canonical_p19_r13",
+        "larger_p37_r31"
+      ],
+      "all_exact": true,
+      "wall_seconds": 4.4180449999985285
+    },
+    "formal_results": {
+      "lines": 6,
+      "sha256": "0eb51e23e50c25f1a9d8641404046b1a5d8fea81b66a65f31c64e49bb3d6eecc"
+    }
+  }
+}

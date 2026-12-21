@@ -1,0 +1,99 @@
+codex_advisor_preflight=s4-address-modulated-route-integration
+provider=codex model=gpt-6.3-astra CODEX_HOME=/home/majorplayer/.codex exit=0
+scratch_cwd=/tmp/advisor-address-mod-scratch-1797861861
+prompt:
+Please give concise technical advice on the pure finite-field address-modulated paired-readout proposal in this scratch repository. Focus on exact slice identity checks and first-failure obstruction, negative controls, minimal producer record, and complete operation-cost accounting for the two-pair formula. No application narrative.
+
+advice:
+## 1. Exact identity and first obstruction
+
+Work over \(F\) throughout. For each slice, compute a basis \(K_i\) of \(\ker P_i\).
+
+The **first-failure certificate** is
+\[
+T_iK_i\ne0
+\quad\Longleftrightarrow\quad
+\operatorname{rank}\begin{bmatrix}P_i\\T_i\end{bmatrix}
+>\operatorname{rank}P_i.
+\]
+
+Return the first failing index and an explicit \(v\) with \(P_iv=0,\ T_iv\ne0\). This rules out even an unrestricted slice-specific left factor.
+
+Passing that check is necessary but insufficient. For prescribed \(d_i\), assemble
+\[
+M=\begin{bmatrix}
+P_1&\cdots&P_s\\
+d_1P_1&\cdots&d_sP_s
+\end{bmatrix},
+\qquad N=[T_1\ \cdots\ T_s].
+\]
+The shared-factor identity holds exactly iff
+\[
+\ker M\subseteq\ker N.
+\]
+Solve \([A\ B]M=N\) and verify every residual exactly. On failure, retain a witness \(Mz=0,\ Nz\ne0\).
+
+If \(d_i\) are unknown, this becomes a joint bilinear feasibility problem. A failed prescribed choice does not refute existence.
+
+**The address step needs its own proof.** Writing \(P(x)=\sum_i w_i(x)P_i\), establish
+\[
+P(d*x)=\sum_i d_iw_i(x)P_i.
+\]
+The README leaves the address action undefined. The slice identity alone cannot establish the two-pair formula.
+
+## 2. Negative controls
+
+| Control | Required observation |
+|---|---|
+| Constant \(d_i=c\) | Collapse to \((A+cB)P\). |
+| Weight swap | Swap unequal weights on distinguishable contributions and demonstrate a nonzero residual. |
+| Local kernel violation | Recover an explicit first-failure witness. |
+| Shared-factor violation | Local checks pass, stacked check fails. |
+| Incorrect second address | Slice checks pass, direct-scan parity fails. |
+
+For a swap of \(i,j\), verify the predicted difference is nonzero before accepting it as a negative control. Cancellation can otherwise make the control vacuous.
+
+## 3. Minimal producer record and output freeze
+
+Retain or deterministically reconstruct:
+
+- Field representation, dimensions, slice ordering and address convention.
+- \(P_i,T_i,d_i\), including value and derivative conventions.
+- Shared \(A,B\), second-address rule and exact residual results.
+- Frozen output ordering, normalization and direct-scan reference.
+
+Resolve whether “405” counts individual field elements or value/derivative pairs. Compare every coordinate exactly, including zeros. Exercise every address when feasible.
+
+## 4. Complete operation accounting
+
+For \(Q\) evaluations, charge
+\[
+C_{\rm avg}=
+\frac{C_{\rm setup}}Q+
+C_P(x)+C_P(d*x)+
+C_{\rm address}+C_{\rm maps}+
+C_{\rm accumulate}+C_{\rm verify}+
+C_{\rm fallback}.
+\]
+
+For two dense \(m\times405\) maps, with separate dot products and final addition:
+
+| Operation | Count |
+|---|---:|
+| Field multiplications | \(810m\) |
+| Dot-product additions | \(808m\) |
+| Final additions | \(m\) |
+| Total field operations | \(1619m\) |
+
+Thus **\(810m\) counts multiplications only**, unless a multiply-accumulate cost convention is explicitly adopted. Double the map counts if each of 405 entries contains two independently processed field elements.
+
+Charge the claimed \(r\) term according to the actual address construction. Include allocation, memory traffic, reductions, preprocessing, failed attempts and fallback work. Separate offline verification from recurring verification.
+
+For direct-scan cost \(D\) and recurring candidate cost \(R\), a target speedup \(k\) requires
+\[
+R<D/k,\qquad
+Q\ge\frac{C_{\rm setup}}{D/k-R}.
+\]
+Evaluate for \(k=20,100\) using identical output contracts and measured costs.
+
+**Verdict:** The README supplies a candidate identity and cost estimate. It contains no slice data, address-action proof or measurements establishing either the theorem or the speedup.
