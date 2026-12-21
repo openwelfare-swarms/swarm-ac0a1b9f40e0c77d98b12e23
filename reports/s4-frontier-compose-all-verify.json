@@ -1,0 +1,329 @@
+{
+  "advisor": {
+    "incorporated": [
+      "Counters cover actual entry points; positive controls increment each forbidden path; legacy probes after production freeze.",
+      "Zero counters mean absence of instrumented calls, not absence of uninstrumented equivalent work.",
+      "Paired parity requires independent coordinatewise equality over all 6561 entries with identical directions/order; hashes are fingerprints; transposition symmetry is additional, not sufficient.",
+      "Readout criterion ker M subset ker R (rank([M;R])=rank M) and full column rank for reconstruction; absent shift provider means blocked.",
+      "Separate accounting for A r^2, B Delta, C lifted vs direct (6561 r^2 contributions), D blocked, and legacy probes; linear lifted stage does not make composed execution linear."
+    ],
+    "protocol": "official Astra, CODEX_HOME=/home/majorplayer/.codex, provider=codex, model=gpt-6.3-astra, clean finite-ring scratch",
+    "transcript": "reports/s4-frontier-compose-all-verify-advisor.txt"
+  },
+  "candidate_command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python scripts/s4_frontier_compose_all.py --include-p15 --out-json reports/s4-frontier-compose-all.json",
+  "candidate_input_hashes": {
+    "artifacts/prime-field-formal-source/check_formal.py": {
+      "actual": "39043baa746db8a3e0921603735b1e6fe252eb78a9cf14ccff4b992d1ebf1cd7",
+      "committed": "39043baa746db8a3e0921603735b1e6fe252eb78a9cf14ccff4b992d1ebf1cd7",
+      "equal": true,
+      "present": true
+    },
+    "artifacts/prime-field-formal-source/formal-results.txt": {
+      "actual": "0eb51e23e50c25f1a9d8641404046b1a5d8fea81b66a65f31c64e49bb3d6eecc",
+      "committed": "0eb51e23e50c25f1a9d8641404046b1a5d8fea81b66a65f31c64e49bb3d6eecc",
+      "equal": true,
+      "present": true
+    },
+    "scripts/s3_b_full_route.py": {
+      "actual": "1349e745aa6c4d9de09195280953a5c9e1324c7ceadf15ccc3cd9635407ae498",
+      "committed": "1349e745aa6c4d9de09195280953a5c9e1324c7ceadf15ccc3cd9635407ae498",
+      "equal": true,
+      "present": true
+    },
+    "scripts/s4_cross_orbit_final_subquadratic.py": {
+      "actual": "7d240fb9b08200b5601c00c65d81ffcfb4232705f55e80b99299a8c86a80a4a8",
+      "committed": "7d240fb9b08200b5601c00c65d81ffcfb4232705f55e80b99299a8c86a80a4a8",
+      "equal": true,
+      "present": true
+    },
+    "scripts/s4_frontier_compose_all.py": {
+      "actual": "72b5bbee5a4e6596fe0b7aa3d6b0aa535b54c05a3d8f4883267162a7432795e3",
+      "committed": "72b5bbee5a4e6596fe0b7aa3d6b0aa535b54c05a3d8f4883267162a7432795e3",
+      "equal": true,
+      "present": true
+    },
+    "scripts/s4_jet_direct_output_contraction.py": {
+      "actual": "6510af3b80717774135fefa03774d8bd015325373136c6718bf6eacceba305d2",
+      "committed": "6510af3b80717774135fefa03774d8bd015325373136c6718bf6eacceba305d2",
+      "equal": true,
+      "present": true
+    },
+    "scripts/s4_lifted_kernel_separation.py": {
+      "actual": "5c363202bc954581b2333799ac0bef067698e5621049e0740b13c2cd8f9846d7",
+      "committed": "5c363202bc954581b2333799ac0bef067698e5621049e0740b13c2cd8f9846d7",
+      "equal": true,
+      "present": true
+    }
+  },
+  "candidate_rev": "afe2439346f64e078590f8b2d032060fcc832104",
+  "clean_replay": {
+    "committed_json_sha256": "e983430e2800b2ce4d74a638a42fbaa8987949d39a3516d00290f36ff5320070",
+    "peak_rss_kib": 488964,
+    "rc": 0,
+    "replay_json_sha256": "bce23ad251b2d27702b835f7f2af9fa860dd45bd8e7aea05612e162e1d457ec4",
+    "stdout_sha256": "2f161f5a96df675e1eb2d0933d65e07be714e594298f3a68ae7cbf0bd13f0180",
+    "wall_seconds": 303.46579370001564
+  },
+  "core_compare": {
+    "assembled_top_level_keys": [
+      "base_components",
+      "branch",
+      "checks",
+      "main_peak_rss_kib",
+      "main_rows_wall_seconds",
+      "merge_commit",
+      "paired_direct_probe_command",
+      "paired_direct_probe_commands",
+      "paired_direct_probe_peak_rss_kib_observed",
+      "paired_direct_probe_summary",
+      "per_rung_wall_seconds",
+      "post_edit_smoke",
+      "row_summary",
+      "wall_seconds_definition"
+    ],
+    "limits_text_changed": true,
+    "merged_probe_field_diffs": [
+      "larger_p1033_r1087.paired_lifted.direct_paired_exact",
+      "larger_p1033_r1087.readout_parity.paired_direct_exact",
+      "p16477_r16693.paired_lifted.direct_paired_exact",
+      "p16477_r16693.readout_parity.paired_direct_exact"
+    ],
+    "non_timing_numeric_core_diffs": [],
+    "numeric_core_exact": true,
+    "rows_committed": 6,
+    "rows_replayed": 6,
+    "status_text_changed": true
+  },
+  "dechirped": {
+    "D_equals_Qinv_C_exact": true,
+    "D_periodic_mod_r": false,
+    "D_sha256": "4549e61f7fbaae3dd9ea3b8e5c3713b2ddfb8765dfeb48c954912e38927f27a8",
+    "D_sha_matches_candidate": true,
+    "L_sha256": null,
+    "blocked": true,
+    "candidate_D_equals": true,
+    "candidate_p103_r17_readout_counterexample_replayed": {
+      "K_identity_exact": true,
+      "K_rank": 9,
+      "all_raising_columns": [
+        4,
+        22,
+        58,
+        76
+      ],
+      "distinct_C_values": 17,
+      "no_universal_linear_readout": true,
+      "p": 103,
+      "paired_matrix_rank": 13,
+      "r": 17,
+      "unpaired_coordinate_that_raises_rank": 4,
+      "unpaired_rank_with_target": 14
+    },
+    "dD_equals_Qinv_dC_exact": true,
+    "dD_sha256": "165eecb2b2ce9e1f2e0b80e81184ab0f03b45945c45e1e4051eb1d7d7ff60e11",
+    "dD_sha_matches_candidate": true,
+    "independent_p7_r3_counterexample": {
+      "2": {
+        "S": 1,
+        "W": 4
+      },
+      "4": {
+        "S": 6,
+        "W": 4
+      }
+    },
+    "p": 16477,
+    "q": 9803,
+    "q_matches_candidate": true,
+    "q_r_equals_one": false,
+    "r": 16693,
+    "readout_provider_cost": null,
+    "readout_status": "blocked_no_dechirped_shift_provider",
+    "replay_meta_peak_rss_kib": 488964,
+    "replay_meta_wall_seconds": 303.46579370001564,
+    "s": null,
+    "same_W_different_S": true
+  },
+  "environment": {
+    "LEAN_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTHONHASHSEED": "0",
+    "RAYON_NUM_THREADS": "1"
+  },
+  "gate": "s4-frontier-compose-all-verify",
+  "legacy": {
+    "p15_legacy_probe_skipped": true,
+    "positive_controls": {
+      "all_five_positive_controls": true,
+      "entry_increments": {
+        "legacy_direct_stream": true,
+        "legacy_full_box_table": true,
+        "legacy_orbit_provider": true,
+        "legacy_route_eval_batch": true,
+        "legacy_support_orbit": true
+      },
+      "full_box_table_counter_and_raise": {
+        "counter": 1,
+        "raised_runtime_error": true
+      },
+      "legacy_probe_inside_counter": {
+        "legacy_direct_stream": 1,
+        "legacy_full_box_table": 0,
+        "legacy_orbit_provider": 1,
+        "legacy_route_eval_batch": 1,
+        "legacy_support_orbit": 1
+      }
+    },
+    "probe_mode_after_production": true,
+    "replay_active_all_zero": true
+  },
+  "p15_independent": {
+    "action_sample": {
+      "checked": 48,
+      "exact": true
+    },
+    "box_all_match": true,
+    "box_matches": {
+      "D_analytic_equal": true,
+      "D_nnz": true,
+      "S81_nonzero": true,
+      "Sd81_nonzero": true,
+      "alpha": true,
+      "beta": true,
+      "c": true,
+      "dD_nnz": true,
+      "deriv_dim": true,
+      "fp_mul_ops_box": true,
+      "fp_mul_ops_contract81": true,
+      "fp_mul_ops_index_mod_r": true,
+      "fp_mul_ops_total": true,
+      "g1": true,
+      "gcomp": true,
+      "pivot_components_per_point": true,
+      "value_dim": true
+    },
+    "delta_exact_vs_direct_81": [
+      true,
+      true,
+      true
+    ],
+    "delta_values_match_independent_box": true,
+    "independent_box_wall_seconds": 129.49557959998492,
+    "independent_geometry": {
+      "B_orthogonal": true,
+      "K_rank": 323,
+      "K_rows": 328,
+      "K_shape": [
+        9,
+        6,
+        6
+      ],
+      "plane_in_plane": true,
+      "plane_witness": [
+        14015,
+        14664
+      ],
+      "q": [
+        -94,
+        12,
+        12,
+        -87
+      ],
+      "t_hat": 7,
+      "t_hat_P_eq_Q": true,
+      "t_hat_matches_fixture": true
+    },
+    "paired": {
+      "candidate_nnz": 766,
+      "candidate_paired_lift_direct_paired_exact_field": true,
+      "candidate_probe_W_lift_sha256": "671029b035a416189afc86c4df40e564209744874ad317fe775ac433e4125515",
+      "independent_W_lift_sha256": "671029b035a416189afc86c4df40e564209744874ad317fe775ac433e4125515",
+      "independent_hash_matches_committed_probe": true,
+      "independent_nnz": 766,
+      "nnz_matches": true,
+      "small_r_W_direct_exact": {
+        "p19": true,
+        "p37": true,
+        "p67": true
+      }
+    }
+  },
+  "paired_probe_commands": [
+    "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python scripts/s4_frontier_compose_all.py --paired-direct-only --curves larger_p1033_r1087 --chunk 200000 --out-json /tmp/p1087_paired_direct.json",
+    "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python scripts/s4_frontier_compose_all.py --paired-direct-only --curves p16477_r16693 --chunk 200000 --out-json /tmp/p15_paired_direct.json"
+  ],
+  "paired_probe_replay_meta": {
+    "p1087": {
+      "peak_rss_kib": 714304,
+      "rc": 0,
+      "wall_seconds": 4.574164399993606
+    },
+    "p15": {
+      "cmd": [
+        "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python",
+        "scripts/s4_frontier_compose_all.py",
+        "--paired-direct-only",
+        "--curves",
+        "p16477_r16693",
+        "--chunk",
+        "200000",
+        "--out-json",
+        "/tmp/sable_afe_p15_paired.json"
+      ],
+      "peak_rss_kib": 736844,
+      "rc": 0,
+      "wall_seconds": 818.4897930000443
+    }
+  },
+  "paired_probes": {
+    "p1087": {
+      "W_direct_sha256": "9b90303fee7014a7b50424f265df42b55f574029ef9984b6fa8e58c97d5e569e",
+      "W_lifted_sha256": "9b90303fee7014a7b50424f265df42b55f574029ef9984b6fa8e58c97d5e569e",
+      "exact_81x81_equal": true,
+      "hashes_equal": true,
+      "independent_W_lift_matches": true,
+      "matches_committed_exact": true,
+      "max_dot_guard_safe": true,
+      "name": "larger_p1033_r1087",
+      "nnz_direct": 1052,
+      "nnz_lifted": 1052,
+      "nnz_match": true,
+      "r": 1087
+    },
+    "p15": {
+      "W_direct_sha256": "671029b035a416189afc86c4df40e564209744874ad317fe775ac433e4125515",
+      "W_lifted_sha256": "671029b035a416189afc86c4df40e564209744874ad317fe775ac433e4125515",
+      "exact_81x81_equal": true,
+      "hashes_equal": true,
+      "independent_W_lift_matches": true,
+      "matches_committed_exact": true,
+      "max_dot_guard_safe": true,
+      "name": "p16477_r16693",
+      "nnz_direct": 766,
+      "nnz_lifted": 766,
+      "nnz_match": true,
+      "r": 16693
+    }
+  },
+  "peak_rss_kib": 422192,
+  "tool_versions": {
+    "numpy": "2.5.5",
+    "python": "3.14.10",
+    "python_flint": "0.9.0"
+  },
+  "wall_seconds": 2.687265500018839,
+  "work_scope": {
+    "delta_naive_fp2": 5140980000,
+    "direct81": {
+      "fp_mul_ops_box": 10867593711,
+      "fp_mul_ops_contract81": 27540,
+      "fp_mul_ops_index_mod_r": 2229249992,
+      "fp_mul_ops_total": 10867621251
+    },
+    "direct81_index_mod_r": 2229249992,
+    "full_route_100x_claim": false,
+    "no_sub_r2_lp_256_claim": true,
+    "paired_lifted_muls": 73437804
+  }
+}

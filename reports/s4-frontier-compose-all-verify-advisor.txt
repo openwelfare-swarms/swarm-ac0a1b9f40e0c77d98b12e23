@@ -1,0 +1,115 @@
+codex_advisor_prompt bytes_total=260
+codex_advisor_session raw_slug=s4-frontier-compose-all-verify-ring normalized_slug=s4-frontier-compose-all-verify-ring mode=create sid_prefix=pending- phase=none model=gpt-6.3-astra provider=codex
+codex_advisor_provider_stderr bytes=8817 shown=tail
+ evaluation, derivative delivery, completeness and end-to-end readout unproved.
+
+For a proposed linear readout, let \(M\) represent available measurements and \(R\) the required outputs on the admissible linear input space. The exact criterion is
+\[
+\ker M\subseteq\ker R
+\iff
+\operatorname{rank}\begin{bmatrix}M\\R\end{bmatrix}
+=\operatorname{rank}M.
+\]
+Full reconstruction additionally requires full column rank. Neither the measurement map nor its requisite rank certificate is supplied. Therefore `readout_status=blocked` remains warranted.
+
+## 3. Accounting receipt and limits
+
+Each receipt needs instance parameters, implementation revision, input fingerprints, phase boundaries, counter snapshots, exact work counts, elapsed times, output fingerprints, comparison results and explicit exclusions.
+
+| Phase | Separately attributable work |
+|---|---|
+| A | \(r^2\) pair visits, reconstruction, derivatives and controls |
+| B | Actual digit-sum evaluations, padding corrections and comparisons |
+| C lifted | \(2r\) directional summands plus fixed-dimensional contraction |
+| C direct | \(r^2\) paired outer products |
+| D | Blocked; not measured as a successful evaluation |
+| Legacy | Post-freeze probes only |
+
+A dense direct comparator entails \(6,561r^2\) coordinate contributions:
+
+- \(r=1,087\): 7,752,274,209.
+- \(r=16,693\): 1,828,263,649,689.
+
+These are mathematical counts, not measured instruction counts.
+
+Report setup, production, independent verification and legacy costs separately, plus inclusive wall time without double-counting overlapping intervals. The lifted stage’s linear scaling does not establish linear composed execution: A remains quadratic, and full direct verification independently remains quadratic.
+
+**Evidence limit:** The README supplies reported outcomes, not executable implementations, counter traces, matrices or timing receipts. The checks above specify certification conditions; they do not independently certify the reported runs.
+tokens used
+15,099
+codex_advisor_complete status=0 provider=codex
+## 1. Production isolation and paired parity
+
+**Legacy isolation.** For each run, retain:
+
+- An immutable initial counter snapshot \(b\).
+- A production-only execution interval, including setup, dispatch, completion and synchronization.
+- An immutable terminal snapshot \(e\), taken before any legacy probe.
+- A separate post-probe snapshot \(z\).
+
+Require
+\[
+e-b=(0,0,0,0,0)
+\]
+for legacy orbit/provider, direct stream, full-box table, support orbit and route batch, respectively.
+
+Counters must cover actual entry points, including indirect dispatch, without resets or disabled instrumentation. Retained positive controls must demonstrate that exercising each forbidden path increments its corresponding counter. Record \(z-e\) separately. Production results must be finalized before legacy probes can influence them.
+
+Zero counters establish absence of **instrumented** calls, not absence of uninstrumented equivalent work. In particular, distinguish A’s required quadratic scan from the forbidden legacy direct stream.
+
+**Paired parity.** Define
+\[
+T(h,j)=\bigotimes_f C[hv_f+jw_f].
+\]
+The supplied identity, applied independently to all four factors with the appropriate tensor-index permutation, gives
+\[
+K_4(X_{\rm sum}\otimes Y_{\rm sum})
+=\sum_{h,j}T(h,j)\otimes T(h,-j).
+\]
+
+Require independent accumulation and coordinatewise equality modulo \(p\) across all \(81^2=6,561\) entries, with identical directions, residue conventions and coordinate ordering. Symmetry under transposition follows by substituting \(j\mapsto-j\); it is an additional invariant, not sufficient proof.
+
+By contrast,
+\[
+S\otimes S=\sum_{h,j,h',j'}T(h,j)\otimes T(h',j').
+\]
+The paired identity establishes neither this equality nor recovery of \(S\) from \(W\).
+
+## 2. Hash evidence and blocked readout
+
+Equal p15 hashes establish matching fingerprints of the serialized matrices for each tested instance, assuming identical canonical serialization. Exact certification requires coordinatewise equality or equivalent lossless comparison. The reported support count means 766 nonzero and 5,795 zero coordinates; it establishes neither matrix rank nor general validity beyond tested inputs.
+
+The absent shift provider leaves recurrence evaluation, derivative delivery, completeness and end-to-end readout unproved.
+
+For a proposed linear readout, let \(M\) represent available measurements and \(R\) the required outputs on the admissible linear input space. The exact criterion is
+\[
+\ker M\subseteq\ker R
+\iff
+\operatorname{rank}\begin{bmatrix}M\\R\end{bmatrix}
+=\operatorname{rank}M.
+\]
+Full reconstruction additionally requires full column rank. Neither the measurement map nor its requisite rank certificate is supplied. Therefore `readout_status=blocked` remains warranted.
+
+## 3. Accounting receipt and limits
+
+Each receipt needs instance parameters, implementation revision, input fingerprints, phase boundaries, counter snapshots, exact work counts, elapsed times, output fingerprints, comparison results and explicit exclusions.
+
+| Phase | Separately attributable work |
+|---|---|
+| A | \(r^2\) pair visits, reconstruction, derivatives and controls |
+| B | Actual digit-sum evaluations, padding corrections and comparisons |
+| C lifted | \(2r\) directional summands plus fixed-dimensional contraction |
+| C direct | \(r^2\) paired outer products |
+| D | Blocked; not measured as a successful evaluation |
+| Legacy | Post-freeze probes only |
+
+A dense direct comparator entails \(6,561r^2\) coordinate contributions:
+
+- \(r=1,087\): 7,752,274,209.
+- \(r=16,693\): 1,828,263,649,689.
+
+These are mathematical counts, not measured instruction counts.
+
+Report setup, production, independent verification and legacy costs separately, plus inclusive wall time without double-counting overlapping intervals. The lifted stage’s linear scaling does not establish linear composed execution: A remains quadratic, and full direct verification independently remains quadratic.
+
+**Evidence limit:** The README supplies reported outcomes, not executable implementations, counter traces, matrices or timing receipts. The checks above specify certification conditions; they do not independently certify the reported runs.
