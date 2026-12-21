@@ -1,0 +1,789 @@
+{
+  "advisor": {
+    "advice": [
+      "The kernel obstruction is conclusive: P_i v=0 and T_i v!=0 contradict (A+d_iB)P_i=T_i for any A,B,d_i; verify exact ranks and witnesses on all slices.",
+      "The p19 blockwise decoder A_i=1/2 c_i, B_i=(2d_i)^-1 c_i is valid on disjoint active blocks; 44 mismatches refute that zero-extension decoder, not every extension. At a fixed x an off-diagonal block can correct the residual; no fixed homogeneous quadratic decoder can equal the linear target for all x since P(-x)=P(x) and T(-x)=-T(x).",
+      "729 is ambient active paired-row coordinates; the pivot construction uses 169 independent rows. Recount 2,567 nonzeros per slice and 7,701 total.",
+      "Conditional p15 arithmetic is exact: 152,206,711 equals 54.6216751% of r^2 and exceeds the 100x threshold 108,676,212.51 by 43,530,498.49; implied speedup 71.40x; setup/decoder costs excluded."
+    ],
+    "codename": "s4-address-modulated-verify-clean",
+    "evidence": "reports/s4_address_modulated_paired_readout_verify_advisor.txt",
+    "model": "gpt-6.3-astra",
+    "provider": "openai",
+    "resolution": "Independently reconstructed P_i/T_i on p19/p37/p67, verified ranks/witnesses via exact elimination, verified p19 A,B/44 mismatches/swap control, checked the quadratic even-odd argument and fixed-x off-diagonal extension, recomputed synthetic p103/r17 and p15 arithmetic, exercised the provider, and narrowed the support-label and setup scope.",
+    "scratch": "/tmp/astra-address-readout-verify.h3jT76",
+    "session_id": "01a29904-593b-7543-b5cb-6fd9189dc3ef",
+    "sha256": "31ffb33215901e90a4277f4676de910e6d09d6029bdbece0a96154cfe255facb",
+    "status": "official_astra_clean_scratch_returned_advice",
+    "transport": "codex"
+  },
+  "all_curve_rows_match": true,
+  "all_witnesses_verified": true,
+  "candidate_replay": {
+    "json_sha256": "215eeb2e83822684e135078b0c3b1c1c1b69bce09904aa4550975476b053f52b",
+    "returncode": 0,
+    "stderr_tail": "",
+    "stdout_sha256": "c353bbcd67faeefb76bf21b3b73f3e2d63babb3459ce47984094da369482b394"
+  },
+  "checks": {
+    "advisor_preflight_recorded": true,
+    "candidate_advisor_session_sha_exact": true,
+    "candidate_replay_non_timing_equal": true,
+    "curve_rows_exact": true,
+    "p15_conditional_exact": true,
+    "p19_decoder_exact": true,
+    "p19_offdiag_extension_exact": true,
+    "p19_quadratic_mismatch_exact": true,
+    "p19_slice_405_exact": true,
+    "p19_swap_control_exact": true,
+    "provider_exact": true,
+    "rank_obstruction_p37_p67_exact": true,
+    "script_hash_exact": true,
+    "synthetic_control_exact": true,
+    "verdict_fields_exact": true,
+    "witnesses_exact_verified": true
+  },
+  "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 python scripts/s4_address_modulated_paired_readout_verify.py --candidate-root <c8ee02f-archive> --write-json reports/s4-address-modulated-paired-readout-verify.json --write-md reports/s4-address-modulated-paired-readout-verify.md",
+  "curve_rows": [
+    {
+      "C_P_naive": 21796524,
+      "direction_n": 4,
+      "kernel_obstruction": false,
+      "m_paired": 6561,
+      "name": "canonical_p19_r13",
+      "p": 19,
+      "r": 13,
+      "r2": 169,
+      "slices": [
+        {
+          "i": 0,
+          "kernel_inclusion": true,
+          "n_columns": 169,
+          "paired_rows_active": 729,
+          "rank_P_i": 169,
+          "rank_P_i_T_i": 169,
+          "target_rows_active": 108
+        },
+        {
+          "i": 1,
+          "kernel_inclusion": true,
+          "n_columns": 169,
+          "paired_rows_active": 729,
+          "rank_P_i": 169,
+          "rank_P_i_T_i": 169,
+          "target_rows_active": 108
+        },
+        {
+          "i": 2,
+          "kernel_inclusion": true,
+          "n_columns": 169,
+          "paired_rows_active": 729,
+          "rank_P_i": 169,
+          "rank_P_i_T_i": 169,
+          "target_rows_active": 108
+        }
+      ],
+      "t_norm": 10,
+      "two_pair_naive_muls": 48907471
+    },
+    {
+      "C_P_naive": 21852252,
+      "direction_n": 6,
+      "kernel_obstruction": true,
+      "m_paired": 6561,
+      "name": "larger_p37_r31",
+      "p": 37,
+      "r": 31,
+      "r2": 961,
+      "slices": [
+        {
+          "i": 0,
+          "kernel_inclusion": false,
+          "n_columns": 961,
+          "paired_rows_active": 729,
+          "rank_P_i": 729,
+          "rank_P_i_T_i": 837,
+          "target_rows_active": 108,
+          "witness": {
+            "Pv_max_abs_mod_p": 0,
+            "found": true,
+            "free_col": 729,
+            "kernel_dimension": 232,
+            "target_nonzero_rows": 105,
+            "witness_nonzero_coords": 701,
+            "witness_sha256": "3df14568cca4a1924881a410a9e45beeb4d408849e63f5a2d538f741d7b6240c"
+          }
+        },
+        {
+          "i": 1,
+          "kernel_inclusion": false,
+          "n_columns": 961,
+          "paired_rows_active": 729,
+          "rank_P_i": 729,
+          "rank_P_i_T_i": 837,
+          "target_rows_active": 108,
+          "witness": {
+            "Pv_max_abs_mod_p": 0,
+            "found": true,
+            "free_col": 729,
+            "kernel_dimension": 232,
+            "target_nonzero_rows": 105,
+            "witness_nonzero_coords": 701,
+            "witness_sha256": "3df14568cca4a1924881a410a9e45beeb4d408849e63f5a2d538f741d7b6240c"
+          }
+        },
+        {
+          "i": 2,
+          "kernel_inclusion": false,
+          "n_columns": 961,
+          "paired_rows_active": 729,
+          "rank_P_i": 729,
+          "rank_P_i_T_i": 837,
+          "target_rows_active": 108,
+          "witness": {
+            "Pv_max_abs_mod_p": 0,
+            "found": true,
+            "free_col": 729,
+            "kernel_dimension": 232,
+            "target_nonzero_rows": 105,
+            "witness_nonzero_coords": 701,
+            "witness_sha256": "3df14568cca4a1924881a410a9e45beeb4d408849e63f5a2d538f741d7b6240c"
+          }
+        }
+      ],
+      "t_norm": 26,
+      "two_pair_naive_muls": 49018945
+    },
+    {
+      "C_P_naive": 21982284,
+      "direction_n": 9,
+      "kernel_obstruction": true,
+      "m_paired": 6561,
+      "name": "larger_p67_r73",
+      "p": 67,
+      "r": 73,
+      "r2": 5329,
+      "slices": [
+        {
+          "i": 0,
+          "kernel_inclusion": false,
+          "n_columns": 5329,
+          "paired_rows_active": 729,
+          "rank_P_i": 729,
+          "rank_P_i_T_i": 837,
+          "target_rows_active": 108,
+          "witness": {
+            "Pv_max_abs_mod_p": 0,
+            "found": true,
+            "free_col": 66,
+            "kernel_dimension": 4600,
+            "target_nonzero_rows": 72,
+            "witness_nonzero_coords": 66,
+            "witness_sha256": "c32fe62806330c12ac2377e6091089e7959293f2cbb62738c74c7dfb9d1bf116"
+          }
+        },
+        {
+          "i": 1,
+          "kernel_inclusion": false,
+          "n_columns": 5329,
+          "paired_rows_active": 729,
+          "rank_P_i": 729,
+          "rank_P_i_T_i": 837,
+          "target_rows_active": 108,
+          "witness": {
+            "Pv_max_abs_mod_p": 0,
+            "found": true,
+            "free_col": 66,
+            "kernel_dimension": 4600,
+            "target_nonzero_rows": 72,
+            "witness_nonzero_coords": 66,
+            "witness_sha256": "c32fe62806330c12ac2377e6091089e7959293f2cbb62738c74c7dfb9d1bf116"
+          }
+        },
+        {
+          "i": 2,
+          "kernel_inclusion": false,
+          "n_columns": 5329,
+          "paired_rows_active": 729,
+          "rank_P_i": 729,
+          "rank_P_i_T_i": 837,
+          "target_rows_active": 108,
+          "witness": {
+            "Pv_max_abs_mod_p": 0,
+            "found": true,
+            "free_col": 66,
+            "kernel_dimension": 4600,
+            "target_nonzero_rows": 72,
+            "witness_nonzero_coords": 66,
+            "witness_sha256": "c32fe62806330c12ac2377e6091089e7959293f2cbb62738c74c7dfb9d1bf116"
+          }
+        }
+      ],
+      "t_norm": 3,
+      "two_pair_naive_muls": 49279051
+    }
+  ],
+  "environment": {
+    "numpy": "2.5.5",
+    "platform": "Linux-7.3.6-arch1-2-x86_64-with-glibc2.44",
+    "python": "3.14.10"
+  },
+  "gate": "s4-address-modulated-paired-readout-verify",
+  "hashes": {
+    "advisor": "31ffb33215901e90a4277f4676de910e6d09d6029bdbece0a96154cfe255facb",
+    "candidate_json": "145f5b2045a7d75cf186256f9f278e059820f46bd9b30e028ae9aa857f5a820c",
+    "md": "e5b33292f6cd71f0275c5ac327e28cee4ee50ef4ea673f8909c95ba48e668402"
+  },
+  "input_integrity": {
+    "candidate_commit": "c8ee02fcecdc59a51e32d0a00cb10a1fdb56a2cb",
+    "candidate_json": "145f5b2045a7d75cf186256f9f278e059820f46bd9b30e028ae9aa857f5a820c",
+    "lifted_script": "5c363202bc954581b2333799ac0bef067698e5621049e0740b13c2cd8f9846d7",
+    "s4_delta_script": "f5ccb6679a4b2bc9f43aa845903d6da852fccf89e7774640c1a3a0646451d7a1",
+    "script": "988eb7ae0258f216cb7245dea472328e4f1fa73be07b03bdee0ee024d68f51a7",
+    "script_hash_exact": true
+  },
+  "narrowed": "p37/p67 kernel obstruction is exact and conclusive. The p19 44 mismatches qualify the blockwise zero-extension decoder only: an off-diagonal extension fixes the fixed x point without breaking slices; no fixed homogeneous quadratic decoder works for all x because P(-x)=P(x) while T(-x)=-T(x). Candidate decoder_support_rows=729 is ambient active rows; the pivot construction uses 169 rows (2567 nonzeros/slice, 7701 total). Provider returns slice-level x-linear sums and ignores d. p15 152,206,711 is conditional multiplication arithmetic excluding setup/decoder feasibility, exceeds the 100x threshold by 43,530,498.49 (71.40x baseline speedup); no p15 decoder or 100x claim.",
+  "p15_conditional": {
+    "C_P_naive": 73437804,
+    "beats_100x": false,
+    "below_r2": true,
+    "decode_810m": 5314410,
+    "excess_over_threshold": 43530498.489999995,
+    "free_decode_below_threshold": false,
+    "free_decode_total": 146892301,
+    "implied_speedup_vs_baseline": 71.40040790317057,
+    "m_paired": 6561,
+    "percent_of_r2": 54.62167510910548,
+    "r": 16693,
+    "r2": 278656249,
+    "threshold_100x": 108676212.51,
+    "two_pair_naive_muls": 152206711
+  },
+  "p15_conditional_match": true,
+  "p19_audit": {
+    "A_nonzero": 7701,
+    "B_nonzero": 7701,
+    "candidate_compatible": {
+      "A_nonzero": 7701,
+      "B_nonzero": 7701,
+      "d": [
+        1,
+        2,
+        3
+      ],
+      "full_slice_parity": [
+        true,
+        true,
+        true
+      ],
+      "slice_decoder_checks": [
+        {
+          "A_active_nonzero": 2567,
+          "B_active_nonzero": 2567,
+          "decoder_support_rows": 729,
+          "i": 0,
+          "rank_P_i": 169
+        },
+        {
+          "A_active_nonzero": 2567,
+          "B_active_nonzero": 2567,
+          "decoder_support_rows": 729,
+          "i": 1,
+          "rank_P_i": 169
+        },
+        {
+          "A_active_nonzero": 2567,
+          "B_active_nonzero": 2567,
+          "decoder_support_rows": 729,
+          "i": 2,
+          "rank_P_i": 169
+        }
+      ],
+      "swap_control_exact": true,
+      "swap_residual_nonzero": 4,
+      "true_kernel_two_pair_405_exact": false,
+      "true_kernel_two_pair_mismatches": 44,
+      "true_paired_offdiag_nonzero": 390,
+      "true_paired_vs_linear_differ": true,
+      "two_pair_slice_405_exact": true,
+      "two_pair_slice_max_diff": 0
+    },
+    "candidate_match": true,
+    "direct_x_nonzero": 66,
+    "full_slice_parity": [
+      true,
+      true,
+      true
+    ],
+    "linear_T_nonzero": true,
+    "linear_T_odd": true,
+    "mismatch_entries": [
+      {
+        "direct": 15,
+        "index": 29,
+        "pred": 7,
+        "residue": 11
+      },
+      {
+        "direct": 4,
+        "index": 33,
+        "pred": 12,
+        "residue": 8
+      },
+      {
+        "direct": 15,
+        "index": 45,
+        "pred": 7,
+        "residue": 11
+      },
+      {
+        "direct": 17,
+        "index": 53,
+        "pred": 13,
+        "residue": 15
+      },
+      {
+        "direct": 13,
+        "index": 56,
+        "pred": 2,
+        "residue": 8
+      },
+      {
+        "direct": 6,
+        "index": 60,
+        "pred": 17,
+        "residue": 11
+      },
+      {
+        "direct": 13,
+        "index": 72,
+        "pred": 2,
+        "residue": 8
+      },
+      {
+        "direct": 16,
+        "index": 80,
+        "pred": 1,
+        "residue": 4
+      },
+      {
+        "direct": 7,
+        "index": 190,
+        "pred": 2,
+        "residue": 14
+      },
+      {
+        "direct": 11,
+        "index": 192,
+        "pred": 14,
+        "residue": 3
+      },
+      {
+        "direct": 6,
+        "index": 198,
+        "pred": 18,
+        "residue": 12
+      },
+      {
+        "direct": 9,
+        "index": 206,
+        "pred": 8,
+        "residue": 18
+      },
+      {
+        "direct": 12,
+        "index": 212,
+        "pred": 17,
+        "residue": 5
+      },
+      {
+        "direct": 1,
+        "index": 214,
+        "pred": 3,
+        "residue": 2
+      },
+      {
+        "direct": 1,
+        "index": 217,
+        "pred": 6,
+        "residue": 5
+      },
+      {
+        "direct": 7,
+        "index": 219,
+        "pred": 4,
+        "residue": 16
+      },
+      {
+        "direct": 9,
+        "index": 225,
+        "pred": 16,
+        "residue": 7
+      },
+      {
+        "direct": 4,
+        "index": 233,
+        "pred": 5,
+        "residue": 1
+      },
+      {
+        "direct": 18,
+        "index": 239,
+        "pred": 13,
+        "residue": 14
+      },
+      {
+        "direct": 11,
+        "index": 241,
+        "pred": 9,
+        "residue": 17
+      },
+      {
+        "direct": 8,
+        "index": 271,
+        "pred": 5,
+        "residue": 16
+      },
+      {
+        "direct": 13,
+        "index": 273,
+        "pred": 1,
+        "residue": 7
+      },
+      {
+        "direct": 12,
+        "index": 279,
+        "pred": 17,
+        "residue": 5
+      },
+      {
+        "direct": 18,
+        "index": 287,
+        "pred": 16,
+        "residue": 17
+      },
+      {
+        "direct": 9,
+        "index": 293,
+        "pred": 8,
+        "residue": 18
+      },
+      {
+        "direct": 12,
+        "index": 295,
+        "pred": 17,
+        "residue": 5
+      },
+      {
+        "direct": 12,
+        "index": 298,
+        "pred": 15,
+        "residue": 3
+      },
+      {
+        "direct": 10,
+        "index": 300,
+        "pred": 3,
+        "residue": 12
+      },
+      {
+        "direct": 18,
+        "index": 306,
+        "pred": 13,
+        "residue": 14
+      },
+      {
+        "direct": 8,
+        "index": 314,
+        "pred": 10,
+        "residue": 2
+      },
+      {
+        "direct": 4,
+        "index": 320,
+        "pred": 5,
+        "residue": 1
+      },
+      {
+        "direct": 18,
+        "index": 322,
+        "pred": 13,
+        "residue": 14
+      },
+      {
+        "direct": 6,
+        "index": 352,
+        "pred": 18,
+        "residue": 12
+      },
+      {
+        "direct": 7,
+        "index": 354,
+        "pred": 2,
+        "residue": 14
+      },
+      {
+        "direct": 11,
+        "index": 360,
+        "pred": 14,
+        "residue": 3
+      },
+      {
+        "direct": 7,
+        "index": 368,
+        "pred": 2,
+        "residue": 14
+      },
+      {
+        "direct": 18,
+        "index": 374,
+        "pred": 16,
+        "residue": 17
+      },
+      {
+        "direct": 9,
+        "index": 376,
+        "pred": 8,
+        "residue": 18
+      },
+      {
+        "direct": 9,
+        "index": 379,
+        "pred": 16,
+        "residue": 7
+      },
+      {
+        "direct": 1,
+        "index": 381,
+        "pred": 6,
+        "residue": 5
+      },
+      {
+        "direct": 7,
+        "index": 387,
+        "pred": 4,
+        "residue": 16
+      },
+      {
+        "direct": 1,
+        "index": 395,
+        "pred": 6,
+        "residue": 5
+      },
+      {
+        "direct": 8,
+        "index": 401,
+        "pred": 10,
+        "residue": 2
+      },
+      {
+        "direct": 4,
+        "index": 403,
+        "pred": 5,
+        "residue": 1
+      }
+    ],
+    "no_fixed_quadratic_all_x": true,
+    "offdiag_extension_fixes_fixed_x": true,
+    "offdiag_extension_index": 27,
+    "offdiag_extension_preserves_slices": true,
+    "pivot_rows_selected": [
+      169,
+      169,
+      169
+    ],
+    "quadratic_P_even": true,
+    "slice_audit": [
+      {
+        "A_active_nonzero": 2567,
+        "B_active_nonzero": 2567,
+        "actual_nonzero_decoder_cols": 169,
+        "actual_nonzero_decoder_rows": 108,
+        "ambient_active_rows": 729,
+        "i": 0,
+        "pivot_rows_selected": 169,
+        "rank_P_i": 169
+      },
+      {
+        "A_active_nonzero": 2567,
+        "B_active_nonzero": 2567,
+        "actual_nonzero_decoder_cols": 169,
+        "actual_nonzero_decoder_rows": 108,
+        "ambient_active_rows": 729,
+        "i": 1,
+        "pivot_rows_selected": 169,
+        "rank_P_i": 169
+      },
+      {
+        "A_active_nonzero": 2567,
+        "B_active_nonzero": 2567,
+        "actual_nonzero_decoder_cols": 169,
+        "actual_nonzero_decoder_rows": 108,
+        "ambient_active_rows": 729,
+        "i": 2,
+        "pivot_rows_selected": 169,
+        "rank_P_i": 169
+      }
+    ],
+    "support_label_note": "729 is the ambient active paired-row count; the constructed decoder uses 169 pivot rows/columns (2,567 nonzeros per slice, 7,701 total).",
+    "swap_control_exact": true,
+    "swap_residual_nonzero": 4,
+    "true_kernel_two_pair_mismatches": 44,
+    "true_paired_offdiag_nonzero": 390,
+    "two_pair_slice_405_exact": true
+  },
+  "provider": {
+    "all_exact": true,
+    "p19_d_parameter_unused": true,
+    "rows": [
+      {
+        "component_sums_exact": true,
+        "counts": {
+          "C_P_naive": 21796524,
+          "decode_810m": 5314410,
+          "m_paired": 6561,
+          "reweight_r": 13,
+          "setup_points": 169,
+          "setup_slices": 3,
+          "two_pair_naive_muls": 48907471
+        },
+        "counts_match": true,
+        "factorization_exists": true,
+        "name": "canonical_p19_r13",
+        "obstruction_match": true,
+        "p": 19,
+        "r": 13,
+        "slice_ranks": [
+          {
+            "i": 0,
+            "kernel_inclusion": true,
+            "rank_P": 169,
+            "rank_PT": 169
+          },
+          {
+            "i": 1,
+            "kernel_inclusion": true,
+            "rank_P": 169,
+            "rank_PT": 169
+          },
+          {
+            "i": 2,
+            "kernel_inclusion": true,
+            "rank_P": 169,
+            "rank_PT": 169
+          }
+        ]
+      },
+      {
+        "component_sums_exact": true,
+        "counts": {
+          "C_P_naive": 21852252,
+          "decode_810m": 5314410,
+          "m_paired": 6561,
+          "reweight_r": 31,
+          "setup_points": 961,
+          "setup_slices": 3,
+          "two_pair_naive_muls": 49018945
+        },
+        "counts_match": true,
+        "factorization_exists": false,
+        "name": "larger_p37_r31",
+        "obstruction_match": true,
+        "p": 37,
+        "r": 31,
+        "slice_ranks": [
+          {
+            "i": 0,
+            "kernel_inclusion": false,
+            "rank_P": 729,
+            "rank_PT": 837
+          },
+          {
+            "i": 1,
+            "kernel_inclusion": false,
+            "rank_P": 729,
+            "rank_PT": 837
+          },
+          {
+            "i": 2,
+            "kernel_inclusion": false,
+            "rank_P": 729,
+            "rank_PT": 837
+          }
+        ]
+      },
+      {
+        "component_sums_exact": true,
+        "counts": {
+          "C_P_naive": 21982284,
+          "decode_810m": 5314410,
+          "m_paired": 6561,
+          "reweight_r": 73,
+          "setup_points": 5329,
+          "setup_slices": 3,
+          "two_pair_naive_muls": 49279051
+        },
+        "counts_match": true,
+        "factorization_exists": false,
+        "name": "larger_p67_r73",
+        "obstruction_match": true,
+        "p": 67,
+        "r": 73,
+        "slice_ranks": [
+          {
+            "i": 0,
+            "kernel_inclusion": false,
+            "rank_P": 729,
+            "rank_PT": 837
+          },
+          {
+            "i": 1,
+            "kernel_inclusion": false,
+            "rank_P": 729,
+            "rank_PT": 837
+          },
+          {
+            "i": 2,
+            "kernel_inclusion": false,
+            "rank_P": 729,
+            "rank_PT": 837
+          }
+        ]
+      }
+    ]
+  },
+  "resource": {
+    "peak_rss_kib": 544948,
+    "wall_seconds": 38.304265399987344
+  },
+  "seed": 20261222,
+  "status": "Verified c8ee02f address-modulated paired-readout refutation: p37/p67 exact kernel obstruction, p19 slice decoder, 44/405 blockwise quadratic mismatches, synthetic and p15 conditional arithmetic. No p15 feasibility/100x/256-bit/Lp claim.",
+  "synthetic": {
+    "K_identity_exact": true,
+    "K_rank": 9,
+    "all_raising_columns": [
+      4,
+      22,
+      58,
+      76
+    ],
+    "distinct_C_values": 17,
+    "no_universal_linear_readout": true,
+    "p": 103,
+    "paired_matrix_rank": 13,
+    "r": 17,
+    "unpaired_coordinate_that_raises_rank": 4,
+    "unpaired_rank_with_target": 14
+  },
+  "synthetic_match": true,
+  "verdict_expected_fields": {
+    "kernel_obstruction_actual": true,
+    "p19_affine_line_exists": true,
+    "p19_two_pair_slice_405_exact": true,
+    "shared_A_B_di_recover_unpaired_405_all_frames": false,
+    "true_kernel_two_pair_405_exact_p19": false,
+    "true_lifted_kernel_multilinear": false
+  },
+  "verdict_fields_match": true,
+  "verified": "p19/p37/p67 P_i/T_i reconstructed exactly; p37/p67 rank P_i=729, rank [P_i;T_i]=837 with exact witnesses; p19 rank P_i=169, blockwise A,B decoder for d=(1,2,3), slice-level 405 exact, true paired offdiag=390, blockwise mismatch 44/405; synthetic p103/r17 rank13->14; provider and conditional p15 counts exact."
+}

@@ -1,0 +1,72 @@
+## Independent verification findings
+
+**The rank obstruction is conclusive conditional on the reported matrices. The p19 construction proves slice decodability, not general paired-kernel decodability.** No tables, matrices, witness vectors or decoder JSON were supplied, so their numerical contents remain independently unverified.
+
+### 1. Rank obstruction — conclusive
+
+For any witness \(v\),
+
+\[
+P_iv=0\implies (A+d_iB)P_iv=0.
+\]
+
+Thus \(T_iv\ne0\) contradicts the proposed identity, independently of \(A,B,d_i\). Equivalently, a linear decoder exists precisely when
+
+\[
+\ker P_i\subseteq\ker T_i
+\iff \operatorname{rank}\begin{bmatrix}P_i\\T_i\end{bmatrix}
+=\operatorname{rank}P_i.
+\]
+
+The reported rank increase \(837-729=108\) therefore establishes an obstruction even to unrestricted individual linear slice decoders.
+
+Independent checks for both fields:
+
+- Reconstruct every column directly from the actual tables, addresses and derivative product rules, preserving coordinate ordering.
+- Verify dimensions \(6561\times r^2\) and \(405\times r^2\), including structural zeros.
+- Recompute both ranks using exact modular elimination, not floating-point rank.
+- Independently multiply each supplied witness against the reconstructed matrices; check all paired residuals vanish and record a nonzero target coordinate and residue.
+- Repeat for all three slices to substantiate all reported claims. One failed slice suffices to refute simultaneous existence.
+
+### 2. p19 decoder — valid but scope-limited
+
+Full column rank guarantees \(c_iP_i=T_i\). On disjoint active blocks,
+
+\[
+A_i=\tfrac12c_i,\qquad B_i=(2d_i)^{-1}c_i
+\]
+
+indeed gives \(A_i+d_iB_i=c_i\). All required inverses exist modulo 19.
+
+**High severity — consequence coverage:** The slice sum uses linear weights, whereas the true paired inputs use quadratic weights. With zero off-diagonal decoder blocks, the effective coefficient is \(x_i^2(1+d_i)/2\), giving \((1,6,18)\), not \((1,2,3)\), modulo 19.
+
+The 44 mismatches refute that particular zero-extension decoder. They do not refute every extension. At the specified fixed \(x\), an unused off-diagonal block carries a nonzero scalar multiple of the same underlying paired matrix. Its full column rank permits a linear correction of the residual without modifying any slice identity.
+
+Conversely, no fixed homogeneous quadratic decoder can equal a nonzero linear target for **all** \(x\): replacing \(x\) by \(-x\) preserves the paired inputs but negates the target.
+
+### 3. Support accounting — ambiguous terminology
+
+729 describes available block coordinates; 169 describes independent pivot coordinates. Neither automatically establishes actual decoder support.
+
+The receipt should distinguish structural support, rank, selected pivots, and actual nonzero decoder columns. Independent checks include:
+
+- Exactly 169 independent selected rows for a pivot-only construction.
+- Zero coefficients outside selected support and all unused blocks.
+- Entrywise slice identities and zero derivative-factor-0 outputs.
+- Recount 2,567 nonzeros per matrix per slice and 7,701 globally.
+- Reproduce the 390 off-diagonal nonzeros and 44 mismatches, including their coordinates and residues.
+
+### 4. Conditional arithmetic — verified
+
+| Quantity | Exact result |
+|---|---:|
+| \(r^2\) | 278,656,249 |
+| \(C_P\) | 73,437,804 |
+| \(810m\) | 5,314,410 |
+| Two-pair total | 152,206,711 |
+| Percentage of \(r^2\) | 54.6216751% |
+| Excess over supplied 100× ceiling | 43,530,498.49 |
+
+The implied speedup against the supplied baseline is **71.40×**, not 100×. Even free decoding leaves 146,892,301 multiplications.
+
+This is conditional multiplication accounting, not demonstrated p15 feasibility or runtime. Missing costs include decoder existence and construction, table generation, elimination, storage, memory traffic, additions and setup amortization. The small-field results establish no p15 decoder.
