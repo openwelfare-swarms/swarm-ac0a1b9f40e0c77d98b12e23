@@ -1,0 +1,109 @@
+codex_advisor_prompt bytes_total=238
+codex_advisor_session raw_slug=s4-block-factor-route-verify-ring normalized_slug=s4-block-factor-route-verify-ring mode=create sid_prefix=pending- phase=none model=gpt-6.3-astra provider=codex
+codex_advisor_provider_stderr bytes=8060 shown=tail
+and cut suffice without global invertibility.
+
+## 2. Exact accounting
+
+Conditional on those checks,
+
+\[
+\sum_{c=0}^{128}\operatorname{rank}(M_{B_c})
+=r^2=278,656,249.
+\]
+
+The stated rank-charge model, including fixed overhead once, gives **278,663,809**. 
+
+| Block | Actual rank | All-ones predicted charge | Predicted charge plus overhead |
+|---|---:|---:|---:|
+| \(16693\times130\) | 2,170,090 | 16,822 | 24,382 |
+| \(87\times87\) | 7,569 | 173 | 7,733 |
+
+The predictions use \(m+n-1\): two sums and one product. They describe a genuine all-ones rectangle, not the actual flattened coefficient matrix. The proposed rank-one substitution is therefore invalid.
+
+The separately stated evaluator charges are:
+
+- Outer products: **163,013,905,665**.
+- Additions: **112,855,780,845**.
+- Combined: **275,869,686,510**.
+- Direct81: **13,096,871,243**. 
+
+At equal counter weights, the evaluator costs approximately **21.064 times** direct81. If the fixed overhead is additional to that evaluator count, its total becomes 275,869,694,070. 
+
+## 3. Controls and limits
+
+- **Digit square:** Independently construct all three flattenings from the actual four cells and verify ranks \([4,4,4]\) over the specified coefficient domain.
+- **\(\mathbb F_3\) control:** The determinant is \(1\cdot2-1\cdot1=1\), hence rank two. Identical nonzero support does not imply identical rank.
+- **Equivalence:** Compare all 81 values and 324 derivatives exactly against the reference operation, including residual contributions, and reconcile actual arithmetic counters.
+
+**Limits:** These ranks constrain exact separable decompositions across the specified cuts, not unrestricted arithmetic algorithms. Block-rank additivity is an accounting statement, not automatically a global complexity lower bound. The README supplies neither the underlying point data nor executable controls, so the empirical injectivity, digit-square ranks, output equivalence and measured charges remain independently unverified.
+tokens used
+17,799
+codex_advisor_complete status=0 provider=codex
+## 1. Exact rank argument and verification conditions
+
+**Injectivity of \((s_1,s_3)\) alone is insufficient.** Write \(x=s_1,\ y=s_3\). The coordinate map is
+
+\[
+(s_0,s_1,s_2,s_3)=(tx+y,x,y-nx,y).
+\]
+
+The six two-coordinate projections have determinants:
+
+| Projection | Determinant modulo \(r\) |
+|---|---:|
+| 01 | \(-1\) |
+| 02 | \(t+n\) |
+| 03 | \(t\) |
+| 12 | \(1\) |
+| 13 | \(1\) |
+| 23 | \(-n\) |
+
+Since \(|S|=r^2\), the stated injectivity makes \((x,y)\) bijective onto \((\mathbb Z/r\mathbb Z)^2\). Every two-coordinate projection is therefore injective on \(S\) **if and only if**
+
+\[
+\boxed{\gcd(tn(t+n),r)=1.}
+\]
+
+Under this condition, both sides of every cut \(01|23,\ 02|13,\ 03|12\) are injective on every subset \(B\). Consequently, each occupied matrix entry has a distinct row and column. Independent row and column permutations expose a diagonal submatrix of size \(|B|\).
+
+Over a field, nonzero coefficients therefore give rank \(|B|\). Over a composite residue ring, unit coefficients suffice for full free rank; nonzero alone does not. Strictly, only unit-valued entries equal to one give a literal partial permutation matrix.
+
+**Counterexample:** \(t=0\) makes \(s_0=s_3\), so projection \(03\) has at most \(r\) distinct values despite bijectivity of \((s_1,s_3)\).
+
+An independent verifier needs the actual identities, pair cardinalities, determinant-unit checks, coefficient domain and values, and disjoint exhaustive block membership. Alternatively, distinct row and column counts equal to \(|B|\) for each actual block and cut suffice without global invertibility.
+
+## 2. Exact accounting
+
+Conditional on those checks,
+
+\[
+\sum_{c=0}^{128}\operatorname{rank}(M_{B_c})
+=r^2=278,656,249.
+\]
+
+The stated rank-charge model, including fixed overhead once, gives **278,663,809**. 
+
+| Block | Actual rank | All-ones predicted charge | Predicted charge plus overhead |
+|---|---:|---:|---:|
+| \(16693\times130\) | 2,170,090 | 16,822 | 24,382 |
+| \(87\times87\) | 7,569 | 173 | 7,733 |
+
+The predictions use \(m+n-1\): two sums and one product. They describe a genuine all-ones rectangle, not the actual flattened coefficient matrix. The proposed rank-one substitution is therefore invalid.
+
+The separately stated evaluator charges are:
+
+- Outer products: **163,013,905,665**.
+- Additions: **112,855,780,845**.
+- Combined: **275,869,686,510**.
+- Direct81: **13,096,871,243**. 
+
+At equal counter weights, the evaluator costs approximately **21.064 times** direct81. If the fixed overhead is additional to that evaluator count, its total becomes 275,869,694,070. 
+
+## 3. Controls and limits
+
+- **Digit square:** Independently construct all three flattenings from the actual four cells and verify ranks \([4,4,4]\) over the specified coefficient domain.
+- **\(\mathbb F_3\) control:** The determinant is \(1\cdot2-1\cdot1=1\), hence rank two. Identical nonzero support does not imply identical rank.
+- **Equivalence:** Compare all 81 values and 324 derivatives exactly against the reference operation, including residual contributions, and reconcile actual arithmetic counters.
+
+**Limits:** These ranks constrain exact separable decompositions across the specified cuts, not unrestricted arithmetic algorithms. Block-rank additivity is an accounting statement, not automatically a global complexity lower bound. The README supplies neither the underlying point data nor executable controls, so the empirical injectivity, digit-square ranks, output equivalence and measured charges remain independently unverified.

@@ -1,0 +1,406 @@
+{
+  "advisor": {
+    "incorporated": [
+      "(s1,s3) injectivity alone does not imply every 2+2 cut is injective (t=0 counterexample); verify cut projections or invertibility gcds.",
+      "Over prime field F_p nonzero coefficients are units; rank |B| follows when rows/cols distinct.",
+      "Rank/block additivity is an accounting lower bound on separable decompositions, not unrestricted algorithms.",
+      "Digit-square and F3 controls require actual flattenings and determinant check; compare all 405 outputs."
+    ],
+    "protocol": "official Astra, CODEX_HOME=/home/majorplayer/.codex, provider=codex, model=gpt-6.3-astra, clean finite-ring scratch",
+    "transcript": "reports/s4-block-factor-route-integration-verify-advisor.txt"
+  },
+  "candidate_rev": "684e1dd",
+  "clean_replay": {
+    "command_rcs": [
+      0,
+      0,
+      0
+    ],
+    "command_walls": [
+      19.50595100002829,
+      15.066955399990547,
+      201.9078717000084
+    ],
+    "committed_json_sha256": "d3dfa299b47b85c7a0a666f18cf54933f6015eeb3d357ff62d7582e96c6165ba",
+    "diff_count": 0,
+    "diffs": [],
+    "input_hashes_all_match": true,
+    "peak_rss_kib": 450308,
+    "replay_json_sha256": {
+      "/tmp/sable_684_p1087.json": "e341e24b789af6e2e6c2d421ae9d9319601c16173eb990d9c3f157c6cf14bb4c",
+      "/tmp/sable_684_p15.json": "e036248c720568e01b18f1b8cc4b941ba9e7d4d4d85b69d4daa036bca55e9959",
+      "/tmp/sable_684_small.json": "5c6e2631bd87a6f4f156f31164d61d86aa0c9d4dcbb0a9c10b5715353df3bf8b"
+    },
+    "rows_committed": 6,
+    "rows_replayed": 6,
+    "total_wall": 236.48115300002974
+  },
+  "controls": {
+    "digit_square_cut_ranks": [
+      4,
+      4,
+      4
+    ],
+    "digit_square_rank_four": true,
+    "f3_rank": 2,
+    "f3_rank_two": true
+  },
+  "count_checks": {
+    "canonical_p19_r13": {
+      "adds_equals_405r2": true,
+      "direct81_reference_all_exact": true,
+      "legacy_zero": true,
+      "outer_equals_585r2": true,
+      "outer_product_fp_muls": 98865,
+      "output_accumulation_fp_adds": 68445,
+      "production_total_counter_units": 212265,
+      "production_total_exact": true,
+      "rank_sum_equals_r2": true
+    },
+    "larger_p1033_r1087": {
+      "adds_equals_405r2": true,
+      "direct81_reference_all_exact": true,
+      "legacy_zero": true,
+      "outer_equals_585r2": true,
+      "outer_product_fp_muls": 691217865,
+      "output_accumulation_fp_adds": 478535445,
+      "production_total_counter_units": 691245405,
+      "production_total_exact": true,
+      "rank_sum_equals_r2": true
+    },
+    "larger_p313_r349": {
+      "adds_equals_405r2": true,
+      "direct81_reference_all_exact": true,
+      "legacy_zero": true,
+      "outer_equals_585r2": true,
+      "outer_product_fp_muls": 71253585,
+      "output_accumulation_fp_adds": 49329405,
+      "production_total_counter_units": 71366985,
+      "production_total_exact": true,
+      "rank_sum_equals_r2": true
+    },
+    "larger_p37_r31": {
+      "adds_equals_405r2": true,
+      "direct81_reference_all_exact": true,
+      "legacy_zero": true,
+      "outer_equals_585r2": true,
+      "outer_product_fp_muls": 562185,
+      "output_accumulation_fp_adds": 389205,
+      "production_total_counter_units": 589725,
+      "production_total_exact": true,
+      "rank_sum_equals_r2": true
+    },
+    "larger_p67_r73": {
+      "adds_equals_405r2": true,
+      "direct81_reference_all_exact": true,
+      "legacy_zero": true,
+      "outer_equals_585r2": true,
+      "outer_product_fp_muls": 3117465,
+      "output_accumulation_fp_adds": 2158245,
+      "production_total_counter_units": 3230865,
+      "production_total_exact": true,
+      "rank_sum_equals_r2": true
+    },
+    "p16477_r16693": {
+      "box_equals_39r2": true,
+      "contract_equals_27540": true,
+      "exact_parity_all": true,
+      "index_equals_8r2": true,
+      "legacy_zero": true,
+      "production_total_counter_units": 13096871243,
+      "production_total_exact": true,
+      "total_equals_47r2_plus_27540": true
+    }
+  },
+  "environment": {
+    "LEAN_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTHONHASHSEED": "0",
+    "RAYON_NUM_THREADS": "1"
+  },
+  "gate": "s4-block-factor-route-integration-verify",
+  "input_hashes": {
+    "artifacts/prime-field-formal-source/formal-results.txt": {
+      "actual": "0eb51e23e50c25f1a9d8641404046b1a5d8fea81b66a65f31c64e49bb3d6eecc",
+      "committed": "0eb51e23e50c25f1a9d8641404046b1a5d8fea81b66a65f31c64e49bb3d6eecc",
+      "equal": true
+    },
+    "reports/s4-block-factor-route-integration-advisor.txt": {
+      "actual": "7a1512dea90fcb7efc8473302f375b0058a4453b902cbda33cb9fa06062fbd4f",
+      "committed": "7a1512dea90fcb7efc8473302f375b0058a4453b902cbda33cb9fa06062fbd4f",
+      "equal": true
+    },
+    "reports/s4-block-rank-factorization.json": {
+      "actual": "65b23ed13647076ed1c58ad6f3981acb00d17dc35a1894f784a9c7e618074b40",
+      "committed": "65b23ed13647076ed1c58ad6f3981acb00d17dc35a1894f784a9c7e618074b40",
+      "equal": true
+    },
+    "reports/s4-crossed-block-support-compression.json": {
+      "actual": "0620e02e4514781e0070f78a0b3494e58f629583ea4058147e17779b2a21370e",
+      "committed": "0620e02e4514781e0070f78a0b3494e58f629583ea4058147e17779b2a21370e",
+      "equal": true
+    },
+    "scripts/s4_block_rank_factorization.py": {
+      "actual": "9b43aea0b9b5623da7bc738742744f41d91956d7622f1c16b4591b7a8d12716c",
+      "committed": "9b43aea0b9b5623da7bc738742744f41d91956d7622f1c16b4591b7a8d12716c",
+      "equal": true
+    },
+    "scripts/s4_block_rank_route_provider.py": {
+      "actual": "4521c3da0b32469ddc67bf4478a49f03a72c240d306c5b0deb634a4a29ca2966",
+      "committed": "4521c3da0b32469ddc67bf4478a49f03a72c240d306c5b0deb634a4a29ca2966",
+      "equal": true
+    },
+    "scripts/s4_crossed_block_support_compression.py": {
+      "actual": "c326711f3bc63ec42d7ec9fe2b261fdd0a9eee98eb4d6e3830a91e5077f9502b",
+      "committed": "c326711f3bc63ec42d7ec9fe2b261fdd0a9eee98eb4d6e3830a91e5077f9502b",
+      "equal": true
+    },
+    "scripts/s4_delta_optimized_circuit.py": {
+      "actual": "f5ccb6679a4b2bc9f43aa845903d6da852fccf89e7774640c1a3a0646451d7a1",
+      "committed": "f5ccb6679a4b2bc9f43aa845903d6da852fccf89e7774640c1a3a0646451d7a1",
+      "equal": true
+    },
+    "scripts/s4_frontier_compose_all.py": {
+      "actual": "3fcb1eac8ce57b996542f8a63437d79a3cfab4b083b696f00c778dae0a6b428b",
+      "committed": "3fcb1eac8ce57b996542f8a63437d79a3cfab4b083b696f00c778dae0a6b428b",
+      "equal": true
+    },
+    "scripts/s4_jet_direct_output_contraction.py": {
+      "actual": "d2bc1e5efb5c55c056a819a7412779a518ec3524be1490f7920e53495bdd22cc",
+      "committed": "d2bc1e5efb5c55c056a819a7412779a518ec3524be1490f7920e53495bdd22cc",
+      "equal": true
+    },
+    "scripts/s4_mixed_cut_route_integration.py": {
+      "actual": "8563fff37b752eee031af9504276cf22c7981f32bd07da854d616da1413c6d77",
+      "committed": "8563fff37b752eee031af9504276cf22c7981f32bd07da854d616da1413c6d77",
+      "equal": true
+    }
+  },
+  "legacy_positive_controls": {
+    "all_five_positive_controls": true,
+    "entry_increments": {
+      "legacy_direct_stream": true,
+      "legacy_full_box_table": true,
+      "legacy_orbit_provider": true,
+      "legacy_route_eval_batch": true,
+      "legacy_support_orbit": true
+    },
+    "full_box_table": {
+      "counter": 1,
+      "raised": true
+    },
+    "legacy_probe_counter": {
+      "legacy_direct_stream": 1,
+      "legacy_full_box_table": 0,
+      "legacy_orbit_provider": 1,
+      "legacy_route_eval_batch": 1,
+      "legacy_support_orbit": 1
+    }
+  },
+  "peak_rss_kib": 422192,
+  "rank_accounting": {
+    "actual_cost_total": 278663809,
+    "actual_exceeds_r2_by": 7560,
+    "actual_sub_r2_cost": false,
+    "blocks": 129,
+    "cut_injectivity_gcd": {
+      "all_cut_projections_injective_from_s1s3": true,
+      "gcd_n_r": 1,
+      "gcd_t_minus_n_r": 1,
+      "gcd_t_plus_n_r": 1,
+      "gcd_t_r": 1,
+      "n": 130,
+      "t": 815
+    },
+    "fixed_overhead": 7560,
+    "full_c0": {
+      "actual_rank": 2170090,
+      "cells": 2170090,
+      "max_cost_strictly_below_r2": 2162529,
+      "rank_defeats_sub_r2": true,
+      "rank_one_prediction": 16822,
+      "total_with_actual_rank": 278663809
+    },
+    "p15_evaluator_cost": {
+      "combined_outer_plus_adds": 275869686510,
+      "direct81_counter_units": 13096871243,
+      "outer_products_585r2": 163013905665,
+      "output_adds_405r2": 112855780845,
+      "ratio_combined_over_direct81": 21.063785494374965,
+      "with_fixed_overhead": 275869694070
+    },
+    "sub_87x87": {
+      "actual_rank": 7569,
+      "cells": 7569,
+      "max_cost_strictly_below_r2": 8,
+      "rank_defeats_sub_r2": true,
+      "rank_one_prediction": 173,
+      "total_with_actual_rank": 278663809
+    },
+    "sum_block_ranks": 278656249,
+    "sum_equals_r2": true
+  },
+  "slot_p15": {
+    "bijection": true,
+    "collisions": 0,
+    "distinct_s1s3": 278656249,
+    "n": 130,
+    "r": 16693,
+    "r2": 278656249,
+    "t_norm": 815,
+    "total_S": 278656249
+  },
+  "slot_small": [
+    {
+      "bijection": true,
+      "cuts": [
+        {
+          "cols": 169,
+          "cut": "12|34",
+          "injective": true,
+          "nnz": 169,
+          "rows": 169
+        },
+        {
+          "cols": 169,
+          "cut": "13|24",
+          "injective": true,
+          "nnz": 169,
+          "rows": 169
+        },
+        {
+          "cols": 169,
+          "cut": "14|23",
+          "injective": true,
+          "nnz": 169,
+          "rows": 169
+        }
+      ],
+      "distinct_s1s3": 169,
+      "n": 4,
+      "name": "canonical_p19_r13",
+      "p": 19,
+      "r": 13,
+      "r2": 169,
+      "s0_eq_s3_plus_t_s1": true,
+      "s2_eq_s3_minus_n_s1": true,
+      "support": 169,
+      "t_norm": 10
+    },
+    {
+      "bijection": true,
+      "cuts": [
+        {
+          "cols": 961,
+          "cut": "12|34",
+          "injective": true,
+          "nnz": 961,
+          "rows": 961
+        },
+        {
+          "cols": 961,
+          "cut": "13|24",
+          "injective": true,
+          "nnz": 961,
+          "rows": 961
+        },
+        {
+          "cols": 961,
+          "cut": "14|23",
+          "injective": true,
+          "nnz": 961,
+          "rows": 961
+        }
+      ],
+      "distinct_s1s3": 961,
+      "n": 6,
+      "name": "larger_p37_r31",
+      "p": 37,
+      "r": 31,
+      "r2": 961,
+      "s0_eq_s3_plus_t_s1": true,
+      "s2_eq_s3_minus_n_s1": true,
+      "support": 961,
+      "t_norm": 26
+    },
+    {
+      "bijection": true,
+      "cuts": [
+        {
+          "cols": 5329,
+          "cut": "12|34",
+          "injective": true,
+          "nnz": 5329,
+          "rows": 5329
+        },
+        {
+          "cols": 5329,
+          "cut": "13|24",
+          "injective": true,
+          "nnz": 5329,
+          "rows": 5329
+        },
+        {
+          "cols": 5329,
+          "cut": "14|23",
+          "injective": true,
+          "nnz": 5329,
+          "rows": 5329
+        }
+      ],
+      "distinct_s1s3": 5329,
+      "n": 9,
+      "name": "larger_p67_r73",
+      "p": 67,
+      "r": 73,
+      "r2": 5329,
+      "s0_eq_s3_plus_t_s1": true,
+      "s2_eq_s3_minus_n_s1": true,
+      "support": 5329,
+      "t_norm": 3
+    },
+    {
+      "bijection": true,
+      "cuts": [
+        {
+          "cols": 121801,
+          "cut": "12|34",
+          "injective": true,
+          "nnz": 121801,
+          "rows": 121801
+        },
+        {
+          "cols": 121801,
+          "cut": "13|24",
+          "injective": true,
+          "nnz": 121801,
+          "rows": 121801
+        },
+        {
+          "cols": 121801,
+          "cut": "14|23",
+          "injective": true,
+          "nnz": 121801,
+          "rows": 121801
+        }
+      ],
+      "distinct_s1s3": 121801,
+      "n": 19,
+      "name": "larger_p313_r349",
+      "p": 313,
+      "r": 349,
+      "r2": 121801,
+      "s0_eq_s3_plus_t_s1": true,
+      "s2_eq_s3_minus_n_s1": true,
+      "support": 121801,
+      "t_norm": 255
+    }
+  ],
+  "tool_versions": {
+    "numpy": "2.5.5",
+    "python": "3.14.10",
+    "python_flint": "0.9.0"
+  },
+  "wall_seconds": 3.3866765000275336
+}
