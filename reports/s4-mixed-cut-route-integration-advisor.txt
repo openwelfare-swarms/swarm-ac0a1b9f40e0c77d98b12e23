@@ -1,0 +1,57 @@
+codex_advisor_preflight=s4-mixed-cut-route-integration
+provider=codex model=gpt-6.3-astra CODEX_HOME=/home/majorplayer/.codex exit=0
+scratch_cwd=/tmp/advisor-mixed-route-scratch-1797855065
+prompt:
+Please give concise technical advice on the pure finite-ring proposal in this scratch repository. Focus on exact producer/reference separation, the minimal provider record, F_p vs F_p2 operation accounting, and verification conditions for a proposed mixed-cut factorization. No attack narrative and no need to inspect any other files.
+
+advice:
+### 1. Producer/reference separation
+
+The proposed separation is sound **provided production is independently executable** with R1, R2 and R3 disabled.
+
+- Freeze production inputs, outputs, intermediate commitments and operation counts before running references.
+- Prohibit reference-derived normalization, permutation selection, reconstruction parameters and fallback answers.
+- Charge every computation required to obtain the production result, including preprocessing and reconstruction.
+- Report verification costs separately.
+
+### 2. Minimal provider record
+
+The README supports the following minimum interface.
+
+| Field | Requirement |
+|---|---|
+| Domain | \(p,r\), ordered direction vectors and residue convention |
+| Factor data | Ordered \(C_f\) and \(dC_f\), or independently executable definitions |
+| Indexing | Factor order, coordinate order and derivative placement |
+| Normalization | Explicit scales, permutations, signs and zero conventions |
+| Output | Exactly \(S[81]\) and \(Sd[4][81]\) over \(\mathbb F_p\) |
+
+Keep the fixed linear map, extension-field representation and reconstruction law in the downstream specification. The provider should supply no independently contracted answers.
+
+An exact minimality claim remains premature because the README leaves the normalization and reconstruction laws unspecified.
+
+### 3. Operation accounting
+
+Maintain separate native counts for \(\mathbb F_p\) and \(\mathbb F_{p^2}\), then reconcile them using the actual implementation.
+
+For \(z^2=nr\), a conventional Karatsuba extension multiplication costs three base-field multiplications, one multiplication by \(nr\), and five base-field additions or subtractions. Multiplication by a base-field scalar costs two base-field multiplications.
+
+Declare constant multiplication, inversion, preprocessing, memory traffic and amortization separately. Avoid charging both an extension operation and its expanded base-field implementation in the same total.
+
+### 4. Mixed-cut verification
+
+The expression \(27q+405h+L\) alone establishes no subquadratic bound. Require:
+
+- Precise definitions and units for \(q,h,L\).
+- An exact identity covering all 81 ordinary and 324 derivative entries.
+- Complete accounting for construction, indexing, multiplicities, exceptional cases and reconstruction.
+- Independent, entrywise equality against the frozen references, including zero and degenerate inputs.
+- A uniform asymptotic bound over the declared admissible input family.
+
+For nonnegative costs expressed in common units, the necessary and sufficient asymptotic condition for that expression is
+
+\[
+27q+405h+L=o(r^2).
+\]
+
+**Verdict:** The separation is defensible. The provider specification and mixed-cut complexity claim remain incomplete as written. Exact agreement establishes correctness on checked instances, while the asymptotic claim requires a separate proof.

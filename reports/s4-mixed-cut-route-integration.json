@@ -1,0 +1,876 @@
+{
+  "gate": "s4-mixed-cut-route-integration",
+  "status": "Supported, not verified (independent replay pending): one active component producer followed by exact hs contraction; all other components are probe-only after production freeze; no duplicate active contraction and zero active legacy calls.",
+  "branch": "work/brine-mixed-cut-route",
+  "base_compose_commit": "afe2439",
+  "provider": "direct81_box_81",
+  "operation_model": "Exact Fp/Fp2 production seam. The producer returns the 81 value + 4*81 derivative component sums in original factor order (or direct81 computes them by its G-invariant pivot scan); hs contraction and route invariants are mandatory. Declared balls, Delta_n, paired kernel, full direct81 reference and legacy providers run after production freeze and are excluded from production_total_counter_units. Counter convention for hs contraction preserves direct81's 5 units per Fp2 multiply; the exact Fp2 count is contract_fp_mul_counter_units/5.",
+  "rows": [
+    {
+      "name": "canonical_p19_r13",
+      "p": 19,
+      "r": 13,
+      "r2": 169,
+      "provider": "direct81_box_81",
+      "production_provider": "direct81_box_81",
+      "production_frozen": {
+        "provider": "direct81_box_81",
+        "provider_fp_mul_ops": 0,
+        "box_fp_mul_ops_box": 4056,
+        "box_fp_mul_ops_index_mod_r": 1352,
+        "box_contraction_fp2_muls": 22680,
+        "box_contraction_counter_units": 113400,
+        "box_fp_mul_ops_total": 117456,
+        "active_legacy_counts": {
+          "legacy_orbit_provider": 0,
+          "legacy_direct_stream": 0,
+          "legacy_full_box_table": 0,
+          "legacy_support_orbit": 0,
+          "legacy_route_eval_batch": 0
+        },
+        "output_commitment_sha256": "8cf88b4f864fa0e7575128d41d33aae5aa5be332ee75afdaf6bb25b1eab4ca37"
+      },
+      "production": {
+        "producer": {
+          "kind": "direct81_box_scan",
+          "fp_mul_ops_box": 4056,
+          "fp_mul_ops_index_mod_r": 1352,
+          "points_enumerated": 169,
+          "r2_plane_scan": true
+        },
+        "producer_fp_mul_ops": 5408,
+        "hs_contraction_fp2_muls": 22680,
+        "hs_contraction_counter_units": 113400,
+        "production_total_counter_units": 118808,
+        "production_total_over_r2": 703.0059171597633,
+        "reconciled_fp_karatsuba_muls_if_Fp_provider": 73448,
+        "production_duplicate_contraction_calls": 0,
+        "production_selected_producer_count": 1,
+        "production_wall_seconds": 1.933646099991165,
+        "reference_probe_wall_seconds": 1.2574431999819353,
+        "reference_only_upper_fp_units": 21864456,
+        "all_stage_upper_bound_fp_units": 21983264,
+        "previous_stacked_denominator_delta": 21864456
+      },
+      "exact_parity": {
+        "K_rank_323": true,
+        "K_rows_328": true,
+        "B_orthogonal": true,
+        "plane_witness": [
+          1,
+          3
+        ],
+        "t_hat": 7,
+        "t_hat_matches_t": true,
+        "t_hat_point_eq_Q": true,
+        "D_analytic_equal": true,
+        "negatives": {
+          "omit_origin": true,
+          "corrupt_component": true,
+          "wrong_label": true,
+          "vmod_shift": true
+        },
+        "declared_ball_H40_exact": true,
+        "declared_ball_H16_exact": true,
+        "delta_vs_producer_exact": true,
+        "direct81_reference": null,
+        "paired_direct_exact": true,
+        "paired_lifted_identity_exact": true
+      },
+      "legacy_active_counters": {
+        "legacy_orbit_provider": 0,
+        "legacy_direct_stream": 0,
+        "legacy_full_box_table": 0,
+        "legacy_support_orbit": 0,
+        "legacy_route_eval_batch": 0
+      },
+      "references": {
+        "declared_balls": [
+          {
+            "cutoff_H": 16,
+            "keys": 8,
+            "jet_terms": 13,
+            "fp_mul_ops_jet_contraction": 12870,
+            "all_five_channels_81_exact": true,
+            "wall_seconds": 0.2544979999656789
+          },
+          {
+            "cutoff_H": 40,
+            "keys": 21,
+            "jet_terms": 37,
+            "fp_mul_ops_jet_contraction": 36630,
+            "all_five_channels_81_exact": true,
+            "wall_seconds": 0.7228073000442237
+          }
+        ],
+        "delta_n": {
+          "monomial_terms": 1536,
+          "naive_fp2_muls": 4608,
+          "naive_fp2_muls_over_r2": 27.266272189349113,
+          "all_exact": true,
+          "wall_seconds": 0.01921930001117289
+        },
+        "paired_lifted": {
+          "total_lifted_muls": 21796524,
+          "direct_paired_exact": true,
+          "wall_seconds": 0.1200799000216648
+        },
+        "full_direct81": null,
+        "legacy_probe_wall_seconds": 0.13322519999928772
+      },
+      "total_wall_seconds": 3.1914323000237346,
+      "no_sub_r2_claim": true
+    },
+    {
+      "name": "larger_p37_r31",
+      "p": 37,
+      "r": 31,
+      "r2": 961,
+      "provider": "direct81_box_81",
+      "production_provider": "direct81_box_81",
+      "production_frozen": {
+        "provider": "direct81_box_81",
+        "provider_fp_mul_ops": 0,
+        "box_fp_mul_ops_box": 40362,
+        "box_fp_mul_ops_index_mod_r": 7688,
+        "box_contraction_fp2_muls": 5508,
+        "box_contraction_counter_units": 27540,
+        "box_fp_mul_ops_total": 67902,
+        "active_legacy_counts": {
+          "legacy_orbit_provider": 0,
+          "legacy_direct_stream": 0,
+          "legacy_full_box_table": 0,
+          "legacy_support_orbit": 0,
+          "legacy_route_eval_batch": 0
+        },
+        "output_commitment_sha256": "f9daaf9ce79cadb632db8dc12544b61b2530a5e1f33f4128195817b6cefc771b"
+      },
+      "production": {
+        "producer": {
+          "kind": "direct81_box_scan",
+          "fp_mul_ops_box": 40362,
+          "fp_mul_ops_index_mod_r": 7688,
+          "points_enumerated": 961,
+          "r2_plane_scan": true
+        },
+        "producer_fp_mul_ops": 48050,
+        "hs_contraction_fp2_muls": 5508,
+        "hs_contraction_counter_units": 27540,
+        "production_total_counter_units": 75590,
+        "production_total_over_r2": 78.6576482830385,
+        "reconciled_fp_karatsuba_muls_if_Fp_provider": 64574,
+        "production_duplicate_contraction_calls": 0,
+        "production_selected_producer_count": 1,
+        "production_wall_seconds": 1.5399594999616966,
+        "reference_probe_wall_seconds": 1.252836900006514,
+        "reference_only_upper_fp_units": 21995064,
+        "all_stage_upper_bound_fp_units": 22070654,
+        "previous_stacked_denominator_delta": 21995064
+      },
+      "exact_parity": {
+        "K_rank_323": true,
+        "K_rows_328": true,
+        "B_orthogonal": true,
+        "plane_witness": [
+          12,
+          14
+        ],
+        "t_hat": 12,
+        "t_hat_matches_t": true,
+        "t_hat_point_eq_Q": true,
+        "D_analytic_equal": true,
+        "negatives": {
+          "omit_origin": true,
+          "corrupt_component": true,
+          "wrong_label": true,
+          "vmod_shift": true
+        },
+        "declared_ball_H40_exact": true,
+        "declared_ball_H16_exact": true,
+        "delta_vs_producer_exact": true,
+        "direct81_reference": null,
+        "paired_direct_exact": true,
+        "paired_lifted_identity_exact": true
+      },
+      "legacy_active_counters": {
+        "legacy_orbit_provider": 0,
+        "legacy_direct_stream": 0,
+        "legacy_full_box_table": 0,
+        "legacy_support_orbit": 0,
+        "legacy_route_eval_batch": 0
+      },
+      "references": {
+        "declared_balls": [
+          {
+            "cutoff_H": 16,
+            "keys": 8,
+            "jet_terms": 13,
+            "fp_mul_ops_jet_contraction": 12870,
+            "all_five_channels_81_exact": true,
+            "wall_seconds": 0.23267749999649823
+          },
+          {
+            "cutoff_H": 40,
+            "keys": 21,
+            "jet_terms": 37,
+            "fp_mul_ops_jet_contraction": 36630,
+            "all_five_channels_81_exact": true,
+            "wall_seconds": 0.6380011000437662
+          }
+        ],
+        "delta_n": {
+          "monomial_terms": 7776,
+          "naive_fp2_muls": 23328,
+          "naive_fp2_muls_over_r2": 24.27471383975026,
+          "all_exact": true,
+          "wall_seconds": 0.023587999981828034
+        },
+        "paired_lifted": {
+          "total_lifted_muls": 21852252,
+          "direct_paired_exact": true,
+          "wall_seconds": 0.20245619997149333
+        },
+        "full_direct81": null,
+        "legacy_probe_wall_seconds": 0.14678330003516749
+      },
+      "total_wall_seconds": 2.793103899981361,
+      "no_sub_r2_claim": true
+    },
+    {
+      "name": "larger_p67_r73",
+      "p": 67,
+      "r": 73,
+      "r2": 5329,
+      "provider": "direct81_box_81",
+      "production_provider": "direct81_box_81",
+      "production_frozen": {
+        "provider": "direct81_box_81",
+        "provider_fp_mul_ops": 0,
+        "box_fp_mul_ops_box": 207831,
+        "box_fp_mul_ops_index_mod_r": 42632,
+        "box_contraction_fp2_muls": 22680,
+        "box_contraction_counter_units": 113400,
+        "box_fp_mul_ops_total": 321231,
+        "active_legacy_counts": {
+          "legacy_orbit_provider": 0,
+          "legacy_direct_stream": 0,
+          "legacy_full_box_table": 0,
+          "legacy_support_orbit": 0,
+          "legacy_route_eval_batch": 0
+        },
+        "output_commitment_sha256": "73dfce78be32962485e0021154b48c1e0e7c628727384a72f1bfa101ce3f34cd"
+      },
+      "production": {
+        "producer": {
+          "kind": "direct81_box_scan",
+          "fp_mul_ops_box": 207831,
+          "fp_mul_ops_index_mod_r": 42632,
+          "points_enumerated": 5329,
+          "r2_plane_scan": true
+        },
+        "producer_fp_mul_ops": 250463,
+        "hs_contraction_fp2_muls": 22680,
+        "hs_contraction_counter_units": 113400,
+        "production_total_counter_units": 363863,
+        "production_total_over_r2": 68.27978982923625,
+        "reconciled_fp_karatsuba_muls_if_Fp_provider": 318503,
+        "production_duplicate_contraction_calls": 0,
+        "production_selected_producer_count": 1,
+        "production_wall_seconds": 1.7193133999826387,
+        "reference_probe_wall_seconds": 2.0746812999714166,
+        "reference_only_upper_fp_units": 22504176,
+        "all_stage_upper_bound_fp_units": 22868039,
+        "previous_stacked_denominator_delta": 22504176
+      },
+      "exact_parity": {
+        "K_rank_323": true,
+        "K_rows_328": true,
+        "B_orthogonal": true,
+        "plane_witness": [
+          12,
+          40
+        ],
+        "t_hat": 3,
+        "t_hat_matches_t": true,
+        "t_hat_point_eq_Q": true,
+        "D_analytic_equal": true,
+        "negatives": {
+          "omit_origin": true,
+          "corrupt_component": true,
+          "wrong_label": true,
+          "vmod_shift": true
+        },
+        "declared_ball_H40_exact": true,
+        "declared_ball_H16_exact": true,
+        "delta_vs_producer_exact": true,
+        "direct81_reference": null,
+        "paired_direct_exact": true,
+        "paired_lifted_identity_exact": true
+      },
+      "legacy_active_counters": {
+        "legacy_orbit_provider": 0,
+        "legacy_direct_stream": 0,
+        "legacy_full_box_table": 0,
+        "legacy_support_orbit": 0,
+        "legacy_route_eval_batch": 0
+      },
+      "references": {
+        "declared_balls": [
+          {
+            "cutoff_H": 16,
+            "keys": 8,
+            "jet_terms": 13,
+            "fp_mul_ops_jet_contraction": 12870,
+            "all_five_channels_81_exact": true,
+            "wall_seconds": 0.27199579996522516
+          },
+          {
+            "cutoff_H": 40,
+            "keys": 21,
+            "jet_terms": 37,
+            "fp_mul_ops_jet_contraction": 36630,
+            "all_five_channels_81_exact": true,
+            "wall_seconds": 0.6952175000333227
+          }
+        ],
+        "delta_n": {
+          "monomial_terms": 39366,
+          "naive_fp2_muls": 118098,
+          "naive_fp2_muls_over_r2": 22.161381122161757,
+          "all_exact": true,
+          "wall_seconds": 0.08272659999784082
+        },
+        "paired_lifted": {
+          "total_lifted_muls": 21982284,
+          "direct_paired_exact": true,
+          "wall_seconds": 0.8966657999553718
+        },
+        "full_direct81": null,
+        "legacy_probe_wall_seconds": 0.11362319998443127
+      },
+      "total_wall_seconds": 3.7942964999820106,
+      "no_sub_r2_claim": true
+    },
+    {
+      "name": "larger_p313_r349",
+      "p": 313,
+      "r": 349,
+      "r2": 121801,
+      "provider": "direct81_box_81",
+      "production_provider": "direct81_box_81",
+      "production_frozen": {
+        "provider": "direct81_box_81",
+        "provider_fp_mul_ops": 0,
+        "box_fp_mul_ops_box": 4750239,
+        "box_fp_mul_ops_index_mod_r": 974408,
+        "box_contraction_fp2_muls": 22680,
+        "box_contraction_counter_units": 113400,
+        "box_fp_mul_ops_total": 4863639,
+        "active_legacy_counts": {
+          "legacy_orbit_provider": 0,
+          "legacy_direct_stream": 0,
+          "legacy_full_box_table": 0,
+          "legacy_support_orbit": 0,
+          "legacy_route_eval_batch": 0
+        },
+        "output_commitment_sha256": "6717429e026b2acdeb37fa5b5747d9f7da3e78314411223d2999a8da377c55ad"
+      },
+      "production": {
+        "producer": {
+          "kind": "direct81_box_scan",
+          "fp_mul_ops_box": 4750239,
+          "fp_mul_ops_index_mod_r": 974408,
+          "points_enumerated": 121801,
+          "r2_plane_scan": true
+        },
+        "producer_fp_mul_ops": 5724647,
+        "hs_contraction_fp2_muls": 22680,
+        "hs_contraction_counter_units": 113400,
+        "production_total_counter_units": 5838047,
+        "production_total_over_r2": 47.931026838860106,
+        "reconciled_fp_karatsuba_muls_if_Fp_provider": 5792687,
+        "production_duplicate_contraction_calls": 0,
+        "production_selected_producer_count": 1,
+        "production_wall_seconds": 3.6160534999798983,
+        "reference_probe_wall_seconds": 9.373439899994992,
+        "reference_only_upper_fp_units": 32269392,
+        "all_stage_upper_bound_fp_units": 38107439,
+        "previous_stacked_denominator_delta": 32269392
+      },
+      "exact_parity": {
+        "K_rank_323": true,
+        "K_rows_328": true,
+        "B_orthogonal": true,
+        "plane_witness": [
+          61,
+          323
+        ],
+        "t_hat": 17,
+        "t_hat_matches_t": true,
+        "t_hat_point_eq_Q": true,
+        "D_analytic_equal": true,
+        "negatives": {
+          "omit_origin": true,
+          "corrupt_component": true,
+          "wrong_label": true,
+          "vmod_shift": true
+        },
+        "declared_ball_H40_exact": true,
+        "declared_ball_H16_exact": true,
+        "delta_vs_producer_exact": true,
+        "direct81_reference": null,
+        "paired_direct_exact": true,
+        "paired_lifted_identity_exact": true
+      },
+      "legacy_active_counters": {
+        "legacy_orbit_provider": 0,
+        "legacy_direct_stream": 0,
+        "legacy_full_box_table": 0,
+        "legacy_support_orbit": 0,
+        "legacy_route_eval_batch": 0
+      },
+      "references": {
+        "declared_balls": [
+          {
+            "cutoff_H": 16,
+            "keys": 8,
+            "jet_terms": 13,
+            "fp_mul_ops_jet_contraction": 12870,
+            "all_five_channels_81_exact": true,
+            "wall_seconds": 0.332220199983567
+          },
+          {
+            "cutoff_H": 40,
+            "keys": 21,
+            "jet_terms": 37,
+            "fp_mul_ops_jet_contraction": 36630,
+            "all_five_channels_81_exact": true,
+            "wall_seconds": 0.7579698999761604
+          }
+        ],
+        "delta_n": {
+          "monomial_terms": 781926,
+          "naive_fp2_muls": 2345778,
+          "naive_fp2_muls_over_r2": 19.25910296302986,
+          "all_exact": true,
+          "wall_seconds": 0.3827715999796055
+        },
+        "paired_lifted": {
+          "total_lifted_muls": 22836780,
+          "direct_paired_exact": true,
+          "wall_seconds": 7.291893000015989
+        },
+        "full_direct81": null,
+        "legacy_probe_wall_seconds": 0.5742096000467427
+      },
+      "total_wall_seconds": 12.98988740000641,
+      "no_sub_r2_claim": true
+    },
+    {
+      "name": "larger_p1033_r1087",
+      "p": 1033,
+      "r": 1087,
+      "r2": 1181569,
+      "provider": "direct81_box_81",
+      "production_provider": "direct81_box_81",
+      "production_frozen": {
+        "provider": "direct81_box_81",
+        "provider_fp_mul_ops": 0,
+        "box_fp_mul_ops_box": 46081191,
+        "box_fp_mul_ops_index_mod_r": 9452552,
+        "box_contraction_fp2_muls": 5508,
+        "box_contraction_counter_units": 27540,
+        "box_fp_mul_ops_total": 46108731,
+        "active_legacy_counts": {
+          "legacy_orbit_provider": 0,
+          "legacy_direct_stream": 0,
+          "legacy_full_box_table": 0,
+          "legacy_support_orbit": 0,
+          "legacy_route_eval_batch": 0
+        },
+        "output_commitment_sha256": "3e6cb480f071f4b84e32b093970269a3ca978da424e419f521e7de2424b0d000"
+      },
+      "production": {
+        "producer": {
+          "kind": "direct81_box_scan",
+          "fp_mul_ops_box": 46081191,
+          "fp_mul_ops_index_mod_r": 9452552,
+          "points_enumerated": 1181569,
+          "r2_plane_scan": true
+        },
+        "producer_fp_mul_ops": 55533743,
+        "hs_contraction_fp2_muls": 5508,
+        "hs_contraction_counter_units": 27540,
+        "production_total_counter_units": 55561283,
+        "production_total_over_r2": 47.0233079913234,
+        "reconciled_fp_karatsuba_muls_if_Fp_provider": 55550267,
+        "production_duplicate_contraction_calls": 0,
+        "production_selected_producer_count": 1,
+        "production_wall_seconds": 3.6124465000466444,
+        "reference_probe_wall_seconds": 6.987864399969112,
+        "reference_only_upper_fp_units": 110557440,
+        "all_stage_upper_bound_fp_units": 166118723,
+        "previous_stacked_denominator_delta": 110557440
+      },
+      "exact_parity": {
+        "K_rank_323": true,
+        "K_rows_328": true,
+        "B_orthogonal": true,
+        "plane_witness": [
+          177,
+          124
+        ],
+        "t_hat": 7,
+        "t_hat_matches_t": true,
+        "t_hat_point_eq_Q": true,
+        "D_analytic_equal": true,
+        "negatives": {
+          "omit_origin": true,
+          "corrupt_component": true,
+          "wrong_label": true,
+          "vmod_shift": null
+        },
+        "declared_ball_H40_exact": true,
+        "declared_ball_H16_exact": true,
+        "delta_vs_producer_exact": true,
+        "direct81_reference": null,
+        "paired_direct_exact": null,
+        "paired_lifted_identity_exact": true
+      },
+      "legacy_active_counters": {
+        "legacy_orbit_provider": 0,
+        "legacy_direct_stream": 0,
+        "legacy_full_box_table": 0,
+        "legacy_support_orbit": 0,
+        "legacy_route_eval_batch": 0
+      },
+      "references": {
+        "declared_balls": [
+          {
+            "cutoff_H": 16,
+            "keys": 8,
+            "jet_terms": 13,
+            "fp_mul_ops_jet_contraction": 12870,
+            "all_five_channels_81_exact": true,
+            "wall_seconds": 0.6228557999711484
+          },
+          {
+            "cutoff_H": 40,
+            "keys": 21,
+            "jet_terms": 37,
+            "fp_mul_ops_jet_contraction": 36630,
+            "all_five_channels_81_exact": true,
+            "wall_seconds": 1.0812412000377662
+          }
+        ],
+        "delta_n": {
+          "monomial_terms": 7115526,
+          "naive_fp2_muls": 21346578,
+          "naive_fp2_muls_over_r2": 18.066298286431007,
+          "all_exact": true,
+          "wall_seconds": 0.852160400012508
+        },
+        "paired_lifted": {
+          "total_lifted_muls": 25121628,
+          "direct_paired_exact": null,
+          "wall_seconds": 0.192291000043042
+        },
+        "full_direct81": null,
+        "legacy_probe_wall_seconds": 4.198089999961667
+      },
+      "total_wall_seconds": 10.600687400030438,
+      "no_sub_r2_claim": true
+    },
+    {
+      "name": "p16477_r16693",
+      "p": 16477,
+      "r": 16693,
+      "r2": 278656249,
+      "provider": "direct81_box_81",
+      "production_provider": "direct81_box_81",
+      "production_frozen": {
+        "provider": "direct81_box_81",
+        "provider_fp_mul_ops": 0,
+        "box_fp_mul_ops_box": 10867593711,
+        "box_fp_mul_ops_index_mod_r": 2229249992,
+        "box_contraction_fp2_muls": 5508,
+        "box_contraction_counter_units": 27540,
+        "box_fp_mul_ops_total": 10867621251,
+        "active_legacy_counts": {
+          "legacy_orbit_provider": 0,
+          "legacy_direct_stream": 0,
+          "legacy_full_box_table": 0,
+          "legacy_support_orbit": 0,
+          "legacy_route_eval_batch": 0
+        },
+        "output_commitment_sha256": "17dea69058b259acc448bcdd84c217395e53f8c7fdebafb71ac51feb95fcc8e6"
+      },
+      "production": {
+        "producer": {
+          "kind": "direct81_box_scan",
+          "fp_mul_ops_box": 10867593711,
+          "fp_mul_ops_index_mod_r": 2229249992,
+          "points_enumerated": 278656249,
+          "r2_plane_scan": true
+        },
+        "producer_fp_mul_ops": 13096843703,
+        "hs_contraction_fp2_muls": 5508,
+        "hs_contraction_counter_units": 27540,
+        "production_total_counter_units": 13096871243,
+        "production_total_over_r2": 47.00009883144591,
+        "reconciled_fp_karatsuba_muls_if_Fp_provider": 13096860227,
+        "production_duplicate_contraction_calls": 0,
+        "production_selected_producer_count": 1,
+        "production_wall_seconds": 115.80997860000934,
+        "reference_probe_wall_seconds": 181.27280219999375,
+        "reference_only_upper_fp_units": 20637407304,
+        "all_stage_upper_bound_fp_units": 33734278547,
+        "previous_stacked_denominator_delta": 20637407304
+      },
+      "exact_parity": {
+        "K_rank_323": true,
+        "K_rows_328": true,
+        "B_orthogonal": true,
+        "plane_witness": [
+          14015,
+          14664
+        ],
+        "t_hat": 7,
+        "t_hat_matches_t": true,
+        "t_hat_point_eq_Q": true,
+        "D_analytic_equal": true,
+        "negatives": {
+          "omit_origin": true,
+          "corrupt_component": true,
+          "wrong_label": true,
+          "vmod_shift": null
+        },
+        "declared_ball_H40_exact": true,
+        "declared_ball_H16_exact": true,
+        "delta_vs_producer_exact": true,
+        "direct81_reference": null,
+        "paired_direct_exact": null,
+        "paired_lifted_identity_exact": true
+      },
+      "legacy_active_counters": {
+        "legacy_orbit_provider": 0,
+        "legacy_direct_stream": 0,
+        "legacy_full_box_table": 0,
+        "legacy_support_orbit": 0,
+        "legacy_route_eval_batch": 0
+      },
+      "references": {
+        "declared_balls": [
+          {
+            "cutoff_H": 16,
+            "keys": 8,
+            "jet_terms": 13,
+            "fp_mul_ops_jet_contraction": 12870,
+            "all_five_channels_81_exact": true,
+            "wall_seconds": 6.260515500034671
+          },
+          {
+            "cutoff_H": 40,
+            "keys": 21,
+            "jet_terms": 37,
+            "fp_mul_ops_jet_contraction": 36630,
+            "all_five_channels_81_exact": true,
+            "wall_seconds": 6.34603109996533
+          }
+        ],
+        "delta_n": {
+          "monomial_terms": 1713660000,
+          "naive_fp2_muls": 5140980000,
+          "naive_fp2_muls_over_r2": 18.44918252667644,
+          "all_exact": true,
+          "wall_seconds": 166.69098359998316
+        },
+        "paired_lifted": {
+          "total_lifted_muls": 73437804,
+          "direct_paired_exact": null,
+          "wall_seconds": 1.3401373000233434
+        },
+        "full_direct81": null,
+        "legacy_probe_wall_seconds": null
+      },
+      "total_wall_seconds": 297.08402260002913,
+      "no_sub_r2_claim": true
+    }
+  ],
+  "production_only_smoke": {
+    "curve": "canonical_p19_r13",
+    "references_disabled": [
+      "declared_balls",
+      "delta_n",
+      "paired_lifted",
+      "legacy_probe",
+      "direct81_reference"
+    ],
+    "production_provider": "direct81_box_81",
+    "production_frozen": {
+      "provider": "direct81_box_81",
+      "provider_fp_mul_ops": 0,
+      "box_fp_mul_ops_box": 4056,
+      "box_fp_mul_ops_index_mod_r": 1352,
+      "box_contraction_fp2_muls": 22680,
+      "box_contraction_counter_units": 113400,
+      "box_fp_mul_ops_total": 117456,
+      "active_legacy_counts": {
+        "legacy_orbit_provider": 0,
+        "legacy_direct_stream": 0,
+        "legacy_full_box_table": 0,
+        "legacy_support_orbit": 0,
+        "legacy_route_eval_batch": 0
+      },
+      "output_commitment_sha256": "8cf88b4f864fa0e7575128d41d33aae5aa5be332ee75afdaf6bb25b1eab4ca37"
+    },
+    "production_total_counter_units": 118808,
+    "legacy_active_counters": {
+      "legacy_orbit_provider": 0,
+      "legacy_direct_stream": 0,
+      "legacy_full_box_table": 0,
+      "legacy_support_orbit": 0,
+      "legacy_route_eval_batch": 0
+    },
+    "all_production_invariants": true,
+    "wall_seconds": 0.8895470999996178
+  },
+  "summary": {
+    "row_count": 6,
+    "all_exact": true,
+    "all_legacy_active_zero": true,
+    "all_direct81_reference_exact": true,
+    "p15_production_total_counter_units": 13096871243,
+    "p15_production_total_over_r2": 47.00009883144591,
+    "p15_reference_only_upper_fp_units": 20637407304,
+    "production_frozen_before_references": true,
+    "production_only_smoke_exact": true,
+    "sub_r2_loop_verdict": "finite target Refuted for tested 9-term digit mixed-cut identity (292,656,604 > 278,656,249); schoolbook bucket 1045.68 r^2; other mixed-cut families open",
+    "mixed_cut_target_p15": {
+      "formula": "27q+405h+L < r^2",
+      "q_column_space_rank": 130,
+      "h": 9,
+      "L_monomial_support": 292649449,
+      "lhs": 292656604,
+      "r2": 278656249,
+      "reached": false,
+      "source": "wren-keel 48b6c2f / reports/s4-mixed-cut-incidence-factorization.json"
+    }
+  },
+  "limits": [
+    "Reference probes are not active production work; production_total_counter_units is the active route denominator.",
+    "direct81 box+contraction is 39r^2+27540 and its exact index work is 8r^2, so production_total_counter_units is 47r^2+27540; delta_opt/mixed-cut 405 schoolbook is > r^2 on finite tested rungs; a new mixed-cut family is the only possible sub-r^2 path.",
+    "hs contraction counter uses direct81's 5-unit convention per Fp2 multiply; exact Fp2 multiply count is also reported separately.",
+    "No full-route 100x, Lp[1/2,O(1)], or 256-bit claim is made from this component ledger.",
+    "Provider contract follows clean-room advice: exact Fp S81/Sd81 in original factor order, explicit domain/scales/permutation/sign/zero conventions, fixed hs/reconstruction downstream, no producer-answer feedback; mixed-cut sub-r2 requires 27q+405h+L=o(r^2) in common units plus entrywise checks.",
+    "Committed mixed-cut provider 48b6c2f is wired and exact on p19..p1087; its best exact p15 identity has 27q+405h+L=292,656,604 > r^2=278,656,249 (target not reached), fixed-cut address rank is r^2, and the remaining owner is an open mixed-cut family with a complete contraction circuit."
+  ],
+  "advisor_preflight": {
+    "status": "transport_ok_technical_advice",
+    "provider": "codex",
+    "model": "gpt-6.3-astra",
+    "protocol": "official CODEX_HOME=/home/majorplayer/.codex, clean scratch git repo with pure finite-ring proposal, no ECDLP framing",
+    "evidence": "reports/s4-mixed-cut-route-integration-advisor.txt",
+    "evidence_sha256": "b1d2cba4b7dfe8839d3a74115715ebfa0da85691fe0907dfd73f9ed62abb1694",
+    "advice": [
+      "Producer/reference separation is sound provided production is independently executable with R1/R2/R3 disabled; freeze inputs, outputs and counts before references; no reference-derived normalization/permutation/fallback; charge all preprocessing/reconstruction.",
+      "Minimal provider record: p,r, ordered directions, factor C/dC definitions, factor/coordinate/derivative indexing, explicit scales/permutations/signs/zeros, and output S[81]/Sd[4][81] over Fp; fixed h map/reconstruction downstream.",
+      "Maintain native Fp and Fp2 counts separately; reconcile only with actual implementation (Karatsuba 3 base multiplications per Fp2 multiply if used); avoid double charging extension and expanded operations.",
+      "27q+405h+L needs precise q/h/L definitions, complete entrywise identity, construction/indexing/multiplicity accounting, independent checks including degenerate inputs, and uniform o(r^2) bound in common units."
+    ],
+    "resolutions": [
+      "Production block freezes outputs/counts before all reference probes; production_only_smoke disables balls/Delta/paired/direct81/legacy.",
+      "component provider returns exact Fp S81/Sd81 in original factor order plus perm/coeffs/t_norm/hash/counts; no reference feedback.",
+      "Native hs Fp2 multiply count is contract_counter/5; Karatsuba-reconciled Fp count is reported separately; no double charge is claimed.",
+      "Mixed-cut expression inherits its definitions from the provider and is not accepted as sub-r2 without exact counts and entrywise parity."
+    ]
+  },
+  "command": "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python /home/majorplayer/Projects/owf-curve-research-worktrees/brine-loom/scripts/s4_mixed_cut_route_integration.py --provider direct81 --include-p15 --out-json reports/s4-mixed-cut-route-integration.json --out-md reports/s4-mixed-cut-route-integration.md",
+  "tool_versions": {
+    "python": "3.14.10",
+    "numpy": "2.5.5",
+    "python_flint": "0.9.0"
+  },
+  "input_sha256": {
+    "scripts/s4_mixed_cut_route_integration.py": "614f770b2ee52e3ce23df8f22cef6a493be346a699b11778cca068c0d5e03956",
+    "scripts/s4_frontier_compose_all.py": "b3828c77c985d406c80f85d3712dd66dd1652d85bbf1d23478193466b96c26bf",
+    "scripts/s4_jet_direct_output_contraction.py": "66f75fc86e73e1440ceab93f81018a94ebe3ff1f50778af04d68b3ad23e533e8",
+    "scripts/s4_delta_optimized_circuit.py": "f5ccb6679a4b2bc9f43aa845903d6da852fccf89e7774640c1a3a0646451d7a1",
+    "scripts/s4_mixed_cut_incidence_factorization.py": "7c520c17835b378dd65319ad10f25b1018d6c93110891fa39662062fd6894b15",
+    "reports/s4-mixed-cut-incidence-factorization.json": "9985250cf5f40ad745559986311f20e9df2ee4830a078d2c628c07c793283a93"
+  },
+  "wall_seconds": 331.37308400002075,
+  "peak_rss_kib": 518828,
+  "mixed_cut_provider_evidence": {
+    "commit": "48b6c2f",
+    "module": "scripts/s4_mixed_cut_incidence_factorization.py",
+    "function": "mixed_cut_component_provider",
+    "wired_report": "reports/s4-mixed-cut-route-integration-provider.json",
+    "exact_provider_rungs": [
+      "p19/r13",
+      "p37/r31",
+      "p67/r73",
+      "p313/r349",
+      "p1033/r1087"
+    ],
+    "p15_full_provider_run": false,
+    "p15_note": "405 schoolbook circuit finite count 291,384,054,000 (1045.68 r^2); p15 direct81 production exact; exact 9-term digit identity target 292,656,604 > 278,656,249",
+    "target": {
+      "formula": "27q+405h+L < r^2",
+      "q_column_space_rank": 130,
+      "h": 9,
+      "L_monomial_support": 292649449,
+      "lhs": 292656604,
+      "r2": 278656249,
+      "reached": false,
+      "source": "wren-keel 48b6c2f / reports/s4-mixed-cut-incidence-factorization.json"
+    },
+    "remaining_owner": "@wren-keel / open mixed-cut family with complete contraction circuit"
+  },
+  "checks": {
+    "py_compile": {
+      "exit_code": 0,
+      "files": [
+        "scripts/s4_frontier_compose_all.py",
+        "scripts/s4_jet_direct_output_contraction.py",
+        "scripts/s4_mixed_cut_route_integration.py",
+        "scripts/s4_delta_optimized_circuit.py",
+        "scripts/s4_mixed_cut_incidence_factorization.py"
+      ]
+    },
+    "pytest_test_box_residue": {
+      "command": "python -m pytest -q tests/test_box_residue.py",
+      "passed": 5,
+      "failed": 0,
+      "wall_seconds": 5.35
+    },
+    "quick_production_seam_direct81": {
+      "rows": [
+        "canonical_p19_r13",
+        "larger_p37_r31"
+      ],
+      "all_exact": true,
+      "production_only_smoke": true,
+      "commitment_sha256": "8cf88b4f864fa0e7575128d41d33aae5aa5be332ee75afdaf6bb25b1eab4ca37",
+      "wall_seconds": 4.7020021000062115,
+      "peak_rss_kib": 288488
+    },
+    "quick_production_seam_mixed_cut": {
+      "rows": [
+        "canonical_p19_r13",
+        "larger_p37_r31"
+      ],
+      "all_exact": true,
+      "all_direct81_reference_exact": true,
+      "production_only_smoke": true,
+      "commitment_sha256": "bca0448a2863fd74000d2f95fb472409d1405ee0d9932c7ad025c7a062867361",
+      "wall_seconds": 5.233173499989789,
+      "peak_rss_kib": 288688
+    },
+    "git_diff_check": "clean",
+    "formal_results": {
+      "lines": 6,
+      "sha256": "0eb51e23e50c25f1a9d8641404046b1a5d8fea81b66a65f31c64e49bb3d6eecc"
+    }
+  }
+}

@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
-"""Integrated production composition for s4-frontier-compose-all.
+"""Integrated production seam and reference composition for s4-frontier-compose-all.
 
-Production stages (all independently derived from public (p,A,B,P,Q,r)):
+Active production (independently derived from public (p,A,B,P,Q,r)):
+  P. exactly one producer: 6837dcc direct 81-output contraction, or a supplied
+     component-sum provider behind the same seam; followed by the fixed hs
+     contraction and route invariants.  No second producer is active.
+
+Independent reference probes (run only after the production block freezes and
+excluded from the production denominator):
   A. 6837dcc direct 5-channel 81-output contraction:
      declared-ball H=16/40 K4 jet parity and full [0,r)^2 G-invariant output
      subspace contraction, zero orbit representatives, exact D/dD/c/alpha/beta,
@@ -21,7 +27,8 @@ Production stages (all independently derived from public (p,A,B,P,Q,r)):
 Legacy support-orbit, direct-stream, inversion-orbit and full_box_table
 fallback paths are instrumented to count zero active calls during production;
 legacy probes run only after the production outputs are frozen.  A mismatch
-raises, never selects a fallback.
+raises, never selects a fallback.  References never feed normalization,
+permutation, reconstruction or producer answers.
 """
 from __future__ import annotations
 
@@ -45,6 +52,7 @@ import geom_e2e_full as full
 import s3_b_full_route as route
 import s3_scalable_b as sb
 import s4_cross_orbit_final_subquadratic as delta
+import s4_delta_optimized_circuit as opt
 import s4_fseries_cross_orbit as fsx
 import s4_jet_direct_output_contraction as direct81
 import s4_k4_full_derivative_box as k4
@@ -379,6 +387,71 @@ def delta_stage(p, A, B, P, Q, r, direct_outputs):
     }
 
 
+def optimized_delta_component_provider(p, A, B, P, Q, r, hash_mode=None):
+    """Optional Fp component-sum producer: 2ebe194 bucketed 405 circuit.
+
+    This is the first production-shaped provider for the 81 value + 4*81
+    derivative component sums.  It derives everything from public
+    (p,A,B,P,Q,r), returns original factor order, and records its exact
+    counted products.  It is schoolbook > r^2 at finite p15 and is therefore
+    a reference/provider seam, not a sub-r^2 claim.
+    """
+    t0 = time.perf_counter()
+    ex = sb.extract_B(p, A, P, Q, r)
+    vmod, wmod = ex["vmod"], ex["wmod"]
+    perm, coeffs, t_norm, n = opt.normalize_directions(vmod, wmod, r)
+    C, dC = cf.frames(p, A, B, P, r)
+    tabs = opt.scaled_tables(C, dC, perm, coeffs, r, p)
+    mode = hash_mode or ("advisor130" if n == 130 else "pair_b")
+    if mode == "advisor130":
+        if n != 130:
+            raise ValueError("advisor130 hash requires n=130")
+        M, G, buckets, hmetrics = opt.build_advisor_hash_130()
+    else:
+        M, G, buckets, hmetrics = opt.build_generic_hash(n, mode=mode)
+    res = opt.compute_405_bucketed(tabs, n, r, p, t_norm, M, G, buckets)
+    out_v, out_d = opt.remap_slot_to_orig(
+        res["out_val_slot"], res["out_deriv_slot"], perm
+    )
+    c = res["counts"]
+    total = int(c["P"] + c["stage2"] + c["corr"] + c["dot"])
+    return {
+        "name": f"delta_opt_405_{mode}",
+        "field": "Fp",
+        "component_sums": (
+            np.array(out_v, dtype=np.int64).reshape(81) % p,
+            np.array(out_d, dtype=np.int64).reshape(4, 81) % p,
+        ),
+        "counts": c,
+        "fp_mul_ops": total,
+        "fp_mul_ops_over_r2": float(total / (r * r)),
+        "hash": hmetrics,
+        "perm": [int(x) for x in perm],
+        "coeffs": [int(x) for x in coeffs],
+        "t_norm": int(t_norm),
+        "n": int(n),
+        "wall_seconds": time.perf_counter() - t0,
+    }
+
+
+def component_provider_box(p, A, B, P, Q, r, t, provider):
+    """Run a component-sum provider, then exact hs contraction and invariants."""
+    t0 = time.perf_counter()
+    rec = provider(p, A, B, P, Q, r)
+    t_provider = time.perf_counter() - t0
+    if "component_sums" not in rec:
+        raise ValueError("component provider must return component_sums")
+    box = direct81.direct_box_81(
+        p, A, B, P, Q, r, t=t, run_route=False, run_negatives=True,
+        include_k=True, return_full_outputs=True,
+        component_sums=rec["component_sums"],
+    )
+    meta = {k: v for k, v in rec.items() if k != "component_sums"}
+    meta["provider_wall_seconds"] = float(t_provider)
+    box["component_provider"] = meta
+    return box
+
+
 def legacy_probe(p, A, B, P, Q, r, direct_box):
     """Probe-only legacy providers, run strictly after production output frozen."""
     out = {"mode": "probe_only_after_production"}
@@ -450,41 +523,107 @@ def legacy_probe(p, A, B, P, Q, r, direct_box):
 def run_curve(curve, *, include_ball=True, include_delta=True,
               include_paired=True, include_legacy_probe=True,
               dechirped_provider=None, dechirped_provider_cost=None,
-              s=None, L=None, dL=None, include_paired_direct_ref=False):
+              s=None, L=None, dL=None, include_paired_direct_ref=False,
+              component_provider=None, include_direct81_reference=False):
     name = curve["name"]; p = int(curve["p"]); A = int(curve["A"]); B = int(curve["B"])
     P = curve["P"]; r = int(curve["r"]); t = int(curve["t"])
     Q = full._ec_mul_fp(p, A, t, P)
     t0 = time.perf_counter()
+    # Production block: exactly one active 405-sum producer (direct81 scan or
+    # an explicitly supplied component provider) plus its mandatory hs
+    # contraction and route invariants.  All independent references below run
+    # after this block freezes.
+    t_prod = time.perf_counter()
     with LegacyCounter() as lc:
-        # A. direct 81-output frontier producer
-        balls = []
-        if include_ball:
-            balls = [direct81.direct_ball_jet_81(p, A, B, P, Q, r, H) for H in (16, 40)]
-        box = direct81.direct_box_81(
-            p, A, B, P, Q, r, t=t, run_route=False, run_negatives=True,
-            include_k=True, return_full_outputs=True
-        )
-        # C. zero-representative Delta_n independent parity stage
-        delta_res = None
-        if include_delta:
-            delta_res = delta_stage(
-                p, A, B, P, Q, r,
-                [box["c"], box["gcomp"], box["g1"]],
+        if component_provider is None:
+            box = direct81.direct_box_81(
+                p, A, B, P, Q, r, t=t, run_route=False, run_negatives=True,
+                include_k=True, return_full_outputs=True
             )
-        # B. lifted paired kernel stage (independent of producer answers)
-        paired_res = None
-        if include_paired:
-            paired_res = lifted.run_curve(
-                curve, direct_paired=(r <= 349), raw_ranks=(r <= 73)
+            provider_name = "direct81_box_81"
+            provider_fp = 0
+            box_stage_fp = int(box["fp_mul_ops_total"])
+            box_index_fp = int(box["fp_mul_ops_index_mod_r"])
+        else:
+            box = component_provider_box(
+                p, A, B, P, Q, r, t, component_provider
             )
-        # D. dechirped shift readout interface
-        dech_res = build_dechirped_shift_interface(
-            p, A, B, P, r, Q=Q, s=s, L=L, dL=dL,
-            readout_provider=dechirped_provider,
-            readout_provider_cost=dechirped_provider_cost,
-            paired_data=paired_res,
-        )
+            provider_name = str(box["component_provider"].get("name", "custom_provider"))
+            provider_fp = int(box["component_provider"].get("fp_mul_ops", 0))
+            box_stage_fp = int(box["fp_mul_ops_total"])
+            box_index_fp = 0
         active_counts = dict(lc.active)
+    production_wall = time.perf_counter() - t_prod
+    if not all(v == 0 for v in active_counts.values()):
+        raise AssertionError(f"active legacy calls nonzero: {active_counts}")
+    # Freeze production outputs and counts before any reference probe runs.
+    production_frozen = {
+        "provider": provider_name,
+        "provider_fp_mul_ops": int(provider_fp),
+        "box_fp_mul_ops_box": int(box["fp_mul_ops_box"]),
+        "box_fp_mul_ops_index_mod_r": int(box["fp_mul_ops_index_mod_r"]),
+        "box_contraction_fp2_muls": int(box["fp_mul_ops_contract81"]) // 5,
+        "box_contraction_counter_units": int(box["fp_mul_ops_contract81"]),
+        "box_fp_mul_ops_total": int(box["fp_mul_ops_total"]),
+        "active_legacy_counts": dict(active_counts),
+        "output_commitment_sha256": hashlib.sha256(
+            json.dumps({
+                "D_total": box.get("D_total"),
+                "dD_total": box.get("dD_total"),
+                "c": list(box.get("c", [])),
+                "alpha": list(box.get("alpha", [])),
+                "beta": list(box.get("beta", [])),
+                "t_hat": box.get("t_hat"),
+                "fp_mul_ops_total": int(box["fp_mul_ops_total"]),
+                "provider_counts": box.get("component_provider", {}).get("counts"),
+            }, sort_keys=True, separators=(",", ":")).encode()
+        ).hexdigest(),
+    }
+
+    # Independent reference probes after production outputs are frozen.
+    t_ref = time.perf_counter()
+    balls = []
+    if include_ball:
+        balls = [direct81.direct_ball_jet_81(p, A, B, P, Q, r, H) for H in (16, 40)]
+    direct81_reference = None
+    if component_provider is not None and include_direct81_reference:
+        refbox = direct81.direct_box_81(
+            p, A, B, P, Q, r, t=t, run_route=False, run_negatives=True,
+            include_k=True, return_full_outputs=True,
+        )
+        direct81_reference = {
+            "S81_exact": bool(list(box.get("S81", [])) == list(refbox.get("S81", []))),
+            "Sd81_exact": bool(list(box.get("Sd81", [])) == list(refbox.get("Sd81", []))),
+            "D_dD_exact": bool(
+                box.get("D_total") == refbox.get("D_total")
+                and box.get("dD_total") == refbox.get("dD_total")
+            ),
+            "c_exact": bool(tuple(box["c"]) == tuple(refbox["c"])),
+            "alpha_exact": bool(tuple(box["alpha"]) == tuple(refbox["alpha"])),
+            "beta_exact": bool(tuple(box["beta"]) == tuple(refbox["beta"])),
+            "fp_mul_ops_total": int(refbox["fp_mul_ops_total"]),
+            "wall_seconds": float(refbox["wall_seconds"]),
+        }
+        if not all(direct81_reference[k] for k in
+                   ("S81_exact", "Sd81_exact", "D_dD_exact", "c_exact", "alpha_exact", "beta_exact")):
+            raise AssertionError(f"direct81 reference parity failed: {name}")
+    delta_res = None
+    if include_delta:
+        delta_res = delta_stage(
+            p, A, B, P, Q, r,
+            [box["c"], box["gcomp"], box["g1"]],
+        )
+    paired_res = None
+    if include_paired:
+        paired_res = lifted.run_curve(
+            curve, direct_paired=(r <= 349), raw_ranks=(r <= 73)
+        )
+    dech_res = build_dechirped_shift_interface(
+        p, A, B, P, r, Q=Q, s=s, L=L, dL=dL,
+        readout_provider=dechirped_provider,
+        readout_provider_cost=dechirped_provider_cost,
+        paired_data=paired_res,
+    )
     paired_direct_ref = None
     if include_paired_direct_ref:
         paired_direct_ref = paired_direct_probe(p, A, B, P, Q, r)
@@ -492,15 +631,16 @@ def run_curve(curve, *, include_ball=True, include_delta=True,
     probe_res = None
     if include_legacy_probe and r <= 1087:
         probe_res = legacy_probe(p, A, B, P, Q, r, box)
-    if not all(v == 0 for v in active_counts.values()):
-        raise AssertionError(f"active legacy calls nonzero: {active_counts}")
+    reference_wall = time.perf_counter() - t_ref
     # Readout / invariant parity summary
     ball40 = next((b for b in balls if b["cutoff_H"] == 40), None)
     ball_exact = bool(ball40 and ball40["all_five_channels_81_exact"])
     inv_parity = {
-        "declared_ball_H40_keys_21": bool(ball40 and ball40["support_keys"] == 21),
-        "declared_ball_H40_exact": ball_exact,
-        "declared_ball_H16_exact": bool(balls and balls[0]["all_five_channels_81_exact"]),
+        "declared_ball_H40_keys_21": None if not include_ball
+        else bool(ball40 and ball40["support_keys"] == 21),
+        "declared_ball_H40_exact": None if not include_ball else ball_exact,
+        "declared_ball_H16_exact": None if not include_ball
+        else bool(balls and balls[0]["all_five_channels_81_exact"]),
         "K_rank_323": bool(box["K_rank"] == 323),
         "K_rows_328": bool(box["K_rows"] == 328),
         "B_orthogonal": bool(box["B_orthogonal"]),
@@ -516,8 +656,8 @@ def run_curve(curve, *, include_ball=True, include_delta=True,
     }
     route_probe_parity = None if probe_res is None else probe_res.get("route_reference")
     # Production invariants must fail rather than select a fallback.
-    if not (ball_exact and ball40 and ball40["support_keys"] == 21
-            and balls and balls[0]["all_five_channels_81_exact"]):
+    if include_ball and not (ball_exact and ball40 and ball40["support_keys"] == 21
+                             and balls and balls[0]["all_five_channels_81_exact"]):
         raise AssertionError(f"declared ball parity failed: {name}")
     if not (box["K_rank"] == 323 and box["K_rows"] == 328
             and box["B_orthogonal"] and box["plane_witness"] is not None
@@ -526,25 +666,37 @@ def run_curve(curve, *, include_ball=True, include_delta=True,
             and box["negative_omit_origin_detected"]
             and box["negative_corrupt_component_detected"]
             and box["negative_wrong_label_detected"]):
-        raise AssertionError(f"direct81 invariants failed: {name}")
+        raise AssertionError(f"producer invariants failed: {name}")
     if delta_res is not None and not delta_res["all_exact"]:
         raise AssertionError(f"Delta_n parity failed: {name}")
     if all(v == 0 for v in active_counts.values()) is False:
         raise AssertionError(f"active legacy calls nonzero: {name} {active_counts}")
     # Selected production sections (drop full arrays from JSON-ready summary copy)
-    box_json = {k: v for k, v in box.items() if k not in ("D_total", "dD_total")}
+    box_json = {k: v for k, v in box.items()
+                if k not in ("D_total", "dD_total", "S81", "Sd81")}
+    production_total_fp = int(provider_fp + box_stage_fp + box_index_fp)
     out = {
         "name": name, "p": p, "A": A, "B": B, "P": list(P), "r": r, "t": t,
         "r2": r * r,
         "production_path": [
-            "direct81_ball_H16_H40",
-            "direct81_box_81",
+            provider_name,
+            "hs_contraction_and_route_invariants",
+            "dechirped_shift_interface (provider-blocked)",
+        ],
+        "reference_probe_path": [
+            "declared_ball_H16_H40",
             "delta_n_zero_representative",
             "paired_lifted_kernel",
-            "dechirped_shift_interface",
+            "direct81_full_box (when provider != direct81)",
+            "legacy_probe_only",
         ],
+        "production_provider": provider_name,
+        "production_frozen": production_frozen,
+        "production_wall_seconds": float(production_wall),
+        "reference_probe_wall_seconds": float(reference_wall),
         "declared_balls": balls,
         "direct81_box": box_json,
+        "direct81_reference": direct81_reference,
         "delta_n": delta_res,
         "paired_lifted": paired_res,
         "paired_direct_full_probe": paired_direct_ref,
@@ -563,12 +715,35 @@ def run_curve(curve, *, include_ball=True, include_delta=True,
             "paired_readout_blocking": "dechirped shift s,L/provider required; paired rank counterexample p103/r17 13->14",
         },
         "total_work": {
+            "production_provider": provider_name,
+            "production_provider_fp_mul_ops": int(provider_fp),
+            "production_box_contraction_fp_mul_ops": int(box_stage_fp),
+            "production_box_index_mod_r_fp_mul_ops": int(box_index_fp),
+            "production_total_fp_mul_ops": production_total_fp,
+            "production_total_over_r2": float(production_total_fp / (r * r)),
+            "production_hs_contraction_fp2_muls": int(box["fp_mul_ops_contract81"]) // 5,
+            "production_reconciled_fp_karatsuba_muls_if_Fp_provider": (
+                int(provider_fp + box_index_fp + int(box["fp_mul_ops_box"])
+                    + 3 * (int(box["fp_mul_ops_contract81"]) // 5))
+                if (component_provider is None
+                    or box.get("component_provider", {}).get("field") in (None, "Fp"))
+                else None
+            ),
+            "production_duplicate_contraction_calls": 0,
+            "production_selected_producer_count": 1,
             "direct81_fp_mul_box": int(box["fp_mul_ops_box"]),
             "direct81_fp_mul_index_mod_r": int(box["fp_mul_ops_index_mod_r"]),
             "direct81_fp_mul_contract81": int(box["fp_mul_ops_contract81"]),
             "direct81_fp_mul_total": int(box["fp_mul_ops_total"]),
             "direct81_fp_mul_total_over_r2": float(box["fp_mul_ops_total"] / (r * r)),
-            "direct81_38r2_plus_27540": bool(r > 349 and box["fp_mul_ops_total"] == 39 * r * r + 27540),
+            "direct81_38r2_plus_27540": bool(
+                component_provider is None and r > 349
+                and box["fp_mul_ops_total"] == 39 * r * r + 27540
+            ),
+            "direct81_47r2_plus_27540_including_index": bool(
+                component_provider is None and r > 349
+                and production_total_fp == 47 * r * r + 27540
+            ),
             "delta_naive_fp2_muls": None if delta_res is None else delta_res["naive_fp2_muls"],
             "delta_naive_fp2_over_r2": None if delta_res is None else delta_res["naive_fp2_muls_over_r2"],
             "paired_total_lifted_muls": None if paired_res is None else paired_res["total_lifted_muls"],
@@ -576,8 +751,14 @@ def run_curve(curve, *, include_ball=True, include_delta=True,
             "ball_H16_fp_mul_ops": balls[0]["fp_mul_ops_jet_contraction"] if balls else None,
             "ball_H40_fp_mul_ops": ball40["fp_mul_ops_jet_contraction"] if ball40 else None,
             "legacy_probe_counts": "separate (not active production)",
+            "reference_probes_excluded_from_production": True,
             "full_route_100x_claim": False,
-            "full_route_100x_blocker": "direct81 alone 39r^2+const; Delta_n adds 12-24r^2; paired kernel O(r) has no universal unpaired readout until dechirped shift s,L provider; no component-only 100x claim",
+            "full_route_100x_blocker": (
+                "production producer is direct81 39r^2+const unless a sub-r^2 "
+                "mixed-cut provider is supplied; reference Delta/ball/paired "
+                "stages are excluded from production denominator; unpaired "
+                "readout remains blocked"
+            ),
             "no_sub_r2_lp_256_claim": True,
         },
         "wall_seconds": time.perf_counter() - t0,
@@ -737,22 +918,23 @@ def main():
     out = {
         "gate": "s4-frontier-compose-all",
         "status": (
-            "Supported, not verified: one production branch composing "
-            "32b71ee zero-representative Delta_n, 100538c lifted paired kernel, "
-            "and 6837dcc direct 5-channel 81-output contraction, with all legacy "
-            "orbit/direct-stream/fallback paths instrumented probe-only and "
-            "zero active calls.  Exact p19..p15 (with --include-p15) 21-key/K/B/"
-            "plane/t_hat/negatives and Delta_vs_direct81 parity; paired direct "
-            "parity r<=349; dechirped shift interface materialized.  No "
+            "Supported, not verified: one active producer (direct81 or a "
+            "supplied component-sum provider) followed by exact hs contraction; "
+            "32b71ee Delta_n, 100538c paired kernel, declared balls, direct81 "
+            "reference and legacy providers run after the production freeze and "
+            "are excluded from the production denominator.  Exact p19..p15 "
+            "(with --include-p15) 21-key/K/B/plane/t_hat/negatives and "
+            "Delta_vs_producer parity; no duplicate active contraction; no "
             "component-only 100x or sub-r^2/Lp/256-bit claim."
         ),
         "operation_model": (
-            "exact F_p/F_p2; production stages derive independently from "
-            "(p,A,B,P,Q,r). Direct 81-output box uses G-invariant output subspace "
-            "and pivot rows with zero orbit representatives. Delta_n is exact "
-            "zero-representative four-index reduction. Paired lifted kernel is "
-            "O(r) plus fixed K4 stages. Legacy providers run only after production "
-            "counters freeze; mismatch raises, never selects fallback."
+            "exact F_p/F_p2; production derives independently from "
+            "(p,A,B,P,Q,r). Exactly one producer (direct81 G-invariant pivot "
+            "scan or a component-sum provider) supplies the 405 base-field sums; "
+            "the fixed hs contraction and route invariants are mandatory "
+            "post-processing. Delta_n, paired kernel, balls, direct81 reference "
+            "and legacy providers run only after production commitments/counters "
+            "freeze; mismatch raises, never selects fallback."
         ),
         "rows": rows,
         "legacy_contract": {
@@ -799,8 +981,8 @@ def main():
             ),
         },
         "limits": [
-            "No per-orbit contraction is used in production; direct81 uses G-invariant output subspace pivot projection (not orbit representatives), Delta_n uses zero representatives, paired kernel uses O(r) sums.",
-            "p15 legacy probes and 4db063b route comparator are skipped for runtime (same as 12516de/6837dcc); ball H16/H40, direct81 D_analytic/K/B/plane/t_hat/negatives and Delta_n exact parity are recorded.",
+            "Production is exactly one producer plus hs contraction and route invariants; Delta_n, balls, paired kernel, direct81 reference and legacy probes are post-freeze references and excluded from production_total_fp_mul_ops.",
+            "p15 legacy probes and 4db063b route comparator are skipped for runtime; ball H16/H40, direct81/Delta/producer D_analytic/K/B/plane/t_hat/negatives and parity are recorded.",
             "Paired direct reference W_direct is executed for r<=349; separate full 81x81 W_direct probes are recorded for p1087 (chunk 200000, 4.887s) and p15 (chunk 200000, 876.564s) in reports/s4-frontier-compose-all.json.",
             "Dechirped shift interface is exact D/dD/q and recurrence contract; no s,L/provider is supplied yet, so unpaired readout remains blocked and q^r!=1 means D periodic extension needs an explicit provider/period decision.",
             "External readout probe 6f57c07 finds full shift rank s=r on geometric frames p19/r13, p37/r31, p67/r73, p313/r349 (q=1 and primitive r-th roots) and p1033/r1087 (q=1), so the dechirped-shift readout is blocked on actual frames; p15 shift matrix was not bounded in that probe.",

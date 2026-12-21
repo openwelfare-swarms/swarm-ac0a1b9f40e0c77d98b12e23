@@ -395,7 +395,8 @@ def direct_ball_jet_81(p, A, B, P, Q, r, H):
 
 
 def direct_box_81(p, A, B, P, Q, r, *, t=None, run_route=True, run_negatives=True,
-                  include_k=True, chunk=65536, return_full_outputs=False):
+                  include_k=True, chunk=65536, return_full_outputs=False,
+                  component_sums=None):
     """Full [0,r)^2 5-channel contraction via the exact G-invariant output basis."""
     t0 = time.perf_counter()
     assert 4 * (int(p) ** 3) < (1 << 63), "int64 tensor guard failed"
@@ -488,56 +489,68 @@ def direct_box_81(p, A, B, P, Q, r, *, t=None, run_route=True, run_negatives=Tru
         acc_d = np.zeros(ddim, dtype=np.int64)
         first_nonzero_contrib = None
         first_nonzero_point = None
-        # Process plane points in chunks (no full r^2 index arrays allocated).
-        for start in range(0, n_points, chunk):
-            end = min(n_points, start + chunk)
-            flat = np.arange(start, end, dtype=np.int64)
-            h_c = flat // r
-            j_c = flat % r
-            # 8 index muls per point (4 coordinates x 2 terms).
-            fp_mul_ops_index += 8 * (end - start)
-            us = np.stack([(h_c * int(vmod[f]) + j_c * int(wmod[f])) % r for f in range(4)], axis=1)
-            Cus = C[us]        # (N,4,3)
-            dCus = dC[us]
-            # Evaluate all pivot components via shared left/right pair products.
-            left_cache = {}
-            right_cache = {}
-            chunk_muls = 0
-            for k, (dd, (i0, i1, i2, i3)) in enumerate(pivot_specs):
-                lk = (dd == 0, i0, dd == 1, i1)
-                if lk not in left_cache:
-                    a0 = dCus[:, 0, i0] if dd == 0 else Cus[:, 0, i0]
-                    a1 = dCus[:, 1, i1] if dd == 1 else Cus[:, 1, i1]
-                    left_cache[lk] = a0 * a1 % p
-                rk = (dd == 2, i2, dd == 3, i3)
-                if rk not in right_cache:
-                    a2 = dCus[:, 2, i2] if dd == 2 else Cus[:, 2, i2]
-                    a3 = dCus[:, 3, i3] if dd == 3 else Cus[:, 3, i3]
-                    right_cache[rk] = a2 * a3 % p
-                val = left_cache[lk] * right_cache[rk] % p
-                if k < dv:
-                    acc_v[k] = (acc_v[k] + int(val.sum(dtype=np.int64) % p)) % p
-                else:
-                    acc_d[k - dv] = (acc_d[k - dv] + int(val.sum(dtype=np.int64) % p)) % p
-            fp_mul_ops_box += (len(left_cache) + len(right_cache) + len(pivot_specs)) * (end - start)
-            # First nonzero contribution check for negative control (origin chunk only).
-            if first_nonzero_contrib is None and start == 0:
-                # Evaluate the origin tensor (h=0,j=0) directly.
-                u0 = [0, 0, 0, 0]
-                V0 = np.array(C[0], dtype=np.int64)
-                T0 = V0
-                for f in range(1, 4):
-                    T0 = np.multiply.outer(T0, V0) % p
-                T0f = T0.reshape(-1)
-                first_nonzero_contrib = T0f
-                first_nonzero_point = (0, 0)
-        # Reconstruct full 81 and 324 sums.
-        coeff_v = _matvec_mod(Mv_inv, [int(x) for x in acc_v], p)
-        S81_list = _matvec_mod(Bv, coeff_v, p)
-        coeff_d = _matvec_mod(Md_inv, [int(x) for x in acc_d], p)
-        Sd_vec_list = _matvec_mod(Bd, coeff_d, p)
-        S81 = np.array(S81_list, dtype=object) % p
-        Sd81 = np.array(Sd_vec_list, dtype=object).reshape(4, 81) % p
+        if component_sums is None:
+            # Process plane points in chunks (no full r^2 index arrays allocated).
+            for start in range(0, n_points, chunk):
+                end = min(n_points, start + chunk)
+                flat = np.arange(start, end, dtype=np.int64)
+                h_c = flat // r
+                j_c = flat % r
+                # 8 index muls per point (4 coordinates x 2 terms).
+                fp_mul_ops_index += 8 * (end - start)
+                us = np.stack([(h_c * int(vmod[f]) + j_c * int(wmod[f])) % r for f in range(4)], axis=1)
+                Cus = C[us]        # (N,4,3)
+                dCus = dC[us]
+                # Evaluate all pivot components via shared left/right pair products.
+                left_cache = {}
+                right_cache = {}
+                for k, (dd, (i0, i1, i2, i3)) in enumerate(pivot_specs):
+                    lk = (dd == 0, i0, dd == 1, i1)
+                    if lk not in left_cache:
+                        a0 = dCus[:, 0, i0] if dd == 0 else Cus[:, 0, i0]
+                        a1 = dCus[:, 1, i1] if dd == 1 else Cus[:, 1, i1]
+                        left_cache[lk] = a0 * a1 % p
+                    rk = (dd == 2, i2, dd == 3, i3)
+                    if rk not in right_cache:
+                        a2 = dCus[:, 2, i2] if dd == 2 else Cus[:, 2, i2]
+                        a3 = dCus[:, 3, i3] if dd == 3 else Cus[:, 3, i3]
+                        right_cache[rk] = a2 * a3 % p
+                    val = left_cache[lk] * right_cache[rk] % p
+                    if k < dv:
+                        acc_v[k] = (acc_v[k] + int(val.sum(dtype=np.int64) % p)) % p
+                    else:
+                        acc_d[k - dv] = (acc_d[k - dv] + int(val.sum(dtype=np.int64) % p)) % p
+                fp_mul_ops_box += (len(left_cache) + len(right_cache) + len(pivot_specs)) * (end - start)
+                # First nonzero contribution check for negative control (origin chunk only).
+                if first_nonzero_contrib is None and start == 0:
+                    u0 = [0, 0, 0, 0]
+                    V0 = np.array(C[0], dtype=np.int64)
+                    T0 = V0
+                    for f in range(1, 4):
+                        T0 = np.multiply.outer(T0, V0) % p
+                    first_nonzero_contrib = T0.reshape(-1)
+                    first_nonzero_point = (0, 0)
+            # Reconstruct full 81 and 324 sums.
+            coeff_v = _matvec_mod(Mv_inv, [int(x) for x in acc_v], p)
+            S81_list = _matvec_mod(Bv, coeff_v, p)
+            coeff_d = _matvec_mod(Md_inv, [int(x) for x in acc_d], p)
+            Sd_vec_list = _matvec_mod(Bd, coeff_d, p)
+            S81 = np.array(S81_list, dtype=object) % p
+            Sd81 = np.array(Sd_vec_list, dtype=object).reshape(4, 81) % p
+        else:
+            S81_in, Sd81_in = component_sums
+            S81 = np.asarray(S81_in, dtype=object).reshape(81) % p
+            Sd81 = np.asarray(Sd81_in, dtype=object).reshape(4, 81) % p
+            acc_v = np.array([int(S81[pv[k]]) for k in range(dv)], dtype=np.int64)
+            acc_d = np.array([int(Sd81[pd[k] // 81, pd[k] % 81]) for k in range(ddim)],
+                             dtype=np.int64)
+            # Origin contribution is still available for the negative control.
+            V0 = np.array(C[0], dtype=np.int64)
+            T0 = V0
+            for f in range(1, 4):
+                T0 = np.multiply.outer(T0, V0) % p
+            first_nonzero_contrib = T0.reshape(-1)
+            first_nonzero_point = (0, 0)
         # Verify reconstructed sums are fixed by every action matrix.
         invariant_exact = True
         for Av in value_mats:
@@ -682,16 +695,18 @@ def direct_box_81(p, A, B, P, Q, r, *, t=None, run_route=True, run_negatives=Tru
         "pivot_projection_exact": bool(piv_exact and piv_exact_d),
         "S81_nonzero": int(np.count_nonzero(S81)),
         "Sd81_nonzero": [int(np.count_nonzero(Sd81[d])) for d in range(4)],
+        "component_sums_supplied": bool(component_sums is not None),
         "orbit_representatives_visited": 0,
         "orbit_loop_iterations": 0,
         "per_orbit_24_entry_expansions": 0,
-        "points_enumerated": n_points,
-        "r2_plane_scan": True,
+        "points_enumerated": 0 if component_sums is not None else n_points,
+        "r2_plane_scan": bool(component_sums is None),
         "fp_mul_ops_box": int(fp_mul_ops_box),
         "fp_mul_ops_index_mod_r": int(fp_mul_ops_index),
         "fp_mul_ops_contract81": int(fp_mul_ops_contract81),
         "fp_mul_ops_total": int(fp_mul_ops_total),
-        "total_below_r2": bool(fp_mul_ops_total < n_points),
+        "total_below_r2": None if component_sums is not None
+        else bool(fp_mul_ops_total < n_points),
         "c": cval, "gcomp": gcomp, "g1": g1,
         "alpha": alpha, "beta": beta,
         "D_analytic_equal": bool(D_analytic_equal),
@@ -725,6 +740,8 @@ def direct_box_81(p, A, B, P, Q, r, *, t=None, run_route=True, run_negatives=Tru
     if return_full_outputs:
         out["D_total"] = [[int(x) for x in v] for v in D_total]
         out["dD_total"] = [[[int(x) for x in v] for v in row] for row in dD_total]
+        out["S81"] = [int(x) for x in S81]
+        out["Sd81"] = [[int(x) for x in row] for row in Sd81]
     return out
 
 
