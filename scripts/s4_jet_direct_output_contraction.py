@@ -729,6 +729,12 @@ def direct_box_81(p, A, B, P, Q, r, *, t=None, run_route=True, run_negatives=Tru
         "plane_witness": plane_witness,
         "norm_w_source": norm_source,
         "e3_points": e3_points,
+        "setup_metrics": {
+            "ec_add_calls": int(ex.get("ec_add_calls", 0)),
+            "ec_adds": int(ex.get("ec_adds", 0)),
+            "lll_steps": int(ex.get("lll_steps", 0)),
+            "extract_B_wall_seconds": float(ex.get("wall_seconds", 0.0)),
+        },
         "counters": counters,
         "negative_omit_origin_detected": bool(omit_detected),
         "negative_corrupt_component_detected": bool(corrupt_detected),

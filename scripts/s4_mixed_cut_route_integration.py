@@ -45,12 +45,12 @@ def load_provider(name: str, module_name: str | None, function_name: str | None)
         return None, "direct81_box_81"
     if name == "delta_opt":
         return comp.optimized_delta_component_provider, "delta_opt_405"
-    if name == "mixed_cut":
+    if name in ("mixed_cut", "block_factor"):
         if not module_name or not function_name:
-            raise SystemExit("--provider mixed_cut requires --provider-module and --provider-function")
+            raise SystemExit(f"--provider {name} requires --provider-module and --provider-function")
         mod = importlib.import_module(module_name)
         fn = getattr(mod, function_name)
-        return fn, f"mixed_cut:{module_name}.{function_name}"
+        return fn, f"{name}:{module_name}.{function_name}"
     raise ValueError(name)
 
 
@@ -70,6 +70,11 @@ def summarize_row(row: dict, provider_label: str) -> dict:
     else:
         meta = box.get("component_provider", {})
         producer_fp = int(tw["production_provider_fp_mul_ops"])
+        standard = {
+            "name", "field", "counts", "hash", "n", "t_norm", "perm",
+            "coeffs", "fp_mul_ops", "fp_mul_ops_over_r2",
+            "provider_wall_seconds",
+        }
         producer_meta = {
             "kind": meta.get("name"),
             "field": meta.get("field"),
@@ -81,6 +86,9 @@ def summarize_row(row: dict, provider_label: str) -> dict:
             "coeffs": meta.get("coeffs"),
             "fp_mul_ops_over_r2": meta.get("fp_mul_ops_over_r2"),
             "provider_wall_seconds": meta.get("provider_wall_seconds"),
+            "additional_metadata": {
+                k: v for k, v in meta.items() if k not in standard
+            },
         }
     production_total = int(tw["production_total_fp_mul_ops"])
     delta_fp2 = 0 if row.get("delta_n") is None else int(row["delta_n"]["naive_fp2_muls"])
@@ -108,6 +116,9 @@ def summarize_row(row: dict, provider_label: str) -> dict:
             "production_selected_producer_count": int(tw["production_selected_producer_count"]),
             "production_wall_seconds": row["production_wall_seconds"],
             "reference_probe_wall_seconds": row["reference_probe_wall_seconds"],
+            "route_setup_metrics": box.get("setup_metrics"),
+            "K_rank_rows": [box.get("K_rank"), box.get("K_rows")],
+            "contract_wall_seconds": box.get("contract_wall_seconds"),
             "reference_only_upper_fp_units": reference_upper,
             "all_stage_upper_bound_fp_units": int(production_total + reference_upper),
             "previous_stacked_denominator_delta": reference_upper,
@@ -170,7 +181,7 @@ def summarize_row(row: dict, provider_label: str) -> dict:
 def main():
     started = time.perf_counter()
     ap = argparse.ArgumentParser()
-    ap.add_argument("--provider", choices=("direct81", "delta_opt", "mixed_cut"),
+    ap.add_argument("--provider", choices=("direct81", "delta_opt", "mixed_cut", "block_factor"),
                     default="direct81")
     ap.add_argument("--provider-module", default=None)
     ap.add_argument("--provider-function", default=None)
@@ -178,6 +189,9 @@ def main():
     ap.add_argument("--include-p15", action="store_true")
     ap.add_argument("--curves", default="")
     ap.add_argument("--no-legacy-probe", action="store_true")
+    ap.add_argument("--gate", default="s4-block-factor-route-integration")
+    ap.add_argument("--branch", default="work/brine-block-factor-route")
+    ap.add_argument("--base-commit", default="2826010")
     ap.add_argument("--out-json", default=str(ROOT / "reports" / "s4-mixed-cut-route-integration.json"))
     ap.add_argument("--out-md", default=None)
     args = ap.parse_args()
@@ -245,15 +259,15 @@ def main():
     }
     p15 = next((r for r in rows if r["r"] == 16693), None)
     out = {
-        "gate": "s4-mixed-cut-route-integration",
+        "gate": args.gate,
         "status": (
             "Supported, not verified (independent replay pending): one active "
             "component producer followed by exact hs contraction; all other "
             "components are probe-only after production freeze; no duplicate "
             "active contraction and zero active legacy calls."
         ),
-        "branch": "work/brine-mixed-cut-route",
-        "base_compose_commit": "afe2439",
+        "branch": args.branch,
+        "base_compose_commit": args.base_commit,
         "provider": provider_label,
         "operation_model": (
             "Exact Fp/Fp2 production seam. The producer returns the 81 value + "
@@ -360,7 +374,7 @@ def main():
 
 def write_md(out: dict, path: Path):
     lines = [
-        "# Mixed-cut route integration",
+        f"# {out.get('gate', 's4-mixed-cut-route-integration')}",
         "",
         f"**Branch:** `{out['branch']}` (base compose `{out['base_compose_commit']}`)  ",
         f"**Provider:** `{out['provider']}`  ",
@@ -377,21 +391,48 @@ def write_md(out: dict, path: Path):
         "excluded from `production_total_counter_units`. No reference feeds normalization, "
         "permutation, reconstruction, or fallback answers.",
         "",
-        "| curve | r | production total (counter units) | /r^2 | hs Fp2 muls | reference-only upper | direct81 ref exact | legacy active=0 |",
-        "|---|---:|---:|---:|---:|---:|---|---|",
     ]
+    if out.get("block_rank_result"):
+        lines += [
+            "| curve | r | provider | block outer Fp muls | output adds | hs Fp2 muls | production total (counter units) | /r^2 | direct81 ref exact | legacy active=0 |",
+            "|---|---:|---|---:|---:|---:|---:|---:|---|---|",
+        ]
+    else:
+        lines += [
+            "| curve | r | production total (counter units) | /r^2 | hs Fp2 muls | reference-only upper | direct81 ref exact | legacy active=0 |",
+            "|---|---:|---:|---:|---:|---:|---|---|",
+        ]
     for r in out["rows"]:
         ref = r["exact_parity"]["direct81_reference"]
         ref_exact = "n/a" if ref is None else str(all(
             ref[k] for k in ("S81_exact", "Sd81_exact", "D_dD_exact", "c_exact", "alpha_exact", "beta_exact")
         ))
-        lines.append(
-            f"| {r['name']} | {r['r']} | {r['production']['production_total_counter_units']:,} | "
-            f"{r['production']['production_total_over_r2']:.3f} | "
-            f"{r['production']['hs_contraction_fp2_muls']:,} | "
-            f"{r['production']['reference_only_upper_fp_units']:,} | {ref_exact} | "
-            f"{all(v == 0 for v in r['legacy_active_counters'].values())} |"
-        )
+        if out.get("block_rank_result"):
+            counts = r["production"]["producer"].get("counts") or {}
+            outer = counts.get("outer_product_fp_muls")
+            adds = counts.get("output_accumulation_fp_adds")
+            lines.append(
+                f"| {r['name']} | {r['r']} | {r.get('provider', out['provider'])} | "
+                f"{'' if outer is None else f'{outer:,}'} | "
+                f"{'' if adds is None else f'{adds:,}'} | "
+                f"{r['production']['hs_contraction_fp2_muls']:,} | "
+                f"{r['production']['production_total_counter_units']:,} | "
+                f"{r['production']['production_total_over_r2']:.3f} | {ref_exact} | "
+                f"{all(v == 0 for v in r['legacy_active_counters'].values())} |"
+            )
+        else:
+            lines.append(
+                f"| {r['name']} | {r['r']} | {r['production']['production_total_counter_units']:,} | "
+                f"{r['production']['production_total_over_r2']:.3f} | "
+                f"{r['production']['hs_contraction_fp2_muls']:,} | "
+                f"{r['production']['reference_only_upper_fp_units']:,} | {ref_exact} | "
+                f"{all(v == 0 for v in r['legacy_active_counters'].values())} |"
+            )
+    advice_tail = (
+        "entrywise block/S81/Sd81 verification with an explicit operation ledger."
+        if out.get("block_rank_result")
+        else "entrywise mixed-cut verification with a uniform asymptotic condition."
+    )
     lines += [
         "",
         "Counter conventions: direct81 preserves its established `box + contract` convention "
@@ -409,32 +450,66 @@ def write_md(out: dict, path: Path):
         f"wall `{out['production_only_smoke']['wall_seconds']:.3f} s`, commitment "
         f"`{out['production_only_smoke']['production_frozen']['output_commitment_sha256']}`.",
         "",
-        "## Provider contract / mixed-cut",
-        "",
-        "The provider seam consumes a callable returning `component_sums=(S81,Sd81)` in "
-        "original factor order over Fp, plus domain p,r, ordered directions, factor C/dC, "
-        "scales/permutation/sign/zero conventions, and exact counts. The fixed hs map, "
-        "extension-field representation and reconstruction stay downstream. The accepted "
-        "2ebe194 bucketed circuit is wired via `--provider delta_opt`, and Wren's "
-        "48b6c2f `mixed_cut_component_provider` is wired via `--provider mixed_cut`; "
-        "both are independently checked against direct81 on p19..p1087 and are "
-        "schoolbook > r^2. The exact 9-term p15 digit identity has "
-        "`27q+405h+L = 292,656,604 > r^2 = 278,656,249`, so the finite target is "
-        "Refuted for that family.",
-        "",
-        "For a mixed-cut provider, the advisory test is exact: precise definitions/units "
-        "for q,h,L; complete entrywise equality for all 81+324 entries; construction, "
-        "indexing, multiplicities and exceptional cases counted; and `27q+405h+L = o(r^2)` "
-        "in common units. The remaining owner is an open mixed-cut family with a complete "
-        "contraction circuit; no sub-r^2 claim is made.",
+    ]
+    if out.get("block_rank_result"):
+        br = out["block_rank_result"]
+        lines += [
+            "## Block-rank result and exact charging",
+            "",
+            f"Wren `7864f1b` proves the slot-address map is injective on the full support, "
+            f"so every block coefficient matrix is a partial permutation matrix of rank "
+            f"equal to its cell count. Sum of ranks over the 129 p15 blocks: "
+            f"`{br['sum_block_ranks']:,} = r^2` (`{br['rank_sum_equals_r2']}`). "
+            f"Full c0=0 block rank `{br['full_c0_rank']:,}` vs strict cap "
+            f"`{br['full_c0_max_cost']:,}`; 87x87 block rank `{br['sub_87x87_rank']:,}` vs cap "
+            f"`{br['sub_87x87_max_cost']:,}`. Thus Wren's block model total is "
+            f"`{br['actual_cost_total']:,} = r^2 + {br['actual_cost_total'] - br['r2']:,}` "
+            f"and is already > r^2.",
+            "",
+            f"The implemented full-rank block+residual evaluator charges 585 Fp products per "
+            f"expanded cell (5 channels x (9+27+81)), 405 output accumulation additions per cell, "
+            f"and 810 block/residual merge additions. Its p15 formula is "
+            f"`{br['provider_p15_outer_fp_muls']:,}` outer products and "
+            f"`{br['provider_p15_output_adds']:,}` accumulation additions; equal to "
+            f"`585 r^2` and `405 r^2`, not sub-r^2. It was measured exactly on p19..p1087; "
+            f"p15 exact route output remains direct81 (`47 r^2 + 27,540` counter units).",
+            "",
+            "Provider record includes p,r, ordered directions, slot table construction, "
+            "permutation/scales/t_norm, full-rank block descriptors, exact phase counters, "
+            "block/residual partition, component sums and output commitment; the fixed hs "
+            "contraction and route invariants are downstream. Block-provider phase counters "
+            "and the separate route setup metrics are both recorded; any global setup outside "
+            "those counters is listed separately, not hidden in the block-provider total.",
+        ]
+    else:
+        lines += [
+            "## Provider contract / mixed-cut",
+            "",
+            "The provider seam consumes a callable returning `component_sums=(S81,Sd81)` in "
+            "original factor order over Fp, plus domain p,r, ordered directions, factor C/dC, "
+            "scales/permutation/sign/zero conventions, and exact counts. The fixed hs map, "
+            "extension-field representation and reconstruction stay downstream. The accepted "
+            "2ebe194 bucketed circuit is wired via `--provider delta_opt`, and Wren's "
+            "48b6c2f `mixed_cut_component_provider` is wired via `--provider mixed_cut`; "
+            "both are independently checked against direct81 on p19..p1087 and are "
+            "schoolbook > r^2. The exact 9-term p15 digit identity has "
+            "`27q+405h+L = 292,656,604 > r^2 = 278,656,249`, so the finite target is "
+            "Refuted for that family.",
+            "",
+            "For a mixed-cut provider, the advisory test is exact: precise definitions/units "
+            "for q,h,L; complete entrywise equality for all 81+324 entries; construction, "
+            "indexing, multiplicities and exceptional cases counted; and `27q+405h+L = o(r^2)` "
+            "in common units. The remaining owner is an open mixed-cut family with a complete "
+            "contraction circuit; no sub-r^2 claim is made.",
+        ]
+    lines += [
         "",
         "## Advisor preflight",
         "",
         f"Official clean-scratch `gpt-6.3-astra` preflight (`{out['advisor_preflight']['evidence']}`, "
         f"sha256 `{out['advisor_preflight']['evidence_sha256']}`) returned transport_ok. "
         "Advice applied: production-first independence, frozen commitments before references, "
-        "minimal provider record, separate Fp/Fp2 native counts, and entrywise mixed-cut "
-        "verification with a uniform asymptotic condition."
+        f"minimal provider record, separate phase/Fp/Fp2 native counts, and {advice_tail}",
         "",
         "## Checks",
         "",

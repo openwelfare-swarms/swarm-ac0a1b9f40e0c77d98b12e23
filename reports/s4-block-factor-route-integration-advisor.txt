@@ -1,0 +1,77 @@
+codex_advisor_preflight=s4-block-factor-route-integration
+provider=codex model=gpt-6.3-astra CODEX_HOME=/home/majorplayer/.codex exit=0
+scratch_cwd=/tmp/advisor-block-ring-scratch-1797857742
+prompt:
+Please give concise technical advice on the pure finite-field tensor contraction proposal in this scratch repository. Focus only on exact operation charging (setup, low-rank contraction, accumulation, residual), producer record and correctness conditions, and evidence for an actual sub-r^2 total-work claim rather than charged support. No application narrative.
+
+advice:
+## 1. Exact operation charging
+
+Maintain separate counters for field additions/subtractions, multiplications, squarings, inversions, and extension-field operations. Report indexing, memory traffic, and control work separately if claiming total computational work.
+
+| Phase | Charge |
+|---|---|
+| Setup | Factor-table construction, coefficient generation, block discovery, rank computation, factorization, transforms and precomputation |
+| Contraction | Every factor evaluation, scalar multiplication, pair product, intermediate contraction and reduction |
+| Accumulation | Every output update, derivative contribution, partial-sum merge and final reduction |
+| Residual | Enumeration, factor evaluation, products and accumulation for every residual cell |
+
+Charge reused intermediates once when constructed. Record their reuse explicitly. A length-\(k\) ordinary dot product costs \(k\) multiplications and \(k-1\) additions.
+
+## 2. Setup recurrence and block correctness
+
+For \(m\) blocks with dimensions \(a_j,b_j\) and slot ranks \(\rho_{jt}\), require an accounting identity
+
+\[
+W_{\rm total}
+=W_{\rm global}
++\sum_{j=1}^{m}
+(W_{\rm setup,j}+W_{\rm contract,j}+W_{\rm accum,j})
++W_R+W_{\rm final}.
+\]
+
+Express each summand through the actual algorithm's loop bounds and ranks. For incremental setup, charge the initial construction plus every transition. Include rebuilding and invalidation.
+
+Require exact checks for:
+
+- Pairwise block disjointness and residual disjointness.
+- Exact coverage of \(S\).
+- Exact reconstruction \(M_{jt}=U_{jt}V_{jt}^{\mathsf T}\).
+- Zero coefficient on every excluded cell and the intended coefficient on every included cell.
+- Preservation of shared \((a,b)\) indices across all four factors.
+
+The last condition is essential. Independently aggregating factors can introduce cross-cell products.
+
+## 3. Minimal producer record
+
+Freeze the following before running reference computations:
+
+- Field specification, input digest, dimensions and factor ordering.
+- Block descriptors, residual representation, ranks and reproducible factorization data.
+- All 81 primal and 324 derivative entries.
+- Phase-by-operation counters, setup recurrence and reuse information.
+- Producer implementation identifier and output digest.
+
+Certify every entry against an independent direct scan using exact field equality. Each derivative channel must replace exactly its designated factor with \(dC_f\), preserving the other three factors and their ordering.
+
+Verify the downstream map separately. Agreement after a potentially noninjective map cannot certify the original tensors.
+
+## 4. Evidence for genuinely subquadratic work
+
+**\(L'<r^2\) establishes a support comparison only.** An asymptotic claim requires
+
+\[
+\frac{W_{\rm total}(r)}{r^2}\longrightarrow 0.
+\]
+
+Provide:
+
+- An explicit family of instances and its applicable assumptions.
+- Proven bounds on block counts, dimensions, ranks, setup transitions and residual size.
+- A complete operation-count derivation showing every nonnegative phase is \(o(r^2)\).
+- Reproducible measurements across increasing \(r\), reporting absolute counts and \(W_{\rm total}/r^2\).
+- A consistently charged direct baseline, with independent verification excluded from both producer measurements.
+
+A constant-factor improvement remains quadratic. Finite measurements corroborate an asymptotic proof but cannot replace it.
+
+**Current assessment:** The README specifies the accounting objective but leaves the contraction schedule, coefficient definitions, rank-growth bounds and setup recurrence unspecified. Consequently, neither an exact numerical operation count nor a subquadratic total-work claim is currently established.

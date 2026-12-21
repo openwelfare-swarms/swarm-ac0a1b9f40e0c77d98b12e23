@@ -448,6 +448,18 @@ def component_provider_box(p, A, B, P, Q, r, t, provider):
     )
     meta = {k: v for k, v in rec.items() if k != "component_sums"}
     meta["provider_wall_seconds"] = float(t_provider)
+    if "fp_mul_ops" not in meta:
+        for alt in ("fp_mul_ops_total", "total_fp_mul_ops"):
+            if alt in meta:
+                meta["fp_mul_ops"] = int(meta[alt])
+                break
+    if "fp_mul_ops" not in meta:
+        raise ValueError(
+            "component provider must report exact fp_mul_ops "
+            "(or fp_mul_ops_total/total_fp_mul_ops)"
+        )
+    if meta.get("field") not in (None, "Fp"):
+        raise ValueError(f"component provider field must be Fp, got {meta.get('field')!r}")
     box["component_provider"] = meta
     return box
 

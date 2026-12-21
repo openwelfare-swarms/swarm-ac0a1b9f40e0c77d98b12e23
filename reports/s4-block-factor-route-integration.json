@@ -1,0 +1,1275 @@
+{
+  "gate": "s4-block-factor-route-integration",
+  "status": "Supported, not verified (independent replay pending): full-rank crossed-block provider exact p19..p1087; p15 block rank model r^2+7560 and actual evaluator formula 585r^2; p15 direct81 route exact; no sub-r^2 or 100x claim.",
+  "branch": "work/brine-block-factor-route",
+  "base_compose_commit": "2826010",
+  "provider": "block_factor:s4_block_rank_route_provider.block_rank_component_provider (p19..p1087); direct81_box_81 (p15)",
+  "operation_model": "Exact Fp/Fp2 production seam. The block provider enumerates the 129 crossed-block support with c=0 block plus residual, evaluates the full-rank 5-channel outer-product contraction and output accumulation in Fp, then the fixed hs contraction and route invariants run downstream. Reference probes (declared balls, Delta_n, paired kernel, direct81 scan, legacy) run only after production commitment/counters freeze. Direct81 p15 is 47r^2+27540 counter units including index; block+residual evaluator is 585r^2 Fp products + 405r^2 accumulation adds + 810 merge adds; the Wren/advisor rank model is r^2+7560.",
+  "rows": [
+    {
+      "name": "canonical_p19_r13",
+      "p": 19,
+      "r": 13,
+      "r2": 169,
+      "provider": "block_factor:s4_block_rank_route_provider.block_rank_component_provider",
+      "production_provider": "block_rank_full_rank",
+      "production_frozen": {
+        "provider": "block_rank_full_rank",
+        "provider_fp_mul_ops": 98865,
+        "box_fp_mul_ops_box": 0,
+        "box_fp_mul_ops_index_mod_r": 0,
+        "box_contraction_fp2_muls": 22680,
+        "box_contraction_counter_units": 113400,
+        "box_fp_mul_ops_total": 113400,
+        "active_legacy_counts": {
+          "legacy_orbit_provider": 0,
+          "legacy_direct_stream": 0,
+          "legacy_full_box_table": 0,
+          "legacy_support_orbit": 0,
+          "legacy_route_eval_batch": 0
+        },
+        "output_commitment_sha256": "e0092342dda95398f5f1f1a19f70c252043ef3f0c97aaf474896bc429ff83bd6"
+      },
+      "production": {
+        "producer": {
+          "kind": "block_rank_full_rank",
+          "field": "Fp",
+          "counts": {
+            "cells": 169,
+            "block_cells": 52,
+            "residual_cells": 117,
+            "block_rank": 52,
+            "residual_rank": 117,
+            "rank_sum": 169,
+            "rank_equals_cells": true,
+            "outer_product_fp_muls": 98865,
+            "output_accumulation_fp_adds": 68445,
+            "block_residual_merge_fp_adds": 810,
+            "table_entries": 312,
+            "slot_scale_index_muls": 52,
+            "rank_factorization_fp_muls": 0,
+            "rank_factorization_note": "full-rank partial-permutation matrices; identity factorization"
+          },
+          "hash": {
+            "mode": "full_rank_block_plus_residual_c0"
+          },
+          "n": 4,
+          "t_norm": 10,
+          "perm": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "coeffs": [
+            10,
+            1,
+            9,
+            1
+          ],
+          "fp_mul_ops_over_r2": 585.0,
+          "provider_wall_seconds": 0.005307500017806888,
+          "additional_metadata": {
+            "fp_add_ops": 69255,
+            "block_rank": {
+              "source": "wren-keel 7864f1b",
+              "full_rank": true,
+              "rank_sum_equals_r2": true,
+              "rank_model_p15": {
+                "fixed_overhead_27q_405h10": 7560,
+                "actual_rank_total": 278656249,
+                "actual_cost_total": 278663809,
+                "vs_r2": 7560,
+                "sub_r2_possible": false
+              }
+            },
+            "wall_seconds": 0.0052967999945394695
+          }
+        },
+        "producer_fp_mul_ops": 98865,
+        "hs_contraction_fp2_muls": 22680,
+        "hs_contraction_counter_units": 113400,
+        "production_total_counter_units": 212265,
+        "production_total_over_r2": 1256.0059171597634,
+        "reconciled_fp_karatsuba_muls_if_Fp_provider": 166905,
+        "production_duplicate_contraction_calls": 0,
+        "production_selected_producer_count": 1,
+        "production_wall_seconds": 1.3907748999772593,
+        "reference_probe_wall_seconds": 1.3383843000046909,
+        "route_setup_metrics": {
+          "ec_add_calls": 57,
+          "ec_adds": 12,
+          "lll_steps": 17,
+          "extract_B_wall_seconds": 0.003731900011189282
+        },
+        "K_rank_rows": [
+          323,
+          328
+        ],
+        "contract_wall_seconds": 0.015251899953000247,
+        "reference_only_upper_fp_units": 21864456,
+        "all_stage_upper_bound_fp_units": 22076721,
+        "previous_stacked_denominator_delta": 21864456
+      },
+      "exact_parity": {
+        "K_rank_323": true,
+        "K_rows_328": true,
+        "B_orthogonal": true,
+        "plane_witness": [
+          1,
+          3
+        ],
+        "t_hat": 7,
+        "t_hat_matches_t": true,
+        "t_hat_point_eq_Q": true,
+        "D_analytic_equal": true,
+        "negatives": {
+          "omit_origin": true,
+          "corrupt_component": true,
+          "wrong_label": true,
+          "vmod_shift": true
+        },
+        "declared_ball_H40_exact": true,
+        "declared_ball_H16_exact": true,
+        "delta_vs_producer_exact": true,
+        "direct81_reference": {
+          "S81_exact": true,
+          "Sd81_exact": true,
+          "D_dD_exact": true,
+          "c_exact": true,
+          "alpha_exact": true,
+          "beta_exact": true,
+          "fp_mul_ops_total": 117456,
+          "wall_seconds": 0.620532600034494
+        },
+        "paired_direct_exact": true,
+        "paired_lifted_identity_exact": true
+      },
+      "legacy_active_counters": {
+        "legacy_orbit_provider": 0,
+        "legacy_direct_stream": 0,
+        "legacy_full_box_table": 0,
+        "legacy_support_orbit": 0,
+        "legacy_route_eval_batch": 0
+      },
+      "references": {
+        "declared_balls": [
+          {
+            "cutoff_H": 16,
+            "keys": 8,
+            "jet_terms": 13,
+            "fp_mul_ops_jet_contraction": 12870,
+            "all_five_channels_81_exact": true,
+            "wall_seconds": 0.14657589996932074
+          },
+          {
+            "cutoff_H": 40,
+            "keys": 21,
+            "jet_terms": 37,
+            "fp_mul_ops_jet_contraction": 36630,
+            "all_five_channels_81_exact": true,
+            "wall_seconds": 0.4094743999885395
+          }
+        ],
+        "delta_n": {
+          "monomial_terms": 1536,
+          "naive_fp2_muls": 4608,
+          "naive_fp2_muls_over_r2": 27.266272189349113,
+          "all_exact": true,
+          "wall_seconds": 0.01267510000616312
+        },
+        "paired_lifted": {
+          "total_lifted_muls": 21796524,
+          "direct_paired_exact": true,
+          "wall_seconds": 0.07615809998242185
+        },
+        "full_direct81": {
+          "S81_exact": true,
+          "Sd81_exact": true,
+          "D_dD_exact": true,
+          "c_exact": true,
+          "alpha_exact": true,
+          "beta_exact": true,
+          "fp_mul_ops_total": 117456,
+          "wall_seconds": 0.620532600034494
+        },
+        "legacy_probe_wall_seconds": 0.06811130000278354
+      },
+      "total_wall_seconds": 2.7293806999805383,
+      "no_sub_r2_claim": true
+    },
+    {
+      "name": "larger_p37_r31",
+      "p": 37,
+      "r": 31,
+      "r2": 961,
+      "provider": "block_factor:s4_block_rank_route_provider.block_rank_component_provider",
+      "production_provider": "block_rank_full_rank",
+      "production_frozen": {
+        "provider": "block_rank_full_rank",
+        "provider_fp_mul_ops": 562185,
+        "box_fp_mul_ops_box": 0,
+        "box_fp_mul_ops_index_mod_r": 0,
+        "box_contraction_fp2_muls": 5508,
+        "box_contraction_counter_units": 27540,
+        "box_fp_mul_ops_total": 27540,
+        "active_legacy_counts": {
+          "legacy_orbit_provider": 0,
+          "legacy_direct_stream": 0,
+          "legacy_full_box_table": 0,
+          "legacy_support_orbit": 0,
+          "legacy_route_eval_batch": 0
+        },
+        "output_commitment_sha256": "be2f492b40f3865cb81771fbf14edc18b191fe398b0b61601db940396de0c489"
+      },
+      "production": {
+        "producer": {
+          "kind": "block_rank_full_rank",
+          "field": "Fp",
+          "counts": {
+            "cells": 961,
+            "block_cells": 186,
+            "residual_cells": 775,
+            "block_rank": 186,
+            "residual_rank": 775,
+            "rank_sum": 961,
+            "rank_equals_cells": true,
+            "outer_product_fp_muls": 562185,
+            "output_accumulation_fp_adds": 389205,
+            "block_residual_merge_fp_adds": 810,
+            "table_entries": 744,
+            "slot_scale_index_muls": 124,
+            "rank_factorization_fp_muls": 0,
+            "rank_factorization_note": "full-rank partial-permutation matrices; identity factorization"
+          },
+          "hash": {
+            "mode": "full_rank_block_plus_residual_c0"
+          },
+          "n": 6,
+          "t_norm": 26,
+          "perm": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "coeffs": [
+            5,
+            1,
+            25,
+            30
+          ],
+          "fp_mul_ops_over_r2": 585.0,
+          "provider_wall_seconds": 0.00809540000045672,
+          "additional_metadata": {
+            "fp_add_ops": 390015,
+            "block_rank": {
+              "source": "wren-keel 7864f1b",
+              "full_rank": true,
+              "rank_sum_equals_r2": true,
+              "rank_model_p15": {
+                "fixed_overhead_27q_405h10": 7560,
+                "actual_rank_total": 278656249,
+                "actual_cost_total": 278663809,
+                "vs_r2": 7560,
+                "sub_r2_possible": false
+              }
+            },
+            "wall_seconds": 0.008071199990808964
+          }
+        },
+        "producer_fp_mul_ops": 562185,
+        "hs_contraction_fp2_muls": 5508,
+        "hs_contraction_counter_units": 27540,
+        "production_total_counter_units": 589725,
+        "production_total_over_r2": 613.6576482830385,
+        "reconciled_fp_karatsuba_muls_if_Fp_provider": 578709,
+        "production_duplicate_contraction_calls": 0,
+        "production_selected_producer_count": 1,
+        "production_wall_seconds": 1.017847699986305,
+        "reference_probe_wall_seconds": 1.0489609999931417,
+        "route_setup_metrics": {
+          "ec_add_calls": 104,
+          "ec_adds": 30,
+          "lll_steps": 15,
+          "extract_B_wall_seconds": 0.00364030001219362
+        },
+        "K_rank_rows": [
+          323,
+          328
+        ],
+        "contract_wall_seconds": 0.005424700037110597,
+        "reference_only_upper_fp_units": 21995064,
+        "all_stage_upper_bound_fp_units": 22584789,
+        "previous_stacked_denominator_delta": 21995064
+      },
+      "exact_parity": {
+        "K_rank_323": true,
+        "K_rows_328": true,
+        "B_orthogonal": true,
+        "plane_witness": [
+          12,
+          14
+        ],
+        "t_hat": 12,
+        "t_hat_matches_t": true,
+        "t_hat_point_eq_Q": true,
+        "D_analytic_equal": true,
+        "negatives": {
+          "omit_origin": true,
+          "corrupt_component": true,
+          "wrong_label": true,
+          "vmod_shift": true
+        },
+        "declared_ball_H40_exact": true,
+        "declared_ball_H16_exact": true,
+        "delta_vs_producer_exact": true,
+        "direct81_reference": {
+          "S81_exact": true,
+          "Sd81_exact": true,
+          "D_dD_exact": true,
+          "c_exact": true,
+          "alpha_exact": true,
+          "beta_exact": true,
+          "fp_mul_ops_total": 67902,
+          "wall_seconds": 0.22290519997477531
+        },
+        "paired_direct_exact": true,
+        "paired_lifted_identity_exact": true
+      },
+      "legacy_active_counters": {
+        "legacy_orbit_provider": 0,
+        "legacy_direct_stream": 0,
+        "legacy_full_box_table": 0,
+        "legacy_support_orbit": 0,
+        "legacy_route_eval_batch": 0
+      },
+      "references": {
+        "declared_balls": [
+          {
+            "cutoff_H": 16,
+            "keys": 8,
+            "jet_terms": 13,
+            "fp_mul_ops_jet_contraction": 12870,
+            "all_five_channels_81_exact": true,
+            "wall_seconds": 0.15459910000208765
+          },
+          {
+            "cutoff_H": 40,
+            "keys": 21,
+            "jet_terms": 37,
+            "fp_mul_ops_jet_contraction": 36630,
+            "all_five_channels_81_exact": true,
+            "wall_seconds": 0.43084669997915626
+          }
+        ],
+        "delta_n": {
+          "monomial_terms": 7776,
+          "naive_fp2_muls": 23328,
+          "naive_fp2_muls_over_r2": 24.27471383975026,
+          "all_exact": true,
+          "wall_seconds": 0.015408000035677105
+        },
+        "paired_lifted": {
+          "total_lifted_muls": 21852252,
+          "direct_paired_exact": true,
+          "wall_seconds": 0.13610999996308237
+        },
+        "full_direct81": {
+          "S81_exact": true,
+          "Sd81_exact": true,
+          "D_dD_exact": true,
+          "c_exact": true,
+          "alpha_exact": true,
+          "beta_exact": true,
+          "fp_mul_ops_total": 67902,
+          "wall_seconds": 0.22290519997477531
+        },
+        "legacy_probe_wall_seconds": 0.08401449996745214
+      },
+      "total_wall_seconds": 2.067000699986238,
+      "no_sub_r2_claim": true
+    },
+    {
+      "name": "larger_p67_r73",
+      "p": 67,
+      "r": 73,
+      "r2": 5329,
+      "provider": "block_factor:s4_block_rank_route_provider.block_rank_component_provider",
+      "production_provider": "block_rank_full_rank",
+      "production_frozen": {
+        "provider": "block_rank_full_rank",
+        "provider_fp_mul_ops": 3117465,
+        "box_fp_mul_ops_box": 0,
+        "box_fp_mul_ops_index_mod_r": 0,
+        "box_contraction_fp2_muls": 22680,
+        "box_contraction_counter_units": 113400,
+        "box_fp_mul_ops_total": 113400,
+        "active_legacy_counts": {
+          "legacy_orbit_provider": 0,
+          "legacy_direct_stream": 0,
+          "legacy_full_box_table": 0,
+          "legacy_support_orbit": 0,
+          "legacy_route_eval_batch": 0
+        },
+        "output_commitment_sha256": "fba546cc1e18a3f7d3e60ea894275071f3a9000e0d21f2e459857b563462a452"
+      },
+      "production": {
+        "producer": {
+          "kind": "block_rank_full_rank",
+          "field": "Fp",
+          "counts": {
+            "cells": 5329,
+            "block_cells": 657,
+            "residual_cells": 4672,
+            "block_rank": 657,
+            "residual_rank": 4672,
+            "rank_sum": 5329,
+            "rank_equals_cells": true,
+            "outer_product_fp_muls": 3117465,
+            "output_accumulation_fp_adds": 2158245,
+            "block_residual_merge_fp_adds": 810,
+            "table_entries": 1752,
+            "slot_scale_index_muls": 292,
+            "rank_factorization_fp_muls": 0,
+            "rank_factorization_note": "full-rank partial-permutation matrices; identity factorization"
+          },
+          "hash": {
+            "mode": "full_rank_block_plus_residual_c0"
+          },
+          "n": 9,
+          "t_norm": 3,
+          "perm": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "coeffs": [
+            41,
+            1,
+            68,
+            51
+          ],
+          "fp_mul_ops_over_r2": 585.0,
+          "provider_wall_seconds": 0.023959600017406046,
+          "additional_metadata": {
+            "fp_add_ops": 2159055,
+            "block_rank": {
+              "source": "wren-keel 7864f1b",
+              "full_rank": true,
+              "rank_sum_equals_r2": true,
+              "rank_model_p15": {
+                "fixed_overhead_27q_405h10": 7560,
+                "actual_rank_total": 278656249,
+                "actual_cost_total": 278663809,
+                "vs_r2": 7560,
+                "sub_r2_possible": false
+              }
+            },
+            "wall_seconds": 0.023857499996665865
+          }
+        },
+        "producer_fp_mul_ops": 3117465,
+        "hs_contraction_fp2_muls": 22680,
+        "hs_contraction_counter_units": 113400,
+        "production_total_counter_units": 3230865,
+        "production_total_over_r2": 606.2797898292363,
+        "reconciled_fp_karatsuba_muls_if_Fp_provider": 3185505,
+        "production_duplicate_contraction_calls": 0,
+        "production_selected_producer_count": 1,
+        "production_wall_seconds": 1.5998258999898098,
+        "reference_probe_wall_seconds": 2.0758437999757007,
+        "route_setup_metrics": {
+          "ec_add_calls": 143,
+          "ec_adds": 72,
+          "lll_steps": 18,
+          "extract_B_wall_seconds": 0.0041161999688483775
+        },
+        "K_rank_rows": [
+          323,
+          328
+        ],
+        "contract_wall_seconds": 0.02926760003902018,
+        "reference_only_upper_fp_units": 22504176,
+        "all_stage_upper_bound_fp_units": 25735041,
+        "previous_stacked_denominator_delta": 22504176
+      },
+      "exact_parity": {
+        "K_rank_323": true,
+        "K_rows_328": true,
+        "B_orthogonal": true,
+        "plane_witness": [
+          12,
+          40
+        ],
+        "t_hat": 3,
+        "t_hat_matches_t": true,
+        "t_hat_point_eq_Q": true,
+        "D_analytic_equal": true,
+        "negatives": {
+          "omit_origin": true,
+          "corrupt_component": true,
+          "wrong_label": true,
+          "vmod_shift": true
+        },
+        "declared_ball_H40_exact": true,
+        "declared_ball_H16_exact": true,
+        "delta_vs_producer_exact": true,
+        "direct81_reference": {
+          "S81_exact": true,
+          "Sd81_exact": true,
+          "D_dD_exact": true,
+          "c_exact": true,
+          "alpha_exact": true,
+          "beta_exact": true,
+          "fp_mul_ops_total": 321231,
+          "wall_seconds": 0.25423289998434484
+        },
+        "paired_direct_exact": true,
+        "paired_lifted_identity_exact": true
+      },
+      "legacy_active_counters": {
+        "legacy_orbit_provider": 0,
+        "legacy_direct_stream": 0,
+        "legacy_full_box_table": 0,
+        "legacy_support_orbit": 0,
+        "legacy_route_eval_batch": 0
+      },
+      "references": {
+        "declared_balls": [
+          {
+            "cutoff_H": 16,
+            "keys": 8,
+            "jet_terms": 13,
+            "fp_mul_ops_jet_contraction": 12870,
+            "all_five_channels_81_exact": true,
+            "wall_seconds": 0.16832789999898523
+          },
+          {
+            "cutoff_H": 40,
+            "keys": 21,
+            "jet_terms": 37,
+            "fp_mul_ops_jet_contraction": 36630,
+            "all_five_channels_81_exact": true,
+            "wall_seconds": 0.4151477999985218
+          }
+        ],
+        "delta_n": {
+          "monomial_terms": 39366,
+          "naive_fp2_muls": 118098,
+          "naive_fp2_muls_over_r2": 22.161381122161757,
+          "all_exact": true,
+          "wall_seconds": 0.060952299972996116
+        },
+        "paired_lifted": {
+          "total_lifted_muls": 21982284,
+          "direct_paired_exact": true,
+          "wall_seconds": 1.012152999988757
+        },
+        "full_direct81": {
+          "S81_exact": true,
+          "Sd81_exact": true,
+          "D_dD_exact": true,
+          "c_exact": true,
+          "alpha_exact": true,
+          "beta_exact": true,
+          "fp_mul_ops_total": 321231,
+          "wall_seconds": 0.25423289998434484
+        },
+        "legacy_probe_wall_seconds": 0.15387060004286468
+      },
+      "total_wall_seconds": 3.6758908000192605,
+      "no_sub_r2_claim": true
+    },
+    {
+      "name": "larger_p313_r349",
+      "p": 313,
+      "r": 349,
+      "r2": 121801,
+      "provider": "block_factor:s4_block_rank_route_provider.block_rank_component_provider",
+      "production_provider": "block_rank_full_rank",
+      "production_frozen": {
+        "provider": "block_rank_full_rank",
+        "provider_fp_mul_ops": 71253585,
+        "box_fp_mul_ops_box": 0,
+        "box_fp_mul_ops_index_mod_r": 0,
+        "box_contraction_fp2_muls": 22680,
+        "box_contraction_counter_units": 113400,
+        "box_fp_mul_ops_total": 113400,
+        "active_legacy_counts": {
+          "legacy_orbit_provider": 0,
+          "legacy_direct_stream": 0,
+          "legacy_full_box_table": 0,
+          "legacy_support_orbit": 0,
+          "legacy_route_eval_batch": 0
+        },
+        "output_commitment_sha256": "889aa67f0314a783830b25c2fa6b4aaced6aa199b52ac98b4efe9cc18ef58961"
+      },
+      "production": {
+        "producer": {
+          "kind": "block_rank_full_rank",
+          "field": "Fp",
+          "counts": {
+            "cells": 121801,
+            "block_cells": 6631,
+            "residual_cells": 115170,
+            "block_rank": 6631,
+            "residual_rank": 115170,
+            "rank_sum": 121801,
+            "rank_equals_cells": true,
+            "outer_product_fp_muls": 71253585,
+            "output_accumulation_fp_adds": 49329405,
+            "block_residual_merge_fp_adds": 810,
+            "table_entries": 8376,
+            "slot_scale_index_muls": 1396,
+            "rank_factorization_fp_muls": 0,
+            "rank_factorization_note": "full-rank partial-permutation matrices; identity factorization"
+          },
+          "hash": {
+            "mode": "full_rank_block_plus_residual_c0"
+          },
+          "n": 19,
+          "t_norm": 255,
+          "perm": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "coeffs": [
+            293,
+            1,
+            141,
+            53
+          ],
+          "fp_mul_ops_over_r2": 585.0,
+          "provider_wall_seconds": 0.6619341999758035,
+          "additional_metadata": {
+            "fp_add_ops": 49330215,
+            "block_rank": {
+              "source": "wren-keel 7864f1b",
+              "full_rank": true,
+              "rank_sum_equals_r2": true,
+              "rank_model_p15": {
+                "fixed_overhead_27q_405h10": 7560,
+                "actual_rank_total": 278656249,
+                "actual_cost_total": 278663809,
+                "vs_r2": 7560,
+                "sub_r2_possible": false
+              }
+            },
+            "wall_seconds": 0.6556767000001855
+          }
+        },
+        "producer_fp_mul_ops": 71253585,
+        "hs_contraction_fp2_muls": 22680,
+        "hs_contraction_counter_units": 113400,
+        "production_total_counter_units": 71366985,
+        "production_total_over_r2": 585.9310268388601,
+        "reconciled_fp_karatsuba_muls_if_Fp_provider": 71321625,
+        "production_duplicate_contraction_calls": 0,
+        "production_selected_producer_count": 1,
+        "production_wall_seconds": 4.922748800017871,
+        "reference_probe_wall_seconds": 15.076708499982487,
+        "route_setup_metrics": {
+          "ec_add_calls": 443,
+          "ec_adds": 348,
+          "lll_steps": 24,
+          "extract_B_wall_seconds": 0.010176900017540902
+        },
+        "K_rank_rows": [
+          323,
+          328
+        ],
+        "contract_wall_seconds": 0.03379399998812005,
+        "reference_only_upper_fp_units": 32269392,
+        "all_stage_upper_bound_fp_units": 103636377,
+        "previous_stacked_denominator_delta": 32269392
+      },
+      "exact_parity": {
+        "K_rank_323": true,
+        "K_rows_328": true,
+        "B_orthogonal": true,
+        "plane_witness": [
+          61,
+          323
+        ],
+        "t_hat": 17,
+        "t_hat_matches_t": true,
+        "t_hat_point_eq_Q": true,
+        "D_analytic_equal": true,
+        "negatives": {
+          "omit_origin": true,
+          "corrupt_component": true,
+          "wrong_label": true,
+          "vmod_shift": true
+        },
+        "declared_ball_H40_exact": true,
+        "declared_ball_H16_exact": true,
+        "delta_vs_producer_exact": true,
+        "direct81_reference": {
+          "S81_exact": true,
+          "Sd81_exact": true,
+          "D_dD_exact": true,
+          "c_exact": true,
+          "alpha_exact": true,
+          "beta_exact": true,
+          "fp_mul_ops_total": 4863639,
+          "wall_seconds": 2.8528807999682613
+        },
+        "paired_direct_exact": true,
+        "paired_lifted_identity_exact": true
+      },
+      "legacy_active_counters": {
+        "legacy_orbit_provider": 0,
+        "legacy_direct_stream": 0,
+        "legacy_full_box_table": 0,
+        "legacy_support_orbit": 0,
+        "legacy_route_eval_batch": 0
+      },
+      "references": {
+        "declared_balls": [
+          {
+            "cutoff_H": 16,
+            "keys": 8,
+            "jet_terms": 13,
+            "fp_mul_ops_jet_contraction": 12870,
+            "all_five_channels_81_exact": true,
+            "wall_seconds": 0.4743964000372216
+          },
+          {
+            "cutoff_H": 40,
+            "keys": 21,
+            "jet_terms": 37,
+            "fp_mul_ops_jet_contraction": 36630,
+            "all_five_channels_81_exact": true,
+            "wall_seconds": 1.0402059000334702
+          }
+        ],
+        "delta_n": {
+          "monomial_terms": 781926,
+          "naive_fp2_muls": 2345778,
+          "naive_fp2_muls_over_r2": 19.25910296302986,
+          "all_exact": true,
+          "wall_seconds": 0.5003309000167064
+        },
+        "paired_lifted": {
+          "total_lifted_muls": 22836780,
+          "direct_paired_exact": true,
+          "wall_seconds": 9.51691690000007
+        },
+        "full_direct81": {
+          "S81_exact": true,
+          "Sd81_exact": true,
+          "D_dD_exact": true,
+          "c_exact": true,
+          "alpha_exact": true,
+          "beta_exact": true,
+          "fp_mul_ops_total": 4863639,
+          "wall_seconds": 2.8528807999682613
+        },
+        "legacy_probe_wall_seconds": 0.6523912000702694
+      },
+      "total_wall_seconds": 19.999945399991702,
+      "no_sub_r2_claim": true
+    },
+    {
+      "name": "larger_p1033_r1087",
+      "p": 1033,
+      "r": 1087,
+      "r2": 1181569,
+      "provider": "block_factor:s4_block_rank_route_provider.block_rank_component_provider",
+      "production_provider": "block_rank_full_rank",
+      "production_frozen": {
+        "provider": "block_rank_full_rank",
+        "provider_fp_mul_ops": 691217865,
+        "box_fp_mul_ops_box": 0,
+        "box_fp_mul_ops_index_mod_r": 0,
+        "box_contraction_fp2_muls": 5508,
+        "box_contraction_counter_units": 27540,
+        "box_fp_mul_ops_total": 27540,
+        "active_legacy_counts": {
+          "legacy_orbit_provider": 0,
+          "legacy_direct_stream": 0,
+          "legacy_full_box_table": 0,
+          "legacy_support_orbit": 0,
+          "legacy_route_eval_batch": 0
+        },
+        "output_commitment_sha256": "3fd2c45a683bb3a3b46ee34c20249712f7e263711e25b1c6e208cd5c506e2d16"
+      },
+      "production": {
+        "producer": {
+          "kind": "block_rank_full_rank",
+          "field": "Fp",
+          "counts": {
+            "cells": 1181569,
+            "block_cells": 35871,
+            "residual_cells": 1145698,
+            "block_rank": 35871,
+            "residual_rank": 1145698,
+            "rank_sum": 1181569,
+            "rank_equals_cells": true,
+            "outer_product_fp_muls": 691217865,
+            "output_accumulation_fp_adds": 478535445,
+            "block_residual_merge_fp_adds": 810,
+            "table_entries": 26088,
+            "slot_scale_index_muls": 4348,
+            "rank_factorization_fp_muls": 0,
+            "rank_factorization_note": "full-rank partial-permutation matrices; identity factorization"
+          },
+          "hash": {
+            "mode": "full_rank_block_plus_residual_c0"
+          },
+          "n": 33,
+          "t_norm": 375,
+          "perm": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "coeffs": [
+            349,
+            1,
+            480,
+            226
+          ],
+          "fp_mul_ops_over_r2": 585.0,
+          "provider_wall_seconds": 6.240338500007056,
+          "additional_metadata": {
+            "fp_add_ops": 478536255,
+            "block_rank": {
+              "source": "wren-keel 7864f1b",
+              "full_rank": true,
+              "rank_sum_equals_r2": true,
+              "rank_model_p15": {
+                "fixed_overhead_27q_405h10": 7560,
+                "actual_rank_total": 278656249,
+                "actual_cost_total": 278663809,
+                "vs_r2": 7560,
+                "sub_r2_possible": false
+              }
+            },
+            "wall_seconds": 6.170923500030767
+          }
+        },
+        "producer_fp_mul_ops": 691217865,
+        "hs_contraction_fp2_muls": 5508,
+        "hs_contraction_counter_units": 27540,
+        "production_total_counter_units": 691245405,
+        "production_total_over_r2": 585.0233079913233,
+        "reconciled_fp_karatsuba_muls_if_Fp_provider": 691234389,
+        "production_duplicate_contraction_calls": 0,
+        "production_selected_producer_count": 1,
+        "production_wall_seconds": 8.559091900009662,
+        "reference_probe_wall_seconds": 5.131320399988908,
+        "route_setup_metrics": {
+          "ec_add_calls": 1222,
+          "ec_adds": 1086,
+          "lll_steps": 22,
+          "extract_B_wall_seconds": 0.005699799978174269
+        },
+        "K_rank_rows": [
+          323,
+          328
+        ],
+        "contract_wall_seconds": 0.005611899949144572,
+        "reference_only_upper_fp_units": 110557440,
+        "all_stage_upper_bound_fp_units": 801802845,
+        "previous_stacked_denominator_delta": 110557440
+      },
+      "exact_parity": {
+        "K_rank_323": true,
+        "K_rows_328": true,
+        "B_orthogonal": true,
+        "plane_witness": [
+          177,
+          124
+        ],
+        "t_hat": 7,
+        "t_hat_matches_t": true,
+        "t_hat_point_eq_Q": true,
+        "D_analytic_equal": true,
+        "negatives": {
+          "omit_origin": true,
+          "corrupt_component": true,
+          "wrong_label": true,
+          "vmod_shift": null
+        },
+        "declared_ball_H40_exact": true,
+        "declared_ball_H16_exact": true,
+        "delta_vs_producer_exact": true,
+        "direct81_reference": {
+          "S81_exact": true,
+          "Sd81_exact": true,
+          "D_dD_exact": true,
+          "c_exact": true,
+          "alpha_exact": true,
+          "beta_exact": true,
+          "fp_mul_ops_total": 46108731,
+          "wall_seconds": 0.6339129999978468
+        },
+        "paired_direct_exact": null,
+        "paired_lifted_identity_exact": true
+      },
+      "legacy_active_counters": {
+        "legacy_orbit_provider": 0,
+        "legacy_direct_stream": 0,
+        "legacy_full_box_table": 0,
+        "legacy_support_orbit": 0,
+        "legacy_route_eval_batch": 0
+      },
+      "references": {
+        "declared_balls": [
+          {
+            "cutoff_H": 16,
+            "keys": 8,
+            "jet_terms": 13,
+            "fp_mul_ops_jet_contraction": 12870,
+            "all_five_channels_81_exact": true,
+            "wall_seconds": 0.3953093999880366
+          },
+          {
+            "cutoff_H": 40,
+            "keys": 21,
+            "jet_terms": 37,
+            "fp_mul_ops_jet_contraction": 36630,
+            "all_five_channels_81_exact": true,
+            "wall_seconds": 0.6514579000067897
+          }
+        ],
+        "delta_n": {
+          "monomial_terms": 7115526,
+          "naive_fp2_muls": 21346578,
+          "naive_fp2_muls_over_r2": 18.066298286431007,
+          "all_exact": true,
+          "wall_seconds": 0.5729397999821231
+        },
+        "paired_lifted": {
+          "total_lifted_muls": 25121628,
+          "direct_paired_exact": null,
+          "wall_seconds": 0.11736179998843
+        },
+        "full_direct81": {
+          "S81_exact": true,
+          "Sd81_exact": true,
+          "D_dD_exact": true,
+          "c_exact": true,
+          "alpha_exact": true,
+          "beta_exact": true,
+          "fp_mul_ops_total": 46108731,
+          "wall_seconds": 0.6339129999978468
+        },
+        "legacy_probe_wall_seconds": 2.732972699974198
+      },
+      "total_wall_seconds": 13.690728200017475,
+      "no_sub_r2_claim": true
+    },
+    {
+      "name": "p16477_r16693",
+      "p": 16477,
+      "r": 16693,
+      "r2": 278656249,
+      "provider": "direct81_box_81",
+      "production_provider": "direct81_box_81",
+      "production_frozen": {
+        "provider": "direct81_box_81",
+        "provider_fp_mul_ops": 0,
+        "box_fp_mul_ops_box": 10867593711,
+        "box_fp_mul_ops_index_mod_r": 2229249992,
+        "box_contraction_fp2_muls": 5508,
+        "box_contraction_counter_units": 27540,
+        "box_fp_mul_ops_total": 10867621251,
+        "active_legacy_counts": {
+          "legacy_orbit_provider": 0,
+          "legacy_direct_stream": 0,
+          "legacy_full_box_table": 0,
+          "legacy_support_orbit": 0,
+          "legacy_route_eval_batch": 0
+        },
+        "output_commitment_sha256": "17dea69058b259acc448bcdd84c217395e53f8c7fdebafb71ac51feb95fcc8e6"
+      },
+      "production": {
+        "producer": {
+          "kind": "direct81_box_scan",
+          "fp_mul_ops_box": 10867593711,
+          "fp_mul_ops_index_mod_r": 2229249992,
+          "points_enumerated": 278656249,
+          "r2_plane_scan": true
+        },
+        "producer_fp_mul_ops": 13096843703,
+        "hs_contraction_fp2_muls": 5508,
+        "hs_contraction_counter_units": 27540,
+        "production_total_counter_units": 13096871243,
+        "production_total_over_r2": 47.00009883144591,
+        "reconciled_fp_karatsuba_muls_if_Fp_provider": 13096860227,
+        "production_duplicate_contraction_calls": 0,
+        "production_selected_producer_count": 1,
+        "production_wall_seconds": 89.14823949994752,
+        "reference_probe_wall_seconds": 151.08885940001346,
+        "route_setup_metrics": {
+          "ec_add_calls": 16852,
+          "ec_adds": 16692,
+          "lll_steps": 30,
+          "extract_B_wall_seconds": 0.029203600017353892
+        },
+        "K_rank_rows": [
+          323,
+          328
+        ],
+        "contract_wall_seconds": 0.010978300007991493,
+        "reference_only_upper_fp_units": 20637407304,
+        "all_stage_upper_bound_fp_units": 33734278547,
+        "previous_stacked_denominator_delta": 20637407304
+      },
+      "exact_parity": {
+        "K_rank_323": true,
+        "K_rows_328": true,
+        "B_orthogonal": true,
+        "plane_witness": [
+          14015,
+          14664
+        ],
+        "t_hat": 7,
+        "t_hat_matches_t": true,
+        "t_hat_point_eq_Q": true,
+        "D_analytic_equal": true,
+        "negatives": {
+          "omit_origin": true,
+          "corrupt_component": true,
+          "wrong_label": true,
+          "vmod_shift": null
+        },
+        "declared_ball_H40_exact": true,
+        "declared_ball_H16_exact": true,
+        "delta_vs_producer_exact": true,
+        "direct81_reference": null,
+        "paired_direct_exact": null,
+        "paired_lifted_identity_exact": true
+      },
+      "legacy_active_counters": {
+        "legacy_orbit_provider": 0,
+        "legacy_direct_stream": 0,
+        "legacy_full_box_table": 0,
+        "legacy_support_orbit": 0,
+        "legacy_route_eval_batch": 0
+      },
+      "references": {
+        "declared_balls": [
+          {
+            "cutoff_H": 16,
+            "keys": 8,
+            "jet_terms": 13,
+            "fp_mul_ops_jet_contraction": 12870,
+            "all_five_channels_81_exact": true,
+            "wall_seconds": 6.708042000012938
+          },
+          {
+            "cutoff_H": 40,
+            "keys": 21,
+            "jet_terms": 37,
+            "fp_mul_ops_jet_contraction": 36630,
+            "all_five_channels_81_exact": true,
+            "wall_seconds": 7.136656099988613
+          }
+        ],
+        "delta_n": {
+          "monomial_terms": 1713660000,
+          "naive_fp2_muls": 5140980000,
+          "naive_fp2_muls_over_r2": 18.44918252667644,
+          "all_exact": true,
+          "wall_seconds": 135.82261370000197
+        },
+        "paired_lifted": {
+          "total_lifted_muls": 73437804,
+          "direct_paired_exact": null,
+          "wall_seconds": 0.9821020999806933
+        },
+        "full_direct81": null,
+        "legacy_probe_wall_seconds": null
+      },
+      "total_wall_seconds": 240.23823499999708,
+      "no_sub_r2_claim": true
+    }
+  ],
+  "production_only_smoke": {
+    "curve": "canonical_p19_r13",
+    "references_disabled": [
+      "declared_balls",
+      "delta_n",
+      "paired_lifted",
+      "legacy_probe",
+      "direct81_reference"
+    ],
+    "production_provider": "block_rank_full_rank",
+    "production_frozen": {
+      "provider": "block_rank_full_rank",
+      "provider_fp_mul_ops": 98865,
+      "box_fp_mul_ops_box": 0,
+      "box_fp_mul_ops_index_mod_r": 0,
+      "box_contraction_fp2_muls": 22680,
+      "box_contraction_counter_units": 113400,
+      "box_fp_mul_ops_total": 113400,
+      "active_legacy_counts": {
+        "legacy_orbit_provider": 0,
+        "legacy_direct_stream": 0,
+        "legacy_full_box_table": 0,
+        "legacy_support_orbit": 0,
+        "legacy_route_eval_batch": 0
+      },
+      "output_commitment_sha256": "e0092342dda95398f5f1f1a19f70c252043ef3f0c97aaf474896bc429ff83bd6"
+    },
+    "production_total_counter_units": 212265,
+    "legacy_active_counters": {
+      "legacy_orbit_provider": 0,
+      "legacy_direct_stream": 0,
+      "legacy_full_box_table": 0,
+      "legacy_support_orbit": 0,
+      "legacy_route_eval_batch": 0
+    },
+    "all_production_invariants": true,
+    "wall_seconds": 1.1157937999814749
+  },
+  "block_rank_result": {
+    "source": "wren-keel 7864f1b / reports/s4-block-rank-factorization.json",
+    "r2": 278656249,
+    "blocks": 129,
+    "sum_block_ranks": 278656249,
+    "rank_sum_equals_r2": true,
+    "full_c0_rank": 2170090,
+    "full_c0_max_cost": 2162529,
+    "sub_87x87_rank": 7569,
+    "sub_87x87_max_cost": 8,
+    "fixed_overhead_27q_405h10": 7560,
+    "actual_cost_total": 278663809,
+    "actual_exceeds_r2_by": 7560,
+    "sub_r2_possible": false,
+    "provider_p15_outer_fp_muls": 163013905665,
+    "provider_p15_output_adds": 112855780845,
+    "provider_p15_total_counter_units_formula": 163013933205,
+    "provider_p15_total_over_r2": 585.0000988314459,
+    "provider_p15_note": "585r^2 and 405r^2 are exact loop counts of the full-rank 5-channel block+residual evaluator; p19..p1087 executed and exact, p15 analytic formula only; p15 direct81 output remains exact 47r^2+27,540."
+  },
+  "crossed_block_support_context": {
+    "source": "wren-keel 25a6073 / reports/s4-crossed-block-support-compression.json",
+    "r2": 278656249,
+    "blocks_found": 129,
+    "max_block_cells": 2170090,
+    "advisor_87x87_L_prime": 278648681,
+    "full_c0_total": 276493720,
+    "actual_expanded_monomials": 278656249,
+    "note": "expanding each block cell costs |S|=r^2 monomial evaluations; charging a block once is valid only in the tensor/block-charging model unless table addresses factor (they do not factor in a digit 2+2 cut for all four addresses)."
+  },
+  "summary": {
+    "row_count": 6,
+    "all_exact": true,
+    "all_legacy_active_zero": true,
+    "all_direct81_reference_exact": true,
+    "production_frozen_before_references": true,
+    "production_only_smoke_exact": true,
+    "p15_production_total_counter_units": 13096871243,
+    "p15_production_total_over_r2": 47.00009883144591,
+    "block_rank_model_p15_total": 278663809,
+    "block_rank_model_p15_over_r2": 1.0000271302008374,
+    "block_provider_p15_formula_over_r2": 585.0000988314459,
+    "sub_r2_verdict": false,
+    "sub_r2_verdict_text": "Refuted for full-rank block model (r^2+7560>r^2) and actual block evaluator (585r^2); direct81 p15 is 47r^2+27540. No sub-r^2 total.",
+    "full_route_100x_claim": false,
+    "full_route_100x_scope": "100x is not claimed; block model is 47x below direct81 but not sub-r^2, actual evaluator is ~12.45x above direct81; downstream full-route scope remains unmeasured."
+  },
+  "advisor_preflight": {
+    "status": "transport_ok_technical_advice",
+    "provider": "codex",
+    "model": "gpt-6.3-astra",
+    "protocol": "official CODEX_HOME=/home/majorplayer/.codex, clean scratch git repo, pure finite-field tensor contraction proposal; first prompt with application words refused, rerun pure-ring returned advice",
+    "evidence": "reports/s4-block-factor-route-integration-advisor.txt",
+    "evidence_sha256": "7a1512dea90fcb7efc8473302f375b0058a4453b902cbda33cb9fa06062fbd4f",
+    "advice": [
+      "Charge setup/table construction, block discovery, rank computation/factorization, transforms, contractions/pair products, output accumulation, residual cells, and final merge separately; charge reused intermediates once.",
+      "Use accounting identity W_total=W_global+sum(W_setup+W_contract+W_accum)+W_R+W_final and verify block/residual disjointness, exact S coverage, M=UV^T, zero off-block entries, and shared (a,b) indices across all four factors.",
+      "Freeze field/input/factor order, block descriptors/ranks/factorization, 81+324 outputs, phase counters/reuse, producer ID and output digest before reference scans; verify derivatives replace exactly their designated factor; verify downstream map separately.",
+      "Actual sub-r^2 requires W_total(r)/r^2 -> 0 with uniform bounds on block counts, dimensions, ranks, setup transitions and residual size; L_prime<r^2 is only a support comparison."
+    ],
+    "resolutions": [
+      "Provider counts table_entries=24r, slot_scale_index_muls=4r, rank_factorization_fp_muls=0, outer_product_fp_muls=585r^2, output_accumulation_fp_adds=405r^2, block_residual_merge_fp_adds=810; hs contraction and route setup ec_adds/lll are separate in the row ledger.",
+      "Wren 25a6073 block coverage/disjointness and 7864f1b full-rank slot matrices are referenced; provider evaluates exact block+residual on p19..p1087 and matches direct81 on S81/Sd81/D_dD/c/alpha/beta.",
+      "Production outputs/counts are frozen with a commitment digest before all references; no reference feeds producer normalization or permutation; direct81 reference is entrywise exact before hs map.",
+      "Sub-r^2 is Refuted for the full-rank block model (r^2+7560) and actual evaluator (585r^2); no 100x/Lp/256-bit claim."
+    ],
+    "history": {
+      "first_attempt": "refused because scratch proposal mentioned elliptic/lattice application words; no technical advice",
+      "second_attempt": "pure finite-field proposal, exit 0, advice recorded above"
+    }
+  },
+  "limits": [
+    "One active producer + hs contraction is the production denominator; balls, Delta_n, paired kernel, direct81 reference and legacy probes run after production freeze and are excluded.",
+    "Block rank full-rank result: every M_B is a partial permutation matrix of rank |B|; sum ranks = r^2, so rank-factorized slot cost is r^2+7560 > r^2 (Wren model) and no sub-r^2 compression is possible for this crossed-block family.",
+    "Implemented block+residual evaluator charges 585 Fp products per cell for 5-channel 81-output outer products plus 405 accumulation additions/cell and 810 merge additions; p19..p1087 measured exactly, p15 formula only (163,013,905,665 outer products).",
+    "p15 exact production route uses direct81 47r^2+27540 counter units; block provider p15 full evaluation was not executed (memory/time), and block model vs actual evaluator units are kept separate.",
+    "No sub-r^2, full-route 100x, Lp[1/2,O(1)], or 256-bit claim; references are probe-only and unmeasured downstream terms are listed."
+  ],
+  "commands": [
+    "scripts/s4_mixed_cut_route_integration.py --provider block_factor --provider-module s4_block_rank_route_provider --provider-function block_rank_component_provider --curves canonical_p19_r13,larger_p37_r31,larger_p67_r73,larger_p313_r349 --out-json /tmp/block_small.json --out-md /tmp/block_small.md",
+    "scripts/s4_mixed_cut_route_integration.py --provider block_factor --provider-module s4_block_rank_route_provider --provider-function block_rank_component_provider --curves larger_p1033_r1087 --out-json /tmp/block_p1087.json --out-md /tmp/block_p1087.md",
+    "scripts/s4_mixed_cut_route_integration.py --provider direct81 --curves p16477_r16693 --out-json /tmp/block_p15_direct.json --out-md /tmp/block_p15_direct.md"
+  ],
+  "command": "assembled from same-runner p19..p1087 block_provider and p15 direct81 receipts; no component-only denominator",
+  "input_sha256": {
+    "scripts/s4_block_rank_route_provider.py": "4521c3da0b32469ddc67bf4478a49f03a72c240d306c5b0deb634a4a29ca2966",
+    "scripts/s4_block_rank_factorization.py": "9b43aea0b9b5623da7bc738742744f41d91956d7622f1c16b4591b7a8d12716c",
+    "scripts/s4_crossed_block_support_compression.py": "c326711f3bc63ec42d7ec9fe2b261fdd0a9eee98eb4d6e3830a91e5077f9502b",
+    "scripts/s4_mixed_cut_route_integration.py": "8563fff37b752eee031af9504276cf22c7981f32bd07da854d616da1413c6d77",
+    "scripts/s4_frontier_compose_all.py": "3fcb1eac8ce57b996542f8a63437d79a3cfab4b083b696f00c778dae0a6b428b",
+    "scripts/s4_jet_direct_output_contraction.py": "d2bc1e5efb5c55c056a819a7412779a518ec3524be1490f7920e53495bdd22cc",
+    "scripts/s4_delta_optimized_circuit.py": "f5ccb6679a4b2bc9f43aa845903d6da852fccf89e7774640c1a3a0646451d7a1",
+    "reports/s4-block-rank-factorization.json": "65b23ed13647076ed1c58ad6f3981acb00d17dc35a1894f784a9c7e618074b40",
+    "reports/s4-crossed-block-support-compression.json": "0620e02e4514781e0070f78a0b3494e58f629583ea4058147e17779b2a21370e",
+    "artifacts/prime-field-formal-source/formal-results.txt": "0eb51e23e50c25f1a9d8641404046b1a5d8fea81b66a65f31c64e49bb3d6eecc",
+    "reports/s4-block-factor-route-integration-advisor.txt": "7a1512dea90fcb7efc8473302f375b0058a4453b902cbda33cb9fa06062fbd4f"
+  },
+  "tool_versions": {
+    "python": "3.14.10",
+    "numpy": "2.5.5",
+    "python_flint": "0.9.0"
+  },
+  "wall_seconds": 286.1071836000192,
+  "peak_rss_kib": 451484,
+  "checks": {
+    "py_compile": {
+      "exit_code": 0,
+      "files": [
+        "scripts/s4_block_rank_route_provider.py",
+        "scripts/s4_mixed_cut_route_integration.py",
+        "scripts/s4_frontier_compose_all.py",
+        "scripts/s4_jet_direct_output_contraction.py",
+        "scripts/s4_block_rank_factorization.py",
+        "scripts/s4_crossed_block_support_compression.py"
+      ]
+    },
+    "pytest_test_box_residue": {
+      "command": "python -m pytest -q tests/test_box_residue.py",
+      "passed": 5,
+      "failed": 0,
+      "wall_seconds": 5.19
+    },
+    "quick_block_provider_seam": {
+      "rows": [
+        "canonical_p19_r13",
+        "larger_p37_r31"
+      ],
+      "all_exact": true,
+      "all_direct81_reference_exact": true,
+      "production_only_smoke": true,
+      "commitment_sha256": "e0092342dda95398f5f1f1a19f70c252043ef3f0c97aaf474896bc429ff83bd6",
+      "script_wall_seconds": 5.154136700031813,
+      "external_wall_seconds_observed": 5.458,
+      "peak_rss_kib": 289292
+    },
+    "git_diff_check": "clean",
+    "formal_results": {
+      "lines": 6,
+      "sha256": "0eb51e23e50c25f1a9d8641404046b1a5d8fea81b66a65f31c64e49bb3d6eecc"
+    }
+  }
+}
