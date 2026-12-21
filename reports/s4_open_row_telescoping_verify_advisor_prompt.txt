@@ -1,0 +1,20 @@
+This is a pure finite-ring algebra verification question.
+
+Let p be prime and r an integer >= 3. For x,y in Z/rZ let F(x,y) in F_p^405 be a table of 405 field elements. For each fixed y define the row sequence F_x = F(x,y) in F_p^405 for x=0,...,r-1, and consider the constant-coefficient recurrence
+  (R)  F_x = a_y (F_{x+1} - F_x) + b_y (F_{x+2} - F_{x+1})   for 0 <= x <= r-3,
+with unknowns a_y,b_y in F_p shared by all x and all 405 coordinates.
+
+Summing (R) over x=0..r-3 gives the four-boundary identity
+  (B)  sum_{x=0}^{r-1} F_x = a_y (F_{r-2} - F_0) + b_y (F_{r-1} - F_1) + F_{r-2} + F_{r-1}.
+
+Candidate reports on an actual 405-element table family (p=19,37,67,313,16477):
+- For p=19, y=0 (r=13): writing D0=F[s+1]-F[s], D1=F[s+2]-F[s+1], R_s=F[s] for s=0..r-3 and stacking all 405*(r-2)=4455 equations, rank(A)=2 and rank([A|R])=3, so (R) has no solution (a_y,b_y). Every row y=0..r-1 is inconsistent for p=19,37,67,313 (13/13, 31/31, 73/73, 349/349 rows).
+- Candidate's pivot solve at p=19,y=0 gives (a,b)=(0,0) and reports "first bad equation x=0, output value(2,2,2,2)".
+- Operations estimate: four boundary sites/row x 405 outputs x r rows, 19 operations per output-row -> 19*405*r = 7695r field operations. For r=13..1087, 7695r > r^2; at r=16693, 7695r=128,452,635 < r^2=278,656,249 and H_max=r^2-7695r=150,203,614; against a fixed 100x threshold B/100=108,676,212.51 where B=10,867,621,251=39r^2+27540 at r=16693, 7695r exceeds B/100 by 19,776,422.49.
+- Controls: a valid synthetic sequence constructed from the recurrence satisfies (R) and (B); an interior unit impulse with zero boundary sites fails; constant 2 over Z/4 has no solution mod 4 but all four solutions mod 2, and its direct sum 26 mod 4 = 2 differs from the boundary formula 0 mod 4.
+
+Questions:
+1. Verify the rank solvability condition rank(A)=rank([A|R]) for (R) and the telescoping identity (B). State any edge cases (e.g. r=2,3) and confirm whether (B) is an exact consequence of (R) over any commutative ring.
+2. If a single row has rank(A)=2 < rank([A|R])=3, does that soundly refute existence of shared (a_y,b_y) for the whole table? What is the cleanest exact pivot-independent certificate of inconsistency (e.g. a left-null vector w with w^T A=0 and w^T R != 0), and is the reported "first bad equation" meaningful when rank(A)=2 is inconsistent (is it dependent on pivot choice and on solving two selected equations)?
+3. Audit the 19*405*r cost model: what operations does it cover, is it an upper or lower bound, and does it omit the cost of determining or verifying (a_y,b_y) over all r-2 rows and 405 outputs? Is "7695r < r^2 iff r > 7695" exact? How should the fixed-threshold comparison and H_max be stated without overclaiming?
+4. Are the synthetic, impulse, and mod-4 controls sufficient? What independent checks should a verifier run (exact ranks for all rows, direct 405 parity vs row sums, bounded r=16693 probe, provider interface)? Any overclaim in saying no shared (a,b) exists, or no sub-r^2 / 100x conclusion?

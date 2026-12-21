@@ -1,0 +1,404 @@
+**The rank argument and telescoping identity are correct, and the reported arithmetic checks out.** However, the empirical rank claims require the actual table to verify independently, and the \(7695r\) estimate is not by itself a lower bound or an end-to-end complexity result.
+
+I independently checked the numerical calculations, enumerated coefficient pairs for synthetic controls, and exhaustively checked the telescoping residual identity on small rings. The supplied checkout contains no actual table or provider implementation, so I distinguish mathematical conclusions from reported experimental results below.
+
+## 1. Rank solvability and telescoping
+
+### Rank condition
+
+Fix \(y\), suppress it from the notation, and index the scalar equations by \(i=(x,j)\), where \(0\leq x\leq r-3\) and \(1\leq j\leq405\).
+
+Define
+
+\[
+A_{i,:}=
+\begin{pmatrix}
+F_{x+1,j}-F_{x,j}&F_{x+2,j}-F_{x+1,j}
+\end{pmatrix},
+\qquad
+R_i=F_{x,j}.
+\]
+
+Then (R) is exactly the linear system
+
+\[
+A\begin{pmatrix}a_y\\b_y\end{pmatrix}=R,
+\qquad
+A\in\mathbb F_p^{405(r-2)\times2}.
+\]
+
+Over a field, the necessary and sufficient condition is
+
+\[
+\boxed{\operatorname{rank}(A)=\operatorname{rank}([A\mid R]).}
+\]
+
+The complete classification is:
+
+| \(\operatorname{rank}(A)\) | \(\operatorname{rank}([A\mid R])\) | Number of solutions |
+|---:|---:|---:|
+| 0 | 0 | \(p^2\) |
+| 0 | 1 | 0 |
+| 1 | 1 | \(p\) |
+| 1 | 2 | 0 |
+| 2 | 2 | 1 |
+| 2 | 3 | 0 |
+
+For \(r=13\), the stated matrix dimensions are correct:
+
+\[
+405(13-2)=4455.
+\]
+
+This field-rank criterion does **not** extend unchanged to arbitrary commutative rings.
+
+### Telescoping identity
+
+Summing the recurrence gives
+
+\[
+\begin{aligned}
+\sum_{x=0}^{r-3}F_x
+&=a_y\sum_{x=0}^{r-3}(F_{x+1}-F_x)
++b_y\sum_{x=0}^{r-3}(F_{x+2}-F_{x+1})\\
+&=a_y(F_{r-2}-F_0)+b_y(F_{r-1}-F_1).
+\end{aligned}
+\]
+
+Adding the two omitted terms proves (B) exactly.
+
+No division, invertibility, characteristic assumption, or primality assumption is needed. The identity holds over every commutative ring, including rings with zero divisors.
+
+More precisely, define the residual
+
+\[
+E_x=F_x-a_y(F_{x+1}-F_x)-b_y(F_{x+2}-F_{x+1}).
+\]
+
+Then
+
+\[
+\boxed{\text{LHS}(B)-\text{RHS}(B)=\sum_{x=0}^{r-3}E_x.}
+\]
+
+This also demonstrates why the converse generally fails: nonzero residuals can cancel.
+
+### Edge cases
+
+| \(r\) | Interpretation |
+|---:|---|
+| 2 | No recurrence equations. Both boundary differences vanish, so (B) is tautological. |
+| 3 | One vector recurrence equation. (B) is equivalent to that equation. |
+| 4 | Two vector equations. All four boundary sites are distinct, but there is no interior site. |
+| \(\geq5\) | Four distinct boundary sites and at least one interior site. |
+
+Although the table indices belong to \(\mathbb Z/r\mathbb Z\), the specified recurrence is an **open-row recurrence**, not a cyclic recurrence. No additional wraparound equations should be imposed.
+
+## 2. Inconsistency and pivot-independent certificates
+
+### Does one inconsistent row suffice?
+
+**Yes.** If the asserted property is
+
+\[
+\forall y\;\exists(a_y,b_y)\;\forall x,j:\ (R),
+\]
+
+then a single inconsistent row refutes it.
+
+It also refutes the stronger assertion that a single pair works globally across every \(y\).
+
+It does not establish that every row is inconsistent. That requires separate evidence for each row.
+
+### Cleanest exact certificate
+
+For the reported rank-\(2\)/rank-\(3\) case, the simplest certificate is a **nonzero \(3\times3\) augmented minor**.
+
+Write three selected scalar equations as
+
+\[
+u_i a+v_i b=c_i.
+\]
+
+Exhibit three indices \(i,j,k\) such that
+
+\[
+\boxed{
+\det
+\begin{pmatrix}
+u_i&v_i&c_i\\
+u_j&v_j&c_j\\
+u_k&v_k&c_k
+\end{pmatrix}
+\ne0\pmod p.
+}
+\]
+
+This simultaneously proves that the coefficient matrix has rank two and the augmented matrix has rank three.
+
+An equivalent left-null certificate follows by writing
+
+\[
+\Delta_{ij}=u_iv_j-u_jv_i.
+\]
+
+Set
+
+\[
+w_i=\Delta_{jk},\qquad
+w_j=\Delta_{ki},\qquad
+w_k=\Delta_{ij},
+\]
+
+with all other entries zero. Then
+
+\[
+w^\top A=0,
+\qquad
+w^\top R=
+\det
+\begin{pmatrix}
+u_i&v_i&c_i\\
+u_j&v_j&c_j\\
+u_k&v_k&c_k
+\end{pmatrix}
+\ne0.
+\]
+
+The verifier needs only the three indexed equations and their source values to check this certificate. It need not trust the candidate's elimination procedure.
+
+### Is the “first bad equation” meaningful?
+
+It is a diagnostic for a **particular candidate solution and traversal order**, not generally an invariant of the inconsistent system.
+
+For example, consider the interior unit impulse
+
+\[
+(F_0,F_1,F_2,F_3,F_4,\ldots)=(0,0,1,0,0,\ldots).
+\]
+
+Its first three augmented rows are
+
+\[
+\begin{pmatrix}
+0&1&0\\
+1&-1&0\\
+-1&0&1
+\end{pmatrix}.
+\]
+
+I independently enumerated the coefficient pairs modulo 19:
+
+| Equations selected for solving | Candidate \((a,b)\) | Failing equation |
+|---|---:|---:|
+| \(0,1\) | \((0,0)\) | \(2\) |
+| \(0,2\) | \((18,0)\) | \(1\) |
+| \(1,2\) | \((18,18)\) | \(0\) |
+
+All three describe the same inconsistent system. Indeed, adding the three equations produces \(0=1\).
+
+Consequently, the reported \((0,0)\) and first failure at \(x=0\) are not inherently contradictory. A reproducible report should include:
+
+- The two selected pivot equation indices.
+- Their nonzero coefficient determinant.
+- The resulting candidate pair.
+- The failing scalar equation and its residual.
+- Preferably, the corresponding augmented minor or left-null certificate.
+
+The label `value(2,2,2,2)` alone is insufficient to reconstruct the certificate without the coordinate mapping and field values.
+
+## 3. Cost-model audit
+
+### What does \(19\cdot405r\) count?
+
+The multiplication is correct:
+
+\[
+19\cdot405r=7695r.
+\]
+
+But the factor 19 needs an explicit operation ledger.
+
+For supplied coefficients and already available boundary values, direct evaluation of (B) requires, per coordinate per row:
+
+| Operation | Count |
+|---|---:|
+| Field subtractions | 2 |
+| Field multiplications | 2 |
+| Field additions | 3 |
+| **Total** | **7** |
+
+Accumulating the resulting row sums across all \(y\) requires another \(405(r-1)\) additions.
+
+Thus one straightforward arithmetic count, **excluding boundary-value generation and coefficient determination**, is
+
+\[
+405\bigl(7r+(r-1)\bigr)=405(8r-1).
+\]
+
+This is an evaluation upper bound under the stated assumptions, not an optimality claim.
+
+The proposed 19-operation count may incorporate additional work, but that cannot be established from the formula alone. In particular, it is not justified as a necessary lower bound.
+
+### Does it include determining or verifying coefficients?
+
+Not explicitly.
+
+There are
+
+\[
+405(r-2)
+\]
+
+scalar equations per row and
+
+\[
+405r(r-2)
+\]
+
+across the table.
+
+Determining a candidate from two independent equations is distinct from verifying that candidate against every equation. A straightforward exhaustive verification has quadratic work in \(r\), with 405 held constant.
+
+At \(r=16693\), the equation counts are:
+
+| Quantity | Exact count |
+|---|---:|
+| Scalar equations per row | 6,759,855 |
+| Scalar equations across all rows | 112,842,259,515 |
+| Boundary sites across all rows | 66,772 |
+
+The cost assessment must distinguish one-time preprocessing, coefficient determination, validity verification, boundary-value generation, evaluation, and aggregation. Whether preprocessing can be amortized is a separate assumption.
+
+### Numerical comparisons
+
+For positive \(r\),
+
+\[
+7695r<r^2
+\iff 7695<r.
+\]
+
+This is exact. Equality occurs at \(r=7695\).
+
+I independently recomputed the figures for \(r=16693\):
+
+| Quantity | Verified value |
+|---|---:|
+| \(r^2\) | 278,656,249 |
+| \(7695r\) | 128,452,635 |
+| \(r^2-7695r\) | 150,203,614 |
+| \(39r^2+27540\) | 10,867,621,251 |
+| \(B/100\) | 108,676,212.51 |
+| \(7695r-B/100\) | 19,776,422.49 |
+| \(B/(7695r)\) | approximately 84.6041 |
+
+All the reported arithmetic is correct.
+
+If total cost is modeled as
+
+\[
+C=7695r+H,
+\]
+
+then at this parameter:
+
+- \(C\leq r^2\) permits \(H\leq150,203,614\).
+- \(C<r^2\) requires \(H<150,203,614\), or at most **150,203,613** integer operations.
+- The modeled \(7695r\) component already exceeds the fixed \(100\times\) threshold.
+
+Therefore, \(H_{\max}=150,203,614\) is the **break-even headroom**, not the maximum integer overhead for a strict improvement.
+
+The fixed-threshold comparison is conditional on the cost model and comparable operation units. It does not establish an unconditional impossibility result. In particular, an upper bound exceeding a threshold does not prove that the actual cost must exceed it.
+
+## 4. Controls and independent verification
+
+### Controls
+
+I independently enumerated all coefficient pairs for the following length-13 examples, embedding each scalar sequence into one coordinate of an otherwise zero vector.
+
+| Control | Ring | Pairs satisfying (R) | Pairs satisfying (B) |
+|---|---|---:|---:|
+| Valid synthetic recurrence | \(\mathbb F_{19}\) | 1 | 19 |
+| Interior unit impulse | \(\mathbb F_{19}\) | 0 | 0 |
+| Opposite interior impulses | \(\mathbb F_{19}\) | 0 | 361 |
+| Constant 2 | \(\mathbb Z/4\mathbb Z\) | 0 | 0 |
+| Constant 2 reduced modulo 2 | \(\mathbb F_2\) | 4 | 4 |
+
+For the positive control I used
+
+\[
+F_{2k}=2^k,\qquad F_{2k+1}=0
+\]
+
+modulo 19, whose unique recurrence coefficients are \((1,1)\).
+
+The supplied mod-4 control is also correct:
+
+\[
+\sum_{x=0}^{12}2=26\equiv2\pmod4,
+\]
+
+whereas all differences vanish and the boundary expression is
+
+\[
+2+2\equiv0\pmod4.
+\]
+
+Reduction modulo 2 loses the obstruction completely.
+
+**The most important additional control is cancellation.** Take
+
+\[
+F=(0,0,1,-1,0,\ldots,0).
+\]
+
+All boundary values and the total sum vanish. Consequently (B) holds for every coefficient pair, yet (R) is inconsistent: its first two equations force \(b=0\) and then \(a=0\), contradicting the third.
+
+This decisively shows that failure of (R) does not by itself establish failure of (B).
+
+I also exhaustively checked the residual identity for scalar sequences of lengths \(2\) through \(6\):
+
+| Ring | Sequence/coefficient combinations checked | Failures |
+|---|---:|---:|
+| \(\mathbb Z/2\mathbb Z\) | 496 | 0 |
+| \(\mathbb Z/3\mathbb Z\) | 9,801 | 0 |
+| \(\mathbb Z/4\mathbb Z\) | 87,296 | 0 |
+
+These are useful implementation controls; the telescoping proof itself establishes the general result.
+
+### Independent verifier checklist
+
+| Check | Acceptance criterion |
+|---|---|
+| Source identity | Record the table or provider version, parameters, coordinate ordering, and field representation. |
+| Exact row ranks | Independently compute both ranks using modular arithmetic, not floating-point rank estimation. |
+| Inconsistency certificates | Reconstruct the indexed equations from the original values and check the nonzero minor or left-null witness. |
+| All-row claims | Check every claimed \(y\) separately and report consistent, inconsistent, and untested counts. |
+| Direct sums | Compare all 405 coordinate totals computed directly with independently accumulated row sums. |
+| Boundary identity | Check predicted and direct sums per row, not merely after global aggregation. |
+| Parity/output semantics | Compare through the actual defined output transformation; do not assume an unspecified parity operation is equivalent to field summation. |
+| Large-parameter probe | State the exact tested subset and distinguish a decisive counterexample from an inconclusive passing sample. |
+| Provider interface | Verify indexing, coordinate mapping, normalization, and agreement with independently available source values. |
+| Cost accounting | Separate arithmetic, value generation, coefficient acquisition, verification, preprocessing, and aggregation. |
+
+A bounded probe can establish a universal claim's falsity if it produces an exact contradictory witness. Passing a bounded sample cannot establish universal validity.
+
+## Final assessment
+
+| Claim | Assessment |
+|---|---|
+| Rank equality characterizes solvability over \(\mathbb F_p\) | **Verified mathematically** |
+| (R) implies (B) over every commutative ring | **Verified mathematically** |
+| Rank \(2<3\) refutes the specified shared-coefficient recurrence for that row | **Verified mathematically** |
+| One inconsistent row refutes the whole-table recurrence requirement | **Verified mathematically** |
+| Reported actual-table ranks and row counts | **Not independently verified — source data unavailable** |
+| First bad equation is a canonical inconsistency certificate | **Refuted** |
+| Reported numerical cost comparisons | **Verified arithmetically** |
+| \(7695r\) is a necessary cost lower bound | **Not established** |
+| Failure of (R) excludes (B) or other boundary identities | **Refuted in general** |
+| Failure of this recurrence excludes every subquadratic or \(100\times\) method | **Not established** |
+
+The strongest defensible conclusion, conditional on confirming the reported rank witness, is:
+
+> The specified two-coefficient open-row recurrence is inconsistent on the witnessed table row, and therefore cannot hold as a universal representation of that table family. The proposed \(7695r\) evaluation model falls below \(r^2\) at \(r=16693\) but exceeds the stated fixed \(100\times\) operation budget. Neither observation establishes a general complexity lower bound or excludes alternative identities.

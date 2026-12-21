@@ -1,0 +1,1266 @@
+{
+  "gate": "s4-open-row-telescoping-verify",
+  "status": "Verified 0ca1912 open-row telescoping refutation: p19 row0 rank(A)=2<rank([A|R])=3 with explicit 3x3 minor det 10; all primary rows p19..p313 inconsistent; direct 405 parity exact; p15 row0 inconsistent; 7695r cost arithmetic exact with conditional 100x shortfall. No 100x/sub-r2/Lp/256-bit claim.",
+  "verified": "All p19..p313 primary rows inconsistent with exact rank certificates; p19 row0 pivot solve (a,b)=(0,0), first_bad flat 80 value(2,2,2,2), 3x3 minor det 10 and left-null witness (4,0,10); secondary vary-j and slot s1s3 rows inconsistent on p19..p67; direct 405 parity exact; p15 row0 inconsistent and bounded 6/6 probe exact by two methods; synthetic (valid/impulse/mod4/cancellation/r=2,3,4 residual) controls pass; cost and 100x arithmetic exact; provider calls exact.",
+  "narrowed": "first_bad at p19 row 0 is diagnostic for the candidate's pivot solution (pivot equations 0,1; a=b=0; first mismatch flat index 80, x=0 output 80, residual 18 mod 19), not pivot-independent; an explicit 3x3 augmented minor on rows (0,1,80) has det 10 mod 19 and left-null witness (4,0,10) (w^T A=0, w^T R=10). A single inconsistent row refutes shared (a_y,b_y), but it does not by itself exclude the boundary identity (B) or alternative recurrences; all p19..p313 primary rows are independently inconsistent. 19*405*r=7695r is an operation estimate (conditional 12+7 breakdown), not a lower bound; exhaustive coefficient verification adds O(r^2) equations and cross-row aggregation adds 405(r-1) adds; H_max=150,203,614 is break-even (strict <r^2 needs H<=150,203,613); 100x threshold comparison is conditional on the 6837dcc baseline B=39r^2+27540 and comparable op units. p15 bounded probe outputs are all zero for slot triple (0,0,0) x 6 slot3 variants and are verified by two independent summation methods but are weak parity evidence. Provider 'no division used' is imprecise: the recurrence is division-free but the solver extracts (a,b) using modular inverses. C,dC come from the pinned check_formal.frames builder; v,w, perm/coeffs/tabs, rows, solver, direct parity and costs are independently rebuilt.",
+  "checks": {
+    "curves_match_candidate": true,
+    "output_labels_match_candidate": true,
+    "script_hash_exact": true,
+    "candidate_replay_non_timing_equal": true,
+    "primary_rows_exact": true,
+    "secondary_rows_exact": true,
+    "p15_row0_exact": true,
+    "p15_bounded_probe_exact": true,
+    "cost_table_exact": true,
+    "provider_exact": true,
+    "verdict_fields_exact": true,
+    "advisor_preflight_recorded": true,
+    "controls_all_pass": true
+  },
+  "primary_results": [
+    {
+      "consistent_rows": 0,
+      "inconsistent_rows": 13,
+      "total_rows": 13,
+      "first_inconsistent": {
+        "row_y": 0,
+        "rank_A": 2,
+        "rank_aug": 3,
+        "a": 0,
+        "b": 0,
+        "pivot_indices": [
+          0,
+          1
+        ],
+        "first_bad": {
+          "flat_index": 80,
+          "x": 0,
+          "output_index": 80,
+          "output_label": "value(2, 2, 2, 2)"
+        },
+        "certificate": {
+          "pivot_indices": [
+            0,
+            1,
+            80
+          ],
+          "flat_index": 80,
+          "det2": 10,
+          "det3": 10,
+          "left_null": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              80,
+              10
+            ]
+          ],
+          "residual": 18
+        },
+        "boundary_mismatch_outputs_on_row": 389
+      },
+      "row0_certificate": {
+        "row_y": 0,
+        "consistent": false,
+        "rank_A": 2,
+        "rank_aug": 3,
+        "a": 0,
+        "b": 0,
+        "pivot_indices": [
+          0,
+          1
+        ],
+        "first_bad": {
+          "flat_index": 80,
+          "x": 0,
+          "output_index": 80,
+          "output_label": "value(2, 2, 2, 2)"
+        },
+        "certificate": {
+          "pivot_indices": [
+            0,
+            1,
+            80
+          ],
+          "flat_index": 80,
+          "det2": 10,
+          "det3": 10,
+          "left_null": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              80,
+              10
+            ]
+          ],
+          "residual": 18
+        },
+        "equations": 4455,
+        "boundary_mismatch_outputs": 389
+      },
+      "boundary_mismatch_rows": 13,
+      "boundary_mismatch_outputs": 5009,
+      "direct_405_parity": {
+        "exact": true,
+        "mismatches": 0,
+        "checked_outputs": 405
+      },
+      "curve": "canonical_p19_r13",
+      "p": 19,
+      "r": 13,
+      "vary": "h",
+      "wall_seconds": 0.025
+    },
+    {
+      "consistent_rows": 0,
+      "inconsistent_rows": 31,
+      "total_rows": 31,
+      "first_inconsistent": {
+        "row_y": 0,
+        "rank_A": 2,
+        "rank_aug": 3,
+        "a": 0,
+        "b": 0,
+        "pivot_indices": [
+          0,
+          1
+        ],
+        "first_bad": {
+          "flat_index": 80,
+          "x": 0,
+          "output_index": 80,
+          "output_label": "value(2, 2, 2, 2)"
+        },
+        "certificate": {
+          "pivot_indices": [
+            0,
+            1,
+            80
+          ],
+          "flat_index": 80,
+          "det2": 10,
+          "det3": 10,
+          "left_null": [
+            [
+              0,
+              25
+            ],
+            [
+              1,
+              32
+            ],
+            [
+              80,
+              10
+            ]
+          ],
+          "residual": 36
+        },
+        "boundary_mismatch_outputs_on_row": 389
+      },
+      "row0_certificate": {
+        "row_y": 0,
+        "consistent": false,
+        "rank_A": 2,
+        "rank_aug": 3,
+        "a": 0,
+        "b": 0,
+        "pivot_indices": [
+          0,
+          1
+        ],
+        "first_bad": {
+          "flat_index": 80,
+          "x": 0,
+          "output_index": 80,
+          "output_label": "value(2, 2, 2, 2)"
+        },
+        "certificate": {
+          "pivot_indices": [
+            0,
+            1,
+            80
+          ],
+          "flat_index": 80,
+          "det2": 10,
+          "det3": 10,
+          "left_null": [
+            [
+              0,
+              25
+            ],
+            [
+              1,
+              32
+            ],
+            [
+              80,
+              10
+            ]
+          ],
+          "residual": 36
+        },
+        "equations": 11745,
+        "boundary_mismatch_outputs": 389
+      },
+      "boundary_mismatch_rows": 31,
+      "boundary_mismatch_outputs": 12198,
+      "direct_405_parity": {
+        "exact": true,
+        "mismatches": 0,
+        "checked_outputs": 405
+      },
+      "curve": "larger_p37_r31",
+      "p": 37,
+      "r": 31,
+      "vary": "h",
+      "wall_seconds": 0.065
+    },
+    {
+      "consistent_rows": 0,
+      "inconsistent_rows": 73,
+      "total_rows": 73,
+      "first_inconsistent": {
+        "row_y": 0,
+        "rank_A": 2,
+        "rank_aug": 3,
+        "a": 0,
+        "b": 0,
+        "pivot_indices": [
+          0,
+          1
+        ],
+        "first_bad": {
+          "flat_index": 80,
+          "x": 0,
+          "output_index": 80,
+          "output_label": "value(2, 2, 2, 2)"
+        },
+        "certificate": {
+          "pivot_indices": [
+            0,
+            1,
+            80
+          ],
+          "flat_index": 80,
+          "det2": 22,
+          "det3": 22,
+          "left_null": [
+            [
+              0,
+              10
+            ],
+            [
+              1,
+              61
+            ],
+            [
+              80,
+              22
+            ]
+          ],
+          "residual": 66
+        },
+        "boundary_mismatch_outputs_on_row": 391
+      },
+      "row0_certificate": {
+        "row_y": 0,
+        "consistent": false,
+        "rank_A": 2,
+        "rank_aug": 3,
+        "a": 0,
+        "b": 0,
+        "pivot_indices": [
+          0,
+          1
+        ],
+        "first_bad": {
+          "flat_index": 80,
+          "x": 0,
+          "output_index": 80,
+          "output_label": "value(2, 2, 2, 2)"
+        },
+        "certificate": {
+          "pivot_indices": [
+            0,
+            1,
+            80
+          ],
+          "flat_index": 80,
+          "det2": 22,
+          "det3": 22,
+          "left_null": [
+            [
+              0,
+              10
+            ],
+            [
+              1,
+              61
+            ],
+            [
+              80,
+              22
+            ]
+          ],
+          "residual": 66
+        },
+        "equations": 28755,
+        "boundary_mismatch_outputs": 391
+      },
+      "boundary_mismatch_rows": 73,
+      "boundary_mismatch_outputs": 29075,
+      "direct_405_parity": {
+        "exact": true,
+        "mismatches": 0,
+        "checked_outputs": 405
+      },
+      "curve": "larger_p67_r73",
+      "p": 67,
+      "r": 73,
+      "vary": "h",
+      "wall_seconds": 0.242
+    },
+    {
+      "consistent_rows": 0,
+      "inconsistent_rows": 349,
+      "total_rows": 349,
+      "first_inconsistent": {
+        "row_y": 0,
+        "rank_A": 2,
+        "rank_aug": 3,
+        "a": 0,
+        "b": 0,
+        "pivot_indices": [
+          0,
+          1
+        ],
+        "first_bad": {
+          "flat_index": 80,
+          "x": 0,
+          "output_index": 80,
+          "output_label": "value(2, 2, 2, 2)"
+        },
+        "certificate": {
+          "pivot_indices": [
+            0,
+            1,
+            80
+          ],
+          "flat_index": 80,
+          "det2": 53,
+          "det3": 53,
+          "left_null": [
+            [
+              0,
+              278
+            ],
+            [
+              1,
+              134
+            ],
+            [
+              80,
+              53
+            ]
+          ],
+          "residual": 312
+        },
+        "boundary_mismatch_outputs_on_row": 403
+      },
+      "row0_certificate": {
+        "row_y": 0,
+        "consistent": false,
+        "rank_A": 2,
+        "rank_aug": 3,
+        "a": 0,
+        "b": 0,
+        "pivot_indices": [
+          0,
+          1
+        ],
+        "first_bad": {
+          "flat_index": 80,
+          "x": 0,
+          "output_index": 80,
+          "output_label": "value(2, 2, 2, 2)"
+        },
+        "certificate": {
+          "pivot_indices": [
+            0,
+            1,
+            80
+          ],
+          "flat_index": 80,
+          "det2": 53,
+          "det3": 53,
+          "left_null": [
+            [
+              0,
+              278
+            ],
+            [
+              1,
+              134
+            ],
+            [
+              80,
+              53
+            ]
+          ],
+          "residual": 312
+        },
+        "equations": 140535,
+        "boundary_mismatch_outputs": 403
+      },
+      "boundary_mismatch_rows": 349,
+      "boundary_mismatch_outputs": 140896,
+      "direct_405_parity": {
+        "exact": true,
+        "mismatches": 0,
+        "checked_outputs": 405
+      },
+      "curve": "larger_p313_r349",
+      "p": 313,
+      "r": 349,
+      "vary": "h",
+      "wall_seconds": 3.98
+    }
+  ],
+  "secondary_results": [
+    {
+      "consistent_rows": 0,
+      "inconsistent_rows": 13,
+      "total_rows": 13,
+      "first_inconsistent": {
+        "row_y": 0,
+        "rank_A": 2,
+        "rank_aug": 3,
+        "a": 0,
+        "b": 0,
+        "pivot_indices": [
+          0,
+          1
+        ],
+        "first_bad": {
+          "flat_index": 80,
+          "x": 0,
+          "output_index": 80,
+          "output_label": "value(2, 2, 2, 2)"
+        },
+        "certificate": {
+          "pivot_indices": [
+            0,
+            1,
+            80
+          ],
+          "flat_index": 80,
+          "det2": 3,
+          "det3": 3,
+          "left_null": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              80,
+              3
+            ]
+          ],
+          "residual": 18
+        },
+        "boundary_mismatch_outputs_on_row": 389
+      },
+      "row0_certificate": {
+        "row_y": 0,
+        "consistent": false,
+        "rank_A": 2,
+        "rank_aug": 3,
+        "a": 0,
+        "b": 0,
+        "pivot_indices": [
+          0,
+          1
+        ],
+        "first_bad": {
+          "flat_index": 80,
+          "x": 0,
+          "output_index": 80,
+          "output_label": "value(2, 2, 2, 2)"
+        },
+        "certificate": {
+          "pivot_indices": [
+            0,
+            1,
+            80
+          ],
+          "flat_index": 80,
+          "det2": 3,
+          "det3": 3,
+          "left_null": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              80,
+              3
+            ]
+          ],
+          "residual": 18
+        },
+        "equations": 4455,
+        "boundary_mismatch_outputs": 389
+      },
+      "boundary_mismatch_rows": 13,
+      "boundary_mismatch_outputs": 5009,
+      "direct_405_parity": null,
+      "curve": "canonical_p19_r13",
+      "p": 19,
+      "r": 13,
+      "vary": "j",
+      "wall_seconds": 0.022
+    },
+    {
+      "consistent_rows": 0,
+      "inconsistent_rows": 13,
+      "total_rows": 13,
+      "first_inconsistent": {
+        "row_y": 0,
+        "rank_A": 2,
+        "rank_aug": 3,
+        "a": 0,
+        "b": 0,
+        "pivot_indices": [
+          2,
+          5
+        ],
+        "first_bad": {
+          "flat_index": 80,
+          "x": 0,
+          "output_index": 80,
+          "output_label": "slot_value(2, 2, 2, 2)"
+        },
+        "certificate": {
+          "pivot_indices": [
+            2,
+            5,
+            80
+          ],
+          "flat_index": 80,
+          "det2": 17,
+          "det3": 17,
+          "left_null": [
+            [
+              2,
+              8
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              80,
+              17
+            ]
+          ],
+          "residual": 18
+        }
+      },
+      "boundary_mismatch_outputs": 4566,
+      "curve": "canonical_p19_r13",
+      "p": 19,
+      "r": 13,
+      "basis": "s1s3",
+      "wall_seconds": 0.021
+    },
+    {
+      "consistent_rows": 0,
+      "inconsistent_rows": 31,
+      "total_rows": 31,
+      "first_inconsistent": {
+        "row_y": 0,
+        "rank_A": 2,
+        "rank_aug": 3,
+        "a": 0,
+        "b": 0,
+        "pivot_indices": [
+          0,
+          1
+        ],
+        "first_bad": {
+          "flat_index": 80,
+          "x": 0,
+          "output_index": 80,
+          "output_label": "value(2, 2, 2, 2)"
+        },
+        "certificate": {
+          "pivot_indices": [
+            0,
+            1,
+            80
+          ],
+          "flat_index": 80,
+          "det2": 14,
+          "det3": 14,
+          "left_null": [
+            [
+              0,
+              31
+            ],
+            [
+              1,
+              32
+            ],
+            [
+              80,
+              14
+            ]
+          ],
+          "residual": 36
+        },
+        "boundary_mismatch_outputs_on_row": 389
+      },
+      "row0_certificate": {
+        "row_y": 0,
+        "consistent": false,
+        "rank_A": 2,
+        "rank_aug": 3,
+        "a": 0,
+        "b": 0,
+        "pivot_indices": [
+          0,
+          1
+        ],
+        "first_bad": {
+          "flat_index": 80,
+          "x": 0,
+          "output_index": 80,
+          "output_label": "value(2, 2, 2, 2)"
+        },
+        "certificate": {
+          "pivot_indices": [
+            0,
+            1,
+            80
+          ],
+          "flat_index": 80,
+          "det2": 14,
+          "det3": 14,
+          "left_null": [
+            [
+              0,
+              31
+            ],
+            [
+              1,
+              32
+            ],
+            [
+              80,
+              14
+            ]
+          ],
+          "residual": 36
+        },
+        "equations": 11745,
+        "boundary_mismatch_outputs": 389
+      },
+      "boundary_mismatch_rows": 31,
+      "boundary_mismatch_outputs": 12207,
+      "direct_405_parity": null,
+      "curve": "larger_p37_r31",
+      "p": 37,
+      "r": 31,
+      "vary": "j",
+      "wall_seconds": 0.058
+    },
+    {
+      "consistent_rows": 0,
+      "inconsistent_rows": 31,
+      "total_rows": 31,
+      "first_inconsistent": {
+        "row_y": 0,
+        "rank_A": 2,
+        "rank_aug": 3,
+        "a": 0,
+        "b": 0,
+        "pivot_indices": [
+          2,
+          5
+        ],
+        "first_bad": {
+          "flat_index": 80,
+          "x": 0,
+          "output_index": 80,
+          "output_label": "slot_value(2, 2, 2, 2)"
+        },
+        "certificate": {
+          "pivot_indices": [
+            2,
+            5,
+            80
+          ],
+          "flat_index": 80,
+          "det2": 16,
+          "det3": 16,
+          "left_null": [
+            [
+              2,
+              24
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              80,
+              16
+            ]
+          ],
+          "residual": 36
+        }
+      },
+      "boundary_mismatch_outputs": 11693,
+      "curve": "larger_p37_r31",
+      "p": 37,
+      "r": 31,
+      "basis": "s1s3",
+      "wall_seconds": 0.06
+    },
+    {
+      "consistent_rows": 0,
+      "inconsistent_rows": 73,
+      "total_rows": 73,
+      "first_inconsistent": {
+        "row_y": 0,
+        "rank_A": 2,
+        "rank_aug": 3,
+        "a": 0,
+        "b": 0,
+        "pivot_indices": [
+          0,
+          1
+        ],
+        "first_bad": {
+          "flat_index": 80,
+          "x": 0,
+          "output_index": 80,
+          "output_label": "value(2, 2, 2, 2)"
+        },
+        "certificate": {
+          "pivot_indices": [
+            0,
+            1,
+            80
+          ],
+          "flat_index": 80,
+          "det2": 38,
+          "det3": 38,
+          "left_null": [
+            [
+              0,
+              25
+            ],
+            [
+              1,
+              61
+            ],
+            [
+              80,
+              38
+            ]
+          ],
+          "residual": 66
+        },
+        "boundary_mismatch_outputs_on_row": 391
+      },
+      "row0_certificate": {
+        "row_y": 0,
+        "consistent": false,
+        "rank_A": 2,
+        "rank_aug": 3,
+        "a": 0,
+        "b": 0,
+        "pivot_indices": [
+          0,
+          1
+        ],
+        "first_bad": {
+          "flat_index": 80,
+          "x": 0,
+          "output_index": 80,
+          "output_label": "value(2, 2, 2, 2)"
+        },
+        "certificate": {
+          "pivot_indices": [
+            0,
+            1,
+            80
+          ],
+          "flat_index": 80,
+          "det2": 38,
+          "det3": 38,
+          "left_null": [
+            [
+              0,
+              25
+            ],
+            [
+              1,
+              61
+            ],
+            [
+              80,
+              38
+            ]
+          ],
+          "residual": 66
+        },
+        "equations": 28755,
+        "boundary_mismatch_outputs": 391
+      },
+      "boundary_mismatch_rows": 73,
+      "boundary_mismatch_outputs": 29085,
+      "direct_405_parity": null,
+      "curve": "larger_p67_r73",
+      "p": 67,
+      "r": 73,
+      "vary": "j",
+      "wall_seconds": 0.211
+    },
+    {
+      "consistent_rows": 0,
+      "inconsistent_rows": 73,
+      "total_rows": 73,
+      "first_inconsistent": {
+        "row_y": 0,
+        "rank_A": 2,
+        "rank_aug": 3,
+        "a": 0,
+        "b": 0,
+        "pivot_indices": [
+          2,
+          5
+        ],
+        "first_bad": {
+          "flat_index": 80,
+          "x": 0,
+          "output_index": 80,
+          "output_label": "slot_value(2, 2, 2, 2)"
+        },
+        "certificate": {
+          "pivot_indices": [
+            2,
+            5,
+            80
+          ],
+          "flat_index": 80,
+          "det2": 58,
+          "det3": 58,
+          "left_null": [
+            [
+              2,
+              0
+            ],
+            [
+              5,
+              38
+            ],
+            [
+              80,
+              58
+            ]
+          ],
+          "residual": 66
+        }
+      },
+      "boundary_mismatch_outputs": 28844,
+      "curve": "larger_p67_r73",
+      "p": 67,
+      "r": 73,
+      "basis": "s1s3",
+      "wall_seconds": 0.216
+    }
+  ],
+  "p15_row0": {
+    "curve": "p15_p16477_r16693",
+    "row_y": 0,
+    "consistent": false,
+    "rank_A": 2,
+    "rank_aug": 3,
+    "a": 0,
+    "b": 0,
+    "pivot_indices": [
+      0,
+      1
+    ],
+    "first_bad": {
+      "flat_index": 80,
+      "x": 0,
+      "output_index": 80,
+      "output_label": "value(2, 2, 2, 2)"
+    },
+    "certificate": {
+      "pivot_indices": [
+        0,
+        1,
+        80
+      ],
+      "flat_index": 80,
+      "det2": 11687,
+      "det3": 11687,
+      "left_null": [
+        [
+          0,
+          14402
+        ],
+        [
+          1,
+          6764
+        ],
+        [
+          80,
+          11687
+        ]
+      ],
+      "residual": 16476
+    },
+    "equations": 6759855
+  },
+  "p15_bounded": {
+    "curve": "p15_p16477_r16693",
+    "p": 16477,
+    "r": 16693,
+    "probe": "slot triple (0,0,0) x 6 slot3 variants",
+    "direct": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "row": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate_direct": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate_block": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "parity": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "matches_candidate": true,
+    "all_exact": true,
+    "all_zero": true
+  },
+  "controls": {
+    "valid_synthetic": {
+      "p": 19,
+      "r": 13,
+      "a": 3,
+      "b": 5,
+      "recurrence_exact": true,
+      "four_boundary_identity_exact": true,
+      "solver_consistent": true,
+      "solver_rank_A": 2,
+      "solver_rank_aug": 2,
+      "solver_a": 3,
+      "solver_b": 5
+    },
+    "interior_impulse": {
+      "p": 101,
+      "r": 13,
+      "impulse_position": 5,
+      "boundaries_zero": true,
+      "solver_consistent": false,
+      "rank_A": 2,
+      "rank_aug": 3,
+      "first_bad": {
+        "flat_index": 2025,
+        "x": 5,
+        "output_index": 0,
+        "output_label": "value(0, 0, 0, 0)"
+      },
+      "boundary_formula_sum": 0,
+      "direct_sum": 1,
+      "invalidated": true
+    },
+    "constant_2_mod4": {
+      "r": 13,
+      "constant": 2,
+      "solutions_mod4": [],
+      "consistent_mod4": false,
+      "solutions_mod2": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "consistent_mod2": true,
+      "direct_sum_mod4": 2,
+      "boundary_formula_mod4": 0,
+      "boundary_mismatch_mod4": true,
+      "control_pass": true
+    },
+    "cancellation_control": {
+      "p": 19,
+      "r": 13,
+      "F2": 1,
+      "F3": 18,
+      "boundary_identity_holds_for_all_a_b": true,
+      "recurrence_consistent": false,
+      "rank_A": 2,
+      "rank_aug": 3,
+      "first_bad": {
+        "flat_index": 810,
+        "x": 2,
+        "output_index": 0,
+        "output_label": "value(0, 0, 0, 0)"
+      }
+    },
+    "edge_residual_identity": {
+      "r_values": [
+        2,
+        3,
+        4
+      ],
+      "moduli": [
+        19,
+        4
+      ],
+      "checked": 69,
+      "all_exact": true
+    }
+  },
+  "cost_rows": [
+    {
+      "name": "canonical_p19_r13",
+      "r": 13,
+      "r2": 169,
+      "cost_19_405_r": 100035,
+      "cost_8r_minus_1_405": 41715,
+      "below_r2": false,
+      "H_max_break_even": -99866,
+      "H_max_strict_integer": -99867
+    },
+    {
+      "name": "larger_p37_r31",
+      "r": 31,
+      "r2": 961,
+      "cost_19_405_r": 238545,
+      "cost_8r_minus_1_405": 100035,
+      "below_r2": false,
+      "H_max_break_even": -237584,
+      "H_max_strict_integer": -237585
+    },
+    {
+      "name": "larger_p67_r73",
+      "r": 73,
+      "r2": 5329,
+      "cost_19_405_r": 561735,
+      "cost_8r_minus_1_405": 236115,
+      "below_r2": false,
+      "H_max_break_even": -556406,
+      "H_max_strict_integer": -556407
+    },
+    {
+      "name": "larger_p313_r349",
+      "r": 349,
+      "r2": 121801,
+      "cost_19_405_r": 2685555,
+      "cost_8r_minus_1_405": 1130355,
+      "below_r2": false,
+      "H_max_break_even": -2563754,
+      "H_max_strict_integer": -2563755
+    },
+    {
+      "name": "larger_p1033_r1087",
+      "r": 1087,
+      "r2": 1181569,
+      "cost_19_405_r": 8364465,
+      "cost_8r_minus_1_405": 3521475,
+      "below_r2": false,
+      "H_max_break_even": -7182896,
+      "H_max_strict_integer": -7182897
+    },
+    {
+      "name": "p15_p16477_r16693",
+      "r": 16693,
+      "r2": 278656249,
+      "cost_19_405_r": 128452635,
+      "cost_8r_minus_1_405": 54084915,
+      "below_r2": true,
+      "H_max_break_even": 150203614,
+      "H_max_strict_integer": 150203613,
+      "direct81_total_6837dcc": 10867621251,
+      "threshold_100x": 108676212.51,
+      "cost_below_100x_threshold": false,
+      "excess_over_100x_threshold": 19776422.49,
+      "B_over_cost": 84.6041130335707,
+      "equations_per_row": 6759855,
+      "equations_all_rows": 112842259515,
+      "boundary_grid_sites_4r": 66772,
+      "boundary_output_values_4_405_r": 27042660,
+      "two_point_seven_six_one_pct_B": 300055022.74011,
+      "cost_below_2p761pct_B": true,
+      "frac_of_r2": 0.46097166476966395
+    }
+  ],
+  "cost_threshold_equivalence": {
+    "below_r_7694": false,
+    "below_r_7695": false,
+    "below_r_7696": true,
+    "equal_at_r_7695": true,
+    "iff_r_gt_7695": true
+  },
+  "provider": {
+    "recurrence_exact": true,
+    "pivot_indices": [
+      0,
+      1
+    ],
+    "telescoping_rows": 13,
+    "telescoping_inconsistent": 13,
+    "telescoping_boundary_mismatches": 5009,
+    "telescoping_matches_audit": true,
+    "telescoping_parity_exact": true,
+    "note": "candidate provider note says 'no division used'; recurrence is division-free but solve_recurrence uses modular inverses to extract (a,b) from pivot equations."
+  },
+  "verdict": {
+    "certificate_refuted_at_p19": true,
+    "p19_first_inconsistent": {
+      "row_y": 0,
+      "rank_A": 2,
+      "rank_aug": 3,
+      "a": 0,
+      "b": 0,
+      "first_bad": {
+        "flat_index": 80,
+        "x": 0,
+        "output_index": 80,
+        "output_label": "value(2, 2, 2, 2)"
+      },
+      "boundary_mismatch_outputs_on_row": 389
+    },
+    "all_primary_rows_inconsistent_p19_to_p313": true,
+    "direct_405_parity_exact_p19_to_p313": true,
+    "p15_bounded_6_exact": true,
+    "p15_row0_inconsistent": true,
+    "boundary_identity_valid_on_synthetic": true,
+    "interior_impulse_control_pass": true,
+    "constant_2_mod4_control_pass": true,
+    "cancellation_control_pass": true,
+    "cost_below_r2_on_p15_only": true,
+    "p15_7695r_below_100x_threshold": false,
+    "no_100x_claim": true
+  },
+  "verdict_fields_match_candidate": true,
+  "advisor": {
+    "evidence": "reports/s4_open_row_telescoping_verify_advisor.txt",
+    "sha256": "e6756a996bd6f19f1f5d27dbfe594b6636108fbac0025e16cebd462766017c7c",
+    "session_id": "01a29939-bcc0-7e13-9a05-5f06569a5a44",
+    "model": "gpt-6.3-astra",
+    "provider": "openai",
+    "transport": "codex_exec_clean_scratch",
+    "scratch": "/tmp/astra-open-row-verify.7A5Bot",
+    "prompt_evidence": "reports/s4_open_row_telescoping_verify_advisor_prompt.txt",
+    "prompt_sha256": "e7e5975d4feb7f9161f6d96ad59b341e7a5e32fde1b2ee41d739e385395519da",
+    "advice": [
+      "Rank condition rank(A)=rank([A|R]) over F_p and telescoping (B) over every commutative ring are exact; residual identity LHS(B)-RHS(B)=sum E_x; r=2 tautological, r=3 equivalent, open-row (no wraparound).",
+      "One inconsistent row refutes shared (a_y,b_y); first_bad is pivot-dependent. Pivot-independent certificate: 3x3 augmented minor or left-null vector w with w^T A=0, w^T R != 0.",
+      "19*405*r=7695r arithmetic is correct, but 19 needs an operation ledger (12 boundary-site muls + 7 formula ops under direct model); it is an upper estimate, not a lower bound; coefficient verification is O(r^2) if exhaustive (405r(r-2) equations; 6,759,855/row at r=16693); direct eval upper bound 405(8r-1).",
+      "7695r<r^2 iff r>7695 (equality at 7695); H_max=150,203,614 is break-even, strict integer headroom 150,203,613; 100x threshold comparison is conditional and an upper estimate exceeding a threshold is not an impossibility proof.",
+      "Add cancellation control F=(0,0,1,-1,0,...): (B) holds for all (a,b) while (R) is inconsistent; test r=2,3,4 edge cases and residual identity; report bounded probes as bounded evidence."
+    ],
+    "resolution": "Independently reconstructed frame/plane/slot data, reproduced all primary/secondary rows and exact ranks, added explicit 3x3 minor/left-null witnesses for p19 row 0, verified direct 405 parity, p15 row-0 and two-method bounded probe, controls (including cancellation and r=2,3,4 residual identity), cost arithmetic, and provider calls; qualified cost, first_bad pivot dependence, all-zero p15 probe, and provider note."
+  },
+  "input_integrity": {
+    "candidate_commit": "0ca1912b13368b6797d1390f28b4204ec69d1833",
+    "candidate_json": "873540d3d58fe78e2d8729f5a49336a4bce38ebd0fbc84c3d4e01d9b58dbe3f3",
+    "candidate_script": "bb24c3d44392e83985022d67fab1d526c0fc752c0c469b66f10ce0eb62a2afc7",
+    "verifier_script": "57fc00089674890a913baedff946fa5a8fdeafbc92972fb53d87d16e1cadbb63",
+    "advisor_file": "e6756a996bd6f19f1f5d27dbfe594b6636108fbac0025e16cebd462766017c7c",
+    "advisor_prompt": "e7e5975d4feb7f9161f6d96ad59b341e7a5e32fde1b2ee41d739e385395519da"
+  },
+  "candidate_replay": {
+    "returncode": 0,
+    "stdout_sha256": "f6f9bf73181813c16e3f1411ade3a8b7cc1eb0c871fc1d9ef3f4a3d584ed4b1f",
+    "json_sha256": "3a64cf59e4313aa04bf55ed05db2e19a915d8226c339c5b2a114c459ff0099fa",
+    "stderr_tail": ""
+  },
+  "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 python scripts/s4_open_row_telescoping_verify.py --candidate-root <0ca1912-archive> --write-json reports/s4-open-row-telescoping-verify.json --write-md reports/s4-open-row-telescoping-verify.md",
+  "environment": {
+    "python": "3.14.10",
+    "numpy": "2.5.5",
+    "platform": "Linux-7.3.6-arch1-2-x86_64-with-glibc2.44"
+  },
+  "seed": "none (deterministic fixtures)",
+  "resource": {
+    "wall_seconds": 81.545,
+    "peak_rss_kib": 643848
+  },
+  "hashes": {
+    "candidate_json": "873540d3d58fe78e2d8729f5a49336a4bce38ebd0fbc84c3d4e01d9b58dbe3f3",
+    "candidate_script": "bb24c3d44392e83985022d67fab1d526c0fc752c0c469b66f10ce0eb62a2afc7",
+    "advisor": "e6756a996bd6f19f1f5d27dbfe594b6636108fbac0025e16cebd462766017c7c",
+    "md": "af067c2cb97d10b8e40776ffcbf2eee66dfe3a86dc0821217c27fa40deaf2816"
+  },
+  "all_ok": true
+}
