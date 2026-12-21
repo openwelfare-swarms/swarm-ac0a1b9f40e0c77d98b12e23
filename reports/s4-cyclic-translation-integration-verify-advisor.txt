@@ -1,0 +1,96 @@
+codex_advisor_prompt bytes_total=1985
+codex_advisor_session raw_slug=s4-cyclic-translation-integration-verify-ring normalized_slug=s4-cyclic-translation-integration-verify-ring mode=create sid_prefix=pending- phase=none model=gpt-6.3-astra provider=codex
+codex_advisor_provider_stderr bytes=8267 shown=tail
+re not evidence of zero field arithmetic. FLINT employs Euclidean or half-GCD arithmetic depending on inputs and implementation. Exact internal costs require instrumentation. ([flintlib.org](https://flintlib.org/doc/nmod_poly/gcd.html))
+- **Additions:** combining the two contributions to \(W\) adds another \(dr\) additions/subtractions per degree-one group. Index arithmetic modulo \(r\) belongs in a separate ledger.
+
+## 3. Largest instance — exact conditional counts
+
+**The supplied marginals do not uniquely determine the totals.** Let \(a,b\) count degree-one groups among the \(k=6,3\) groups respectively. Only the degree of the selected \(c_0\) matters.
+
+The exact reported counts are
+\[
+\begin{aligned}
+V&=6,760,665-6a-3b,\\
+M&=255,806,436,582\\
+ &\quad+278,422,547a+278,522,705b.
+\end{aligned}
+\]
+
+Explicit once-per-mode coefficient weighting adds \(16,692(a+b)\) multiplications before powering and setup.
+
+For example, **if** \(a=18,b=54\), the results are:
+
+| Metric | Count |
+|---|---:|
+| Mode visits | 6,760,395 |
+| Reported multiplications | 275,858,268,498 |
+| Including coefficient weighting | 275,859,470,322 |
+| Missing \(W\) additions | 20,062,048,032 |
+| Direct baseline | 10,867,621,251 |
+
+The actual triple histogram is required to establish that example as the measured total.
+
+**Neither subquadratic nor 100× improvement survives.** Even the unrestricted optimistic lower bound \(918r^2\) costs **23.54× more multiplications** than the direct baseline. The example costs 25.38× more. Every mode still traverses \(r\) positions, and \(d\ge r-1\), making the described operation quadratic under the stated degree regime.
+
+**Consequence-coverage limits:** Zero tables and higher-degree GCDs invalidate the two-case specialization; nonunit \(t\) invalidates unique mode indexing. The supplied assumptions exclude these cases. No provider source, actual triple list, or arithmetic trace was available to independently establish literal execution counts.
+tokens used
+30,097
+codex_advisor_complete status=0 provider=codex
+## 1. Quotient identity — exact
+
+Write \(P=z^r-1\), \(F=GF'\), and \(P=GQ\). Then \(FQ=F'P=0\) in \(A\). Consequently,
+\[
+z^{-tx}\equiv\sum_{i<d}a_i(x)z^i\pmod Q
+\quad\Longrightarrow\quad
+z^{-tx}F=\sum_{i<d}a_i(x)z^iF\quad\text{in }A.
+\]
+Extracting coefficient \(y\) proves the stated shift identity, including its signs. Substitution and rearrangement of finite sums prove the convolution identity.
+
+For \(G=z-\zeta\), necessarily \(\zeta^r=1\), and
+\[
+Q=\sum_{i=0}^{r-1}\zeta^{r-1-i}z^i.
+\]
+Thus \(z^d\equiv-\sum_{i<d}\zeta^{d-i}z^i\bmod Q\). Since multiplication by \(-t\) permutes the indices, precisely \(x_i,x_d\) contribute to mode \(i\). **The sparse formula is exact.**
+
+For all six instances, \(\gcd(r,p-1)=1\), so the only possible linear root is indeed \(1\).
+
+## 2. Accounting — high severity, minimal whole-system cost
+
+The reported count measures selected inner-loop products, not literal end-to-end multiplication:
+
+- **Coefficient weighting:** an explicit coefficient-times-\(f_1[x_d]\) operation adds \(d\) multiplications per degree-one group when computed once per mode, or \(dr\) if recomputed per \(y\).
+- **Exponentiation:** modular powering incurs implementation-dependent squarings and multiplications. Since \(\zeta=1\), both powering and coefficient multiplication are mathematically unnecessary, but executed operations still count.
+- **Setup:** 24 polynomial GCD calls are not evidence of zero field arithmetic. FLINT employs Euclidean or half-GCD arithmetic depending on inputs and implementation. Exact internal costs require instrumentation. ([flintlib.org](https://flintlib.org/doc/nmod_poly/gcd.html))
+- **Additions:** combining the two contributions to \(W\) adds another \(dr\) additions/subtractions per degree-one group. Index arithmetic modulo \(r\) belongs in a separate ledger.
+
+## 3. Largest instance — exact conditional counts
+
+**The supplied marginals do not uniquely determine the totals.** Let \(a,b\) count degree-one groups among the \(k=6,3\) groups respectively. Only the degree of the selected \(c_0\) matters.
+
+The exact reported counts are
+\[
+\begin{aligned}
+V&=6,760,665-6a-3b,\\
+M&=255,806,436,582\\
+ &\quad+278,422,547a+278,522,705b.
+\end{aligned}
+\]
+
+Explicit once-per-mode coefficient weighting adds \(16,692(a+b)\) multiplications before powering and setup.
+
+For example, **if** \(a=18,b=54\), the results are:
+
+| Metric | Count |
+|---|---:|
+| Mode visits | 6,760,395 |
+| Reported multiplications | 275,858,268,498 |
+| Including coefficient weighting | 275,859,470,322 |
+| Missing \(W\) additions | 20,062,048,032 |
+| Direct baseline | 10,867,621,251 |
+
+The actual triple histogram is required to establish that example as the measured total.
+
+**Neither subquadratic nor 100× improvement survives.** Even the unrestricted optimistic lower bound \(918r^2\) costs **23.54× more multiplications** than the direct baseline. The example costs 25.38× more. Every mode still traverses \(r\) positions, and \(d\ge r-1\), making the described operation quadratic under the stated degree regime.
+
+**Consequence-coverage limits:** Zero tables and higher-degree GCDs invalidate the two-case specialization; nonunit \(t\) invalidates unique mode indexing. The supplied assumptions exclude these cases. No provider source, actual triple list, or arithmetic trace was available to independently establish literal execution counts.
