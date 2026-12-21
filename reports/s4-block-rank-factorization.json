@@ -287,6 +287,80 @@
       "all_405_exact": true
     }
   ],
+  "block_rank_provider_parity": [
+    {
+      "name": "canonical_p19_r13",
+      "p": 19,
+      "r": 13,
+      "all_405_exact": true,
+      "counts": {
+        "factor_setup_fp_mul_ops": 0,
+        "contraction_fp_mul_ops": 124416,
+        "output_accumulation_fp_mul_ops": 51840,
+        "total_fp_mul_ops": 176256,
+        "P": 13824,
+        "stage2": 55296,
+        "corr": 55296,
+        "dot": 51840
+      },
+      "fp_mul_ops": 176256,
+      "counts_sum_matches_total": true
+    },
+    {
+      "name": "larger_p37_r31",
+      "p": 37,
+      "r": 31,
+      "all_405_exact": true,
+      "counts": {
+        "factor_setup_fp_mul_ops": 0,
+        "contraction_fp_mul_ops": 629856,
+        "output_accumulation_fp_mul_ops": 174960,
+        "total_fp_mul_ops": 804816,
+        "P": 69984,
+        "stage2": 279936,
+        "corr": 279936,
+        "dot": 174960
+      },
+      "fp_mul_ops": 804816,
+      "counts_sum_matches_total": true
+    },
+    {
+      "name": "larger_p67_r73",
+      "p": 67,
+      "r": 73,
+      "all_405_exact": true,
+      "counts": {
+        "factor_setup_fp_mul_ops": 0,
+        "contraction_fp_mul_ops": 3031182,
+        "output_accumulation_fp_mul_ops": 590490,
+        "total_fp_mul_ops": 3621672,
+        "P": 354294,
+        "stage2": 1417176,
+        "corr": 1259712,
+        "dot": 590490
+      },
+      "fp_mul_ops": 3621672,
+      "counts_sum_matches_total": true
+    },
+    {
+      "name": "larger_p313_r349",
+      "p": 313,
+      "r": 349,
+      "all_405_exact": true,
+      "counts": {
+        "factor_setup_fp_mul_ops": 0,
+        "contraction_fp_mul_ops": 61854462,
+        "output_accumulation_fp_mul_ops": 5555790,
+        "total_fp_mul_ops": 67410252,
+        "P": 7037334,
+        "stage2": 28149336,
+        "corr": 26667792,
+        "dot": 5555790
+      },
+      "fp_mul_ops": 67410252,
+      "counts_sum_matches_total": true
+    }
+  ],
   "p15_bounded_probe": {
     "curve": "p15_p16477_r16693",
     "p": 16477,
@@ -321,21 +395,21 @@
     "note": "The slot map is injective on S, so every M_{B,t} is a partial permutation matrix with rank |B|; no rank-one/all-ones compression is possible. Actual cost is r^2+7,560 (or >r^2 with any positive overhead), not <r^2."
   },
   "interface": {
-    "function": "block_rank_accounting-style data exposed via p15_block_rank_accounting and slot_relations_and_injectivity; exact 405 provider remains mixed_cut_component_provider."
+    "function": "block_rank_component_provider(p,A,B,P,Q,r) -> component_sums=(S81,Sd81) in original factor order, counts (factor_setup/contraction/output_accumulation/total), block_rank_accounting"
   },
   "limits": [
     "Exact slot map relations and injectivity verified on actual frames p19..p313 and by exhaustive r^2 bitset at p15.",
     "Rank of a block matrix is full (= block size) because rows and columns are distinct; no rank-one all-ones block occurs.",
     "Actual 405 parity verified on p19..p313 and bounded p15 6/6; no 100x/256-bit/Lp claim."
   ],
-  "wall_seconds": 18.32369769999059,
-  "peak_rss_kib": 368780,
+  "wall_seconds": 21.321298199996818,
+  "peak_rss_kib": 369096,
   "tool_versions": {
     "python": "3.14.10",
     "numpy": "2.5.5"
   },
   "input_sha256": {
-    "scripts/s4_block_rank_factorization.py": "9b43aea0b9b5623da7bc738742744f41d91956d7622f1c16b4591b7a8d12716c",
+    "scripts/s4_block_rank_factorization.py": "4dfbbed75651e21d47e516e7aea1e2b5b009c0862e190301be23a57c459d97e4",
     "scripts/s4_crossed_block_support_compression.py": "c326711f3bc63ec42d7ec9fe2b261fdd0a9eee98eb4d6e3830a91e5077f9502b",
     "scripts/s4_delta_optimized_circuit.py": "f5ccb6679a4b2bc9f43aa845903d6da852fccf89e7774640c1a3a0646451d7a1"
   }

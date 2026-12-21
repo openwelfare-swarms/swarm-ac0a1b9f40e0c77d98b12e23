@@ -17,6 +17,14 @@ Status: **Supported, not verified (independent replay pending)**
 - full c0=0 block: cells 2,170,090; actual rank 2,170,090; max cost strictly below r^2 2,162,529; rank-one all-ones prediction 16,822; actual below bound: **False**; total 278,663,809.
 - 87x87 block: cells 7,569; actual rank 7,569; max cost strictly below r^2 8; rank-one all-ones prediction 173; actual below bound: **False**; total 278,663,809.
 
+## Provider parity and counts
+| curve | p/r | 405 exact | counts sum matches total | fp_mul_ops |
+|---|---:|---|---|---:|
+| canonical_p19_r13 | 19/13 | True | True | 176,256 |
+| larger_p37_r31 | 37/31 | True | True | 804,816 |
+| larger_p67_r73 | 67/73 | True | True | 3,621,672 |
+| larger_p313_r349 | 313/349 | True | True | 67,410,252 |
+
 ## Negative controls
 - Cartesian 2x2 digit square cut ranks [4, 4, 4]; rank four **True**.
 - F_3 matrix [[1, 1], [1, 2]] rank 2; rank two **True**.
@@ -40,4 +48,4 @@ Status: **Supported, not verified (independent replay pending)**
 - Rank of a block matrix is full (= block size) because rows and columns are distinct; no rank-one all-ones block occurs.
 - Actual 405 parity verified on p19..p313 and bounded p15 6/6; no 100x/256-bit/Lp claim.
 
-Peak RSS: 368780 KiB; wall: 18.324s.
+Peak RSS: 369096 KiB; wall: 21.321s.

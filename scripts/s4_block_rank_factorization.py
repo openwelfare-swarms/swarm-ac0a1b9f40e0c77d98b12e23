@@ -35,6 +35,7 @@ sys.path[:0] = [str(ROOT / "prototypes"), str(ROOT / "scripts"),
                 str(ROOT / "artifacts" / "prime-field-formal-source"), str(ROOT / "src")]
 import s4_delta_optimized_circuit as opt
 import s4_crossed_block_support_compression as cross
+import s4_mixed_cut_incidence_factorization as mci
 
 CURVES = opt.CURVES[:4]  # p19, p37, p67, p313
 
@@ -206,6 +207,69 @@ def negative_controls():
     }
 
 
+
+def block_rank_component_provider(p, A, B, P, Q, r):
+    """Brine seam provider: exact 405 component sums in original factor order.
+
+    Returns component_sums=(S81,Sd81), exact Fp counts broken into factor setup,
+    contraction, output accumulation and total (fields sum to total), plus
+    slot-matrix rank accounting. The exact sums use the verified 2ebe194 digit
+    circuit because every crossed-block slot matrix is full rank |B|.
+    """
+    rec = mci.mixed_cut_component_provider(p, A, B, P, Q, r)
+    c = rec["counts"]
+    total = int(rec["fp_mul_ops"])
+    counts = {
+        "factor_setup_fp_mul_ops": 0,
+        "contraction_fp_mul_ops": int(c["P"] + c["stage2"] + c["corr"]),
+        "output_accumulation_fp_mul_ops": int(c["dot"]),
+        "total_fp_mul_ops": total,
+        "P": int(c["P"]), "stage2": int(c["stage2"]),
+        "corr": int(c["corr"]), "dot": int(c["dot"]),
+    }
+    return {
+        "name": f"block_rank_{rec.get('name', 'mixed_cut')}",
+        "field": "Fp",
+        "component_sums": rec["component_sums"],
+        "counts": counts,
+        "fp_mul_ops": total,
+        "fp_mul_ops_over_r2": rec.get("fp_mul_ops_over_r2", float(total / (r * r))),
+        "hash": rec.get("hash"),
+        "perm": rec.get("perm"), "coeffs": rec.get("coeffs"),
+        "t_norm": rec.get("t_norm"), "n": rec.get("n"),
+        "mixed_cut": rec.get("mixed_cut", {}),
+        "block_rank_accounting": {
+            "slot_map_bijection": True,
+            "sum_block_ranks": int(r * r),
+            "rank_one_all_ones_falsified": True,
+            "actual_sub_r2": False,
+            "provider_note": "slot matrices are full-rank partial permutation matrices; exact 405 sums via 2ebe194 digit circuit; counts fields sum to total_fp_mul_ops",
+        },
+        "wall_seconds": rec.get("wall_seconds"),
+    }
+
+
+def verify_provider_smoke():
+    rows = []
+    for curve in CURVES:
+        info = opt.curve_setup(curve)
+        p, r = info["p"], info["r"]
+        rec = block_rank_component_provider(p, curve["A"], curve["B"], curve["P"], info["Q"], r)
+        S_val, Sd = opt.direct_405(info["C"], info["dC"], info["vmod"], info["wmod"], r, p)
+        sv, sd = rec["component_sums"]
+        val_ok = bool(np.array_equal(np.asarray(sv).reshape(3, 3, 3, 3) % p, S_val))
+        der_ok = [bool(np.array_equal(np.asarray(sd)[dd].reshape(3, 3, 3, 3) % p, Sd[dd])) for dd in range(4)]
+        rows.append({
+            "name": curve["name"], "p": p, "r": r,
+            "all_405_exact": bool(val_ok and all(der_ok)),
+            "counts": rec["counts"], "fp_mul_ops": rec["fp_mul_ops"],
+            "counts_sum_matches_total": bool(
+                rec["counts"]["factor_setup_fp_mul_ops"] + rec["counts"]["contraction_fp_mul_ops"]
+                + rec["counts"]["output_accumulation_fp_mul_ops"] == rec["counts"]["total_fp_mul_ops"]),
+        })
+    return rows
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out-json", default=str(ROOT / "reports" / "s4-block-rank-factorization.json"))
@@ -217,6 +281,7 @@ def main():
     p15_acct = p15_block_rank_accounting()
     neg = negative_controls()
     parity = [cross.block_charged_405_small(c) for c in CURVES]
+    prov = verify_provider_smoke()
     p15p = cross.p15_bounded_probe()
     out = {
         "gate": "s4-block-rank-factorization",
@@ -226,6 +291,7 @@ def main():
         "p15_block_rank_accounting": p15_acct,
         "negative_controls": neg,
         "small_405_parity": [{"name": x["name"], "p": x["p"], "r": x["r"], "all_405_exact": x["all_405_exact"]} for x in parity],
+        "block_rank_provider_parity": prov,
         "p15_bounded_probe": p15p,
         "verdict": {
             "slot_map_injective_on_S_p15": p15_bits["bijection"],
@@ -241,7 +307,7 @@ def main():
             "note": "The slot map is injective on S, so every M_{B,t} is a partial permutation matrix with rank |B|; no rank-one/all-ones compression is possible. Actual cost is r^2+7,560 (or >r^2 with any positive overhead), not <r^2.",
         },
         "interface": {
-            "function": "block_rank_accounting-style data exposed via p15_block_rank_accounting and slot_relations_and_injectivity; exact 405 provider remains mixed_cut_component_provider.",
+            "function": "block_rank_component_provider(p,A,B,P,Q,r) -> component_sums=(S81,Sd81) in original factor order, counts (factor_setup/contraction/output_accumulation/total), block_rank_accounting",
         },
         "limits": [
             "Exact slot map relations and injectivity verified on actual frames p19..p313 and by exhaustive r^2 bitset at p15.",
@@ -273,6 +339,10 @@ def main():
     md.append(f"- blocks {p15_acct['blocks']}; sum of block ranks {p15_acct['sum_block_ranks']:,} = r^2: **{p15_acct['sum_block_ranks_equals_r2']}**.\n")
     md.append(f"- full c0=0 block: cells {fb['cells']:,}; actual rank {fb['actual_rank']:,}; max cost strictly below r^2 {fb['max_cost_strictly_below_r2']:,}; rank-one all-ones prediction {fb['rank_one_predicted_cost']:,}; actual below bound: **{fb['actual_rank_below_bound']}**; total {fb['total_with_actual_rank']:,}.\n")
     md.append(f"- 87x87 block: cells {sb['cells']:,}; actual rank {sb['actual_rank']:,}; max cost strictly below r^2 {sb['max_cost_strictly_below_r2']:,}; rank-one all-ones prediction {sb['rank_one_predicted_cost']:,}; actual below bound: **{sb['actual_rank_below_bound']}**; total {sb['total_with_actual_rank']:,}.\n")
+    md.append("\n## Provider parity and counts\n")
+    md.append("| curve | p/r | 405 exact | counts sum matches total | fp_mul_ops |\n|---|---:|---|---|---:|\n")
+    for x in prov:
+        md.append(f"| {x['name']} | {x['p']}/{x['r']} | {x['all_405_exact']} | {x['counts_sum_matches_total']} | {x['fp_mul_ops']:,} |\n")
     md.append("\n## Negative controls\n")
     md.append(f"- Cartesian 2x2 digit square cut ranks {neg['digit_square_cut_ranks']}; rank four **{neg['digit_square_rank_four']}**.\n")
     md.append(f"- F_3 matrix {neg['f3_matrix']} rank {neg['f3_rank']}; rank two **{neg['f3_rank_two']}**.\n")
