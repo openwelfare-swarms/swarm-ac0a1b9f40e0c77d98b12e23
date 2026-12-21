@@ -1,0 +1,86 @@
+### 1. Exact paired identity
+
+**Yes, up to the canonical tensor-factor permutations.** Write \(A,B\in\{0,1,2\}^4\) and \(I,J\in\{0,\ldots,5\}^4\). The precise identity is
+\[
+W_{A,B}=\sum_{I,J}
+\left(\prod_{f=0}^3K_1[A_f,B_f,I_f,J_f]\right)
+Xsum_I\,Ysum_J.
+\]
+It follows by applying the given identity independently in each factor and distributing the two finite sums. Rank nine is unnecessary for this equality.
+
+Ordinary Kronecker ordering interleaves \(A_f,B_f\) and \(I_f,J_f\); the displayed formula groups them. Use lexicographic indexing, factor zero most significant, and the specified monomial order without doubled cross terms.
+
+Minimal falsification checks:
+
+- Exhaustively verify all nine coordinates for every \(u,v\) on small instances.
+- Compare unsummed ordered products before comparing sums. Swapping both signs globally is invisible after summing over \(j\).
+- Compare all \(81^2\) output entries against direct enumeration, including asymmetric coefficients, zeros, and negative representatives.
+- Check basis-column contractions independently to expose permutations hidden by monomial dependencies.
+
+### 2. Rank and residual support
+
+Let \(d=\max(0,\rho-R)\). Rank subadditivity gives
+\[
+d\leq\operatorname{rank}(E).
+\]
+
+| Support assumption | Necessary bound |
+|---|---|
+| One \(m\times n\) rectangle, \(B=mn\) | \(d\leq\min(m,n)\leq\sqrt B\) |
+| At most \(B\) arbitrary entries | \(d\leq B\) |
+
+Thus the respective bounds are \(B\geq d^2\) and \(B\geq d\). A partial permutation matrix demonstrates sharpness of the second. Rectangular support is sufficient, not logically necessary, for the stronger rank cap.
+
+A scalar output of rank \(\Theta(r)\) obstructs an exact \(o(r)\)-term separation of the full tensor **under the same variable split**, whenever scalar projection preserves separability. It does not exclude other representations or algorithms. Small-instance ranks alone establish no asymptotic lower bound.
+
+### 3. Exact counterexample
+
+**Yes, for a single slope-independent linear readout.** I independently checked the addition identity and the following modular determinant certificates.
+
+Here \(8\) has order \(17\) modulo \(103\). For output labels \(c,d\), select monomials with labels \((c,d)\) and \((c,-d)\), respectively. These give nine distinct selector positions. Distinctness follows from \(C_1(u)/C_0(u)=8^u\).
+
+Define
+\[
+F_{m,a,b}(t)=\sum_{h=0}^{16}
+8^{m(1+t^2)h^2+(a+bt)h}\pmod{103}.
+\]
+After dividing by \(17\), the nonzero paired columns are precisely \(F_{2,a,b}\), with \(a,b\in[-2,2]\). Simultaneous negation leaves columns unchanged.
+
+Take the thirteen representatives in order
+\[
+(0,0),(0,1),(0,2),
+(1,-2),\ldots,(1,2),(2,-2),\ldots,(2,2).
+\]
+
+| Certificate | Determinant modulo 103 |
+|---|---:|
+| Thirteen columns, rows \(0,\ldots,12\) | 20 |
+| Append \(F_{1,1,1}\), rows \(0,\ldots,12,16\) | 16 |
+
+The appended column is the normalized unpaired coordinate \((1,1,0,0)\), using character labels. Hence ranks are exactly 13 and 14. This excludes the stated universal linear map, not nonlinear, slope-dependent, or additional-input readouts.
+
+### 4. Recurrence and complexity
+
+Form the stacked cyclic translation matrix
+\[
+H_{(i,x),y}=E_i(x+y).
+\]
+The minimal common recurrence length is \(\operatorname{rank}(H)\). An exact certificate consists of a nonzero \(s\)-minor and
+\[
+E_i(x+s)=\sum_{k<s}a_kE_i(x+k)
+\]
+for every component and cyclic \(x\). The recurrence propagates by translation. With \(m(z)=z^s-\sum_{k<s}a_kz^k\), obtain \(L_k(y)\) as coefficients of \(z^y\bmod m(z)\); the minimal polynomial divides \(z^r-1\).
+
+Check wraparound, \(y=0,s-1,s,r-1,r\), and chirp periodicity (\(q^r=1\) for odd \(r\)).
+
+**Negative control:** in the same example, \(q=8\) gives rank three; \(q=8^2\) gives rank seventeen, since the central component reduces by invertible diagonal scalings to the Vandermonde matrix \(8^{-2xy}\).
+
+The claimed bound guarantees little-\(o(r^2)\) only under
+\[
+s=o(\sqrt r),\qquad sM(r)=o(r^2).
+\]
+Merely \(s=o(r)\) is insufficient. Include recurrence discovery, preprocessing, transforms, and reconstruction in the accounting; exhaustive certification is not itself a fast algorithm.
+
+### 5. Verification conventions
+
+Use exact modular elimination, explicit pivot minors, distinct cyclic indices, and actual residual support counts. Include \(r=1\), composite odd \(r\), nonunit slopes, zero residuals, and \(R\geq\rho\). Keep measured finite-instance ranks separate from uniform asymptotic claims.
