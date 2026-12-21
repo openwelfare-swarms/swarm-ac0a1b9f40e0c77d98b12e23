@@ -1,0 +1,1515 @@
+{
+  "advisor": {
+    "advice": [
+      "Translation rank d=r-deg gcd(F,z^r-1) is the circulant rank; the contraction formulas compute S=sum_{x,y}T(x,y); the correct exponent is -tx mod r.",
+      "Verify exact G=z-1, coprime reduced factor, polynomial remainders, dense small circulant ranks, exact 405 and p15 probe parity, and sign/drop-dense/F=2 controls.",
+      "Independent accounting: output-mode incidences 6,760,395; shared triple-mode iterations 1,802,772; shared (i,y) iterations 30,093,672,996; literal muls 275,858,268,498; 100x threshold 108,676,212.51, allowance 6,510.29 modes.",
+      "Dense rank defeats this literal translation-expansion route, not every subquadratic/100x strategy; six finite curves do not establish an asymptotic never-o(r) claim."
+    ],
+    "codename": "s4-cyclic-rank-verify-clean",
+    "evidence": "reports/s4_cyclic_translation_rank_verify_advisor.txt",
+    "model": "gpt-6.3-astra",
+    "provider": "openai",
+    "resolution": "Independently recomputed gcd/quotients and G=z-1/coprime invariants for all 144 tables, dense small circulant ranks, quotient/sparse remainders, exact 405 convex sums and p15 probe, sign/drop-dense/F=2 plus analytic F=1-z controls, and output-mode/shared-loop/mul accounting; narrowed 100x/sub-r2 to the literal route.",
+    "scratch": "/tmp/astra-cyclic-rank-verify.ik6778",
+    "session_id": "01a298df-9b9e-7be2-954d-4c79dea6dc39",
+    "sha256": "d3c49aef59bfbc4891ddc979242bf7b96765f0d6a7139cf96f3dd306b4a40a6d",
+    "status": "official_astra_clean_scratch_returned_advice",
+    "transport": "codex"
+  },
+  "candidate_replay": {
+    "json_sha256": "4e8e3f6143c95754120ac46bc0152b9d4b1898f9fa10e2fc6bd0bbaf0564ac25",
+    "returncode": 0,
+    "stderr_tail": "",
+    "stdout_sha256": "56734c97629cab772f410c23f8c3c0daebc42dc2ac0b21d4a8705d2ecb012a59"
+  },
+  "checks": {
+    "advisor_preflight_recorded": true,
+    "analytic_F1_minus_z_all_six_exact": true,
+    "candidate_advisor_session_sha_exact": true,
+    "candidate_replay_non_timing_equal": true,
+    "control_F_1_plus_delta0_exact": true,
+    "p15_accounting_exact": true,
+    "p15_budget_100x_exact": true,
+    "p15_negative_controls_exact": true,
+    "p15_probe_exact": true,
+    "p15_ranks_match": true,
+    "script_hash_exact": true,
+    "small_405_exact": true,
+    "small_dense_circulants_exact": true,
+    "small_negative_controls_exact": true,
+    "small_quotient_all_x_exact": true,
+    "small_ranks_all_match": true,
+    "small_ranks_poly_invariants": true
+  },
+  "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 python scripts/s4_cyclic_translation_rank_verify.py --candidate-root <2f777b6-archive> --write-json reports/s4-cyclic-translation-rank-verify.json --write-md reports/s4-cyclic-translation-rank-verify.md",
+  "controls": {
+    "analytic_F1_minus_z": [
+      {
+        "F1_d": 12,
+        "F1_drop": [
+          0
+        ],
+        "F1_full": [
+          1
+        ],
+        "F1_g": 1,
+        "F1_signrev": [
+          0
+        ],
+        "F2_d": 13,
+        "F2_full": [
+          2
+        ],
+        "F2_g": 0,
+        "curve": "canonical_p19_r13",
+        "ok": true,
+        "r": 13
+      },
+      {
+        "F1_d": 30,
+        "F1_drop": [
+          0
+        ],
+        "F1_full": [
+          1
+        ],
+        "F1_g": 1,
+        "F1_signrev": [
+          0
+        ],
+        "F2_d": 31,
+        "F2_full": [
+          2
+        ],
+        "F2_g": 0,
+        "curve": "larger_p37_r31",
+        "ok": true,
+        "r": 31
+      },
+      {
+        "F1_d": 72,
+        "F1_drop": [
+          0
+        ],
+        "F1_full": [
+          1
+        ],
+        "F1_g": 1,
+        "F1_signrev": [
+          0
+        ],
+        "F2_d": 73,
+        "F2_full": [
+          2
+        ],
+        "F2_g": 0,
+        "curve": "larger_p67_r73",
+        "ok": true,
+        "r": 73
+      },
+      {
+        "F1_d": 348,
+        "F1_drop": [
+          0
+        ],
+        "F1_full": [
+          1
+        ],
+        "F1_g": 1,
+        "F1_signrev": [
+          0
+        ],
+        "F2_d": 349,
+        "F2_full": [
+          2
+        ],
+        "F2_g": 0,
+        "curve": "larger_p313_r349",
+        "ok": true,
+        "r": 349
+      },
+      {
+        "F1_d": 1086,
+        "F1_drop": [
+          0
+        ],
+        "F1_full": [
+          1
+        ],
+        "F1_g": 1,
+        "F1_signrev": [
+          0
+        ],
+        "F2_d": 1087,
+        "F2_full": [
+          2
+        ],
+        "F2_g": 0,
+        "curve": "larger_p1033_r1087",
+        "ok": true,
+        "r": 1087
+      },
+      {
+        "F1_d": 16692,
+        "F1_drop": [
+          0
+        ],
+        "F1_full": [
+          1
+        ],
+        "F1_g": 1,
+        "F1_signrev": [
+          0
+        ],
+        "F2_d": 16693,
+        "F2_full": [
+          2
+        ],
+        "F2_g": 0,
+        "curve": "p15_p16477_r16693",
+        "ok": true,
+        "r": 16693
+      }
+    ],
+    "analytic_all_six_exact": true,
+    "candidate_control": {
+      "conv": [
+        0,
+        0,
+        10,
+        0,
+        11,
+        0
+      ],
+      "curve": "canonical_p19_r13",
+      "d": 13,
+      "direct": [
+        0,
+        0,
+        10,
+        0,
+        11,
+        0
+      ],
+      "full_rank_r": true,
+      "gcd_degree": 0,
+      "six_outputs_exact": true
+    },
+    "candidate_match": true
+  },
+  "environment": {
+    "numpy": "2.5.5",
+    "platform": "Linux-7.3.6-arch1-2-x86_64-with-glibc2.44",
+    "python": "3.14.10"
+  },
+  "gate": "s4-cyclic-translation-rank-verify",
+  "hashes": {
+    "advisor": "d3c49aef59bfbc4891ddc979242bf7b96765f0d6a7139cf96f3dd306b4a40a6d",
+    "candidate_json": "94fde64fbce468d4fea09d2cf2276ba1a1ab41e6e3b52fe57435bfcede343eb2",
+    "md": "c551f3f3e3b2766c00ce450f454d892ae0b7a44baa4fc5e6e60f5a1aed915cf0"
+  },
+  "input_integrity": {
+    "candidate_commit": "2f777b609e2390d7cb95666efeca0ce895c86acb",
+    "candidate_json": "94fde64fbce468d4fea09d2cf2276ba1a1ab41e6e3b52fe57435bfcede343eb2",
+    "script": "efb47e5e1a3eb5cb24de824b8e421685ef6961d99045f202efbd060d9a9ab170",
+    "script_hash_exact": true
+  },
+  "narrowed": "The 100x/sub-r2 refutation is for the literal sparse quotient/convolution route, not all subquadratic/100x strategies. Output-mode incidences (6,760,395) are not shared triple-mode loops (1,802,772); both exceed the 6,510.29 allowance. Literal mul count is schedule-specific; hoisting changes it but not the verdict. The probed single output d=16,692 is below max d=16,693, both above allowance. Six curves do not prove an asymptotic never-o(r) statement; p15 405 is bounded zero-valued 6-output probe.",
+  "p15": {
+    "accounting_extra": {
+      "k_histogram": {
+        "3": 81,
+        "6": 27
+      },
+      "shared_iy_iterations": 30093672996,
+      "shared_triple_modes": 1802772
+    },
+    "budget_100x": {
+      "allowed_length_r_modes": 6510.286497933265,
+      "direct405_fp_mul_ops_total": 10867621251,
+      "literal_muls_over_threshold": 2538.350041161183,
+      "mode_visits_over_allowance": 1038.417434032455,
+      "nominal_work_over_threshold": 1038.417434032455,
+      "single_output_modes_over_allowance": 2.563942463253958,
+      "single_output_nominal_over_threshold": 2.563942463253958,
+      "threshold_100x": 108676212.51
+    },
+    "budget_match": true,
+    "candidate_match": true,
+    "counts_405": {
+      "literal_fp_muls": 275858268498,
+      "mode_visits": 6760395,
+      "mode_visits_405": 6760395,
+      "nominal_length_r_work_405": 112851273735,
+      "single_output_modes": 16692,
+      "triples": 108
+    },
+    "curve": "p15_p16477_r16693",
+    "gcd_n_r": 1,
+    "gcd_t_r": 1,
+    "max_single_output_modes": 16693,
+    "max_single_over_allowance": 2.564096066325085,
+    "n": 130,
+    "negative_drop_dense_remainder": {
+      "detected": true,
+      "mismatch_flags": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "negative_sign_reversal": {
+      "detected": true,
+      "mismatch_flags": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "p": 16477,
+    "probe": {
+      "all_exact": true,
+      "c3_variants": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conv": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "direct": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "parity": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "probe_literal_fp_muls": 3900953784,
+      "probe_modes": 100152,
+      "triple": [
+        0,
+        0,
+        0
+      ]
+    },
+    "r": 16693,
+    "r2": 278656249,
+    "rank_extra": {
+      "all_g1_exact_z_minus_1": true,
+      "all_poly_invariants": true,
+      "g_pattern": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "zeta_values": [
+        1,
+        1,
+        null,
+        1,
+        null,
+        1,
+        1,
+        1,
+        null,
+        1,
+        null,
+        1,
+        1,
+        1,
+        null,
+        1,
+        null,
+        1,
+        1,
+        1,
+        null,
+        1,
+        null,
+        1
+      ]
+    },
+    "rank_for_md": {
+      "d_values": [
+        16692,
+        16692,
+        16693,
+        16692,
+        16693,
+        16692
+      ],
+      "dense_rank": true,
+      "gcd_degrees": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "max_d": 16693,
+      "min_d": 16692
+    },
+    "rank_match": true,
+    "t_norm": 815
+  },
+  "resource": {
+    "peak_rss_kib": 458768,
+    "wall_seconds": 165.36466970003676
+  },
+  "seed": 20261222,
+  "small_405": {
+    "all_405_exact": true,
+    "all_candidate_matches": true,
+    "all_dense_ranks_exact": true,
+    "all_quotient_all_x_exact": true,
+    "all_rank_match": true,
+    "rows": [
+      {
+        "candidate_match": true,
+        "counts": {
+          "k_histogram": {
+            "3": 81,
+            "6": 27
+          },
+          "literal_fp_muls": 158418,
+          "mode_visits": 4995,
+          "shared_iy_iterations": 17316,
+          "shared_triple_modes": 1332,
+          "triples": 108
+        },
+        "dense_circulant_checks": [
+          {
+            "component": 0,
+            "dense_rank": 12,
+            "gcd_d": 12,
+            "match": true,
+            "r": 13,
+            "slot": 0
+          },
+          {
+            "component": 1,
+            "dense_rank": 12,
+            "gcd_d": 12,
+            "match": true,
+            "r": 13,
+            "slot": 0
+          },
+          {
+            "component": 2,
+            "dense_rank": 13,
+            "gcd_d": 13,
+            "match": true,
+            "r": 13,
+            "slot": 0
+          },
+          {
+            "component": 3,
+            "dense_rank": 12,
+            "gcd_d": 12,
+            "match": true,
+            "r": 13,
+            "slot": 0
+          },
+          {
+            "component": 4,
+            "dense_rank": 13,
+            "gcd_d": 13,
+            "match": true,
+            "r": 13,
+            "slot": 0
+          },
+          {
+            "component": 5,
+            "dense_rank": 12,
+            "gcd_d": 12,
+            "match": true,
+            "r": 13,
+            "slot": 0
+          },
+          {
+            "component": 0,
+            "dense_rank": 12,
+            "gcd_d": 12,
+            "match": true,
+            "r": 13,
+            "slot": 1
+          },
+          {
+            "component": 1,
+            "dense_rank": 12,
+            "gcd_d": 12,
+            "match": true,
+            "r": 13,
+            "slot": 1
+          },
+          {
+            "component": 2,
+            "dense_rank": 13,
+            "gcd_d": 13,
+            "match": true,
+            "r": 13,
+            "slot": 1
+          },
+          {
+            "component": 3,
+            "dense_rank": 12,
+            "gcd_d": 12,
+            "match": true,
+            "r": 13,
+            "slot": 1
+          },
+          {
+            "component": 4,
+            "dense_rank": 13,
+            "gcd_d": 13,
+            "match": true,
+            "r": 13,
+            "slot": 1
+          },
+          {
+            "component": 5,
+            "dense_rank": 12,
+            "gcd_d": 12,
+            "match": true,
+            "r": 13,
+            "slot": 1
+          },
+          {
+            "component": 0,
+            "dense_rank": 12,
+            "gcd_d": 12,
+            "match": true,
+            "r": 13,
+            "slot": 2
+          },
+          {
+            "component": 1,
+            "dense_rank": 12,
+            "gcd_d": 12,
+            "match": true,
+            "r": 13,
+            "slot": 2
+          },
+          {
+            "component": 2,
+            "dense_rank": 13,
+            "gcd_d": 13,
+            "match": true,
+            "r": 13,
+            "slot": 2
+          },
+          {
+            "component": 3,
+            "dense_rank": 12,
+            "gcd_d": 12,
+            "match": true,
+            "r": 13,
+            "slot": 2
+          },
+          {
+            "component": 4,
+            "dense_rank": 13,
+            "gcd_d": 13,
+            "match": true,
+            "r": 13,
+            "slot": 2
+          },
+          {
+            "component": 5,
+            "dense_rank": 12,
+            "gcd_d": 12,
+            "match": true,
+            "r": 13,
+            "slot": 2
+          },
+          {
+            "component": 0,
+            "dense_rank": 12,
+            "gcd_d": 12,
+            "match": true,
+            "r": 13,
+            "slot": 3
+          },
+          {
+            "component": 1,
+            "dense_rank": 12,
+            "gcd_d": 12,
+            "match": true,
+            "r": 13,
+            "slot": 3
+          },
+          {
+            "component": 2,
+            "dense_rank": 13,
+            "gcd_d": 13,
+            "match": true,
+            "r": 13,
+            "slot": 3
+          },
+          {
+            "component": 3,
+            "dense_rank": 12,
+            "gcd_d": 12,
+            "match": true,
+            "r": 13,
+            "slot": 3
+          },
+          {
+            "component": 4,
+            "dense_rank": 13,
+            "gcd_d": 13,
+            "match": true,
+            "r": 13,
+            "slot": 3
+          },
+          {
+            "component": 5,
+            "dense_rank": 12,
+            "gcd_d": 12,
+            "match": true,
+            "r": 13,
+            "slot": 3
+          }
+        ],
+        "dense_rank_all_match": true,
+        "exact_405": true,
+        "gcd_n_r": 1,
+        "gcd_t_r": 1,
+        "mismatches_405": 0,
+        "n": 4,
+        "name": "canonical_p19_r13",
+        "negative_drop_dense_remainder": {
+          "detected": true,
+          "mismatches_405": 267
+        },
+        "negative_sign_reversal": {
+          "detected": true,
+          "mismatches_405": 74
+        },
+        "p": 19,
+        "quotient_all_x_exact": true,
+        "r": 13,
+        "r2": 169,
+        "rank_extra": {
+          "all_g1_exact_z_minus_1": true,
+          "all_poly_invariants": true,
+          "g_pattern": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "zeta_values": [
+            1,
+            1,
+            null,
+            1,
+            null,
+            1,
+            1,
+            1,
+            null,
+            1,
+            null,
+            1,
+            1,
+            1,
+            null,
+            1,
+            null,
+            1,
+            1,
+            1,
+            null,
+            1,
+            null,
+            1
+          ]
+        },
+        "rank_for_md": {
+          "d_values": [
+            12,
+            12,
+            13,
+            12,
+            13,
+            12
+          ],
+          "dense_rank": true,
+          "gcd_degrees": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "max_d": 13,
+          "min_d": 12
+        },
+        "rank_match": true,
+        "t_norm": 10
+      },
+      {
+        "candidate_match": true,
+        "counts": {
+          "k_histogram": {
+            "3": 81,
+            "6": 27
+          },
+          "literal_fp_muls": 930186,
+          "mode_visits": 12285,
+          "shared_iy_iterations": 101556,
+          "shared_triple_modes": 3276,
+          "triples": 108
+        },
+        "dense_circulant_checks": [
+          {
+            "component": 0,
+            "dense_rank": 30,
+            "gcd_d": 30,
+            "match": true,
+            "r": 31,
+            "slot": 0
+          },
+          {
+            "component": 1,
+            "dense_rank": 30,
+            "gcd_d": 30,
+            "match": true,
+            "r": 31,
+            "slot": 0
+          },
+          {
+            "component": 2,
+            "dense_rank": 31,
+            "gcd_d": 31,
+            "match": true,
+            "r": 31,
+            "slot": 0
+          },
+          {
+            "component": 3,
+            "dense_rank": 30,
+            "gcd_d": 30,
+            "match": true,
+            "r": 31,
+            "slot": 0
+          },
+          {
+            "component": 4,
+            "dense_rank": 31,
+            "gcd_d": 31,
+            "match": true,
+            "r": 31,
+            "slot": 0
+          },
+          {
+            "component": 5,
+            "dense_rank": 30,
+            "gcd_d": 30,
+            "match": true,
+            "r": 31,
+            "slot": 0
+          },
+          {
+            "component": 0,
+            "dense_rank": 30,
+            "gcd_d": 30,
+            "match": true,
+            "r": 31,
+            "slot": 1
+          },
+          {
+            "component": 1,
+            "dense_rank": 30,
+            "gcd_d": 30,
+            "match": true,
+            "r": 31,
+            "slot": 1
+          },
+          {
+            "component": 2,
+            "dense_rank": 31,
+            "gcd_d": 31,
+            "match": true,
+            "r": 31,
+            "slot": 1
+          },
+          {
+            "component": 3,
+            "dense_rank": 30,
+            "gcd_d": 30,
+            "match": true,
+            "r": 31,
+            "slot": 1
+          },
+          {
+            "component": 4,
+            "dense_rank": 31,
+            "gcd_d": 31,
+            "match": true,
+            "r": 31,
+            "slot": 1
+          },
+          {
+            "component": 5,
+            "dense_rank": 30,
+            "gcd_d": 30,
+            "match": true,
+            "r": 31,
+            "slot": 1
+          },
+          {
+            "component": 0,
+            "dense_rank": 30,
+            "gcd_d": 30,
+            "match": true,
+            "r": 31,
+            "slot": 2
+          },
+          {
+            "component": 1,
+            "dense_rank": 30,
+            "gcd_d": 30,
+            "match": true,
+            "r": 31,
+            "slot": 2
+          },
+          {
+            "component": 2,
+            "dense_rank": 31,
+            "gcd_d": 31,
+            "match": true,
+            "r": 31,
+            "slot": 2
+          },
+          {
+            "component": 3,
+            "dense_rank": 30,
+            "gcd_d": 30,
+            "match": true,
+            "r": 31,
+            "slot": 2
+          },
+          {
+            "component": 4,
+            "dense_rank": 31,
+            "gcd_d": 31,
+            "match": true,
+            "r": 31,
+            "slot": 2
+          },
+          {
+            "component": 5,
+            "dense_rank": 30,
+            "gcd_d": 30,
+            "match": true,
+            "r": 31,
+            "slot": 2
+          },
+          {
+            "component": 0,
+            "dense_rank": 30,
+            "gcd_d": 30,
+            "match": true,
+            "r": 31,
+            "slot": 3
+          },
+          {
+            "component": 1,
+            "dense_rank": 30,
+            "gcd_d": 30,
+            "match": true,
+            "r": 31,
+            "slot": 3
+          },
+          {
+            "component": 2,
+            "dense_rank": 31,
+            "gcd_d": 31,
+            "match": true,
+            "r": 31,
+            "slot": 3
+          },
+          {
+            "component": 3,
+            "dense_rank": 30,
+            "gcd_d": 30,
+            "match": true,
+            "r": 31,
+            "slot": 3
+          },
+          {
+            "component": 4,
+            "dense_rank": 31,
+            "gcd_d": 31,
+            "match": true,
+            "r": 31,
+            "slot": 3
+          },
+          {
+            "component": 5,
+            "dense_rank": 30,
+            "gcd_d": 30,
+            "match": true,
+            "r": 31,
+            "slot": 3
+          }
+        ],
+        "dense_rank_all_match": true,
+        "exact_405": true,
+        "gcd_n_r": 1,
+        "gcd_t_r": 1,
+        "mismatches_405": 0,
+        "n": 6,
+        "name": "larger_p37_r31",
+        "negative_drop_dense_remainder": {
+          "detected": true,
+          "mismatches_405": 252
+        },
+        "negative_sign_reversal": {
+          "detected": true,
+          "mismatches_405": 199
+        },
+        "p": 37,
+        "quotient_all_x_exact": true,
+        "r": 31,
+        "r2": 961,
+        "rank_extra": {
+          "all_g1_exact_z_minus_1": true,
+          "all_poly_invariants": true,
+          "g_pattern": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "zeta_values": [
+            1,
+            1,
+            null,
+            1,
+            null,
+            1,
+            1,
+            1,
+            null,
+            1,
+            null,
+            1,
+            1,
+            1,
+            null,
+            1,
+            null,
+            1,
+            1,
+            1,
+            null,
+            1,
+            null,
+            1
+          ]
+        },
+        "rank_for_md": {
+          "d_values": [
+            30,
+            30,
+            31,
+            30,
+            31,
+            30
+          ],
+          "dense_rank": true,
+          "gcd_degrees": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "max_d": 31,
+          "min_d": 30
+        },
+        "rank_match": true,
+        "t_norm": 26
+      },
+      {
+        "candidate_match": true,
+        "counts": {
+          "k_histogram": {
+            "3": 81,
+            "6": 27
+          },
+          "literal_fp_muls": 5225778,
+          "mode_visits": 29295,
+          "shared_iy_iterations": 570276,
+          "shared_triple_modes": 7812,
+          "triples": 108
+        },
+        "dense_circulant_checks": [
+          {
+            "component": 0,
+            "dense_rank": 72,
+            "gcd_d": 72,
+            "match": true,
+            "r": 73,
+            "slot": 0
+          },
+          {
+            "component": 1,
+            "dense_rank": 72,
+            "gcd_d": 72,
+            "match": true,
+            "r": 73,
+            "slot": 0
+          },
+          {
+            "component": 2,
+            "dense_rank": 73,
+            "gcd_d": 73,
+            "match": true,
+            "r": 73,
+            "slot": 0
+          },
+          {
+            "component": 3,
+            "dense_rank": 72,
+            "gcd_d": 72,
+            "match": true,
+            "r": 73,
+            "slot": 0
+          },
+          {
+            "component": 4,
+            "dense_rank": 73,
+            "gcd_d": 73,
+            "match": true,
+            "r": 73,
+            "slot": 0
+          },
+          {
+            "component": 5,
+            "dense_rank": 72,
+            "gcd_d": 72,
+            "match": true,
+            "r": 73,
+            "slot": 0
+          }
+        ],
+        "dense_rank_all_match": true,
+        "exact_405": true,
+        "gcd_n_r": 1,
+        "gcd_t_r": 1,
+        "mismatches_405": 0,
+        "n": 9,
+        "name": "larger_p67_r73",
+        "negative_drop_dense_remainder": {
+          "detected": true,
+          "mismatches_405": 264
+        },
+        "negative_sign_reversal": {
+          "detected": true,
+          "mismatches_405": 76
+        },
+        "p": 67,
+        "quotient_all_x_exact": true,
+        "r": 73,
+        "r2": 5329,
+        "rank_extra": {
+          "all_g1_exact_z_minus_1": true,
+          "all_poly_invariants": true,
+          "g_pattern": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "zeta_values": [
+            1,
+            1,
+            null,
+            1,
+            null,
+            1,
+            1,
+            1,
+            null,
+            1,
+            null,
+            1,
+            1,
+            1,
+            null,
+            1,
+            null,
+            1,
+            1,
+            1,
+            null,
+            1,
+            null,
+            1
+          ]
+        },
+        "rank_for_md": {
+          "d_values": [
+            72,
+            72,
+            73,
+            72,
+            73,
+            72
+          ],
+          "dense_rank": true,
+          "gcd_degrees": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "max_d": 73,
+          "min_d": 72
+        },
+        "rank_match": true,
+        "t_norm": 3
+      },
+      {
+        "candidate_match": true,
+        "counts": {
+          "k_histogram": {
+            "3": 81,
+            "6": 27
+          },
+          "literal_fp_muls": 120344274,
+          "mode_visits": 141075,
+          "shared_iy_iterations": 13129380,
+          "shared_triple_modes": 37620,
+          "triples": 108
+        },
+        "dense_circulant_checks": [
+          {
+            "component": 0,
+            "dense_rank": 348,
+            "gcd_d": 348,
+            "match": true,
+            "r": 349,
+            "slot": 0
+          },
+          {
+            "component": 1,
+            "dense_rank": 348,
+            "gcd_d": 348,
+            "match": true,
+            "r": 349,
+            "slot": 0
+          },
+          {
+            "component": 2,
+            "dense_rank": 349,
+            "gcd_d": 349,
+            "match": true,
+            "r": 349,
+            "slot": 0
+          },
+          {
+            "component": 3,
+            "dense_rank": 348,
+            "gcd_d": 348,
+            "match": true,
+            "r": 349,
+            "slot": 0
+          },
+          {
+            "component": 4,
+            "dense_rank": 349,
+            "gcd_d": 349,
+            "match": true,
+            "r": 349,
+            "slot": 0
+          },
+          {
+            "component": 5,
+            "dense_rank": 348,
+            "gcd_d": 348,
+            "match": true,
+            "r": 349,
+            "slot": 0
+          }
+        ],
+        "dense_rank_all_match": true,
+        "exact_405": true,
+        "gcd_n_r": 1,
+        "gcd_t_r": 1,
+        "mismatches_405": 0,
+        "n": 19,
+        "name": "larger_p313_r349",
+        "negative_drop_dense_remainder": {
+          "detected": true,
+          "mismatches_405": 270
+        },
+        "negative_sign_reversal": {
+          "detected": true,
+          "mismatches_405": 72
+        },
+        "p": 313,
+        "quotient_all_x_exact": true,
+        "r": 349,
+        "r2": 121801,
+        "rank_extra": {
+          "all_g1_exact_z_minus_1": true,
+          "all_poly_invariants": true,
+          "g_pattern": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "zeta_values": [
+            1,
+            1,
+            null,
+            1,
+            null,
+            1,
+            1,
+            1,
+            null,
+            1,
+            null,
+            1,
+            1,
+            1,
+            null,
+            1,
+            null,
+            1,
+            1,
+            1,
+            null,
+            1,
+            null,
+            1
+          ]
+        },
+        "rank_for_md": {
+          "d_values": [
+            348,
+            348,
+            349,
+            348,
+            349,
+            348
+          ],
+          "dense_rank": true,
+          "gcd_degrees": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "max_d": 349,
+          "min_d": 348
+        },
+        "rank_match": true,
+        "t_norm": 255
+      },
+      {
+        "candidate_match": true,
+        "counts": {
+          "k_histogram": {
+            "3": 81,
+            "6": 27
+          },
+          "literal_fp_muls": 1169009802,
+          "mode_visits": 439965,
+          "shared_iy_iterations": 127531188,
+          "shared_triple_modes": 117324,
+          "triples": 108
+        },
+        "dense_circulant_checks": [
+          {
+            "component": 0,
+            "dense_rank": 1086,
+            "gcd_d": 1086,
+            "match": true,
+            "r": 1087,
+            "slot": 0
+          },
+          {
+            "component": 1,
+            "dense_rank": 1086,
+            "gcd_d": 1086,
+            "match": true,
+            "r": 1087,
+            "slot": 0
+          },
+          {
+            "component": 2,
+            "dense_rank": 1087,
+            "gcd_d": 1087,
+            "match": true,
+            "r": 1087,
+            "slot": 0
+          },
+          {
+            "component": 3,
+            "dense_rank": 1086,
+            "gcd_d": 1086,
+            "match": true,
+            "r": 1087,
+            "slot": 0
+          },
+          {
+            "component": 4,
+            "dense_rank": 1087,
+            "gcd_d": 1087,
+            "match": true,
+            "r": 1087,
+            "slot": 0
+          },
+          {
+            "component": 5,
+            "dense_rank": 1086,
+            "gcd_d": 1086,
+            "match": true,
+            "r": 1087,
+            "slot": 0
+          }
+        ],
+        "dense_rank_all_match": true,
+        "exact_405": true,
+        "gcd_n_r": 1,
+        "gcd_t_r": 1,
+        "mismatches_405": 0,
+        "n": 33,
+        "name": "larger_p1033_r1087",
+        "negative_drop_dense_remainder": {
+          "detected": true,
+          "mismatches_405": 270
+        },
+        "negative_sign_reversal": {
+          "detected": true,
+          "mismatches_405": 76
+        },
+        "p": 1033,
+        "quotient_all_x_exact": true,
+        "r": 1087,
+        "r2": 1181569,
+        "rank_extra": {
+          "all_g1_exact_z_minus_1": true,
+          "all_poly_invariants": true,
+          "g_pattern": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "zeta_values": [
+            1,
+            1,
+            null,
+            1,
+            null,
+            1,
+            1,
+            1,
+            null,
+            1,
+            null,
+            1,
+            1,
+            1,
+            null,
+            1,
+            null,
+            1,
+            1,
+            1,
+            null,
+            1,
+            null,
+            1
+          ]
+        },
+        "rank_for_md": {
+          "d_values": [
+            1086,
+            1086,
+            1087,
+            1086,
+            1087,
+            1086
+          ],
+          "dense_rank": true,
+          "gcd_degrees": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "max_d": 1087,
+          "min_d": 1086
+        },
+        "rank_match": true,
+        "t_norm": 375
+      }
+    ]
+  },
+  "status": "Verified 2f777b6 cyclic-translation rank/gcd for all 24 tables x 6 curves, dense d=r-1/r, exact quotient/convolution 405 parity and p15 6-probe; literal translation-rank route cannot meet sub-r2/100x thresholds. No universal sub-r2/100x or asymptotic claim.",
+  "verified": "All 144 tables have gcd degree in {0,1} with G=z-1 when g=1 and G=1 when g=0, d in {r-1,r}; small dense circulant ranks match d; p19..p1033 405 outputs and p15 6-output probe exact; F=2 and analytic F=1-z controls exact; accounting matches."
+}

@@ -1,0 +1,48 @@
+## 1. Algebraic verdict: correct, with one notation correction
+
+Write \(S=\sum_{x,y}T(x,y)\). The candidate’s contraction formulas compute **\(S\), not the pointwise \(T(x,y)\)**.
+
+Let \(M=z^r-1\). Multiplication by \(F\) in \(\mathbb F_p[z]/(M)\) has kernel
+\[
+AF\equiv0\pmod M\iff Q\mid A,
+\]
+because \(\gcd(F/G,Q)=1\). Consequently its rank is \(d=r-\deg G\), and the first \(d\) translates form a basis. This agrees with the circulant-rank theorem. ([researchgate.net](https://www.researchgate.net/publication/296699328_Double_Circulant_Matrices))
+
+Since \([z^y]z^iF=f_0(y-i)\) cyclically, the correct exponent is **\(-tx\bmod r\)**. Both reported formulas follow:
+
+- \(g=0\): ordinary permutation of the \(r\) shifts.
+- \(G=z-1\): \(Q=1+\cdots+z^{r-1}\), hence the omitted shift contributes minus every retained shift.
+
+At the largest instance, \(815^{-1}=5182\bmod16693\), so \(x_d=5182\). The negative term occurs inside every retained-mode bracket.
+
+## 2. Independent verification
+
+The decisive checks are:
+
+- Recompute monic \(G\), exact divisions \(GQ=M\), \(\gcd(F/G,Q)=1\), and polynomial remainders for every actual slot/component and scale. Confirm \(G=z-1\), not merely degree one.
+- Compare exact modular Gaussian-elimination ranks of small circulants against \(d\). Check shift reconstruction including \(i=0,d-1,d\) and wraparound.
+- Compare all 405 small-instance outputs individually against direct double sums, including derivative ordering. At p15 compare identical bounded output selections against direct sums, covering both ranks.
+- Verify reversed-sign and omitted-dense controls actually disagree; symmetric or cancelling inputs can hide either bug.
+
+I independently checked an analytic control at all six lengths: \(F=1-z,\ f_1=\delta_{t^{-1}},\ f_2=1,\ f_3=\delta_{r-1}\). Correct output is 1; reversed sign and dropped dense contribution both give 0. Replacing \(F\) by constant polynomial **2** gives full rank and output 2. Distinguish this from an all-ones array plus \(\delta_0\).
+
+## 3. Accounting verdict
+
+Independent arithmetic reproduces both totals conditional on 18 six-variant and 54 three-variant triples having \(g=1\).
+
+| Quantity | Count |
+|---|---:|
+| Output-mode incidences | 6,760,395 |
+| Shared triple-mode iterations | 1,802,772 |
+| Shared \((i,y)\) iterations | 30,093,672,996 |
+| Literal multiplications | 275,858,268,498 |
+
+The multiplication formula charges \(1+g\) shared products and \(2k\) output products per cell. It is schedule-specific: the dense product could be hoisted outside the mode loop.
+
+The threshold is correctly 108,676,212.51, or 6,510.2865 length-\(r\) modes at one multiplication per cell. Even \(16,692r=278,639,556\) exceeds it. The one-mode rank difference changes no verdict. Literal cost is **2,538.35 times the target budget**.
+
+## 4. Scope of conclusion
+
+Dense rank defeats this literal translation-expansion route, not every subquadratic algorithm or 100× strategy. Rank alone does not impose \(r\) multiplications per mode. Six finite observations also cannot establish an asymptotic “never \(o(r)\)” claim.
+
+**Evidence limitation:** actual tables, implementation and output fixtures were absent. Their gcd patterns, parity, grouping and executed operation counts remain unverified; the algebra, conditional arithmetic and independent controls are verified.
