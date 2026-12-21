@@ -1,0 +1,697 @@
+{
+  "advisor": {
+    "advice": [
+      "Define T_B=sum_{z in B} e_s0 tensor e_s1 tensor e_s2 tensor e_s3; use the three flattenings 12|34, 13|24, 14|23 with pair indices r*x+y and coefficient accumulation mod p.",
+      "Relative to (s1,s3) the six pair determinants are [-1,t+n,t,1,1,-n], all nonzero mod r, so injectivity of (s1,s3) makes every subset B a partial permutation of rank |B| for all cuts.",
+      "Arithmetic: full block 2,170,090, 87x87 7,569, truncated 884,729, all-blocks sum r^2; 27q+405h'=7,560; shared total 278,663,809, independent per-block overhead 279,631,489; neither achieves sub-r^2; rank-one predictions 16,822, 173, 16,745, 2,169,961.",
+      "Controls: 2x2 digit-square rank 4 on all cuts, F3 [[1,1],[1,2]] rank 2, corrupt s0 row while preserving (s1,s3) injection, duplicate tuple.",
+      "Not established: universal mixed-cut decomposition lower bounds, unrestricted algorithms, or implementation-level overhead sharing; rank-one predictions concern these flattening ranks only."
+    ],
+    "codename": "s4-block-rank-verify-clean",
+    "evidence": "reports/s4_block_rank_factorization_verify_advisor.txt",
+    "model": "gpt-6.3-astra",
+    "provider": "openai",
+    "resolution": "Independently recomputed support/cut maps, six determinants, dense p19/p37 and p67/p313-subset ranks, p15 exhaustive bitset and inverse, explicit full-block and 87x87 pair uniqueness/permutation signs, shared and per-block cost arithmetic, small-curve block+residual 405 parity, p15 bounded probe, and all negative controls.",
+    "scratch": "/tmp/astra-block-rank-verify.9f9OtP",
+    "session_id": "01a298b4-8591-7c41-8f6b-b5eee80d9954",
+    "sha256": "639f32137eed96c4decc0d4893b6bba60be325da02babbb4833af959cd47892d",
+    "status": "official_astra_clean_scratch_returned_advice",
+    "transport": "codex"
+  },
+  "candidate_replay": {
+    "json_sha256": "6bdeb9eebcdd8a62fd4b4b497f17d9ba72f784e4ccb1637adefac63f40273763",
+    "returncode": 0,
+    "stderr_tail": "",
+    "stdout_sha256": "cc21b537e0154141428b42652f5552da1231ad8a7665800f4ea57181da0a5055"
+  },
+  "checks": {
+    "advisor_preflight_recorded": true,
+    "all_pair_determinants_units": true,
+    "candidate_replay_non_timing_equal": true,
+    "candidate_verdict_fields_exact": true,
+    "input_hashes_exact": true,
+    "negative_controls_exact": true,
+    "p15_bitset_exact": true,
+    "p15_block_sizes_exact": true,
+    "p15_bounded_probe_exact": true,
+    "p15_cost_accounting_exact": true,
+    "p15_full_block_partial_perm_exact": true,
+    "p15_inverse_sample_exact": true,
+    "p15_sub_87x87_partial_perm_exact": true,
+    "small_405_parity_exact": true,
+    "small_dense_rank_exact": true,
+    "small_slot_candidate_fields_exact": true,
+    "small_slot_identities_and_bijection_exact": true
+  },
+  "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 python scripts/s4_block_rank_factorization_verify.py --candidate-root <7864f1b-archive> --write-json reports/s4-block-rank-factorization-verify.json --write-md reports/s4-block-rank-factorization-verify.md",
+  "environment": {
+    "numpy": "2.5.5",
+    "platform": "Linux-7.3.6-arch1-2-x86_64-with-glibc2.44",
+    "python": "3.14.10"
+  },
+  "gate": "s4-block-rank-factorization-verify",
+  "hashes": {
+    "advisor": "639f32137eed96c4decc0d4893b6bba60be325da02babbb4833af959cd47892d",
+    "candidate_json": "65b23ed13647076ed1c58ad6f3981acb00d17dc35a1894f784a9c7e618074b40",
+    "md": "2800e82a2b41f3c3a935791e9a3be0421bbf0d5bffb2705bfd46836bbd6ce776"
+  },
+  "input_integrity": {
+    "candidate_commit": "7864f1bf0ad017709923048aa439809a127c24db",
+    "candidate_json": "65b23ed13647076ed1c58ad6f3981acb00d17dc35a1894f784a9c7e618074b40",
+    "crossed_block_script": "c326711f3bc63ec42d7ec9fe2b261fdd0a9eee98eb4d6e3830a91e5077f9502b",
+    "input_hashes_exact": true,
+    "s4_delta_script": "f5ccb6679a4b2bc9f43aa845903d6da852fccf89e7774640c1a3a0646451d7a1",
+    "script": "9b43aea0b9b5623da7bc738742744f41d91956d7622f1c16b4591b7a8d12716c"
+  },
+  "narrowed": "r^2+7,560 uses one shared 27q+405h' overhead; charging per-block overhead gives r^2+129*7,560=279,631,489 (neither sub-r^2). Rank |B| is for the three fixed-cut flattenings of T_B and any subset B; it falsifies rank-one all-ones predictions (16,822 / 173) but does not prove universal mixed-cut or unrestricted-algorithm lower bounds or overhead sharing. p15 405 is a bounded zero-valued 6-output probe, not full 405.",
+  "negative_controls": {
+    "candidate_match": true,
+    "corrupt_preserves_s1s3_injective": true,
+    "corrupt_row_distinct_cols": 4,
+    "corrupt_row_distinct_rows": 3,
+    "corrupt_row_duplicate_detected": true,
+    "corrupt_slot_relation_detected": true,
+    "digit_square_cells": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0
+      ]
+    ],
+    "digit_square_cut_ranks": [
+      4,
+      4,
+      4
+    ],
+    "digit_square_rank_four": true,
+    "digit_square_slot_pairs": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        4,
+        9,
+        12
+      ],
+      [
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        4,
+        10,
+        0
+      ]
+    ],
+    "duplicate_tuple_control_detected": true,
+    "f3_matrix": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "f3_rank": 2,
+    "f3_rank_two": true
+  },
+  "p15_bitset": {
+    "bijection": true,
+    "candidate_match": true,
+    "collisions": 0,
+    "distinct_s1s3": 278656249,
+    "inverse_formula": "b=s1//n, ell=s1%n; x=(s3+t*n*b)%r; c=x//n, a=x%n; d=(ell-c)%n",
+    "inverse_sample_all_ok": true,
+    "inverse_sample_pairs": 200000,
+    "r2": 278656249,
+    "total_S": 278656249
+  },
+  "p15_blocks": {
+    "all_blocks": {
+      "actual_rank_below_bound": false,
+      "allowed_cost_bound": 278648689,
+      "blocks": 129,
+      "max_cost_strictly_below_r2": 278648688,
+      "rank_one_predicted_cost": 2169961,
+      "sub_r2_possible": false,
+      "sum_ranks": 278656249,
+      "total_independent_overhead": 279631489,
+      "total_shared_overhead": 278663809
+    },
+    "b_sums_unique": [
+      16693
+    ],
+    "block_count": 129,
+    "block_sizes_full_count": 128,
+    "block_sizes_min_max": [
+      884729,
+      2170090
+    ],
+    "block_sizes_truncated_count": 1,
+    "candidate_accounting_match": true,
+    "full_block_explicit": {
+      "all_six_pairs_partial_permutation": true,
+      "identities_exact": true,
+      "pair_distinct_counts": {
+        "01": 2170090,
+        "02": 2170090,
+        "03": 2170090,
+        "12": 2170090,
+        "13": 2170090,
+        "23": 2170090
+      },
+      "points": 2170090,
+      "rank_exact": 2170090,
+      "subject_to_S": true
+    },
+    "full_c0_block": {
+      "actual_rank": 2170090,
+      "actual_rank_below_bound": false,
+      "allowed_cost_bound": 2162530,
+      "cells": 2170090,
+      "max_cost_strictly_below_r2": 2162529,
+      "rank_one_predicted_cost": 16822,
+      "sub_r2_possible": false,
+      "total_with_actual_rank": 278663809
+    },
+    "n": 130,
+    "overhead_27q_405h10": 7560,
+    "overhead_note": "Candidate r^2+7,560 uses one shared 27q+405h' overhead (h'=10); charging 7,560 per block gives r^2+129*7,560=279,631,489; neither is <r^2.",
+    "pair_determinants_s1s3": [
+      16692,
+      945,
+      815,
+      1,
+      1,
+      16563
+    ],
+    "pair_determinants_units": true,
+    "r": 16693,
+    "r2": 278656249,
+    "sub_87x87": {
+      "actual_rank": 7569,
+      "actual_rank_below_bound": false,
+      "allowed_cost_bound": 9,
+      "cells": 7569,
+      "max_cost_strictly_below_r2": 8,
+      "rank_one_predicted_cost": 173,
+      "sub_r2_possible": false,
+      "total_with_actual_rank": 278663809
+    },
+    "sub_87x87_explicit": {
+      "all_cuts_partial_permutation": true,
+      "cuts": [
+        {
+          "cols": 7569,
+          "cut": "12|34",
+          "permutation_sign": 1,
+          "rank_exact": 7569,
+          "rows": 7569
+        },
+        {
+          "cols": 7569,
+          "cut": "13|24",
+          "permutation_sign": 1,
+          "rank_exact": 7569,
+          "rows": 7569
+        },
+        {
+          "cols": 7569,
+          "cut": "14|23",
+          "permutation_sign": -1,
+          "rank_exact": 7569,
+          "rows": 7569
+        }
+      ],
+      "identities_exact": true,
+      "points": 7569,
+      "subject_to_S": true
+    },
+    "sum_block_ranks": 278656249,
+    "sum_block_ranks_equals_r2": true,
+    "t": 815,
+    "truncated_c0_128": {
+      "actual_rank": 884729,
+      "actual_rank_below_bound": false,
+      "allowed_cost_bound": 877169,
+      "cells": 884729,
+      "max_cost_strictly_below_r2": 877168,
+      "rank_one_predicted_cost": 16745,
+      "sub_r2_possible": false,
+      "total_with_actual_rank": 278663809
+    }
+  },
+  "p15_bounded_probe": {
+    "all_parity_exact": true,
+    "bucketed_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate_match": true,
+    "counts": {
+      "P": 571220000,
+      "corr": 1967498000,
+      "dot": 26364000,
+      "stage2": 571220000
+    },
+    "counts_exact": true,
+    "curve": "p15_p16477_r16693",
+    "direct_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "hash_offtarget": 11642,
+    "hash_sumH": 3380,
+    "n": 130,
+    "p": 16477,
+    "parity": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "probe": "value triple (0,0,0) x 6 slot3 variants (3 val + 3 deriv)",
+    "r": 16693,
+    "values_all_zero": true
+  },
+  "resource": {
+    "peak_rss_kib": 406576,
+    "wall_seconds": 44.732166500005405
+  },
+  "seed": 20261222,
+  "small_405": {
+    "all_405_exact": true,
+    "all_candidate_matches": true,
+    "rows": [
+      {
+        "actual_monomials": 169,
+        "all_405_exact": true,
+        "block_cells": 52,
+        "candidate_match": true,
+        "charged_L_prime": 118,
+        "n": 4,
+        "name": "canonical_p19_r13",
+        "p": 19,
+        "r": 13,
+        "residual_cells": 117,
+        "support_points": 169
+      },
+      {
+        "actual_monomials": 961,
+        "all_405_exact": true,
+        "block_cells": 186,
+        "candidate_match": true,
+        "charged_L_prime": 776,
+        "n": 6,
+        "name": "larger_p37_r31",
+        "p": 37,
+        "r": 31,
+        "residual_cells": 775,
+        "support_points": 961
+      },
+      {
+        "actual_monomials": 5329,
+        "all_405_exact": true,
+        "block_cells": 657,
+        "candidate_match": true,
+        "charged_L_prime": 4673,
+        "n": 9,
+        "name": "larger_p67_r73",
+        "p": 67,
+        "r": 73,
+        "residual_cells": 4672,
+        "support_points": 5329
+      },
+      {
+        "actual_monomials": 121801,
+        "all_405_exact": true,
+        "block_cells": 6631,
+        "candidate_match": true,
+        "charged_L_prime": 115171,
+        "n": 19,
+        "name": "larger_p313_r349",
+        "p": 313,
+        "r": 349,
+        "residual_cells": 115170,
+        "support_points": 121801
+      }
+    ]
+  },
+  "small_slot_structure": {
+    "all_candidate_fields_match": true,
+    "all_slot_identities_and_bijection": true,
+    "curves": [
+      {
+        "candidate_match": true,
+        "cuts": [
+          {
+            "cols": 169,
+            "cut": "12|34",
+            "nnz": 169,
+            "rank_injective": true,
+            "rows": 169
+          },
+          {
+            "cols": 169,
+            "cut": "13|24",
+            "nnz": 169,
+            "rank_injective": true,
+            "rows": 169
+          },
+          {
+            "cols": 169,
+            "cut": "14|23",
+            "nnz": 169,
+            "rank_injective": true,
+            "rows": 169
+          }
+        ],
+        "n": 4,
+        "name": "canonical_p19_r13",
+        "p": 19,
+        "pair_determinants_s1s3": [
+          12,
+          1,
+          10,
+          1,
+          1,
+          9
+        ],
+        "pair_determinants_units": true,
+        "r": 13,
+        "r2": 169,
+        "s0_eq_s3_plus_t_s1": true,
+        "s1s3_bijection_on_S": true,
+        "s1s3_distinct": 169,
+        "s2_eq_s3_minus_n_s1": true,
+        "support_points": 169,
+        "t_n_nonzero": true,
+        "t_norm": 10
+      },
+      {
+        "candidate_match": true,
+        "cuts": [
+          {
+            "cols": 961,
+            "cut": "12|34",
+            "nnz": 961,
+            "rank_injective": true,
+            "rows": 961
+          },
+          {
+            "cols": 961,
+            "cut": "13|24",
+            "nnz": 961,
+            "rank_injective": true,
+            "rows": 961
+          },
+          {
+            "cols": 961,
+            "cut": "14|23",
+            "nnz": 961,
+            "rank_injective": true,
+            "rows": 961
+          }
+        ],
+        "n": 6,
+        "name": "larger_p37_r31",
+        "p": 37,
+        "pair_determinants_s1s3": [
+          30,
+          1,
+          26,
+          1,
+          1,
+          25
+        ],
+        "pair_determinants_units": true,
+        "r": 31,
+        "r2": 961,
+        "s0_eq_s3_plus_t_s1": true,
+        "s1s3_bijection_on_S": true,
+        "s1s3_distinct": 961,
+        "s2_eq_s3_minus_n_s1": true,
+        "support_points": 961,
+        "t_n_nonzero": true,
+        "t_norm": 26
+      },
+      {
+        "candidate_match": true,
+        "cuts": [
+          {
+            "cols": 5329,
+            "cut": "12|34",
+            "nnz": 5329,
+            "rank_injective": true,
+            "rows": 5329
+          },
+          {
+            "cols": 5329,
+            "cut": "13|24",
+            "nnz": 5329,
+            "rank_injective": true,
+            "rows": 5329
+          },
+          {
+            "cols": 5329,
+            "cut": "14|23",
+            "nnz": 5329,
+            "rank_injective": true,
+            "rows": 5329
+          }
+        ],
+        "n": 9,
+        "name": "larger_p67_r73",
+        "p": 67,
+        "pair_determinants_s1s3": [
+          72,
+          12,
+          3,
+          1,
+          1,
+          64
+        ],
+        "pair_determinants_units": true,
+        "r": 73,
+        "r2": 5329,
+        "s0_eq_s3_plus_t_s1": true,
+        "s1s3_bijection_on_S": true,
+        "s1s3_distinct": 5329,
+        "s2_eq_s3_minus_n_s1": true,
+        "support_points": 5329,
+        "t_n_nonzero": true,
+        "t_norm": 3
+      },
+      {
+        "candidate_match": true,
+        "cuts": [
+          {
+            "cols": 121801,
+            "cut": "12|34",
+            "nnz": 121801,
+            "rank_injective": true,
+            "rows": 121801
+          },
+          {
+            "cols": 121801,
+            "cut": "13|24",
+            "nnz": 121801,
+            "rank_injective": true,
+            "rows": 121801
+          },
+          {
+            "cols": 121801,
+            "cut": "14|23",
+            "nnz": 121801,
+            "rank_injective": true,
+            "rows": 121801
+          }
+        ],
+        "n": 19,
+        "name": "larger_p313_r349",
+        "p": 313,
+        "pair_determinants_s1s3": [
+          348,
+          274,
+          255,
+          1,
+          1,
+          330
+        ],
+        "pair_determinants_units": true,
+        "r": 349,
+        "r2": 121801,
+        "s0_eq_s3_plus_t_s1": true,
+        "s1s3_bijection_on_S": true,
+        "s1s3_distinct": 121801,
+        "s2_eq_s3_minus_n_s1": true,
+        "support_points": 121801,
+        "t_n_nonzero": true,
+        "t_norm": 255
+      }
+    ],
+    "dense_rank_all_exact": true,
+    "dense_rank_checks": [
+      {
+        "cols": 169,
+        "curve": "canonical_p19_r13",
+        "cut": "12|34",
+        "expected": 169,
+        "kind": "full_support",
+        "points": 169,
+        "rank": 169,
+        "rows": 169
+      },
+      {
+        "cols": 169,
+        "curve": "canonical_p19_r13",
+        "cut": "13|24",
+        "expected": 169,
+        "kind": "full_support",
+        "points": 169,
+        "rank": 169,
+        "rows": 169
+      },
+      {
+        "cols": 169,
+        "curve": "canonical_p19_r13",
+        "cut": "14|23",
+        "expected": 169,
+        "kind": "full_support",
+        "points": 169,
+        "rank": 169,
+        "rows": 169
+      },
+      {
+        "cols": 961,
+        "curve": "larger_p37_r31",
+        "cut": "12|34",
+        "expected": 961,
+        "kind": "full_support",
+        "points": 961,
+        "rank": 961,
+        "rows": 961
+      },
+      {
+        "cols": 961,
+        "curve": "larger_p37_r31",
+        "cut": "13|24",
+        "expected": 961,
+        "kind": "full_support",
+        "points": 961,
+        "rank": 961,
+        "rows": 961
+      },
+      {
+        "cols": 961,
+        "curve": "larger_p37_r31",
+        "cut": "14|23",
+        "expected": 961,
+        "kind": "full_support",
+        "points": 961,
+        "rank": 961,
+        "rows": 961
+      },
+      {
+        "cols": 1000,
+        "curve": "larger_p67_r73",
+        "cut": "12|34",
+        "expected": 1000,
+        "kind": "support_subset",
+        "points": 1000,
+        "rank": 1000,
+        "rows": 1000
+      },
+      {
+        "cols": 1000,
+        "curve": "larger_p67_r73",
+        "cut": "13|24",
+        "expected": 1000,
+        "kind": "support_subset",
+        "points": 1000,
+        "rank": 1000,
+        "rows": 1000
+      },
+      {
+        "cols": 1000,
+        "curve": "larger_p67_r73",
+        "cut": "14|23",
+        "expected": 1000,
+        "kind": "support_subset",
+        "points": 1000,
+        "rank": 1000,
+        "rows": 1000
+      },
+      {
+        "cols": 1000,
+        "curve": "larger_p313_r349",
+        "cut": "12|34",
+        "expected": 1000,
+        "kind": "support_subset",
+        "points": 1000,
+        "rank": 1000,
+        "rows": 1000
+      },
+      {
+        "cols": 1000,
+        "curve": "larger_p313_r349",
+        "cut": "13|24",
+        "expected": 1000,
+        "kind": "support_subset",
+        "points": 1000,
+        "rank": 1000,
+        "rows": 1000
+      },
+      {
+        "cols": 1000,
+        "curve": "larger_p313_r349",
+        "cut": "14|23",
+        "expected": 1000,
+        "kind": "support_subset",
+        "points": 1000,
+        "rank": 1000,
+        "rows": 1000
+      }
+    ]
+  },
+  "status": "Verified 7864f1b slot identities, full pair-projection injectivity, partial-permutation ranks |B|, p15 129-block partition, 405 parity and r^2+7,560 shared-overhead cost; rank-one all-ones predictions falsified for these flattenings. No sub-r^2 or 100x/256-bit/Lp claim.",
+  "verified": "p19..p313 slot identities and bijections exact; six pair determinants [-1,t+n,t,1,1,-n] all units; p15 exhaustive bitset r^2 distinct, 0 collisions + inverse; full c0=0 block 2,170,090 all six pairs distinct and 87x87 block 7,569 partial-permutation ranks; 129 blocks sum r^2; 405 p19..p313 and p15 6-probe exact."
+}

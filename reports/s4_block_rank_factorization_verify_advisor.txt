@@ -1,0 +1,71 @@
+## Independent verification: qualified pass
+
+I independently enumerated all **278,656,249** supported tuples using the supplied digit formulas, checked both modular identities on every tuple, and verified zero collisions in \((s_1,s_3)\) using a bitset. Both \(r\) and \(p\) are prime; \(n=130\) is composite, which does not affect the argument.
+
+### 1. Matrix definition and rank proof
+
+Define the coefficient tensor over \(\mathbb F_p\) by
+\[
+T_B=\sum_{z\in B}e_{s_0(z)}\otimes e_{s_1(z)}
+\otimes e_{s_2(z)}\otimes e_{s_3(z)}.
+\]
+
+Each flattening is an \(r^2\times r^2\) matrix, initially zero, with one coefficient increment per tuple:
+
+| Cut | Row address | Column address |
+|---|---|---|
+| \(12\mid34\) | \((s_0,s_1)\) | \((s_2,s_3)\) |
+| \(13\mid24\) | \((s_0,s_2)\) | \((s_1,s_3)\) |
+| \(14\mid23\) | \((s_0,s_3)\) | \((s_1,s_2)\) |
+
+Encode each ordered pair \((x,y)\) as \(rx+y\). Accumulate coefficients modulo \(p\), rather than overwriting them.
+
+Relative to coordinates \((s_1,s_3)\), the four slot vectors are
+\[
+(t,1),(1,0),(-n,1),(0,1).
+\]
+Their six pairwise determinants, in lexicographic order, are
+\[
+-1,\quad t+n,\quad t,\quad 1,\quad 1,\quad -n.
+\]
+
+All are nonzero modulo \(r\). Thus every pair projection is injective, and every flattening is a partial permutation matrix of rank \(|B|\), for **any** \(B\subseteq S\).
+
+An independent algebraic inverse also exists: recover \(b,u\) by quotient and remainder of \(s_1\) by \(n\); recover \(a,c\) from the remainder and quotient of \((s_3+tnb)\bmod r\) by \(n\); then \(d=(u-c)\bmod n\).
+
+### 2. Arithmetic and overhead
+
+The independently checked figures are:
+
+| Block | Rank | Allowed | Strict | Prediction |
+|---|---:|---:|---:|---:|
+| Full | 2,170,090 | 2,162,530 | 2,162,529 | 16,822 |
+| \(87\times87\) | 7,569 | 9 | 8 | 173 |
+| Final truncated | 884,729 | 877,169 | 877,168 | 16,745 |
+| All blocks | 278,656,249 | 278,648,689 | 278,648,688 | 2,169,961 |
+
+The aggregate uses 128 full blocks and one width-53 block. Predictions use \(w+v-1\), summed separately; they are not the ordinary matrix rank of an all-ones matrix.
+
+The overhead is exactly \(3,510+4,050=7,560\).
+
+- **Shared overhead:** total \(278,663,809\).
+- **Independent per-block overhead:** total \(279,631,489\).
+
+The formula alone does not establish sharing. Neither interpretation achieves sub-\(r^2\) cost.
+
+### 3. Negative controls
+
+My probe checked:
+
+- \(a,d\in\{0,1\},b=c=0\): four distinct addresses on every pair, hence rank four on every cut.
+- \(\mathbb F_3\) matrix \(\left[\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\right]\): determinant one, rank two.
+- Corrupting one \(s_0\) to create a repeated \((s_0,s_1)\) while preserving \((s_1,s_3)\) injectivity: detected.
+- Duplicating an entire slot tuple: detected.
+
+The auditor should check row and column uniqueness before coefficient aggregation, both identities, support cardinality, and unit coefficients afterward.
+
+### 4. Receipt scope
+
+**Verified:** exact ranks for the specified coefficient tensor, every subset, all three flattenings, and the full union. Global injectivity also proves that each fixed-cut union is a permutation matrix.
+
+**Not established:** universal decomposition lower bounds across mixed cuts, unrestricted algorithms, or implementation-level overhead sharing. The rank-one predictions are falsified as predictions of these flattening ranks, not as a blanket impossibility theorem for unrelated decompositions.
