@@ -1,0 +1,72 @@
+codex_advisor_prompt bytes_total=1208
+codex_advisor_session raw_slug=s4-delta-optimized-circuit normalized_slug=s4-delta-optimized-circuit mode=create sid_prefix=pending- phase=none model=gpt-6.3-astra provider=codex
+codex_advisor_provider_stderr bytes=12796 shown=tail
+g](https://arxiv.org/pdf/2612.27091))
+
+**1. Buckets.** Write \(a=26g+u\), \(0\le g<5\). Hash \((u,b)\), independently of \(c,d,k\).
+
+For \(b<125\), encode its three base-five digits followed by their negated sum modulo five as \(v\).
+
+- For \(u=5i+x<20\), key by \(v\) with coordinate \(i\) overwritten by \(x\) when \(x\ne v_i\).
+- Otherwise collect the four matching rows into a private bucket per column, adding rows 20–22 for even columns, 23–25 for odd columns, and additionally row \(23-3(b\bmod2)\) when \(b<22\).
+- Pair remaining rows across consecutive even/odd columns 22–49 by equal residue modulo three. Everything else is singleton.
+
+Verified: **1,066 buckets**, maximum size eight, aggregate distinct collision-row width **897**.
+
+**2. Correction.** Suppress carry and block indices. Set \(X_{ubd}=C_{abd},Y_{ucd}=B_{acd},Z_{bcd}=A_{bcd}\). Compute
+
+\[
+P_{Hcd}=\sum_{(w,j)\in H}X_{wjd}Y_{wcd}.
+\]
+
+For \(H=h(u,b)\), compute
+
+\[
+T_{abc}=\sum_d P_{Hcd}Z_{bcd}
+-\sum_{\substack{(w,j)\in H\\(w,j)\ne(u,b)}}\sum_d
+X_{wjd}(Y_{wcd}Z_{bcd}).
+\]
+
+Every unwanted term cancels exactly once. Dot \(T\) against \(D\), summing both carries. Use rectangular matrix multiplication for all three stages. The general construction costs \(n^{553/144+o(1)}=r^{553/288+o(1)}\), valid over either field. ([arxiv.org](https://arxiv.org/pdf/2612.27091))
+
+**3. Reuse.** Assuming three variants and corresponding replacements per factor: compute \(3^3=27\) ordinary triples and \(3\cdot27=81\) single-replacement triples. Dot ordinary triples against six fourth-factor variants and replacement triples against three: \(162+243=405\).
+
+**4. Counts/control.** The support floor is \(2(5)130^2(1066+897)=331,747,000\), not the complete multiplication count. Sparse schoolbook evaluation above costs 3,265,925,000 products per scalar including dots.
+
+Verified all-ones negative control: omitting correction produces 1,250,356,719 instead of \(16693^2=278,656,249\), before field reduction.
+tokens used
+101,218
+codex_advisor_complete status=0 provider=codex
+The exponent comes from Bringmann–Gorbachev’s **shy-hash three-wise matrix multiplication**, Theorems 3.2(c) and 3.3. The README does not uniquely specify the finite hash or replacement tables. Here is one reconstruction matching the numerical hints. ([arxiv.org](https://arxiv.org/pdf/2612.27091))
+
+**1. Buckets.** Write \(a=26g+u\), \(0\le g<5\). Hash \((u,b)\), independently of \(c,d,k\).
+
+For \(b<125\), encode its three base-five digits followed by their negated sum modulo five as \(v\).
+
+- For \(u=5i+x<20\), key by \(v\) with coordinate \(i\) overwritten by \(x\) when \(x\ne v_i\).
+- Otherwise collect the four matching rows into a private bucket per column, adding rows 20–22 for even columns, 23–25 for odd columns, and additionally row \(23-3(b\bmod2)\) when \(b<22\).
+- Pair remaining rows across consecutive even/odd columns 22–49 by equal residue modulo three. Everything else is singleton.
+
+Verified: **1,066 buckets**, maximum size eight, aggregate distinct collision-row width **897**.
+
+**2. Correction.** Suppress carry and block indices. Set \(X_{ubd}=C_{abd},Y_{ucd}=B_{acd},Z_{bcd}=A_{bcd}\). Compute
+
+\[
+P_{Hcd}=\sum_{(w,j)\in H}X_{wjd}Y_{wcd}.
+\]
+
+For \(H=h(u,b)\), compute
+
+\[
+T_{abc}=\sum_d P_{Hcd}Z_{bcd}
+-\sum_{\substack{(w,j)\in H\\(w,j)\ne(u,b)}}\sum_d
+X_{wjd}(Y_{wcd}Z_{bcd}).
+\]
+
+Every unwanted term cancels exactly once. Dot \(T\) against \(D\), summing both carries. Use rectangular matrix multiplication for all three stages. The general construction costs \(n^{553/144+o(1)}=r^{553/288+o(1)}\), valid over either field. ([arxiv.org](https://arxiv.org/pdf/2612.27091))
+
+**3. Reuse.** Assuming three variants and corresponding replacements per factor: compute \(3^3=27\) ordinary triples and \(3\cdot27=81\) single-replacement triples. Dot ordinary triples against six fourth-factor variants and replacement triples against three: \(162+243=405\).
+
+**4. Counts/control.** The support floor is \(2(5)130^2(1066+897)=331,747,000\), not the complete multiplication count. Sparse schoolbook evaluation above costs 3,265,925,000 products per scalar including dots.
+
+Verified all-ones negative control: omitting correction produces 1,250,356,719 instead of \(16693^2=278,656,249\), before field reduction.
