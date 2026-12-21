@@ -248,6 +248,89 @@ def p15_conditional_cost(c_p_mul_ops: int = 73_437_804,
     }
 
 
+def preaggregation_route_component_provider(
+    p, A, B, P, Q, r, factor: int = 0, K: int | None = None, colors=None
+) -> dict:
+    """Production-seam adapter for Wren's per-color preaggregation provider.
+
+    factor=0 selects the first rank-feasible factor 1..3.  The returned
+    component_sums are summed decoded color outputs, so exact route parity is
+    expected to fail because cross-color paired columns were dropped.  Counts
+    charge K paired evaluations at the accepted C_P and Wren's exact dense
+    decoder products; only the ordering obstruction is claimed, not sub-r^2.
+    """
+    import s4_address_modulated_paired_readout as am
+    import s4_preaggregation_binary_partition as wren
+
+    chosen = None
+    rec = None
+    factors = (1, 2, 3) if int(factor) == 0 else (int(factor),)
+    for f in factors:
+        cand = wren.preaggregation_component_provider(
+            p, A, B, P, Q, r, factor=f, K=K, colors=colors
+        )
+        if chosen is None or (
+            cand["feasible_rank"] and cand["decoded_component_sums"] is not None
+        ):
+            chosen, rec = f, cand
+        if (
+            rec["feasible_rank"]
+            and rec["decoded_component_sums"] is not None
+        ):
+            break
+    assert rec is not None
+    if int(p) >= 1 << 31:
+        raise ValueError("route adapter requires p < 2^31 (downstream int64 seam)")
+    dec = rec["decoded_component_sums"]
+    if dec is None:
+        S81 = np.zeros(81, dtype=object)
+        Sd = np.zeros((4, 81), dtype=object)
+    else:
+        S81 = np.sum([x[0] for x in dec], axis=0) % int(p)
+        Sd = np.sum([x[1] for x in dec], axis=0) % int(p)
+    c_p = int(am._c_p_lifted_naive(r))
+    kcolors = int(rec["K"])
+    dense = int(rec["counts"]["dense_decoder_products"])
+    sparse = int(rec["counts"]["sparse_decoder_nnz"])
+    paired_mul = int(kcolors * c_p)
+    fp_mul_ops = int(paired_mul + dense)
+    return {
+        "name": "preaggregation_route_component_provider",
+        "field": "Fp",
+        "component_sums": (
+            np.asarray(S81, dtype=np.int64) % int(p),
+            np.asarray(Sd, dtype=np.int64) % int(p),
+        ),
+        "fp_mul_ops": fp_mul_ops,
+        "fp_add_ops": 0,
+        "fp_mul_ops_over_r2": float(fp_mul_ops / (r * r)),
+        "counts": {
+            "paired_evaluations": kcolors,
+            "paired_multipliers": paired_mul,
+            "C_P_lifted_naive": c_p,
+            "dense_decoder_products": dense,
+            "sparse_decoder_nnz": sparse,
+            "dropped_cross_color_columns": int(
+                rec["counts"]["dropped_cross_color_columns"]
+            ),
+        },
+        "preaggregation_metadata": {
+            "chosen_factor": int(chosen),
+            "K": kcolors,
+            "feasible_rank": bool(rec["feasible_rank"]),
+            "masked_reconstruction_exact": rec["masked_reconstruction_exact"],
+            "masked_reconstruction_mismatch_entries":
+                rec["masked_reconstruction_mismatch_entries"],
+            "obstruction": rec["obstruction"],
+            "cost_conditional": True,
+            "cost_note": (
+                "K*C_P paired multipliers + Wren dense decoder products; "
+                "mask/setup/accumulation excluded and theorem false"
+            ),
+        },
+    }
+
+
 if __name__ == "__main__":
     import json
     print(json.dumps({

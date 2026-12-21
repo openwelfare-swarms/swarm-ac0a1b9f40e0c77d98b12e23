@@ -3,7 +3,7 @@
   "status": "Supported, not verified (independent replay pending): block rank partitions feasible on p19/p37 and p67 factor2 K9, but pre-aggregation masked two-decoder reconstruction fails (cross-color paired columns lost); p67 factors1/3 have singleton obstruction; lifted masked K4 mismatch 6495/6561; no sub-r2/100x.",
   "branch": "work/brine-address-modulated-route",
   "base_commit": "f9e866f",
-  "wren_source_commit": "52893e6 (cherry-picked 6ef55c4)",
+  "wren_source_commit": "64d2fb5 (cherry-picked 6ef55c4+60364ae+e8eb929)",
   "operation_model": "Exact Fp/Fp2 seam for pre-aggregation masking: T(x)=D0 P(x|S0)+D1 P(x|S1), with masking applied to factor entries before contraction. Feasibility per color: rank([P_C;T_C])=rank(P_C). Complete work ledger charges 2 paired evaluations, mask/setup, sparse decoder products/nnz, row additions and final accumulation. Wren p67 K9 sparse nnz=535,718 and p37 K2 sparse nnz=98,261 already exceed r^2; dense 405x1458=590,490 alone disqualifies p67.",
   "rows": [
     {
@@ -241,7 +241,7 @@
           "feasible_K": 2
         }
       ],
-      "wall_seconds": 0.441
+      "wall_seconds": 0.45
     },
     {
       "name": "larger_p37_r31",
@@ -478,7 +478,7 @@
           "feasible_K": 2
         }
       ],
-      "wall_seconds": 3.682
+      "wall_seconds": 3.752
     },
     {
       "name": "larger_p67_r73",
@@ -952,7 +952,7 @@
           "singleton_witness_target_nonzero_rows": 36
         }
       ],
-      "wall_seconds": 26.524
+      "wall_seconds": 26.596
     }
   ],
   "partition_cost_rows": [
@@ -1258,7 +1258,7 @@
       "checked_rows": 108,
       "exact": true,
       "mismatches": 0,
-      "wall_seconds": 0.006
+      "wall_seconds": 0.007
     },
     {
       "curve": "larger_p37_r31",
@@ -1278,7 +1278,7 @@
       "checked_rows": 108,
       "exact": true,
       "mismatches": 0,
-      "wall_seconds": 0.028
+      "wall_seconds": 0.031
     },
     {
       "curve": "larger_p313_r349",
@@ -1288,7 +1288,7 @@
       "checked_rows": 108,
       "exact": true,
       "mismatches": 0,
-      "wall_seconds": 0.827
+      "wall_seconds": 0.87
     }
   ],
   "wren_p15_bounded_parity": {
@@ -1332,6 +1332,195 @@
     "lifted_masked_equals_direct": false,
     "lifted_mismatch_entries": 6495,
     "total_entries": 6561
+  },
+  "wren_provider_audit": {
+    "rows": [
+      {
+        "name": "canonical_p19_r13",
+        "p": 19,
+        "r": 13,
+        "factor": 1,
+        "K": 2,
+        "feasible_rank": true,
+        "masked_reconstruction_exact": false,
+        "masked_reconstruction_mismatch_entries": 79,
+        "dropped_cross_color_columns": 84,
+        "paired_evaluations": 2,
+        "dense_decoder_products": 68445,
+        "sparse_decoder_nnz": 13796,
+        "component_count": 2,
+        "decoded_component_count": 2,
+        "provider_contract_ok": true,
+        "wall_seconds": 0.13800689997151494
+      },
+      {
+        "name": "canonical_p19_r13",
+        "p": 19,
+        "r": 13,
+        "factor": 2,
+        "K": 2,
+        "feasible_rank": true,
+        "masked_reconstruction_exact": false,
+        "masked_reconstruction_mismatch_entries": 99,
+        "dropped_cross_color_columns": 84,
+        "paired_evaluations": 2,
+        "dense_decoder_products": 68445,
+        "sparse_decoder_nnz": 14177,
+        "component_count": 2,
+        "decoded_component_count": 2,
+        "provider_contract_ok": true,
+        "wall_seconds": 0.1422341000288725
+      },
+      {
+        "name": "canonical_p19_r13",
+        "p": 19,
+        "r": 13,
+        "factor": 3,
+        "K": 2,
+        "feasible_rank": true,
+        "masked_reconstruction_exact": false,
+        "masked_reconstruction_mismatch_entries": 80,
+        "dropped_cross_color_columns": 84,
+        "paired_evaluations": 2,
+        "dense_decoder_products": 68445,
+        "sparse_decoder_nnz": 13800,
+        "component_count": 2,
+        "decoded_component_count": 2,
+        "provider_contract_ok": true,
+        "wall_seconds": 0.13747750001493841
+      },
+      {
+        "name": "larger_p37_r31",
+        "p": 37,
+        "r": 31,
+        "factor": 1,
+        "K": 2,
+        "feasible_rank": true,
+        "masked_reconstruction_exact": false,
+        "masked_reconstruction_mismatch_entries": 105,
+        "dropped_cross_color_columns": 480,
+        "paired_evaluations": 2,
+        "dense_decoder_products": 389205,
+        "sparse_decoder_nnz": 98261,
+        "component_count": 2,
+        "decoded_component_count": 2,
+        "provider_contract_ok": true,
+        "wall_seconds": 1.536456800007727
+      },
+      {
+        "name": "larger_p37_r31",
+        "p": 37,
+        "r": 31,
+        "factor": 2,
+        "K": 2,
+        "feasible_rank": true,
+        "masked_reconstruction_exact": false,
+        "masked_reconstruction_mismatch_entries": 103,
+        "dropped_cross_color_columns": 480,
+        "paired_evaluations": 2,
+        "dense_decoder_products": 389205,
+        "sparse_decoder_nnz": 98840,
+        "component_count": 2,
+        "decoded_component_count": 2,
+        "provider_contract_ok": true,
+        "wall_seconds": 1.5437770000426099
+      },
+      {
+        "name": "larger_p37_r31",
+        "p": 37,
+        "r": 31,
+        "factor": 3,
+        "K": 2,
+        "feasible_rank": true,
+        "masked_reconstruction_exact": false,
+        "masked_reconstruction_mismatch_entries": 105,
+        "dropped_cross_color_columns": 480,
+        "paired_evaluations": 2,
+        "dense_decoder_products": 389205,
+        "sparse_decoder_nnz": 98620,
+        "component_count": 2,
+        "decoded_component_count": 2,
+        "provider_contract_ok": true,
+        "wall_seconds": 1.5975959000061266
+      },
+      {
+        "name": "larger_p67_r73",
+        "p": 67,
+        "r": 73,
+        "factor": 1,
+        "K": 2,
+        "feasible_rank": false,
+        "masked_reconstruction_exact": null,
+        "masked_reconstruction_mismatch_entries": null,
+        "dropped_cross_color_columns": 2664,
+        "paired_evaluations": 2,
+        "dense_decoder_products": 590490,
+        "sparse_decoder_nnz": 0,
+        "component_count": 2,
+        "decoded_component_count": null,
+        "provider_contract_ok": true,
+        "wall_seconds": 15.243913499987684
+      },
+      {
+        "name": "larger_p67_r73",
+        "p": 67,
+        "r": 73,
+        "factor": 2,
+        "K": 9,
+        "feasible_rank": true,
+        "masked_reconstruction_exact": false,
+        "masked_reconstruction_mismatch_entries": 107,
+        "dropped_cross_color_columns": 4736,
+        "paired_evaluations": 9,
+        "dense_decoder_products": 2158245,
+        "sparse_decoder_nnz": 535718,
+        "component_count": 9,
+        "decoded_component_count": 9,
+        "provider_contract_ok": true,
+        "wall_seconds": 25.008987699984573
+      },
+      {
+        "name": "larger_p67_r73",
+        "p": 67,
+        "r": 73,
+        "factor": 3,
+        "K": 2,
+        "feasible_rank": false,
+        "masked_reconstruction_exact": null,
+        "masked_reconstruction_mismatch_entries": null,
+        "dropped_cross_color_columns": 2664,
+        "paired_evaluations": 2,
+        "dense_decoder_products": 590490,
+        "sparse_decoder_nnz": 0,
+        "component_count": 2,
+        "decoded_component_count": null,
+        "provider_contract_ok": true,
+        "wall_seconds": 14.721017499978188
+      }
+    ],
+    "all_contract": true,
+    "peak_rss_kib": 254456
+  },
+  "wren_provider_metadata": {
+    "module": "scripts/s4_preaggregation_binary_partition.py",
+    "callable": "preaggregation_partition_check(curve)",
+    "coloring_callable": "preaggregation_coloring_check(P,T,a,b,colors,p)",
+    "component_callable": "preaggregation_component_provider(p,A,B,P,Q,r,factor=1,K=None,colors=None)",
+    "note": "returns per-factor singleton/K feasibility, decoder counts and pre/post-aggregation mask mismatches"
+  },
+  "route_integration_attempt": {
+    "curve": "canonical_p19_r13",
+    "provider": "preaggregation_route_component_provider",
+    "accepted": false,
+    "error": "direct81 reference parity failed: canonical_p19_r13",
+    "expected_obstruction": true,
+    "reason": "strict direct81 reference parity rejects decoded two-color preaggregation sums (79/405 mismatches)",
+    "wall_seconds": 4.030318999954034
+  },
+  "route_provider": {
+    "module": "s4_preaggregation_partition",
+    "callable": "preaggregation_route_component_provider",
+    "seam": "s4_mixed_cut_route_integration.py --provider preaggregation"
   },
   "p15_conditional_cost": {
     "r": 16693,
@@ -1593,6 +1782,8 @@
     "preaggregation_masked_two_decoder_exact": false,
     "lifted_masked_identity_exact": false,
     "lifted_mask_mismatch_entries": 6495,
+    "wren_provider_contract_ok": true,
+    "route_seam_accepts_decoded_output": false,
     "baseline_all_exact": true,
     "baseline_legacy_active_zero": true,
     "p15_two_paired_only_mul_ops": 146875608,
@@ -1633,15 +1824,17 @@
   "commands": [
     "scripts/s4_preaggregation_binary_partition.py --out-json /tmp/preagg_final_replay.json --out-md /tmp/preagg_final_replay.md",
     "scripts/s4_preaggregation_partition.py (seam controls and p15 conditional cost)",
+    "fresh provider audit: preaggregation_component_provider(p,A,B,P,Q,r,factor=1..3) on p19/p37/p67",
+    "route seam attempt: s4_mixed_cut_route_integration.py --provider preaggregation --provider-module s4_preaggregation_partition --provider-function preaggregation_route_component_provider --curves canonical_p19_r13",
     "accepted direct81 baseline: reports/s4-block-factor-route-integration.json / 684e1dd"
   ],
   "command": "assembled from fresh Wren preaggregation replay, seam controls, and accepted baseline receipt",
   "input_sha256": {
-    "scripts/s4_preaggregation_partition.py": "7f14d5a5a527d5b60db667228feb7c8b3f9b7ac33142d0df393d26e19b0928ad",
-    "scripts/s4_preaggregation_binary_partition.py": "6452da1fe8767afba26c0321bb7bc99d6c08c2a6c1309c9fbc1ed3a7437b683a",
+    "scripts/s4_preaggregation_partition.py": "dd53eb09b0e2f3b65ed3c41bb5c5b18b63b3c01c524167c6ee22e287f5f7735d",
+    "scripts/s4_preaggregation_binary_partition.py": "b35acf04fc46de1d9729d469544c42386bff3bd9e755bc1554049fa16f6481d5",
     "scripts/s4_address_modulated_paired_readout.py": "988eb7ae0258f216cb7245dea472328e4f1fa73be07b03bdee0ee024d68f51a7",
-    "scripts/s4_mixed_cut_route_integration.py": "2b9a44a3b97373802ea058650e641cf7dba2cdbc52eb867bac14e5bcac940acc",
-    "reports/s4-preaggregation-binary-partition.json": "121dbe6968739f493ebca24ce39d29a114e5128f6781fbc7f567a0a2633a1c1b",
+    "scripts/s4_mixed_cut_route_integration.py": "2e9da523f9f899f6f1dd084d6031a89cf60713ba9fb79a18446cdabacb5573b7",
+    "reports/s4-preaggregation-binary-partition.json": "a700911adcd38bfff4571e6cbbbdce9d53d6f90b77627904a2f040a8fdc0542e",
     "reports/s4-preaggregation-partition-integration-advisor.txt": "dce3bda94030228f5c63234f19c9746c63cf512562847f42172e016c3c09ba19",
     "reports/s4-block-factor-route-integration.json": "d3dfa299b47b85c7a0a666f18cf54933f6015eeb3d357ff62d7582e96c6165ba",
     "artifacts/prime-field-formal-source/formal-results.txt": "0eb51e23e50c25f1a9d8641404046b1a5d8fea81b66a65f31c64e49bb3d6eecc"
@@ -1651,8 +1844,8 @@
     "numpy": "2.5.5",
     "python_flint": "0.9.0"
   },
-  "wall_seconds": 58.733044999998526,
-  "peak_rss_kib": 452264,
+  "wall_seconds": 122.7088308999748,
+  "peak_rss_kib": 452280,
   "checks": {
     "py_compile": {
       "exit_code": 0,
@@ -1670,9 +1863,24 @@
     "seam_synthetic_controls": {
       "all_exact": true
     },
+    "route_seam_attempt": {
+      "curve": "canonical_p19_r13",
+      "provider": "preaggregation_route_component_provider",
+      "accepted": false,
+      "error": "direct81 reference parity failed: canonical_p19_r13",
+      "expected_obstruction": true,
+      "reason": "strict direct81 reference parity rejects decoded two-color preaggregation sums (79/405 mismatches)",
+      "wall_seconds": 4.030318999954034
+    },
+    "wren_provider_audit": {
+      "all_contract": true,
+      "rows": 9,
+      "wall_seconds": 60.069466900022235,
+      "rss_kib": 254456
+    },
     "wren_preaggregation_replay": {
-      "wall_seconds": 54.315,
-      "rss_kib": 452264,
+      "wall_seconds": 54.191,
+      "rss_kib": 452280,
       "p19_binary_feasible": true,
       "p37_binary_feasible": true,
       "p67_singletons": true,
