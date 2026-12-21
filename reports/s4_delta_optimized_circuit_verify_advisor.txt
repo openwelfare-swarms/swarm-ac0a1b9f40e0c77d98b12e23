@@ -1,0 +1,103 @@
+## Independent audit
+
+**Verdict:** The proposed counts are arithmetically consistent under the bucket interpretation below. The actual partition, carry implementation, output routing, finite sparse operation counts and asymptotic construction remain unverified because their definitions or implementations were not supplied.
+
+### 1. Partition and correction exactness
+
+Let \(Q=[0,26)\times[0,130)\), \(s_H=|H|\), and \(A_{qH}=[q\in H]\).
+
+The exact partition certificate is
+
+\[
+\forall q\in Q:\sum_H A_{qH}=1,\qquad
+\sum_Hs_H=3380,
+\]
+
+with all emitted members in range and multiplicities counted before deduplication.
+
+The collision identities are
+
+\[
+C=\sum_Hs_H(s_H-1),\qquad
+\sum_Hs_H^2=3380+C.
+\]
+
+For target \(q=(u,b)\) and source \(v=(w,j)\), the net coefficient is
+
+\[
+[h(q)=h(v)]-[h(q)=h(v)][q\ne v]=[q=v].
+\]
+
+Thus one subtraction per **ordered off-target pair** suffices. The correction must retain source \(w,j\), target \(b\), and identical summation masks and weights. No division or characteristic assumption is needed.
+
+**Falsification probes:** Compare the emitted ordered-pair multiset against independently enumerated within-bucket Cartesian products minus diagonals. Exercise both orientations, shared first coordinate, shared second coordinate, neither shared, singleton, maximum bucket and cross-bucket cases. Use one-hot inputs and independently computed scalar results to expose incorrect source/target substitution.
+
+For carries, compare reconstructed admissible tuples, including multiplicity, against direct modular enumeration. Exercise \(t=0,1,r-1\), nonunits for composite \(r\), digit overflow/borrow thresholds, block transitions \(u=25\to0\), and padded versus valid indices \(r-1,r\). Include odd moduli immediately around square boundaries.
+
+### 2. Numerical reconciliation
+
+Assuming disjoint categories, paired means size two, and private width means total membership:
+
+| Bucket size | Buckets | Members | Ordered off-target |
+|---:|---:|---:|---:|
+| 1 | 399 | 399 | 0 |
+| 2 | 42 | 84 | 84 |
+| 4 | 500 | 2,000 | 6,000 |
+| 7 | 103 | 721 | 4,326 |
+| 8 | 22 | 176 | 1,232 |
+| **Total** | **1,066** | **3,380** | **11,642** |
+
+The unclassified 500 buckets contain 2,000 members. Indeed,
+
+\[
+C-11642=
+\sum_{\rm private}(s-7)(s-8)
++\sum_{\rm remaining}(s-4)^2.
+\]
+
+Both sums are nonnegative for integer sizes. Consequently the claimed collision count forces precisely this histogram under those assumptions. It does not certify actual membership.
+
+For unrestricted scalar all-ones inputs, per fixed \(g\):
+
+- Uncorrected: \(n^2(15022)=253,871,800\).
+- Subtracted: \(n^2(11642)=196,749,800\).
+- Corrected: \(n^2(3380)=57,122,000\).
+
+Across five groups these become **1,269,359,000 − 983,749,000 = 285,610,000**.
+
+These are expanded mathematical contributions, not necessarily executed operations. With padding or carry masks, count admissible contributions instead; the corrected count is \(r^2\) only if the reconstruction covers each intended residue pair exactly once.
+
+### 3. All 405 outputs
+
+Under the stated single-replacement interpretation, the independent expected keyspace is
+
+\[
+\{0,1,2\}^4\times\{\varnothing,1,2,3,4\}.
+\]
+
+Ordinary triples cover no replacement and fourth-position replacement: \(27\cdot6=162\). Single-replacement triples cover positions one through three: \(81\cdot3=243\).
+
+The decisive check is exact multiset equality against those 405 labeled keys, every multiplicity one, with each value compared independently against its direct four-factor evaluation. Equal numerical outputs do not establish distinct coverage.
+
+### 4. Finite versus asymptotic cost
+
+For \(n=130\), odd \(r\) lies between 16,643 and 16,899. Even unrestricted schoolbook formation of all \(P_H\) products costs
+
+\[
+5(3380)130^2=285610000
+>16899^2=285576201.
+\]
+
+That proves the dense schoolbook comparison, not the unspecified sparse count. The latter requires exact executed-operation counters after padding, sparsity, carries and reuse, separately reporting preprocessing, multiplications, additions, corrections and dots. The comparison must fix whether the baseline covers one output or all 405.
+
+The exponent conversion is exact asymptotically:
+
+\[
+553/144\div2=553/288\approx1.920139.
+\]
+
+Its attainment remains conditional on a scalable hash family, applicable rectangular multiplication bounds, and matching bounds for construction, corrections, carries and reconstruction. A finite histogram cannot establish those bounds.
+
+### 5. Conventions and negative controls
+
+Keep exact integer counts separate from field reductions. Include small characteristics where erroneous counts can cancel. Negative controls: duplicate one member while omitting another, replace two size-seven buckets by sizes six and eight (collision count increases by two), omit one collision orientation, perturb a carry, and duplicate one output while dropping another. Each should fail its corresponding independent certificate.
