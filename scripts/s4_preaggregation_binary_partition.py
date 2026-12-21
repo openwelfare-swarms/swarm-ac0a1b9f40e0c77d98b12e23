@@ -55,9 +55,11 @@ sys.path[:0] = [
 ]
 
 import deep_compress_probe as deep
+import check_formal as cf
 import s4_address_modulated_paired_readout as mod
 import s4_delta_optimized_circuit as opt
 import s4_lifted_kernel_separation as lifted
+import s3_scalable_b as sb
 
 ADVISOR_SESSION = (
     "/home/majorplayer/.codex/sessions/2026/12/22/"
@@ -406,6 +408,133 @@ def preaggregation_coloring_check(P, T, a, b, colors, p: int) -> dict:
     return _check_coloring(P, T, a, b, colors, p)
 
 
+def preaggregation_component_provider(
+    p, A, B, P, Q, r, factor: int = 1, K: int | None = None, colors=None
+):
+    """Brine seam callable: per-color component sums, paired masks and counts.
+
+    Returns component_sums for the masked target T_mask(C) for each color C
+    (flat S81[81], Sd[4,81] in original factor order), the actual masked paired
+    evaluation P_mask(C) (729-vector), decoded sums D_C P_mask(C), S0/S1 (for
+    K=2) / address colors, rank feasibility, sparse/dense decoder counts and
+    exact obstruction.  If K is None, search K=2..9 round-robin for the first
+    feasible partition; if none, fall back to K=2 and report feasible=False.
+    """
+    C, dC = cf.frames(p, A, B, P, r)
+    C = np.array(C, dtype=np.int64) % p
+    dC = np.array(dC, dtype=np.int64) % p
+    ex = sb.extract_B(p, A, P, Q, r)
+    g = mod._grid_arrays(p, r, C, dC, ex["vmod"], ex["wmod"])
+    sl = _build_active_slice(g, p, r, 0)
+    Pmat = sl["P729"]
+    Tmat = sl["T405"]
+    a = g["u1"][int(factor)]
+    b = g["u2"][int(factor)]
+    part = None
+    chosen_colors = None
+    chosen_K = None
+    if colors is not None:
+        chosen_colors = np.asarray(colors, dtype=np.int64)
+        chosen_K = int(chosen_colors.max()) + 1
+        part = _check_coloring(Pmat, Tmat, a, b, chosen_colors, p)
+    elif K is not None:
+        chosen_K = int(K)
+        chosen_colors = np.arange(r, dtype=np.int64) % chosen_K
+        part = _check_coloring(Pmat, Tmat, a, b, chosen_colors, p)
+    else:
+        for kk in range(2, min(9, r) + 1):
+            cols = np.arange(r, dtype=np.int64) % kk
+            test = _check_coloring(Pmat, Tmat, a, b, cols, p)
+            if test["feasible"]:
+                chosen_K = kk
+                chosen_colors = cols
+                part = test
+                break
+        if chosen_colors is None:
+            chosen_K = 2
+            chosen_colors = np.arange(r, dtype=np.int64) % 2
+            part = _check_coloring(Pmat, Tmat, a, b, chosen_colors, p)
+    # Per-color masked target sums and masked paired evaluations.
+    comp_sums = []
+    masked_paired = []
+    decoded_sums = []
+    S_colors = []
+    for cl in range(chosen_K):
+        Caddrs = [int(s) for s in np.flatnonzero(chosen_colors == cl)]
+        S_colors.append(Caddrs)
+        mask_t = (chosen_colors[a] == cl)  # target masking is linear in u_f^+
+        T_mask = Tmat[:, mask_t].sum(axis=1) % p if np.any(mask_t) else np.zeros(405, dtype=np.int64)
+        comp_sums.append({
+            "S81": T_mask[:81].reshape(81).copy(),
+            "Sd81": T_mask[81:].reshape(4, 81).copy(),
+        })
+        mask_p = (chosen_colors[a] == cl) & (chosen_colors[b] == cl)
+        P_mask = Pmat[:, mask_p].sum(axis=1) % p if np.any(mask_p) else np.zeros(729, dtype=np.int64)
+        masked_paired.append(P_mask)
+        # Decode if the per-color block decoder was solved.
+        cl_row = part["colors"][cl]
+        if part["feasible"] and cl_row.get("solved_decoder"):
+            # Re-solve compactly from the fiber block for this color.
+            mask_post = (chosen_colors[a] == cl)
+            dec = _solve_block_decoder(Pmat[:, mask_post], Tmat[:, mask_post], p)
+            decoded_sums.append(_apply_decoder(dec, P_mask, p))
+        else:
+            decoded_sums.append(None)
+    full_target = Tmat.sum(axis=1) % p
+    full_pair = Pmat.sum(axis=1) % p
+    if all(x is not None for x in decoded_sums):
+        dec_total = np.sum(decoded_sums, axis=0) % p
+        dec_exact = bool(np.array_equal(dec_total, full_target))
+        dec_mismatch = int(np.count_nonzero((dec_total - full_target) % p))
+    else:
+        dec_exact = None
+        dec_mismatch = None
+    obstruction = None
+    if not part["feasible"]:
+        obstruction = "rank([P_C;T_C]) > rank(P_C) for at least one color"
+    counts = {
+        "setup_grid_points": int(r * r),
+        "setup_target_rows": 405,
+        "m_paired_active": 729,
+        "paired_evaluations": int(chosen_K),
+        "mask_pre_columns": [int(np.count_nonzero((chosen_colors[a] == cl) & (chosen_colors[b] == cl)))
+                             for cl in range(chosen_K)],
+        "mask_post_columns": [int(np.count_nonzero(chosen_colors[a] == cl))
+                              for cl in range(chosen_K)],
+        "dropped_cross_color_columns": int(np.count_nonzero(chosen_colors[a] != chosen_colors[b])),
+        "dense_decoder_products": int(part["dense_decoder_products"]),
+        "sparse_decoder_nnz": int(part["sparse_decoder_nnz"]),
+    }
+    return {
+        "name": "preaggregation_partition_component_provider",
+        "factor": int(factor),
+        "K": int(chosen_K),
+        "S_colors": S_colors,
+        "S0": S_colors[0] if chosen_K == 2 else None,
+        "S1": S_colors[1] if chosen_K == 2 else None,
+        "component_sums": [
+            (x["S81"].reshape(81), x["Sd81"].reshape(4, 81)) for x in comp_sums
+        ],
+        "masked_paired_evaluations": masked_paired,
+        "decoded_component_sums": (
+            [(x[:81].reshape(81), x[81:].reshape(4, 81)) for x in decoded_sums]
+            if all(x is not None for x in decoded_sums) else None
+        ),
+        "masked_reconstruction_exact": dec_exact,
+        "masked_reconstruction_mismatch_entries": dec_mismatch,
+        "feasible_rank": bool(part["feasible"]),
+        "per_color": part["colors"],
+        "obstruction": obstruction,
+        "counts": counts,
+        "note": (
+            "target component_sums are linear masked targets T_mask(C); "
+            "paired masks require both u_f^+ and u_f^- in C; exact masked "
+            "reconstruction is False on all feasible partitions tested because "
+            "cross-color pairs are lost."
+        ),
+    }
+
+
 def _parity_check_curve(curve: dict) -> dict:
     t0 = time.perf_counter()
     info = opt.curve_setup(curve)
@@ -547,6 +676,7 @@ def main():
             "module": "scripts/s4_preaggregation_binary_partition.py",
             "callable": "preaggregation_partition_check(curve)",
             "coloring_callable": "preaggregation_coloring_check(P,T,a,b,colors,p)",
+            "component_callable": "preaggregation_component_provider(p,A,B,P,Q,r,factor=1,K=None,colors=None)",
             "note": "returns per-factor singleton/K feasibility, decoder counts and pre/post-aggregation mask mismatches",
         },
         "advisor_preflight": {
@@ -600,7 +730,7 @@ def main():
            "- p67 f=2 K=9 sparse decoder nnz 535,718; p37 K=2 sparse decoder nnz 98,261; optimistic two-color dense bound 405*1458=590,490 >> r^2=5,329.",
            "- p37: binary block partition feasible (496/465 full column rank), but pre-aggregation masking loses cross-color pairs and two-decoder reconstruction mismatches.",
            "- No sub-r^2, 100x, Lp, or 256-bit claim.",
-           "- Provider: `preaggregation_partition_check(curve)` and `preaggregation_coloring_check(P,T,a,b,colors,p)`.",
+           "- Provider: `preaggregation_component_provider(p,A,B,P,Q,r,factor=1,K=None,colors=None)` for `component_sums=(S81,Sd81)`, masked paired evaluations, S_colors/S0/S1, decoder counts and obstruction; diagnostics via `preaggregation_partition_check(curve)` / `preaggregation_coloring_check(P,T,a,b,colors,p)`.",
            "", f"Advisor preflight: `after-paired-readout-refutation` (`{ADVISOR_SESSION}`).",
            "", f"Peak RSS: {peak_rss} KiB; wall: {wall:.3f}s.", ""]
     Path(args.out_md).write_text("\n".join(md).rstrip("\n") + "\n")

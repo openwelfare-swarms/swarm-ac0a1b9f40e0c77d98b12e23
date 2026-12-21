@@ -48,8 +48,8 @@ Status: **Supported, not verified (exact runs; independent replay pending)**
 - p67 f=2 K=9 sparse decoder nnz 535,718; p37 K=2 sparse decoder nnz 98,261; optimistic two-color dense bound 405*1458=590,490 >> r^2=5,329.
 - p37: binary block partition feasible (496/465 full column rank), but pre-aggregation masking loses cross-color pairs and two-decoder reconstruction mismatches.
 - No sub-r^2, 100x, Lp, or 256-bit claim.
-- Provider: `preaggregation_partition_check(curve)` and `preaggregation_coloring_check(P,T,a,b,colors,p)`.
+- Provider: `preaggregation_component_provider(p,A,B,P,Q,r,factor=1,K=None,colors=None)` for `component_sums=(S81,Sd81)`, masked paired evaluations, S_colors/S0/S1, decoder counts and obstruction; diagnostics via `preaggregation_partition_check(curve)` / `preaggregation_coloring_check(P,T,a,b,colors,p)`.
 
 Advisor preflight: `after-paired-readout-refutation` (`/home/majorplayer/.codex/sessions/2026/12/22/rollout-2026-12-22T03-32-29-01a29904-a9f6-7b10-91ac-89480a8dbc81.jsonl`).
 
-Peak RSS: 451528 KiB; wall: 73.329s.
+Peak RSS: 451980 KiB; wall: 54.923s.
