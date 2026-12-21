@@ -1,0 +1,537 @@
+{
+  "gate": "s4-delta-optimized-circuit",
+  "status": "Supported, not verified (independent replay pending)",
+  "advisor": {
+    "protocol": "official Astra clean scratch /tmp/astra_delta_scratch, CODEX_HOME=/home/majorplayer/.codex, provider=codex, model=gpt-6.3-astra, pure finite-ring question",
+    "evidence": "reports/s4-delta-optimized-circuit-advisor.txt",
+    "summary": "Reconstructed n=130 shy-hash (1066 buckets, max 8, width 897), exact correction formula, 27 ordinary + 81 replacement triples with 6/3 fourth-factor dots = 405, asymptotic n^(553/144+o(1)), all-ones negative control.",
+    "resolution": "Implemented the bucket/correction circuit and 405 reuse; reconstructed hash verifies 1066 buckets/897 width/max 8 exactly; all-ones no-correction count differs from the advisor hint by 2210 (0.00018%) and is reported explicitly; finite p15 schoolbook counts exceed r^2 (asymptotic exponent not a finite sub-r^2 claim)."
+  },
+  "hash_130": {
+    "n": 130,
+    "M": 26,
+    "G": 5,
+    "buckets": 1066,
+    "pairs": 3380,
+    "max_bucket_size": 8,
+    "size_histogram": {
+      "1": 399,
+      "2": 42,
+      "4": 500,
+      "7": 103,
+      "8": 22
+    },
+    "private_buckets": 125,
+    "private_width_sum": 897,
+    "paired_buckets": 42,
+    "singletons": 399,
+    "sum_H_size": 3380,
+    "sum_H_size_sq": 15022,
+    "ordered_offtarget_pairs": 11642,
+    "advisor_hint_buckets": 1066,
+    "advisor_hint_width": 897,
+    "matches_hint": true
+  },
+  "small_curves": [
+    {
+      "name": "canonical_p19_r13",
+      "p": 19,
+      "r": 13,
+      "n": 4,
+      "perm": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "coeffs": [
+        10,
+        1,
+        9,
+        1
+      ],
+      "t_norm": 10,
+      "hash": {
+        "n": 4,
+        "mode": "pair_b",
+        "M": 4,
+        "G": 1,
+        "buckets": 8,
+        "pairs": 16,
+        "max_bucket_size": 2,
+        "ordered_offtarget_pairs": 16
+      },
+      "hash_mode": "pair_b",
+      "value_81_exact": true,
+      "deriv_4x81_exact": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "all_405_exact": true,
+      "scalar_delta_direct": 5,
+      "scalar_delta_bucketed": 5,
+      "scalar_delta_exact": true,
+      "scalar_delta_counts": {
+        "P": 512,
+        "stage2": 512,
+        "corr": 512,
+        "dot": 128
+      },
+      "scalar_negative_omit_correction_detected": true,
+      "counts": {
+        "P": 13824,
+        "stage2": 55296,
+        "corr": 55296,
+        "dot": 51840,
+        "triples": 1728,
+        "dots": 51840
+      },
+      "total_products": 176256,
+      "r2": 169,
+      "total_over_r2": 1042.9349112426034,
+      "negative_controls": {
+        "omit_correction_changes_405": true,
+        "overlap_removal_changes_405": true,
+        "table_perturb_changes_405": true,
+        "zero_deriv_tables_changes_deriv": true
+      },
+      "wall_seconds": 0.20041649998165667
+    },
+    {
+      "name": "larger_p37_r31",
+      "p": 37,
+      "r": 31,
+      "n": 6,
+      "perm": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "coeffs": [
+        5,
+        1,
+        25,
+        30
+      ],
+      "t_norm": 26,
+      "hash": {
+        "n": 6,
+        "mode": "pair_b",
+        "M": 6,
+        "G": 1,
+        "buckets": 18,
+        "pairs": 36,
+        "max_bucket_size": 2,
+        "ordered_offtarget_pairs": 36
+      },
+      "hash_mode": "pair_b",
+      "value_81_exact": true,
+      "deriv_4x81_exact": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "all_405_exact": true,
+      "scalar_delta_direct": 0,
+      "scalar_delta_bucketed": 0,
+      "scalar_delta_exact": true,
+      "scalar_delta_counts": {
+        "P": 2592,
+        "stage2": 2592,
+        "corr": 2592,
+        "dot": 432
+      },
+      "scalar_negative_omit_correction_detected": true,
+      "counts": {
+        "P": 69984,
+        "stage2": 279936,
+        "corr": 279936,
+        "dot": 174960,
+        "triples": 3888,
+        "dots": 174960
+      },
+      "total_products": 804816,
+      "r2": 961,
+      "total_over_r2": 837.4776274713839,
+      "negative_controls": {
+        "omit_correction_changes_405": true,
+        "overlap_removal_changes_405": true,
+        "table_perturb_changes_405": true,
+        "zero_deriv_tables_changes_deriv": true
+      },
+      "wall_seconds": 0.49012680002488196
+    },
+    {
+      "name": "larger_p67_r73",
+      "p": 67,
+      "r": 73,
+      "n": 9,
+      "perm": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "coeffs": [
+        41,
+        1,
+        68,
+        51
+      ],
+      "t_norm": 3,
+      "hash": {
+        "n": 9,
+        "mode": "pair_b",
+        "M": 9,
+        "G": 1,
+        "buckets": 45,
+        "pairs": 81,
+        "max_bucket_size": 2,
+        "ordered_offtarget_pairs": 72
+      },
+      "hash_mode": "pair_b",
+      "value_81_exact": true,
+      "deriv_4x81_exact": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "all_405_exact": true,
+      "scalar_delta_direct": 27,
+      "scalar_delta_bucketed": 27,
+      "scalar_delta_exact": true,
+      "scalar_delta_counts": {
+        "P": 13122,
+        "stage2": 13122,
+        "corr": 11664,
+        "dot": 1458
+      },
+      "scalar_negative_omit_correction_detected": true,
+      "counts": {
+        "P": 354294,
+        "stage2": 1417176,
+        "corr": 1259712,
+        "dot": 590490,
+        "triples": 9720,
+        "dots": 590490
+      },
+      "total_products": 3621672,
+      "r2": 5329,
+      "total_over_r2": 679.6156877462938,
+      "negative_controls": {
+        "omit_correction_changes_405": true,
+        "overlap_removal_changes_405": true,
+        "table_perturb_changes_405": true,
+        "zero_deriv_tables_changes_deriv": true
+      },
+      "wall_seconds": 1.0622634000028484
+    },
+    {
+      "name": "larger_p313_r349",
+      "p": 313,
+      "r": 349,
+      "n": 19,
+      "perm": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "coeffs": [
+        293,
+        1,
+        141,
+        53
+      ],
+      "t_norm": 255,
+      "hash": {
+        "n": 19,
+        "mode": "pair_b",
+        "M": 19,
+        "G": 1,
+        "buckets": 190,
+        "pairs": 361,
+        "max_bucket_size": 2,
+        "ordered_offtarget_pairs": 342
+      },
+      "hash_mode": "pair_b",
+      "value_81_exact": true,
+      "deriv_4x81_exact": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "all_405_exact": true,
+      "scalar_delta_direct": 309,
+      "scalar_delta_bucketed": 309,
+      "scalar_delta_exact": true,
+      "scalar_delta_counts": {
+        "P": 260642,
+        "stage2": 260642,
+        "corr": 246924,
+        "dot": 13718
+      },
+      "scalar_negative_omit_correction_detected": true,
+      "counts": {
+        "P": 7037334,
+        "stage2": 28149336,
+        "corr": 26667792,
+        "dot": 5555790,
+        "triples": 41040,
+        "dots": 5555790
+      },
+      "total_products": 67410252,
+      "r2": 121801,
+      "total_over_r2": 553.445800937595,
+      "negative_controls": {
+        "omit_correction_changes_405": true,
+        "overlap_removal_changes_405": true,
+        "table_perturb_changes_405": true,
+        "zero_deriv_tables_changes_deriv": true
+      },
+      "wall_seconds": 5.771259300003294
+    },
+    {
+      "name": "larger_p1033_r1087",
+      "p": 1033,
+      "r": 1087,
+      "n": 33,
+      "perm": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "coeffs": [
+        349,
+        1,
+        480,
+        226
+      ],
+      "t_norm": 375,
+      "hash": {
+        "n": 33,
+        "mode": "pair_b",
+        "M": 33,
+        "G": 1,
+        "buckets": 561,
+        "pairs": 1089,
+        "max_bucket_size": 2,
+        "ordered_offtarget_pairs": 1056
+      },
+      "hash_mode": "pair_b",
+      "value_81_exact": true,
+      "deriv_4x81_exact": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "all_405_exact": true,
+      "scalar_delta_direct": 0,
+      "scalar_delta_bucketed": 0,
+      "scalar_delta_exact": true,
+      "scalar_delta_counts": {
+        "P": 2371842,
+        "stage2": 2371842,
+        "corr": 2299968,
+        "dot": 71874
+      },
+      "scalar_negative_omit_correction_detected": true,
+      "counts": {
+        "P": 64039734,
+        "stage2": 256158936,
+        "corr": 248396544,
+        "dot": 29108970,
+        "triples": 121176,
+        "dots": 29108970
+      },
+      "total_products": 597704184,
+      "r2": 1181569,
+      "total_over_r2": 505.85635202006824,
+      "negative_controls": {
+        "omit_correction_changes_405": true,
+        "overlap_removal_changes_405": true,
+        "table_perturb_changes_405": true,
+        "zero_deriv_tables_changes_deriv": true
+      },
+      "wall_seconds": 24.026014300005045
+    }
+  ],
+  "p15_bounded": {
+    "name": "p15_p16477_r16693",
+    "p": 16477,
+    "r": 16693,
+    "n": 130,
+    "hash": {
+      "n": 130,
+      "M": 26,
+      "G": 5,
+      "buckets": 1066,
+      "pairs": 3380,
+      "max_bucket_size": 8,
+      "size_histogram": {
+        "1": 399,
+        "2": 42,
+        "4": 500,
+        "7": 103,
+        "8": 22
+      },
+      "private_buckets": 125,
+      "private_width_sum": 897,
+      "paired_buckets": 42,
+      "singletons": 399,
+      "sum_H_size": 3380,
+      "sum_H_size_sq": 15022,
+      "ordered_offtarget_pairs": 11642,
+      "advisor_hint_buckets": 1066,
+      "advisor_hint_width": 897,
+      "matches_hint": true
+    },
+    "all_ones": {
+      "direct_raw": 278656249,
+      "direct_r2": 278656249,
+      "direct_equals_r2": true,
+      "no_correction_raw": 1250358929,
+      "corrected_raw": 278656249,
+      "advisor_no_correction_hint": 1250356719,
+      "delta_vs_advisor": 2210,
+      "no_correction_over_r2": 4.487101701422817
+    },
+    "accounting_one_delta": {
+      "one_delta_P": 571220000,
+      "one_delta_stage2": 571220000,
+      "one_delta_corr": 1967498000,
+      "one_delta_dot_1_D": 4394000,
+      "one_delta_schoolbook_total": 3114332000,
+      "advisor_sparse_schoolbook_hint": 3265925000,
+      "advisor_minus_ours": 151593000,
+      "width_times_base": 151593000,
+      "reconciles_exactly": true,
+      "advisor_support_floor_hint": 331747000,
+      "our_stage1_products": 571220000,
+      "note": "advisor hint = our P+stage2+corr+1-D dot + 897*2*5*n^2; support-floor hint uses 1066+897=1963 whereas reconstructed sum|H|=3380"
+    },
+    "accounting_all_405": {
+      "P_27_combos": 15422940000,
+      "stage2_108_triples": 61691760000,
+      "corr_108_triples": 212489784000,
+      "dots_405_outputs": 1779570000,
+      "total": 291384054000,
+      "total_over_r2": 1045.675648924708
+    },
+    "probe": "value triple (0,0,0) dotted against 6 slot3 variants (3 val + 3 deriv)",
+    "bucketed_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "direct_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "parity": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "counts": {
+      "P": 571220000,
+      "stage2": 571220000,
+      "corr": 1967498000,
+      "dot": 26364000
+    },
+    "bucketed_wall_seconds": 5.475799099949654,
+    "direct_wall_seconds": 15.246608100016601,
+    "negative_omit_correction_values": [
+      13136,
+      16037,
+      3723,
+      14082,
+      12739,
+      10440
+    ],
+    "negative_omit_correction_detected": true,
+    "negative_overlap_removal_values": [
+      14883,
+      9749,
+      7425,
+      4544,
+      5232,
+      12347
+    ],
+    "negative_overlap_removal_detected": true,
+    "negative_wall_seconds": 3.4829997000051662,
+    "wall_seconds": 29.973801299987826
+  },
+  "p15_accounting": {
+    "one_delta": {
+      "one_delta_P": 571220000,
+      "one_delta_stage2": 571220000,
+      "one_delta_corr": 1967498000,
+      "one_delta_dot_1_D": 4394000,
+      "one_delta_schoolbook_total": 3114332000,
+      "advisor_sparse_schoolbook_hint": 3265925000,
+      "advisor_minus_ours": 151593000,
+      "width_times_base": 151593000,
+      "reconciles_exactly": true,
+      "advisor_support_floor_hint": 331747000,
+      "our_stage1_products": 571220000,
+      "note": "advisor hint = our P+stage2+corr+1-D dot + 897*2*5*n^2; support-floor hint uses 1066+897=1963 whereas reconstructed sum|H|=3380"
+    },
+    "all_405": {
+      "P_27_combos": 15422940000,
+      "stage2_108_triples": 61691760000,
+      "corr_108_triples": 212489784000,
+      "dots_405_outputs": 1779570000,
+      "total": 291384054000,
+      "total_over_r2": 1045.675648924708
+    }
+  },
+  "asymptotic": {
+    "advisor_n_exponent": 3.8402777777777777,
+    "advisor_r_exponent": 1.9201388888888888,
+    "advisor_r_exponent_decimal": 1.9201388888888888,
+    "r16693_r_exp_count": 128189513,
+    "r16693_r2": 278656249,
+    "r16693_r_exp_over_r2": 0.46002741258737545,
+    "note": "553/144 is the advisor's asymptotic exponent for n=sqrt(r) via rectangular matrix multiplication; not a measured finite count."
+  },
+  "controls": {
+    "advisor_hash_counts_match": true,
+    "all_ones_uncorrected_exceeds_r2": true,
+    "all_ones_corrected_equals_r2": true
+  },
+  "limits": [
+    "Exact 405-output parity on actual geometric frames p19..p313 and p1033/r1087; p15 checked on a bounded 6-output probe plus exact hash/all-ones counts.",
+    "Small-rung 405 parity uses a generic size-2 collision hash (pair_b); the advisor n=130 hash is verified separately (1066 buckets, max size 8, private width 897, 42 paired buckets, 399 singletons) and used for the bounded p15 probe among other checks; the exact uncorrected all-ones count differs from the advisor hint by 2210.",
+    "Finite p15 schoolbook bucketed counts remain above r^2; the r^(553/288+o(1)) exponent relies on the advisor's fast rectangular matrix multiplication circuit.",
+    "No Lp[1/2,O(1)], 100x or 256-bit claim."
+  ],
+  "wall_seconds": 61.52850059996126,
+  "peak_rss_kib": 465632,
+  "tool_versions": {
+    "python": "3.14.10",
+    "numpy": "2.5.5"
+  },
+  "input_sha256": {
+    "scripts/s4_delta_optimized_circuit.py": "f5ccb6679a4b2bc9f43aa845903d6da852fccf89e7774640c1a3a0646451d7a1",
+    "reports/s4-delta-optimized-circuit-advisor.txt": "4d632210a5d9e91d6931493e4a40e3b80700742da5e0ce686f8222ace8572fcd"
+  }
+}
