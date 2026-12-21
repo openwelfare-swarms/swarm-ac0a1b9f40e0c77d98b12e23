@@ -262,5 +262,81 @@ def self_test() -> dict:
     }
 
 
+def actual_frame_controls(curves: list[dict]) -> list[dict]:
+    """Kernel exactness on the actual factor-table lengths and values.
+
+    This uses public (p,A,B,P,Q,r) tables and synthetic translation kernels
+    H_i (d=1,2,17); it is a kernel control, not a claimed rank measurement of
+    the factor tables.
+    """
+    import s4_delta_optimized_circuit as opt
+
+    out = []
+    for c in curves:
+        p, A, B, P, r, t = int(c["p"]), int(c["A"]), int(c["B"]), c["P"], int(c["r"]), int(c["t"])
+        setup = opt.curve_setup(c)
+        tabs = setup["tabs"]
+        f0 = np.array(tabs[0][0], dtype=np.int64) % p
+        f2 = np.array(tabs[2][0], dtype=np.int64) % p
+        f3 = np.array(tabs[3][0], dtype=np.int64) % p
+        rng = np.random.default_rng(20261222 + r)
+        rows = []
+        for d in (1, 2, 17):
+            Hs = [rng.integers(0, p, size=r, dtype=np.int64) for _ in range(d)]
+            direct = translation_identity_value(f0, f2, f3, Hs, p)
+            fast = translation_identity_fast(f0, f2, f3, Hs, p)
+            rows.append({
+                "d": d,
+                "direct_value": direct["value"],
+                "fast_value": fast["value"],
+                "exact": bool(direct["value"] == fast["value"]),
+                "fft": fast,
+            })
+        out.append({
+            "name": c.get("name"), "p": p, "r": r,
+            "f0_nonzero": int(np.count_nonzero(f0)),
+            "rows": rows,
+            "all_exact": all(x["exact"] for x in rows),
+        })
+    return out
+
+
+def circulant_rank_fp(vec, p: int) -> int:
+    """Exact rank of the r x r circulant matrix of a length-r F_p vector."""
+    from flint import nmod_poly
+    n = len(vec)
+    f = nmod_poly([int(x) % p for x in vec], p)
+    xr = nmod_poly([(-1) % p] + [0] * (n - 1) + [1], p)
+    return int(n - f.gcd(xr).degree())
+
+
+def actual_rank_controls(curves: list[dict]) -> list[dict]:
+    """Exact component-wise cyclic translation ranks on actual frames."""
+    import s4_delta_optimized_circuit as opt
+
+    out = []
+    for c in curves:
+        p, A, B, P, r, t = int(c["p"]), int(c["A"]), int(c["B"]), c["P"], int(c["r"]), int(c["t"])
+        setup = opt.curve_setup(c)
+        tabs = setup["tabs"]
+        table_rows = {}
+        for slot in range(4):
+            table_rows[f"slot{slot}"] = [
+                circulant_rank_fp(tabs[slot][comp], p) for comp in range(6)
+            ]
+        all_ranks = [x for row in table_rows.values() for x in row]
+        out.append({
+            "name": c.get("name"), "p": p, "r": r,
+            "slot_component_ranks": table_rows,
+            "min_rank": int(min(all_ranks)),
+            "max_rank": int(max(all_ranks)),
+            "every_nontrivial_rank_at_least_r_minus_1": bool(
+                all(x == 0 or x >= r - 1 for x in all_ranks)
+            ),
+            "dense_rank_stop": bool(max(all_ranks) >= r - 1),
+        })
+    return out
+
+
 if __name__ == "__main__":
     print(json.dumps(self_test(), indent=2))

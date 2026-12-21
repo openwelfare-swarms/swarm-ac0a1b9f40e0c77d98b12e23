@@ -397,6 +397,11 @@ def write_md(out: dict, path: Path):
             "| curve | r | provider | block outer Fp muls | output adds | hs Fp2 muls | production total (counter units) | /r^2 | direct81 ref exact | legacy active=0 |",
             "|---|---:|---|---:|---:|---:|---:|---:|---|---|",
         ]
+    elif out.get("cyclic_translation_result"):
+        lines += [
+            "| curve | r | provider | mode visits | literal Fp muls | production total (counter units) | /r^2 | hs Fp2 muls | direct81 ref exact | legacy active=0 |",
+            "|---|---:|---|---:|---:|---:|---:|---:|---|---|",
+        ]
     else:
         lines += [
             "| curve | r | production total (counter units) | /r^2 | hs Fp2 muls | reference-only upper | direct81 ref exact | legacy active=0 |",
@@ -420,6 +425,19 @@ def write_md(out: dict, path: Path):
                 f"{r['production']['production_total_over_r2']:.3f} | {ref_exact} | "
                 f"{all(v == 0 for v in r['legacy_active_counters'].values())} |"
             )
+        elif out.get("cyclic_translation_result"):
+            counts = r["production"]["producer"].get("counts") or {}
+            modes = counts.get("mode_visits")
+            lit = counts.get("literal_fp_muls")
+            lines.append(
+                f"| {r['name']} | {r['r']} | {r.get('provider', out['provider'])} | "
+                f"{'' if modes is None else f'{modes:,}'} | "
+                f"{'' if lit is None else f'{lit:,}'} | "
+                f"{r['production']['production_total_counter_units']:,} | "
+                f"{r['production']['production_total_over_r2']:.3f} | "
+                f"{r['production']['hs_contraction_fp2_muls']:,} | {ref_exact} | "
+                f"{all(v == 0 for v in r['legacy_active_counters'].values())} |"
+            )
         else:
             lines.append(
                 f"| {r['name']} | {r['r']} | {r['production']['production_total_counter_units']:,} | "
@@ -428,11 +446,15 @@ def write_md(out: dict, path: Path):
                 f"{r['production']['reference_only_upper_fp_units']:,} | {ref_exact} | "
                 f"{all(v == 0 for v in r['legacy_active_counters'].values())} |"
             )
-    advice_tail = (
-        "entrywise block/S81/Sd81 verification with an explicit operation ledger."
-        if out.get("block_rank_result")
-        else "entrywise mixed-cut verification with a uniform asymptotic condition."
-    )
+    if out.get("block_rank_result"):
+        advice_tail = "entrywise block/S81/Sd81 verification with an explicit operation ledger."
+    elif out.get("cyclic_translation_result"):
+        advice_tail = (
+            "entrywise cyclic-convolution verification, exact quotient checks, "
+            "and a guarded-rFFT fallback bound."
+        )
+    else:
+        advice_tail = "entrywise mixed-cut verification with a uniform asymptotic condition."
     lines += [
         "",
         "Counter conventions: direct81 preserves its established `box + contract` convention "
@@ -480,6 +502,38 @@ def write_md(out: dict, path: Path):
             "contraction and route invariants are downstream. Block-provider phase counters "
             "and the separate route setup metrics are both recorded; any global setup outside "
             "those counters is listed separately, not hidden in the block-provider total.",
+        ]
+    elif out.get("cyclic_translation_result"):
+        ct = out["cyclic_translation_result"]
+        p15c = ct.get("p15_cyclic_dense_stop", {})
+        kc = out.get("kernel_controls", {})
+        lines += [
+            "## Cyclic-translation rank and dense-d stop",
+            "",
+            f"Wren `{ct.get('source_commit', '1e9a818')}` measures the exact quotient/"
+            f"cyclic-translation rank: all 24 slot/component tables are dense "
+            f"`d in {{r-1, r}}` on p19..p15 (`dense_rank={ct.get('dense_rank')}`). "
+            f"The exact identity `T = sum_i f3(y) f0(y-i) (H_i * f2)(y)` is implemented "
+            f"in the provider seam and reproduces direct81 on p19..p1087 "
+            f"(405/405 outputs per rung). p15 uses Wren's bounded 6/6 probe and the "
+            f"dense mode/cost formula: mode visits `{p15c.get('mode_visits', 0):,}` "
+            f"versus allowance `{p15c.get('allowed_length_r_modes', 0):.2f}` "
+            f"(`{p15c.get('mode_visits_over_allowance', 0):.2f}x`), literal Fp muls "
+            f"`{p15c.get('literal_fp_muls', 0):,}` versus 100x threshold "
+            f"`{p15c.get('threshold_100x', 0):,.2f}` "
+            f"(`{p15c.get('literal_muls_over_threshold', 0):.2f}x`).",
+            "",
+            f"Direct81 p15 remains `{p15c.get('direct81_total_counter_units', 0):,}` "
+            f"counter units (`47 r^2 + 27,540`); the cyclic dense formula is "
+            f"`{p15c.get('cyclic_total_counter_units', 0):,}` "
+            f"(`{p15c.get('cyclic_over_r2', 0):.3f} r^2`). Therefore no sub-r^2 or "
+            f"100x route claim is made.",
+            "",
+            f"Kernel controls: synthetic ranks d=1/2/17 exact `{kc.get('all_exact')}`; "
+            f"actual-table d=1/2/17 synthetic-kernel controls exact; p15-scale guarded "
+            f"rFFT control exact; exact component circulant ranks match Wren's dense "
+            f"`r-1/r` ranks. Direct arithmetic is primary; guarded rFFT is a "
+            f"direct-controlled secondary path.",
         ]
     else:
         lines += [

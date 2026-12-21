@@ -1,0 +1,101 @@
+codex_advisor_preflight=s4-cyclic-translation-integration
+provider=codex model=gpt-6.3-astra CODEX_HOME=/home/majorplayer/.codex exit=0
+scratch_cwd=/tmp/advisor-cyclic-seam-scratch-1797860542
+prompt:
+Please give concise technical advice on the pure finite-field cyclic convolution proposal in this scratch repository. Focus on exact quotient-identity checks, minimal producer record, exact stage accounting, guarded exact rFFT versus direct arithmetic, and what is required for a sub-r^2 d-mode claim. No application narrative.
+
+advice:
+## 1. Exact quotient identity
+
+Let \(M=z^r-1\). Since \(F=GF'\), \(M=GQ\), and \(\gcd(F',Q)=1\),
+
+\[
+AF\equiv BF\pmod M
+\iff A\equiv B\pmod Q.
+\]
+
+Consequently, the unique coefficient vector is
+
+\[
+A_x(z)=z^{(-tx\bmod r)}\bmod Q
+       =\sum_{i<d}a_i(x)z^i.
+\]
+
+The negative exponent follows from the stated shift convention.
+
+Require exact checks over the field.
+
+- Verify monic \(G\), exact divisibility, and coprimality after cancellation.
+- Verify every remainder and every reconstructed shifted row.
+- Verify each \(H_i(u)\) against its explicit fiber sum, including collisions when \(n\) is noninvertible.
+- Check individual convolution cells before contraction. Aggregate equality alone can conceal cancellation.
+
+The argument accommodates repeated factors of \(M\), including characteristic dividing \(r\). Handle \(F=0\) explicitly with \(d=0\).
+
+## 2. Minimal producer record
+
+Freeze the following before independent direct scans.
+
+- Field representation, \(r,t,n\), input tables and their ordering.
+- \(G,Q,d\), coefficient convention and reproducible mode-generation rule.
+- All 81 values and 324 derivative sums in a canonical field encoding and fixed index order.
+- Backend, transform parameters, guard evidence and stage counters.
+- Immutable digest of the complete record.
+
+The README leaves derivative semantics unspecified. Define their mathematical indexing and normalization before treating the 405 outputs as independently verifiable.
+
+## 3. Exact stage accounting
+
+For one scalar contraction, assuming dense coefficients and straightforward loops:
+
+| Stage | Work |
+|---|---:|
+| Table construction, gcd, quotient | Actual measured setup counts |
+| Coefficient generation | Actual recurrence or remainder counts |
+| Fiber construction | \(dr\) multiplications and \(dr\) additions with zero-initialized accumulation |
+| Direct cyclic convolution | \(dr^2\) multiplications and \(dr(r-1)\) additions |
+| Output contraction | \(2dr\) multiplications |
+| Final scalar accumulation | \(dr-1\) additions for \(d>0\) |
+
+Count initialization, reductions, transform preparation and shared computations separately. For the 405 outputs, derive actual reuse from the executed loops. A blanket multiplier of 405 is unjustified without that dependency information.
+
+### Guarded rFFT
+
+The proposed bound
+
+\[
+r(p-1)^2\,4\log_2(N)\epsilon<0.25
+\]
+
+is a screening heuristic unless its constant is proved for the actual transform implementation.
+
+Exact integer rounding requires:
+
+- A specified integer lift, directly applicable to prime-field arithmetic.
+- Correct cyclic transform length or zero-padding to \(N\ge 2r-1\) followed by folding.
+- A rigorous end-to-end absolute error bound strictly below \(1/2\), including conversion, transforms, pointwise multiplication and normalization.
+- Safe integer conversion and modular reduction.
+- Exact fallback whenever certification fails.
+
+Direct arithmetic also needs an overflow bound or sufficiently frequent modular reduction. Agreement on sampled inputs does not certify floating-point exactness.
+
+## 4. Subquadratic claim
+
+Write the complete cost as
+
+\[
+W=S(r,d)+B(r,d)+dC(r)+K(r,d)+A(r,d),
+\]
+
+covering setup, mode construction, convolution, contraction and accumulation.
+
+**The condition \(d=o(r)\) alone is insufficient.**
+
+| Convolution backend | Mode work | Required condition for subquadratic mode work |
+|---|---:|---|
+| Direct | \(\Theta(dr^2)\) | Impossible for positive integer \(d\) |
+| FFT with \(C(r)=\Theta(r\log r)\) | \(\Theta(dr\log r)\) | \(d=o(r/\log r)\) |
+
+A total subquadratic claim additionally requires subquadratic setup and coefficient generation, bounded output multiplicity, a specified field-operation or bit-cost model, and a certified fast backend across the claimed input family. Include fallback costs in the guarantee.
+
+**Recommendation:** retain the quotient identity as an exact algebraic result. Keep numerical exactness and asymptotic improvement as separate claims pending their respective proofs.
