@@ -244,7 +244,7 @@
           "feasible_K": 2
         }
       ],
-      "wall_seconds": 0.442
+      "wall_seconds": 0.443
     },
     {
       "name": "larger_p37_r31",
@@ -481,7 +481,7 @@
           "feasible_K": 2
         }
       ],
-      "wall_seconds": 3.681
+      "wall_seconds": 3.8
     },
     {
       "name": "larger_p67_r73",
@@ -955,7 +955,7 @@
           "singleton_witness_target_nonzero_rows": 36
         }
       ],
-      "wall_seconds": 27.066
+      "wall_seconds": 40.713
     }
   ],
   "parity_p19_p313": [
@@ -967,7 +967,7 @@
       "checked_rows": 108,
       "exact": true,
       "mismatches": 0,
-      "wall_seconds": 0.006
+      "wall_seconds": 0.011
     },
     {
       "curve": "larger_p37_r31",
@@ -977,7 +977,7 @@
       "checked_rows": 108,
       "exact": true,
       "mismatches": 0,
-      "wall_seconds": 0.01
+      "wall_seconds": 0.016
     },
     {
       "curve": "larger_p67_r73",
@@ -987,7 +987,7 @@
       "checked_rows": 108,
       "exact": true,
       "mismatches": 0,
-      "wall_seconds": 0.034
+      "wall_seconds": 0.042
     },
     {
       "curve": "larger_p313_r349",
@@ -997,7 +997,7 @@
       "checked_rows": 108,
       "exact": true,
       "mismatches": 0,
-      "wall_seconds": 0.86
+      "wall_seconds": 1.051
     }
   ],
   "p15_bounded_parity": {
@@ -1128,6 +1128,12 @@
       "sparse_decoder_nnz": 535718
     }
   ],
+  "provider": {
+    "module": "scripts/s4_preaggregation_binary_partition.py",
+    "callable": "preaggregation_partition_check(curve)",
+    "coloring_callable": "preaggregation_coloring_check(P,T,a,b,colors,p)",
+    "note": "returns per-factor singleton/K feasibility, decoder counts and pre/post-aggregation mask mismatches"
+  },
   "advisor_preflight": {
     "session": "after-paired-readout-refutation",
     "session_file": "/home/majorplayer/.codex/sessions/2026/12/22/rollout-2026-12-22T03-32-29-01a29904-a9f6-7b10-91ac-89480a8dbc81.jsonl",
@@ -1138,7 +1144,7 @@
     "python": "3.14.10",
     "numpy": "2.5.5"
   },
-  "peak_rss_kib": 452292,
-  "wall_seconds": 54.587,
-  "script_sha256": "6452da1fe8767afba26c0321bb7bc99d6c08c2a6c1309c9fbc1ed3a7437b683a"
+  "peak_rss_kib": 451528,
+  "wall_seconds": 73.329,
+  "script_sha256": "8cf24dd6d2311bbb9a6f9e5a770f3e487e4fd13fbf20306962faf9fdd536413f"
 }
