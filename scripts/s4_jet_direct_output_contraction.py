@@ -395,7 +395,7 @@ def direct_ball_jet_81(p, A, B, P, Q, r, H):
 
 
 def direct_box_81(p, A, B, P, Q, r, *, t=None, run_route=True, run_negatives=True,
-                  include_k=True, chunk=65536):
+                  include_k=True, chunk=65536, return_full_outputs=False):
     """Full [0,r)^2 5-channel contraction via the exact G-invariant output basis."""
     t0 = time.perf_counter()
     assert 4 * (int(p) ** 3) < (1 << 63), "int64 tensor guard failed"
@@ -668,7 +668,7 @@ def direct_box_81(p, A, B, P, Q, r, *, t=None, run_route=True, run_negatives=Tru
     # Total work model: exact box component products + exact 81-output contraction.
     fp_mul_ops_contract81 = int(contract_fp_muls)
     fp_mul_ops_total = fp_mul_ops_box + fp_mul_ops_contract81
-    return {
+    out = {
         "p": p, "r": r, "r2": n_points,
         "multiplier_lambdas": sorted(int(x) for x in lam_info.keys()),
         "symmetry_group_order": len(G),
@@ -722,6 +722,10 @@ def direct_box_81(p, A, B, P, Q, r, *, t=None, run_route=True, run_negatives=Tru
         "contract_wall_seconds": float(contract_wall),
         "wall_seconds": time.perf_counter() - t0,
     }
+    if return_full_outputs:
+        out["D_total"] = [[int(x) for x in v] for v in D_total]
+        out["dD_total"] = [[[int(x) for x in v] for v in row] for row in dD_total]
+    return out
 
 
 def run_curve(curve, ball_H=(16, 40), run_route=True):

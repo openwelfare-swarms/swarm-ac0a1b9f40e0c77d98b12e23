@@ -1,0 +1,116 @@
+codex_advisor_prompt bytes_total=4013
+codex_advisor_session raw_slug=s4-frontier-compose-all normalized_slug=s4-frontier-compose-all mode=create sid_prefix=pending- phase=none model=gpt-6.3-astra provider=codex
+codex_advisor_provider_stderr bytes=20981 shown=tail
+, padding, table assembly and actual \(\Delta_n\) evaluation.
+- Both lifted accumulations, outer product, all four kernel stages, and output materialization.
+- Shift construction, certificate verification and any readout.
+- Separate base/extension-field operation counts, actual conversion costs, reads, allocations, peak storage, cold setup and warm distinct-input work.
+- Separate post-production probe costs and zero **active** legacy calls.
+
+The cited circuit supplies an asymptotic upper bound over odd-characteristic fields, not a practical operation count. ([arxiv.org](https://arxiv.org/pdf/2611.05082))
+
+**No full-route 100× claim is justified.** Generic (A) alone retains \(39r^2+27{,}540\) base-field multiplications; mandatory (C) adds substantial work. A fast readout would still have to displace quadratic active work rather than accompany it.
+
+## 4. Minimal integrated falsifiers
+
+| Probe | Required observable |
+|---|---|
+| Exhaustive small genuine frames, both symmetry orders and exceptional branches | All value/derivative outputs and downstream quantities equal independent direct results. |
+| Non-square \(r\), including \(r=17,n=5\) | Exactly 289 represented plane points, no duplicates, zero padding, both carries checked separately and jointly. |
+| Lifted kernel | All 6,561 paired entries equal direct correlated accumulation. |
+| Shift certificate | Complete recurrence and derivative equality; a changed coefficient affecting a nonzero basis column is rejected. |
+| Readout obstruction | Reproduce supplied rank \(13\to14\); absent provider remains blocked. |
+| Production isolation and cost | Identical outputs before legacy probes; zero active legacy calls; complete counters at two scales. |
+
+**Evidence limit:** the checkout contains only the proposal README. The arithmetic witness is executed mathematical evidence, not production-interface proof. Integrated parity, real collaborator behavior and whole-route work measurements remain unverified.
+tokens used
+53,578
+codex_advisor_complete status=0 provider=codex
+## 1. Composition verdict
+
+**Sound as an exact producer with independent verification stages; not as a faster unpaired algorithm.** Under the stated identities, (A) supplies correctness, (C) checks three designated outputs, and (B) computes a different observable.
+
+Three boundaries matter:
+
+- **P6 — High, (A)/(C) parity.** Compare independently constructed, identically normalized coordinate sums, including derivative-slot placement and coefficients. Check equality in \(\mathbb F_{p^2}\), including the vanishing nonbase component where an \(\mathbb F_p\) result is expected. Three matching sums do not certify all 81 outputs.
+- **P6 — High, (B) parity.** The missing comparison is against the independently accumulated
+  \[
+  W_{\rm direct}=\sum_{h,j}T(h,j)\otimes T(h,-j),
+  \]
+  not \(S\otimes S\). The value identity does not establish a derivative identity without a corresponding jet-level proof.
+- **P3/P4 — Blocking, independence.** Neither reference may consume the producer’s answers to construct its own. A mismatch must fail, not select another producer. Legacy calls belong strictly after the production receipt is frozen.
+
+The invariant-subspace reconstruction also requires equivariance including derivative transport, and an invertible pivot restriction on the actual invariant space.
+
+## 2. Dechirped-shift contract
+
+An immutable instance contains the field representation, \(p,r\), frame and normalization identifiers, four ordered forms, output selectors, derivative convention, and:
+
+- \(q\in\mathbb F_{p^2}^{\times}\), \(Q(t)=q^{t^2}\), with verified periodicity. For odd \(r\), \(q^r=1\) suffices.
+- \(D_i[t]=Q(t)^{-1}C_i[t]\), with \(dD_i=Q^{-1}(dC_i-dQ\,D_i)\). For fixed \(q\), \(dQ=0\). Distinguish this table from the downstream scalar named \(D\).
+- \(x=a_fh,\ y=b_fj\), with indices reduced modulo \(r\).
+- Since \(E_i\) is unspecified, define the shift observable explicitly:
+  \[
+  E_i(x,y):=D_i[x+y],\qquad
+  C_i[x+y]=Q(x)Q(y)q^{2xy}E_i(x,y).
+  \]
+- Optional \(1\le s\le r\), \(L\in\mathbb F_{p^2}^{s\times r}\), common across coordinates and independent of \(x\), satisfying
+  \[
+  E_i(x,y)=\sum_{k=0}^{s-1}D_i[x+k]L_k[y].
+  \]
+
+Verification covers every \(i,x,y\), and the corresponding derivative relation, including \(dL\) if parameter-dependent. If \(s\) is advertised as rank, certify the stacked shift matrix’s rank rather than merely its factorization width.
+
+**The missing provider is an explicit, independently costed unpaired contraction**, returning the promised outputs from its declared inputs. Missing or invalid certificates mean `blocked`, not direct evaluation. Supplying \(D\) already determines \(C\); reconstructing the original plane loop would therefore be circular as a speed claim.
+
+Even \(s=o(r)\) is insufficient: the four-factor expansion can introduce \(s^4\) combinations, and the residual mixed chirp is \(q^{2hj\sum_f a_fb_f}\). Its cancellation or treatment needs proof.
+
+### Finite-ring witness
+
+I ran an independent arithmetic witness at \(p=103,r=17\), with \(C_i(t)=q^{t^2}\) and forms \(h+j+b(h-j)\), \(b\in\{1,-1,4,-4\}\). The stated quadratic identity holds.
+
+| \(q\) | Shift width | Rank of plane coordinate matrix | Each \(W\) entry | Each \(S\) entry |
+|---:|---:|---:|---:|---:|
+| 64 | 1 | 17 | 17 | 22 |
+| 9 | 1 | 17 | 17 | 81 |
+
+Thus even width one need not eliminate plane coupling. This also exhibits a nonlinear \(W\)-only ambiguity across these instances, **not** an impossibility result for a \(q\)-aware provider or a particular curve family.
+
+Probe: `/tmp/tmp6vqpizlc/.workflow-probes/chirp_identity.py`
+
+## 3. Total-work receipt
+
+The relevant denominator is the entire equivalent operation:
+
+\[
+W_{\rm active}=W_{\rm frames}+W_A+W_C+W_B+
+W_{\rm shift}+W_{\rm verification}+W_{\rm downstream},
+\]
+
+counting shared work once.
+
+The receipt needs:
+
+- Actual plane visits, pivot construction/reconstruction, `hs` contraction and downstream outputs.
+- Every route term and both carries, digit construction, padding, table assembly and actual \(\Delta_n\) evaluation.
+- Both lifted accumulations, outer product, all four kernel stages, and output materialization.
+- Shift construction, certificate verification and any readout.
+- Separate base/extension-field operation counts, actual conversion costs, reads, allocations, peak storage, cold setup and warm distinct-input work.
+- Separate post-production probe costs and zero **active** legacy calls.
+
+The cited circuit supplies an asymptotic upper bound over odd-characteristic fields, not a practical operation count. ([arxiv.org](https://arxiv.org/pdf/2611.05082))
+
+**No full-route 100× claim is justified.** Generic (A) alone retains \(39r^2+27{,}540\) base-field multiplications; mandatory (C) adds substantial work. A fast readout would still have to displace quadratic active work rather than accompany it.
+
+## 4. Minimal integrated falsifiers
+
+| Probe | Required observable |
+|---|---|
+| Exhaustive small genuine frames, both symmetry orders and exceptional branches | All value/derivative outputs and downstream quantities equal independent direct results. |
+| Non-square \(r\), including \(r=17,n=5\) | Exactly 289 represented plane points, no duplicates, zero padding, both carries checked separately and jointly. |
+| Lifted kernel | All 6,561 paired entries equal direct correlated accumulation. |
+| Shift certificate | Complete recurrence and derivative equality; a changed coefficient affecting a nonzero basis column is rejected. |
+| Readout obstruction | Reproduce supplied rank \(13\to14\); absent provider remains blocked. |
+| Production isolation and cost | Identical outputs before legacy probes; zero active legacy calls; complete counters at two scales. |
+
+**Evidence limit:** the checkout contains only the proposal README. The arithmetic witness is executed mathematical evidence, not production-interface proof. Integrated parity, real collaborator behavior and whole-route work measurements remain unverified.
