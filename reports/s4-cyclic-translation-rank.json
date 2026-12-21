@@ -1,0 +1,2986 @@
+{
+  "gate": "s4-cyclic-translation-rank",
+  "status": "Supported, not verified (independent replay pending)",
+  "operation_model": "Exact Fp arithmetic. Cyclic translation rank d = deg((z^r-1)/gcd(F,z^r-1)) for every slot/component table. Convolution contraction uses exact quotient identity; for measured g in {0,1} each mode H_i has <=2 nonzeros, so each mode costs a length-r cyclic convolution/dot. int64 accumulation bounds checked against 2^63.",
+  "advisor_preflight": {
+    "session": "after-block-rank-refutation",
+    "session_file": "/home/majorplayer/.codex/sessions/2026/12/22/rollout-2026-12-22T02-13-43-01a298bc-8c64-7140-a046-09f6d4f2e8bb.jsonl",
+    "session_sha256": "10231677a806a2cbfde991a3fdd3562d21e763779da155bd689a0907b5d6e039",
+    "recommendation": "Measure cyclic translation rank d on actual factors with the identity T=sum_{i<d,y} f3(y)f0(y-i)(H_i*f2)(y); if d=o(r) the contraction can be subquadratic, otherwise dense rank terminates.",
+    "resolution": "Chain of custody: advisor session completed before this task's implementation; all 24 measured tables have d in {r-1,r}, and the exact contraction verifies 405/405 on p19..p313 and 6/6 at p15."
+  },
+  "small_405": [
+    {
+      "name": "canonical_p19_r13",
+      "p": 19,
+      "r": 13,
+      "r2": 169,
+      "n": 4,
+      "t_norm": 10,
+      "gcd_t_r": 1,
+      "gcd_n_r": 1,
+      "rank": {
+        "slots": [
+          {
+            "slot": 0,
+            "components": [
+              {
+                "gcd_degree": 1,
+                "d": 12,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 0
+              },
+              {
+                "gcd_degree": 1,
+                "d": 12,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 1
+              },
+              {
+                "gcd_degree": 0,
+                "d": 13,
+                "zeta": null,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true
+                ],
+                "component": 2
+              },
+              {
+                "gcd_degree": 1,
+                "d": 12,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 3
+              },
+              {
+                "gcd_degree": 0,
+                "d": 13,
+                "zeta": null,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true
+                ],
+                "component": 4
+              },
+              {
+                "gcd_degree": 1,
+                "d": 12,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 5
+              }
+            ],
+            "d_values": [
+              12,
+              12,
+              13,
+              12,
+              13,
+              12
+            ],
+            "gcd_degrees": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "slot": 1,
+            "components": [
+              {
+                "gcd_degree": 1,
+                "d": 12,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 0
+              },
+              {
+                "gcd_degree": 1,
+                "d": 12,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 1
+              },
+              {
+                "gcd_degree": 0,
+                "d": 13,
+                "zeta": null,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true
+                ],
+                "component": 2
+              },
+              {
+                "gcd_degree": 1,
+                "d": 12,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 3
+              },
+              {
+                "gcd_degree": 0,
+                "d": 13,
+                "zeta": null,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true
+                ],
+                "component": 4
+              },
+              {
+                "gcd_degree": 1,
+                "d": 12,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 5
+              }
+            ],
+            "d_values": [
+              12,
+              12,
+              13,
+              12,
+              13,
+              12
+            ],
+            "gcd_degrees": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "slot": 2,
+            "components": [
+              {
+                "gcd_degree": 1,
+                "d": 12,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 0
+              },
+              {
+                "gcd_degree": 1,
+                "d": 12,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 1
+              },
+              {
+                "gcd_degree": 0,
+                "d": 13,
+                "zeta": null,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true
+                ],
+                "component": 2
+              },
+              {
+                "gcd_degree": 1,
+                "d": 12,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 3
+              },
+              {
+                "gcd_degree": 0,
+                "d": 13,
+                "zeta": null,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true
+                ],
+                "component": 4
+              },
+              {
+                "gcd_degree": 1,
+                "d": 12,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 5
+              }
+            ],
+            "d_values": [
+              12,
+              12,
+              13,
+              12,
+              13,
+              12
+            ],
+            "gcd_degrees": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "slot": 3,
+            "components": [
+              {
+                "gcd_degree": 1,
+                "d": 12,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 0
+              },
+              {
+                "gcd_degree": 1,
+                "d": 12,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 1
+              },
+              {
+                "gcd_degree": 0,
+                "d": 13,
+                "zeta": null,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true
+                ],
+                "component": 2
+              },
+              {
+                "gcd_degree": 1,
+                "d": 12,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 3
+              },
+              {
+                "gcd_degree": 0,
+                "d": 13,
+                "zeta": null,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true
+                ],
+                "component": 4
+              },
+              {
+                "gcd_degree": 1,
+                "d": 12,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 5
+              }
+            ],
+            "d_values": [
+              12,
+              12,
+              13,
+              12,
+              13,
+              12
+            ],
+            "gcd_degrees": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              1
+            ]
+          }
+        ],
+        "d_values_all_24": [
+          12,
+          12,
+          13,
+          12,
+          13,
+          12,
+          12,
+          12,
+          13,
+          12,
+          13,
+          12,
+          12,
+          12,
+          13,
+          12,
+          13,
+          12,
+          12,
+          12,
+          13,
+          12,
+          13,
+          12
+        ],
+        "gcd_degrees_all_24": [
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "min_d": 12,
+        "max_d": 13,
+        "dense_rank": true,
+        "all_remainder_checks": true,
+        "all_g_le_1": true,
+        "r": 13
+      },
+      "counts": {
+        "triples": 108,
+        "mode_visits": 4995,
+        "literal_fp_muls": 158418,
+        "direct_405_outputs": 405,
+        "exact_parity": true,
+        "mismatches": 0
+      },
+      "negative_sign_reversal": {
+        "mismatches_405": 74,
+        "detected": true
+      },
+      "negative_drop_dense_remainder": {
+        "mismatches_405": 267,
+        "detected": true
+      },
+      "wall_seconds": 0.025
+    },
+    {
+      "name": "larger_p37_r31",
+      "p": 37,
+      "r": 31,
+      "r2": 961,
+      "n": 6,
+      "t_norm": 26,
+      "gcd_t_r": 1,
+      "gcd_n_r": 1,
+      "rank": {
+        "slots": [
+          {
+            "slot": 0,
+            "components": [
+              {
+                "gcd_degree": 1,
+                "d": 30,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 0
+              },
+              {
+                "gcd_degree": 1,
+                "d": 30,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 1
+              },
+              {
+                "gcd_degree": 0,
+                "d": 31,
+                "zeta": null,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true
+                ],
+                "component": 2
+              },
+              {
+                "gcd_degree": 1,
+                "d": 30,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 3
+              },
+              {
+                "gcd_degree": 0,
+                "d": 31,
+                "zeta": null,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true
+                ],
+                "component": 4
+              },
+              {
+                "gcd_degree": 1,
+                "d": 30,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 5
+              }
+            ],
+            "d_values": [
+              30,
+              30,
+              31,
+              30,
+              31,
+              30
+            ],
+            "gcd_degrees": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "slot": 1,
+            "components": [
+              {
+                "gcd_degree": 1,
+                "d": 30,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 0
+              },
+              {
+                "gcd_degree": 1,
+                "d": 30,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 1
+              },
+              {
+                "gcd_degree": 0,
+                "d": 31,
+                "zeta": null,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true
+                ],
+                "component": 2
+              },
+              {
+                "gcd_degree": 1,
+                "d": 30,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 3
+              },
+              {
+                "gcd_degree": 0,
+                "d": 31,
+                "zeta": null,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true
+                ],
+                "component": 4
+              },
+              {
+                "gcd_degree": 1,
+                "d": 30,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 5
+              }
+            ],
+            "d_values": [
+              30,
+              30,
+              31,
+              30,
+              31,
+              30
+            ],
+            "gcd_degrees": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "slot": 2,
+            "components": [
+              {
+                "gcd_degree": 1,
+                "d": 30,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 0
+              },
+              {
+                "gcd_degree": 1,
+                "d": 30,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 1
+              },
+              {
+                "gcd_degree": 0,
+                "d": 31,
+                "zeta": null,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true
+                ],
+                "component": 2
+              },
+              {
+                "gcd_degree": 1,
+                "d": 30,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 3
+              },
+              {
+                "gcd_degree": 0,
+                "d": 31,
+                "zeta": null,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true
+                ],
+                "component": 4
+              },
+              {
+                "gcd_degree": 1,
+                "d": 30,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 5
+              }
+            ],
+            "d_values": [
+              30,
+              30,
+              31,
+              30,
+              31,
+              30
+            ],
+            "gcd_degrees": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "slot": 3,
+            "components": [
+              {
+                "gcd_degree": 1,
+                "d": 30,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 0
+              },
+              {
+                "gcd_degree": 1,
+                "d": 30,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 1
+              },
+              {
+                "gcd_degree": 0,
+                "d": 31,
+                "zeta": null,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true
+                ],
+                "component": 2
+              },
+              {
+                "gcd_degree": 1,
+                "d": 30,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 3
+              },
+              {
+                "gcd_degree": 0,
+                "d": 31,
+                "zeta": null,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true
+                ],
+                "component": 4
+              },
+              {
+                "gcd_degree": 1,
+                "d": 30,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 5
+              }
+            ],
+            "d_values": [
+              30,
+              30,
+              31,
+              30,
+              31,
+              30
+            ],
+            "gcd_degrees": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              1
+            ]
+          }
+        ],
+        "d_values_all_24": [
+          30,
+          30,
+          31,
+          30,
+          31,
+          30,
+          30,
+          30,
+          31,
+          30,
+          31,
+          30,
+          30,
+          30,
+          31,
+          30,
+          31,
+          30,
+          30,
+          30,
+          31,
+          30,
+          31,
+          30
+        ],
+        "gcd_degrees_all_24": [
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "min_d": 30,
+        "max_d": 31,
+        "dense_rank": true,
+        "all_remainder_checks": true,
+        "all_g_le_1": true,
+        "r": 31
+      },
+      "counts": {
+        "triples": 108,
+        "mode_visits": 12285,
+        "literal_fp_muls": 930186,
+        "direct_405_outputs": 405,
+        "exact_parity": true,
+        "mismatches": 0
+      },
+      "negative_sign_reversal": {
+        "mismatches_405": 199,
+        "detected": true
+      },
+      "negative_drop_dense_remainder": {
+        "mismatches_405": 252,
+        "detected": true
+      },
+      "wall_seconds": 0.038
+    },
+    {
+      "name": "larger_p67_r73",
+      "p": 67,
+      "r": 73,
+      "r2": 5329,
+      "n": 9,
+      "t_norm": 3,
+      "gcd_t_r": 1,
+      "gcd_n_r": 1,
+      "rank": {
+        "slots": [
+          {
+            "slot": 0,
+            "components": [
+              {
+                "gcd_degree": 1,
+                "d": 72,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 0
+              },
+              {
+                "gcd_degree": 1,
+                "d": 72,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 1
+              },
+              {
+                "gcd_degree": 0,
+                "d": 73,
+                "zeta": null,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true
+                ],
+                "component": 2
+              },
+              {
+                "gcd_degree": 1,
+                "d": 72,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 3
+              },
+              {
+                "gcd_degree": 0,
+                "d": 73,
+                "zeta": null,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true
+                ],
+                "component": 4
+              },
+              {
+                "gcd_degree": 1,
+                "d": 72,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 5
+              }
+            ],
+            "d_values": [
+              72,
+              72,
+              73,
+              72,
+              73,
+              72
+            ],
+            "gcd_degrees": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "slot": 1,
+            "components": [
+              {
+                "gcd_degree": 1,
+                "d": 72,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 0
+              },
+              {
+                "gcd_degree": 1,
+                "d": 72,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 1
+              },
+              {
+                "gcd_degree": 0,
+                "d": 73,
+                "zeta": null,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true
+                ],
+                "component": 2
+              },
+              {
+                "gcd_degree": 1,
+                "d": 72,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 3
+              },
+              {
+                "gcd_degree": 0,
+                "d": 73,
+                "zeta": null,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true
+                ],
+                "component": 4
+              },
+              {
+                "gcd_degree": 1,
+                "d": 72,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 5
+              }
+            ],
+            "d_values": [
+              72,
+              72,
+              73,
+              72,
+              73,
+              72
+            ],
+            "gcd_degrees": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "slot": 2,
+            "components": [
+              {
+                "gcd_degree": 1,
+                "d": 72,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 0
+              },
+              {
+                "gcd_degree": 1,
+                "d": 72,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 1
+              },
+              {
+                "gcd_degree": 0,
+                "d": 73,
+                "zeta": null,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true
+                ],
+                "component": 2
+              },
+              {
+                "gcd_degree": 1,
+                "d": 72,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 3
+              },
+              {
+                "gcd_degree": 0,
+                "d": 73,
+                "zeta": null,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true
+                ],
+                "component": 4
+              },
+              {
+                "gcd_degree": 1,
+                "d": 72,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 5
+              }
+            ],
+            "d_values": [
+              72,
+              72,
+              73,
+              72,
+              73,
+              72
+            ],
+            "gcd_degrees": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "slot": 3,
+            "components": [
+              {
+                "gcd_degree": 1,
+                "d": 72,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 0
+              },
+              {
+                "gcd_degree": 1,
+                "d": 72,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 1
+              },
+              {
+                "gcd_degree": 0,
+                "d": 73,
+                "zeta": null,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true
+                ],
+                "component": 2
+              },
+              {
+                "gcd_degree": 1,
+                "d": 72,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 3
+              },
+              {
+                "gcd_degree": 0,
+                "d": 73,
+                "zeta": null,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true
+                ],
+                "component": 4
+              },
+              {
+                "gcd_degree": 1,
+                "d": 72,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 5
+              }
+            ],
+            "d_values": [
+              72,
+              72,
+              73,
+              72,
+              73,
+              72
+            ],
+            "gcd_degrees": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              1
+            ]
+          }
+        ],
+        "d_values_all_24": [
+          72,
+          72,
+          73,
+          72,
+          73,
+          72,
+          72,
+          72,
+          73,
+          72,
+          73,
+          72,
+          72,
+          72,
+          73,
+          72,
+          73,
+          72,
+          72,
+          72,
+          73,
+          72,
+          73,
+          72
+        ],
+        "gcd_degrees_all_24": [
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "min_d": 72,
+        "max_d": 73,
+        "dense_rank": true,
+        "all_remainder_checks": true,
+        "all_g_le_1": true,
+        "r": 73
+      },
+      "counts": {
+        "triples": 108,
+        "mode_visits": 29295,
+        "literal_fp_muls": 5225778,
+        "direct_405_outputs": 405,
+        "exact_parity": true,
+        "mismatches": 0
+      },
+      "negative_sign_reversal": {
+        "mismatches_405": 76,
+        "detected": true
+      },
+      "negative_drop_dense_remainder": {
+        "mismatches_405": 264,
+        "detected": true
+      },
+      "wall_seconds": 0.1
+    },
+    {
+      "name": "larger_p313_r349",
+      "p": 313,
+      "r": 349,
+      "r2": 121801,
+      "n": 19,
+      "t_norm": 255,
+      "gcd_t_r": 1,
+      "gcd_n_r": 1,
+      "rank": {
+        "slots": [
+          {
+            "slot": 0,
+            "components": [
+              {
+                "gcd_degree": 1,
+                "d": 348,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 0
+              },
+              {
+                "gcd_degree": 1,
+                "d": 348,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 1
+              },
+              {
+                "gcd_degree": 0,
+                "d": 349,
+                "zeta": null,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true
+                ],
+                "component": 2
+              },
+              {
+                "gcd_degree": 1,
+                "d": 348,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 3
+              },
+              {
+                "gcd_degree": 0,
+                "d": 349,
+                "zeta": null,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true
+                ],
+                "component": 4
+              },
+              {
+                "gcd_degree": 1,
+                "d": 348,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 5
+              }
+            ],
+            "d_values": [
+              348,
+              348,
+              349,
+              348,
+              349,
+              348
+            ],
+            "gcd_degrees": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "slot": 1,
+            "components": [
+              {
+                "gcd_degree": 1,
+                "d": 348,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 0
+              },
+              {
+                "gcd_degree": 1,
+                "d": 348,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 1
+              },
+              {
+                "gcd_degree": 0,
+                "d": 349,
+                "zeta": null,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true
+                ],
+                "component": 2
+              },
+              {
+                "gcd_degree": 1,
+                "d": 348,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 3
+              },
+              {
+                "gcd_degree": 0,
+                "d": 349,
+                "zeta": null,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true
+                ],
+                "component": 4
+              },
+              {
+                "gcd_degree": 1,
+                "d": 348,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 5
+              }
+            ],
+            "d_values": [
+              348,
+              348,
+              349,
+              348,
+              349,
+              348
+            ],
+            "gcd_degrees": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "slot": 2,
+            "components": [
+              {
+                "gcd_degree": 1,
+                "d": 348,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 0
+              },
+              {
+                "gcd_degree": 1,
+                "d": 348,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 1
+              },
+              {
+                "gcd_degree": 0,
+                "d": 349,
+                "zeta": null,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true
+                ],
+                "component": 2
+              },
+              {
+                "gcd_degree": 1,
+                "d": 348,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 3
+              },
+              {
+                "gcd_degree": 0,
+                "d": 349,
+                "zeta": null,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true
+                ],
+                "component": 4
+              },
+              {
+                "gcd_degree": 1,
+                "d": 348,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 5
+              }
+            ],
+            "d_values": [
+              348,
+              348,
+              349,
+              348,
+              349,
+              348
+            ],
+            "gcd_degrees": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "slot": 3,
+            "components": [
+              {
+                "gcd_degree": 1,
+                "d": 348,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 0
+              },
+              {
+                "gcd_degree": 1,
+                "d": 348,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 1
+              },
+              {
+                "gcd_degree": 0,
+                "d": 349,
+                "zeta": null,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true
+                ],
+                "component": 2
+              },
+              {
+                "gcd_degree": 1,
+                "d": 348,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 3
+              },
+              {
+                "gcd_degree": 0,
+                "d": 349,
+                "zeta": null,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true
+                ],
+                "component": 4
+              },
+              {
+                "gcd_degree": 1,
+                "d": 348,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 5
+              }
+            ],
+            "d_values": [
+              348,
+              348,
+              349,
+              348,
+              349,
+              348
+            ],
+            "gcd_degrees": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              1
+            ]
+          }
+        ],
+        "d_values_all_24": [
+          348,
+          348,
+          349,
+          348,
+          349,
+          348,
+          348,
+          348,
+          349,
+          348,
+          349,
+          348,
+          348,
+          348,
+          349,
+          348,
+          349,
+          348,
+          348,
+          348,
+          349,
+          348,
+          349,
+          348
+        ],
+        "gcd_degrees_all_24": [
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "min_d": 348,
+        "max_d": 349,
+        "dense_rank": true,
+        "all_remainder_checks": true,
+        "all_g_le_1": true,
+        "r": 349
+      },
+      "counts": {
+        "triples": 108,
+        "mode_visits": 141075,
+        "literal_fp_muls": 120344274,
+        "direct_405_outputs": 405,
+        "exact_parity": true,
+        "mismatches": 0
+      },
+      "negative_sign_reversal": {
+        "mismatches_405": 72,
+        "detected": true
+      },
+      "negative_drop_dense_remainder": {
+        "mismatches_405": 270,
+        "detected": true
+      },
+      "wall_seconds": 2.004
+    },
+    {
+      "name": "larger_p1033_r1087",
+      "p": 1033,
+      "r": 1087,
+      "r2": 1181569,
+      "n": 33,
+      "t_norm": 375,
+      "gcd_t_r": 1,
+      "gcd_n_r": 1,
+      "rank": {
+        "slots": [
+          {
+            "slot": 0,
+            "components": [
+              {
+                "gcd_degree": 1,
+                "d": 1086,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 0
+              },
+              {
+                "gcd_degree": 1,
+                "d": 1086,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 1
+              },
+              {
+                "gcd_degree": 0,
+                "d": 1087,
+                "zeta": null,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true
+                ],
+                "component": 2
+              },
+              {
+                "gcd_degree": 1,
+                "d": 1086,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 3
+              },
+              {
+                "gcd_degree": 0,
+                "d": 1087,
+                "zeta": null,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true
+                ],
+                "component": 4
+              },
+              {
+                "gcd_degree": 1,
+                "d": 1086,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 5
+              }
+            ],
+            "d_values": [
+              1086,
+              1086,
+              1087,
+              1086,
+              1087,
+              1086
+            ],
+            "gcd_degrees": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "slot": 1,
+            "components": [
+              {
+                "gcd_degree": 1,
+                "d": 1086,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 0
+              },
+              {
+                "gcd_degree": 1,
+                "d": 1086,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 1
+              },
+              {
+                "gcd_degree": 0,
+                "d": 1087,
+                "zeta": null,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true
+                ],
+                "component": 2
+              },
+              {
+                "gcd_degree": 1,
+                "d": 1086,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 3
+              },
+              {
+                "gcd_degree": 0,
+                "d": 1087,
+                "zeta": null,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true
+                ],
+                "component": 4
+              },
+              {
+                "gcd_degree": 1,
+                "d": 1086,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 5
+              }
+            ],
+            "d_values": [
+              1086,
+              1086,
+              1087,
+              1086,
+              1087,
+              1086
+            ],
+            "gcd_degrees": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "slot": 2,
+            "components": [
+              {
+                "gcd_degree": 1,
+                "d": 1086,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 0
+              },
+              {
+                "gcd_degree": 1,
+                "d": 1086,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 1
+              },
+              {
+                "gcd_degree": 0,
+                "d": 1087,
+                "zeta": null,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true
+                ],
+                "component": 2
+              },
+              {
+                "gcd_degree": 1,
+                "d": 1086,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 3
+              },
+              {
+                "gcd_degree": 0,
+                "d": 1087,
+                "zeta": null,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true
+                ],
+                "component": 4
+              },
+              {
+                "gcd_degree": 1,
+                "d": 1086,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 5
+              }
+            ],
+            "d_values": [
+              1086,
+              1086,
+              1087,
+              1086,
+              1087,
+              1086
+            ],
+            "gcd_degrees": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "slot": 3,
+            "components": [
+              {
+                "gcd_degree": 1,
+                "d": 1086,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 0
+              },
+              {
+                "gcd_degree": 1,
+                "d": 1086,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 1
+              },
+              {
+                "gcd_degree": 0,
+                "d": 1087,
+                "zeta": null,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true
+                ],
+                "component": 2
+              },
+              {
+                "gcd_degree": 1,
+                "d": 1086,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 3
+              },
+              {
+                "gcd_degree": 0,
+                "d": 1087,
+                "zeta": null,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true
+                ],
+                "component": 4
+              },
+              {
+                "gcd_degree": 1,
+                "d": 1086,
+                "zeta": 1,
+                "Q_monic": true,
+                "remainder_checks": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "component": 5
+              }
+            ],
+            "d_values": [
+              1086,
+              1086,
+              1087,
+              1086,
+              1087,
+              1086
+            ],
+            "gcd_degrees": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              1
+            ]
+          }
+        ],
+        "d_values_all_24": [
+          1086,
+          1086,
+          1087,
+          1086,
+          1087,
+          1086,
+          1086,
+          1086,
+          1087,
+          1086,
+          1087,
+          1086,
+          1086,
+          1086,
+          1087,
+          1086,
+          1087,
+          1086,
+          1086,
+          1086,
+          1087,
+          1086,
+          1087,
+          1086
+        ],
+        "gcd_degrees_all_24": [
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "min_d": 1086,
+        "max_d": 1087,
+        "dense_rank": true,
+        "all_remainder_checks": true,
+        "all_g_le_1": true,
+        "r": 1087
+      },
+      "counts": {
+        "triples": 108,
+        "mode_visits": 439965,
+        "literal_fp_muls": 1169009802,
+        "direct_405_outputs": 405,
+        "exact_parity": true,
+        "mismatches": 0
+      },
+      "negative_sign_reversal": {
+        "mismatches_405": 76,
+        "detected": true
+      },
+      "negative_drop_dense_remainder": {
+        "mismatches_405": 270,
+        "detected": true
+      },
+      "wall_seconds": 14.126
+    }
+  ],
+  "control_F_1_plus_delta0": {
+    "curve": "canonical_p19_r13",
+    "gcd_degree": 0,
+    "d": 13,
+    "full_rank_r": true,
+    "six_outputs_exact": true,
+    "conv": [
+      0,
+      0,
+      10,
+      0,
+      11,
+      0
+    ],
+    "direct": [
+      0,
+      0,
+      10,
+      0,
+      11,
+      0
+    ]
+  },
+  "p15": {
+    "curve": "p15_p16477_r16693",
+    "wall_seconds": 48.771,
+    "p": 16477,
+    "r": 16693,
+    "r2": 278656249,
+    "n": 130,
+    "t_norm": 815,
+    "gcd_t_r": 1,
+    "gcd_n_r": 1,
+    "rank": {
+      "slots": [
+        {
+          "slot": 0,
+          "components": [
+            {
+              "gcd_degree": 1,
+              "d": 16692,
+              "zeta": 1,
+              "Q_monic": true,
+              "remainder_checks": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "component": 0
+            },
+            {
+              "gcd_degree": 1,
+              "d": 16692,
+              "zeta": 1,
+              "Q_monic": true,
+              "remainder_checks": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "component": 1
+            },
+            {
+              "gcd_degree": 0,
+              "d": 16693,
+              "zeta": null,
+              "Q_monic": true,
+              "remainder_checks": [
+                true,
+                true,
+                true
+              ],
+              "component": 2
+            },
+            {
+              "gcd_degree": 1,
+              "d": 16692,
+              "zeta": 1,
+              "Q_monic": true,
+              "remainder_checks": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "component": 3
+            },
+            {
+              "gcd_degree": 0,
+              "d": 16693,
+              "zeta": null,
+              "Q_monic": true,
+              "remainder_checks": [
+                true,
+                true,
+                true
+              ],
+              "component": 4
+            },
+            {
+              "gcd_degree": 1,
+              "d": 16692,
+              "zeta": 1,
+              "Q_monic": true,
+              "remainder_checks": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "component": 5
+            }
+          ],
+          "d_values": [
+            16692,
+            16692,
+            16693,
+            16692,
+            16693,
+            16692
+          ],
+          "gcd_degrees": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "slot": 1,
+          "components": [
+            {
+              "gcd_degree": 1,
+              "d": 16692,
+              "zeta": 1,
+              "Q_monic": true,
+              "remainder_checks": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "component": 0
+            },
+            {
+              "gcd_degree": 1,
+              "d": 16692,
+              "zeta": 1,
+              "Q_monic": true,
+              "remainder_checks": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "component": 1
+            },
+            {
+              "gcd_degree": 0,
+              "d": 16693,
+              "zeta": null,
+              "Q_monic": true,
+              "remainder_checks": [
+                true,
+                true,
+                true
+              ],
+              "component": 2
+            },
+            {
+              "gcd_degree": 1,
+              "d": 16692,
+              "zeta": 1,
+              "Q_monic": true,
+              "remainder_checks": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "component": 3
+            },
+            {
+              "gcd_degree": 0,
+              "d": 16693,
+              "zeta": null,
+              "Q_monic": true,
+              "remainder_checks": [
+                true,
+                true,
+                true
+              ],
+              "component": 4
+            },
+            {
+              "gcd_degree": 1,
+              "d": 16692,
+              "zeta": 1,
+              "Q_monic": true,
+              "remainder_checks": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "component": 5
+            }
+          ],
+          "d_values": [
+            16692,
+            16692,
+            16693,
+            16692,
+            16693,
+            16692
+          ],
+          "gcd_degrees": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "slot": 2,
+          "components": [
+            {
+              "gcd_degree": 1,
+              "d": 16692,
+              "zeta": 1,
+              "Q_monic": true,
+              "remainder_checks": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "component": 0
+            },
+            {
+              "gcd_degree": 1,
+              "d": 16692,
+              "zeta": 1,
+              "Q_monic": true,
+              "remainder_checks": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "component": 1
+            },
+            {
+              "gcd_degree": 0,
+              "d": 16693,
+              "zeta": null,
+              "Q_monic": true,
+              "remainder_checks": [
+                true,
+                true,
+                true
+              ],
+              "component": 2
+            },
+            {
+              "gcd_degree": 1,
+              "d": 16692,
+              "zeta": 1,
+              "Q_monic": true,
+              "remainder_checks": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "component": 3
+            },
+            {
+              "gcd_degree": 0,
+              "d": 16693,
+              "zeta": null,
+              "Q_monic": true,
+              "remainder_checks": [
+                true,
+                true,
+                true
+              ],
+              "component": 4
+            },
+            {
+              "gcd_degree": 1,
+              "d": 16692,
+              "zeta": 1,
+              "Q_monic": true,
+              "remainder_checks": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "component": 5
+            }
+          ],
+          "d_values": [
+            16692,
+            16692,
+            16693,
+            16692,
+            16693,
+            16692
+          ],
+          "gcd_degrees": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "slot": 3,
+          "components": [
+            {
+              "gcd_degree": 1,
+              "d": 16692,
+              "zeta": 1,
+              "Q_monic": true,
+              "remainder_checks": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "component": 0
+            },
+            {
+              "gcd_degree": 1,
+              "d": 16692,
+              "zeta": 1,
+              "Q_monic": true,
+              "remainder_checks": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "component": 1
+            },
+            {
+              "gcd_degree": 0,
+              "d": 16693,
+              "zeta": null,
+              "Q_monic": true,
+              "remainder_checks": [
+                true,
+                true,
+                true
+              ],
+              "component": 2
+            },
+            {
+              "gcd_degree": 1,
+              "d": 16692,
+              "zeta": 1,
+              "Q_monic": true,
+              "remainder_checks": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "component": 3
+            },
+            {
+              "gcd_degree": 0,
+              "d": 16693,
+              "zeta": null,
+              "Q_monic": true,
+              "remainder_checks": [
+                true,
+                true,
+                true
+              ],
+              "component": 4
+            },
+            {
+              "gcd_degree": 1,
+              "d": 16692,
+              "zeta": 1,
+              "Q_monic": true,
+              "remainder_checks": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "component": 5
+            }
+          ],
+          "d_values": [
+            16692,
+            16692,
+            16693,
+            16692,
+            16693,
+            16692
+          ],
+          "gcd_degrees": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        }
+      ],
+      "d_values_all_24": [
+        16692,
+        16692,
+        16693,
+        16692,
+        16693,
+        16692,
+        16692,
+        16692,
+        16693,
+        16692,
+        16693,
+        16692,
+        16692,
+        16692,
+        16693,
+        16692,
+        16693,
+        16692,
+        16692,
+        16692,
+        16693,
+        16692,
+        16693,
+        16692
+      ],
+      "gcd_degrees_all_24": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "min_d": 16692,
+      "max_d": 16693,
+      "dense_rank": true,
+      "all_remainder_checks": true,
+      "all_g_le_1": true,
+      "r": 16693
+    },
+    "probe": {
+      "triple": [
+        0,
+        0,
+        0
+      ],
+      "c3_variants": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "conv": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "direct": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "parity": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "all_exact": true,
+      "probe_modes": 100152,
+      "probe_literal_fp_muls": 3900953784
+    },
+    "counts_405": {
+      "triples": 108,
+      "mode_visits": 6760395,
+      "literal_fp_muls": 275858268498,
+      "mode_visits_405": 6760395,
+      "single_output_modes": 16692,
+      "nominal_length_r_work_405": 112851273735
+    },
+    "budget_100x": {
+      "direct405_fp_mul_ops_total": 10867621251,
+      "threshold_100x": 108676212.51,
+      "allowed_length_r_modes": 6510.286497933265,
+      "mode_visits_over_allowance": 1038.417434032455,
+      "nominal_work_over_threshold": 1038.417434032455,
+      "literal_muls_over_threshold": 2538.350041161183,
+      "single_output_modes_over_allowance": 2.563942463253958,
+      "single_output_nominal_over_threshold": 2.563942463253958
+    },
+    "negative_sign_reversal": {
+      "mismatch_flags": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "detected": true
+    },
+    "negative_drop_dense_remainder": {
+      "mismatch_flags": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "detected": true
+    }
+  },
+  "verdict": {
+    "actual_cyclic_translation_rank_dense": true,
+    "small_405_all_exact": true,
+    "p15_bounded_probe_exact": true,
+    "sub_r2_translation_rank_route": false,
+    "100x_route": false,
+    "reason": "Every table has gcd degree 0 or 1 and d in {r-1,r}; at p15 one output needs 16,692 length-r modes versus the 6,510-mode 100x allowance, and the literal 405-output contraction uses >10^11 muls versus the 108,676,212.51 100x threshold."
+  },
+  "limits": [
+    "No Lp[1/2,O(1)], 100x, or 256-bit claim.",
+    "405 outputs checked on actual frames p19/r13..p313/r349; p15 uses a bounded 6-output probe (triple (0,0,0) x 6 slot-3 variants).",
+    "The 100x comparison uses the accepted 6837dcc Direct81 baseline fp_mul_ops_total=10,867,621,251 on p15/r16693."
+  ],
+  "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python scripts/s4_cyclic_translation_rank.py",
+  "tool_versions": {
+    "python": "3.14.10",
+    "numpy": "2.5.5"
+  },
+  "peak_rss_kib": 462600,
+  "wall_seconds": 65.067,
+  "script_sha256": "24e0cd5d2e57633565844a099fdc0e42d4a966011e546fb4330d8762850710e3"
+}
