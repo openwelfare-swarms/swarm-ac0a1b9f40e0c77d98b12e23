@@ -380,8 +380,8 @@ def run_provider_process(root: Path, module: str, function: str,
                          instance: dict):
     cmd = [
         sys.executable, str(Path(__file__).resolve()), "--child-provider",
-        "--route-root", str(root), "--route-module", module,
-        "--route-function", function, "--instances-json", json.dumps([instance]),
+        "--provider-root", str(root), "--provider-module", module,
+        "--provider-function", function, "--instances-json", json.dumps([instance]),
     ]
     env = {
         **os.environ,
@@ -399,8 +399,14 @@ def run_provider_process(root: Path, module: str, function: str,
             "returncode": p.returncode, "wall_seconds": wall,
             "stderr": p.stderr[-4000:], "stdout": p.stdout[-1000:],
             "error": "provider child failed",
+            "provider_root": str(root),
+            "provider_module": module,
+            "provider_function": function,
         }
     rec = json.loads(p.stdout.strip().splitlines()[-1])
+    rec["provider_root"] = str(root)
+    rec["provider_module"] = module
+    rec["provider_function"] = function
     rec["parent_wall_seconds"] = wall
     rec["parent_child_cpu_user_seconds"] = float(after.ru_utime - before.ru_utime)
     rec["parent_child_cpu_system_seconds"] = float(after.ru_stime - before.ru_stime)
@@ -1096,6 +1102,11 @@ def main():
         )
         for k, v in provider_instances.items()
     }
+    for k, rec in provider_runs.items():
+        if rec.get("returncode") == 0:
+            assert Path(rec["provider_root"]).resolve() == Path(args.provider_root).resolve(), (
+                f"provider root mismatch for {k}: {rec['provider_root']} != {args.provider_root}"
+            )
     ambient_probe = run_ambient_probe(
         root, args.route_module, public_instance(instances["p19_h16"])
     )
