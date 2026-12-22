@@ -1,0 +1,7635 @@
+{
+  "gate": "s4-terminal-lift-seam",
+  "status": "Supported, not verified (independent replay pending): exact p19 H16 leaf(D=4968)->phi46/S seam, output-order permutation, 61-bucket/145-term mapping, exact chain-rule J=Jz+Jv reconciliation, S\u2229im(R) pivot sections, left-nullspace ranks, and full-section zero-row obstruction; no rho/Lp/100x/256b claim.",
+  "head_commit": "0c458c7f0752463730e70de8cee763e1a8129f42",
+  "base_commit": "0c458c7",
+  "branch": "work/brine-address-modulated-route",
+  "reference_commits": [
+    "fc9d8c5",
+    "d98a5b7",
+    "0c458c7"
+  ],
+  "operation_model": "Exact Fp reverse-mode over fc9d8c5 H16 torus-jet tape (D=4968 terminal features) and exact Wren d98a5b7 phi46/S bucket spans (61 buckets, 46 coordinates/bucket, S dim 186; mask00 13 buckets, S dim 42). R = blockdiag(Dphi(z_b)) Z_final in 61x46 Wren order; Jz = B_raw Z_final; Jv = B_vmap V_final; J_nat = J_direct[perm,:]. T_int is a pivot leaf section on S cap im(R) with R T_int = S_int. Left nullspace L of O_S is used for exact intersection/increment checks.",
+  "instance": {
+    "curves": [
+      "canonical_p19_r13"
+    ],
+    "H": 16
+  },
+  "parameters": {
+    "p": 19,
+    "r": 13,
+    "H": 16,
+    "leaf_dim": 4968,
+    "buckets": 61,
+    "phi_ambient_dim": 2806,
+    "S_global_dim": 186,
+    "S_mask_dim": 42,
+    "nonzero_ops": "exact reverse-mode + FLINT nmod_mat RREF/rank"
+  },
+  "tool_versions": {
+    "python": "3.14.10",
+    "numpy": "2.5.5",
+    "flint": "0.9.0",
+    "platform": "Linux-7.3.6-arch1-2-x86_64-with-glibc2.44"
+  },
+  "command": "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python scripts/s4_terminal_lift_seam.py",
+  "threads": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "RAYON_NUM_THREADS": "1",
+    "LEAN_NUM_THREADS": "1"
+  },
+  "seed": "deterministic exact Fp arithmetic (no RNG)",
+  "wall_seconds": 99.82634769997094,
+  "peak_rss_kib": 804776,
+  "npz_export": {},
+  "checks": [
+    {
+      "curve": "canonical_p19_r13",
+      "name": "raw_terms_match_wren",
+      "pass": true
+    },
+    {
+      "curve": "canonical_p19_r13",
+      "name": "all_mask_final_jets_eq_buckets",
+      "pass": true
+    },
+    {
+      "curve": "canonical_p19_r13",
+      "name": "mask00_final_jets_eq_mask_buckets",
+      "pass": true
+    },
+    {
+      "curve": "canonical_p19_r13",
+      "name": "chain_rule_mask_zero",
+      "pass": true
+    },
+    {
+      "curve": "canonical_p19_r13",
+      "name": "chain_rule_all_zero",
+      "pass": true
+    },
+    {
+      "curve": "canonical_p19_r13",
+      "name": "value_perm_mask_exact",
+      "pass": true
+    },
+    {
+      "curve": "canonical_p19_r13",
+      "name": "value_perm_all_exact",
+      "pass": true
+    },
+    {
+      "curve": "canonical_p19_r13",
+      "name": "B_mask_R_equals_Jz",
+      "pass": true
+    },
+    {
+      "curve": "canonical_p19_r13",
+      "name": "B_global_R_equals_Jz",
+      "pass": true
+    },
+    {
+      "curve": "canonical_p19_r13",
+      "name": "R_raw_rows_equal_Zfinal",
+      "pass": true
+    },
+    {
+      "curve": "canonical_p19_r13",
+      "name": "R_zero_rows_exact_layout",
+      "pass": true
+    },
+    {
+      "curve": "canonical_p19_r13",
+      "name": "L_mask_orth_O",
+      "pass": true
+    },
+    {
+      "curve": "canonical_p19_r13",
+      "name": "L_global_orth_O",
+      "pass": true
+    },
+    {
+      "curve": "canonical_p19_r13",
+      "name": "L_mask_full_row_rank",
+      "pass": true
+    },
+    {
+      "curve": "canonical_p19_r13",
+      "name": "L_global_full_row_rank",
+      "pass": true
+    },
+    {
+      "curve": "canonical_p19_r13",
+      "name": "R_mask_T_int_equals_S_int",
+      "pass": true
+    },
+    {
+      "curve": "canonical_p19_r13",
+      "name": "R_global_T_int_equals_S_int",
+      "pass": true
+    },
+    {
+      "curve": "canonical_p19_r13",
+      "name": "Jz_S_mask_equals_O_int",
+      "pass": true
+    },
+    {
+      "curve": "canonical_p19_r13",
+      "name": "Jz_S_global_equals_O_int",
+      "pass": true
+    },
+    {
+      "curve": "canonical_p19_r13",
+      "name": "P_rank_eq_Sdim",
+      "pass": true
+    },
+    {
+      "curve": "canonical_p19_r13",
+      "name": "P_columns_in_S",
+      "pass": true
+    },
+    {
+      "curve": "canonical_p19_r13",
+      "name": "O_from_S_equals_O_global",
+      "pass": true
+    },
+    {
+      "curve": "canonical_p19_r13",
+      "name": "O_from_S_mask_equals_O_mask",
+      "pass": true
+    },
+    {
+      "curve": "canonical_p19_r13",
+      "name": "O_from_P_col_rank_eq_O_S_global",
+      "pass": true
+    },
+    {
+      "curve": "canonical_p19_r13",
+      "name": "A_sum_O_P_col_eq_A_sum_O_global",
+      "pass": true
+    },
+    {
+      "curve": "canonical_p19_r13",
+      "name": "raw_phi_materialize_exact",
+      "pass": true
+    },
+    {
+      "curve": "canonical_p19_r13",
+      "name": "wrong_output_order_control_mask",
+      "pass": true
+    },
+    {
+      "curve": "canonical_p19_r13",
+      "name": "wrong_output_order_control_all",
+      "pass": true
+    },
+    {
+      "curve": "canonical_p19_r13",
+      "name": "wrong_bucket_order_control",
+      "pass": true
+    },
+    {
+      "curve": "canonical_p19_r13",
+      "name": "drop_Jv_control",
+      "pass": true
+    },
+    {
+      "curve": "canonical_p19_r13",
+      "name": "drop_Jz_control",
+      "pass": true
+    },
+    {
+      "curve": "canonical_p19_r13",
+      "name": "full_S_section_obstructed",
+      "pass": true
+    },
+    {
+      "curve": "canonical_p19_r13",
+      "name": "chosen_rank_reconciliation_tv_increment",
+      "pass": true
+    },
+    {
+      "curve": "canonical_p19_r13",
+      "name": "full_space_O_cap_J_rank_identity",
+      "pass": true
+    }
+  ],
+  "check_summary": {
+    "total": 34,
+    "pass": 34,
+    "fail": 0
+  },
+  "rows": [
+    {
+      "p": 19,
+      "r": 13,
+      "H": 16,
+      "terminal_feature_dim": 4968,
+      "buckets": 61,
+      "bucket_map": {
+        "raw_total": 145,
+        "raw_terms_match_wren": true,
+        "distinct_final_entries": 50,
+        "regular_final_buckets": 61,
+        "mask00_final_jets": 13,
+        "all_mask_final_jets": 61,
+        "final_entry_map": {
+          "0": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "1": [
+            0,
+            0,
+            4,
+            2
+          ],
+          "2": [
+            0,
+            0,
+            4,
+            2
+          ],
+          "3": [
+            0,
+            0,
+            4,
+            -2
+          ],
+          "4": [
+            0,
+            0,
+            4,
+            -2
+          ],
+          "5": [
+            0,
+            0,
+            8,
+            4
+          ],
+          "6": [
+            0,
+            0,
+            8,
+            0
+          ],
+          "7": [
+            0,
+            0,
+            8,
+            0
+          ],
+          "8": [
+            0,
+            0,
+            8,
+            -4
+          ],
+          "9": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "10": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "11": [
+            0,
+            0,
+            16,
+            -4
+          ],
+          "12": [
+            0,
+            0,
+            16,
+            -4
+          ],
+          "13": [
+            0,
+            1,
+            0,
+            -1
+          ],
+          "14": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "15": [
+            0,
+            1,
+            4,
+            3
+          ],
+          "16": [
+            0,
+            1,
+            4,
+            1
+          ],
+          "17": [
+            0,
+            1,
+            4,
+            -1
+          ],
+          "18": [
+            0,
+            1,
+            4,
+            -3
+          ],
+          "19": [
+            0,
+            1,
+            8,
+            3
+          ],
+          "20": [
+            0,
+            1,
+            8,
+            -3
+          ],
+          "21": [
+            0,
+            1,
+            12,
+            5
+          ],
+          "22": [
+            0,
+            1,
+            12,
+            1
+          ],
+          "23": [
+            0,
+            1,
+            12,
+            -1
+          ],
+          "24": [
+            0,
+            1,
+            12,
+            -5
+          ],
+          "25": [
+            0,
+            1,
+            16,
+            5
+          ],
+          "26": [
+            0,
+            1,
+            16,
+            3
+          ],
+          "27": [
+            0,
+            1,
+            16,
+            -3
+          ],
+          "28": [
+            0,
+            1,
+            16,
+            -5
+          ],
+          "29": [
+            1,
+            0,
+            0,
+            -1
+          ],
+          "30": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "31": [
+            1,
+            0,
+            4,
+            3
+          ],
+          "32": [
+            1,
+            0,
+            4,
+            1
+          ],
+          "33": [
+            1,
+            0,
+            4,
+            -1
+          ],
+          "34": [
+            1,
+            0,
+            4,
+            -3
+          ],
+          "35": [
+            1,
+            0,
+            8,
+            3
+          ],
+          "36": [
+            1,
+            0,
+            8,
+            -3
+          ],
+          "37": [
+            1,
+            0,
+            12,
+            5
+          ],
+          "38": [
+            1,
+            0,
+            12,
+            1
+          ],
+          "39": [
+            1,
+            0,
+            12,
+            -1
+          ],
+          "40": [
+            1,
+            0,
+            12,
+            -5
+          ],
+          "41": [
+            1,
+            0,
+            16,
+            5
+          ],
+          "42": [
+            1,
+            0,
+            16,
+            3
+          ],
+          "43": [
+            1,
+            0,
+            16,
+            -3
+          ],
+          "44": [
+            1,
+            0,
+            16,
+            -5
+          ],
+          "45": [
+            1,
+            1,
+            0,
+            -2
+          ],
+          "46": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "47": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "48": [
+            1,
+            1,
+            0,
+            2
+          ],
+          "49": [
+            1,
+            1,
+            8,
+            4
+          ],
+          "50": [
+            1,
+            1,
+            8,
+            4
+          ],
+          "51": [
+            1,
+            1,
+            8,
+            2
+          ],
+          "52": [
+            1,
+            1,
+            8,
+            2
+          ],
+          "53": [
+            1,
+            1,
+            8,
+            -2
+          ],
+          "54": [
+            1,
+            1,
+            8,
+            -2
+          ],
+          "55": [
+            1,
+            1,
+            8,
+            -4
+          ],
+          "56": [
+            1,
+            1,
+            8,
+            -4
+          ],
+          "57": [
+            1,
+            1,
+            16,
+            6
+          ],
+          "58": [
+            1,
+            1,
+            16,
+            0
+          ],
+          "59": [
+            1,
+            1,
+            16,
+            0
+          ],
+          "60": [
+            1,
+            1,
+            16,
+            -6
+          ]
+        },
+        "bucket_schema": [
+          {
+            "bucket_index": 0,
+            "mask": [
+              0,
+              0
+            ],
+            "key_sha256": "681bb6069764570dd592fd373cfed94bf1864273a1bfa40a48348f8e6bd55a94",
+            "final_entry": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "final_jet_term_id": 838,
+            "term_count": 15,
+            "phi_block_offset": 0,
+            "S_b_dim": 18,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 837,
+                "raw_index": 0,
+                "mask": [
+                  0,
+                  0
+                ],
+                "entry_key": [
+                  0,
+                  0
+                ],
+                "C": 1,
+                "W12": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "occurrence_index": 1,
+                "tape_term_id": 1841,
+                "raw_index": 1,
+                "mask": [
+                  0,
+                  0
+                ],
+                "entry_key": [
+                  4,
+                  2
+                ],
+                "C": 18,
+                "W12": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  6,
+                  0,
+                  0,
+                  7,
+                  0,
+                  0
+                ]
+              },
+              {
+                "occurrence_index": 2,
+                "tape_term_id": 1843,
+                "raw_index": 3,
+                "mask": [
+                  0,
+                  0
+                ],
+                "entry_key": [
+                  4,
+                  2
+                ],
+                "C": 1,
+                "W12": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  13,
+                  0,
+                  0,
+                  12,
+                  0,
+                  0
+                ]
+              },
+              {
+                "occurrence_index": 3,
+                "tape_term_id": 1849,
+                "raw_index": 0,
+                "mask": [
+                  0,
+                  0
+                ],
+                "entry_key": [
+                  4,
+                  -2
+                ],
+                "C": 18,
+                "W12": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  6,
+                  0,
+                  0,
+                  7,
+                  0,
+                  0
+                ]
+              },
+              {
+                "occurrence_index": 4,
+                "tape_term_id": 1852,
+                "raw_index": 3,
+                "mask": [
+                  0,
+                  0
+                ],
+                "entry_key": [
+                  4,
+                  -2
+                ],
+                "C": 1,
+                "W12": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  13,
+                  0,
+                  0,
+                  12,
+                  0,
+                  0
+                ]
+              },
+              {
+                "occurrence_index": 5,
+                "tape_term_id": 1860,
+                "raw_index": 1,
+                "mask": [
+                  0,
+                  0
+                ],
+                "entry_key": [
+                  8,
+                  4
+                ],
+                "C": 9,
+                "W12": [
+                  6,
+                  0,
+                  0,
+                  9,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "occurrence_index": 6,
+                "tape_term_id": 1861,
+                "raw_index": 2,
+                "mask": [
+                  0,
+                  0
+                ],
+                "entry_key": [
+                  8,
+                  4
+                ],
+                "C": 10,
+                "W12": [
+                  13,
+                  0,
+                  0,
+                  10,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "occurrence_index": 7,
+                "tape_term_id": 1870,
+                "raw_index": 0,
+                "mask": [
+                  0,
+                  0
+                ],
+                "entry_key": [
+                  8,
+                  0
+                ],
+                "C": 18,
+                "W12": [
+                  18,
+                  0,
+                  0,
+                  12,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "occurrence_index": 8,
+                "tape_term_id": 1873,
+                "raw_index": 3,
+                "mask": [
+                  0,
+                  0
+                ],
+                "entry_key": [
+                  8,
+                  0
+                ],
+                "C": 1,
+                "W12": [
+                  1,
+                  0,
+                  0,
+                  7,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "occurrence_index": 9,
+                "tape_term_id": 1880,
+                "raw_index": 0,
+                "mask": [
+                  0,
+                  0
+                ],
+                "entry_key": [
+                  8,
+                  -4
+                ],
+                "C": 9,
+                "W12": [
+                  6,
+                  0,
+                  0,
+                  9,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "occurrence_index": 10,
+                "tape_term_id": 1882,
+                "raw_index": 2,
+                "mask": [
+                  0,
+                  0
+                ],
+                "entry_key": [
+                  8,
+                  -4
+                ],
+                "C": 10,
+                "W12": [
+                  13,
+                  0,
+                  0,
+                  10,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "occurrence_index": 11,
+                "tape_term_id": 1890,
+                "raw_index": 0,
+                "mask": [
+                  0,
+                  0
+                ],
+                "entry_key": [
+                  16,
+                  4
+                ],
+                "C": 18,
+                "W12": [
+                  11,
+                  0,
+                  0,
+                  11,
+                  0,
+                  0,
+                  7,
+                  0,
+                  0,
+                  7,
+                  0,
+                  0
+                ]
+              },
+              {
+                "occurrence_index": 12,
+                "tape_term_id": 1893,
+                "raw_index": 3,
+                "mask": [
+                  0,
+                  0
+                ],
+                "entry_key": [
+                  16,
+                  4
+                ],
+                "C": 1,
+                "W12": [
+                  8,
+                  0,
+                  0,
+                  8,
+                  0,
+                  0,
+                  12,
+                  0,
+                  0,
+                  12,
+                  0,
+                  0
+                ]
+              },
+              {
+                "occurrence_index": 13,
+                "tape_term_id": 1903,
+                "raw_index": 1,
+                "mask": [
+                  0,
+                  0
+                ],
+                "entry_key": [
+                  16,
+                  -4
+                ],
+                "C": 18,
+                "W12": [
+                  11,
+                  0,
+                  0,
+                  11,
+                  0,
+                  0,
+                  7,
+                  0,
+                  0,
+                  7,
+                  0,
+                  0
+                ]
+              },
+              {
+                "occurrence_index": 14,
+                "tape_term_id": 1905,
+                "raw_index": 3,
+                "mask": [
+                  0,
+                  0
+                ],
+                "entry_key": [
+                  16,
+                  -4
+                ],
+                "C": 1,
+                "W12": [
+                  8,
+                  0,
+                  0,
+                  8,
+                  0,
+                  0,
+                  12,
+                  0,
+                  0,
+                  12,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 1,
+            "mask": [
+              0,
+              0
+            ],
+            "key_sha256": "152ef8d795af467ea2cc82bb78f8d05cbdd39dbc20e17a3c162580d1f56dae0a",
+            "final_entry": [
+              0,
+              0,
+              4,
+              2
+            ],
+            "final_jet_term_id": 1844,
+            "term_count": 1,
+            "phi_block_offset": 46,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 1840,
+                "raw_index": 0,
+                "mask": [
+                  0,
+                  0
+                ],
+                "entry_key": [
+                  4,
+                  2
+                ],
+                "C": 9,
+                "W12": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  5,
+                  17,
+                  0,
+                  5,
+                  16,
+                  7,
+                  14,
+                  18
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 2,
+            "mask": [
+              0,
+              0
+            ],
+            "key_sha256": "5ff5a5965597b957277b8cebd9765cc48a89e600a3c1adbb94b68fbf71e2c150",
+            "final_entry": [
+              0,
+              0,
+              4,
+              2
+            ],
+            "final_jet_term_id": 1845,
+            "term_count": 1,
+            "phi_block_offset": 92,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 1842,
+                "raw_index": 2,
+                "mask": [
+                  0,
+                  0
+                ],
+                "entry_key": [
+                  4,
+                  2
+                ],
+                "C": 9,
+                "W12": [
+                  0,
+                  5,
+                  17,
+                  0,
+                  0,
+                  0,
+                  6,
+                  7,
+                  9,
+                  0,
+                  5,
+                  16
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 3,
+            "mask": [
+              0,
+              0
+            ],
+            "key_sha256": "f0001e48ef545926b5fab9c2215cb359f62bdc51f418ccd00be71bf10c0881e0",
+            "final_entry": [
+              0,
+              0,
+              4,
+              -2
+            ],
+            "final_jet_term_id": 1853,
+            "term_count": 1,
+            "phi_block_offset": 138,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 1850,
+                "raw_index": 1,
+                "mask": [
+                  0,
+                  0
+                ],
+                "entry_key": [
+                  4,
+                  -2
+                ],
+                "C": 9,
+                "W12": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  14,
+                  2,
+                  0,
+                  14,
+                  3,
+                  7,
+                  5,
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 4,
+            "mask": [
+              0,
+              0
+            ],
+            "key_sha256": "2615e970a2a5687cf87a127612c6858c6d9f61e16c1a9a4a82655234b54af560",
+            "final_entry": [
+              0,
+              0,
+              4,
+              -2
+            ],
+            "final_jet_term_id": 1854,
+            "term_count": 1,
+            "phi_block_offset": 184,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 1851,
+                "raw_index": 2,
+                "mask": [
+                  0,
+                  0
+                ],
+                "entry_key": [
+                  4,
+                  -2
+                ],
+                "C": 9,
+                "W12": [
+                  0,
+                  14,
+                  2,
+                  0,
+                  0,
+                  0,
+                  6,
+                  12,
+                  10,
+                  0,
+                  14,
+                  3
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 5,
+            "mask": [
+              0,
+              0
+            ],
+            "key_sha256": "0039110db009cc279241cf1bb27e5981ad7ffa2da76f585c4c07ae80e6bc54bf",
+            "final_entry": [
+              0,
+              0,
+              8,
+              4
+            ],
+            "final_jet_term_id": 1862,
+            "term_count": 1,
+            "phi_block_offset": 230,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 1859,
+                "raw_index": 0,
+                "mask": [
+                  0,
+                  0
+                ],
+                "entry_key": [
+                  8,
+                  4
+                ],
+                "C": 9,
+                "W12": [
+                  6,
+                  7,
+                  9,
+                  9,
+                  7,
+                  4,
+                  0,
+                  10,
+                  13,
+                  0,
+                  15,
+                  13
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 6,
+            "mask": [
+              0,
+              0
+            ],
+            "key_sha256": "cc25d51e053e2881a35c864136cbc0300b4a539e9eed8e2b6da639a965111cb0",
+            "final_entry": [
+              0,
+              0,
+              8,
+              0
+            ],
+            "final_jet_term_id": 1874,
+            "term_count": 1,
+            "phi_block_offset": 276,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 1871,
+                "raw_index": 1,
+                "mask": [
+                  0,
+                  0
+                ],
+                "entry_key": [
+                  8,
+                  0
+                ],
+                "C": 9,
+                "W12": [
+                  9,
+                  12,
+                  15,
+                  6,
+                  7,
+                  9,
+                  0,
+                  0,
+                  0,
+                  0,
+                  5,
+                  16
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 7,
+            "mask": [
+              0,
+              0
+            ],
+            "key_sha256": "3c8e256a0e4fc0e121f2fd4926c0bc7614e234adbeaae4744dcd69c0793eb2d5",
+            "final_entry": [
+              0,
+              0,
+              8,
+              0
+            ],
+            "final_jet_term_id": 1875,
+            "term_count": 1,
+            "phi_block_offset": 322,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 1872,
+                "raw_index": 2,
+                "mask": [
+                  0,
+                  0
+                ],
+                "entry_key": [
+                  8,
+                  0
+                ],
+                "C": 9,
+                "W12": [
+                  9,
+                  7,
+                  4,
+                  6,
+                  12,
+                  10,
+                  0,
+                  0,
+                  0,
+                  0,
+                  14,
+                  3
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 8,
+            "mask": [
+              0,
+              0
+            ],
+            "key_sha256": "a6fed70140bf571f3ebe1993f1446e349a3c209970f456d5037e9c9809448080",
+            "final_entry": [
+              0,
+              0,
+              8,
+              -4
+            ],
+            "final_jet_term_id": 1883,
+            "term_count": 1,
+            "phi_block_offset": 368,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 1881,
+                "raw_index": 1,
+                "mask": [
+                  0,
+                  0
+                ],
+                "entry_key": [
+                  8,
+                  -4
+                ],
+                "C": 9,
+                "W12": [
+                  6,
+                  12,
+                  10,
+                  9,
+                  12,
+                  15,
+                  0,
+                  9,
+                  6,
+                  0,
+                  4,
+                  6
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 9,
+            "mask": [
+              0,
+              0
+            ],
+            "key_sha256": "3fa68a413f9dc093be74074ac60b0526a4a76c493bf92ec8d5e4ba4ff7a5e149",
+            "final_entry": [
+              0,
+              0,
+              16,
+              4
+            ],
+            "final_jet_term_id": 1894,
+            "term_count": 1,
+            "phi_block_offset": 414,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 1891,
+                "raw_index": 1,
+                "mask": [
+                  0,
+                  0
+                ],
+                "entry_key": [
+                  16,
+                  4
+                ],
+                "C": 9,
+                "W12": [
+                  0,
+                  0,
+                  0,
+                  11,
+                  14,
+                  12,
+                  7,
+                  14,
+                  18,
+                  0,
+                  1,
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 10,
+            "mask": [
+              0,
+              0
+            ],
+            "key_sha256": "697f5a0465547e5c16726ea4e228a581a0e1348e754bed69214a31a794b9245c",
+            "final_entry": [
+              0,
+              0,
+              16,
+              4
+            ],
+            "final_jet_term_id": 1895,
+            "term_count": 1,
+            "phi_block_offset": 460,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 1892,
+                "raw_index": 2,
+                "mask": [
+                  0,
+                  0
+                ],
+                "entry_key": [
+                  16,
+                  4
+                ],
+                "C": 9,
+                "W12": [
+                  11,
+                  14,
+                  12,
+                  0,
+                  0,
+                  0,
+                  0,
+                  10,
+                  10,
+                  7,
+                  14,
+                  18
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 11,
+            "mask": [
+              0,
+              0
+            ],
+            "key_sha256": "2affa3420172b2125a8e08f41f58f5cff49035be0fa69c2743cae278144491c5",
+            "final_entry": [
+              0,
+              0,
+              16,
+              -4
+            ],
+            "final_jet_term_id": 1906,
+            "term_count": 1,
+            "phi_block_offset": 506,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 1902,
+                "raw_index": 0,
+                "mask": [
+                  0,
+                  0
+                ],
+                "entry_key": [
+                  16,
+                  -4
+                ],
+                "C": 9,
+                "W12": [
+                  0,
+                  0,
+                  0,
+                  11,
+                  5,
+                  7,
+                  7,
+                  5,
+                  1,
+                  0,
+                  18,
+                  18
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 12,
+            "mask": [
+              0,
+              0
+            ],
+            "key_sha256": "9faf90716dfc5caded3b0aff4273e0b6931bfa22431e668081d07986393aecd2",
+            "final_entry": [
+              0,
+              0,
+              16,
+              -4
+            ],
+            "final_jet_term_id": 1907,
+            "term_count": 1,
+            "phi_block_offset": 552,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 1904,
+                "raw_index": 2,
+                "mask": [
+                  0,
+                  0
+                ],
+                "entry_key": [
+                  16,
+                  -4
+                ],
+                "C": 9,
+                "W12": [
+                  11,
+                  5,
+                  7,
+                  0,
+                  0,
+                  0,
+                  0,
+                  9,
+                  9,
+                  7,
+                  5,
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 13,
+            "mask": [
+              0,
+              1
+            ],
+            "key_sha256": "a3aaae94fc39ce51a990b5e6cdde7cc4c9d93b06d53f444e170803fc95f04c26",
+            "final_entry": [
+              0,
+              1,
+              0,
+              -1
+            ],
+            "final_jet_term_id": 841,
+            "term_count": 1,
+            "phi_block_offset": 598,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 839,
+                "raw_index": 0,
+                "mask": [
+                  0,
+                  1
+                ],
+                "entry_key": [
+                  0,
+                  -1
+                ],
+                "C": 9,
+                "W12": [
+                  0,
+                  0,
+                  0,
+                  14,
+                  6,
+                  17,
+                  2,
+                  6,
+                  16,
+                  0,
+                  14,
+                  3
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 14,
+            "mask": [
+              0,
+              1
+            ],
+            "key_sha256": "37838d84abe5650f76a19369ad5ea6177036f989c07e728d03aa1c2b2ea2d4ac",
+            "final_entry": [
+              0,
+              1,
+              0,
+              1
+            ],
+            "final_jet_term_id": 842,
+            "term_count": 29,
+            "phi_block_offset": 644,
+            "S_b_dim": 18,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 840,
+                "raw_index": 0,
+                "mask": [
+                  0,
+                  1
+                ],
+                "entry_key": [
+                  0,
+                  1
+                ],
+                "C": 9,
+                "W12": [
+                  0,
+                  0,
+                  0,
+                  14,
+                  13,
+                  2,
+                  2,
+                  13,
+                  3,
+                  0,
+                  5,
+                  16
+                ]
+              },
+              {
+                "occurrence_index": 1,
+                "tape_term_id": 1911,
+                "raw_index": 1,
+                "mask": [
+                  0,
+                  1
+                ],
+                "entry_key": [
+                  4,
+                  3
+                ],
+                "C": 11,
+                "W12": [
+                  7,
+                  11,
+                  12,
+                  0,
+                  10,
+                  18,
+                  12,
+                  13,
+                  4,
+                  17,
+                  6,
+                  7
+                ]
+              },
+              {
+                "occurrence_index": 2,
+                "tape_term_id": 1912,
+                "raw_index": 2,
+                "mask": [
+                  0,
+                  1
+                ],
+                "entry_key": [
+                  4,
+                  3
+                ],
+                "C": 8,
+                "W12": [
+                  12,
+                  8,
+                  7,
+                  0,
+                  9,
+                  1,
+                  7,
+                  6,
+                  15,
+                  2,
+                  13,
+                  12
+                ]
+              },
+              {
+                "occurrence_index": 3,
+                "tape_term_id": 1919,
+                "raw_index": 1,
+                "mask": [
+                  0,
+                  1
+                ],
+                "entry_key": [
+                  4,
+                  1
+                ],
+                "C": 18,
+                "W12": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  6,
+                  7,
+                  0,
+                  6,
+                  1,
+                  0,
+                  10,
+                  13
+                ]
+              },
+              {
+                "occurrence_index": 4,
+                "tape_term_id": 1920,
+                "raw_index": 2,
+                "mask": [
+                  0,
+                  1
+                ],
+                "entry_key": [
+                  4,
+                  1
+                ],
+                "C": 1,
+                "W12": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  13,
+                  12,
+                  0,
+                  13,
+                  18,
+                  0,
+                  9,
+                  6
+                ]
+              },
+              {
+                "occurrence_index": 5,
+                "tape_term_id": 1926,
+                "raw_index": 0,
+                "mask": [
+                  0,
+                  1
+                ],
+                "entry_key": [
+                  4,
+                  -1
+                ],
+                "C": 18,
+                "W12": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  6,
+                  7,
+                  0,
+                  6,
+                  1,
+                  0,
+                  10,
+                  13
+                ]
+              },
+              {
+                "occurrence_index": 6,
+                "tape_term_id": 1928,
+                "raw_index": 2,
+                "mask": [
+                  0,
+                  1
+                ],
+                "entry_key": [
+                  4,
+                  -1
+                ],
+                "C": 1,
+                "W12": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  13,
+                  12,
+                  0,
+                  13,
+                  18,
+                  0,
+                  9,
+                  6
+                ]
+              },
+              {
+                "occurrence_index": 7,
+                "tape_term_id": 1934,
+                "raw_index": 0,
+                "mask": [
+                  0,
+                  1
+                ],
+                "entry_key": [
+                  4,
+                  -3
+                ],
+                "C": 11,
+                "W12": [
+                  7,
+                  11,
+                  12,
+                  0,
+                  10,
+                  18,
+                  12,
+                  13,
+                  4,
+                  17,
+                  6,
+                  7
+                ]
+              },
+              {
+                "occurrence_index": 8,
+                "tape_term_id": 1936,
+                "raw_index": 2,
+                "mask": [
+                  0,
+                  1
+                ],
+                "entry_key": [
+                  4,
+                  -3
+                ],
+                "C": 8,
+                "W12": [
+                  12,
+                  8,
+                  7,
+                  0,
+                  9,
+                  1,
+                  7,
+                  6,
+                  15,
+                  2,
+                  13,
+                  12
+                ]
+              },
+              {
+                "occurrence_index": 9,
+                "tape_term_id": 1943,
+                "raw_index": 1,
+                "mask": [
+                  0,
+                  1
+                ],
+                "entry_key": [
+                  8,
+                  3
+                ],
+                "C": 9,
+                "W12": [
+                  0,
+                  0,
+                  0,
+                  9,
+                  4,
+                  10,
+                  4,
+                  4,
+                  15,
+                  0,
+                  5,
+                  16
+                ]
+              },
+              {
+                "occurrence_index": 10,
+                "tape_term_id": 1944,
+                "raw_index": 2,
+                "mask": [
+                  0,
+                  1
+                ],
+                "entry_key": [
+                  8,
+                  3
+                ],
+                "C": 10,
+                "W12": [
+                  0,
+                  0,
+                  0,
+                  10,
+                  15,
+                  9,
+                  15,
+                  15,
+                  4,
+                  0,
+                  14,
+                  3
+                ]
+              },
+              {
+                "occurrence_index": 11,
+                "tape_term_id": 1952,
+                "raw_index": 1,
+                "mask": [
+                  0,
+                  1
+                ],
+                "entry_key": [
+                  8,
+                  -3
+                ],
+                "C": 9,
+                "W12": [
+                  0,
+                  0,
+                  0,
+                  9,
+                  4,
+                  10,
+                  4,
+                  4,
+                  15,
+                  0,
+                  5,
+                  16
+                ]
+              },
+              {
+                "occurrence_index": 12,
+                "tape_term_id": 1953,
+                "raw_index": 2,
+                "mask": [
+                  0,
+                  1
+                ],
+                "entry_key": [
+                  8,
+                  -3
+                ],
+                "C": 10,
+                "W12": [
+                  0,
+                  0,
+                  0,
+                  10,
+                  15,
+                  9,
+                  15,
+                  15,
+                  4,
+                  0,
+                  14,
+                  3
+                ]
+              },
+              {
+                "occurrence_index": 13,
+                "tape_term_id": 1960,
+                "raw_index": 1,
+                "mask": [
+                  0,
+                  1
+                ],
+                "entry_key": [
+                  12,
+                  5
+                ],
+                "C": 9,
+                "W12": [
+                  13,
+                  15,
+                  6,
+                  0,
+                  3,
+                  13,
+                  9,
+                  10,
+                  7,
+                  0,
+                  5,
+                  16
+                ]
+              },
+              {
+                "occurrence_index": 14,
+                "tape_term_id": 1961,
+                "raw_index": 2,
+                "mask": [
+                  0,
+                  1
+                ],
+                "entry_key": [
+                  12,
+                  5
+                ],
+                "C": 10,
+                "W12": [
+                  6,
+                  4,
+                  13,
+                  0,
+                  16,
+                  6,
+                  10,
+                  9,
+                  12,
+                  0,
+                  14,
+                  3
+                ]
+              },
+              {
+                "occurrence_index": 15,
+                "tape_term_id": 1967,
+                "raw_index": 0,
+                "mask": [
+                  0,
+                  1
+                ],
+                "entry_key": [
+                  12,
+                  1
+                ],
+                "C": 9,
+                "W12": [
+                  0,
+                  0,
+                  0,
+                  13,
+                  15,
+                  15,
+                  0,
+                  3,
+                  10,
+                  7,
+                  17,
+                  4
+                ]
+              },
+              {
+                "occurrence_index": 16,
+                "tape_term_id": 1969,
+                "raw_index": 2,
+                "mask": [
+                  0,
+                  1
+                ],
+                "entry_key": [
+                  12,
+                  1
+                ],
+                "C": 10,
+                "W12": [
+                  0,
+                  0,
+                  0,
+                  6,
+                  4,
+                  4,
+                  0,
+                  16,
+                  9,
+                  12,
+                  2,
+                  15
+                ]
+              },
+              {
+                "occurrence_index": 17,
+                "tape_term_id": 1980,
+                "raw_index": 1,
+                "mask": [
+                  0,
+                  1
+                ],
+                "entry_key": [
+                  12,
+                  -1
+                ],
+                "C": 9,
+                "W12": [
+                  0,
+                  0,
+                  0,
+                  13,
+                  15,
+                  15,
+                  0,
+                  3,
+                  10,
+                  7,
+                  17,
+                  4
+                ]
+              },
+              {
+                "occurrence_index": 18,
+                "tape_term_id": 1981,
+                "raw_index": 2,
+                "mask": [
+                  0,
+                  1
+                ],
+                "entry_key": [
+                  12,
+                  -1
+                ],
+                "C": 10,
+                "W12": [
+                  0,
+                  0,
+                  0,
+                  6,
+                  4,
+                  4,
+                  0,
+                  16,
+                  9,
+                  12,
+                  2,
+                  15
+                ]
+              },
+              {
+                "occurrence_index": 19,
+                "tape_term_id": 1988,
+                "raw_index": 1,
+                "mask": [
+                  0,
+                  1
+                ],
+                "entry_key": [
+                  12,
+                  -5
+                ],
+                "C": 9,
+                "W12": [
+                  13,
+                  15,
+                  6,
+                  0,
+                  3,
+                  13,
+                  9,
+                  10,
+                  7,
+                  0,
+                  5,
+                  16
+                ]
+              },
+              {
+                "occurrence_index": 20,
+                "tape_term_id": 1989,
+                "raw_index": 2,
+                "mask": [
+                  0,
+                  1
+                ],
+                "entry_key": [
+                  12,
+                  -5
+                ],
+                "C": 10,
+                "W12": [
+                  6,
+                  4,
+                  13,
+                  0,
+                  16,
+                  6,
+                  10,
+                  9,
+                  12,
+                  0,
+                  14,
+                  3
+                ]
+              },
+              {
+                "occurrence_index": 21,
+                "tape_term_id": 1996,
+                "raw_index": 0,
+                "mask": [
+                  0,
+                  1
+                ],
+                "entry_key": [
+                  16,
+                  5
+                ],
+                "C": 2,
+                "W12": [
+                  0,
+                  0,
+                  0,
+                  18,
+                  9,
+                  18,
+                  0,
+                  7,
+                  17,
+                  0,
+                  18,
+                  12
+                ]
+              },
+              {
+                "occurrence_index": 22,
+                "tape_term_id": 1998,
+                "raw_index": 2,
+                "mask": [
+                  0,
+                  1
+                ],
+                "entry_key": [
+                  16,
+                  5
+                ],
+                "C": 17,
+                "W12": [
+                  0,
+                  0,
+                  0,
+                  1,
+                  10,
+                  1,
+                  0,
+                  12,
+                  2,
+                  0,
+                  1,
+                  7
+                ]
+              },
+              {
+                "occurrence_index": 23,
+                "tape_term_id": 2008,
+                "raw_index": 0,
+                "mask": [
+                  0,
+                  1
+                ],
+                "entry_key": [
+                  16,
+                  3
+                ],
+                "C": 12,
+                "W12": [
+                  3,
+                  2,
+                  16,
+                  4,
+                  15,
+                  16,
+                  7,
+                  1,
+                  11,
+                  0,
+                  13,
+                  15
+                ]
+              },
+              {
+                "occurrence_index": 24,
+                "tape_term_id": 2010,
+                "raw_index": 2,
+                "mask": [
+                  0,
+                  1
+                ],
+                "entry_key": [
+                  16,
+                  3
+                ],
+                "C": 7,
+                "W12": [
+                  16,
+                  17,
+                  3,
+                  15,
+                  4,
+                  3,
+                  12,
+                  18,
+                  8,
+                  0,
+                  6,
+                  4
+                ]
+              },
+              {
+                "occurrence_index": 25,
+                "tape_term_id": 2021,
+                "raw_index": 1,
+                "mask": [
+                  0,
+                  1
+                ],
+                "entry_key": [
+                  16,
+                  -3
+                ],
+                "C": 12,
+                "W12": [
+                  3,
+                  2,
+                  16,
+                  4,
+                  15,
+                  16,
+                  7,
+                  1,
+                  11,
+                  0,
+                  13,
+                  15
+                ]
+              },
+              {
+                "occurrence_index": 26,
+                "tape_term_id": 2022,
+                "raw_index": 2,
+                "mask": [
+                  0,
+                  1
+                ],
+                "entry_key": [
+                  16,
+                  -3
+                ],
+                "C": 7,
+                "W12": [
+                  16,
+                  17,
+                  3,
+                  15,
+                  4,
+                  3,
+                  12,
+                  18,
+                  8,
+                  0,
+                  6,
+                  4
+                ]
+              },
+              {
+                "occurrence_index": 27,
+                "tape_term_id": 2033,
+                "raw_index": 1,
+                "mask": [
+                  0,
+                  1
+                ],
+                "entry_key": [
+                  16,
+                  -5
+                ],
+                "C": 2,
+                "W12": [
+                  0,
+                  0,
+                  0,
+                  18,
+                  9,
+                  18,
+                  0,
+                  7,
+                  17,
+                  0,
+                  18,
+                  12
+                ]
+              },
+              {
+                "occurrence_index": 28,
+                "tape_term_id": 2034,
+                "raw_index": 2,
+                "mask": [
+                  0,
+                  1
+                ],
+                "entry_key": [
+                  16,
+                  -5
+                ],
+                "C": 17,
+                "W12": [
+                  0,
+                  0,
+                  0,
+                  1,
+                  10,
+                  1,
+                  0,
+                  12,
+                  2,
+                  0,
+                  1,
+                  7
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 15,
+            "mask": [
+              0,
+              1
+            ],
+            "key_sha256": "ebf68d763cb8672539a5b4aa73ef1ca26cb140584e459f6daf5a607b7512bb8f",
+            "final_entry": [
+              0,
+              1,
+              4,
+              3
+            ],
+            "final_jet_term_id": 1913,
+            "term_count": 1,
+            "phi_block_offset": 690,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 1910,
+                "raw_index": 0,
+                "mask": [
+                  0,
+                  1
+                ],
+                "entry_key": [
+                  4,
+                  3
+                ],
+                "C": 11,
+                "W12": [
+                  7,
+                  17,
+                  1,
+                  0,
+                  11,
+                  0,
+                  12,
+                  16,
+                  1,
+                  17,
+                  15,
+                  3
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 16,
+            "mask": [
+              0,
+              1
+            ],
+            "key_sha256": "ac203388cd0da8fcc7b8939cb7ccf8705e08d3d4f31ed0360a08c881eeba4ced",
+            "final_entry": [
+              0,
+              1,
+              4,
+              1
+            ],
+            "final_jet_term_id": 1921,
+            "term_count": 1,
+            "phi_block_offset": 736,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 1918,
+                "raw_index": 0,
+                "mask": [
+                  0,
+                  1
+                ],
+                "entry_key": [
+                  4,
+                  1
+                ],
+                "C": 18,
+                "W12": [
+                  0,
+                  10,
+                  13,
+                  0,
+                  14,
+                  2,
+                  0,
+                  5,
+                  5,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 17,
+            "mask": [
+              0,
+              1
+            ],
+            "key_sha256": "6749639cc42b350fc8d0afa29008d2dc0f3a414c513ab417eac340291a9e23ca",
+            "final_entry": [
+              0,
+              1,
+              4,
+              -1
+            ],
+            "final_jet_term_id": 1929,
+            "term_count": 1,
+            "phi_block_offset": 782,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 1927,
+                "raw_index": 1,
+                "mask": [
+                  0,
+                  1
+                ],
+                "entry_key": [
+                  4,
+                  -1
+                ],
+                "C": 18,
+                "W12": [
+                  0,
+                  9,
+                  6,
+                  0,
+                  5,
+                  17,
+                  0,
+                  14,
+                  14,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 18,
+            "mask": [
+              0,
+              1
+            ],
+            "key_sha256": "2ed675345ec8120b84cbdf427840315a00ec6ec08f3f11bdddacfd0121381495",
+            "final_entry": [
+              0,
+              1,
+              4,
+              -3
+            ],
+            "final_jet_term_id": 1937,
+            "term_count": 1,
+            "phi_block_offset": 828,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 1935,
+                "raw_index": 1,
+                "mask": [
+                  0,
+                  1
+                ],
+                "entry_key": [
+                  4,
+                  -3
+                ],
+                "C": 11,
+                "W12": [
+                  7,
+                  2,
+                  18,
+                  0,
+                  8,
+                  0,
+                  12,
+                  3,
+                  18,
+                  17,
+                  4,
+                  16
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 19,
+            "mask": [
+              0,
+              1
+            ],
+            "key_sha256": "94dbab250eff3291c650b132250cfa9c1791ece0a6b5651627974230b74f9484",
+            "final_entry": [
+              0,
+              1,
+              8,
+              3
+            ],
+            "final_jet_term_id": 1945,
+            "term_count": 1,
+            "phi_block_offset": 874,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 1942,
+                "raw_index": 0,
+                "mask": [
+                  0,
+                  1
+                ],
+                "entry_key": [
+                  8,
+                  3
+                ],
+                "C": 9,
+                "W12": [
+                  0,
+                  0,
+                  0,
+                  9,
+                  1,
+                  4,
+                  4,
+                  1,
+                  6,
+                  0,
+                  15,
+                  13
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 20,
+            "mask": [
+              0,
+              1
+            ],
+            "key_sha256": "f6795fc882ce64fe1f9af533bd062ad71bc42a0913bca67be6452e055f5de1e2",
+            "final_entry": [
+              0,
+              1,
+              8,
+              -3
+            ],
+            "final_jet_term_id": 1954,
+            "term_count": 1,
+            "phi_block_offset": 920,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 1951,
+                "raw_index": 0,
+                "mask": [
+                  0,
+                  1
+                ],
+                "entry_key": [
+                  8,
+                  -3
+                ],
+                "C": 9,
+                "W12": [
+                  0,
+                  0,
+                  0,
+                  9,
+                  18,
+                  15,
+                  4,
+                  18,
+                  13,
+                  0,
+                  4,
+                  6
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 21,
+            "mask": [
+              0,
+              1
+            ],
+            "key_sha256": "1887ebb6cc2ef3a41751d6f01a45c16bd05cbe9a6668e3e9f8a23bb2ee819281",
+            "final_entry": [
+              0,
+              1,
+              12,
+              5
+            ],
+            "final_jet_term_id": 1962,
+            "term_count": 1,
+            "phi_block_offset": 966,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 1959,
+                "raw_index": 0,
+                "mask": [
+                  0,
+                  1
+                ],
+                "entry_key": [
+                  12,
+                  5
+                ],
+                "C": 9,
+                "W12": [
+                  13,
+                  7,
+                  9,
+                  0,
+                  17,
+                  16,
+                  9,
+                  8,
+                  15,
+                  0,
+                  1,
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 22,
+            "mask": [
+              0,
+              1
+            ],
+            "key_sha256": "c00d662dc3df55b59156c93ee9140f40d1aaa9a4731b32e531ee8694283f46df",
+            "final_entry": [
+              0,
+              1,
+              12,
+              1
+            ],
+            "final_jet_term_id": 1970,
+            "term_count": 1,
+            "phi_block_offset": 1012,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 1968,
+                "raw_index": 1,
+                "mask": [
+                  0,
+                  1
+                ],
+                "entry_key": [
+                  12,
+                  1
+                ],
+                "C": 9,
+                "W12": [
+                  0,
+                  14,
+                  14,
+                  13,
+                  1,
+                  9,
+                  0,
+                  12,
+                  18,
+                  7,
+                  14,
+                  18
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 23,
+            "mask": [
+              0,
+              1
+            ],
+            "key_sha256": "dee1078db34faa988cc774fe26e678a6c3d19575b308d603bf6ac250135ba533",
+            "final_entry": [
+              0,
+              1,
+              12,
+              -1
+            ],
+            "final_jet_term_id": 1982,
+            "term_count": 1,
+            "phi_block_offset": 1058,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 1979,
+                "raw_index": 0,
+                "mask": [
+                  0,
+                  1
+                ],
+                "entry_key": [
+                  12,
+                  -1
+                ],
+                "C": 9,
+                "W12": [
+                  0,
+                  5,
+                  5,
+                  13,
+                  18,
+                  10,
+                  0,
+                  7,
+                  1,
+                  7,
+                  5,
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 24,
+            "mask": [
+              0,
+              1
+            ],
+            "key_sha256": "f399a2b98222fa549918eb9ea04780aab822ecddada9fc05eb9a18e42fcbbd5b",
+            "final_entry": [
+              0,
+              1,
+              12,
+              -5
+            ],
+            "final_jet_term_id": 1990,
+            "term_count": 1,
+            "phi_block_offset": 1104,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 1987,
+                "raw_index": 0,
+                "mask": [
+                  0,
+                  1
+                ],
+                "entry_key": [
+                  12,
+                  -5
+                ],
+                "C": 9,
+                "W12": [
+                  13,
+                  12,
+                  10,
+                  0,
+                  2,
+                  3,
+                  9,
+                  11,
+                  4,
+                  0,
+                  18,
+                  18
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 25,
+            "mask": [
+              0,
+              1
+            ],
+            "key_sha256": "6ffb97f7cb21dcb714eb5a512686d948c876128620c681766ca7c2569be569cf",
+            "final_entry": [
+              0,
+              1,
+              16,
+              5
+            ],
+            "final_jet_term_id": 1999,
+            "term_count": 1,
+            "phi_block_offset": 1150,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 1997,
+                "raw_index": 1,
+                "mask": [
+                  0,
+                  1
+                ],
+                "entry_key": [
+                  16,
+                  5
+                ],
+                "C": 2,
+                "W12": [
+                  0,
+                  17,
+                  16,
+                  18,
+                  5,
+                  11,
+                  0,
+                  7,
+                  1,
+                  0,
+                  16,
+                  5
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 26,
+            "mask": [
+              0,
+              1
+            ],
+            "key_sha256": "90e78460a7cb007ae8b28628b41bfb7f5d8671a016f92211f898f79227d72bce",
+            "final_entry": [
+              0,
+              1,
+              16,
+              3
+            ],
+            "final_jet_term_id": 2011,
+            "term_count": 1,
+            "phi_block_offset": 1196,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 2009,
+                "raw_index": 1,
+                "mask": [
+                  0,
+                  1
+                ],
+                "entry_key": [
+                  16,
+                  3
+                ],
+                "C": 12,
+                "W12": [
+                  3,
+                  6,
+                  5,
+                  4,
+                  8,
+                  13,
+                  7,
+                  14,
+                  18,
+                  0,
+                  13,
+                  15
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 27,
+            "mask": [
+              0,
+              1
+            ],
+            "key_sha256": "3041c06c7236e4708b6639e4f1b0da6fe2c52cbfd9823c161cf07f4e202ee8bc",
+            "final_entry": [
+              0,
+              1,
+              16,
+              -3
+            ],
+            "final_jet_term_id": 2023,
+            "term_count": 1,
+            "phi_block_offset": 1242,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 2020,
+                "raw_index": 0,
+                "mask": [
+                  0,
+                  1
+                ],
+                "entry_key": [
+                  16,
+                  -3
+                ],
+                "C": 12,
+                "W12": [
+                  3,
+                  13,
+                  14,
+                  4,
+                  11,
+                  6,
+                  7,
+                  5,
+                  1,
+                  0,
+                  6,
+                  4
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 28,
+            "mask": [
+              0,
+              1
+            ],
+            "key_sha256": "9765127cb3f925e66749697af72ad8386401b6df76bc32fb7f82204393ce7c4b",
+            "final_entry": [
+              0,
+              1,
+              16,
+              -5
+            ],
+            "final_jet_term_id": 2035,
+            "term_count": 1,
+            "phi_block_offset": 1288,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 2032,
+                "raw_index": 0,
+                "mask": [
+                  0,
+                  1
+                ],
+                "entry_key": [
+                  16,
+                  -5
+                ],
+                "C": 2,
+                "W12": [
+                  0,
+                  2,
+                  3,
+                  18,
+                  14,
+                  8,
+                  0,
+                  12,
+                  18,
+                  0,
+                  3,
+                  14
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 29,
+            "mask": [
+              1,
+              0
+            ],
+            "key_sha256": "5512a08d06d5fe408d3f0e21c1e0d365f748464f1039f987abd052a08530c370",
+            "final_entry": [
+              1,
+              0,
+              0,
+              -1
+            ],
+            "final_jet_term_id": 845,
+            "term_count": 1,
+            "phi_block_offset": 1334,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 843,
+                "raw_index": 0,
+                "mask": [
+                  1,
+                  0
+                ],
+                "entry_key": [
+                  0,
+                  -1
+                ],
+                "C": 9,
+                "W12": [
+                  14,
+                  6,
+                  17,
+                  0,
+                  0,
+                  0,
+                  0,
+                  7,
+                  11,
+                  2,
+                  6,
+                  16
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 30,
+            "mask": [
+              1,
+              0
+            ],
+            "key_sha256": "fbe64354149313a5da31bc961946153a76d8b7f3dced6f911953dde6af66806e",
+            "final_entry": [
+              1,
+              0,
+              0,
+              1
+            ],
+            "final_jet_term_id": 846,
+            "term_count": 29,
+            "phi_block_offset": 1380,
+            "S_b_dim": 18,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 844,
+                "raw_index": 0,
+                "mask": [
+                  1,
+                  0
+                ],
+                "entry_key": [
+                  0,
+                  1
+                ],
+                "C": 9,
+                "W12": [
+                  14,
+                  13,
+                  2,
+                  0,
+                  0,
+                  0,
+                  0,
+                  12,
+                  8,
+                  2,
+                  13,
+                  3
+                ]
+              },
+              {
+                "occurrence_index": 1,
+                "tape_term_id": 2039,
+                "raw_index": 1,
+                "mask": [
+                  1,
+                  0
+                ],
+                "entry_key": [
+                  4,
+                  3
+                ],
+                "C": 18,
+                "W12": [
+                  0,
+                  6,
+                  7,
+                  0,
+                  0,
+                  0,
+                  0,
+                  5,
+                  16,
+                  0,
+                  6,
+                  1
+                ]
+              },
+              {
+                "occurrence_index": 2,
+                "tape_term_id": 2040,
+                "raw_index": 2,
+                "mask": [
+                  1,
+                  0
+                ],
+                "entry_key": [
+                  4,
+                  3
+                ],
+                "C": 1,
+                "W12": [
+                  0,
+                  13,
+                  12,
+                  0,
+                  0,
+                  0,
+                  0,
+                  14,
+                  3,
+                  0,
+                  13,
+                  18
+                ]
+              },
+              {
+                "occurrence_index": 3,
+                "tape_term_id": 2046,
+                "raw_index": 0,
+                "mask": [
+                  1,
+                  0
+                ],
+                "entry_key": [
+                  4,
+                  1
+                ],
+                "C": 11,
+                "W12": [
+                  0,
+                  10,
+                  18,
+                  7,
+                  8,
+                  7,
+                  9,
+                  11,
+                  5,
+                  7,
+                  7,
+                  12
+                ]
+              },
+              {
+                "occurrence_index": 4,
+                "tape_term_id": 2048,
+                "raw_index": 2,
+                "mask": [
+                  1,
+                  0
+                ],
+                "entry_key": [
+                  4,
+                  1
+                ],
+                "C": 8,
+                "W12": [
+                  0,
+                  9,
+                  1,
+                  12,
+                  11,
+                  12,
+                  10,
+                  8,
+                  14,
+                  12,
+                  12,
+                  7
+                ]
+              },
+              {
+                "occurrence_index": 5,
+                "tape_term_id": 2054,
+                "raw_index": 0,
+                "mask": [
+                  1,
+                  0
+                ],
+                "entry_key": [
+                  4,
+                  -1
+                ],
+                "C": 11,
+                "W12": [
+                  0,
+                  10,
+                  18,
+                  7,
+                  8,
+                  7,
+                  9,
+                  11,
+                  5,
+                  7,
+                  7,
+                  12
+                ]
+              },
+              {
+                "occurrence_index": 6,
+                "tape_term_id": 2056,
+                "raw_index": 2,
+                "mask": [
+                  1,
+                  0
+                ],
+                "entry_key": [
+                  4,
+                  -1
+                ],
+                "C": 8,
+                "W12": [
+                  0,
+                  9,
+                  1,
+                  12,
+                  11,
+                  12,
+                  10,
+                  8,
+                  14,
+                  12,
+                  12,
+                  7
+                ]
+              },
+              {
+                "occurrence_index": 7,
+                "tape_term_id": 2062,
+                "raw_index": 0,
+                "mask": [
+                  1,
+                  0
+                ],
+                "entry_key": [
+                  4,
+                  -3
+                ],
+                "C": 18,
+                "W12": [
+                  0,
+                  6,
+                  7,
+                  0,
+                  0,
+                  0,
+                  0,
+                  5,
+                  16,
+                  0,
+                  6,
+                  1
+                ]
+              },
+              {
+                "occurrence_index": 8,
+                "tape_term_id": 2064,
+                "raw_index": 2,
+                "mask": [
+                  1,
+                  0
+                ],
+                "entry_key": [
+                  4,
+                  -3
+                ],
+                "C": 1,
+                "W12": [
+                  0,
+                  13,
+                  12,
+                  0,
+                  0,
+                  0,
+                  0,
+                  14,
+                  3,
+                  0,
+                  13,
+                  18
+                ]
+              },
+              {
+                "occurrence_index": 9,
+                "tape_term_id": 2071,
+                "raw_index": 1,
+                "mask": [
+                  1,
+                  0
+                ],
+                "entry_key": [
+                  8,
+                  3
+                ],
+                "C": 9,
+                "W12": [
+                  9,
+                  4,
+                  10,
+                  0,
+                  0,
+                  0,
+                  0,
+                  12,
+                  8,
+                  4,
+                  4,
+                  15
+                ]
+              },
+              {
+                "occurrence_index": 10,
+                "tape_term_id": 2072,
+                "raw_index": 2,
+                "mask": [
+                  1,
+                  0
+                ],
+                "entry_key": [
+                  8,
+                  3
+                ],
+                "C": 10,
+                "W12": [
+                  10,
+                  15,
+                  9,
+                  0,
+                  0,
+                  0,
+                  0,
+                  7,
+                  11,
+                  15,
+                  15,
+                  4
+                ]
+              },
+              {
+                "occurrence_index": 11,
+                "tape_term_id": 2080,
+                "raw_index": 1,
+                "mask": [
+                  1,
+                  0
+                ],
+                "entry_key": [
+                  8,
+                  -3
+                ],
+                "C": 9,
+                "W12": [
+                  9,
+                  4,
+                  10,
+                  0,
+                  0,
+                  0,
+                  0,
+                  12,
+                  8,
+                  4,
+                  4,
+                  15
+                ]
+              },
+              {
+                "occurrence_index": 12,
+                "tape_term_id": 2081,
+                "raw_index": 2,
+                "mask": [
+                  1,
+                  0
+                ],
+                "entry_key": [
+                  8,
+                  -3
+                ],
+                "C": 10,
+                "W12": [
+                  10,
+                  15,
+                  9,
+                  0,
+                  0,
+                  0,
+                  0,
+                  7,
+                  11,
+                  15,
+                  15,
+                  4
+                ]
+              },
+              {
+                "occurrence_index": 13,
+                "tape_term_id": 2088,
+                "raw_index": 1,
+                "mask": [
+                  1,
+                  0
+                ],
+                "entry_key": [
+                  12,
+                  5
+                ],
+                "C": 9,
+                "W12": [
+                  13,
+                  15,
+                  15,
+                  0,
+                  0,
+                  0,
+                  15,
+                  8,
+                  12,
+                  0,
+                  3,
+                  10
+                ]
+              },
+              {
+                "occurrence_index": 14,
+                "tape_term_id": 2089,
+                "raw_index": 2,
+                "mask": [
+                  1,
+                  0
+                ],
+                "entry_key": [
+                  12,
+                  5
+                ],
+                "C": 10,
+                "W12": [
+                  6,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0,
+                  4,
+                  11,
+                  7,
+                  0,
+                  16,
+                  9
+                ]
+              },
+              {
+                "occurrence_index": 15,
+                "tape_term_id": 2096,
+                "raw_index": 1,
+                "mask": [
+                  1,
+                  0
+                ],
+                "entry_key": [
+                  12,
+                  1
+                ],
+                "C": 9,
+                "W12": [
+                  0,
+                  3,
+                  13,
+                  13,
+                  4,
+                  13,
+                  0,
+                  12,
+                  8,
+                  2,
+                  13,
+                  3
+                ]
+              },
+              {
+                "occurrence_index": 16,
+                "tape_term_id": 2097,
+                "raw_index": 2,
+                "mask": [
+                  1,
+                  0
+                ],
+                "entry_key": [
+                  12,
+                  1
+                ],
+                "C": 10,
+                "W12": [
+                  0,
+                  16,
+                  6,
+                  6,
+                  15,
+                  6,
+                  0,
+                  7,
+                  11,
+                  17,
+                  6,
+                  16
+                ]
+              },
+              {
+                "occurrence_index": 17,
+                "tape_term_id": 2108,
+                "raw_index": 1,
+                "mask": [
+                  1,
+                  0
+                ],
+                "entry_key": [
+                  12,
+                  -1
+                ],
+                "C": 9,
+                "W12": [
+                  0,
+                  3,
+                  13,
+                  13,
+                  4,
+                  13,
+                  0,
+                  12,
+                  8,
+                  2,
+                  13,
+                  3
+                ]
+              },
+              {
+                "occurrence_index": 18,
+                "tape_term_id": 2109,
+                "raw_index": 2,
+                "mask": [
+                  1,
+                  0
+                ],
+                "entry_key": [
+                  12,
+                  -1
+                ],
+                "C": 10,
+                "W12": [
+                  0,
+                  16,
+                  6,
+                  6,
+                  15,
+                  6,
+                  0,
+                  7,
+                  11,
+                  17,
+                  6,
+                  16
+                ]
+              },
+              {
+                "occurrence_index": 19,
+                "tape_term_id": 2116,
+                "raw_index": 1,
+                "mask": [
+                  1,
+                  0
+                ],
+                "entry_key": [
+                  12,
+                  -5
+                ],
+                "C": 9,
+                "W12": [
+                  13,
+                  15,
+                  15,
+                  0,
+                  0,
+                  0,
+                  15,
+                  8,
+                  12,
+                  0,
+                  3,
+                  10
+                ]
+              },
+              {
+                "occurrence_index": 20,
+                "tape_term_id": 2117,
+                "raw_index": 2,
+                "mask": [
+                  1,
+                  0
+                ],
+                "entry_key": [
+                  12,
+                  -5
+                ],
+                "C": 10,
+                "W12": [
+                  6,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0,
+                  4,
+                  11,
+                  7,
+                  0,
+                  16,
+                  9
+                ]
+              },
+              {
+                "occurrence_index": 21,
+                "tape_term_id": 2124,
+                "raw_index": 0,
+                "mask": [
+                  1,
+                  0
+                ],
+                "entry_key": [
+                  16,
+                  5
+                ],
+                "C": 12,
+                "W12": [
+                  4,
+                  15,
+                  16,
+                  3,
+                  17,
+                  3,
+                  0,
+                  16,
+                  17,
+                  17,
+                  13,
+                  14
+                ]
+              },
+              {
+                "occurrence_index": 22,
+                "tape_term_id": 2126,
+                "raw_index": 2,
+                "mask": [
+                  1,
+                  0
+                ],
+                "entry_key": [
+                  16,
+                  5
+                ],
+                "C": 7,
+                "W12": [
+                  15,
+                  4,
+                  3,
+                  16,
+                  2,
+                  16,
+                  0,
+                  3,
+                  2,
+                  2,
+                  6,
+                  5
+                ]
+              },
+              {
+                "occurrence_index": 23,
+                "tape_term_id": 2136,
+                "raw_index": 0,
+                "mask": [
+                  1,
+                  0
+                ],
+                "entry_key": [
+                  16,
+                  3
+                ],
+                "C": 2,
+                "W12": [
+                  18,
+                  9,
+                  18,
+                  0,
+                  0,
+                  0,
+                  0,
+                  9,
+                  6,
+                  0,
+                  7,
+                  17
+                ]
+              },
+              {
+                "occurrence_index": 24,
+                "tape_term_id": 2138,
+                "raw_index": 2,
+                "mask": [
+                  1,
+                  0
+                ],
+                "entry_key": [
+                  16,
+                  3
+                ],
+                "C": 17,
+                "W12": [
+                  1,
+                  10,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  10,
+                  13,
+                  0,
+                  12,
+                  2
+                ]
+              },
+              {
+                "occurrence_index": 25,
+                "tape_term_id": 2149,
+                "raw_index": 1,
+                "mask": [
+                  1,
+                  0
+                ],
+                "entry_key": [
+                  16,
+                  -3
+                ],
+                "C": 2,
+                "W12": [
+                  18,
+                  9,
+                  18,
+                  0,
+                  0,
+                  0,
+                  0,
+                  9,
+                  6,
+                  0,
+                  7,
+                  17
+                ]
+              },
+              {
+                "occurrence_index": 26,
+                "tape_term_id": 2150,
+                "raw_index": 2,
+                "mask": [
+                  1,
+                  0
+                ],
+                "entry_key": [
+                  16,
+                  -3
+                ],
+                "C": 17,
+                "W12": [
+                  1,
+                  10,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  10,
+                  13,
+                  0,
+                  12,
+                  2
+                ]
+              },
+              {
+                "occurrence_index": 27,
+                "tape_term_id": 2161,
+                "raw_index": 1,
+                "mask": [
+                  1,
+                  0
+                ],
+                "entry_key": [
+                  16,
+                  -5
+                ],
+                "C": 12,
+                "W12": [
+                  4,
+                  15,
+                  16,
+                  3,
+                  17,
+                  3,
+                  0,
+                  16,
+                  17,
+                  17,
+                  13,
+                  14
+                ]
+              },
+              {
+                "occurrence_index": 28,
+                "tape_term_id": 2162,
+                "raw_index": 2,
+                "mask": [
+                  1,
+                  0
+                ],
+                "entry_key": [
+                  16,
+                  -5
+                ],
+                "C": 7,
+                "W12": [
+                  15,
+                  4,
+                  3,
+                  16,
+                  2,
+                  16,
+                  0,
+                  3,
+                  2,
+                  2,
+                  6,
+                  5
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 31,
+            "mask": [
+              1,
+              0
+            ],
+            "key_sha256": "8834e61eead3812eb6bdd9849214bd463fd37b9611f85625aa01777a9d66555e",
+            "final_entry": [
+              1,
+              0,
+              4,
+              3
+            ],
+            "final_jet_term_id": 2041,
+            "term_count": 1,
+            "phi_block_offset": 1426,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 2038,
+                "raw_index": 0,
+                "mask": [
+                  1,
+                  0
+                ],
+                "entry_key": [
+                  4,
+                  3
+                ],
+                "C": 18,
+                "W12": [
+                  0,
+                  5,
+                  17,
+                  0,
+                  10,
+                  13,
+                  0,
+                  16,
+                  0,
+                  0,
+                  6,
+                  6
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 32,
+            "mask": [
+              1,
+              0
+            ],
+            "key_sha256": "ce39a96ae12f54d138d7f75b25dc05dec5f274f003b09caee32a19e3182a3d75",
+            "final_entry": [
+              1,
+              0,
+              4,
+              1
+            ],
+            "final_jet_term_id": 2049,
+            "term_count": 1,
+            "phi_block_offset": 1472,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 2047,
+                "raw_index": 1,
+                "mask": [
+                  1,
+                  0
+                ],
+                "entry_key": [
+                  4,
+                  1
+                ],
+                "C": 11,
+                "W12": [
+                  0,
+                  8,
+                  0,
+                  7,
+                  17,
+                  1,
+                  9,
+                  18,
+                  15,
+                  7,
+                  16,
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 33,
+            "mask": [
+              1,
+              0
+            ],
+            "key_sha256": "539de8afddb314af597f50b6b2ffdcb546498b73399a6a934f52326cb0d35889",
+            "final_entry": [
+              1,
+              0,
+              4,
+              -1
+            ],
+            "final_jet_term_id": 2057,
+            "term_count": 1,
+            "phi_block_offset": 1518,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 2055,
+                "raw_index": 1,
+                "mask": [
+                  1,
+                  0
+                ],
+                "entry_key": [
+                  4,
+                  -1
+                ],
+                "C": 11,
+                "W12": [
+                  0,
+                  11,
+                  0,
+                  7,
+                  2,
+                  18,
+                  9,
+                  1,
+                  4,
+                  7,
+                  3,
+                  18
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 34,
+            "mask": [
+              1,
+              0
+            ],
+            "key_sha256": "f5d02dfdc417afc58fbc51ea84d12cfecd9107e78b86c1b05b7ffd6b7e7c2996",
+            "final_entry": [
+              1,
+              0,
+              4,
+              -3
+            ],
+            "final_jet_term_id": 2065,
+            "term_count": 1,
+            "phi_block_offset": 1564,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 2063,
+                "raw_index": 1,
+                "mask": [
+                  1,
+                  0
+                ],
+                "entry_key": [
+                  4,
+                  -3
+                ],
+                "C": 18,
+                "W12": [
+                  0,
+                  14,
+                  2,
+                  0,
+                  9,
+                  6,
+                  0,
+                  3,
+                  0,
+                  0,
+                  13,
+                  13
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 35,
+            "mask": [
+              1,
+              0
+            ],
+            "key_sha256": "9976e4c284f74fdb53219352dcf4f07ecfc8ad2662b5f5902c961f2aa8c558d2",
+            "final_entry": [
+              1,
+              0,
+              8,
+              3
+            ],
+            "final_jet_term_id": 2073,
+            "term_count": 1,
+            "phi_block_offset": 1610,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 2070,
+                "raw_index": 0,
+                "mask": [
+                  1,
+                  0
+                ],
+                "entry_key": [
+                  8,
+                  3
+                ],
+                "C": 9,
+                "W12": [
+                  9,
+                  1,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  17,
+                  16,
+                  4,
+                  1,
+                  6
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 36,
+            "mask": [
+              1,
+              0
+            ],
+            "key_sha256": "297668c8e0a3132c00d8627c2217e692aea6d1a74dc6230c9cb8a51ac3eef4b9",
+            "final_entry": [
+              1,
+              0,
+              8,
+              -3
+            ],
+            "final_jet_term_id": 2082,
+            "term_count": 1,
+            "phi_block_offset": 1656,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 2079,
+                "raw_index": 0,
+                "mask": [
+                  1,
+                  0
+                ],
+                "entry_key": [
+                  8,
+                  -3
+                ],
+                "C": 9,
+                "W12": [
+                  9,
+                  18,
+                  15,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2,
+                  3,
+                  4,
+                  18,
+                  13
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 37,
+            "mask": [
+              1,
+              0
+            ],
+            "key_sha256": "2e0e02629591029acd6b80c086d31aeaff249ecc35f76a9f7ccd443d2702c52c",
+            "final_entry": [
+              1,
+              0,
+              12,
+              5
+            ],
+            "final_jet_term_id": 2090,
+            "term_count": 1,
+            "phi_block_offset": 1702,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 2087,
+                "raw_index": 0,
+                "mask": [
+                  1,
+                  0
+                ],
+                "entry_key": [
+                  12,
+                  5
+                ],
+                "C": 9,
+                "W12": [
+                  13,
+                  1,
+                  9,
+                  0,
+                  5,
+                  5,
+                  15,
+                  8,
+                  13,
+                  0,
+                  8,
+                  12
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 38,
+            "mask": [
+              1,
+              0
+            ],
+            "key_sha256": "58e0068fb6cc94ab81f97614f05a91e4c88487400de63d78c713620478f56cac",
+            "final_entry": [
+              1,
+              0,
+              12,
+              1
+            ],
+            "final_jet_term_id": 2098,
+            "term_count": 1,
+            "phi_block_offset": 1748,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 2095,
+                "raw_index": 0,
+                "mask": [
+                  1,
+                  0
+                ],
+                "entry_key": [
+                  12,
+                  1
+                ],
+                "C": 9,
+                "W12": [
+                  0,
+                  17,
+                  16,
+                  13,
+                  12,
+                  10,
+                  0,
+                  12,
+                  12,
+                  2,
+                  6,
+                  16
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 39,
+            "mask": [
+              1,
+              0
+            ],
+            "key_sha256": "11a83804b0262d64339f2c95d974084ccfd39bbda421e3d09ff7b4a8265030df",
+            "final_entry": [
+              1,
+              0,
+              12,
+              -1
+            ],
+            "final_jet_term_id": 2110,
+            "term_count": 1,
+            "phi_block_offset": 1794,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 2107,
+                "raw_index": 0,
+                "mask": [
+                  1,
+                  0
+                ],
+                "entry_key": [
+                  12,
+                  -1
+                ],
+                "C": 9,
+                "W12": [
+                  0,
+                  2,
+                  3,
+                  13,
+                  7,
+                  9,
+                  0,
+                  7,
+                  7,
+                  2,
+                  13,
+                  3
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 40,
+            "mask": [
+              1,
+              0
+            ],
+            "key_sha256": "3acb0fa064c1e5254fdffa30f3df5059a5c35499af271beeb6e53016cd82793c",
+            "final_entry": [
+              1,
+              0,
+              12,
+              -5
+            ],
+            "final_jet_term_id": 2118,
+            "term_count": 1,
+            "phi_block_offset": 1840,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 2115,
+                "raw_index": 0,
+                "mask": [
+                  1,
+                  0
+                ],
+                "entry_key": [
+                  12,
+                  -5
+                ],
+                "C": 9,
+                "W12": [
+                  13,
+                  18,
+                  10,
+                  0,
+                  14,
+                  14,
+                  15,
+                  11,
+                  6,
+                  0,
+                  11,
+                  7
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 41,
+            "mask": [
+              1,
+              0
+            ],
+            "key_sha256": "6d5ed50ae29d243811b2f40798b4293f38e09c7679f5b84129b0402c991d9d1b",
+            "final_entry": [
+              1,
+              0,
+              16,
+              5
+            ],
+            "final_jet_term_id": 2127,
+            "term_count": 1,
+            "phi_block_offset": 1886,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 2125,
+                "raw_index": 1,
+                "mask": [
+                  1,
+                  0
+                ],
+                "entry_key": [
+                  16,
+                  5
+                ],
+                "C": 12,
+                "W12": [
+                  4,
+                  11,
+                  6,
+                  3,
+                  6,
+                  5,
+                  0,
+                  4,
+                  9,
+                  17,
+                  4,
+                  16
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 42,
+            "mask": [
+              1,
+              0
+            ],
+            "key_sha256": "44589a6a18920e1e8a9ad6d9fc6ff1e34728776364915dd9d616e748e468b06d",
+            "final_entry": [
+              1,
+              0,
+              16,
+              3
+            ],
+            "final_jet_term_id": 2139,
+            "term_count": 1,
+            "phi_block_offset": 1932,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 2137,
+                "raw_index": 1,
+                "mask": [
+                  1,
+                  0
+                ],
+                "entry_key": [
+                  16,
+                  3
+                ],
+                "C": 2,
+                "W12": [
+                  18,
+                  14,
+                  8,
+                  0,
+                  17,
+                  16,
+                  0,
+                  8,
+                  12,
+                  0,
+                  6,
+                  9
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 43,
+            "mask": [
+              1,
+              0
+            ],
+            "key_sha256": "ae87c5c987890903b91a2b1dde1a48de48045cb08ac4614955d5e7ca2f0e86be",
+            "final_entry": [
+              1,
+              0,
+              16,
+              -3
+            ],
+            "final_jet_term_id": 2151,
+            "term_count": 1,
+            "phi_block_offset": 1978,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 2148,
+                "raw_index": 0,
+                "mask": [
+                  1,
+                  0
+                ],
+                "entry_key": [
+                  16,
+                  -3
+                ],
+                "C": 2,
+                "W12": [
+                  18,
+                  5,
+                  11,
+                  0,
+                  2,
+                  3,
+                  0,
+                  11,
+                  7,
+                  0,
+                  13,
+                  10
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 44,
+            "mask": [
+              1,
+              0
+            ],
+            "key_sha256": "4568ef95f9039c31a2030865f95ba78f866e423e91e423875f60c7b49130c804",
+            "final_entry": [
+              1,
+              0,
+              16,
+              -5
+            ],
+            "final_jet_term_id": 2163,
+            "term_count": 1,
+            "phi_block_offset": 2024,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 2160,
+                "raw_index": 0,
+                "mask": [
+                  1,
+                  0
+                ],
+                "entry_key": [
+                  16,
+                  -5
+                ],
+                "C": 12,
+                "W12": [
+                  4,
+                  8,
+                  13,
+                  3,
+                  13,
+                  14,
+                  0,
+                  15,
+                  10,
+                  17,
+                  15,
+                  3
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 45,
+            "mask": [
+              1,
+              1
+            ],
+            "key_sha256": "11925c99d1d17dcab4ea97e976d372a17965ae34cfee9214c0afdc905c4c864b",
+            "final_entry": [
+              1,
+              1,
+              0,
+              -2
+            ],
+            "final_jet_term_id": 851,
+            "term_count": 1,
+            "phi_block_offset": 2070,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 847,
+                "raw_index": 0,
+                "mask": [
+                  1,
+                  1
+                ],
+                "entry_key": [
+                  0,
+                  -2
+                ],
+                "C": 9,
+                "W12": [
+                  0,
+                  7,
+                  11,
+                  0,
+                  7,
+                  7,
+                  15,
+                  12,
+                  13,
+                  4,
+                  18,
+                  13
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 46,
+            "mask": [
+              1,
+              1
+            ],
+            "key_sha256": "b427c754d513d3361022724e83554e58e72d04bfcb1e1d2a57fc653c9fbf0540",
+            "final_entry": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "final_jet_term_id": 852,
+            "term_count": 1,
+            "phi_block_offset": 2116,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 848,
+                "raw_index": 0,
+                "mask": [
+                  1,
+                  1
+                ],
+                "entry_key": [
+                  0,
+                  0
+                ],
+                "C": 9,
+                "W12": [
+                  0,
+                  7,
+                  7,
+                  0,
+                  12,
+                  8,
+                  0,
+                  0,
+                  0,
+                  2,
+                  13,
+                  3
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 47,
+            "mask": [
+              1,
+              1
+            ],
+            "key_sha256": "1a245f4c6941193393cc7b8d9950f401a972add5e51adb7113ce527043c93eee",
+            "final_entry": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "final_jet_term_id": 853,
+            "term_count": 1,
+            "phi_block_offset": 2162,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 849,
+                "raw_index": 1,
+                "mask": [
+                  1,
+                  1
+                ],
+                "entry_key": [
+                  0,
+                  0
+                ],
+                "C": 9,
+                "W12": [
+                  0,
+                  12,
+                  12,
+                  0,
+                  7,
+                  11,
+                  0,
+                  0,
+                  0,
+                  2,
+                  6,
+                  16
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 48,
+            "mask": [
+              1,
+              1
+            ],
+            "key_sha256": "6a0049b72ada974d30ddedc1c0070d236bf0098f9eaf79e3bff16f8e26f36d82",
+            "final_entry": [
+              1,
+              1,
+              0,
+              2
+            ],
+            "final_jet_term_id": 854,
+            "term_count": 15,
+            "phi_block_offset": 2208,
+            "S_b_dim": 18,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 850,
+                "raw_index": 0,
+                "mask": [
+                  1,
+                  1
+                ],
+                "entry_key": [
+                  0,
+                  2
+                ],
+                "C": 9,
+                "W12": [
+                  0,
+                  12,
+                  8,
+                  0,
+                  12,
+                  12,
+                  15,
+                  7,
+                  6,
+                  4,
+                  1,
+                  6
+                ]
+              },
+              {
+                "occurrence_index": 1,
+                "tape_term_id": 2168,
+                "raw_index": 1,
+                "mask": [
+                  1,
+                  1
+                ],
+                "entry_key": [
+                  8,
+                  4
+                ],
+                "C": 14,
+                "W12": [
+                  7,
+                  13,
+                  16,
+                  8,
+                  5,
+                  17,
+                  17,
+                  13,
+                  3,
+                  0,
+                  14,
+                  10
+                ]
+              },
+              {
+                "occurrence_index": 2,
+                "tape_term_id": 2170,
+                "raw_index": 3,
+                "mask": [
+                  1,
+                  1
+                ],
+                "entry_key": [
+                  8,
+                  4
+                ],
+                "C": 5,
+                "W12": [
+                  12,
+                  6,
+                  3,
+                  11,
+                  14,
+                  2,
+                  2,
+                  6,
+                  16,
+                  0,
+                  5,
+                  9
+                ]
+              },
+              {
+                "occurrence_index": 3,
+                "tape_term_id": 2180,
+                "raw_index": 0,
+                "mask": [
+                  1,
+                  1
+                ],
+                "entry_key": [
+                  8,
+                  2
+                ],
+                "C": 14,
+                "W12": [
+                  8,
+                  14,
+                  15,
+                  7,
+                  17,
+                  18,
+                  0,
+                  3,
+                  10,
+                  9,
+                  15,
+                  7
+                ]
+              },
+              {
+                "occurrence_index": 4,
+                "tape_term_id": 2183,
+                "raw_index": 3,
+                "mask": [
+                  1,
+                  1
+                ],
+                "entry_key": [
+                  8,
+                  2
+                ],
+                "C": 5,
+                "W12": [
+                  11,
+                  5,
+                  4,
+                  12,
+                  2,
+                  1,
+                  0,
+                  16,
+                  9,
+                  10,
+                  4,
+                  12
+                ]
+              },
+              {
+                "occurrence_index": 5,
+                "tape_term_id": 2193,
+                "raw_index": 1,
+                "mask": [
+                  1,
+                  1
+                ],
+                "entry_key": [
+                  8,
+                  -2
+                ],
+                "C": 14,
+                "W12": [
+                  8,
+                  14,
+                  15,
+                  7,
+                  17,
+                  18,
+                  0,
+                  3,
+                  10,
+                  9,
+                  15,
+                  7
+                ]
+              },
+              {
+                "occurrence_index": 6,
+                "tape_term_id": 2195,
+                "raw_index": 3,
+                "mask": [
+                  1,
+                  1
+                ],
+                "entry_key": [
+                  8,
+                  -2
+                ],
+                "C": 5,
+                "W12": [
+                  11,
+                  5,
+                  4,
+                  12,
+                  2,
+                  1,
+                  0,
+                  16,
+                  9,
+                  10,
+                  4,
+                  12
+                ]
+              },
+              {
+                "occurrence_index": 7,
+                "tape_term_id": 2206,
+                "raw_index": 1,
+                "mask": [
+                  1,
+                  1
+                ],
+                "entry_key": [
+                  8,
+                  -4
+                ],
+                "C": 14,
+                "W12": [
+                  7,
+                  13,
+                  16,
+                  8,
+                  5,
+                  17,
+                  17,
+                  13,
+                  3,
+                  0,
+                  14,
+                  10
+                ]
+              },
+              {
+                "occurrence_index": 8,
+                "tape_term_id": 2208,
+                "raw_index": 3,
+                "mask": [
+                  1,
+                  1
+                ],
+                "entry_key": [
+                  8,
+                  -4
+                ],
+                "C": 5,
+                "W12": [
+                  12,
+                  6,
+                  3,
+                  11,
+                  14,
+                  2,
+                  2,
+                  6,
+                  16,
+                  0,
+                  5,
+                  9
+                ]
+              },
+              {
+                "occurrence_index": 9,
+                "tape_term_id": 2216,
+                "raw_index": 1,
+                "mask": [
+                  1,
+                  1
+                ],
+                "entry_key": [
+                  16,
+                  6
+                ],
+                "C": 9,
+                "W12": [
+                  0,
+                  12,
+                  8,
+                  0,
+                  12,
+                  12,
+                  11,
+                  8,
+                  11,
+                  8,
+                  12,
+                  11
+                ]
+              },
+              {
+                "occurrence_index": 10,
+                "tape_term_id": 2217,
+                "raw_index": 2,
+                "mask": [
+                  1,
+                  1
+                ],
+                "entry_key": [
+                  16,
+                  6
+                ],
+                "C": 10,
+                "W12": [
+                  0,
+                  7,
+                  11,
+                  0,
+                  7,
+                  7,
+                  8,
+                  11,
+                  8,
+                  11,
+                  7,
+                  8
+                ]
+              },
+              {
+                "occurrence_index": 11,
+                "tape_term_id": 2227,
+                "raw_index": 1,
+                "mask": [
+                  1,
+                  1
+                ],
+                "entry_key": [
+                  16,
+                  0
+                ],
+                "C": 18,
+                "W12": [
+                  0,
+                  5,
+                  16,
+                  0,
+                  5,
+                  5,
+                  0,
+                  12,
+                  2,
+                  8,
+                  2,
+                  12
+                ]
+              },
+              {
+                "occurrence_index": 12,
+                "tape_term_id": 2229,
+                "raw_index": 3,
+                "mask": [
+                  1,
+                  1
+                ],
+                "entry_key": [
+                  16,
+                  0
+                ],
+                "C": 1,
+                "W12": [
+                  0,
+                  14,
+                  3,
+                  0,
+                  14,
+                  14,
+                  0,
+                  7,
+                  17,
+                  11,
+                  17,
+                  7
+                ]
+              },
+              {
+                "occurrence_index": 13,
+                "tape_term_id": 2237,
+                "raw_index": 1,
+                "mask": [
+                  1,
+                  1
+                ],
+                "entry_key": [
+                  16,
+                  -6
+                ],
+                "C": 9,
+                "W12": [
+                  0,
+                  12,
+                  8,
+                  0,
+                  12,
+                  12,
+                  11,
+                  8,
+                  11,
+                  8,
+                  12,
+                  11
+                ]
+              },
+              {
+                "occurrence_index": 14,
+                "tape_term_id": 2238,
+                "raw_index": 2,
+                "mask": [
+                  1,
+                  1
+                ],
+                "entry_key": [
+                  16,
+                  -6
+                ],
+                "C": 10,
+                "W12": [
+                  0,
+                  7,
+                  11,
+                  0,
+                  7,
+                  7,
+                  8,
+                  11,
+                  8,
+                  11,
+                  7,
+                  8
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 49,
+            "mask": [
+              1,
+              1
+            ],
+            "key_sha256": "f526850b5a344d6af03c82b917a65cf78b8aace2155ee08d195f990ed2fc8e46",
+            "final_entry": [
+              1,
+              1,
+              8,
+              4
+            ],
+            "final_jet_term_id": 2171,
+            "term_count": 1,
+            "phi_block_offset": 2254,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 2167,
+                "raw_index": 0,
+                "mask": [
+                  1,
+                  1
+                ],
+                "entry_key": [
+                  8,
+                  4
+                ],
+                "C": 12,
+                "W12": [
+                  9,
+                  11,
+                  4,
+                  8,
+                  14,
+                  12,
+                  17,
+                  6,
+                  16,
+                  0,
+                  17,
+                  16
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 50,
+            "mask": [
+              1,
+              1
+            ],
+            "key_sha256": "35d0171bba0d5a6a2bed01b387c27ee3e56aa39a246def3502653ecbeffdb5c2",
+            "final_entry": [
+              1,
+              1,
+              8,
+              4
+            ],
+            "final_jet_term_id": 2172,
+            "term_count": 1,
+            "phi_block_offset": 2300,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 2169,
+                "raw_index": 2,
+                "mask": [
+                  1,
+                  1
+                ],
+                "entry_key": [
+                  8,
+                  4
+                ],
+                "C": 2,
+                "W12": [
+                  17,
+                  15,
+                  3,
+                  0,
+                  9,
+                  9,
+                  0,
+                  17,
+                  17,
+                  0,
+                  7,
+                  7
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 51,
+            "mask": [
+              1,
+              1
+            ],
+            "key_sha256": "c64d3c00b9940d52eb3d3dc8a2cce2fbccd75502202b1409a6c3a15c255f47f7",
+            "final_entry": [
+              1,
+              1,
+              8,
+              2
+            ],
+            "final_jet_term_id": 2184,
+            "term_count": 1,
+            "phi_block_offset": 2346,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 2181,
+                "raw_index": 1,
+                "mask": [
+                  1,
+                  1
+                ],
+                "entry_key": [
+                  8,
+                  2
+                ],
+                "C": 2,
+                "W12": [
+                  0,
+                  10,
+                  10,
+                  17,
+                  15,
+                  3,
+                  0,
+                  18,
+                  18,
+                  0,
+                  7,
+                  7
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 52,
+            "mask": [
+              1,
+              1
+            ],
+            "key_sha256": "618d89c9e907da8ab976c5779e7c45f13f5808097b52ad3f888acc104dd023ca",
+            "final_entry": [
+              1,
+              1,
+              8,
+              2
+            ],
+            "final_jet_term_id": 2185,
+            "term_count": 1,
+            "phi_block_offset": 2392,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 2182,
+                "raw_index": 2,
+                "mask": [
+                  1,
+                  1
+                ],
+                "entry_key": [
+                  8,
+                  2
+                ],
+                "C": 12,
+                "W12": [
+                  8,
+                  14,
+                  12,
+                  9,
+                  8,
+                  15,
+                  0,
+                  13,
+                  10,
+                  9,
+                  11,
+                  4
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 53,
+            "mask": [
+              1,
+              1
+            ],
+            "key_sha256": "d2222e4bedff9d4c4633257e4eabcd7cd925d0ec3e1383f48463a741f8c91094",
+            "final_entry": [
+              1,
+              1,
+              8,
+              -2
+            ],
+            "final_jet_term_id": 2196,
+            "term_count": 1,
+            "phi_block_offset": 2438,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 2192,
+                "raw_index": 0,
+                "mask": [
+                  1,
+                  1
+                ],
+                "entry_key": [
+                  8,
+                  -2
+                ],
+                "C": 12,
+                "W12": [
+                  8,
+                  5,
+                  7,
+                  9,
+                  11,
+                  4,
+                  0,
+                  6,
+                  9,
+                  9,
+                  8,
+                  15
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 54,
+            "mask": [
+              1,
+              1
+            ],
+            "key_sha256": "d73106d7f2e04345867401a92916fffbb1e912c80005967952b5fa3b6a8f4542",
+            "final_entry": [
+              1,
+              1,
+              8,
+              -2
+            ],
+            "final_jet_term_id": 2197,
+            "term_count": 1,
+            "phi_block_offset": 2484,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 2194,
+                "raw_index": 2,
+                "mask": [
+                  1,
+                  1
+                ],
+                "entry_key": [
+                  8,
+                  -2
+                ],
+                "C": 2,
+                "W12": [
+                  0,
+                  9,
+                  9,
+                  17,
+                  4,
+                  16,
+                  0,
+                  1,
+                  1,
+                  0,
+                  12,
+                  12
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 55,
+            "mask": [
+              1,
+              1
+            ],
+            "key_sha256": "8fd0dccd2e66f131f4798b122eccf2bf1bf759971dd7a166ef502324bdb7f9a9",
+            "final_entry": [
+              1,
+              1,
+              8,
+              -4
+            ],
+            "final_jet_term_id": 2209,
+            "term_count": 1,
+            "phi_block_offset": 2530,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 2205,
+                "raw_index": 0,
+                "mask": [
+                  1,
+                  1
+                ],
+                "entry_key": [
+                  8,
+                  -4
+                ],
+                "C": 2,
+                "W12": [
+                  17,
+                  4,
+                  16,
+                  0,
+                  10,
+                  10,
+                  0,
+                  2,
+                  2,
+                  0,
+                  12,
+                  12
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 56,
+            "mask": [
+              1,
+              1
+            ],
+            "key_sha256": "786c62cc01e34fe46a6e62c753f01ffdf4600de79c46107f787a8c014d8527af",
+            "final_entry": [
+              1,
+              1,
+              8,
+              -4
+            ],
+            "final_jet_term_id": 2210,
+            "term_count": 1,
+            "phi_block_offset": 2576,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 2207,
+                "raw_index": 2,
+                "mask": [
+                  1,
+                  1
+                ],
+                "entry_key": [
+                  8,
+                  -4
+                ],
+                "C": 12,
+                "W12": [
+                  9,
+                  8,
+                  15,
+                  8,
+                  5,
+                  7,
+                  17,
+                  13,
+                  3,
+                  0,
+                  2,
+                  3
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 57,
+            "mask": [
+              1,
+              1
+            ],
+            "key_sha256": "5c815ed6de1c5d86cb8bcd4102ddfb811ed36008b10a3b2933f9047b5d57c7a6",
+            "final_entry": [
+              1,
+              1,
+              16,
+              6
+            ],
+            "final_jet_term_id": 2218,
+            "term_count": 1,
+            "phi_block_offset": 2622,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 2215,
+                "raw_index": 0,
+                "mask": [
+                  1,
+                  1
+                ],
+                "entry_key": [
+                  16,
+                  6
+                ],
+                "C": 9,
+                "W12": [
+                  0,
+                  17,
+                  16,
+                  0,
+                  17,
+                  5,
+                  11,
+                  2,
+                  12,
+                  8,
+                  3,
+                  12
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 58,
+            "mask": [
+              1,
+              1
+            ],
+            "key_sha256": "bd30c1d6fa1f572a4fb4e5f33b36b7e86fbeb323e8abf992f8b41db50231a3ad",
+            "final_entry": [
+              1,
+              1,
+              16,
+              0
+            ],
+            "final_jet_term_id": 2230,
+            "term_count": 1,
+            "phi_block_offset": 2668,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 2226,
+                "raw_index": 0,
+                "mask": [
+                  1,
+                  1
+                ],
+                "entry_key": [
+                  16,
+                  0
+                ],
+                "C": 9,
+                "W12": [
+                  0,
+                  2,
+                  14,
+                  0,
+                  17,
+                  16,
+                  0,
+                  0,
+                  0,
+                  4,
+                  1,
+                  6
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 59,
+            "mask": [
+              1,
+              1
+            ],
+            "key_sha256": "73d7b342581b72eb3df2071680b630463cc60121fc51ba829c4a86cd58c2e4b5",
+            "final_entry": [
+              1,
+              1,
+              16,
+              0
+            ],
+            "final_jet_term_id": 2231,
+            "term_count": 1,
+            "phi_block_offset": 2714,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 2228,
+                "raw_index": 2,
+                "mask": [
+                  1,
+                  1
+                ],
+                "entry_key": [
+                  16,
+                  0
+                ],
+                "C": 9,
+                "W12": [
+                  0,
+                  17,
+                  5,
+                  0,
+                  2,
+                  3,
+                  0,
+                  0,
+                  0,
+                  4,
+                  18,
+                  13
+                ]
+              }
+            ]
+          },
+          {
+            "bucket_index": 60,
+            "mask": [
+              1,
+              1
+            ],
+            "key_sha256": "00291d28af9049d1a1155ef459c384641f3a85fa3f343cfb46039e08722aed4a",
+            "final_entry": [
+              1,
+              1,
+              16,
+              -6
+            ],
+            "final_jet_term_id": 2239,
+            "term_count": 1,
+            "phi_block_offset": 2760,
+            "S_b_dim": 2,
+            "terms": [
+              {
+                "occurrence_index": 0,
+                "tape_term_id": 2236,
+                "raw_index": 0,
+                "mask": [
+                  1,
+                  1
+                ],
+                "entry_key": [
+                  16,
+                  -6
+                ],
+                "C": 9,
+                "W12": [
+                  0,
+                  2,
+                  3,
+                  0,
+                  2,
+                  14,
+                  11,
+                  17,
+                  7,
+                  8,
+                  16,
+                  7
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "leaf_schema": [
+        {
+          "term_id": 0,
+          "mask": [
+            0,
+            0
+          ],
+          "D": 8,
+          "limit": 2,
+          "key": [
+            0,
+            0
+          ],
+          "u1": 0,
+          "u2": 0,
+          "slot": 0,
+          "z_indices": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hf": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "offset": 0,
+          "vlen": 45,
+          "stride": 360
+        },
+        {
+          "term_id": 2,
+          "mask": [
+            0,
+            1
+          ],
+          "D": 8,
+          "limit": 2,
+          "key": [
+            0,
+            -1
+          ],
+          "u1": 0,
+          "u2": -1,
+          "slot": 0,
+          "z_indices": [
+            8,
+            3,
+            1,
+            2
+          ],
+          "hf": [
+            0,
+            18,
+            18,
+            17
+          ],
+          "offset": 360,
+          "vlen": 45,
+          "stride": 360
+        },
+        {
+          "term_id": 3,
+          "mask": [
+            0,
+            1
+          ],
+          "D": 8,
+          "limit": 2,
+          "key": [
+            0,
+            1
+          ],
+          "u1": 0,
+          "u2": 1,
+          "slot": 0,
+          "z_indices": [
+            5,
+            10,
+            12,
+            11
+          ],
+          "hf": [
+            0,
+            1,
+            1,
+            2
+          ],
+          "offset": 720,
+          "vlen": 45,
+          "stride": 360
+        },
+        {
+          "term_id": 6,
+          "mask": [
+            1,
+            0
+          ],
+          "D": 8,
+          "limit": 2,
+          "key": [
+            0,
+            -1
+          ],
+          "u1": -1,
+          "u2": 0,
+          "slot": 0,
+          "z_indices": [
+            3,
+            5,
+            11,
+            1
+          ],
+          "hf": [
+            18,
+            0,
+            18,
+            18
+          ],
+          "offset": 1080,
+          "vlen": 45,
+          "stride": 360
+        },
+        {
+          "term_id": 7,
+          "mask": [
+            1,
+            0
+          ],
+          "D": 8,
+          "limit": 2,
+          "key": [
+            0,
+            1
+          ],
+          "u1": 1,
+          "u2": 0,
+          "slot": 0,
+          "z_indices": [
+            10,
+            8,
+            2,
+            12
+          ],
+          "hf": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "offset": 1440,
+          "vlen": 45,
+          "stride": 360
+        },
+        {
+          "term_id": 10,
+          "mask": [
+            1,
+            1
+          ],
+          "D": 8,
+          "limit": 2,
+          "key": [
+            0,
+            -2
+          ],
+          "u1": -1,
+          "u2": -1,
+          "slot": 0,
+          "z_indices": [
+            11,
+            8,
+            12,
+            3
+          ],
+          "hf": [
+            18,
+            18,
+            17,
+            16
+          ],
+          "offset": 1800,
+          "vlen": 45,
+          "stride": 360
+        },
+        {
+          "term_id": 11,
+          "mask": [
+            1,
+            1
+          ],
+          "D": 8,
+          "limit": 2,
+          "key": [
+            0,
+            0
+          ],
+          "u1": -1,
+          "u2": 1,
+          "slot": 0,
+          "z_indices": [
+            8,
+            2,
+            10,
+            12
+          ],
+          "hf": [
+            18,
+            1,
+            0,
+            1
+          ],
+          "offset": 2160,
+          "vlen": 45,
+          "stride": 360
+        },
+        {
+          "term_id": 12,
+          "mask": [
+            1,
+            1
+          ],
+          "D": 8,
+          "limit": 2,
+          "key": [
+            0,
+            0
+          ],
+          "u1": 1,
+          "u2": -1,
+          "slot": 1,
+          "z_indices": [
+            5,
+            11,
+            3,
+            1
+          ],
+          "hf": [
+            1,
+            18,
+            0,
+            18
+          ],
+          "offset": 2520,
+          "vlen": 45,
+          "stride": 360
+        },
+        {
+          "term_id": 13,
+          "mask": [
+            1,
+            1
+          ],
+          "D": 8,
+          "limit": 2,
+          "key": [
+            0,
+            2
+          ],
+          "u1": 1,
+          "u2": 1,
+          "slot": 0,
+          "z_indices": [
+            2,
+            5,
+            1,
+            10
+          ],
+          "hf": [
+            1,
+            1,
+            2,
+            3
+          ],
+          "offset": 2880,
+          "vlen": 45,
+          "stride": 360
+        },
+        {
+          "term_id": 18,
+          "mask": [
+            0,
+            0
+          ],
+          "D": 4,
+          "limit": 0,
+          "key": [
+            0,
+            0
+          ],
+          "u1": 0,
+          "u2": 0,
+          "slot": 0,
+          "z_indices": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hf": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "offset": 3240,
+          "vlen": 15,
+          "stride": 120
+        },
+        {
+          "term_id": 20,
+          "mask": [
+            0,
+            1
+          ],
+          "D": 4,
+          "limit": 0,
+          "key": [
+            0,
+            -1
+          ],
+          "u1": 0,
+          "u2": -1,
+          "slot": 0,
+          "z_indices": [
+            8,
+            3,
+            1,
+            2
+          ],
+          "hf": [
+            0,
+            18,
+            18,
+            17
+          ],
+          "offset": 3360,
+          "vlen": 15,
+          "stride": 120
+        },
+        {
+          "term_id": 21,
+          "mask": [
+            0,
+            1
+          ],
+          "D": 4,
+          "limit": 0,
+          "key": [
+            0,
+            1
+          ],
+          "u1": 0,
+          "u2": 1,
+          "slot": 0,
+          "z_indices": [
+            5,
+            10,
+            12,
+            11
+          ],
+          "hf": [
+            0,
+            1,
+            1,
+            2
+          ],
+          "offset": 3480,
+          "vlen": 15,
+          "stride": 120
+        },
+        {
+          "term_id": 24,
+          "mask": [
+            1,
+            0
+          ],
+          "D": 4,
+          "limit": 0,
+          "key": [
+            0,
+            -1
+          ],
+          "u1": -1,
+          "u2": 0,
+          "slot": 0,
+          "z_indices": [
+            3,
+            5,
+            11,
+            1
+          ],
+          "hf": [
+            18,
+            0,
+            18,
+            18
+          ],
+          "offset": 3600,
+          "vlen": 15,
+          "stride": 120
+        },
+        {
+          "term_id": 25,
+          "mask": [
+            1,
+            0
+          ],
+          "D": 4,
+          "limit": 0,
+          "key": [
+            0,
+            1
+          ],
+          "u1": 1,
+          "u2": 0,
+          "slot": 0,
+          "z_indices": [
+            10,
+            8,
+            2,
+            12
+          ],
+          "hf": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "offset": 3720,
+          "vlen": 15,
+          "stride": 120
+        },
+        {
+          "term_id": 28,
+          "mask": [
+            1,
+            1
+          ],
+          "D": 4,
+          "limit": 0,
+          "key": [
+            0,
+            -2
+          ],
+          "u1": -1,
+          "u2": -1,
+          "slot": 0,
+          "z_indices": [
+            11,
+            8,
+            12,
+            3
+          ],
+          "hf": [
+            18,
+            18,
+            17,
+            16
+          ],
+          "offset": 3840,
+          "vlen": 15,
+          "stride": 120
+        },
+        {
+          "term_id": 29,
+          "mask": [
+            1,
+            1
+          ],
+          "D": 4,
+          "limit": 0,
+          "key": [
+            0,
+            0
+          ],
+          "u1": -1,
+          "u2": 1,
+          "slot": 0,
+          "z_indices": [
+            8,
+            2,
+            10,
+            12
+          ],
+          "hf": [
+            18,
+            1,
+            0,
+            1
+          ],
+          "offset": 3960,
+          "vlen": 15,
+          "stride": 120
+        },
+        {
+          "term_id": 30,
+          "mask": [
+            1,
+            1
+          ],
+          "D": 4,
+          "limit": 0,
+          "key": [
+            0,
+            0
+          ],
+          "u1": 1,
+          "u2": -1,
+          "slot": 1,
+          "z_indices": [
+            5,
+            11,
+            3,
+            1
+          ],
+          "hf": [
+            1,
+            18,
+            0,
+            18
+          ],
+          "offset": 4080,
+          "vlen": 15,
+          "stride": 120
+        },
+        {
+          "term_id": 31,
+          "mask": [
+            1,
+            1
+          ],
+          "D": 4,
+          "limit": 0,
+          "key": [
+            0,
+            2
+          ],
+          "u1": 1,
+          "u2": 1,
+          "slot": 0,
+          "z_indices": [
+            2,
+            5,
+            1,
+            10
+          ],
+          "hf": [
+            1,
+            1,
+            2,
+            3
+          ],
+          "offset": 4200,
+          "vlen": 15,
+          "stride": 120
+        },
+        {
+          "term_id": 247,
+          "mask": [
+            0,
+            0
+          ],
+          "D": 2,
+          "limit": 0,
+          "key": [
+            0,
+            0
+          ],
+          "u1": 0,
+          "u2": 0,
+          "slot": 0,
+          "z_indices": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hf": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "offset": 4320,
+          "vlen": 6,
+          "stride": 48
+        },
+        {
+          "term_id": 249,
+          "mask": [
+            0,
+            1
+          ],
+          "D": 2,
+          "limit": 0,
+          "key": [
+            0,
+            -1
+          ],
+          "u1": 0,
+          "u2": -1,
+          "slot": 0,
+          "z_indices": [
+            8,
+            3,
+            1,
+            2
+          ],
+          "hf": [
+            0,
+            18,
+            18,
+            17
+          ],
+          "offset": 4368,
+          "vlen": 6,
+          "stride": 48
+        },
+        {
+          "term_id": 250,
+          "mask": [
+            0,
+            1
+          ],
+          "D": 2,
+          "limit": 0,
+          "key": [
+            0,
+            1
+          ],
+          "u1": 0,
+          "u2": 1,
+          "slot": 0,
+          "z_indices": [
+            5,
+            10,
+            12,
+            11
+          ],
+          "hf": [
+            0,
+            1,
+            1,
+            2
+          ],
+          "offset": 4416,
+          "vlen": 6,
+          "stride": 48
+        },
+        {
+          "term_id": 253,
+          "mask": [
+            1,
+            0
+          ],
+          "D": 2,
+          "limit": 0,
+          "key": [
+            0,
+            -1
+          ],
+          "u1": -1,
+          "u2": 0,
+          "slot": 0,
+          "z_indices": [
+            3,
+            5,
+            11,
+            1
+          ],
+          "hf": [
+            18,
+            0,
+            18,
+            18
+          ],
+          "offset": 4464,
+          "vlen": 6,
+          "stride": 48
+        },
+        {
+          "term_id": 254,
+          "mask": [
+            1,
+            0
+          ],
+          "D": 2,
+          "limit": 0,
+          "key": [
+            0,
+            1
+          ],
+          "u1": 1,
+          "u2": 0,
+          "slot": 0,
+          "z_indices": [
+            10,
+            8,
+            2,
+            12
+          ],
+          "hf": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "offset": 4512,
+          "vlen": 6,
+          "stride": 48
+        },
+        {
+          "term_id": 257,
+          "mask": [
+            1,
+            1
+          ],
+          "D": 2,
+          "limit": 0,
+          "key": [
+            0,
+            -2
+          ],
+          "u1": -1,
+          "u2": -1,
+          "slot": 0,
+          "z_indices": [
+            11,
+            8,
+            12,
+            3
+          ],
+          "hf": [
+            18,
+            18,
+            17,
+            16
+          ],
+          "offset": 4560,
+          "vlen": 6,
+          "stride": 48
+        },
+        {
+          "term_id": 258,
+          "mask": [
+            1,
+            1
+          ],
+          "D": 2,
+          "limit": 0,
+          "key": [
+            0,
+            0
+          ],
+          "u1": -1,
+          "u2": 1,
+          "slot": 0,
+          "z_indices": [
+            8,
+            2,
+            10,
+            12
+          ],
+          "hf": [
+            18,
+            1,
+            0,
+            1
+          ],
+          "offset": 4608,
+          "vlen": 6,
+          "stride": 48
+        },
+        {
+          "term_id": 259,
+          "mask": [
+            1,
+            1
+          ],
+          "D": 2,
+          "limit": 0,
+          "key": [
+            0,
+            0
+          ],
+          "u1": 1,
+          "u2": -1,
+          "slot": 1,
+          "z_indices": [
+            5,
+            11,
+            3,
+            1
+          ],
+          "hf": [
+            1,
+            18,
+            0,
+            18
+          ],
+          "offset": 4656,
+          "vlen": 6,
+          "stride": 48
+        },
+        {
+          "term_id": 260,
+          "mask": [
+            1,
+            1
+          ],
+          "D": 2,
+          "limit": 0,
+          "key": [
+            0,
+            2
+          ],
+          "u1": 1,
+          "u2": 1,
+          "slot": 0,
+          "z_indices": [
+            2,
+            5,
+            1,
+            10
+          ],
+          "hf": [
+            1,
+            1,
+            2,
+            3
+          ],
+          "offset": 4704,
+          "vlen": 6,
+          "stride": 48
+        },
+        {
+          "term_id": 837,
+          "mask": [
+            0,
+            0
+          ],
+          "D": 1,
+          "limit": 0,
+          "key": [
+            0,
+            0
+          ],
+          "u1": 0,
+          "u2": 0,
+          "slot": 0,
+          "z_indices": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hf": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "offset": 4752,
+          "vlen": 3,
+          "stride": 24
+        },
+        {
+          "term_id": 839,
+          "mask": [
+            0,
+            1
+          ],
+          "D": 1,
+          "limit": 0,
+          "key": [
+            0,
+            -1
+          ],
+          "u1": 0,
+          "u2": -1,
+          "slot": 0,
+          "z_indices": [
+            8,
+            3,
+            1,
+            2
+          ],
+          "hf": [
+            0,
+            18,
+            18,
+            17
+          ],
+          "offset": 4776,
+          "vlen": 3,
+          "stride": 24
+        },
+        {
+          "term_id": 840,
+          "mask": [
+            0,
+            1
+          ],
+          "D": 1,
+          "limit": 0,
+          "key": [
+            0,
+            1
+          ],
+          "u1": 0,
+          "u2": 1,
+          "slot": 0,
+          "z_indices": [
+            5,
+            10,
+            12,
+            11
+          ],
+          "hf": [
+            0,
+            1,
+            1,
+            2
+          ],
+          "offset": 4800,
+          "vlen": 3,
+          "stride": 24
+        },
+        {
+          "term_id": 843,
+          "mask": [
+            1,
+            0
+          ],
+          "D": 1,
+          "limit": 0,
+          "key": [
+            0,
+            -1
+          ],
+          "u1": -1,
+          "u2": 0,
+          "slot": 0,
+          "z_indices": [
+            3,
+            5,
+            11,
+            1
+          ],
+          "hf": [
+            18,
+            0,
+            18,
+            18
+          ],
+          "offset": 4824,
+          "vlen": 3,
+          "stride": 24
+        },
+        {
+          "term_id": 844,
+          "mask": [
+            1,
+            0
+          ],
+          "D": 1,
+          "limit": 0,
+          "key": [
+            0,
+            1
+          ],
+          "u1": 1,
+          "u2": 0,
+          "slot": 0,
+          "z_indices": [
+            10,
+            8,
+            2,
+            12
+          ],
+          "hf": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "offset": 4848,
+          "vlen": 3,
+          "stride": 24
+        },
+        {
+          "term_id": 847,
+          "mask": [
+            1,
+            1
+          ],
+          "D": 1,
+          "limit": 0,
+          "key": [
+            0,
+            -2
+          ],
+          "u1": -1,
+          "u2": -1,
+          "slot": 0,
+          "z_indices": [
+            11,
+            8,
+            12,
+            3
+          ],
+          "hf": [
+            18,
+            18,
+            17,
+            16
+          ],
+          "offset": 4872,
+          "vlen": 3,
+          "stride": 24
+        },
+        {
+          "term_id": 848,
+          "mask": [
+            1,
+            1
+          ],
+          "D": 1,
+          "limit": 0,
+          "key": [
+            0,
+            0
+          ],
+          "u1": -1,
+          "u2": 1,
+          "slot": 0,
+          "z_indices": [
+            8,
+            2,
+            10,
+            12
+          ],
+          "hf": [
+            18,
+            1,
+            0,
+            1
+          ],
+          "offset": 4896,
+          "vlen": 3,
+          "stride": 24
+        },
+        {
+          "term_id": 849,
+          "mask": [
+            1,
+            1
+          ],
+          "D": 1,
+          "limit": 0,
+          "key": [
+            0,
+            0
+          ],
+          "u1": 1,
+          "u2": -1,
+          "slot": 1,
+          "z_indices": [
+            5,
+            11,
+            3,
+            1
+          ],
+          "hf": [
+            1,
+            18,
+            0,
+            18
+          ],
+          "offset": 4920,
+          "vlen": 3,
+          "stride": 24
+        },
+        {
+          "term_id": 850,
+          "mask": [
+            1,
+            1
+          ],
+          "D": 1,
+          "limit": 0,
+          "key": [
+            0,
+            2
+          ],
+          "u1": 1,
+          "u2": 1,
+          "slot": 0,
+          "z_indices": [
+            2,
+            5,
+            1,
+            10
+          ],
+          "hf": [
+            1,
+            1,
+            2,
+            3
+          ],
+          "offset": 4944,
+          "vlen": 3,
+          "stride": 24
+        }
+      ],
+      "leaf_schema_sha256": "db77ae872f79ffc4af00a41324fcd45a81326d612b6366d1a091dc7010dc9e68",
+      "output_order": {
+        "direct_to_wren_formula": "direct[d0,d1,d2,d3]=wren[2-d0,2-d1,2-d2,2-d3]",
+        "perm_direct_row_for_wren_row": [
+          80,
+          79,
+          78,
+          77,
+          76,
+          75,
+          74,
+          73,
+          72,
+          71,
+          70,
+          69,
+          68,
+          67,
+          66,
+          65,
+          64,
+          63,
+          62,
+          61,
+          60,
+          59,
+          58,
+          57,
+          56,
+          55,
+          54,
+          53,
+          52,
+          51,
+          50,
+          49,
+          48,
+          47,
+          46,
+          45,
+          44,
+          43,
+          42,
+          41,
+          40,
+          39,
+          38,
+          37,
+          36,
+          35,
+          34,
+          33,
+          32,
+          31,
+          30,
+          29,
+          28,
+          27,
+          26,
+          25,
+          24,
+          23,
+          22,
+          21,
+          20,
+          19,
+          18,
+          17,
+          16,
+          15,
+          14,
+          13,
+          12,
+          11,
+          10,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0,
+          161,
+          160,
+          159,
+          158,
+          157,
+          156,
+          155,
+          154,
+          153,
+          152,
+          151,
+          150,
+          149,
+          148,
+          147,
+          146,
+          145,
+          144,
+          143,
+          142,
+          141,
+          140,
+          139,
+          138,
+          137,
+          136,
+          135,
+          134,
+          133,
+          132,
+          131,
+          130,
+          129,
+          128,
+          127,
+          126,
+          125,
+          124,
+          123,
+          122,
+          121,
+          120,
+          119,
+          118,
+          117,
+          116,
+          115,
+          114,
+          113,
+          112,
+          111,
+          110,
+          109,
+          108,
+          107,
+          106,
+          105,
+          104,
+          103,
+          102,
+          101,
+          100,
+          99,
+          98,
+          97,
+          96,
+          95,
+          94,
+          93,
+          92,
+          91,
+          90,
+          89,
+          88,
+          87,
+          86,
+          85,
+          84,
+          83,
+          82,
+          81,
+          242,
+          241,
+          240,
+          239,
+          238,
+          237,
+          236,
+          235,
+          234,
+          233,
+          232,
+          231,
+          230,
+          229,
+          228,
+          227,
+          226,
+          225,
+          224,
+          223,
+          222,
+          221,
+          220,
+          219,
+          218,
+          217,
+          216,
+          215,
+          214,
+          213,
+          212,
+          211,
+          210,
+          209,
+          208,
+          207,
+          206,
+          205,
+          204,
+          203,
+          202,
+          201,
+          200,
+          199,
+          198,
+          197,
+          196,
+          195,
+          194,
+          193,
+          192,
+          191,
+          190,
+          189,
+          188,
+          187,
+          186,
+          185,
+          184,
+          183,
+          182,
+          181,
+          180,
+          179,
+          178,
+          177,
+          176,
+          175,
+          174,
+          173,
+          172,
+          171,
+          170,
+          169,
+          168,
+          167,
+          166,
+          165,
+          164,
+          163,
+          162,
+          323,
+          322,
+          321,
+          320,
+          319,
+          318,
+          317,
+          316,
+          315,
+          314,
+          313,
+          312,
+          311,
+          310,
+          309,
+          308,
+          307,
+          306,
+          305,
+          304,
+          303,
+          302,
+          301,
+          300,
+          299,
+          298,
+          297,
+          296,
+          295,
+          294,
+          293,
+          292,
+          291,
+          290,
+          289,
+          288,
+          287,
+          286,
+          285,
+          284,
+          283,
+          282,
+          281,
+          280,
+          279,
+          278,
+          277,
+          276,
+          275,
+          274,
+          273,
+          272,
+          271,
+          270,
+          269,
+          268,
+          267,
+          266,
+          265,
+          264,
+          263,
+          262,
+          261,
+          260,
+          259,
+          258,
+          257,
+          256,
+          255,
+          254,
+          253,
+          252,
+          251,
+          250,
+          249,
+          248,
+          247,
+          246,
+          245,
+          244,
+          243,
+          404,
+          403,
+          402,
+          401,
+          400,
+          399,
+          398,
+          397,
+          396,
+          395,
+          394,
+          393,
+          392,
+          391,
+          390,
+          389,
+          388,
+          387,
+          386,
+          385,
+          384,
+          383,
+          382,
+          381,
+          380,
+          379,
+          378,
+          377,
+          376,
+          375,
+          374,
+          373,
+          372,
+          371,
+          370,
+          369,
+          368,
+          367,
+          366,
+          365,
+          364,
+          363,
+          362,
+          361,
+          360,
+          359,
+          358,
+          357,
+          356,
+          355,
+          354,
+          353,
+          352,
+          351,
+          350,
+          349,
+          348,
+          347,
+          346,
+          345,
+          344,
+          343,
+          342,
+          341,
+          340,
+          339,
+          338,
+          337,
+          336,
+          335,
+          334,
+          333,
+          332,
+          331,
+          330,
+          329,
+          328,
+          327,
+          326,
+          325,
+          324
+        ],
+        "value_perm_mask_exact": true,
+        "value_perm_all_exact": true,
+        "wrong_order_negative_mismatches": 114088,
+        "wrong_order_all_negative_mismatches": 234858
+      },
+      "ranks": {
+        "R_global": 455,
+        "R_mask": 91,
+        "R_global_zero_rows": 1281,
+        "R_mask_zero_rows": 273,
+        "S_rank_on_R_global_zero_rows": 93,
+        "S_rank_on_R_mask_zero_rows": 21,
+        "S_global_dim": 186,
+        "S_mask_dim": 42,
+        "O_S_global": 77,
+        "O_S_mask": 17,
+        "O_int_global": 51,
+        "O_int_mask": 11,
+        "A_sum_global": 29,
+        "A_sum_mask": 19,
+        "A_sum_O_global": 105,
+        "A_sum_O_mask": 35,
+        "A_sum_O_P_col": 105,
+        "A_sum_P_col": 29,
+        "O_from_P_col": 77,
+        "J_mask": 147,
+        "J_all": 305,
+        "Jz_mask": 91,
+        "Jv_mask": 56,
+        "Jz_all": 229,
+        "Jv_all": 240,
+        "intersection_global": 51,
+        "intersection_mask": 11,
+        "J_S_mask": 11,
+        "J_S_global": 51,
+        "union_mask": 27,
+        "increment_mask": 10,
+        "union_global": 122,
+        "increment_global": 45,
+        "L_rows_mask": 388,
+        "L_rows_global": 328,
+        "LJ_mask_rank": 10,
+        "LJ_global_rank": 45,
+        "LJ_mask_nonzero": 1291,
+        "LJ_global_nonzero": 15047,
+        "LJ_full_mask_rank": 136,
+        "LJ_full_global_rank": 254,
+        "LJz_full_mask_rank": 80,
+        "LJv_full_mask_rank": 56,
+        "LJz_full_global_rank": 178,
+        "LJv_full_global_rank": 210,
+        "O_cap_J_full_mask": 11,
+        "O_cap_J_full_global": 51,
+        "O_cap_JS_mask": 1,
+        "O_cap_JS_global": 6,
+        "LJ_full_mask_union": 136,
+        "LJ_full_global_union": 254
+      },
+      "consistency": {
+        "chain_rule_mask_mismatches": 0,
+        "chain_rule_all_mismatches": 0,
+        "B_global_R_equals_Jz": true,
+        "B_mask_R_equals_Jz": true,
+        "R_raw_rows_equal_Zfinal": true,
+        "R_zero_rows_exact_reg_pure_layout": true,
+        "R_global_T_int_equals_S_int": true,
+        "R_mask_T_int_equals_S_int": true,
+        "Jz_S_mask_equals_O_int": true,
+        "Jz_S_global_equals_O_int": true,
+        "P_rank": 186,
+        "P_columns_in_S": true,
+        "generators_in_S": 186,
+        "raw_phi_materialize_checks": 145,
+        "raw_phi_materialize_exact": true,
+        "wrong_bucket_order_mismatches": 13540,
+        "drop_Jv_mismatches_mask": 34984,
+        "drop_Jz_mismatches_mask": 73504,
+        "full_S_section_obstructed_global": true,
+        "full_S_section_obstructed_mask": true,
+        "L_mask_orth_O": true,
+        "L_global_orth_O": true,
+        "L_mask_full_row_rank": true,
+        "L_global_full_row_rank": true,
+        "O_from_S_equals_O_global": true,
+        "O_from_S_mask_equals_O_mask": true
+      },
+      "shapes": {
+        "R_global": [
+          2806,
+          4968
+        ],
+        "R_mask": [
+          598,
+          4968
+        ],
+        "Z_final": [
+          793,
+          4968
+        ],
+        "V_final": [
+          732,
+          4968
+        ],
+        "S_global": [
+          2806,
+          186
+        ],
+        "S_mask": [
+          598,
+          42
+        ],
+        "O_S_global": [
+          405,
+          186
+        ],
+        "O_S_mask": [
+          405,
+          42
+        ],
+        "T_int_global": [
+          4968,
+          51
+        ],
+        "T_int_mask": [
+          4968,
+          11
+        ],
+        "S_int_global": [
+          2806,
+          51
+        ],
+        "S_int_mask": [
+          598,
+          11
+        ],
+        "J_S_global": [
+          405,
+          51
+        ],
+        "J_S_mask": [
+          405,
+          11
+        ],
+        "J_mask_direct": [
+          405,
+          4968
+        ],
+        "J_all_direct": [
+          405,
+          4968
+        ],
+        "L_mask": [
+          388,
+          405
+        ],
+        "L_global": [
+          328,
+          405
+        ],
+        "LJ_mask": [
+          388,
+          11
+        ],
+        "LJ_global": [
+          328,
+          51
+        ],
+        "LJ_full_mask": [
+          388,
+          4968
+        ],
+        "LJ_full_global": [
+          328,
+          4968
+        ]
+      },
+      "matrix_sha256": {
+        "R_global": "81c29898c7b00b4a99917c190414a6079e2dcd55d1683a4d9b65695580528e3f",
+        "R_mask": "51f5770f6bb2801becd038eb0daffd7b1d0f9e871ae56ad1a08d9dadedf2d69e",
+        "Z_final": "c5ce61115038251e46a40430bcd0ffaeef8bcd10aa5e06eb2765257e4c6255df",
+        "V_final": "1da7188c08d2d76c0bea6908001e1f044c748c41690a920f0f961a53c34d3af2",
+        "S_global": "6cb95acb3a26f1b292ce26da43a86f42551510684c1dc11301c9087fd1113768",
+        "S_mask": "d02f0f958402e87820059d2c94316425a9aa479cbd5f8ba56902c662ceaf300d",
+        "O_S_global": "79d947cc00a3bb3540645a70fdc5e69277ad11383b2c65948bdc103d24bdbdb4",
+        "O_S_mask": "5234c38e7aec3e08cc327dbc7c50f50bc5a52f7a6bad3b52eb95a9f53eadb53a",
+        "J_mask_direct": "c36a6e6343bf4d8f44d03563819fb16c7004bde2a25ea2b62783e227dbcb951e",
+        "J_all_direct": "13da0f326c1bfe2bcace31916762cc5b10832a00eddca87ae4af04926c10cf03",
+        "J_mask_nat": "c125e7ee8b74ffcf1a12fe6eefb24734d78447dbc1a6f0d4cc8616da19679b6d",
+        "J_all_nat": "f05eccd2407bedc264381a7eadd8bf0c3ca457d183df6b04599fdc547f032953",
+        "Jz_mask": "cd0dd28301a97cfe2676ea94b5f7c03bd50aa1de33fc8ddefdb664fb48734570",
+        "Jv_mask": "b6799d7a197c472433776d52c10c579583b07986bdfc9d30836c1db0433e2e95",
+        "Jz_all": "fe3de06d0277dc96f8bfca81483fbaa5089f8480472fe551ebcf3e650bd4a62c",
+        "Jv_all": "c8b4801c74b6ec24f2bde16336ef9c73a5b3b5e48cc44ba6054f8c5aac29db47",
+        "P_col": "6ecf64bc56b157e44eeb0223a1ffa74ffe3e613adb9f35759c5c796b96afae95",
+        "S_int_mask": "4b587d4cb3406bbb103ec260e364a3dab46672e40bebe10c92d9cec9efad74ce",
+        "S_int_global": "4418a04622f698d0839051b2ee70fefa83abb4282466303b4bd554368b6de3c0",
+        "J_S_mask": "cb067d167b99d0f45565a3f29fa86b0dfe3d8f467911021da258b7233baad702",
+        "J_S_global": "67624b985351bca06c6aa52398f0bee738260bc974f91d3bedeefe1ae4ebb969",
+        "O_int_mask": "84d6bac5df967e482deeeb912c0b9f0e14d43281078fd1b5f4c3974471a5c6db",
+        "O_int_global": "0ee0da7cf167c79c8c4a902736ed518ce202413ff170b006bc91c9f79486b497",
+        "T_int_mask": "7745731bb33965d46d90de7f35f6455bd573728c734c906bb71fe71de07da567",
+        "T_int_global": "f4168a200ca49e3f46c53f03436f3b8e30cd02095a6fd3a29f0d260f2f9ebedf",
+        "L_mask": "c5640f9d18e797d12dd5687e407585420c245f350ab7fa7e8307635d201b563d",
+        "L_global": "b8945c0bc6b8c2604aaef50b6d989bc6e60d5235fbdeca2cc33d10759c9c2327",
+        "LJ_mask": "8e8694326345f9117a508c78f174790f93aa03dbc290b94ded4d180bb8322ae2",
+        "LJ_global": "2ea46e3c4a38ac68849adae9f53228dcb641a4ab8d018698db39de1c38f8fee6"
+      },
+      "wall_seconds_internal": 98.25705450004898,
+      "curve": "canonical_p19_r13",
+      "wall_seconds_total": 99.81994600000326
+    }
+  ],
+  "limits": [
+    "Finite p19/r13 H16 exact seam only; no asymptotic/rho/Lp/100x/256-bit claim.",
+    "No full 4968x186 or 4968x42 section T with R*T=S_col exists: R has zero reg/pure rows where S has rank 21/93.",
+    "rank([A_sum; O]) = 105 is not rank(O); O_S=17 (mask00) and 77 (global).",
+    "chain rule is exact J=Jz+Jv with 0 mismatches; on S cap im(R), J=Jz+Jv adds 10/45 output dims outside im(O_S) (rank L J_S), and J_S - Jz_S = Jv_S is the value-factor contribution."
+  ]
+}
