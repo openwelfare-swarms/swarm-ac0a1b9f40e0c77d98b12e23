@@ -44,6 +44,12 @@ required on the scalar-recovery critical path once `(c, alpha, beta)` determines
 `D/dD` exactly. The only quadratic object that must be replaced on the scalar
 path is the label-sum evaluation.
 
+**Rho gate:** sub-\(r^2\) is not Pollard-rho advantage. For 256-bit order,
+rho is about \(2^{128}\) steps; shipping requires total charged work
+\(T(r)=o(r^{1/2})\) or a measured constant-factor win at matched order.
+The conditional local K-law bridge \(r^{51/26+o(1)}\) and the exact
+\(1.25r^2\) p15 route are stepping stones only.
+
 ---
 
 ## 2. Core structural breakthroughs
