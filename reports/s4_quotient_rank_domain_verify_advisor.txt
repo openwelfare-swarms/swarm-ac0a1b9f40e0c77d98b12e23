@@ -1,0 +1,94 @@
+All rank pairs below are **global / mask00**. The reported numbers are algebraically consistent. The main qualification is that the reachable subspace is intrinsic, but the output comparison through a chosen section need not be.
+
+## 1. Rank-domain reconciliation
+
+Let \(U=OB_S\), where \(B_S\) is a basis matrix for the applicable Wren subspace, and let \(V=PJ_{\mathrm{Brine}}\).
+
+The vertical stack satisfies
+\[
+105=\operatorname{rank}\begin{bmatrix}A_{\rm sum}\\O\end{bmatrix}_{|S}.
+\]
+It implies only
+\[
+76=105-29\leq\operatorname{rank}(O|_S)\leq105.
+\]
+The independently measured rank is **77**, not 105. The two restricted row spaces overlap in \(29+77-105=1\) dimension. The mask00 output rank is independently 17.
+
+For the horizontal concatenation, the results reconcile as follows:
+
+| Comparison | Wren rank | Brine rank | Joint rank | Intersection | Increment |
+|---|---:|---:|---:|---:|---:|
+| Global full | 77 | 305 | 331 | 51 | 254 |
+| Mask00 full | 17 | 147 | 153 | 11 | 136 |
+| Global section | 51 | 51 | 96 | 6 | 45 |
+| Mask00 section | 11 | 11 | 21 | 1 | 10 |
+
+Thus **254/136 independent Brine output directions modulo the fixed-value Wren image** are established, not that every Brine direction lies outside it.
+
+The identities
+\[
+\dim(\operatorname{im}U\cap\operatorname{im}V)
+=r_U+r_V-r_{[U\,V]},
+\]
+\[
+r_{[U\,V]}-r_U=\operatorname{rank}(L_UV)
+\]
+are forced provided \(\ker L_U=\operatorname{im}U\). The individual ranks alone do **not** determine the joint rank or intersection.
+
+## 2. Chain rule and section obstruction
+
+For the executed branch, the differential is
+\[
+J=D_zF\,D_xz+D_vF\,D_xv=T_z+T_v.
+\]
+The stipulated zero-entry residual verifies this decomposition. Component ranks need not add: globally \(229+240>305\); on mask00, equality \(91+56=147\) forces disjoint component images.
+
+Let \(Q\) select the zero rows of \(R\). Then
+\[
+QR=0,\qquad \operatorname{rank}(QB_S)=93/21>0.
+\]
+Consequently \(RT=B_S\) is impossible.
+
+The maximal reachable subspace is exactly
+\[
+S_{\rm int}=S\cap\operatorname{im}R,
+\]
+with dimensions **51/11**. Maximality can be certified by the joint ranks \(\operatorname{rank}[R\,B_S]=590/122\).
+
+**Section non-uniqueness matters.** Every alternative lift has the form
+\[
+T'=T_{\rm int}+K,\qquad RK=0.
+\]
+Its Brine output changes by \(JK\). Exact output independence requires \(J\ker R=0\); projected-output independence requires \(L_{O_{\rm int}}J\ker R=0\).
+
+Indeed, mask00 necessarily violates the latter:
+\[
+\dim L_{O_{\rm int}}J(\ker R)\ge147-91-11=45.
+\]
+One can therefore alter a dependent projected column to increase the sectional increment from 10 to 11. The reported 10 is a valid **chosen-section result**, not an intrinsic maximum.
+
+## 3. Decisive witnesses and controls
+
+Require exact arithmetic modulo 19 and retain:
+
+- **Alignment:** explicit five-grid digit-reversal permutation, with unpermuted and swapped-bucket failures against independently indexed outputs.
+- **Scope:** explicit 13-term and 61-term selections on identical terminal coordinates.
+- **Embedding:** global zero rows \(61\cdot21=1281\); compact mask00 \(13\cdot21=273\); full mask00 \(273+48\cdot46=2481\).
+- **Chain rule:** complete zero residual \(PJ_{\rm Brine}-T_z-T_v\), plus detected nonzero corruption.
+- **Section:** full-column-rank intersection bases, exact \(RT_{\rm int}=B_{\rm int}\), maximality certificates, and detected corruption outside \(\ker R\).
+- **Left nullspace:** \(L_UU=0\), \(\operatorname{rank}L_U=405-r_U\), and exact rank certificates for both increment calculations.
+
+A discrepancy between \(\operatorname{rank}[U\,V]-\operatorname{rank}U\) and \(\operatorname{rank}(L_UV)\) indicates a verification error: typically an incomplete annihilator, inconsistent restriction, misalignment, or confusion between ambient \(O\) and restricted \(U\).
+
+## 4. What remains unproved
+
+A sufficient-state quotient \(q\) must satisfy, for every admissible transition and reachable state,
+\[
+q(F_a(s))=\bar F_a(q(s)),\qquad
+G(s)=\bar G(q(s)).
+\]
+Initialization, merges, normalization and all relevant branch behavior must respect this equivalence. For linear transitions this requires kernel invariance and output annihilation.
+
+A quotient-native evaluator additionally needs direct quotient operations and a demonstrated total cost advantage, including preprocessing, transition work, storage and output reconstruction.
+
+**Conclusion:** The finite \(p=19,H=16\) observations establish a rank reconciliation, a strict lifting obstruction, and a maximal reachable intersection. They do not establish transition closure, section-independent output sufficiency, a cheaper evaluator, or generalization to other primes or cutoffs. The numerical matrix identities remain stipulated observations rather than independently reproduced computations.
