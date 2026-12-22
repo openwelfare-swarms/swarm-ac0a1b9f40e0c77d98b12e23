@@ -1,0 +1,294 @@
+{
+  "gate": "s4-mixed-cut-contraction",
+  "status": "Supported, not verified: exact shared pair-product contraction parity p19..p313, exact output flattening ranks, and exact support-preserving mixed-cut r^2 obstruction; field work > r^2 (no sub-r^2 or 100x claim).",
+  "definition": "K_{ijkl} has a mixed-cut decomposition on 01|23, 02|13, 03|12; each support-preserving summand is a Cartesian rectangle of a permutation-matrix support and therefore covers one point.",
+  "rows": [
+    {
+      "curve": "canonical_p19_r13",
+      "p": 19,
+      "r": 13,
+      "r2": 169,
+      "beta": 7,
+      "mixed_cut_shared_contraction_exact_405": true,
+      "flattening_ranks": {
+        "value": {
+          "01|23": 4,
+          "02|13": 4,
+          "03|12": 4
+        },
+        "derivatives": [
+          {
+            "01|23": 5,
+            "02|13": 5,
+            "03|12": 5
+          },
+          {
+            "01|23": 5,
+            "02|13": 5,
+            "03|12": 5
+          },
+          {
+            "01|23": 5,
+            "02|13": 5,
+            "03|12": 5
+          },
+          {
+            "01|23": 5,
+            "02|13": 5,
+            "03|12": 5
+          }
+        ]
+      },
+      "field_ops": {
+        "n": 39,
+        "value_only_precompute_muls": 780,
+        "all_five_precompute_muls": 2301,
+        "value_only_final_muls": 13689,
+        "all_five_final_muls": 68445,
+        "all_five_additions": 68040,
+        "all_five_total_muls": 70746,
+        "baseline_all_five_muls": 205335,
+        "all_five_muls_over_r2": 418.61538461538464,
+        "max_exact_matmul_bound": 54756
+      },
+      "k_flattening": {
+        "pair_determinants": {
+          "01": 6,
+          "02": 11,
+          "03": 5,
+          "12": 5,
+          "13": 2,
+          "23": 6
+        },
+        "pairwise_independent": true,
+        "support_size": 169,
+        "flattening_rank_all_three_cuts": 169,
+        "materialized_support": 169,
+        "materialized_rank_01_23": 169,
+        "row_nonzeros_one": true,
+        "col_nonzeros_one": true
+      },
+      "negative_control": {
+        "drop_derivative_transpose_mismatches": 12,
+        "perturbed_pair_table_mismatches": 7,
+        "degenerate_L1_eq_L0_rank_01_23": 13,
+        "degenerate_rank_drop": true,
+        "controls_pass": true
+      },
+      "output_sha256": "7d550556b5aaccd536b2e9a98f05565adcaed3f36fc977efdebbcda18391593a",
+      "wall_seconds": 0.017
+    },
+    {
+      "curve": "larger_p37_r31",
+      "p": 37,
+      "r": 31,
+      "r2": 961,
+      "beta": 12,
+      "mixed_cut_shared_contraction_exact_405": true,
+      "flattening_ranks": {
+        "value": {
+          "01|23": 1,
+          "02|13": 1,
+          "03|12": 1
+        },
+        "derivatives": [
+          {
+            "01|23": 2,
+            "02|13": 2,
+            "03|12": 2
+          },
+          {
+            "01|23": 2,
+            "02|13": 2,
+            "03|12": 2
+          },
+          {
+            "01|23": 2,
+            "02|13": 2,
+            "03|12": 2
+          },
+          {
+            "01|23": 2,
+            "02|13": 2,
+            "03|12": 2
+          }
+        ]
+      },
+      "field_ops": {
+        "n": 93,
+        "value_only_precompute_muls": 4371,
+        "all_five_precompute_muls": 13020,
+        "value_only_final_muls": 77841,
+        "all_five_final_muls": 389205,
+        "all_five_additions": 388800,
+        "all_five_total_muls": 402225,
+        "baseline_all_five_muls": 1167615,
+        "all_five_muls_over_r2": 418.5483870967742,
+        "max_exact_matmul_bound": 1245456
+      },
+      "k_flattening": {
+        "pair_determinants": {
+          "01": 13,
+          "02": 16,
+          "03": 28,
+          "12": 28,
+          "13": 15,
+          "23": 13
+        },
+        "pairwise_independent": true,
+        "support_size": 961,
+        "flattening_rank_all_three_cuts": 961
+      },
+      "negative_control": null,
+      "output_sha256": "04dc8584a4f96e0f24e6eed91013a56a60d20824c6303392cc4951272301ad6c",
+      "wall_seconds": 0.037
+    },
+    {
+      "curve": "larger_p67_r73",
+      "p": 67,
+      "r": 73,
+      "r2": 5329,
+      "beta": 3,
+      "mixed_cut_shared_contraction_exact_405": true,
+      "flattening_ranks": {
+        "value": {
+          "01|23": 4,
+          "02|13": 4,
+          "03|12": 4
+        },
+        "derivatives": [
+          {
+            "01|23": 6,
+            "02|13": 5,
+            "03|12": 6
+          },
+          {
+            "01|23": 6,
+            "02|13": 5,
+            "03|12": 6
+          },
+          {
+            "01|23": 6,
+            "02|13": 5,
+            "03|12": 6
+          },
+          {
+            "01|23": 6,
+            "02|13": 5,
+            "03|12": 6
+          }
+        ]
+      },
+      "field_ops": {
+        "n": 219,
+        "value_only_precompute_muls": 24090,
+        "all_five_precompute_muls": 72051,
+        "value_only_final_muls": 431649,
+        "all_five_final_muls": 2158245,
+        "all_five_additions": 2157840,
+        "all_five_total_muls": 2230296,
+        "baseline_all_five_muls": 6474735,
+        "all_five_muls_over_r2": 418.52054794520546,
+        "max_exact_matmul_bound": 23213124
+      },
+      "k_flattening": {
+        "pair_determinants": {
+          "01": 39,
+          "02": 4,
+          "03": 19,
+          "12": 19,
+          "13": 69,
+          "23": 39
+        },
+        "pairwise_independent": true,
+        "support_size": 5329,
+        "flattening_rank_all_three_cuts": 5329
+      },
+      "negative_control": null,
+      "output_sha256": "d81f771e93d1688731fd96c154f89d3bb1450ea2dc12a988f10922d9fabb9869",
+      "wall_seconds": 0.198
+    },
+    {
+      "curve": "larger_p313_r349",
+      "p": 313,
+      "r": 349,
+      "r2": 121801,
+      "beta": 17,
+      "mixed_cut_shared_contraction_exact_405": true,
+      "flattening_ranks": {
+        "value": {
+          "01|23": 4,
+          "02|13": 4,
+          "03|12": 4
+        },
+        "derivatives": [
+          {
+            "01|23": 6,
+            "02|13": 6,
+            "03|12": 6
+          },
+          {
+            "01|23": 6,
+            "02|13": 6,
+            "03|12": 6
+          },
+          {
+            "01|23": 6,
+            "02|13": 6,
+            "03|12": 6
+          },
+          {
+            "01|23": 6,
+            "02|13": 6,
+            "03|12": 6
+          }
+        ]
+      },
+      "field_ops": {
+        "n": 1047,
+        "value_only_precompute_muls": 548628,
+        "all_five_precompute_muls": 1644837,
+        "value_only_final_muls": 9865881,
+        "all_five_final_muls": 49329405,
+        "all_five_additions": 49329000,
+        "all_five_total_muls": 50974242,
+        "baseline_all_five_muls": 147988215,
+        "all_five_muls_over_r2": 418.50429799426934,
+        "max_exact_matmul_bound": 11856596544
+      },
+      "k_flattening": {
+        "pair_determinants": {
+          "01": 247,
+          "02": 109,
+          "03": 329,
+          "12": 329,
+          "13": 240,
+          "23": 247
+        },
+        "pairwise_independent": true,
+        "support_size": 121801,
+        "flattening_rank_all_three_cuts": 121801
+      },
+      "negative_control": null,
+      "output_sha256": "10babe2c52e02837736cfa33e6fa78d2e6685c981e50f2e6df3b1196eebf281f",
+      "wall_seconds": 7.258
+    }
+  ],
+  "advisor": {
+    "evidence": "reports/s4-mixed-cut-contraction-advisor.txt",
+    "prompt_sha256": "1d02004100190a0bf8ff6353dd9fcfd75c517eb4dc26d2186fedd0301c592960",
+    "summary": "Advisor: supplied p19 ranks 4 for S and 5 for derivatives on all cuts; general K is an r^2 x r^2 permutation on every cut, giving tight support-preserving mixed-cut width r^2; unrestricted cancellation remains unresolved. Shared pair-product contraction is exact but uses 405 r^2 final multiplications."
+  },
+  "conclusion": {
+    "sub_r2_shared_contraction": false,
+    "support_preserving_mixed_cut_width": "r^2 (tight)",
+    "unrestricted_cancellation_sub_r2": "not established",
+    "no_100x_rho_256b_claim": true
+  },
+  "receipt": {
+    "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python scripts/s4_mixed_cut_contraction.py",
+    "script_sha256": "e9de9a9b31684df71aa5b0af2a1faedf18e5a5d8ac6bc4c7504736a84f2bef7f",
+    "peak_rss_kib": 406440,
+    "wall_seconds": 7.512
+  }
+}

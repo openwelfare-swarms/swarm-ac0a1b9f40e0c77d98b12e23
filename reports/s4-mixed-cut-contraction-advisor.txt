@@ -1,0 +1,449 @@
+## 1. Definition of mixed-cut contraction
+
+Let \(K\) be the four-index coefficient tensor over \(\mathbb F_p\):
+
+\[
+K_{t_0t_1t_2t_3}
+=
+\sum_{h,j\in\mathbb Z_r}
+\prod_{f=0}^3
+[t_f=L_f(h,j)].
+\]
+
+The requested output is
+
+\[
+S_{abcd}=
+\sum_{t_0,t_1,t_2,t_3}
+K_{t_0t_1t_2t_3}
+F_a(t_0)F_b(t_1)F_c(t_2)F_d(t_3).
+\]
+
+A mixed-cut decomposition of \(K\) is an identity
+
+\[
+\begin{aligned}
+K_{ijkl}
+={}&\sum_{\nu=1}^{m_1}A^\nu_{ij}B^\nu_{kl}\\
+&+\sum_{\nu=1}^{m_2}C^\nu_{ik}D^\nu_{jl}\\
+&+\sum_{\nu=1}^{m_3}E^\nu_{il}G^\nu_{jk}.
+\end{aligned}
+\]
+
+Its width is \(m=m_1+m_2+m_3\).
+
+Each summand separates across one of the three cuts. For example, a summand of the first type contributes
+
+\[
+\left(\sum_{i,j}A^\nu_{ij}F(i)\otimes F(j)\right)
+\otimes
+\left(\sum_{k,l}B^\nu_{kl}F(k)\otimes F(l)\right).
+\]
+
+The derivative channels follow by replacing the appropriate occurrence of \(F\) with \(dF\).
+
+There are two materially different models:
+
+- **Support-preserving:** no summand produces coefficients outside \(\operatorname{supp}K\).
+- **Unrestricted:** summands may produce unwanted coefficients that cancel in the total.
+
+Furthermore, subquadratic width alone is insufficient for subquadratic arithmetic complexity: constructing and evaluating the pair factors must also cost \(o(r^2)\).
+
+## 2. Exact supplied-instance results
+
+Write \(D_f\) for the derivative channel with \(dF\) in slot \(f\).
+
+I evaluated all \(5\cdot81=405\) output coordinates modulo 19 and performed modular Gaussian elimination on each flattening.
+
+| Tensor | Nonzero coordinates | \(01\mid23\) | \(02\mid13\) | \(03\mid12\) |
+|---|---:|---:|---:|---:|
+| \(S\) | 6 | **4** | **4** | **4** |
+| \(D_0\) | 16 | **5** | **5** | **5** |
+| \(D_1\) | 16 | **5** | **5** | **5** |
+| \(D_2\) | 16 | **5** | **5** | **5** |
+| \(D_3\) | 16 | **5** | **5** | **5** |
+
+### Explicit rank certificate for \(S\)
+
+Using zero-based coordinate indices, the entire nonzero support is
+
+\[
+\boxed{
+S_{0000}=5,\qquad
+S_{0111}=S_{1011}=S_{1101}=S_{1110}=S_{2222}=9.
+}
+\]
+
+All other coordinates vanish modulo 19.
+
+Consequently, all three flattenings are identical. In pair-index order \(3a+b\), select rows \((0,3,4,8)\) and columns \((0,1,4,8)\). The resulting minor is
+
+\[
+\begin{pmatrix}
+5&0&0&0\\
+0&0&9&0\\
+0&9&0&0\\
+0&0&0&9
+\end{pmatrix}.
+\]
+
+Its determinant is
+
+\[
+-5\cdot9^3\equiv3\pmod{19}.
+\]
+
+Thus the rank is at least four. The only potentially nonzero rows are \(0,1,3,4,8\), and rows 1 and 3 coincide. Therefore the rank is at most four, proving equality.
+
+### Explicit rank certificate for the derivatives
+
+For each derivative flattening, transpose if necessary to put the differentiated slot on the row side, then order that slot first.
+
+Every resulting matrix has its support confined to the following four disjoint blocks:
+
+| Row indices | Column indices | Block determinant modulo 19 | Block rank |
+|---|---|---:|---:|
+| \(0,8\) | \(5,7\) | 0 | 1 |
+| \(1,3\) | \(2,6\) | 0 | 1 |
+| \(2,6\) | \(1,3\) | 0 | 1 |
+| \(5,7\) | \(0,8\) | 8 | 2 |
+
+Every block is nonzero. All entries outside these blocks vanish.
+
+For example, the blocks of \(D_0\) across \(01\mid23\) are
+
+\[
+\begin{pmatrix}2&17\\7&12\end{pmatrix},
+\quad
+\begin{pmatrix}2&17\\2&17\end{pmatrix},
+\quad
+\begin{pmatrix}2&2\\3&3\end{pmatrix},
+\quad
+\begin{pmatrix}2&18\\3&12\end{pmatrix}.
+\]
+
+The last determinant is \(24-54\equiv8\pmod{19}\).
+
+I independently checked this block-support and determinant certificate for all twelve derivative flattenings. Since the blocks have disjoint row and column sets,
+
+\[
+\boxed{\operatorname{rank}(D_f)=1+1+1+2=5}
+\]
+
+on every cut.
+
+## 3. General exact flattening obstruction
+
+Let
+
+\[
+\Delta_{fg}=a_fb_g-a_gb_f\pmod r.
+\]
+
+For the supplied forms, the six determinants are:
+
+| Pair | Determinant modulo 13 |
+|---|---:|
+| 01 | 6 |
+| 02 | 11 |
+| 03 | 5 |
+| 12 | 5 |
+| 13 | 2 |
+| 23 | 6 |
+
+All are nonzero.
+
+### Theorem
+
+If \(r\) is prime and all six pair determinants are nonzero, every \(2+2\) flattening of \(K\) is an \(r^2\times r^2\) permutation matrix. Hence
+
+\[
+\boxed{
+\operatorname{rank}K_{01\mid23}
+=
+\operatorname{rank}K_{02\mid13}
+=
+\operatorname{rank}K_{03\mid12}
+=r^2.
+}
+\]
+
+This holds over every coefficient field.
+
+**Proof.** Choose any cut \(fg\mid uv\), and define
+
+\[
+P_{fg}=
+\begin{pmatrix}
+a_f&b_f\\
+a_g&b_g
+\end{pmatrix}.
+\]
+
+Since \(P_{fg}\) is invertible, each row index \(x=(t_f,t_g)^T\) determines a unique parameter pair
+
+\[
+(h,j)^T=P_{fg}^{-1}x.
+\]
+
+Its corresponding column index is uniquely
+
+\[
+y=P_{uv}P_{fg}^{-1}x.
+\]
+
+The latter map is itself invertible. Therefore every row and column has exactly one entry equal to one, with all remaining entries zero. The flattening is a permutation matrix. \(\square\)
+
+For the supplied instance, exact computation produced:
+
+| Coefficient tensor | Support size | \(01\mid23\) | \(02\mid13\) | \(03\mid12\) |
+|---|---:|---:|---:|---:|
+| \(K\) | 169 | **169** | **169** | **169** |
+
+I checked all \(13^4=28{,}561\) coefficient positions against the permutation description on each cut.
+
+I also exhaustively checked the normalized distinct-slope configurations for primes \(3,5,7,11,13,17,19\), totaling 778 configurations. Every pair projection was bijective.
+
+**Qualification:** distinct linear forms alone are not sufficient. Distinct but proportional forms can have zero determinant. Pairwise projective distinctness is the precise requirement.
+
+## 4. Tight support witness for mixed cuts
+
+The permutation property gives a stronger obstruction than simply computing three flattening ranks, provided the contraction preserves support.
+
+Let
+
+\[
+W=\operatorname{supp}K.
+\]
+
+Consider one nonzero separated summand on an arbitrary cut:
+
+\[
+R_{ijkl}=A_{ij}B_{kl}.
+\]
+
+Its support is the Cartesian rectangle
+
+\[
+\operatorname{supp}R
+=
+\operatorname{supp}A
+\times
+\operatorname{supp}B.
+\]
+
+Suppose this rectangle lies inside \(W\).
+
+Because \(W\) has exactly one supported column in each row, we must have
+
+\[
+|\operatorname{supp}B|\le1.
+\]
+
+Because it also has exactly one supported row in each column,
+
+\[
+|\operatorname{supp}A|\le1.
+\]
+
+Thus every nonzero support-preserving separated summand covers exactly one coefficient position.
+
+The argument applies independently on **each** of the three cuts. Switching cuts cannot improve the bound.
+
+Since \(|W|=r^2\),
+
+\[
+m_1+m_2+m_3\ge r^2.
+\]
+
+Conversely, the original pointwise expansion supplies exactly \(r^2\) singleton summands.
+
+Therefore the tight answer is
+
+\[
+\boxed{
+m_{\mathrm{mixed,\ support\text{-}preserving}}(K)=r^2.
+}
+\]
+
+In particular, the supplied instance requires exactly **169** such terms.
+
+The same lower bound holds under the slightly weaker restriction that the *aggregate tensor contributed by each cut* is supported inside \(W\): each aggregate is then a weighted partial permutation matrix, whose rank equals its number of nonzero entries.
+
+### Negative control: degenerate forms
+
+I replaced \(L_1\) by \(L_0\), leaving the other forms unchanged.
+
+| Forms | Support size | \(01\mid23\) | \(02\mid13\) | \(03\mid12\) |
+|---|---:|---:|---:|---:|
+| Original | 169 | 169 | 169 | 169 |
+| \(L_1=L_0\) | 169 | **13** | 169 | 169 |
+
+The rank obstruction weakens exactly where the pairwise-independence hypothesis fails.
+
+## 5. Why unrestricted mixed cuts require a different proof
+
+Full flattening ranks do not imply large unrestricted mixed-cut width.
+
+For an exact negative control, consider
+
+\[
+X_{ijkl}
+=
+\delta_{ij}\delta_{kl}
++
+2\delta_{ik}\delta_{jl}.
+\]
+
+This has mixed-cut width at most two, by construction.
+
+Nevertheless, for \(r=13\) over \(\mathbb F_{19}\), its three flattening ranks are all 169.
+
+To see this algebraically, let \(v=\operatorname{vec}(I_r)\), and let \(P\) be the permutation matrix transposing ordered pairs. The three flattenings are
+
+\[
+vv^T+2I,\qquad I+2vv^T,\qquad I+2P.
+\]
+
+The first two are invertible because
+
+\[
+2+r=15\not\equiv0,\qquad
+1+2r=27\equiv8\not\equiv0\pmod{19}.
+\]
+
+For the third,
+
+\[
+(I+2P)(I-2P)=-3I,
+\]
+
+since \(P^2=I\). It is therefore invertible as well.
+
+Independent exact elimination confirmed:
+
+| Tensor | Mixed-cut width | \(01\mid23\) | \(02\mid13\) | \(03\mid12\) |
+|---|---:|---:|---:|---:|
+| Negative control \(X\) | 2 | 169 | 169 | 169 |
+
+Its width is exactly two, since width one would force rank one on some cut.
+
+This disproves the inference
+
+\[
+\text{full rank on every cut}
+\Longrightarrow
+\text{quadratic unrestricted mixed-cut width}.
+\]
+
+It does not disprove a quadratic lower bound specifically for \(K\); it shows that such a bound would need additional arguments.
+
+## 6. Explicit contraction and exact operation counts
+
+Here is a quadratic contraction that shares all pair products across the five requested channels.
+
+Flatten the frame tables into arrays of length \(n=3r\):
+
+\[
+f_{3t+a}=F_a(t),\qquad
+g_{3t+a}=dF_a(t).
+\]
+
+Precompute
+
+\[
+B_{ij}=f_if_j\quad(i\le j),
+\qquad
+E_{ij}=g_if_j\quad(0\le i,j<n).
+\]
+
+Use symmetry to access \(B_{ji}=B_{ij}\).
+
+For each parameter pair \((h,j)\) and each output coordinate \((a,b,c,d)\), obtain the four flattened indices \(i_0,i_1,i_2,i_3\). Accumulate these five products:
+
+| Channel | Contribution |
+|---|---|
+| \(S\) | \(B_{i_0i_1}B_{i_2i_3}\) |
+| \(D_0\) | \(E_{i_0i_1}B_{i_2i_3}\) |
+| \(D_1\) | \(E_{i_1i_0}B_{i_2i_3}\) |
+| \(D_2\) | \(B_{i_0i_1}E_{i_2i_3}\) |
+| \(D_3\) | \(B_{i_0i_1}E_{i_3i_2}\) |
+
+Each identity follows directly by substitution.
+
+### Exact counts
+
+Count coefficient-field multiplications and additions separately. Table access, index arithmetic and assignment are excluded. Initialize each accumulator with its first product.
+
+| Operation | \(S\) only | All five channels |
+|---|---:|---:|
+| Frame-pair precomputation | \(n(n+1)/2\) | \(n(n+1)/2+n^2\) |
+| Final multiplications | \(81r^2\) | \(405r^2\) |
+| Additions | \(81(r^2-1)\) | \(405(r^2-1)\) |
+
+With \(n=3r\), all five channels cost exactly
+
+\[
+\boxed{
+M=\frac{837r^2+3r}{2},\qquad
+A=405(r^2-1).
+}
+\]
+
+For \(r=13\):
+
+| Computation | Multiplications | Additions |
+|---|---:|---:|
+| \(S\) only | 14,469 | 13,608 |
+| All five channels | **70,746** | **68,040** |
+
+The unshared coordinate-by-coordinate baseline uses \(3\cdot405r^2=205{,}335\) multiplications for all five channels.
+
+The shared contraction saves **134,589 multiplications** on the supplied instance, without changing the addition count.
+
+I executed the shared contraction with field-operation counters and compared every output coordinate against an independent direct four-factor evaluation:
+
+```text
+Multiplications: 70746
+Additions:       68040
+Coordinates checked: 405
+Mismatches:        0
+```
+
+This is a constant-factor improvement, not a subquadratic algorithm.
+
+## 7. Fixed-instance factorization versus general complexity
+
+The distinction between the two tensor spaces is decisive.
+
+Let \(U\in\mathbb F_p^{3\times r}\) have columns \(F(t)\). Then
+
+\[
+S_{01\mid23}
+=
+(U\otimes U)
+K_{01\mid23}
+(U\otimes U)^T.
+\]
+
+The same holds on the other cuts, and the derivative channels replace one occurrence of \(U\) with the corresponding derivative matrix.
+
+Thus the supplied contraction projects a \(169\times169\) full-rank permutation matrix into a \(9\times9\) matrix of rank four or five.
+
+A rank factorization of that final matrix is valid, but finding its factors does not automatically avoid computing the original contraction. Indeed, the output flattening rank is always at most nine, independently of \(r\), simply because the frame dimension is three.
+
+There is also a distinction between an identity for the universal ordered coefficient tensor \(K\) and an identity exploiting repeated use of the same frame table. A lower bound for the former does not automatically establish a lower bound for every algorithm computing the latter.
+
+## Conclusion
+
+| Claim | Exact result |
+|---|---|
+| Supplied \(S\) flattening ranks | \((4,4,4)\) |
+| Each supplied derivative's ranks | \((5,5,5)\) |
+| General coefficient flattening ranks | \((r^2,r^2,r^2)\) |
+| Minimum fixed-cut width | \(r^2\) |
+| Minimum support-preserving mixed-cut width | **\(r^2\), tight** |
+| Unrestricted mixed-cut quadratic lower bound | Not established by these witnesses |
+| Genuine general \(o(r^2)\) algorithm | Not established |
+
+**The rigorous obstruction is the Cartesian-rectangle support witness.** It rules out subquadratic support-preserving mixed-cut compression, irrespective of how the three cuts are combined. The unrestricted cancellation-allowing question remains unresolved by this argument; claiming otherwise would contradict the exact negative-control test.

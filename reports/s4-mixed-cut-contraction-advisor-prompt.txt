@@ -1,0 +1,26 @@
+Pure finite-ring algebra problem. No curves, cryptography, attacks, or inverse problems.
+
+Let F=F_19, r=13. The file instance.py gives:
+- an explicit one-dimensional frame table F[t] in F_19^3 for t in Z_13;
+- its first variations dF[t] in F_19^3;
+- four linear forms L_f(h,j)=a_f*h+b_f*j mod 13 for f=0..3;
+- the exact target 81-vector
+    S = sum_{h,j in Z_13} F[L_0(h,j)] tensor F[L_1(h,j)]
+                            tensor F[L_2(h,j)] tensor F[L_3(h,j)]
+  and four derivative targets obtained by replacing one tensor factor by dF.
+The same construction for general odd prime r has four distinct linear forms and
+F[t] is an arbitrary-looking length-r sequence in F_p^3.  Direct evaluation uses
+r^2 four-factor terms.  The finite diagonal symmetry group of the four forms has
+fixed constant order (24 or 72) independent of r, so orbit compression is still
+Theta(r^2).
+
+Question: Does a "mixed-cut tensor contraction" compute S exactly with o(r^2)
+field operations for general r, or what exact rank/support obstruction proves
+that it cannot?  Please:
+1. State precisely what mixed-cut contraction means here.
+2. Compute the exact flattening ranks of S across the three 2+2 cuts
+   (01|23, 02|13, 03|12) and derivative channels for the supplied instance.
+3. Give an explicit reconstruction/contraction algorithm, or a tight support/rank
+   witness, with exact field-operation counts and a negative control.
+4. Distinguish a fixed-instance rank factorization of the 81 outputs from a
+   genuine o(r^2) algorithm for general r.
