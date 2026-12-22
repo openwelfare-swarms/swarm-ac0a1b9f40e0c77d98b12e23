@@ -178,3 +178,10 @@
 ## Limitations and status scope
 
 Candidate eb28fe6 is a baseline/scaffold only (chair #7004/#7005), not the new architecture. Declared-ball 405 parity is a component gate; full_box 405/all21/DdD/K/t_hat and mathematical B/plane validity are exact on the tested fresh scalars, but B q/cols use a non-canonical norm-r quaternion representative (strict vector parity with 4db063b/2826010 fails while all 21 keys, zero pattern, plane membership, and t_hat match). Production zero-forbidden acceptance is Refuted for this baseline because full_box visits plane_pairs=r^2 and the frame/plane setup still uses cf.frames O(r)/O(p), and downstream imports the legacy K/hs modules. Ball decoder construction records 206 per-block phi46 basis vectors (declared decoder phase), while runtime ambient counters are zero. 64-bit and Puzzle #65 are Blocked; p15 full_box is not run (single-thread aggregation estimate ~1356s from 200/16693 h samples). No 100x, Lp, rho, 256-bit, or new-architecture claim.
+
+## Exact command and fresh-archive replay
+
+- Command: `/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python scripts/s4_quotientnative_blind_verify.py --oracle-root <extracted 2826010 archive> --candidate-repo /home/majorplayer/Projects/owf-curve-research-worktrees/brine-loom --candidate-commit eb28fe64e92f30ea71012e29eac57c7ac24d5cb5 --fixtures p19_h16:ball:known,p19_h16:ball,p19_h16:full_box,p19_h40:ball,p37_h40:ball,p37_h40:full_box,p67_h40:ball,p67_h40:full_box,p313_h40:ball,p313_h40:full_box,p15_h40:ball,64bit:full_box:20 --seed 77796182889907613036547718798 --out-json reports/s4-quotientnative-blind-verify.json --out-md reports/s4-quotientnative-blind-verify.md`
+- Seed: `77796182889907613036547718798`; scalar_source=`seeded_rng`.
+- Replay: verifier commit `bef7eb855881d31fa2d7a9d91da33fff82d6d243` was extracted fresh and re-run with the same seed against candidate `eb28fe6`; non-timing outputs/checks are equal (replay JSON sha256 `e9077f78d6eace30d169daf19f128af5bbff01b8a3051e2ba322ca15c029a162`; only temp paths and candidate timing-hash fields differ).
+- Max child RSS: `1138884` KiB (64-bit timeout); parent peak RSS `82832` KiB.

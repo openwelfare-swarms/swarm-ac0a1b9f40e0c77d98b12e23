@@ -185,6 +185,19 @@
     "status": "Blocked"
   },
   "receipt": {
+    "command": "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python scripts/s4_quotientnative_blind_verify.py --oracle-root <extracted 2826010 archive> --candidate-repo /home/majorplayer/Projects/owf-curve-research-worktrees/brine-loom --candidate-commit eb28fe64e92f30ea71012e29eac57c7ac24d5cb5 --fixtures p19_h16:ball:known,p19_h16:ball,p19_h16:full_box,p19_h40:ball,p37_h40:ball,p37_h40:full_box,p67_h40:ball,p67_h40:full_box,p313_h40:ball,p313_h40:full_box,p15_h40:ball,64bit:full_box:20 --seed 77796182889907613036547718798 --out-json reports/s4-quotientnative-blind-verify.json --out-md reports/s4-quotientnative-blind-verify.md",
+    "fresh_archive_replay": {
+      "differences_observed": [
+        "temp workdir paths in argv/work_dir",
+        "candidate JSON hashes (candidate resources wall/RSS vary)"
+      ],
+      "non_timing_equal": true,
+      "note": "same seed, same candidate commit eb28fe6; all hidden scalars, t_hat, outputs_405, keys_21, D_dD, K, B_plane, checks, negative controls and counter audits equal",
+      "replay_json_sha256": "e9077f78d6eace30d169daf19f128af5bbff01b8a3051e2ba322ca15c029a162",
+      "verifier_commit": "bef7eb855881d31fa2d7a9d91da33fff82d6d243"
+    },
+    "max_child_ru_maxrss_kib": 1138884,
+    "oracle_archive_commit": "28260102bbf3446f7282944de8a39086ebba2684",
     "peak_rss_kib": 82832,
     "scalar_source": "seeded_rng",
     "seed": 77796182889907613036547718798,
