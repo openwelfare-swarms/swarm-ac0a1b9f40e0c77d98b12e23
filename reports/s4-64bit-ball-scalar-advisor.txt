@@ -1,0 +1,149 @@
+codex_advisor_preflight=s4-64bit-ball-scalar
+provider=openai model=gpt-6.3-astra CODEX_HOME=/home/majorplayer/.codex exit=0
+scratch_cwd=/tmp/advisor-ball-generic-1797946586
+prompt:
+# Finite-field tensor-sum question
+
+Let p be a prime and let r be a large prime (about 2^63). Let X be an r x r array of 4-tuples in F_p^4 equipped with a free action of a finite group G. For any subset S of the grid, define an 81-vector D(S) in F_p^{81} whose coordinates are indexed by k in {0,1,2}^4. There is a 4x4 matrix B over F_3 with linearly independent rows and a scalar c in F_p^*. For the full grid S_all (size r^2), suppose the identity
+D(S_all)_k = c * prod_{j=1}^4 chi((B k)_j)
+holds for all k in {0,1,2}^4, where chi(0)=0, chi(1)=1, chi(2)=-1 and (B k)_j is the j-th coordinate of Bk mod 3. The support of D(S_all) is the complement of the union of four independent hyperplanes in F_3^4, hence has 16 nonzero labels and 65 zero labels.
+
+Consider a partial subset S_H of the grid defined by integer lattice points (u,v) in Z^2 with u^2+v^2 <= H, mapped modulo r into the grid, where H is 16 or 40 (so |S_H| is 61 or 137) while r^2 is about 8.5e37. Let D(S_H) be the analogous finite-field sum over S_H.
+
+Questions:
+1. For a generic partial sum over O(H) terms with H << r^2, is there any algebraic identity forcing any of the 81 coordinates of D(S_H) to be zero? Is D(S_all) the unique exact 65-zero object in this family?
+2. If only the 81 values D(S_H)_k are observed and they are all nonzero, can the 4x4 matrix B be recovered from those values without using any zero coordinates and without computing the full-grid sum? What extra information or conditions would be needed?
+3. Give a concrete algebraic argument or minimal counterexample showing whether a full-grid sum is required for the 65-zero criterion, or whether a small subset can determine B by another invariant.
+
+advice:
+## 1. Exact zero-set identity and generic partial sums
+
+Write \(b_1,\ldots,b_4\) for the rows of \(B\). Since \(c\neq0\) and \(\chi(t)=0\) exactly when \(t=0\),
+
+\[
+\boxed{
+D(S_{\rm all})_k=0
+\iff
+\prod_{j=1}^{4}(b_jk)=0\quad\text{in }\mathbb F_3
+\iff
+k\in\bigcup_{j=1}^{4}\ker b_j.
+}
+\]
+
+Because the rows are linearly independent, \(B\) maps \(\mathbb F_3^4\) bijectively onto itself. Consequently,
+
+\[
+|\operatorname{supp}D(S_{\rm all})|=(3-1)^4=16,
+\]
+
+and the number of zero labels is \(81-16=65\).
+
+**No corresponding zero identity for a partial sum follows from the stated premises.** In particular, even \(D(S_H)_0=0\) is not forced.
+
+The full-grid identity constrains the sum of all terms, not the individual terms. Neither the size of \(S_H\) nor the free group action supplies the missing relation.
+
+Moreover, the premises do not establish that the full grid is the unique subset giving exactly 65 zero labels.
+
+## 2. Can \(B\) be recovered from 81 nonzero values?
+
+**No, not from the stated premises.** This is an algebraic obstruction, independent of computational cost.
+
+Let
+
+\[
+F_B(k)=c\prod_{j=1}^{4}\chi((Bk)_j)
+\]
+
+and let \(Y\in(\mathbb F_p^*)^{81}\) be any observed vector.
+
+Choose two grid points \(a\in S_H\) and \(d\notin S_H\). Assign their respective 81-vector terms to be
+
+\[
+T_a=Y,\qquad T_d=F_B-Y,
+\]
+
+with all remaining terms zero. Then
+
+\[
+D(S_H)=Y,\qquad D(S_{\rm all})=F_B.
+\]
+
+This construction works for **every** admissible \(B\), with exactly the same observed \(Y\).
+
+For example, consider
+
+\[
+B_1=
+\begin{pmatrix}
+1&0&0&0\\
+0&1&0&0\\
+0&0&1&0\\
+0&0&0&1
+\end{pmatrix},
+\qquad
+B_2=
+\begin{pmatrix}
+1&1&0&0\\
+0&1&0&0\\
+0&0&1&0\\
+0&0&0&1
+\end{pmatrix}.
+\]
+
+Their full-grid zero sets differ: at \(k=(1,2,1,1)^T\),
+
+\[
+F_{B_1}(k)\neq0,\qquad F_{B_2}(k)=0.
+\]
+
+Nevertheless, their partial sums can be identical at every label.
+
+The README specifies no formula for the individual terms that excludes this construction. Therefore, the observed values cannot determine even the four hyperplanes, let alone the exact matrix \(B\).
+
+## 3. Is the full grid required?
+
+The same counterexample settles this question. Set \(Y=F_B\) instead. Then
+
+\[
+T_a=F_B,\qquad T_d=0,
+\]
+
+so that
+
+\[
+D(S_H)=D(S_{\rm all})=F_B.
+\]
+
+Thus even a single nonzero term can produce the exact 65-zero identity under the stated premises.
+
+Conversely, 65 zero labels alone are insufficient: their set must be the union of four independent hyperplanes.
+
+A sufficient alternative criterion would be an independently established identity
+
+\[
+D(S_H)_k
+=
+c_H\prod_{j=1}^{4}\chi((Bk)_j),
+\qquad c_H\neq0.
+\]
+
+For an all-nonzero partial sum, a different algebraic relation connecting its observed values to \(B\) would be required. No such relation is supplied.
+
+Even the full-grid identity determines \(B\) only up to reordering rows and multiplying individual rows by nonzero scalars in \(\mathbb F_3\), with the resulting overall sign absorbed into \(c\). Exact recovery requires additional conditions fixing these choices.
+
+## Conclusion
+
+| Question | Answer from the stated premises |
+|---|---|
+| Exactly 65 full-grid zeros? | Yes, necessarily. |
+| Any forced partial-sum zero? | No. |
+| Unique subset with exactly 65 zeros? | Not established; false in general. |
+| Recover \(B\) from 81 nonzero partial values? | No. |
+| Full grid necessary for the 65-zero identity? | No. |
+| Another determining invariant guaranteed? | No. |
+
+**The decisive missing premise is the algebraic formula for the individual grid-point terms and its relation to \(B\).** Without it, the full-grid identity imposes no restriction whatsoever on the value of a nonempty proper partial sum.
+
+One numerical correction: the stated lattice-point inequality gives \(|S_{16}|=49\) and \(|S_{40}|=129\), rather than 61 and 137. This does not affect the argument.
+
+resolution: The advisor answered a generic finite-field version (its lattice-count correction 49/129 ignores the four parity masks; our ball has 61/137 points). It confirmed the full-grid zero set is the union of four independent F_3 hyperplanes (exactly 65 labels), a generic partial sum has no forced zero, and arbitrary partial-sum values cannot determine B without the term formula. Our actual public route has the term formula; we audited H16/H40/H64 and direct H16..H1024 on the 64-bit fixture: D_total has 0 zero labels in every row (simple=0, ratio_groups=0), so recover_from_DdD cannot construct q/B_plane/t_hat. K6 is exact via the lift but curve-only; full_box 405 remains required for the audited zero-D/key recovery.
