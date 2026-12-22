@@ -1,0 +1,85 @@
+codex_advisor_prompt bytes_total=1972
+codex_advisor_session raw_slug=s4-quotientnative-cost-benchmark-ring normalized_slug=s4-quotientnative-cost-benchmark-ring mode=create sid_prefix=pending- phase=none model=gpt-6.3-astra provider=codex
+codex_advisor_provider_stderr bytes=8268 shown=tail
+ts, ratios, reads, allocations, retained bytes, repeated-run dispersion and machine configuration. Finite ratios establish observed scaling only; asymptotic claims require independent bounds parameterized by growing dimensions.
+
+### 3. Resource accounting
+
+- Report additions, subtractions, multiplications and squarings separately. Record inversion calls diagnostically; expand their actual execution into primitive counts, never adding both representations.
+- Keep field counts, representation-level bit operations and hardware cycles as separate ledgers. Include reductions, conversions and non-field work. Label modeled bit costs explicitly.
+- Measure aggregate worker cycles directly; disclose multiplexing and counter coverage. Compute consumed core-hours as summed user-plus-system CPU seconds divided by 3,600; report wall time separately. ([man7.org](https://www.man7.org/linux/man-pages/man2/perf_event_open.2.html?utm_source=openai))
+- Report simultaneous peak RSS, not summed phase maxima. Linux child `ru_maxrss` is not process-tree peak; cgroup memory peak is a distinct metric. ([man7.org](https://man7.org/linux/man-pages/man2/getrusage.2.html?utm_source=openai))
+
+### 4. Correctness bridge and failure modes
+
+For both instances, preserve explicit input manifests, coordinate ordering, block labels, widths and field conventions. Verify exact decoder identities on basis coordinates, all lifting contributions, reconstructed rows, every output coordinate and downstream scalar against independently computed references. Include distinct inputs, zero cases and merge boundaries.
+
+Run reference computation separately, with no reference-derived artifacts entering production. Report unavailable larger-instance checks as **unverified**, not extrapolated successes.
+
+Reject hidden preprocessing, omitted reconstruction, overlapping counters, warm-cache substitution, scalar-only agreement, uncharged shared setup and finite measurements presented as asymptotic proof.
+tokens used
+17,652
+codex_advisor_complete status=0 provider=codex
+## Measurement contract
+
+The ledger must describe the **complete public-input-to-output operation**, not merely decoder application. The supplied dimensions permit arithmetic cross-checks, but no executable evaluator or larger-instance data were available for empirical measurement.
+
+### 1. Disjoint attribution
+
+Assign every executed primitive exactly one phase owner:
+
+| Phase | Exclusive charge |
+|---|---|
+| Setup | Input ingestion, field initialization, reusable indexing and shared preprocessing |
+| Generation | Construction of the 61 labeled states |
+| Normalization | Canonicalization and representation changes |
+| Lifting | Extraction of the 16 raw coordinates |
+| Decoder construction | Coefficient derivation, elimination, basis selection and reconstruction-map preparation |
+| Decoder application | Within-block evaluation |
+| Assembly | Cross-block summation, reconstruction and raw-coordinate contributions |
+| Downstream | Scalar computation from assembled outputs |
+
+Use exclusive counters with nested attribution, never sums of inclusive parent and child counters. Reconcile each additive metric against an independent whole-operation counter. Record residuals; unexplained differences invalidate completeness. Charge shared work once, irrespective of how many phases consume it.
+
+**Dense arithmetic checksum:** assuming first-term initialization:
+
+- Width: \(57(33)+4(37)=2,029\).
+- Application: 821,745 products and 797,040 within-block additions.
+- Assembly: \(405(61-1)=24,300\) cross-block additions.
+- Combined: **1,643,085 field operations**. 
+
+This excludes raw lifting, construction and downstream work. A common 186-row basis gives 377,394 products and 377,208 additions before reconstruction; charge actual reconstruction separately. 
+
+### 2. Cold, warm and scaling
+
+Measure fresh-process cold construction plus first evaluation. Separately measure warmed, distinct public inputs with unchanged reusable state. Rebuild everything invalidated by changed inputs; prohibit result-cache hits.
+
+For reusable setup \(S\) and evaluations \(E_i\), report:
+
+\[
+C_K=S+\sum_{i=1}^{K}E_i,\qquad \bar C_K=C_K/K.
+\]
+
+Publish unamortized setup alongside amortized results.
+
+Use a crossed grid with at least two real-size levels per axis:
+
+- **Active:** increase consumed factor-table content and document modulus width and \(H\).
+- **Ambient:** increase unused state while holding active inputs and expected outputs fixed.
+
+Report absolute counts, ratios, reads, allocations, retained bytes, repeated-run dispersion and machine configuration. Finite ratios establish observed scaling only; asymptotic claims require independent bounds parameterized by growing dimensions.
+
+### 3. Resource accounting
+
+- Report additions, subtractions, multiplications and squarings separately. Record inversion calls diagnostically; expand their actual execution into primitive counts, never adding both representations.
+- Keep field counts, representation-level bit operations and hardware cycles as separate ledgers. Include reductions, conversions and non-field work. Label modeled bit costs explicitly.
+- Measure aggregate worker cycles directly; disclose multiplexing and counter coverage. Compute consumed core-hours as summed user-plus-system CPU seconds divided by 3,600; report wall time separately. ([man7.org](https://www.man7.org/linux/man-pages/man2/perf_event_open.2.html?utm_source=openai))
+- Report simultaneous peak RSS, not summed phase maxima. Linux child `ru_maxrss` is not process-tree peak; cgroup memory peak is a distinct metric. ([man7.org](https://man7.org/linux/man-pages/man2/getrusage.2.html?utm_source=openai))
+
+### 4. Correctness bridge and failure modes
+
+For both instances, preserve explicit input manifests, coordinate ordering, block labels, widths and field conventions. Verify exact decoder identities on basis coordinates, all lifting contributions, reconstructed rows, every output coordinate and downstream scalar against independently computed references. Include distinct inputs, zero cases and merge boundaries.
+
+Run reference computation separately, with no reference-derived artifacts entering production. Report unavailable larger-instance checks as **unverified**, not extrapolated successes.
+
+Reject hidden preprocessing, omitted reconstruction, overlapping counters, warm-cache substitution, scalar-only agreement, uncharged shared setup and finite measurements presented as asymptotic proof.
