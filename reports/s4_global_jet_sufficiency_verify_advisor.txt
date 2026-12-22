@@ -1,0 +1,241 @@
+**The reported results establish minimal four-scalar augmentation on the tested local lifted spaces, assuming those spaces were generated exactly.** They do not yet establish global decodability, complete adjoint correctness, or asymptotic support growth.
+
+## 1. Exact decoder theorem and lifted-span completeness
+
+Suppress the bucket index. Let \(J:S\to X\) and \(O:S\to Y\) be linear.
+
+### Over a field
+
+The following are equivalent:
+
+\[
+\boxed{
+\begin{aligned}
+&\exists D:X\to Y,\quad O=DJ\\
+&\iff \ker J\subseteq\ker O\\
+&\iff \operatorname{row}(O)\subseteq\operatorname{row}(J)\\
+&\iff \operatorname{rank}\begin{pmatrix}J\\O\end{pmatrix}
+=\operatorname{rank}J.
+\end{aligned}}
+\]
+
+All matrix statements must use a common basis of \(S\).
+
+**Proof:** Define \(D(Js)=Os\). Kernel inclusion makes this well-defined and linear on \(\operatorname{im}J\). Extend it to \(X\) using a basis complement. The decoder is unique on \(\operatorname{im}J\), but generally not on \(X\).
+
+The exact obstruction dimension is
+
+\[
+\boxed{\delta(J,O)=
+\operatorname{rank}\begin{pmatrix}J\\O\end{pmatrix}
+-\operatorname{rank}J
+=\dim O(\ker J).}
+\]
+
+### Over \(\mathbb Z/4\mathbb Z\)
+
+For free finite compressed and output modules, the same kernel criterion is sufficient and necessary. Ordinary field-rank comparisons are not.
+
+Use Smith normal form on \(J\), pulling back along a generating presentation of \(S\) if necessary. Write
+
+\[
+UJV=\operatorname{diag}(1,\ldots,1,2,\ldots,2,0,\ldots),
+\qquad O'=OV.
+\]
+
+The exact column conditions are:
+
+| Diagonal entry of transformed \(J\) | Required corresponding column of \(O'\) |
+|---|---|
+| \(1\) | Arbitrary |
+| \(2\) | Every entry divisible by \(2\) |
+| \(0\) | Zero |
+
+These conditions are equivalent to kernel inclusion and permit explicit construction of the decoder. Equivalently, test row-module containment. Kernel inclusion alone does not generally guarantee extension over arbitrary rings and codomains.
+
+This ring theorem concerns linear maps, not the normalization itself: a nonzero element of \(\mathbb Z/4\mathbb Z\) need not be invertible.
+
+### Why lifting matters
+
+Generally,
+
+\[
+\phi(\operatorname{span}R)\ne\operatorname{span}\phi(R).
+\]
+
+Testing raw basis vectors therefore does not suffice. Once lifted, however, \(O-DJ\) is linear, so checking it on an exact generating set of \(S\) suffices.
+
+To certify a generated space \(G=S\), prove both inclusions:
+
+- **Soundness:** every generator belongs to \(S\).
+- **Completeness:** every possible branch output belongs to \(G\).
+
+Under the stated rank-one and independent-\(\Lambda\) hypotheses, there is a particularly small completeness certificate. Assume inactive coordinates are zero and \(\Lambda\) describes the actual singular coefficient map.
+
+- **Regular branch:** choose \(v\in V\) with \(C(v)=1\) and a basis \(u_1,\ldots,u_4\) of \(U\). Every regular input is \(t(v+u)\). Its lift is separately affine in \(t\ne0\) and \(u\). Thus \(t\in\{1,2\}\) and \(u\in\{0,u_1,\ldots,u_4\}\) suffice.
+- **Singular branch:** write \(W_f=\lambda_f q_f\), with each \(q_f\) normalized at its first nonzero coordinate. Full coefficient rank permits independent single-factor inputs. Each factor's lift is linear in \(\lambda_f\) plus a fixed vector times \(\mathbf1_{\lambda_f\ne0}\). Thus the eight inputs \(\lambda=e_f,2e_f\) suffice.
+
+Consequently, **at most 18 lifted generators per bucket** suffice under these hypotheses for the reported primes.
+
+A separate issue is actual circuit reachability. If the circuit reaches only \(R\subset V\), prove that these generators belong to \(\operatorname{span}\phi(R)\) as well. Raw-span equality alone does not establish that fact.
+
+### Negative controls
+
+- **\(x/x\) over \(\mathbb F_3\):** with zero assigned at zero, the values are \(0,1,1\). This is not linear in \(x\), and the lifted vectors \((1,1),(2,1)\) are independent. It catches invalid raw-basis reasoning.
+- **Multiplication by \(2\) over \(\mathbb Z/4\):** \(J(x)=2x,\ O(x)=x\) fails because \(J(2)=0\) but \(O(2)=2\). It catches invalid field-style elimination and ignored torsion.
+
+I exhaustively checked the scalar ring criterion for all 16 pairs of scalar multipliers, as well as the \(\mathbb F_3\) control.
+
+## 2. Minimality and global assembly
+
+Let \(K=\ker J_b\) and let \(L\) collect the four added coordinates.
+
+Observation 1 establishes
+
+\[
+\dim O_b(K)=4.
+\]
+
+Any sufficient augmentation by \(k\) scalar linear measurements must satisfy
+
+\[
+4\le \operatorname{rank}(L|_K)\le k.
+\]
+
+Observation 2 attains this bound. Hence **four is necessary and sufficient**, locally, for augmentation of the existing \(J_b\). It does not establish uniqueness of the four coordinates.
+
+### Exact negative controls
+
+The following outcomes are mathematical consequences of observations 1 and 2, not merely expectations:
+
+| Control | Required residual rank defect |
+|---|---:|
+| Original \(J_b\) | 4 |
+| All four coordinates | 0 |
+| Remove any one | 1 |
+| Replace one by a combination of the other three and existing state rows | 1 |
+| Retain only two of the four | 2 |
+
+The strongest compact witness is a matrix \(X\) with four columns satisfying
+
+\[
+\boxed{J_bX=0,\qquad LX=I_4,\qquad
+\operatorname{rank}(O_bX)=4.}
+\]
+
+Column \(i\) witnesses failure when coordinate \(i\) is removed. These witnesses may be linear combinations of lifted objects rather than individually reachable objects.
+
+Rank-one restrictions and full-rank \(\Lambda\) alone do not prove sufficiency of the selected coordinate projections.
+
+### Global decoder
+
+For a common presentation space \(T\), require
+
+\[
+P:T\twoheadrightarrow S,\qquad
+\boxed{\ker P\subseteq\ker A\subseteq\ker O.}
+\]
+
+The first inclusion ensures that the compressed state respects all presentation relations. The second ensures that the outputs factor through the assembled state.
+
+Local factorization does not establish the second inclusion globally.
+
+For example, consider
+
+\[
+A(x,y)=x+y,\qquad O(x,y)=x+2y.
+\]
+
+Each bucket separately admits a decoder, respectively multiplication by \(1\) and \(2\). Globally,
+
+\[
+A(1,-1)=0,\qquad O(1,-1)=-1.
+\]
+
+Cross-bucket cancellation destroys decodability. The assembled kernel must therefore be tested directly.
+
+## 3. What the adjoint evidence proves
+
+Write \(M\in F^{405\times D}\) for the tangent matrix, with reverse action \(w\mapsto wM\).
+
+| Evidence | What it establishes | What it does not establish |
+|---|---|---|
+| All rows in the RREF basis span | Row-space representation of the computed matrix | Correctness of its derivatives |
+| Forward/reverse agreement | Correctness relative to the reference on the tested direction span | Agreement on untested directions |
+| Rank \(r\) | Exactly \(r\) independent linearized output functionals | Exact nonlinear output reconstruction |
+
+If the RREF basis was computed from the same matrix, membership is largely an internal consistency check. A rank certificate should include an independent lower bound, such as a nonsingular \(r\times r\) minor, and an upper-bound factorization.
+
+### Numerical consequences
+
+| Quantity | \(H=16\) | \(H=40\) |
+|---|---:|---:|
+| \(D\) | 4,968 | 9,288 |
+| Rank | 147 | 221 |
+| Output relations \(405-r\) | 258 | 184 |
+| Input nullity \(D-r\) | 4,821 | 9,067 |
+| Tested scalar entries | 63,990 | 95,985 |
+| Minimum remaining independent directions* | 4,810 | 9,051 |
+
+\*Assuming all reported directions were independent.
+
+For tested direction matrix \(Q\), the current evidence establishes only
+
+\[
+(M-M_{\rm ref})Q=0.
+\]
+
+A nonzero error matrix can annihilate the entire tested span.
+
+**Minimal deterministic completion:** extend the tested directions to a basis of \(F^D\), or independently establish zero dependence on every inactive column and complete a basis on the remaining active coordinates. Alternatively, compare the entire matrix against an independently implemented reverse pass.
+
+Sampling inactive columns is a useful diagnostic, not an exhaustive certificate. Dual-number verification also requires explicit semantics for exceptional branches: formal differentiation of a finite-field circuit is not determined solely by its pointwise function.
+
+### Reconstruction implication
+
+Rank 147 means every attainable **linearized** 405-coordinate output can be represented using 147 independent scalars. It does not mean that 258 output coordinates are unrecoverable.
+
+For a proposed compressed linear state \(B\), exact linearized reconstruction requires
+
+\[
+\ker B\subseteq\ker M.
+\]
+
+Dimension alone is insufficient. Neither rank establishes reconstruction of the original nonlinear outputs.
+
+## 4. Support growth and stopping rule
+
+The data establish continued observed growth, not an asymptotic law.
+
+Two particularly informative transitions are:
+
+| Transition | Leaf dimension | Active terminal features |
+|---|---|---|
+| \(16\to24\) | \(4968\to4968\) | \(896\to1256\), **+40.2%** |
+| \(32\to40\) | \(9288\to9288\) | \(1376\to3184\), **+131.4%** |
+
+Thus a leaf-dimension plateau is demonstrably insufficient evidence of active-support stabilization.
+
+Keep separate:
+
+- **Generated:** candidates produced before reduction.
+- **Retained:** candidates surviving merging and cancellation.
+- **Active:** features actually contributing to the relevant computation.
+- **Leaf dimension:** available ambient coordinates.
+- **Rank:** independent observable directions.
+
+Increasing expanded support does not imply comparable growth in the size of a factored circuit. Conversely, fixed ambient dimension does not imply fixed computational work.
+
+**Stopping rule:** stop now if the objective was to falsify the plateau-as-stabilization hypothesis. For a stabilization claim, preregister additional rungs and require unchanged support identities, relevant dependencies and ranks across successive rungs plus a holdout. Label that empirical stabilization only; an asymptotic claim requires a structural closure argument.
+
+## 5. Highest-priority next computations
+
+| Priority | Failure mode | Smallest decisive computation |
+|---|---|---|
+| 1 | Incomplete lifted span | Construct the branch-complete generators and compare spaces by mutual containment. |
+| 2 | Cross-bucket cancellation | Compute the two assembled kernel inclusions; extract one violating vector on failure. |
+| 3 | Incorrect minimality implementation | Produce \(X\) above and run all four leave-one-out checks. |
+| 4 | Untested adjoint columns or shared derivative bug | Independently certify inactive columns and exhaust the remaining direction space. |
+| 5 | Misleading support plateau | Record actual retained and active sets, their differences, and circuit operation counts at the next rung. |
+
+**Bottom line:** local minimality follows deductively from the two reported rank equalities. Exact reachability, global compatibility, and exhaustive derivative verification are the remaining substantive proof obligations. Further support sampling cannot substitute for any of them.
