@@ -109,3 +109,11 @@ Concrete advice applied:
 - p15 full_box was not run in this prototype (`r^2=278,656,249`; ball H16/H40 exact). 64-bit fixture and Puzzle #65 are `Blocked` on the current F_Q scaffold's O(r) `cf.frames` + O(r) plane lookup (chair #6998); public fixtures are recorded in JSON.
 - No rho, BSGS, q_index, row/orbit/Delta/legacy, 100x, Lp or 256-bit claim. Independent replay pending (Kappa/Sable).
 - Reproduce ladder: `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python scripts/s4_quotientnative_vertical_ladder.py`.
+
+## Cost-benchmark reconciliation (Sable `6add3a8`, #7006)
+
+Sable's cost harness confirmed the exact ball decoder totals and identified that the earlier `stage_counters` exposed only `assembly_add_ops` under `decoder_application`, leaving the 797,040 within-block adds implicit in `decoder_construction.decoder_add_ops_dense`. The production JSON now reports both explicitly under `stage_counters.decoder_application`:
+
+- H16: `dense_mul_ops=821,745`, `within_block_add_ops=797,040`, `assembly_add_ops=24,300`, `total_add_ops=821,340` (= Sable's 1,643,085 total ops).
+- H40: `dense_mul_ops=1,837,485`, `within_block_add_ops=1,782,000`, `assembly_add_ops=55,080`, `total_add_ops=1,837,080`.
+- `full_box` decoder stage is explicitly `full_box_schematic=true` (`singleton B_b_phi_state_map`; no 405x33 decoder applied per singleton, `plane_pairs=r^2`).

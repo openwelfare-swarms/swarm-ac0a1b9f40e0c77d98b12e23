@@ -839,10 +839,19 @@ def main(argv=None):
             "generation": {k: qrec["counters"].get(k) for k in (
                 "normalize_calls", "normalize_input_terms", "normalize_output_terms",
                 "forward_jet_pairs", "canonicalizations")},
-            "decoder_construction": decinfo,
+            "decoder_construction": {k: decinfo.get(k) for k in (
+                "decoder_count", "decoder_mode",
+                "decoder_construction_phi46_vectors", "wall_seconds")},
             "decoder_application": {
                 "dense_mul_ops": decinfo.get("decoder_mul_ops_dense", 0),
+                "within_block_add_ops": max(
+                    0, decinfo.get("decoder_add_ops_dense", 0)
+                    - 405 * max(0, qsum["state_count"] - 1)
+                ),
                 "assembly_add_ops": 405 * max(0, qsum["state_count"] - 1),
+                "total_add_ops": decinfo.get("decoder_add_ops_dense", 0),
+                "decoder_mode": decinfo.get("decoder_mode"),
+                "full_box_schematic": bool(args.domain == "full_box"),
             },
             "downstream": {
                 "K_rank": down["K_rank"], "K_rows": down["K_rows"],
