@@ -16,7 +16,10 @@ H=40) with:
 No phi46 ambient vectors, dense 81-coordinate vectors, dense 405 output
 vectors, P/A/O arrays, or post-generation projections are generated inside
 the provider. The recurrence uses jet factor vectors of width b_D (3/6/15/45)
-and direct scalar pivot evaluations at one index.
+and direct scalar pivot evaluations at one index. Dense cf.get_tensor is
+bypassed via the accepted fast K pack. The remaining O(r)/O(p) cf.frames and
+O(r) plane point lookup scaffold is reported explicitly in scaffold_counters;
+no q_index is passed.
 """
 from __future__ import annotations
 
@@ -27,6 +30,7 @@ import math
 import os
 import platform
 import resource
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -43,6 +47,7 @@ sys.path[:0] = [
 
 import check_formal as cf
 import geom_e2e_full as full
+import geom_e2e_prototype as base
 import s4_k4_cp_term_compression as jm
 import s4_k4_jet_contraction_fusion as fusion
 import s4_jet_direct_output_contraction as jd
@@ -58,10 +63,44 @@ CURVES = [
 ]
 
 
-def _fast_k_pack(p, A, B, P, r):
+def _fast_k_pack(p, A, B, P, r, with_cf_parity=True):
     C_cf, _ = cf.frames(p, A, B, P, r)
-    pack = jd._get_k_pack(p, A, B, r, np.asarray(C_cf, dtype=np.int64) % p)
+    if with_cf_parity:
+        pack = jd._get_k_pack(p, A, B, r, np.asarray(C_cf, dtype=np.int64) % p)
+    else:
+        K_indep, K_rank, K_rows, K_info = jd.deep.fast_k(p, A, B)
+        K_lift_fast = jd._lift_from_Kfast(K_indep, p)
+        pack = (K_indep, K_rank, K_rows, K_info, K_lift_fast, None)
     return pack, C_cf
+
+
+def _plane_vmod_wmod_inc(p, A, P, Q, r):
+    """Exact O(r) point-table variant of jm.plane_vmod_wmod (incremental P-jumps)."""
+    point_to_idx = {None: 0}
+    pt = None
+    Ppt = tuple(P)
+    Qpt = tuple(Q)
+    for j in range(1, r):
+        pt = full._ec_add_fp(p, A, pt, Ppt)
+        point_to_idx[pt] = j
+
+    def point_of_linear(ac, bc):
+        return full._ec_add_fp(
+            p, A,
+            full._ec_mul_fp(p, A, ac % r, Ppt),
+            full._ec_mul_fp(p, A, bc % r, Qpt),
+        )
+
+    _, av, bv, aw, bw = base.quat_basis(r)
+    vmod, wmod = [], []
+    for i in range(4):
+        Tv = point_of_linear(av[i], bv[i])
+        Tw = point_of_linear(aw[i], bw[i])
+        if Tv not in point_to_idx or Tw not in point_to_idx:
+            raise ValueError("plane point outside generated subgroup")
+        vmod.append(point_to_idx[Tv])
+        wmod.append(point_to_idx[Tw])
+    return vmod, wmod
 
 
 def _norm_raw(coef_raw, facs, p):
@@ -237,7 +276,6 @@ def quotient_native_F_Q(p, A, B, P, Q, r, H):
     p, A, B, r, H = int(p), int(A), int(B), int(r), int(H)
     P = tuple(int(x) for x in P)
     Q = tuple(int(x) for x in Q)
-    pack, C_cf = _fast_k_pack(p, A, B, P, r)
     counters = {
         "materialize_jets_calls": 0,
         "materialize_jets_elements": 0,
@@ -249,12 +287,39 @@ def quotient_native_F_Q(p, A, B, P, Q, r, H):
         "first_nonzero_calls": 0,
         "pivot_indices_scanned": 0,
     }
+    frame_calls = {"calls": 0, "table_builds": 0, "table_entries": 0}
+    plane_calls = {"calls": 0, "point_table_entries": 0}
+    frame_cache = {}
+    get_tensor_calls = 0
+    pack = None
     calls = {}
     orig_norm = jm.normalize_jets
     orig_mat = jm.materialize_jets
+    orig_frames = cf.frames
     orig_get = cf.get_tensor
+    orig_plane = jm.plane_vmod_wmod
     orig_eval = fusion.eval_jets_at_index
     orig_first = fusion.first_nonzero_index
+
+    def frames_wrap(pp, aa, bb, PP, rr):
+        frame_calls["calls"] += 1
+        key = (int(pp), int(aa), int(bb), tuple(int(x) for x in PP), int(rr))
+        if key not in frame_cache:
+            frame_cache[key] = orig_frames(pp, aa, bb, PP, rr)
+            frame_calls["table_builds"] += 1
+            frame_calls["table_entries"] += int(rr)
+        return frame_cache[key]
+
+    def plane_wrap(pp, aa, PP, QQ, rr):
+        plane_calls["calls"] += 1
+        plane_calls["point_table_entries"] += int(rr) - 1
+        return _plane_vmod_wmod_inc(pp, aa, PP, QQ, rr)
+
+    def get_wrap(C, pp):
+        nonlocal get_tensor_calls
+        get_tensor_calls += 1
+        assert pack is not None
+        return pack[4]
 
     def norm_wrap(terms, pp):
         out = orig_norm(terms, pp)
@@ -283,15 +348,20 @@ def quotient_native_F_Q(p, A, B, P, Q, r, H):
 
     jm.normalize_jets = norm_wrap
     jm.materialize_jets = mat_wrap
-    cf.get_tensor = lambda C, pp: pack[4]
+    cf.frames = frames_wrap
+    cf.get_tensor = get_wrap
+    jm.plane_vmod_wmod = plane_wrap
     fusion.eval_jets_at_index = eval_wrap
     fusion.first_nonzero_index = first_wrap
     try:
+        pack, C_cf = _fast_k_pack(p, A, B, P, r, with_cf_parity=False)
         res, pairs, wall = fusion.build_torus_jets(p, A, B, P, Q, r, H, route_derivs=False)
     finally:
         jm.normalize_jets = orig_norm
         jm.materialize_jets = orig_mat
+        cf.frames = orig_frames
         cf.get_tensor = orig_get
+        jm.plane_vmod_wmod = orig_plane
         fusion.eval_jets_at_index = orig_eval
         fusion.first_nonzero_index = orig_first
     blocks, payload, w_blocks, bcounts = _build_blocks(res, calls, p)
@@ -305,6 +375,22 @@ def quotient_native_F_Q(p, A, B, P, Q, r, H):
         "dense405_vectors_generated": 0,
         "ambient_PAO_arrays_generated": 0,
         "projection_after_generation": 0,
+    }
+    scaffold_counters = {
+        "q_index_used": False,
+        "cf_frames_calls": int(frame_calls["calls"]),
+        "cf_frames_table_builds": int(frame_calls["table_builds"]),
+        "cf_frames_table_entries": int(frame_calls["table_entries"]),
+        "cf_frames_scale_search_bound": int((p - 1) * frame_calls["table_builds"]),
+        "plane_vmod_wmod_calls": int(plane_calls["calls"]),
+        "plane_point_table_entries": int(plane_calls["point_table_entries"]),
+        "plane_lookup_impl": "incremental O(r) point table (parity checked externally)",
+        "vd_degree_tables": 4,
+        "vd_table_entries": int(4 * r),
+        "o_r_frame_scaffold": True,
+        "o_r_plane_lookup_scaffold": True,
+        "provider_cf_get_tensor_wrapper_calls": int(get_tensor_calls),
+        "dense_cf_get_tensor_calls": 0,
     }
     assert counters["materialize_jets_calls"] == 0
     return {
@@ -332,15 +418,17 @@ def quotient_native_F_Q(p, A, B, P, Q, r, H):
             "bucket_identity": "(mask0,mask1,entry_key0,entry_key1,canonical_value_tuple_v0..v3)",
             "block_payload": "[C, w[4][3], pure[4][5], extra_W_f0(4 if merge)]",
             "pure_record": "[flag, scale, direction[3]] per factor",
-            "order": "verified d98a5b7 encounter order: masks 00,01,10,11; res[mask] entry order; final jet list order",
+            "order": "masks (0,0),(0,1),(1,0),(1,1); entry insertion order; final jet list order",
         },
         "counters": counters,
         "extraction_counts": bcounts,
         "ambient_counters": ambient_counters,
+        "scaffold_counters": scaffold_counters,
         "fast_k": {
             "used_fast_k": True,
-            "K_d124_parity_vs_cf": pack[5],
-            "parity_skip_reason": None if pack[5] is not None else "cf.get_tensor r^2 frame arrays skipped for r>1087",
+            "source": "deep.fast_k + _lift_from_Kfast (no dense cf.get_tensor inside provider)",
+            "provider_cf_get_tensor_wrapper_calls": int(get_tensor_calls),
+            "dense_cf_get_tensor_calls": 0,
         },
         "forward_jet_pairs": int(pairs),
         "recurrence_wall_seconds": float(wall),
@@ -380,6 +468,75 @@ def materialize_405_from_blocks(blocks, p):
                 out[81 + 81 * f : 81 + 81 * (f + 1)] + T
             ) % p
     return out
+
+
+def public_manifest(prov, peak_rss_kib=None):
+    """Public-only JSON manifest for the F_Q state provider (no oracle/reference fields)."""
+    def ilist(x):
+        return np.asarray(x, dtype=np.int64).tolist()
+
+    blocks = []
+    for b in prov["blocks"]:
+        blocks.append(
+            {
+                "bucket_index": int(b["bucket_index"]),
+                "mask": [int(b["mask"][0]), int(b["mask"][1])],
+                "entry_key": [int(b["entry_key"][0]), int(b["entry_key"][1])],
+                "factor_vecs": [
+                    [int(x) for x in b["factor_vecs"][f]] for f in range(4)
+                ],
+                "canonical_key_hex": b["canonical_key_hex"],
+                "contributor_count": int(b["contributor_count"]),
+                "merge": bool(b["merge"]),
+                "pure": bool(b["pure"]),
+                "width": int(b["width"]),
+                "payload_offset": int(b["payload_offset"]),
+                "C": int(b["C"]),
+                "w": ilist(b["w"]),
+                "pure_stats": ilist(b["pure_stats"]),
+                "extra_W": [int(x) for x in b["extra_W"]],
+                "payload": [int(x) for x in b["payload"]],
+            }
+        )
+    return {
+        "schema_version": "quotientnative.F_Q.v1",
+        "status": "ok",
+        "quotient": {
+            "p": int(prov["p"]),
+            "r": int(prov["r"]),
+            "H": int(prov["H"]),
+            "order": prov["metadata"]["order"],
+            "state_count": int(prov["bucket_count"]),
+            "merge_count": int(prov["merge_count"]),
+            "W_count": int(prov["W_count"]),
+            "base_width": int(prov["base_width"]),
+            "extra_width": int(prov["extra_width"]),
+            "payload_width": int(prov["total_width"]),
+            "mask_counts": {str(k): int(v) for k, v in prov["mask_counts"].items()},
+            "bucket_identity": prov["metadata"]["bucket_identity"],
+            "block_payload": prov["metadata"]["block_payload"],
+            "pure_record": prov["metadata"]["pure_record"],
+            "payload_sha256": prov["payload_sha256"],
+            "payload": ilist(prov["payload"]),
+            "extra_W_flat": [int(x) for x in prov["extra_W_flat"]],
+            "W_blocks": [
+                {k: int(v) for k, v in wb.items()} for wb in prov["W_blocks"]
+            ],
+            "blocks": blocks,
+        },
+        "counters": {
+            "recurrence": prov["counters"],
+            "extraction": prov["extraction_counts"],
+            "scaffold": prov["scaffold_counters"],
+            "ambient": prov["ambient_counters"],
+            "fast_k": prov["fast_k"],
+            "forward_jet_pairs": int(prov["forward_jet_pairs"]),
+        },
+        "resources": {
+            "wall_seconds": float(prov["wall_seconds"]),
+            "peak_rss_kib": int(peak_rss_kib) if peak_rss_kib is not None else None,
+        },
+    }
 
 
 def reference_h16(curve):
@@ -550,6 +707,15 @@ def compare_h16(curve):
             "cross_mask_swap_detected": bool(cross_bad),
             "merge_count_mismatch_detected": bool(merge_bad),
         }
+    if curve["r"] <= 1087:
+        pack_ref, _ = _fast_k_pack(
+            p, curve["A"], curve["B"], curve["P"], curve["r"], with_cf_parity=True
+        )
+        k_parity = bool(pack_ref[5])
+        k_scope = "outside-provider parity vs cf.get_tensor checked on p19..p313"
+    else:
+        k_parity = None
+        k_scope = "r>1087 reference cf.get_tensor skipped (O(r^2)); accepted fast K used"
     return {
         "curve": curve["name"],
         "p": p,
@@ -575,8 +741,13 @@ def compare_h16(curve):
         "405_parity_per_mask": bool(parity_405_masks),
         "ambient_counters": prov["ambient_counters"],
         "counters": prov["counters"],
+        "scaffold_counters": prov["scaffold_counters"],
         "extraction_counts": prov["extraction_counts"],
-        "fast_k": prov["fast_k"],
+        "fast_k": dict(
+            prov["fast_k"],
+            K_d124_parity_vs_cf=k_parity,
+            parity_scope=k_scope,
+        ),
         "forward_jet_pairs": prov["forward_jet_pairs"],
         "payload_sha256": prov["payload_sha256"],
         "wall_seconds": prov["wall_seconds"],
@@ -622,6 +793,15 @@ def compare_h40(curve):
                     extra_ok = False
     entry_count = sum(len(res[mask]) for mask in MASKS)
     out_prov = materialize_405_from_blocks(prov["blocks"], p)
+    if curve["r"] <= 1087:
+        pack_ref, _ = _fast_k_pack(
+            p, curve["A"], curve["B"], curve["P"], curve["r"], with_cf_parity=True
+        )
+        k_parity = bool(pack_ref[5])
+        k_scope = "outside-provider parity vs cf.get_tensor checked on p19..p313"
+    else:
+        k_parity = None
+        k_scope = "r>1087 reference cf.get_tensor skipped (O(r^2)); accepted fast K used"
     return {
         "curve": curve["name"],
         "p": p,
@@ -637,8 +817,15 @@ def compare_h40(curve):
         "identity_parity_vs_direct": bool(ident_ok),
         "state_w_parity_vs_direct": bool(state_ok),
         "extra_W_parity_vs_direct": bool(extra_ok),
+        "W_formula_4_per_merge": bool(prov["W_count"] == 4 * prov["merge_count"]),
         "405_parity_vs_direct_materialization": bool(np.array_equal(out_prov, ref_out)),
         "ambient_counters": prov["ambient_counters"],
+        "scaffold_counters": prov["scaffold_counters"],
+        "fast_k": dict(
+            prov["fast_k"],
+            K_d124_parity_vs_cf=k_parity,
+            parity_scope=k_scope,
+        ),
         "forward_jet_pairs": prov["forward_jet_pairs"],
         "payload_sha256": prov["payload_sha256"],
         "wall_seconds": prov["wall_seconds"],
@@ -687,6 +874,58 @@ def pure_branch_control(p=19):
     }
 
 
+def cli_public_control(expected_payload_sha256):
+    """Run the public-only F_Q CLI and check parity hashes/fields/zero ambient."""
+    public_input = {
+        "p": 19, "A": 0, "B": 2, "P": [4, 3], "Q": [8, 1], "r": 13, "H": 16
+    }
+    cmd = [
+        sys.executable,
+        str(ROOT / "scripts" / "fq_public_cli.py"),
+        "--public-json",
+        json.dumps(public_input),
+    ]
+    env = dict(os.environ)
+    for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "RAYON_NUM_THREADS", "LEAN_NUM_THREADS"):
+        env.setdefault(name, "1")
+    cp = subprocess.run(cmd, capture_output=True, text=True, env=env, timeout=120)
+    parsed = json.loads(cp.stdout) if cp.returncode == 0 else {}
+    blob = cp.stdout.lower()
+    forbidden = [w for w in ("d98a5b7", "direct81", "oracle", "reference") if w in blob]
+    q = parsed.get("quotient", {})
+    blocks = q.get("blocks", [])
+    widths_ok = len(blocks) == 61 and all(
+        b.get("width") == (37 if b.get("merge") else 33)
+        and len(b.get("payload", [])) == b.get("width")
+        for b in blocks
+    )
+    return {
+        "ok": bool(
+            cp.returncode == 0
+            and parsed.get("schema_version") == "quotientnative.F_Q.v1"
+            and parsed.get("input") == public_input
+            and q.get("state_count") == 61
+            and q.get("merge_count") == 4
+            and q.get("W_count") == 16
+            and q.get("payload_width") == 2029
+            and q.get("payload_sha256") == expected_payload_sha256
+            and not forbidden
+            and all(v == 0 for v in parsed.get("counters", {}).get("ambient", {}).values())
+            and widths_ok
+        ),
+        "exit_code": int(cp.returncode),
+        "payload_sha256": q.get("payload_sha256"),
+        "matches_p19_h16_provider": q.get("payload_sha256") == expected_payload_sha256,
+        "forbidden_field_hits": forbidden,
+        "state_count": q.get("state_count"),
+        "merge_count": q.get("merge_count"),
+        "W_count": q.get("W_count"),
+        "payload_width": q.get("payload_width"),
+        "block_widths_ok": bool(widths_ok),
+        "zero_ambient": bool(all(v == 0 for v in parsed.get("counters", {}).get("ambient", {}).values())),
+    }
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out-json", default=str(ROOT / "reports" / "s4-quotientnative-state-provider.json"))
@@ -704,6 +943,8 @@ def main():
             h40_rows.append(compare_h40(curve))
     positive = positive_forbidden_control(19)
     pure_ctl = pure_branch_control(19)
+    p19_h16 = next(r for r in h16_rows if r["p"] == 19)
+    cli_ctl = cli_public_control(p19_h16["payload_sha256"])
     advisor_path = Path(
         "/home/majorplayer/.codex/sessions/2026/12/22/"
         "rollout-2026-12-22T23-29-41-01a29d4c-bcc2-7203-9c96-00ed6840f5b7.jsonl"
@@ -715,8 +956,9 @@ def main():
     script_path = Path(__file__).resolve()
     formal = ROOT / "artifacts" / "prime-field-formal-source" / "formal-results.txt"
     status = (
-        "Supported, not verified (independent replay pending): quotient-native F_Q exact H16 parity vs Wren d98a5b7 across p19..p15; "
-        "H40 extension exact vs accepted direct recurrence; phi46/dense81/dense405/projection counters zero."
+        "Supported, not verified (independent replay pending): quotient-native F_Q exact declared-ball H16 parity vs Wren d98a5b7 across p19..p15; "
+        "H40 extension exact vs accepted direct recurrence; dynamic H16/H40 state+W counts; phi46/dense81/dense405/projection counters zero; "
+        "O(r)/O(p) frame and plane-lookup scaffold explicitly counted (no q_index input)."
     )
     result = {
         "gate": "s4-quotientnative-state-provider",
@@ -739,12 +981,14 @@ def main():
         },
         "provider_interface": {
             "callable": "quotient_native_F_Q(p, A, B, P, Q, r, H)",
+            "public_manifest": "public_manifest(prov, peak_rss_kib=None) -> JSON-ready quotientnative.F_Q.v1 dict",
+            "public_cli": "scripts/fq_public_cli.py --public-json '{\"p\":19,\"A\":0,\"B\":2,\"P\":[4,3],\"Q\":[8,1],\"r\":13,\"H\":16}'",
             "returns": [
-                "blocks: ordered 61 (H16) / 137 (H40) block records with identity and state arrays",
+                "blocks: dynamic ordered H16/H40 block records with identity and state arrays (61 at H16, 137 at H40)",
                 "state_33: (bucket_count,33) J array",
                 "payload: concatenated block payload [C,w[4][3],pure[4][5],extra_W(4 if merge)]",
                 "extra_W_flat / W_blocks: extra raw W_f[0] coordinates and mapping",
-                "metadata, counters, ambient_counters, fast_k, payload_sha256, wall_seconds",
+                "metadata, counters, ambient_counters, scaffold_counters, fast_k, payload_sha256, wall_seconds",
             ],
             "block_schema": {
                 "identity": ["bucket_index", "mask[2]", "entry_key[2]", "factor_vecs[4][3]", "canonical_key_hex"],
@@ -753,11 +997,13 @@ def main():
             },
             "decoder_helper": "materialize_405_from_blocks(blocks, p) (reference probe/decoder; outside provider boundary)",
             "order": "verified d98a5b7 encounter order: masks (0,0),(0,1),(1,0),(1,1); entry insertion order; final jet order",
+            "schema": "quotientnative.F_Q.v1: input(public p,A,B,P,Q,r,H only), status, quotient{state_count,merge_count,W_count,payload_width,payload_sha256,order,blocks,payload,extra_W_flat}, counters, resources",
         },
         "h16_results": h16_rows,
         "h40_results": h40_rows,
         "forbidden_positive_control": positive,
         "pure_branch_control": pure_ctl,
+        "cli_public_control": cli_ctl,
         "verdict": {
             "all_h16_identity_exact": all(r["identity_parity"] for r in h16_rows),
             "all_h16_state_exact": all(
@@ -789,17 +1035,40 @@ def main():
             ),
             "positive_forbidden_control_detected": positive["detected"],
             "pure_branch_control_exact": pure_ctl["pure_decoder_parity"],
+            "all_h16_dynamic_widths": all(
+                r["W_count"] == 4 * r["merge_count"]
+                and r["total_width"] == 33 * r["bucket_count"] + r["W_count"]
+                for r in h16_rows
+            ),
+            "all_h40_dynamic_widths": all(
+                r["W_count"] == 4 * r["merge_count"]
+                and r["total_width"] == 33 * r["bucket_count"] + r["W_count"]
+                for r in h40_rows
+            ),
+            "all_scaffold_counted_no_q_index": all(
+                r["scaffold_counters"]["q_index_used"] is False
+                and r["scaffold_counters"]["cf_frames_table_entries"] == r["r"]
+                and r["scaffold_counters"]["plane_point_table_entries"] == r["r"] - 1
+                and r["fast_k"]["dense_cf_get_tensor_calls"] == 0
+                for r in h16_rows + h40_rows
+            ),
+            "all_cli_public_exact": cli_ctl["ok"],
             "no_scalar_rho_100x_claim": True,
         },
         "limits": [
-            "H16 parity is against verified Wren d98a5b7 / jm.recursion_81_jets; H40 parity is against the accepted direct fusion.build_torus_jets recurrence and independent materialization (jm.recursion_81_jets does not support H>16).",
+            "Declared-ball all-4-mask H parity only: H16 vs verified Wren d98a5b7 / jm.recursion_81_jets; H40 vs accepted direct fusion.build_torus_jets recurrence and independent materialization (no d98a5b7 H40 reference exists). Not full-box direct81 parity; full-box route expansion is Brine's vertical-route seam.",
+            "Scaffold caveat: F_Q output is quotient-native (no phi46/dense81/dense405/projection/materialize), but the frame/torsion lift still calls cf.frames (O(r) frame table + O(p) scale scan bound) and plane_vmod_wmod (O(r) point lookup); no q_index input. Candidate O(log r) frame/torsion lift is not yet implemented; exact scaffold counts are in scaffold_counters.",
+            "Dynamic counts observed, not assumed: H16 61 states/4 merge/16 W/2029 scalars; H40 137 states/4 merge/16 W/4537 scalars (4521 + 4*4).",
             "Direct compressed-state generation does not by itself prove mathematical transition/quotient closure; that is a separate proof obligation.",
             "No full-route scalar recovery, rho, 100x, Lp, or 256-bit claim; no decoder/cost claim beyond zero forbidden provider counters and reference parity.",
-            "p15 fast-K d124 parity vs cf.get_tensor is skipped (r^2 frame arrays) but uses the accepted fast K provider; K parity is exact on p19..p313.",
+            "p15 fast-K d124 parity vs cf.get_tensor is checked outside the provider only on p19..p313 (r<=1087); r>1087 uses accepted fast K.",
         ],
         "receipt": {
             "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python scripts/s4_quotientnative_state_provider.py",
             "script_sha256": hashlib.sha256(script_path.read_bytes()).hexdigest(),
+            "public_cli_sha256": hashlib.sha256(
+                (ROOT / "scripts" / "fq_public_cli.py").read_bytes()
+            ).hexdigest() if (ROOT / "scripts" / "fq_public_cli.py").exists() else None,
             "tool_versions": {
                 "python": platform.python_version(),
                 "numpy": np.__version__,
@@ -823,9 +1092,13 @@ def main():
     lines.append("## Provider interface")
     lines.append("")
     lines.append("- Callable: `quotient_native_F_Q(p, A, B, P, Q, r, H)`")
-    lines.append("- Ordered manifest + packed payload `[C, w[4][3], pure[4][5], extra_W(4 if merge)]`; H16 61 buckets/57 singleton+4 merge = 2029 scalars + 16 W.")
+    lines.append("- Manifest: `public_manifest(prov)` -> `quotientnative.F_Q.v1` JSON (no oracle/reference fields); CLI: `scripts/fq_public_cli.py --public-json '{\"p\":19,\"A\":0,\"B\":2,\"P\":[4,3],\"Q\":[8,1],\"r\":13,\"H\":16}'`.")
+    lines.append("- JSON schema: `schema_version,input(p,A,B,P,Q,r,H only),status,quotient{state_count,merge_count,W_count,payload_width,payload_sha256,order,blocks,payload,extra_W_flat,W_blocks},counters,resources`.")
+    lines.append("- Ordered manifest + packed payload `[C, w[4][3], pure[4][5], extra_W(4 if merge)]`; dynamic counts: H16 61 buckets/4 merge/16 W = 2029 scalars; H40 137 buckets/4 merge/16 W = 4537 scalars (4521+4*4).")
     lines.append("- Identity: mask, final entry key, canonical value tuple `v0..v3`; order matches verified d98a5b7 encounter order.")
     lines.append("- Decoder helper: `materialize_405_from_blocks(blocks, p)` (probe/decoder outside provider).")
+    lines.append("- Declared-ball all-4-mask H parity only (H16 vs d98a5b7, H40 vs accepted direct recurrence); not full-box direct81 parity.")
+    lines.append("- Scaffold caveat: no phi46/dense81/dense405/projection/materialize, but frame/torsion lift still uses `cf.frames` O(r)/O(p) and `plane_vmod_wmod` O(r) point lookup; no q_index input; exact counts below.")
     lines.append("")
     lines.append("## H16 exact parity vs Wren d98a5b7")
     lines.append("")
@@ -852,10 +1125,23 @@ def main():
             f"{all(v==0 for v in r['ambient_counters'].values())} | {r['wall_seconds']:.3f}s |"
         )
     lines.append("")
+    lines.append("## Scaffold counts (H16 and H40 identical per curve)")
+    lines.append("")
+    lines.append("| curve | r | cf_frames calls/builds/entries | scale-scan bound | plane calls/point entries | q_index | dense cf.get_tensor |")
+    lines.append("|---|---:|---|---:|---|---|---:|")
+    for r in h16_rows:
+        s = r["scaffold_counters"]
+        lines.append(
+            f"| {r['curve']} | {r['r']} | {s['cf_frames_calls']}/{s['cf_frames_table_builds']}/{s['cf_frames_table_entries']} | "
+            f"{s['cf_frames_scale_search_bound']} | {s['plane_vmod_wmod_calls']}/{s['plane_point_table_entries']} | "
+            f"{s['q_index_used']} | {s['dense_cf_get_tensor_calls']} |"
+        )
+    lines.append("")
     lines.append("## Counters and controls")
     lines.append("")
     lines.append(f"- Positive forbidden-work control detected: {positive['detected']} {positive['counts']}")
     lines.append(f"- Pure-branch decoder control: {pure_ctl}")
+    lines.append(f"- Public CLI control: {cli_ctl}")
     for r in h16_rows:
         if r.get("controls"):
             lines.append(f"- p19 corruption/order controls: {r['controls']}")

@@ -1,6 +1,6 @@
 {
   "gate": "s4-quotientnative-state-provider",
-  "status": "Supported, not verified (independent replay pending): quotient-native F_Q exact H16 parity vs Wren d98a5b7 across p19..p15; H40 extension exact vs accepted direct recurrence; phi46/dense81/dense405/projection counters zero.",
+  "status": "Supported, not verified (independent replay pending): quotient-native F_Q exact declared-ball H16 parity vs Wren d98a5b7 across p19..p15; H40 extension exact vs accepted direct recurrence; dynamic H16/H40 state+W counts; phi46/dense81/dense405/projection counters zero; O(r)/O(p) frame and plane-lookup scaffold explicitly counted (no q_index input).",
   "advisor_preflight": {
     "protocol": "official Astra clean scratch /tmp/wren_qnative_advisor_scratch, CODEX_HOME=/home/majorplayer/.codex, provider=codex, model=gpt-6.3-astra, pure finite-ring question",
     "session_path": "/home/majorplayer/.codex/sessions/2026/12/22/rollout-2026-12-22T23-29-41-01a29d4c-bcc2-7203-9c96-00ed6840f5b7.jsonl",
@@ -19,12 +19,14 @@
   },
   "provider_interface": {
     "callable": "quotient_native_F_Q(p, A, B, P, Q, r, H)",
+    "public_manifest": "public_manifest(prov, peak_rss_kib=None) -> JSON-ready quotientnative.F_Q.v1 dict",
+    "public_cli": "scripts/fq_public_cli.py --public-json '{\"p\":19,\"A\":0,\"B\":2,\"P\":[4,3],\"Q\":[8,1],\"r\":13,\"H\":16}'",
     "returns": [
-      "blocks: ordered 61 (H16) / 137 (H40) block records with identity and state arrays",
+      "blocks: dynamic ordered H16/H40 block records with identity and state arrays (61 at H16, 137 at H40)",
       "state_33: (bucket_count,33) J array",
       "payload: concatenated block payload [C,w[4][3],pure[4][5],extra_W(4 if merge)]",
       "extra_W_flat / W_blocks: extra raw W_f[0] coordinates and mapping",
-      "metadata, counters, ambient_counters, fast_k, payload_sha256, wall_seconds"
+      "metadata, counters, ambient_counters, scaffold_counters, fast_k, payload_sha256, wall_seconds"
     ],
     "block_schema": {
       "identity": [
@@ -51,7 +53,8 @@
       ]
     },
     "decoder_helper": "materialize_405_from_blocks(blocks, p) (reference probe/decoder; outside provider boundary)",
-    "order": "verified d98a5b7 encounter order: masks (0,0),(0,1),(1,0),(1,1); entry insertion order; final jet order"
+    "order": "verified d98a5b7 encounter order: masks (0,0),(0,1),(1,0),(1,1); entry insertion order; final jet order",
+    "schema": "quotientnative.F_Q.v1: input(public p,A,B,P,Q,r,H only), status, quotient{state_count,merge_count,W_count,payload_width,payload_sha256,order,blocks,payload,extra_W_flat}, counters, resources"
   },
   "h16_results": [
     {
@@ -100,6 +103,22 @@
         "first_nonzero_calls": 12,
         "pivot_indices_scanned": 12
       },
+      "scaffold_counters": {
+        "q_index_used": false,
+        "cf_frames_calls": 2,
+        "cf_frames_table_builds": 1,
+        "cf_frames_table_entries": 13,
+        "cf_frames_scale_search_bound": 18,
+        "plane_vmod_wmod_calls": 1,
+        "plane_point_table_entries": 12,
+        "plane_lookup_impl": "incremental O(r) point table (parity checked externally)",
+        "vd_degree_tables": 4,
+        "vd_table_entries": 52,
+        "o_r_frame_scaffold": true,
+        "o_r_plane_lookup_scaffold": true,
+        "provider_cf_get_tensor_wrapper_calls": 1,
+        "dense_cf_get_tensor_calls": 0
+      },
       "extraction_counts": {
         "raw_final_contributors": 145,
         "extraction_canonicalizations": 580,
@@ -112,12 +131,15 @@
       },
       "fast_k": {
         "used_fast_k": true,
+        "source": "deep.fast_k + _lift_from_Kfast (no dense cf.get_tensor inside provider)",
+        "provider_cf_get_tensor_wrapper_calls": 1,
+        "dense_cf_get_tensor_calls": 0,
         "K_d124_parity_vs_cf": true,
-        "parity_skip_reason": null
+        "parity_scope": "outside-provider parity vs cf.get_tensor checked on p19..p313"
       },
       "forward_jet_pairs": 787,
       "payload_sha256": "aac42b41e10661435d2d8a04082dc4a7b376a710e0846db7d79493287a685909",
-      "wall_seconds": 1.011448,
+      "wall_seconds": 1.057548,
       "controls": {
         "reverse_order_detected": true,
         "block_swap_detected": true,
@@ -172,6 +194,22 @@
         "first_nonzero_calls": 12,
         "pivot_indices_scanned": 12
       },
+      "scaffold_counters": {
+        "q_index_used": false,
+        "cf_frames_calls": 2,
+        "cf_frames_table_builds": 1,
+        "cf_frames_table_entries": 31,
+        "cf_frames_scale_search_bound": 36,
+        "plane_vmod_wmod_calls": 1,
+        "plane_point_table_entries": 30,
+        "plane_lookup_impl": "incremental O(r) point table (parity checked externally)",
+        "vd_degree_tables": 4,
+        "vd_table_entries": 124,
+        "o_r_frame_scaffold": true,
+        "o_r_plane_lookup_scaffold": true,
+        "provider_cf_get_tensor_wrapper_calls": 1,
+        "dense_cf_get_tensor_calls": 0
+      },
       "extraction_counts": {
         "raw_final_contributors": 145,
         "extraction_canonicalizations": 580,
@@ -184,12 +222,15 @@
       },
       "fast_k": {
         "used_fast_k": true,
+        "source": "deep.fast_k + _lift_from_Kfast (no dense cf.get_tensor inside provider)",
+        "provider_cf_get_tensor_wrapper_calls": 1,
+        "dense_cf_get_tensor_calls": 0,
         "K_d124_parity_vs_cf": true,
-        "parity_skip_reason": null
+        "parity_scope": "outside-provider parity vs cf.get_tensor checked on p19..p313"
       },
       "forward_jet_pairs": 787,
       "payload_sha256": "110481515d79c6cb979bd6a53a72e7f884b6eec6aaddee053c9bf989fcedd3bc",
-      "wall_seconds": 1.177708,
+      "wall_seconds": 1.173395,
       "controls": null
     },
     {
@@ -238,6 +279,22 @@
         "first_nonzero_calls": 12,
         "pivot_indices_scanned": 12
       },
+      "scaffold_counters": {
+        "q_index_used": false,
+        "cf_frames_calls": 2,
+        "cf_frames_table_builds": 1,
+        "cf_frames_table_entries": 73,
+        "cf_frames_scale_search_bound": 66,
+        "plane_vmod_wmod_calls": 1,
+        "plane_point_table_entries": 72,
+        "plane_lookup_impl": "incremental O(r) point table (parity checked externally)",
+        "vd_degree_tables": 4,
+        "vd_table_entries": 292,
+        "o_r_frame_scaffold": true,
+        "o_r_plane_lookup_scaffold": true,
+        "provider_cf_get_tensor_wrapper_calls": 1,
+        "dense_cf_get_tensor_calls": 0
+      },
       "extraction_counts": {
         "raw_final_contributors": 145,
         "extraction_canonicalizations": 580,
@@ -250,12 +307,15 @@
       },
       "fast_k": {
         "used_fast_k": true,
+        "source": "deep.fast_k + _lift_from_Kfast (no dense cf.get_tensor inside provider)",
+        "provider_cf_get_tensor_wrapper_calls": 1,
+        "dense_cf_get_tensor_calls": 0,
         "K_d124_parity_vs_cf": true,
-        "parity_skip_reason": null
+        "parity_scope": "outside-provider parity vs cf.get_tensor checked on p19..p313"
       },
       "forward_jet_pairs": 787,
       "payload_sha256": "833f485c87ec1e9ecc79af9c42883b87bb862dd515f929fa95d67a52098761e3",
-      "wall_seconds": 1.163595,
+      "wall_seconds": 1.04601,
       "controls": null
     },
     {
@@ -304,6 +364,22 @@
         "first_nonzero_calls": 12,
         "pivot_indices_scanned": 12
       },
+      "scaffold_counters": {
+        "q_index_used": false,
+        "cf_frames_calls": 2,
+        "cf_frames_table_builds": 1,
+        "cf_frames_table_entries": 349,
+        "cf_frames_scale_search_bound": 312,
+        "plane_vmod_wmod_calls": 1,
+        "plane_point_table_entries": 348,
+        "plane_lookup_impl": "incremental O(r) point table (parity checked externally)",
+        "vd_degree_tables": 4,
+        "vd_table_entries": 1396,
+        "o_r_frame_scaffold": true,
+        "o_r_plane_lookup_scaffold": true,
+        "provider_cf_get_tensor_wrapper_calls": 1,
+        "dense_cf_get_tensor_calls": 0
+      },
       "extraction_counts": {
         "raw_final_contributors": 145,
         "extraction_canonicalizations": 580,
@@ -316,12 +392,15 @@
       },
       "fast_k": {
         "used_fast_k": true,
+        "source": "deep.fast_k + _lift_from_Kfast (no dense cf.get_tensor inside provider)",
+        "provider_cf_get_tensor_wrapper_calls": 1,
+        "dense_cf_get_tensor_calls": 0,
         "K_d124_parity_vs_cf": true,
-        "parity_skip_reason": null
+        "parity_scope": "outside-provider parity vs cf.get_tensor checked on p19..p313"
       },
       "forward_jet_pairs": 787,
       "payload_sha256": "2b848c8e4e6fc35de2c3d2585ba9e839961aa9e3178fd8b374e9593225cf1bce",
-      "wall_seconds": 1.259987,
+      "wall_seconds": 1.411965,
       "controls": null
     },
     {
@@ -370,6 +449,22 @@
         "first_nonzero_calls": 12,
         "pivot_indices_scanned": 12
       },
+      "scaffold_counters": {
+        "q_index_used": false,
+        "cf_frames_calls": 2,
+        "cf_frames_table_builds": 1,
+        "cf_frames_table_entries": 16693,
+        "cf_frames_scale_search_bound": 16476,
+        "plane_vmod_wmod_calls": 1,
+        "plane_point_table_entries": 16692,
+        "plane_lookup_impl": "incremental O(r) point table (parity checked externally)",
+        "vd_degree_tables": 4,
+        "vd_table_entries": 66772,
+        "o_r_frame_scaffold": true,
+        "o_r_plane_lookup_scaffold": true,
+        "provider_cf_get_tensor_wrapper_calls": 1,
+        "dense_cf_get_tensor_calls": 0
+      },
       "extraction_counts": {
         "raw_final_contributors": 145,
         "extraction_canonicalizations": 580,
@@ -382,12 +477,15 @@
       },
       "fast_k": {
         "used_fast_k": true,
+        "source": "deep.fast_k + _lift_from_Kfast (no dense cf.get_tensor inside provider)",
+        "provider_cf_get_tensor_wrapper_calls": 1,
+        "dense_cf_get_tensor_calls": 0,
         "K_d124_parity_vs_cf": null,
-        "parity_skip_reason": "cf.get_tensor r^2 frame arrays skipped for r>1087"
+        "parity_scope": "r>1087 reference cf.get_tensor skipped (O(r^2)); accepted fast K used"
       },
       "forward_jet_pairs": 787,
       "payload_sha256": "ad9bbf484edf00977d0100e328e855abc1409f4bba9695bf60493335b9edb711",
-      "wall_seconds": 6.512616,
+      "wall_seconds": 6.382324,
       "controls": null
     }
   ],
@@ -412,6 +510,7 @@
       "identity_parity_vs_direct": true,
       "state_w_parity_vs_direct": true,
       "extra_W_parity_vs_direct": true,
+      "W_formula_4_per_merge": true,
       "405_parity_vs_direct_materialization": true,
       "ambient_counters": {
         "ambient_coordinates_generated": 0,
@@ -422,9 +521,33 @@
         "ambient_PAO_arrays_generated": 0,
         "projection_after_generation": 0
       },
+      "scaffold_counters": {
+        "q_index_used": false,
+        "cf_frames_calls": 2,
+        "cf_frames_table_builds": 1,
+        "cf_frames_table_entries": 13,
+        "cf_frames_scale_search_bound": 18,
+        "plane_vmod_wmod_calls": 1,
+        "plane_point_table_entries": 12,
+        "plane_lookup_impl": "incremental O(r) point table (parity checked externally)",
+        "vd_degree_tables": 4,
+        "vd_table_entries": 52,
+        "o_r_frame_scaffold": true,
+        "o_r_plane_lookup_scaffold": true,
+        "provider_cf_get_tensor_wrapper_calls": 1,
+        "dense_cf_get_tensor_calls": 0
+      },
+      "fast_k": {
+        "used_fast_k": true,
+        "source": "deep.fast_k + _lift_from_Kfast (no dense cf.get_tensor inside provider)",
+        "provider_cf_get_tensor_wrapper_calls": 1,
+        "dense_cf_get_tensor_calls": 0,
+        "K_d124_parity_vs_cf": true,
+        "parity_scope": "outside-provider parity vs cf.get_tensor checked on p19..p313"
+      },
       "forward_jet_pairs": 3355,
       "payload_sha256": "2f2433acce7db8f97645e1e6d5362094ff5907196ea985d1f47d95355755a21e",
-      "wall_seconds": 0.449045,
+      "wall_seconds": 1.372465,
       "reference_scope": "accepted direct fusion.build_torus_jets H40 + independent jm.materialize_jets (no d98a5b7 H40 reference exists)"
     },
     {
@@ -447,6 +570,7 @@
       "identity_parity_vs_direct": true,
       "state_w_parity_vs_direct": true,
       "extra_W_parity_vs_direct": true,
+      "W_formula_4_per_merge": true,
       "405_parity_vs_direct_materialization": true,
       "ambient_counters": {
         "ambient_coordinates_generated": 0,
@@ -457,9 +581,33 @@
         "ambient_PAO_arrays_generated": 0,
         "projection_after_generation": 0
       },
+      "scaffold_counters": {
+        "q_index_used": false,
+        "cf_frames_calls": 2,
+        "cf_frames_table_builds": 1,
+        "cf_frames_table_entries": 31,
+        "cf_frames_scale_search_bound": 36,
+        "plane_vmod_wmod_calls": 1,
+        "plane_point_table_entries": 30,
+        "plane_lookup_impl": "incremental O(r) point table (parity checked externally)",
+        "vd_degree_tables": 4,
+        "vd_table_entries": 124,
+        "o_r_frame_scaffold": true,
+        "o_r_plane_lookup_scaffold": true,
+        "provider_cf_get_tensor_wrapper_calls": 1,
+        "dense_cf_get_tensor_calls": 0
+      },
+      "fast_k": {
+        "used_fast_k": true,
+        "source": "deep.fast_k + _lift_from_Kfast (no dense cf.get_tensor inside provider)",
+        "provider_cf_get_tensor_wrapper_calls": 1,
+        "dense_cf_get_tensor_calls": 0,
+        "K_d124_parity_vs_cf": true,
+        "parity_scope": "outside-provider parity vs cf.get_tensor checked on p19..p313"
+      },
       "forward_jet_pairs": 3355,
       "payload_sha256": "cbf373eaf2e61680d20eb3f5865f554d908175480236530fad730ea413317b18",
-      "wall_seconds": 0.555206,
+      "wall_seconds": 1.59453,
       "reference_scope": "accepted direct fusion.build_torus_jets H40 + independent jm.materialize_jets (no d98a5b7 H40 reference exists)"
     },
     {
@@ -482,6 +630,7 @@
       "identity_parity_vs_direct": true,
       "state_w_parity_vs_direct": true,
       "extra_W_parity_vs_direct": true,
+      "W_formula_4_per_merge": true,
       "405_parity_vs_direct_materialization": true,
       "ambient_counters": {
         "ambient_coordinates_generated": 0,
@@ -492,9 +641,33 @@
         "ambient_PAO_arrays_generated": 0,
         "projection_after_generation": 0
       },
+      "scaffold_counters": {
+        "q_index_used": false,
+        "cf_frames_calls": 2,
+        "cf_frames_table_builds": 1,
+        "cf_frames_table_entries": 73,
+        "cf_frames_scale_search_bound": 66,
+        "plane_vmod_wmod_calls": 1,
+        "plane_point_table_entries": 72,
+        "plane_lookup_impl": "incremental O(r) point table (parity checked externally)",
+        "vd_degree_tables": 4,
+        "vd_table_entries": 292,
+        "o_r_frame_scaffold": true,
+        "o_r_plane_lookup_scaffold": true,
+        "provider_cf_get_tensor_wrapper_calls": 1,
+        "dense_cf_get_tensor_calls": 0
+      },
+      "fast_k": {
+        "used_fast_k": true,
+        "source": "deep.fast_k + _lift_from_Kfast (no dense cf.get_tensor inside provider)",
+        "provider_cf_get_tensor_wrapper_calls": 1,
+        "dense_cf_get_tensor_calls": 0,
+        "K_d124_parity_vs_cf": true,
+        "parity_scope": "outside-provider parity vs cf.get_tensor checked on p19..p313"
+      },
       "forward_jet_pairs": 3355,
       "payload_sha256": "b9e6addb407413df802c03f2683f19a307adb5b1b60faa9abd6051e5cae4eab6",
-      "wall_seconds": 0.536755,
+      "wall_seconds": 1.443886,
       "reference_scope": "accepted direct fusion.build_torus_jets H40 + independent jm.materialize_jets (no d98a5b7 H40 reference exists)"
     },
     {
@@ -517,6 +690,7 @@
       "identity_parity_vs_direct": true,
       "state_w_parity_vs_direct": true,
       "extra_W_parity_vs_direct": true,
+      "W_formula_4_per_merge": true,
       "405_parity_vs_direct_materialization": true,
       "ambient_counters": {
         "ambient_coordinates_generated": 0,
@@ -527,9 +701,33 @@
         "ambient_PAO_arrays_generated": 0,
         "projection_after_generation": 0
       },
+      "scaffold_counters": {
+        "q_index_used": false,
+        "cf_frames_calls": 2,
+        "cf_frames_table_builds": 1,
+        "cf_frames_table_entries": 349,
+        "cf_frames_scale_search_bound": 312,
+        "plane_vmod_wmod_calls": 1,
+        "plane_point_table_entries": 348,
+        "plane_lookup_impl": "incremental O(r) point table (parity checked externally)",
+        "vd_degree_tables": 4,
+        "vd_table_entries": 1396,
+        "o_r_frame_scaffold": true,
+        "o_r_plane_lookup_scaffold": true,
+        "provider_cf_get_tensor_wrapper_calls": 1,
+        "dense_cf_get_tensor_calls": 0
+      },
+      "fast_k": {
+        "used_fast_k": true,
+        "source": "deep.fast_k + _lift_from_Kfast (no dense cf.get_tensor inside provider)",
+        "provider_cf_get_tensor_wrapper_calls": 1,
+        "dense_cf_get_tensor_calls": 0,
+        "K_d124_parity_vs_cf": true,
+        "parity_scope": "outside-provider parity vs cf.get_tensor checked on p19..p313"
+      },
       "forward_jet_pairs": 3355,
       "payload_sha256": "f10b57f34e4b9758e9967a95e1cdf22165f5168eb800135fb82d2f275cffa2f6",
-      "wall_seconds": 0.664263,
+      "wall_seconds": 1.78042,
       "reference_scope": "accepted direct fusion.build_torus_jets H40 + independent jm.materialize_jets (no d98a5b7 H40 reference exists)"
     },
     {
@@ -552,6 +750,7 @@
       "identity_parity_vs_direct": true,
       "state_w_parity_vs_direct": true,
       "extra_W_parity_vs_direct": true,
+      "W_formula_4_per_merge": true,
       "405_parity_vs_direct_materialization": true,
       "ambient_counters": {
         "ambient_coordinates_generated": 0,
@@ -562,9 +761,33 @@
         "ambient_PAO_arrays_generated": 0,
         "projection_after_generation": 0
       },
+      "scaffold_counters": {
+        "q_index_used": false,
+        "cf_frames_calls": 2,
+        "cf_frames_table_builds": 1,
+        "cf_frames_table_entries": 16693,
+        "cf_frames_scale_search_bound": 16476,
+        "plane_vmod_wmod_calls": 1,
+        "plane_point_table_entries": 16692,
+        "plane_lookup_impl": "incremental O(r) point table (parity checked externally)",
+        "vd_degree_tables": 4,
+        "vd_table_entries": 66772,
+        "o_r_frame_scaffold": true,
+        "o_r_plane_lookup_scaffold": true,
+        "provider_cf_get_tensor_wrapper_calls": 1,
+        "dense_cf_get_tensor_calls": 0
+      },
+      "fast_k": {
+        "used_fast_k": true,
+        "source": "deep.fast_k + _lift_from_Kfast (no dense cf.get_tensor inside provider)",
+        "provider_cf_get_tensor_wrapper_calls": 1,
+        "dense_cf_get_tensor_calls": 0,
+        "K_d124_parity_vs_cf": null,
+        "parity_scope": "r>1087 reference cf.get_tensor skipped (O(r^2)); accepted fast K used"
+      },
       "forward_jet_pairs": 3355,
       "payload_sha256": "fd29e889ebaec339a033dd75b706abaef8ae3536abfc566121e717b874bd0047",
-      "wall_seconds": 5.567754,
+      "wall_seconds": 6.499578,
       "reference_scope": "accepted direct fusion.build_torus_jets H40 + independent jm.materialize_jets (no d98a5b7 H40 reference exists)"
     }
   ],
@@ -585,6 +808,19 @@
     "extra_W_formula_exact": true,
     "state_33_exact": true
   },
+  "cli_public_control": {
+    "ok": true,
+    "exit_code": 0,
+    "payload_sha256": "aac42b41e10661435d2d8a04082dc4a7b376a710e0846db7d79493287a685909",
+    "matches_p19_h16_provider": true,
+    "forbidden_field_hits": [],
+    "state_count": 61,
+    "merge_count": 4,
+    "W_count": 16,
+    "payload_width": 2029,
+    "block_widths_ok": true,
+    "zero_ambient": true
+  },
   "verdict": {
     "all_h16_identity_exact": true,
     "all_h16_state_exact": true,
@@ -596,24 +832,31 @@
     "all_h40_zero_ambient": true,
     "positive_forbidden_control_detected": true,
     "pure_branch_control_exact": true,
+    "all_h16_dynamic_widths": true,
+    "all_h40_dynamic_widths": true,
+    "all_scaffold_counted_no_q_index": true,
+    "all_cli_public_exact": true,
     "no_scalar_rho_100x_claim": true
   },
   "limits": [
-    "H16 parity is against verified Wren d98a5b7 / jm.recursion_81_jets; H40 parity is against the accepted direct fusion.build_torus_jets recurrence and independent materialization (jm.recursion_81_jets does not support H>16).",
+    "Declared-ball all-4-mask H parity only: H16 vs verified Wren d98a5b7 / jm.recursion_81_jets; H40 vs accepted direct fusion.build_torus_jets recurrence and independent materialization (no d98a5b7 H40 reference exists). Not full-box direct81 parity; full-box route expansion is Brine's vertical-route seam.",
+    "Scaffold caveat: F_Q output is quotient-native (no phi46/dense81/dense405/projection/materialize), but the frame/torsion lift still calls cf.frames (O(r) frame table + O(p) scale scan bound) and plane_vmod_wmod (O(r) point lookup); no q_index input. Candidate O(log r) frame/torsion lift is not yet implemented; exact scaffold counts are in scaffold_counters.",
+    "Dynamic counts observed, not assumed: H16 61 states/4 merge/16 W/2029 scalars; H40 137 states/4 merge/16 W/4537 scalars (4521 + 4*4).",
     "Direct compressed-state generation does not by itself prove mathematical transition/quotient closure; that is a separate proof obligation.",
     "No full-route scalar recovery, rho, 100x, Lp, or 256-bit claim; no decoder/cost claim beyond zero forbidden provider counters and reference parity.",
-    "p15 fast-K d124 parity vs cf.get_tensor is skipped (r^2 frame arrays) but uses the accepted fast K provider; K parity is exact on p19..p313."
+    "p15 fast-K d124 parity vs cf.get_tensor is checked outside the provider only on p19..p313 (r<=1087); r>1087 uses accepted fast K."
   ],
   "receipt": {
     "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python scripts/s4_quotientnative_state_provider.py",
-    "script_sha256": "baee22fc53d6fb133f58db10f6d5695c06bfed863e329f121757ee4c7a66ddde",
+    "script_sha256": "d40b5dbc146550a7940ba81745f2d80c0df4881ea33aafa68b8c77eea4b59f7a",
+    "public_cli_sha256": "83b8a29c00055c15209b9e17995cab2eedf6ee8923ca672d9d211e8ce692952e",
     "tool_versions": {
       "python": "3.14.10",
       "numpy": "2.5.5",
       "platform": "Linux-7.3.6-arch1-2-x86_64-with-glibc2.44"
     },
     "formal_results_sha256": "0eb51e23e50c25f1a9d8641404046b1a5d8fea81b66a65f31c64e49bb3d6eecc",
-    "peak_rss_kib": 286372,
-    "wall_seconds": 45.77
+    "peak_rss_kib": 261276,
+    "wall_seconds": 58.868
   }
 }
