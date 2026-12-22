@@ -15,6 +15,8 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib
+import inspect
 import json
 import math
 import platform
@@ -656,6 +658,153 @@ def _decode81(idx):
     return ((idx // 27) % 3, (idx // 9) % 3, (idx // 3) % 3, idx % 3)
 
 
+def _load_provider(module_name, function_name):
+    mod = importlib.import_module(module_name)
+    return getattr(mod, function_name)
+
+
+def _call_component_provider(fn, p, A, B, P, Q, r, H):
+    """Call a provider with the 6- or 7-argument seam convention."""
+    try:
+        params = list(inspect.signature(fn).parameters.values())
+    except (TypeError, ValueError):
+        return fn(p, A, B, P, Q, r)
+    pos = [x for x in params if x.kind in (
+        inspect.Parameter.POSITIONAL_ONLY,
+        inspect.Parameter.POSITIONAL_OR_KEYWORD,
+    )]
+    has_var = any(x.kind == inspect.Parameter.VAR_POSITIONAL for x in params)
+    if has_var or len(pos) >= 7 or any(x.name in ("H", "h") for x in pos):
+        return fn(p, A, B, P, Q, r, H)
+    return fn(p, A, B, P, Q, r)
+
+
+def _normalize_fseries_result(res, p):
+    """Accept component_sums, S81/Sd81, outputs_405, or label sums."""
+    counters = {}
+    support = None
+    orbit = None
+    out = None
+    label_sums = None
+    meta = {}
+    if isinstance(res, dict):
+        counters = dict(res.get("counters") or res.get("counts") or {})
+        support = res.get("support")
+        orbit = res.get("orbit")
+        meta = res
+        label_sums = res.get("label_sums")
+        if label_sums is None and all(k in res for k in ("c", "alpha", "beta", "cols")):
+            label_sums = {k: res[k] for k in ("c", "alpha", "beta", "cols")}
+        if "component_sums" in res:
+            S81, Sd81 = res["component_sums"]
+        elif "S81" in res and "Sd81" in res:
+            S81, Sd81 = res["S81"], res["Sd81"]
+        elif "outputs_405" in res:
+            out = [int(x) % int(p) for x in res["outputs_405"]]
+            S81 = Sd81 = None
+        elif label_sums is not None:
+            S81 = Sd81 = None
+        else:
+            raise ValueError("provider result lacks component_sums/S81/Sd81/outputs_405/label_sums")
+    elif isinstance(res, (tuple, list)) and len(res) >= 2:
+        S81, Sd81 = res[0], res[1]
+        if len(res) >= 3 and isinstance(res[2], dict):
+            counters = dict(res[2])
+    else:
+        raise ValueError("unsupported provider result shape")
+    if out is None and S81 is not None:
+        s81 = [int(x) % int(p) for x in np.asarray(S81).reshape(-1)]
+        sd = np.asarray(Sd81, dtype=object)
+        if sd.shape == (4, 81):
+            sdflat = [int(x) % int(p) for dd in range(4) for x in sd[dd]]
+        elif sd.shape == (81, 4):
+            sdflat = [int(sd[i, dd]) % int(p) for dd in range(4) for i in range(81)]
+        elif sd.size == 324:
+            sdflat = [int(x) % int(p) for x in sd.reshape(-1)]
+        else:
+            raise ValueError(f"unexpected Sd81 shape {sd.shape}")
+        out = s81 + sdflat
+    if out is not None and len(out) != 405:
+        raise ValueError(f"provider 405 length {len(out)} != 405")
+    zero_keys = {
+        "r2_plane_scan": counters.get("r2_plane_scan", 0),
+        "plane_pairs": counters.get("plane_pairs", 0),
+        "direct81_calls": counters.get("direct81_calls", counters.get("direct81", 0)),
+        "q_index_used": counters.get("q_index_used", counters.get("q_index", 0)),
+    }
+    for k, v in zero_keys.items():
+        if isinstance(v, bool):
+            if v:
+                raise AssertionError(f"provider forbidden counter {k}={v}")
+            counters[k] = 0
+        else:
+            if int(v) != 0:
+                raise AssertionError(f"provider forbidden counter {k}={v}")
+            counters[k] = int(v)
+    return out, counters, support, orbit, meta, label_sums
+
+
+def compute_quotient_full_box_fseries(p, A, B, P, Q, r, H,
+                                      provider_fn=None):
+    """Full [0,r)^2 405 output through a Fseries component provider."""
+    t0 = time.perf_counter()
+    p, A, B, r = int(p), int(A), int(B), int(r)
+    P = tuple(int(x) for x in P)
+    Q = tuple(int(x) for x in Q)
+    if provider_fn is None:
+        from s4_fseries_component_provider import fseries_component_provider
+        provider_fn = fseries_component_provider
+    res = _call_component_provider(provider_fn, p, A, B, P, Q, r, H)
+    out_list, counters, support, orbit, meta, label_sums = _normalize_fseries_result(res, p)
+    dt = object if (p - 1) * (p - 1) >= (1 << 63) else np.int64
+    out405 = None if out_list is None else np.asarray(out_list, dtype=dt) % p
+    lift = qlift.QuotientNativeFrameLift(p, A, B, P, Q, r)
+    counters = {
+        **counters,
+        "r2_plane_scan": int(counters.get("r2_plane_scan", 0)),
+        "plane_pairs": int(counters.get("plane_pairs", 0)),
+        "direct81_calls": int(counters.get("direct81_calls", 0)),
+        "q_index_used": int(counters.get("q_index_used", 0)),
+    }
+    ambient = {
+        "ambient_coordinates_generated": 0,
+        "phi46_vectors_generated": 0,
+        "phi46_coords_generated": 0,
+        "dense81_vectors_generated": 0,
+        "dense405_vectors_generated": 0,
+        "ambient_PAO_arrays_generated": 0,
+        "projection_after_generation": 0,
+        "adjoint_entries_generated": 0,
+    }
+    provider_name = meta.get("provider") or meta.get("name") or "fseries"
+    return {
+        "domain": "full_box",
+        "producer": "fseries",
+        "provider": provider_name,
+        "p": p, "r": r, "H": int(H), "lift": lift,
+        "blocks": None,
+        "bucket_count": int(meta.get("state_count", counters.get("state_count", 0))),
+        "distinct_canonical_keys": meta.get("distinct_canonical_keys"),
+        "merge_count": int(meta.get("merge_count", counters.get("merge_count", 0))),
+        "W_count": int(meta.get("W_count", counters.get("W_count", 0))),
+        "payload_width": int(meta.get("payload_width", 405)),
+        "payload_sha256": None if out405 is None else _sha_canonical(out405, p),
+        "payload_materialized": bool(out405 is not None),
+        "orbit": orbit,
+        "support": support,
+        "label_sums": label_sums,
+        "precomputed_DdD": (
+            (meta.get("D"), meta.get("dD"))
+            if isinstance(meta, dict) and "D" in meta and "dD" in meta else None
+        ),
+        "counters": counters,
+        "ambient_counters": {**ambient, **(meta.get("ambient_counters") or {})},
+        "outputs_405": out405,
+        "decoder_mode": "fseries_component_provider",
+        "wall_seconds": time.perf_counter() - t0,
+    }
+
+
 def contract_405_to_DdD(out405, p, hs_arr):
     F = base.make_F2(p)
     dt = object if (int(p) - 1) * (int(p) - 1) >= (1 << 63) else np.int64
@@ -820,7 +969,7 @@ def _poly_gcd(a, b, p):
 
 
 def downstream_and_keys(out405, p, A, B, P, Q, r, vmod=None, wmod=None, lift=None,
-                        lightweight=None):
+                        lightweight=None, label_sums=None, precomputed_DdD=None):
     t0 = time.perf_counter()
     F = base.make_F2(p)
     E3 = route._algebraic_e3_points_fast(p, A, B)
@@ -835,12 +984,45 @@ def downstream_and_keys(out405, p, A, B, P, Q, r, vmod=None, wmod=None, lift=Non
         for m in range(3):
             for c in range(2):
                 hs_arr[l, m, c] = int(hs_list[l][m][c]) % p
-    F2, labels, D_total, dD_total = contract_405_to_DdD(out405, p, hs_arr)
+    labels = list(product(range(3), repeat=4))
+    F2 = F
+    if precomputed_DdD is not None:
+        D_in, dD_in = precomputed_DdD
+        D_total = [(int(x[0]) % p, int(x[1]) % p) for x in D_in]
+        if len(dD_in) == 4 and len(dD_in[0]) == 81:
+            dD_total = [[(int(x[0]) % p, int(x[1]) % p) for x in dD_in[dd]]
+                        for dd in range(4)]
+        else:
+            dD_total = [[(int(dD_in[k][dd][0]) % p, int(dD_in[k][dd][1]) % p)
+                         for k in range(81)] for dd in range(4)]
+    elif label_sums is not None:
+        if isinstance(label_sums, dict):
+            c_in, alpha_in, beta_in, cols_in = (
+                label_sums["c"], label_sums["alpha"], label_sums["beta"],
+                label_sums.get("cols"),
+            )
+        else:
+            c_in, alpha_in, beta_in, cols_in = label_sums
+        if cols_in is None:
+            raise ValueError("label_sums provider must supply cols")
+        D_an, dD_an = deep.analytic_dl(p, cols_in, tuple(c_in), tuple(alpha_in), tuple(beta_in))
+        D_total = [(int(x[0]) % p, int(x[1]) % p) for x in D_an]
+        dD_total = [[(int(dD_an[k][dd][0]) % p, int(dD_an[k][dd][1]) % p)
+                     for k in range(81)] for dd in range(4)]
+    else:
+        if out405 is None:
+            raise ValueError("downstream needs out405, label_sums, or precomputed_DdD")
+        F2, labels, D_total, dD_total = contract_405_to_DdD(out405, p, hs_arr)
     rec = recover_from_DdD(F2, labels, D_total, dD_total, p, A, P, Q, r)
     cols = rec.pop("cols")
     qvec = rec["q"]
     cval = alpha = beta = None
     D_analytic_equal = False
+    if label_sums is not None and cols is None:
+        if isinstance(label_sums, dict):
+            cval = tuple(int(x) % p for x in label_sums["c"])
+            alpha = tuple(int(x) % p for x in label_sums["alpha"])
+            beta = tuple(int(x) % p for x in label_sums["beta"])
     if cols is not None:
         spec0, spec1, spec2, prod1, SidxS, col0dd0 = fusion.specs_from_cols(p, cols)
         k0 = spec0[0]
@@ -1006,6 +1188,9 @@ def main(argv=None):
     ap.add_argument("--r", type=int, required=True)
     ap.add_argument("--H", type=int, default=16)
     ap.add_argument("--domain", choices=("ball", "full_box"), default="ball")
+    ap.add_argument("--fullbox-provider", choices=("fseries", "orbit"), default="fseries")
+    ap.add_argument("--provider-module", default=None)
+    ap.add_argument("--provider-function", default=None)
     ap.add_argument("--range", type=int, nargs=2, default=None)
     ap.add_argument("--out", default=None)
     args = ap.parse_args(argv)
@@ -1040,9 +1225,20 @@ def main(argv=None):
             "order": "verified d98a5b7 encounter order: masks 00,01,10,11; entry order",
         }
     else:
-        qrec = compute_quotient_full_box(p, A, B, P, Q, r, H)
-        out405 = qrec["outputs_405"]
+        if args.fullbox_provider == "fseries":
+            provider_fn = None
+            if args.provider_module or args.provider_function:
+                if not (args.provider_module and args.provider_function):
+                    raise SystemExit("both --provider-module and --provider-function are required")
+                provider_fn = _load_provider(args.provider_module, args.provider_function)
+            qrec = compute_quotient_full_box_fseries(
+                p, A, B, P, Q, r, H, provider_fn=provider_fn
+            )
+        else:
+            qrec = compute_quotient_full_box(p, A, B, P, Q, r, H)
+        out405 = qrec.get("outputs_405")
         qsum = {
+            "producer": qrec.get("producer", "orbit"),
             "state_count": qrec["bucket_count"],
             "distinct_canonical_keys": qrec["distinct_canonical_keys"],
             "merge_count": qrec["merge_count"], "W_count": qrec["W_count"],
@@ -1050,11 +1246,30 @@ def main(argv=None):
             "payload_sha256": qrec["payload_sha256"],
             "payload_materialized": qrec.get("payload_materialized", True),
             "orbit": qrec.get("orbit"),
-            "order": "full [0,r)^2 diagonal-orbit contraction; ordered payload schematic",
+            "support": qrec.get("support"),
+            "scalar_path": ("label_sums" if qrec.get("label_sums") is not None
+                            or qrec.get("precomputed_DdD") is not None
+                            else "405_contraction"),
+            "order": ("full-box Fseries component provider; original factor order"
+                      if args.fullbox_provider == "fseries"
+                      else "full [0,r)^2 diagonal-orbit contraction; ordered payload schematic"),
         }
-        decinfo = {"decoder_mode": "singleton B_b_phi_state_map", "decoder_count": 0}
+        if args.fullbox_provider == "fseries":
+            decinfo = {
+                "decoder_mode": "fseries_component_provider",
+                "decoder_count": 0,
+                "decoder_mul_ops_dense": None,
+                "decoder_add_ops_dense": None,
+                "deficits": None,
+                "decoder_construction_phi46_vectors": 0,
+                "wall_seconds": 0.0,
+            }
+        else:
+            decinfo = {"decoder_mode": "singleton B_b_phi_state_map", "decoder_count": 0}
     lift = qrec["lift"]
-    if out405 is None:
+    label_sums = qrec.get("label_sums") if args.domain == "full_box" else None
+    pre_dd = qrec.get("precomputed_DdD") if args.domain == "full_box" else None
+    if out405 is None and label_sums is None and pre_dd is None:
         down = {
             "F": None, "hs": None, "hsv": None, "D_total": None, "dD_total": None,
             "c": None, "alpha": None, "beta": None, "D_analytic_equal": None,
@@ -1079,6 +1294,7 @@ def main(argv=None):
         down = downstream_and_keys(
             out405, p, A, B, P, Q, r, lift=lift,
             lightweight=bool((int(p) - 1) * (int(p) - 1) >= (1 << 63)),
+            label_sums=label_sums, precomputed_DdD=pre_dd,
         )
     resource_kib = int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
     result = {
@@ -1088,6 +1304,9 @@ def main(argv=None):
         "input": {"p": p, "A": A, "B": B, "P": list(P), "Q": list(Q), "r": r, "H": H,
                   "domain": args.domain, "public_range": args.range},
         "quotient": qsum,
+        "producer": qrec.get("producer", "orbit"),
+        "provider": qrec.get("provider"),
+        "support": qrec.get("support"),
         "lift": {
             "class": "QuotientNativeFrameLift",
             "source": "Wren 870d694 s4_quotientnative_lift.py",
@@ -1149,6 +1368,7 @@ def main(argv=None):
                 "frame_table_calls": qrec["counters"].get("frame_table_calls", 0),
                 "plane_pairs": qrec["counters"].get("plane_pairs"),
                 "r2_plane_scan": qrec["counters"].get("r2_plane_scan"),
+                "provider_r2_plane_scan": qrec["counters"].get("r2_plane_scan"),
                 "ambient": qrec["ambient_counters"],
             },
         },

@@ -1,0 +1,15 @@
+codex_advisor_preflight=s4-fseries-public-route
+provider=openai model=gpt-6.3-astra CODEX_HOME=/home/majorplayer/.codex exit=0
+scratch_cwd=/tmp/advisor-fseries-neutral-1797978068 (generic finite-field preflight)
+
+Prompt summary:
+Let p and r be primes. A finite-field function returns 405 elements arranged as five channels of 81. Compare two finite sums of 405-vectors under a deterministic linear map L: F_p^405 -> F_p^81 x F_p^{4x81}. Ask for exact equality criteria, consistency checks for a wrong coordinate/missing summand/basis choice, and exact finite operation/memory counts with an honest status label and no asymptotic claim.
+
+Advice:
+1. Equality of the two probes is the 405 coordinatewise equalities (S81_k and V_{l,k}); equality of L(S81) is the 81 + 4*81 output-coordinate equalities. The converse requires injectivity of L, which should not be assumed.
+2. Detecting a single wrong coordinate: compare all residuals to zero; a sum of residuals detects one nonzero discrepancy but can cancel multiple. Detecting a missing summand requires an independently established summand list (including multiplicities); a missing nonzero summand is detected by recomputing against the independently established reference sum.
+3. Basis consistency requires expressing both sides in a common basis: if x_old = P x_new, equality is x_old - P x_new = 0; for a map L, [L]_new = Q^{-1}[L]_old P. A coordinate mismatch alone does not establish inequality under a basis change.
+4. Exact finite counts: for M and N summands, input 405(M+N) elements, 405(M-1)+405(N-1) summation additions, 405 coordinate comparisons, and 810 field elements of sum storage; dense L evaluation has explicit 405x405 matrix costs only under the stated representation. Exact counts are finite expressions; no asymptotic claim is necessary. Status should separate proved coordinate criteria, exact symbolic counts, and actual measured elapsed/memory values.
+
+Resolution:
+The public Fseries route checks 405 parity where a 405 output is emitted, checks all contracted D/dD, 21-key, K, B-plane and t_hat outputs, keeps the scalar critical path on the three label sums c/alpha/beta -> deep.analytic_dl -> recover_from_DdD, reports exact setup/support/field counts, and keeps zero counters r2_plane_scan=plane_pairs=direct81=q_index=0 while charging O(r) setup tables honestly.

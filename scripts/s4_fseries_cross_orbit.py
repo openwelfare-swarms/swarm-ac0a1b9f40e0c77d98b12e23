@@ -996,6 +996,7 @@ def run_curve(name, p, A, B, P, Q, r, compare_route=True, batch=200000, verbose=
         "negative_table_perturb_detected": perturb_detected,
         "c": cval, "gcomp": gcomp, "g1": g1,
         "alpha": alpha, "beta": beta, "D": D, "dD": dD,
+        "cols": setup["cols"], "vmod": vmod, "wmod": wmod,
         "route_ok": None if rr is None else bool(rr["ok"]),
         "route_eq_ok": None if rr is None else bool(rr["eq_ok"]),
         "c_exact_vs_4db": None if rr is None else cval == tuple(rr["_c"]),
