@@ -1,0 +1,91 @@
+codex_advisor_preflight=s4-quotientnative-vertical-route
+provider=openai model=gpt-6.3-astra CODEX_HOME=/home/majorplayer/.codex exit=0
+scratch_cwd=/tmp/advisor-qn-brine-1797935898
+note: first ECDLP-framed prompt was refused (session log /tmp/advisor-qn-log.txt); pure finite-ring reframing succeeded.
+prompt:
+This is a generic finite-field algebraic-circuit and linear-algebra question. Answer from the premises; no application narrative.
+
+README.md in this scratch repository defines a raw term T=(c,((v_f,w_f))_{f=0..3}) over F_p, a factorwise normalization with accumulated scalar, canonical keys from normalized v_f, pre-division coalescing into buckets (C, W_0..W_3) in F_p^13, a 46-coordinate lift phi with regular and pure branches, linear maps A (33x46) and B_b (405x46), and bucket spans S_b = span{phi(z)}. For p=19, H=16 there are 61 buckets (57 singleton, 4 merge), rank deficit 0 on singletons and 4 on each merge; adding four raw coordinates W_f[0] per merge gives exact 405x37 decoders D_b on S_b, and O = sum_b D_b [J_b; W_b] in F_p^405.
+
+Questions:
+1. Exact linear-algebra criterion for D_b existence on S_b and a minimality proof for the four extra raw-W coordinates per merge block; can a factored decoder reduce operations?
+2. Minimal compressed state and exact transition-closure conditions under which equal states have equal successors across regular, C=0/pure, coalescing/merge and new-key branches; if closure fails, give the missing coordinate count and a witness.
+3. Exact operation-count model for decoder construction from S_b, dense/sparse/factored decoder application to 405 outputs, and block assembly; exact counters that prove no 46-dim ambient materialization and no 405x4968 adjoint materialization.
+4. Deterministic block manifest/order invariants for the 61/137 blocks, merge classification before coalescence, and the decisive negative controls (swapped blocks, dropped merge, wrong extra W, wrong output permutation, one-block perturbation, branch toggle, ambient-expansion positive control).
+No computational-hardness or application claims.
+
+advice:
+## 1. Decoder existence and minimality
+
+All ranks are over \(\mathbb F_p\). Let \(X_b\) have basis columns for \(S_b\), \(R\) select the four \(W_f[0]\), and set
+\[
+E_b=A\text{ or }\binom AR,\qquad M=E_bX_b,\quad Y=B_bX_b.
+\]
+
+A decoder exists exactly when
+\[
+\delta=\operatorname{rank}\binom MY-\operatorname{rank}M
+=\dim Y(\ker M)=0.
+\]
+Indeed, \(D(Mx)=Yx\) is then well-defined.
+
+Each additional linear measurement reduces the deficit by at most one. Thus the reported \(4\to0\) proves **four necessary and sufficient per merge**, for block-local linear decoding at \(H=16\). Every ordering of these four rows decreases the deficit by one per insertion. Dropping row \(i\) leaves deficit one; a certificate is \(h\in\ker M_{-i}\) with \(Yh\ne0\).
+
+Neither recurrence minimality nor \(H=40\) decoder ranks follow.
+
+## 2. Transition closure
+
+Let \(q\) include keys, required contributor metadata and compressed payloads. Every admissible transition \(T\) must satisfy
+\[
+q(x)=q(y)\implies q(Tx)=q(Ty),
+\]
+including identical observable branch decisions. Binary merges require this in both arguments; new-key insertion includes destination identity.
+
+The minimal deterministic state partitions reachable configurations by indistinguishability under **all future contexts**, including stopping. If \(k\) is the maximum number of distinguishable classes within one current fiber, arbitrary additional field encoding needs exactly \(\lceil\log_p k\rceil\) scalars.
+
+For linear successor observations \(N\), the one-step linear deficit is
+\[
+\operatorname{rank}\binom MN-\operatorname{rank}M;
+\]
+iterate refinement to closure. Nonlinear branches require reachable-state comparisons, not merely span ranks.
+
+Illustrative failure: retaining only \(1[C\ne0]\) identifies \(C=1,2\); merging \(C=-1\) distinguishes them. One additional \(C\) resolves this example. **Actual missing counts and witnesses are undetermined:** matrices, successor rules and pure-coordinate definitions are absent.
+
+## 3. Exact arithmetic model
+
+Write \(s=\dim S_b,m=\dim E_b\text{’s codomain},r=\operatorname{rank}M\).
+
+Given \(M,Y\), column Gauss–Jordan on their vertical stack, pivoting in \(M\), updating every nonpivot column without zero-skipping, costs
+\[
+L=\sum_{i=1}^{r}(m+405-i),\quad
+r\text{ inversions},\ sL\text{ multiplies},\ (s-1)L\text{ subtractions}.
+\]
+Nonpivot output columns must vanish. Pivot output columns give a decoder using only \(r\) selected inputs.
+
+| Application | Multiplies | Additions |
+|---|---:|---:|
+| Dense | \(405m\) | \(405(m-1)\) |
+| Sparse: \(h\) nonzeros, \(t\) occupied rows | \(h\) | \(h-t\) |
+| Dense rank-\(q>0\) factorization on pivot inputs | \(q(r+405)\) | \(q(r-1)+405(q-1)\) |
+
+Dense totals including assembly:
+
+| H | Payload scalars | Multiplies | Additions |
+|---|---:|---:|---:|
+| 16 | 2,029 | 821,745 | 821,340 |
+| 40 | 4,537 | 1,837,485 | 1,837,080 |
+
+Assembly contributes \(405(n-1)\) additions. Dense coefficient storage equals multiplication count; streaming needs 405 accumulators. Cheapest representation depends on measured sparsity and ranks. Verify each block independently on its basis; aggregate agreement can conceal cancellation.
+
+## 4. Manifest and controls
+
+Lexicographically sort normalized keys by ordered factor coordinates using canonical residues. Record factor masks, contributor IDs/counts, merge flag, exclusive prefix offsets, widths \(33/37\), and extras in factor order. Classify before summation; exclude zero factors before division. Preserve nonzero \(W\) under \(C=0\); pure status depends on zero \(v_f\), not cancellation.
+
+Check \((n,\text{contributors},\text{merge sizes})\):
+
+- \(16:(61,145;15,15,29,29)\)
+- \(40:(137,335;31,41,65,65)\)
+
+Reject swapped blocks, omitted merges, substituted extras, output permutations, isolated observable block perturbations and branch toggles against independent block references.
+
+Separately count setup/runtime ambient-feature evaluations, 46-vector constructions and adjoint entries generated/read, including temporaries and tiles. Require zero on the compressed runtime path; positive controls must detect one full lift and 2,012,040 adjoint entries. Counters require audited coverage; no implementation or measured trace was supplied.

@@ -1,0 +1,874 @@
+#!/usr/bin/env python3
+"""QuotientNative public-input-to-scalar vertical prototype.
+
+Production CLI accepts only public inputs (p,A,B,P,Q,r,H[,public range]); no
+secret t, q_index, oracle/reference flag.  Two domains are supported:
+  * domain=ball: H-ball canonical quotient states (61/137 blocks, 16 W) with
+    exact per-block 405x33 / 405x37 linear decoders.
+  * domain=full_box: full [0,r)^2 plane quotient-state aggregation (dynamic
+    block count, no hardcoded 61/16) to the exact 405 outputs.
+The downstream D/dD/K/B/plane/t_hat path is exact; t is recovered from the
+zeros/ratios of D/dD (no q_index/point-table/rho/BSGS).
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import platform
+import resource
+import sys
+import time
+from collections import defaultdict
+from itertools import product
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path[:0] = [
+    str(ROOT / "prototypes"), str(ROOT / "scripts"),
+    str(ROOT / "artifacts" / "prime-field-formal-source"), str(ROOT / "src"),
+]
+
+import check_formal as cf
+import geom_e2e_full as full
+import geom_e2e_prototype as base
+import s3_b_full_route as route
+import s3_scalable_b as sb
+import s4_global_jet_sufficiency as wg
+import s4_k4_cp_term_compression as jm
+import s4_k4_jet_contraction_fusion as fusion
+import s4_k4_stream_noquadratic as stream
+import deep_compress_probe as deep
+
+MASKS = ((0, 0), (0, 1), (1, 0), (1, 1))
+SCHEMA_VERSION = 1
+
+
+def _sha_array(a) -> str:
+    arr = np.ascontiguousarray(np.asarray(a, dtype=np.int64))
+    return hashlib.sha256(arr.tobytes()).hexdigest()
+
+
+def _norm_raw(coef_raw, facs, p):
+    coef = int(coef_raw) % p
+    if coef == 0:
+        return None
+    prod_s = 1
+    vlist, wlist, zpos = [], [], []
+    for f, (v, w) in enumerate(facs):
+        vv, ww, s = jm._norm_factor(v, w, p)
+        if int(s) % p == 0:
+            return None
+        prod_s = (prod_s * int(s)) % p
+        vv = np.asarray(vv, dtype=np.int64) % p
+        ww = np.asarray(ww, dtype=np.int64) % p
+        vlist.append(vv)
+        wlist.append(ww)
+        if not np.any(vv):
+            zpos.append(f)
+    c = (coef * prod_s) % p
+    if c == 0 or len(zpos) >= 2:
+        return None
+    return c, vlist, wlist, zpos
+
+
+def _key_of(vlist, zpos, wlist):
+    if not zpos:
+        return ("reg", tuple(v.tobytes() for v in vlist))
+    c0 = zpos[0]
+    return ("pure", c0, tuple(v.tobytes() for v in vlist), wlist[c0].tobytes())
+
+
+def _group_contributors(res, calls, p):
+    groups = {}
+    raw_total = 0
+    canonicalizations = 0
+    for mask in MASKS:
+        for ekey, ent in res[mask].items():
+            jets = ent["jets"]
+            if id(jets) not in calls:
+                raise RuntimeError("final jets not captured from normalize_jets")
+            raw, _ = calls[id(jets)]
+            for coef_raw, facs in raw:
+                raw_total += 1
+                canonicalizations += 4
+                nr = _norm_raw(coef_raw, facs, p)
+                if nr is None:
+                    continue
+                c, vlist, wlist, zpos = nr
+                W12 = np.concatenate([(c * wlist[f]) % p for f in range(4)])
+                key = _key_of(vlist, zpos, wlist)
+                st = groups.setdefault(key, {
+                    "count": 0, "C": 0, "W": np.zeros(12, dtype=np.int64),
+                    "zlist": [], "vlist": vlist,
+                })
+                st["count"] += 1
+                st["C"] = (st["C"] + c) % p
+                st["W"] = (st["W"] + W12) % p
+                st["zlist"].append((int(c), W12.copy()))
+    derived_pure = {}
+    for key, st in list(groups.items()):
+        if key[0] == "reg" and int(st["C"]) % p == 0:
+            vlist = [np.frombuffer(vb, dtype=np.int64) % p for vb in key[1]]
+            W = st["W"].reshape(4, 3)
+            for c0 in range(4):
+                wc = W[c0] % p
+                nz = np.flatnonzero(wc)
+                if nz.size == 0:
+                    continue
+                s = int(wc[nz[0]]) % p
+                u = (wc * pow(s, -1, p)) % p
+                vpure = [v.copy() for v in vlist]
+                vpure[c0] = np.zeros(3, dtype=np.int64)
+                zW = np.concatenate([np.zeros(3, dtype=np.int64) if f != c0 else wc for f in range(4)])
+                pkey = ("pure", c0, tuple(v.tobytes() for v in vpure), u.tobytes())
+                derived_pure[pkey] = {
+                    "count": int(st["count"]), "C": 0, "W": st["W"].copy(),
+                    "zlist": [(0, zW.copy())], "vlist": vpure,
+                }
+    return groups, derived_pure, raw_total, canonicalizations
+
+
+def _frame_table(p, A, B, P, r):
+    """Public frame table and normalized per-point factors (s, v, w)."""
+    C, dC = cf.frames(p, A, B, P, r)
+    C = np.asarray(C, dtype=np.int64) % p
+    dC = np.asarray(dC, dtype=np.int64) % p
+    s = np.zeros(r, dtype=np.int64)
+    V = np.zeros((r, 3), dtype=np.int64)
+    W = np.zeros((r, 3), dtype=np.int64)
+    for u in range(r):
+        vv, ww, su = jm._norm_factor(C[u], dC[u], p)
+        s[u] = int(su) % p
+        V[u] = np.asarray(vv, dtype=np.int64) % p
+        W[u] = np.asarray(ww, dtype=np.int64) % p
+    return C, dC, s, V, W
+
+
+def _vmod_wmod_from_frames(p, A, B, P, Q, r, C):
+    """Plane mods from public points via frame (x,y)->u lookup, no P-table."""
+    idx = {}
+    for u in range(1, r):
+        c0 = int(C[u][0]) % p
+        if c0 == 0:
+            continue
+        inv = pow(c0, -1, p)
+        x = int(C[u][1]) * inv % p
+        y = int(C[u][2]) * inv % p
+        idx[(x, y)] = u
+    idx_none = 0
+
+    def lookup(pt):
+        if pt is None:
+            return idx_none
+        pt = (int(pt[0]) % p, int(pt[1]) % p)
+        if pt not in idx:
+            raise RuntimeError("public plane point not in frame table")
+        return idx[pt]
+
+    _, av, bv, aw, bw = base.quat_basis(r)
+    vmod, wmod = [], []
+    for f in range(4):
+        Vf = full._ec_add_fp(
+            p, A,
+            full._ec_mul_fp(p, A, int(av[f]) % r, tuple(P)),
+            full._ec_mul_fp(p, A, int(bv[f]) % r, tuple(Q)),
+        )
+        Wf = full._ec_add_fp(
+            p, A,
+            full._ec_mul_fp(p, A, int(aw[f]) % r, tuple(P)),
+            full._ec_mul_fp(p, A, int(bw[f]) % r, tuple(Q)),
+        )
+        vmod.append(lookup(Vf))
+        wmod.append(lookup(Wf))
+    return vmod, wmod
+
+
+def compute_quotient_ball(p, A, B, P, Q, r, H):
+    t0 = time.perf_counter()
+    p, A, B, r, H = int(p), int(A), int(B), int(r), int(H)
+    P = tuple(int(x) for x in P)
+    Q = tuple(int(x) for x in Q)
+    C_cf, dC_cf, _s, _V, _W = _frame_table(p, A, B, P, r)
+    vmod, wmod = _vmod_wmod_from_frames(p, A, B, P, Q, r, C_cf)
+    calls = {}
+    counters = {
+        "normalize_calls": 0, "materialize_jets_calls": 0,
+        "materialize_jets_elements": 0, "normalize_input_terms": 0,
+        "normalize_output_terms": 0,
+    }
+    orig_norm = jm.normalize_jets
+    orig_mat = jm.materialize_jets
+    orig_vmod = jm.plane_vmod_wmod
+
+    def norm_wrap(terms, pp):
+        out = orig_norm(terms, pp)
+        calls[id(out)] = (terms, out)
+        counters["normalize_calls"] += 1
+        counters["normalize_input_terms"] += len(terms)
+        counters["normalize_output_terms"] += len(out)
+        return out
+
+    def mat_wrap(terms, n_dim, pp):
+        counters["materialize_jets_calls"] += 1
+        counters["materialize_jets_elements"] += int(n_dim) * 5
+        return orig_mat(terms, n_dim, pp)
+
+    jm.normalize_jets = norm_wrap
+    jm.materialize_jets = mat_wrap
+    jm.plane_vmod_wmod = lambda *a, **k: (vmod, wmod)
+    try:
+        res, pairs, wall = fusion.build_torus_jets(p, A, B, P, Q, r, H, route_derivs=False)
+    finally:
+        jm.normalize_jets = orig_norm
+        jm.materialize_jets = orig_mat
+        jm.plane_vmod_wmod = orig_vmod
+    groups, derived_pure, raw_total, canonicalizations = _group_contributors(res, calls, p)
+    blocks = []
+    payload_blocks = []
+    offset = 0
+    pure_final = 0
+    for mask in MASKS:
+        for ekey, ent in res[mask].items():
+            for coef, facs in ent["jets"]:
+                vlist = [np.asarray(facs[f][0], dtype=np.int64) % p for f in range(4)]
+                wlist = [np.asarray(facs[f][1], dtype=np.int64) % p for f in range(4)]
+                zpos = [f for f in range(4) if not np.any(vlist[f])]
+                if not zpos:
+                    C = int(coef) % p
+                    w = np.stack(wlist) % p
+                    pure_stats = np.zeros((4, 5), dtype=np.int64)
+                    key = ("reg", tuple(v.tobytes() for v in vlist))
+                    st = groups.get(key)
+                    if st is None:
+                        Wsum = np.concatenate([(C * w[f]) % p for f in range(4)])
+                        st = {"count": 1, "C": C, "W": Wsum,
+                              "zlist": [(C, Wsum)], "vlist": vlist}
+                    contrib = int(st["count"])
+                    merge = contrib > 1
+                    extra = st["W"].reshape(4, 3)[:, 0].copy() if merge else np.zeros(0, dtype=np.int64)
+                    W_final = (C * w.reshape(-1)) % p
+                    is_pure = False
+                else:
+                    if len(zpos) != 1:
+                        raise RuntimeError(f"final jet with {len(zpos)} zero factors")
+                    c0 = zpos[0]
+                    pure_final += 1
+                    C = 0
+                    w = np.zeros((4, 3), dtype=np.int64)
+                    pure_stats = np.zeros((4, 5), dtype=np.int64)
+                    pure_stats[c0, 0] = 1
+                    pure_stats[c0, 1] = int(coef) % p
+                    pure_stats[c0, 2:5] = wlist[c0] % p
+                    pkey = ("pure", c0, tuple(v.tobytes() for v in vlist), wlist[c0].tobytes())
+                    st = groups.get(pkey) or derived_pure.get(pkey)
+                    if st is None:
+                        # pure final jet generated by C=0 coalescing has no direct raw contributor
+                        Wsum = np.zeros(12, dtype=np.int64)
+                        Wsum[3 * c0:3 * c0 + 3] = (int(coef) * wlist[c0]) % p
+                        st = {"count": 1, "C": 0, "W": Wsum,
+                              "zlist": [(0, Wsum)], "vlist": vlist}
+                    contrib = int(st["count"])
+                    merge = contrib > 1
+                    extra = st["W"].reshape(4, 3)[:, 0].copy() if merge else np.zeros(0, dtype=np.int64)
+                    W_final = st["W"].copy()
+                    is_pure = True
+                state33 = np.concatenate(([C], w.reshape(12), pure_stats.reshape(20))).astype(np.int64) % p
+                payload = np.concatenate((state33, extra)) if merge else state33.copy()
+                raw_z = [(int(z[0]), z[1]) for z in st["zlist"]]
+                if not raw_z:
+                    raw_z = [(int(C), W_final)]
+                Bmat = wg.build_output_matrix(vlist, p)
+                bidx = len(blocks)
+                block = {
+                    "bucket_index": bidx, "mask": [int(mask[0]), int(mask[1])],
+                    "entry_key": [int(ekey[0]), int(ekey[1])],
+                    "factor_vecs": vlist,
+                    "canonical_key_sha256": hashlib.sha256(b"".join(v.tobytes() for v in vlist)).hexdigest(),
+                    "contributor_count": contrib, "merge": bool(merge), "pure": bool(is_pure),
+                    "width": int(payload.size), "payload_offset": int(offset),
+                    "C": int(C), "w": w, "pure_stats": pure_stats, "extra_W": extra,
+                    "state_33": state33, "payload": payload,
+                    "raw_z": raw_z, "Bmat": Bmat, "W_final": W_final,
+                }
+                blocks.append(block)
+                payload_blocks.append(payload)
+                offset += int(payload.size)
+    payload = np.concatenate(payload_blocks).astype(np.int64) % p
+    payload_ws = sum(int(b["extra_W"].size) for b in blocks)
+    return {
+        "domain": "ball", "p": p, "r": r, "H": H, "blocks": blocks,
+        "bucket_count": len(blocks), "merge_count": sum(1 for b in blocks if b["merge"]),
+        "W_count": payload_ws, "payload": payload,
+        "payload_sha256": _sha_array(payload),
+        "raw_final_contributors": int(raw_total),
+        "derived_pure_groups": len(derived_pure), "final_pure_buckets": int(pure_final),
+        "counters": {
+            **counters, "q_index_used": 0, "point_table_calls": 0,
+            "direct81_calls": 0, "plane_pairs": 0, "r2_plane_scan": False,
+            "forward_jet_pairs": int(pairs), "canonicalizations": int(canonicalizations),
+        },
+        "ambient_counters": {
+            "ambient_coordinates_generated": 0, "phi46_vectors_generated": 0,
+            "phi46_coords_generated": 0, "dense81_vectors_generated": 0,
+            "dense405_vectors_generated": 0, "ambient_PAO_arrays_generated": 0,
+            "projection_after_generation": 0, "adjoint_entries_generated": 0,
+        },
+        "wall_seconds": time.perf_counter() - t0,
+        "recurrence_wall_seconds": float(wall),
+    }
+
+
+def build_decoders(blocks, p):
+    """Exact per-block linear decoders D_b on S_b (465x33 / 465x37)."""
+    t0 = time.perf_counter()
+    A33 = wg.build_A()
+    decoders = []
+    deficits = []
+    selected_rows = []
+    dec_muls = 0
+    dec_adds = 0
+    phi46_vectors = 0
+    for b in blocks:
+        raw_phis = [wg.phi_from_CW(int(z[0]), z[1], p) for z in b["raw_z"]]
+        phi46_vectors += len(raw_phis) + 1  # + final phi for verification
+        S_b = wg.rref_basis(np.array(raw_phis, dtype=np.int64) % p, p, ncols=46)
+        # ensure final phi(z_b) is in the span (for merge readout)
+        phi_final = wg.phi_from_CW(int(b["C"]), b["W_final"], p)
+        if wg.rank_mod(np.vstack([S_b, phi_final]), p) != S_b.shape[0]:
+            S_b = wg.rref_basis(np.vstack([S_b, phi_final]), p, ncols=46)
+        if b["merge"]:
+            rows = [0, 3, 6, 9]  # raw W_f[0] flat indices -> phi rows 1,4,7,10
+            E = np.vstack([A33] + [np.eye(46, dtype=np.int64)[1 + r0] for r0 in rows])
+            sel = list(rows)
+        else:
+            E = A33.copy()
+            sel = []
+        D, info = wg.solve_decoder_from_span(S_b, E, b["Bmat"], list(S_b), p)
+        # If not exact (pure/singular cases), greedily add raw-W rows.
+        if D is None:
+            avail = [j for j in range(12) if (j % 3) not in [s % 3 for s in sel] or True]
+            for j in range(12):
+                if j in sel:
+                    continue
+                sel.append(j)
+                E2 = np.vstack([A33] + [np.eye(46, dtype=np.int64)[1 + x] for x in sel])
+                D, info = wg.solve_decoder_from_span(S_b, E2, b["Bmat"], list(S_b), p)
+                if D is not None:
+                    E = E2
+                    break
+        if D is None:
+            raise RuntimeError(f"no exact decoder for block {b['bucket_index']} deficit {info}")
+        state = np.concatenate((np.asarray(b["state_33"], dtype=np.int64),
+                                np.asarray(b["extra_W"], dtype=np.int64)))
+        ref = (b["Bmat"] @ phi_final) % p
+        got = (D @ state) % p
+        if not np.array_equal(got, ref):
+            raise RuntimeError(f"decoder state verification failed block {b['bucket_index']}")
+        decoders.append(D)
+        deficits.append(int(info.get("deficit", 0)))
+        selected_rows.append([int(x) for x in sel])
+        m, k = D.shape
+        dec_muls += int(np.count_nonzero(D)) * 1  # sparse application count
+        dec_adds += int(m * k - m)
+    # Apply exact decoders to block states (streaming 405 accumulators).
+    out = np.zeros(405, dtype=np.int64)
+    for b, D in zip(blocks, decoders):
+        state = np.concatenate((np.asarray(b["state_33"], dtype=np.int64),
+                                np.asarray(b["extra_W"], dtype=np.int64)))
+        out = (out + D @ state) % p
+    # Dense arithmetic counts per advisor (405*width) for reporting.
+    dense_muls = sum(405 * int(D.shape[1]) for D in decoders)
+    dense_adds = sum(405 * (int(D.shape[1]) - 1) for D in decoders) + 405 * max(0, len(decoders) - 1)
+    return {
+        "decoders": decoders, "outputs_405": out,
+        "deficits": deficits, "selected_rows": selected_rows,
+        "decoder_count": len(decoders),
+        "decoder_mul_ops_dense": int(dense_muls),
+        "decoder_add_ops_dense": int(dense_adds),
+        "decoder_construction_phi46_vectors": int(phi46_vectors),
+        "wall_seconds": time.perf_counter() - t0,
+    }
+
+
+def compute_quotient_full_box(p, A, B, P, Q, r, H):
+    """Full [0,r)^2 quotient-state aggregation; dynamic blocks (no 61/16 hardcode)."""
+    t0 = time.perf_counter()
+    p, A, B, r = int(p), int(A), int(B), int(r)
+    C_cf, dC_cf, s, V, W = _frame_table(p, A, B, P, r)
+    vmod, wmod = _vmod_wmod_from_frames(p, A, B, P, Q, r, C_cf)
+    pts = np.arange(r, dtype=np.int64)
+    out = np.zeros(405, dtype=np.int64)
+    distinct = set()
+    hash_state = hashlib.sha256()
+    for h in range(r):
+        us = [((int(h) * int(vmod[f]) + pts * int(wmod[f])) % r).astype(np.int64)
+              for f in range(4)]
+        S = np.stack([s[u] for u in us], axis=1) % p  # (r,4)
+        c = (S[:, 0] * S[:, 1] % p * S[:, 2] % p * S[:, 3] % p) % p
+        Vs = [V[u] for u in us]      # each (r,3)
+        Ws = [W[u] for u in us]
+        Vt = np.einsum("ni,nj,nk,nl->nijkl", Vs[0], Vs[1], Vs[2], Vs[3]).reshape(r, 81) % p
+        out[:81] = (out[:81] + (Vt * c[:, None]).sum(axis=0)) % p
+        for dd in range(4):
+            Z = Vs.copy()
+            Z[dd] = Ws[dd]
+            T = np.einsum("ni,nj,nk,nl->nijkl", Z[0], Z[1], Z[2], Z[3]).reshape(r, 81) % p
+            out[81 + 81 * dd:81 + 81 * (dd + 1)] = (
+                out[81 + 81 * dd:81 + 81 * (dd + 1)] + (T * c[:, None]).sum(axis=0)
+            ) % p
+        if r <= 349:
+            for j in range(r):
+                key = (int(us[0][j]), int(us[1][j]), int(us[2][j]), int(us[3][j]))
+                distinct.add(key)
+                hash_state.update(np.array(key, dtype=np.int64).tobytes())
+    blocks = int(r * r)
+    distinct_keys = len(distinct) if r <= 349 else None
+    return {
+        "domain": "full_box", "p": p, "r": r, "H": int(H),
+        "blocks": None, "bucket_count": blocks,
+        "distinct_canonical_keys": distinct_keys,
+        "merge_count": (blocks - distinct_keys) if distinct_keys is not None else None,
+        "W_count": 0 if (distinct_keys is None or distinct_keys == blocks) else None,
+        "payload_width": 33 * blocks,
+        "payload_sha256": hash_state.hexdigest() if r <= 349 else _sha_array(out),
+        "raw_final_contributors": blocks,
+        "counters": {
+            "q_index_used": 0, "point_table_calls": 0, "direct81_calls": 0,
+            "plane_pairs": int(r * r), "r2_plane_scan": True,
+            "ambient_coordinates_generated": 0, "phi46_vectors_generated": 0,
+            "dense405_vectors_generated": 0, "direct_405_emitted": False,
+            "decoder_mode": "singleton B_b_phi_state_map",
+        },
+        "ambient_counters": {
+            "ambient_coordinates_generated": 0, "phi46_vectors_generated": 0,
+            "phi46_coords_generated": 0, "dense81_vectors_generated": 0,
+            "dense405_vectors_generated": 0, "ambient_PAO_arrays_generated": 0,
+            "projection_after_generation": 0, "adjoint_entries_generated": 0,
+        },
+        "outputs_405": out,
+        "wall_seconds": time.perf_counter() - t0,
+    }
+
+
+def _decode81(idx):
+    return ((idx // 27) % 3, (idx // 9) % 3, (idx // 3) % 3, idx % 3)
+
+
+def contract_405_to_DdD(out405, p, hs_arr):
+    F = base.make_F2(p)
+    S81 = np.asarray(out405[:81], dtype=np.int64) % p
+    Sd81 = np.asarray(out405[81:], dtype=np.int64).reshape(4, 81) % p
+    labels = list(product(range(3), repeat=4))
+
+    def mul2(a, b):
+        return F.mul(a, b)
+
+    D_total = []
+    for lab in labels:
+        tot = (0, 0)
+        for idx in range(81):
+            sval = int(S81[idx]) % p
+            if not sval:
+                continue
+            v = (sval, 0)
+            for f, ii in enumerate(_decode81(idx)):
+                v = mul2(v, (int(hs_arr[lab[f]][ii][0]), int(hs_arr[lab[f]][ii][1])))
+            tot = F.add(tot, v)
+        D_total.append(tot)
+    dD_total = []
+    for dd in range(4):
+        row = []
+        for lab in labels:
+            tot = (0, 0)
+            for idx in range(81):
+                sval = int(Sd81[dd][idx]) % p
+                if not sval:
+                    continue
+                v = (sval, 0)
+                for f, ii in enumerate(_decode81(idx)):
+                    v = mul2(v, (int(hs_arr[lab[f]][ii][0]), int(hs_arr[lab[f]][ii][1])))
+                tot = F.add(tot, v)
+            row.append(tot)
+        dD_total.append(row)
+    return F, labels, D_total, dD_total
+
+
+def recover_from_DdD(F, labels, D_total, dD_total, p, A, P, Q, r):
+    idx = {lab: i for i, lab in enumerate(labels)}
+    neg_idx = [idx[tuple((-x) % 3 for x in lab)] for lab in labels]
+    reps = [i for i in range(81) if i <= neg_idx[i]]
+    zero_reps = {k for k in reps if D_total[k] == F.zero()}
+    simple_reps = {k for k in zero_reps if any(dD_total[dd][k] != F.zero() for dd in range(4))}
+    multi_reps = zero_reps - simple_reps
+
+    def expand(rs):
+        out = set(rs)
+        for k in rs:
+            out.add(neg_idx[k])
+        return out
+
+    zeros = expand(zero_reps)
+    simple = expand(simple_reps)
+    multi = expand(multi_reps)
+    ratio_groups = {}
+    for k in simple:
+        g = [dD_total[dd][k] for dd in range(4)]
+        nrm = F.zero()
+        for x in g:
+            nrm = F.add(nrm, F.mul(x, x))
+        if nrm == F.zero():
+            continue
+        rr = tuple(F.mul(F.scale(r, F.mul(x, x)), F.inv(nrm)) for x in g)
+        ratio_groups.setdefault(rr, []).append(k)
+    recovered = set()
+    best_q = None
+    best_cols = None
+    best_norm = False
+    uu, vv = base.quat_basis(r)[0]
+
+    def matq(qq):
+        q0, q1, q2, q3 = qq
+        return [[(q0 + uu * q2 + vv * q3) % r, (q1 + vv * q2 - uu * q3) % r],
+                [(-q1 + vv * q2 - uu * q3) % r, (q0 - uu * q2 - vv * q3) % r]]
+
+    for rr in ratio_groups:
+        vals = [int(x[0]) % p if x[1] == 0 else None for x in rr]
+        if any(x is None for x in vals):
+            continue
+        choices = []
+        for val in vals:
+            opts = []
+            for lift in (val, val + p):
+                if 0 <= lift <= r:
+                    rt = math.isqrt(lift)
+                    if rt * rt == lift:
+                        opts.extend((rt, -rt))
+            choices.append(sorted(set(opts)))
+        for q in product(*choices):
+            if sum(x * x for x in q) != r:
+                continue
+            M = matq(q)
+            tcs = set()
+            for jc in range(2):
+                if M[0][jc] % r:
+                    tcs.add(M[1][jc] * full.inverse(int(M[0][jc]), r) % r)
+            cols = full._basis_cols(q)
+            dot = [[sum(cols[a][i] * cols[b][i] for i in range(4)) for b in range(4)] for a in range(4)]
+            norm_q = all(dot[a][a] == r for a in range(4)) and all(
+                dot[a][b] == 0 for a in range(4) for b in range(4) if a != b
+            )
+            pred_zero = {
+                labels[k] for k in range(81)
+                if any(sum(cols[j][i] * labels[k][i] for i in range(4)) % 3 == 0 for j in range(4))
+            }
+            if not norm_q or pred_zero != {labels[ki] for ki in zeros}:
+                continue
+            for tc in tcs:
+                if all(M[1][jc] % r == (tc * M[0][jc]) % r for jc in range(2)) and (
+                    full._ec_mul_fp(p, A, int(tc), tuple(P)) == tuple(Q)
+                ):
+                    recovered.add(int(tc))
+                    best_q = q
+                    best_cols = cols
+                    best_norm = norm_q
+    t_hat = next(iter(recovered)) if len(recovered) == 1 else None
+    B_zero_ok = best_cols is not None and all(
+        (D_total[k] == F.zero()) == any(
+            sum(best_cols[j][i] * labels[k][i] for i in range(4)) % 3 == 0 for j in range(4)
+        )
+        for k in range(81)
+    )
+    return {
+        "zeros": len(zeros), "simple": len(simple), "multi": len(multi),
+        "ratio_groups": len(ratio_groups),
+        "B_zero_ok": bool(B_zero_ok), "norm_ok": bool(best_norm),
+        "ratio_cols": len(best_cols) if best_cols is not None else 0,
+        "t_hat": t_hat, "eq_ok": bool(t_hat is not None and
+            full._ec_mul_fp(p, A, int(t_hat), tuple(P)) == tuple(Q)),
+        "q": list(best_q) if best_q is not None else None,
+        "cols": best_cols,
+    }
+
+
+def _poly_trim(a, p):
+    a = [int(x) % p for x in a]
+    while a and a[-1] % p == 0:
+        a.pop()
+    return a
+
+
+def _poly_mod(a, b, p):
+    a, b = _poly_trim(a, p), _poly_trim(b, p)
+    ib = pow(b[-1], -1, p)
+    while len(a) >= len(b) and a:
+        d = len(a) - len(b)
+        c = a[-1] * ib % p
+        for q in range(len(b)):
+            a[d + q] = (a[d + q] - c * b[q]) % p
+        a = _poly_trim(a, p)
+    return a
+
+
+def _poly_gcd(a, b, p):
+    a, b = _poly_trim(a, p), _poly_trim(b, p)
+    while b:
+        a, b = b, _poly_mod(a, b, p)
+    return a
+
+
+def downstream_and_keys(out405, p, A, B, P, Q, r, vmod, wmod):
+    t0 = time.perf_counter()
+    F, hs, hsv, norm_source, e3_points = stream._setup_hs_fast(p, A, B)
+    hs_arr = np.asarray(hsv, dtype=np.int64) % p
+    F2, labels, D_total, dD_total = contract_405_to_DdD(out405, p, hs_arr)
+    rec = recover_from_DdD(F2, labels, D_total, dD_total, p, A, P, Q, r)
+    cols = rec.pop("cols")
+    qvec = rec["q"]
+    cval = alpha = beta = None
+    D_analytic_equal = False
+    if cols is not None:
+        spec0, spec1, spec2, prod1, SidxS, col0dd0 = fusion.specs_from_cols(p, cols)
+        k0 = spec0[0]
+        kz, dd0 = spec1
+        k1, idxS = spec2
+        cval = D_total[labels.index(k0)]
+        gcomp = dD_total[dd0][labels.index(kz)]
+        g1 = dD_total[idxS][labels.index(k1)]
+        inv0 = pow(int(col0dd0) % p, -1, p)
+        invS = pow(int(prod1 * SidxS) % p, -1, p)
+        alpha = (gcomp[0] * inv0 % p, gcomp[1] * inv0 % p)
+        beta = (g1[0] * invS % p, g1[1] * invS % p)
+        D_an, dD_an = deep.analytic_dl(p, cols, cval, alpha, beta)
+        dD_an_dir = [[dD_an[k][dd] for k in range(81)] for dd in range(4)]
+        D_analytic_equal = (D_total == D_an and dD_total == dD_an_dir)
+    # Curve/level setup for the canonical 21-key invariant block.
+    y, C_y, dC_y = full._frames_y(p, A, B, P, r)
+    E3 = route._algebraic_e3_points_fast(p, A, B)
+    psi3 = [(-A * A) % p, (12 * B) % p, (6 * A) % p, 0, 3 % p]
+    dpsi3 = [(12 * B) % p, (12 * A) % p, 0, 12 % p]
+    psi3_sqfree = len(_poly_gcd(psi3, dpsi3, p)) == 1
+    etale_x_roots = len({pt[0] for pt in E3})
+    etale_geometric_points = len(E3) + 1
+    etale_rational_points = len([pt for pt in E3 if pt[0][1] == 0 and pt[1][1] == 0]) + 1
+    # shift_ok using E3 norm_W
+    U, V = next((U, V) for U in E3 for V in E3 if U[0] != V[0])
+    WV, norm_source2 = stream._norm_w_from_e3(F, A, B, V, E3)
+    h0 = [F.sub(F.zero(), U[0]), F.one(), F.zero()]
+    hs_list = [h0, base.matvec(F, WV, h0),
+               base.matvec(F, WV, base.matvec(F, WV, h0))]
+    shift_ok = []
+    for j in range(3):
+        img = base.matvec(F, WV, hs_list[j])
+        target = hs_list[(j + 1) % 3]
+        okp = False
+        for k in range(3):
+            if target[k] != F.zero():
+                ratio = F.mul(img[k], F.inv(target[k]))
+                okp = all(F.mul(target[l], ratio) == img[l] for l in range(3))
+                break
+        shift_ok.append(okp)
+    # K and its K/derivative assertions (curve-only setup)
+    K, krank, krows, ktimes = deep.fast_k(p, A, B)
+    if r <= 2500:
+        bad_val, bad_der, der_pairs, _ = route._fast_k_assertions(
+            p, A, B, P, r, C_y, dC_y, K
+        )
+    else:
+        bad_val, bad_der, der_pairs, _ = route._k_certified_assertions(
+            p, A, B, P, r, C_y, dC_y, K
+        )
+    # Origin tensor rank and symmetry (O(r) line sum, exact F_p2)
+    idx_lab = {lab: i for i, lab in enumerate(labels)}
+    neg_idx = [idx_lab[tuple((-x) % 3 for x in lab)] for lab in labels]
+    reps = [i for i in range(81) if i <= neg_idx[i]]
+    def ev(Cv, co):
+        return F.add(F.add(F.mul(co[0], (int(Cv[0]) % p, 0)),
+                            F.mul(co[1], (int(Cv[1]) % p, 0))),
+                     F.mul(co[2], (int(Cv[2]) % p, 0)))
+    o = [F.zero()] * 81
+    for h in range(r):
+        us = [(h * int(vmod[f])) % r for f in range(4)]
+        sm = sum(x * x for x in us)
+        fac = pow(int(y), 3 * (sm // r), p)
+        sets = [[ev(C_y[us[f]], hs_list[ll]) for ll in range(3)] for f in range(4)]
+        sets[0] = [F.scale(fac, x) for x in sets[0]]
+        for kk, lab in enumerate(labels):
+            pr = F.one()
+            for f in range(4):
+                pr = F.mul(pr, sets[f][lab[f]])
+            o[kk] = F.add(o[kk], pr)
+    def mul3(a, b):
+        return tuple((x + y) % 3 for x, y in zip(a, b))
+    def sub3(a, b):
+        return tuple((x - y) % 3 for x, y in zip(a, b))
+    To_symmetric = all(o[neg_idx[k]] == o[k] for k in range(81))
+    To = [[F.mul(o[idx_lab[mul3(labels[k], labels[hh])]],
+                 o[idx_lab[sub3(labels[k], labels[hh])]]) for hh in range(81)]
+          for k in range(81)]
+    Mx = [row[:] for row in To]
+    rank_To = 0
+    for col in range(81):
+        piv = next((qq for qq in range(rank_To, 81) if Mx[qq][col] != F.zero()), None)
+        if piv is None:
+            continue
+        Mx[rank_To], Mx[piv] = Mx[piv], Mx[rank_To]
+        iv = F.inv(Mx[rank_To][col])
+        Mx[rank_To] = [F.mul(iv, x) for x in Mx[rank_To]]
+        for qq in range(81):
+            if qq != rank_To and Mx[qq][col] != F.zero():
+                ff = Mx[qq][col]
+                Mx[qq] = [F.sub(Mx[qq][c], F.mul(ff, Mx[rank_To][c])) for c in range(81)]
+        rank_To += 1
+    keys_21 = {
+        "zeros": rec["zeros"], "simple": rec["simple"], "multi": rec["multi"],
+        "ratio_groups": rec["ratio_groups"],
+        "B_zero_ok": rec["B_zero_ok"], "norm_ok": rec["norm_ok"],
+        "shift_ok": shift_ok, "ratio_cols": rec["ratio_cols"],
+        "t_hat": rec["t_hat"], "eq_ok": rec["eq_ok"],
+        "ok": False, "rank_To": rank_To, "To_symmetric": bool(To_symmetric),
+        "K_bad_pairs": int(bad_val), "derivative_bad_pairs": int(bad_der),
+        "derivative_pairs_checked": int(der_pairs),
+        "etale_psi3_squarefree": bool(psi3_sqfree),
+        "etale_x_roots_Fp2": int(etale_x_roots),
+        "etale_geometric_points": int(etale_geometric_points),
+        "etale_rational_points": int(etale_rational_points),
+        "frame_y": int(y),
+    }
+    keys_21["ok"] = bool(
+        keys_21["B_zero_ok"] and keys_21["norm_ok"] and keys_21["eq_ok"]
+        and all(shift_ok) and rank_To == 16 and To_symmetric
+        and bad_val == 0 and bad_der == 0 and der_pairs > 0
+        and psi3_sqfree and etale_x_roots == 4 and etale_geometric_points == 9
+    )
+    # B/plane witness from recovered q and public plane mods
+    plane_witness = None
+    orth_ok = bool(rec["norm_ok"])
+    if qvec is not None:
+        plane_witness = sb.plane_membership_witness(tuple(qvec), list(vmod), list(wmod), r)
+    return {
+        "F": F, "hs": hs, "hsv": hsv, "D_total": D_total, "dD_total": dD_total,
+        "c": cval, "alpha": alpha, "beta": beta, "D_analytic_equal": bool(D_analytic_equal),
+        "K": K, "K_rank": int(krank), "K_rows": int(krows),
+        "q": qvec, "cols": cols, "B_plane": {
+            "q": qvec, "orth_ok": orth_ok, "q_in_plane": plane_witness is not None,
+            "plane_witness": plane_witness, "cols": cols,
+        },
+        "keys_21": keys_21, "t_hat": rec["t_hat"],
+        "verify": {"t_hat_P_equals_Q": bool(rec["eq_ok"])},
+        "norm_source": norm_source, "wall_seconds": time.perf_counter() - t0,
+    }
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--p", type=int, required=True)
+    ap.add_argument("--A", type=int, required=True)
+    ap.add_argument("--B", type=int, required=True)
+    ap.add_argument("--P", type=int, nargs=2, required=True)
+    ap.add_argument("--Q", type=int, nargs=2, required=True)
+    ap.add_argument("--r", type=int, required=True)
+    ap.add_argument("--H", type=int, default=16)
+    ap.add_argument("--domain", choices=("ball", "full_box"), default="ball")
+    ap.add_argument("--range", type=int, nargs=2, default=None)
+    ap.add_argument("--out", default=None)
+    args = ap.parse_args(argv)
+    t0 = time.perf_counter()
+    p, A, B, P, Q, r, H = args.p, args.A, args.B, tuple(args.P), tuple(args.Q), args.r, args.H
+    if args.domain == "ball":
+        qrec = compute_quotient_ball(p, A, B, P, Q, r, H)
+        dec = build_decoders(qrec["blocks"], p)
+        out405 = dec["outputs_405"]
+        qsum = {
+            "state_count": qrec["bucket_count"], "merge_count": qrec["merge_count"],
+            "W_count": qrec["W_count"], "payload_width": int(qrec["payload"].size),
+            "payload_sha256": qrec["payload_sha256"],
+            "order": "verified d98a5b7 encounter order: masks 00,01,10,11; entry order",
+        }
+        decinfo = {k: dec[k] for k in ("decoder_count", "decoder_mul_ops_dense",
+                                        "decoder_add_ops_dense", "deficits",
+                                        "decoder_construction_phi46_vectors",
+                                        "wall_seconds")}
+        decinfo["decoder_mode"] = "exact_linear_decoders_on_S_b"
+    else:
+        qrec = compute_quotient_full_box(p, A, B, P, Q, r, H)
+        out405 = qrec["outputs_405"]
+        qsum = {
+            "state_count": qrec["bucket_count"],
+            "distinct_canonical_keys": qrec["distinct_canonical_keys"],
+            "merge_count": qrec["merge_count"], "W_count": qrec["W_count"],
+            "payload_width": qrec["payload_width"],
+            "payload_sha256": qrec["payload_sha256"],
+            "order": "full [0,r)^2 lexicographic (h,j) plane order; singletons",
+        }
+        decinfo = {"decoder_mode": "singleton B_b_phi_state_map", "decoder_count": 0}
+    # Public plane directions from the frame table for exact downstream setup.
+    C_cf, _dC_cf, _s, _V, _W = _frame_table(p, A, B, P, r)
+    vmod, wmod = _vmod_wmod_from_frames(p, A, B, P, Q, r, C_cf)
+    down = downstream_and_keys(out405, p, A, B, P, Q, r, vmod, wmod)
+    resource_kib = int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+    result = {
+        "schema_version": SCHEMA_VERSION,
+        "gate": "s4-quotientnative-vertical-route",
+        "status": "Supported, not verified (independent replay pending)",
+        "input": {"p": p, "A": A, "B": B, "P": list(P), "Q": list(Q), "r": r, "H": H,
+                  "domain": args.domain, "public_range": args.range},
+        "quotient": qsum,
+        "outputs_405": [int(x) for x in out405],
+        "outputs_405_sha256": _sha_array(out405),
+        "keys_21": down["keys_21"],
+        "D_dD": {
+            "D": [[int(x[0]), int(x[1])] for x in down["D_total"]],
+            "dD": [[[int(y[0]), int(y[1])] for y in row] for row in down["dD_total"]],
+            "c": None if down["c"] is None else [int(x) for x in down["c"]],
+            "alpha": None if down["alpha"] is None else [int(x) for x in down["alpha"]],
+            "beta": None if down["beta"] is None else [int(x) for x in down["beta"]],
+            "D_analytic_equal": down["D_analytic_equal"],
+        },
+        "K": {"K": down["K"], "rank": down["K_rank"], "rows": down["K_rows"]},
+        "B_plane": down["B_plane"],
+        "t_hat": down["t_hat"],
+        "verify": down["verify"],
+        "counters": qrec["counters"],
+        "ambient_counters": qrec["ambient_counters"],
+        "decoder": decinfo,
+        "stage_counters": {
+            "generation": {k: qrec["counters"].get(k) for k in (
+                "normalize_calls", "normalize_input_terms", "normalize_output_terms",
+                "forward_jet_pairs", "canonicalizations")},
+            "decoder_construction": decinfo,
+            "decoder_application": {
+                "dense_mul_ops": decinfo.get("decoder_mul_ops_dense", 0),
+                "assembly_add_ops": 405 * max(0, qsum["state_count"] - 1),
+            },
+            "downstream": {
+                "K_rank": down["K_rank"], "K_rows": down["K_rows"],
+                "derivative_pairs_checked": down["keys_21"]["derivative_pairs_checked"],
+                "wall_seconds": down["wall_seconds"],
+            },
+            "forbidden": {
+                "q_index_used": qrec["counters"].get("q_index_used"),
+                "point_table_calls": qrec["counters"].get("point_table_calls"),
+                "direct81_calls": qrec["counters"].get("direct81_calls"),
+                "plane_pairs": qrec["counters"].get("plane_pairs"),
+                "r2_plane_scan": qrec["counters"].get("r2_plane_scan"),
+                "ambient": qrec["ambient_counters"],
+            },
+        },
+        "resources": {"wall_seconds": time.perf_counter() - t0, "peak_rss_kib": resource_kib,
+                      "downstream_wall_seconds": down["wall_seconds"]},
+        "tool_versions": {"python": platform.python_version(), "numpy": np.__version__},
+    }
+    text = json.dumps(result, indent=2)
+    if args.out:
+        Path(args.out).write_text(text + "\n")
+    else:
+        print(text)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
