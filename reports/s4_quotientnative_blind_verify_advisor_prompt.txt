@@ -1,0 +1,11 @@
+This is a generic finite-field algebraic-circuit acceptance-testing question. Answer from the premises.
+
+Let F_p be a prime field. A deterministic single-threaded circuit F takes a public tuple x and returns an array Y in F_p^m plus an integer z in [1, n-1]. An independent forward evaluator R(x) returns a reference array R_Y(x). An external auditor checks exact array equality Y = R_Y(x), checks the range 1 <= z < n, and checks an additional exact public polynomial predicate B(x, z) = 0 computed outside F (no hidden witness is passed to F). F is permitted only an explicit list of arithmetic gates; it must not call forbidden library routines, allocate large lookup tables, or use randomized fallback search.
+
+Questions:
+1. What clean-room isolation protocol and negative controls should the auditor use so F sees only the public tuple x and no hidden witness (covering CWD, files, environment, argv, and cached data)? How should the harness detect a program that returns a valid z but a wrong Y?
+2. How can the auditor rigorously enforce that forbidden operation classes are absent using static checks, dynamic counters, and allocation/access tracing, without trusting candidate-reported counters?
+3. What disjoint cost and memory accounting should be recorded for one call (setup vs call, generated vs retained state, arithmetic gates vs reads, wall/CPU/cycles, child RSS vs parent RSS), and how should the auditor cross-check reported costs so finite speedups are not inflated?
+4. What minimal invariance checks and negative controls make exact array parity decisive, and which failure modes are easiest to miss?
+
+Be concise and concrete, treating all objects abstractly.
