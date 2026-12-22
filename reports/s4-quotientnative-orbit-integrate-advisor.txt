@@ -1,0 +1,81 @@
+codex_advisor_preflight=s4-quotientnative-orbit-integrate
+provider=openai model=gpt-6.3-astra CODEX_HOME=/home/majorplayer/.codex exit=0
+scratch_cwd=/tmp/advisor-orbit-generic-1797942865
+prompt:
+This is a generic finite-field algebraic-circuit and linear-algebra question. Answer from the premises; no application narrative.
+
+README.md in this scratch repository describes a circuit outputting Y in F_p^m as a sum over an r x r grid of 4-tuple blocks, where blocks use a cached O(log r) recursive evaluator E and an exact diagonal symmetry group G with D_c satisfying E(c*a,c*b)=D_c E(a,b) and an exact log/cocycle derivative law. The full grid is compressed to orbit representatives; "ordered pair evaluations" is 0, while representative-in-symmetry outer products are reported. p may exceed 2^63.
+
+Questions:
+1. Exact invariants/counters proving orbit-contracted output equals the ordered r x r grid sum and previous block evaluator (value+derivatives), with no ordered pair evaluations/O(r) tables; what representative/r^2 accounting is honest?
+2. p>2^63 exact overflow/dtype guards across evaluator caching, symmetry multiplication, normalization, hashing and output assembly; int64 vs bignum split.
+3. Minimal decisive controls (wrong D_c/log law, missing orbit member, wrong representative, origin double count, zero pair counter with nonzero r^2 scan).
+4. Exact wording/accounting that honestly labels plane_pairs=0 without a sub-r^2 overclaim.
+
+advice:
+## 1. Equivalence invariants
+
+Let \(g=|G|\), assuming \(G\leq\mathbb F_r^\times\) acts faithfully. Every nonzero grid point, including either axis, has trivial stabilizer. The origin is fixed.
+
+Let \(R\) contain exactly one representative per nonzero orbit. Then
+
+\[
+|R|=\frac{r^2-1}{g},\qquad 1+g|R|=r^2.
+\]
+
+For the previous evaluator’s augmented block \(J\) (value and every derivative channel), the required identity is
+
+\[
+\sum_x J(x)=J(0)+\sum_{u\in R}\sum_{c\in G}T_c(u)J(u).
+\]
+
+Here \(T_c\) includes the actual degree-\(D\) induced action, four-factor tensor action and derivative cocycle. Required invariants:
+
+- \(T_1(x)=I\) and \(T_{cd}(x)=T_c(dx)T_d(x)\).
+- \(J(cx)=T_c(x)J(x)\), independently established against the previous evaluator. Group composition alone is insufficient.
+- Representatives are distinct canonical minima; their expanded orbits partition the nonzero grid exactly.
+- The origin contributes once, without stabilizer averaging.
+
+On two adjacent admissible small scales, compare every expanded block and every final output channel against independent ordered evaluation using real production collaborators. Aggregate equality alone can conceal cancellation.
+
+## 2. Arithmetic boundaries
+
+For \(p>2^{63}\), unrestricted field arithmetic requires arbitrary-precision integers or independently proven safe modular arithmetic.
+
+- Convert before arithmetic, including cached scalars and tensor coefficients. Object arrays must contain genuine arbitrary-precision integers; converting after overflow cannot recover correctness.
+- Cover recursive intermediates, products, contractions, derivative accumulation, normalization, inverses and final assembly. Canonical residues satisfy \(0\leq x<p\); inversions require nonzero operands.
+- Cache keys preserve all semantic parameters without narrowing; cached values must not alias mutable accumulators.
+- Hash canonical, framed, ordered residues using specified byte order and unsigned width \(\lceil\operatorname{bitlength}(p-1)/8\rceil\). Never hash object-array storage addresses.
+- Signed int64 remains suitable for structural indices, dimensions and counters **only with proven intermediate bounds**, including \(ch\), flattening and \(r^2\).
+
+Boundary witnesses include \(p-1\), negative normalization, \((p-1)^2\bmod p=1\), cache hits and serialization round trips.
+
+## 3. Decisive controls
+
+| Perturbation | Required detection |
+|---|---|
+| Incorrect \(D_c\) | Member-level value mismatch |
+| Incorrect cocycle | Derivative mismatch with unchanged values |
+| Missing member or duplicate replacement | Exact partition failure |
+| Noncanonical representative | Canonicality failure; another valid representative need not change output |
+| Origin counted twice | Origin multiplicity failure |
+| Zero pair counter despite full scan | Independent index-visit counter |
+
+Use nondegenerate witnesses activating each perturbed term.
+
+## 4. Honest accounting
+
+Report separately:
+
+- `plane_pairs=0`: independent ordered-grid block evaluations.
+- `grid_indices_examined=r²`: if discovery scans the complete grid.
+- `nonzero_representatives=(r²−1)/g`.
+- `symmetry_member_contributions=r²−1`.
+- `origin_contributions=1`.
+- Actual outer products, symmetry comparisons, evaluator calls, cache hits/misses and peak live storage, including symmetry tables.
+
+One outer product per expanded member plus origin means **\(r^2\) outer products**, not representative-count work. Absence of linear tables requires allocation/lifetime evidence; logarithmic recursion depth alone proves nothing about cache growth.
+
+**Suggested wording:** “Zero independent ordered-pair block evaluations; full quadratic representative-discovery scan and quadratic expanded-member accounting. No subquadratic runtime claim.”
+
+The repository contains only the specification. These are proof obligations and exact conditional counts, not measured implementation findings.

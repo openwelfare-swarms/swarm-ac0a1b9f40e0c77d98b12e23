@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import math
 from functools import cache
+from itertools import product
 
 import numpy as np
 
@@ -293,6 +294,45 @@ def _frame_base(p, A, B, T, r):
     return c, dc, w, z0, psi, calls[0]
 
 
+def _monomials_py(x, d, p):
+    out = []
+    for exps in cf.labels(d):
+        v = 1
+        for n, y in zip(exps, x):
+            for _ in range(n):
+                v = v * int(y) % p
+        out.append(v)
+    return out
+
+
+def _lift_from_K_exact(K6, p):
+    """Exact object-int K_D lift for large p (avoids cf.inner_inverse int64)."""
+    K = np.asarray(K6, dtype=object).reshape(3, 3, 6, 6) % p
+    from functools import cache
+
+    @cache
+    def lift(d):
+        if d == 1:
+            return K[::-1, ::-1].reshape(9, 36)
+        grid = [(int(i), int(j), 1) for i, j, _ in cf.labels(2 * d)]
+        G = np.array([_monomials_py(x, 2, p) for x in grid], dtype=object) % p
+        H = np.array([_monomials_py(x, 2 * d, p) for x in grid], dtype=object) % p
+        F, rank = cf.inner_inverse(H, p)
+        if rank != len(grid):
+            raise ValueError(f"lift inner_inverse rank {rank} != {len(grid)}")
+        data = G @ K @ G.T % p
+        pairs = [[i for i, k in enumerate(e) for _ in range(k)] for e in cf.labels(d)]
+        result = []
+        for a, b in product(pairs, repeat=2):
+            val = np.ones((len(grid), len(grid)), dtype=object)
+            for i, j in zip(a, b):
+                val = val * data[i, j] % p
+            result.append(F @ val @ F.T % p)
+        return np.array(result).reshape(len(pairs) ** 2, -1)
+
+    return lift
+
+
 class QuotientNativeFrameLift:
     """O(log r) value+derivative frame provider for the plane points."""
 
@@ -443,7 +483,10 @@ class QuotientNativeFrameLift:
                     if M1[i][j] != 2 * dFp[i] * Fm[j] % self.p:
                         raise ValueError("dual K-law derivative control failed")
         self.dual_k_law_controls = True
-        self.k_lift_fn = jd._lift_from_Kfast(K6, self.p)
+        if (self.p - 1) * (self.p - 1) < (1 << 63):
+            self.k_lift_fn = jd._lift_from_Kfast(K6, self.p)
+        else:
+            self.k_lift_fn = _lift_from_K_exact(K6, self.p)
 
     def k_lift(self, d):
         return self.k_lift_fn(d)

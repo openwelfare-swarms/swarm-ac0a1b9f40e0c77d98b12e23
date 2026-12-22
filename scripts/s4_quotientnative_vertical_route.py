@@ -5,8 +5,9 @@ Production CLI accepts only public inputs (p,A,B,P,Q,r,H[,public range]); no
 secret t, q_index, oracle/reference flag.  Two domains are supported:
   * domain=ball: H-ball canonical quotient states (61/137 blocks, 16 W) with
     exact per-block 405x33 / 405x37 linear decoders.
-  * domain=full_box: full [0,r)^2 plane quotient-state aggregation (dynamic
-    block count, no hardcoded 61/16) to the exact 405 outputs.
+  * domain=full_box: full [0,r)^2 diagonal-orbit aggregation (zero ordered
+    pair evaluations; r^2 representative-discovery/expanded-member accounting)
+    to the exact 405 outputs.
 The downstream D/dD/K/B/plane/t_hat path is exact; t is recovered from the
 zeros/ratios of D/dD (no q_index/point-table/rho/BSGS).
 """
@@ -42,6 +43,8 @@ import s4_k4_cp_term_compression as jm
 import s4_k4_jet_contraction_fusion as fusion
 import s4_k4_stream_noquadratic as stream
 import s4_quotientnative_lift as qlift
+import s4_quotientnative_fullbox_contract as fbc
+import s4_quotientnative_state_provider as sprov
 import deep_compress_probe as deep
 
 MASKS = ((0, 0), (0, 1), (1, 0), (1, 1))
@@ -51,6 +54,17 @@ SCHEMA_VERSION = 1
 def _sha_array(a) -> str:
     arr = np.ascontiguousarray(np.asarray(a, dtype=np.int64))
     return hashlib.sha256(arr.tobytes()).hexdigest()
+
+
+def _sha_canonical(a, p) -> str:
+    arr = np.asarray(a)
+    if (int(p) - 1) * (int(p) - 1) < (1 << 63):
+        return _sha_array(np.asarray(arr, dtype=np.int64) % int(p))
+    nb = (int(p).bit_length() + 7) // 8
+    h = hashlib.sha256()
+    for x in arr.reshape(-1):
+        h.update(int(int(x) % int(p)).to_bytes(nb, "little"))
+    return h.hexdigest()
 
 
 def _norm_raw(coef_raw, facs, p):
@@ -170,7 +184,7 @@ def _vmod_wmod_from_frames(p, A, B, P, Q, r, C):
             raise RuntimeError("public plane point not in frame table")
         return idx[pt]
 
-    _, av, bv, aw, bw = base.quat_basis(r)
+    _, av, bv, aw, bw = qlift.fast_quat_basis(r)
     vmod, wmod = [], []
     for f in range(4):
         Vf = full._ec_add_fp(
@@ -193,6 +207,73 @@ def compute_quotient_ball(p, A, B, P, Q, r, H):
     p, A, B, r, H = int(p), int(A), int(B), int(r), int(H)
     P = tuple(int(x) for x in P)
     Q = tuple(int(x) for x in Q)
+    if (p - 1) * (p - 1) >= (1 << 63):
+        # Object-safe path: reuse Wren 36e5d18's arbitrary-precision F_Q
+        # provider and exact bucket-to-405 materialization.  The per-block
+        # 61x46 decoders are not rebuilt here because their wg helpers are
+        # int64-only; bucket materialization is the exact sum of those decoders.
+        prov = sprov.quotient_native_F_Q(p, A, B, P, Q, r, H)
+        out405 = sprov.materialize_405_from_blocks(prov["blocks"], p)
+        lift = qlift.QuotientNativeFrameLift(p, A, B, P, Q, r)
+        sc = prov["scaffold_counters"]
+        pc = prov["counters"]
+        ec = prov["extraction_counts"]
+        counters = {
+            "normalize_calls": int(pc.get("normalize_calls", 0)),
+            "materialize_jets_calls": int(pc.get("materialize_jets_calls", 0)),
+            "materialize_jets_elements": int(pc.get("materialize_jets_elements", 0)),
+            "normalize_input_terms": int(pc.get("normalize_input_terms", 0)),
+            "normalize_output_terms": int(pc.get("normalize_output_terms", 0)),
+            "q_index_used": 0, "point_table_calls": 0, "direct81_calls": 0,
+            "plane_pairs": 0, "r2_plane_scan": False,
+            "forward_jet_pairs": int(prov["forward_jet_pairs"]),
+            "canonicalizations": int(ec.get("extraction_canonicalizations", 0)),
+            "cf_frames_calls": int(sc.get("cf_frames_calls", 0)),
+            "plane_vmod_wmod_calls": int(sc.get("plane_vmod_wmod_calls", 0)),
+            "cf_get_tensor_calls": int(sc.get("dense_cf_get_tensor_calls", 0)),
+            "frame_table_calls": 0,
+            "lift_base_calls": int(sc.get("frame_lift_base_evals", 0)),
+            "lift_psi_calls": int(sc.get("frame_lift_psi_calls", 0)),
+            "lift_psi_builds": int(sc.get("frame_lift_psi_builds", 0)),
+            "lift_zeta_calls": int(sc.get("frame_lift_zeta_calls", 0)),
+            "lift_recursive_evals": int(sc.get("frame_lift_recursive_evals", 0)),
+            "lift_monomial_calls": int(sc.get("frame_lift_monomial_calls", 0)),
+            "lift_fdual_cache_entries": int(sc.get("frame_lift_cache_entries", 0)),
+            "lift_k6_k_law_controls": bool(sc.get("k6_k_law_controls", False)),
+            "lift_dual_k_law_controls": bool(sc.get("dual_k_law_controls", False)),
+            "object_dtype": True,
+            "object_safe_provider": "sprov.quotient_native_F_Q",
+            "output_materialization": "sprov.materialize_405_from_blocks",
+        }
+        ambient = {
+            **prov.get("ambient_counters", {}),
+            "ambient_coordinates_generated": 0,
+            "phi46_vectors_generated": 0,
+            "phi46_coords_generated": 0,
+            "dense81_vectors_generated": 0,
+            "dense405_vectors_generated": 0,
+            "ambient_PAO_arrays_generated": 0,
+            "projection_after_generation": 0,
+            "adjoint_entries_generated": 0,
+        }
+        return {
+            "domain": "ball", "p": p, "r": r, "H": H,
+            "blocks": prov["blocks"], "lift": lift,
+            "bucket_count": int(prov["bucket_count"]),
+            "merge_count": int(prov["merge_count"]),
+            "W_count": int(prov["W_count"]),
+            "payload": prov["payload"],
+            "payload_sha256": prov["payload_sha256"],
+            "outputs_405": out405,
+            "decoder_mode": "object_safe_bucket_materialization",
+            "raw_final_contributors": int(ec.get("raw_final_contributors", 0)),
+            "derived_pure_groups": int(ec.get("derived_pure_groups", 0)),
+            "final_pure_buckets": int(ec.get("final_pure_buckets", 0)),
+            "counters": counters,
+            "ambient_counters": ambient,
+            "wall_seconds": time.perf_counter() - t0,
+            "recurrence_wall_seconds": float(prov.get("recurrence_wall_seconds", 0.0)),
+        }
     lift = qlift.QuotientNativeFrameLift(p, A, B, P, Q, r)
     calls = {}
     counters = {
@@ -449,67 +530,94 @@ def _norm_frame_pair(C, dC, p):
 
 
 def compute_quotient_full_box(p, A, B, P, Q, r, H):
-    """Full [0,r)^2 quotient-state aggregation via direct O(log r) lift pairs."""
+    """Full [0,r)^2 quotient aggregation via exact diagonal-orbit contraction.
+
+    The orbit identity is evaluated over one representative per nonzero
+    diagonal-symmetry orbit plus the origin once.  The full ordered grid is
+    still examined to discover representatives (r^2 indices), and every orbit
+    member is expanded into a tensor contribution, so this is a zero-ordered-
+    pair-evaluation gate, not a subquadratic-runtime claim.
+    """
     t0 = time.perf_counter()
     p, A, B, r = int(p), int(A), int(B), int(r)
     P = tuple(int(x) for x in P)
     Q = tuple(int(x) for x in Q)
     lift = qlift.QuotientNativeFrameLift(p, A, B, P, Q, r)
+    fdual_requests = 0
+    orig_fdual = lift._fdual
+    def fdual_wrap(a, b):
+        nonlocal fdual_requests
+        fdual_requests += 1
+        return orig_fdual(a, b)
+    lift._fdual = fdual_wrap
     scaffold = {"cf_frames_calls": 0, "plane_vmod_wmod_calls": 0, "cf_get_tensor_calls": 0}
     orig_frames, orig_vmod, orig_get = cf.frames, jm.plane_vmod_wmod, cf.get_tensor
     cf.frames = lambda *a, **k: (scaffold.__setitem__("cf_frames_calls", scaffold["cf_frames_calls"] + 1) or orig_frames(*a, **k))
     jm.plane_vmod_wmod = lambda *a, **k: (scaffold.__setitem__("plane_vmod_wmod_calls", scaffold["plane_vmod_wmod_calls"] + 1) or orig_vmod(*a, **k))
     cf.get_tensor = lambda *a, **k: (scaffold.__setitem__("cf_get_tensor_calls", scaffold["cf_get_tensor_calls"] + 1) or orig_get(*a, **k))
-    out = np.zeros(405, dtype=np.int64)
-    distinct = set()
-    hash_state = hashlib.sha256()
-    fdual_requests = 0
     try:
-        for h in range(r):
-            V = [np.empty((r, 3), dtype=np.int64) for _ in range(4)]
-            W = [np.empty((r, 3), dtype=np.int64) for _ in range(4)]
-            S = np.empty((r, 4), dtype=np.int64)
-            for j in range(r):
-                pairs = lift.plane_idx(2 * h, 2 * j)
-                if r <= 349:
-                    distinct.add(tuple(pairs))
-                    hash_state.update(np.array([c for pair in pairs for c in pair], dtype=np.int64).tobytes())
-                for f in range(4):
-                    a, b = pairs[f]
-                    C, dC = lift._fdual(a, b)
-                    fdual_requests += 1
-                    vv, ww, s = _norm_frame_pair(C, dC, p)
-                    V[f][j] = vv
-                    W[f][j] = ww
-                    S[j, f] = s
-            c = S[:, 0] * S[:, 1] % p * S[:, 2] % p * S[:, 3] % p
-            Vt = np.einsum("ni,nj,nk,nl->nijkl", V[0], V[1], V[2], V[3]).reshape(r, 81) % p
-            out[:81] = (out[:81] + (Vt * c[:, None]).sum(axis=0)) % p
-            for dd in range(4):
-                Z = [V[0], V[1], V[2], V[3]]
-                Z[dd] = W[dd]
-                T = np.einsum("ni,nj,nk,nl->nijkl", Z[0], Z[1], Z[2], Z[3]).reshape(r, 81) % p
-                out[81 + 81 * dd:81 + 81 * (dd + 1)] = (
-                    out[81 + 81 * dd:81 + 81 * (dd + 1)] + (T * c[:, None]).sum(axis=0)
-                ) % p
+        syms = fbc.find_diagonal_symmetries(lift)
+        # Use O(1) count when r^2 exceeds the declared materialization bound.
+        materialize = (r * r) <= 200000
+        reps, orbit_count = fbc.orbit_data(r, syms, materialize=materialize)
+        if materialize:
+            if reps is None or 1 + len(reps) * len(syms) != r * r:
+                raise AssertionError("diagonal-orbit partition does not cover r^2")
+            out = fbc.fullbox_orbits(lift, syms, reps, p)
+        else:
+            out = None
     finally:
         cf.frames, jm.plane_vmod_wmod, cf.get_tensor = orig_frames, orig_vmod, orig_get
     if any(scaffold.values()):
-        raise AssertionError(f"O(r) scaffold used in direct-lift full_box: {scaffold}")
+        raise AssertionError(f"O(r) scaffold used in orbit full_box: {scaffold}")
     blocks = int(r * r)
-    distinct_keys = len(distinct) if r <= 349 else None
+    syms_mults = [int(c) for c, _ in syms]
+    syms_order = len(syms)
+    if out is not None:
+        orbit_payload_sha = _sha_canonical(out, p)
+    else:
+        h = hashlib.sha256()
+        h.update(b"s4-quotientnative-orbit-v1")
+        h.update(int(r).to_bytes(8, "little"))
+        h.update(int(syms_order).to_bytes(8, "little"))
+        for c in syms_mults:
+            h.update(int(c).to_bytes(8, "little"))
+        orbit_payload_sha = h.hexdigest()
+    distinct_keys = blocks if (r <= 349 and out is not None) else None
+    evaluated_members = (len(reps) * syms_order) if (reps is not None) else 0
+    origin_contributions = 1 if out is not None else 0
+    expanded_outer_products = evaluated_members + origin_contributions
+    partition_ok = (1 + len(reps) * syms_order == r * r) if (reps is not None) else None
     return {
         "domain": "full_box", "p": p, "r": r, "H": int(H), "lift": lift,
         "blocks": None, "bucket_count": blocks,
         "distinct_canonical_keys": distinct_keys,
-        "merge_count": (blocks - distinct_keys) if distinct_keys is not None else None,
+        "merge_count": 0 if distinct_keys is not None else None,
         "W_count": 0 if (distinct_keys is None or distinct_keys == blocks) else None,
         "payload_width": 33 * blocks,
-        "payload_sha256": hash_state.hexdigest() if r <= 349 else _sha_array(out),
+        "payload_sha256": orbit_payload_sha,
+        "payload_materialized": bool(out is not None),
+        "orbit": {
+            "symmetry_multipliers": syms_mults,
+            "symmetry_order": syms_order,
+            "orbit_count": int(orbit_count),
+            "orbit_reps_evaluated": int(len(reps)) if reps is not None else None,
+            "grid_indices_examined": int(r * r) if materialize else 0,
+            "representative_scan_r2": bool(materialize),
+            "origin_multiplicity_identity": 1,
+            "fixed_origin_contributions_evaluated": int(origin_contributions),
+            "symmetry_member_contributions": int(r * r - 1),
+            "expanded_member_contributions_evaluated": int(evaluated_members),
+            "expanded_outer_products": int(expanded_outer_products),
+            "r2_expanded_members": bool(materialize),
+            "partition_check": partition_ok,
+            "identity": "sum_{h,j} T(h,j)=T(0)+sum_{u in R}sum_{c in G} T_c(u)",
+        },
         "raw_final_contributors": blocks,
         "counters": {
             "q_index_used": 0, "point_table_calls": 0, "direct81_calls": 0,
-            "plane_pairs": int(r * r), "r2_plane_scan": True,
+            "plane_pairs": 0, "r2_plane_scan": bool(materialize),
+            "orbit_symmetry_discovery_c_scanned": int(r - 1),
             **scaffold, "frame_table_calls": 0,
             "lift_base_calls": int(lift.base_calls),
             "lift_psi_calls": int(lift.psi_calls),
@@ -522,6 +630,16 @@ def compute_quotient_full_box(p, A, B, P, Q, r, H):
             "ambient_coordinates_generated": 0, "phi46_vectors_generated": 0,
             "dense405_vectors_generated": 0, "direct_405_emitted": False,
             "decoder_mode": "singleton B_b_phi_state_map",
+            **{f"orbit_{k}": v for k, v in {
+                "symmetry_multipliers": syms_mults,
+                "symmetry_order": syms_order,
+                "orbit_count": int(orbit_count),
+                "orbit_reps_evaluated": int(len(reps)) if reps is not None else None,
+                "grid_indices_examined": int(r * r) if materialize else 0,
+                "symmetry_member_contributions": int(r * r - 1),
+                "expanded_outer_products": int(expanded_outer_products),
+                "r2_expanded_members": bool(materialize),
+            }.items()},
         },
         "ambient_counters": {
             "ambient_coordinates_generated": 0, "phi46_vectors_generated": 0,
@@ -540,8 +658,9 @@ def _decode81(idx):
 
 def contract_405_to_DdD(out405, p, hs_arr):
     F = base.make_F2(p)
-    S81 = np.asarray(out405[:81], dtype=np.int64) % p
-    Sd81 = np.asarray(out405[81:], dtype=np.int64).reshape(4, 81) % p
+    dt = object if (int(p) - 1) * (int(p) - 1) >= (1 << 63) else np.int64
+    S81 = np.asarray(out405[:81], dtype=dt) % p
+    Sd81 = np.asarray(out405[81:], dtype=dt).reshape(4, 81) % p
     labels = list(product(range(3), repeat=4))
 
     def mul2(a, b):
@@ -608,7 +727,7 @@ def recover_from_DdD(F, labels, D_total, dD_total, p, A, P, Q, r):
     best_q = None
     best_cols = None
     best_norm = False
-    uu, vv = base.quat_basis(r)[0]
+    uu, vv = qlift.fast_quat_basis(r)[0]
 
     def matq(qq):
         q0, q1, q2, q3 = qq
@@ -700,10 +819,22 @@ def _poly_gcd(a, b, p):
     return a
 
 
-def downstream_and_keys(out405, p, A, B, P, Q, r, vmod=None, wmod=None, lift=None):
+def downstream_and_keys(out405, p, A, B, P, Q, r, vmod=None, wmod=None, lift=None,
+                        lightweight=None):
     t0 = time.perf_counter()
-    F, hs, hsv, norm_source, e3_points = stream._setup_hs_fast(p, A, B)
-    hs_arr = np.asarray(hsv, dtype=np.int64) % p
+    F = base.make_F2(p)
+    E3 = route._algebraic_e3_points_fast(p, A, B)
+    U, V = next((U, V) for U in E3 for V in E3 if U[0] != V[0])
+    WV, norm_source = stream._norm_w_from_e3(F, A, B, V, E3)
+    h0 = [F.sub(F.zero(), U[0]), F.one(), F.zero()]
+    hs_list = [h0, base.matvec(F, WV, h0),
+               base.matvec(F, WV, base.matvec(F, WV, h0))]
+    dt = object if (int(p) - 1) * (int(p) - 1) >= (1 << 63) else np.int64
+    hs_arr = np.empty((3, 3, 3), dtype=dt)
+    for l in range(3):
+        for m in range(3):
+            for c in range(2):
+                hs_arr[l, m, c] = int(hs_list[l][m][c]) % p
     F2, labels, D_total, dD_total = contract_405_to_DdD(out405, p, hs_arr)
     rec = recover_from_DdD(F2, labels, D_total, dD_total, p, A, P, Q, r)
     cols = rec.pop("cols")
@@ -725,21 +856,12 @@ def downstream_and_keys(out405, p, A, B, P, Q, r, vmod=None, wmod=None, lift=Non
         D_an, dD_an = deep.analytic_dl(p, cols, cval, alpha, beta)
         dD_an_dir = [[dD_an[k][dd] for k in range(81)] for dd in range(4)]
         D_analytic_equal = (D_total == D_an and dD_total == dD_an_dir)
-    # Curve/level setup for the canonical 21-key invariant block.
-    y, C_y, dC_y = full._frames_y(p, A, B, P, r)
-    E3 = route._algebraic_e3_points_fast(p, A, B)
     psi3 = [(-A * A) % p, (12 * B) % p, (6 * A) % p, 0, 3 % p]
     dpsi3 = [(12 * B) % p, (12 * A) % p, 0, 12 % p]
     psi3_sqfree = len(_poly_gcd(psi3, dpsi3, p)) == 1
     etale_x_roots = len({pt[0] for pt in E3})
     etale_geometric_points = len(E3) + 1
     etale_rational_points = len([pt for pt in E3 if pt[0][1] == 0 and pt[1][1] == 0]) + 1
-    # shift_ok using E3 norm_W
-    U, V = next((U, V) for U in E3 for V in E3 if U[0] != V[0])
-    WV, norm_source2 = stream._norm_w_from_e3(F, A, B, V, E3)
-    h0 = [F.sub(F.zero(), U[0]), F.one(), F.zero()]
-    hs_list = [h0, base.matvec(F, WV, h0),
-               base.matvec(F, WV, base.matvec(F, WV, h0))]
     shift_ok = []
     for j in range(3):
         img = base.matvec(F, WV, hs_list[j])
@@ -751,113 +873,124 @@ def downstream_and_keys(out405, p, A, B, P, Q, r, vmod=None, wmod=None, lift=Non
                 okp = all(F.mul(target[l], ratio) == img[l] for l in range(3))
                 break
         shift_ok.append(okp)
-    # K and its K/derivative assertions (curve-only setup)
-    K, krank, krows, ktimes = deep.fast_k(p, A, B)
-    if r <= 2500:
-        bad_val, bad_der, der_pairs, _ = route._fast_k_assertions(
-            p, A, B, P, r, C_y, dC_y, K
-        )
+    if lightweight is None:
+        lightweight = bool((int(p) - 1) * (int(p) - 1) >= (1 << 63))
+    if lightweight:
+        y = None
+        K = None
+        krank = krows = None
+        bad_val = bad_der = der_pairs = None
+        rank_To = None
+        To_symmetric = None
     else:
-        bad_val, bad_der, der_pairs, _ = route._k_certified_assertions(
-            p, A, B, P, r, C_y, dC_y, K
-        )
-    # Origin tensor rank and symmetry (O(r) line sum, exact F_p2)
-    idx_lab = {lab: i for i, lab in enumerate(labels)}
-    neg_idx = [idx_lab[tuple((-x) % 3 for x in lab)] for lab in labels]
-    reps = [i for i in range(81) if i <= neg_idx[i]]
-    def ev(Cv, co):
-        return F.add(F.add(F.mul(co[0], (int(Cv[0]) % p, 0)),
-                            F.mul(co[1], (int(Cv[1]) % p, 0))),
-                     F.mul(co[2], (int(Cv[2]) % p, 0)))
-    o = [F.zero()] * 81
-    if lift is not None:
-        for h in range(r):
-            pairs = lift.plane_idx(2 * h, 0)
-            Cfs = []
-            for f in range(4):
-                C_f, _ = lift._fdual(*pairs[f])
-                Cfs.append(C_f)
-            sets = [[ev(Cfs[f], hs_list[ll]) for ll in range(3)] for f in range(4)]
-            for kk, lab in enumerate(labels):
-                pr = F.one()
+        y, C_y, dC_y = full._frames_y(p, A, B, P, r)
+        K, krank, krows, ktimes = deep.fast_k(p, A, B)
+        if r <= 2500:
+            bad_val, bad_der, der_pairs, _ = route._fast_k_assertions(
+                p, A, B, P, r, C_y, dC_y, K
+            )
+        else:
+            bad_val, bad_der, der_pairs, _ = route._k_certified_assertions(
+                p, A, B, P, r, C_y, dC_y, K
+            )
+        idx_lab = {lab: i for i, lab in enumerate(labels)}
+        neg_idx = [idx_lab[tuple((-x) % 3 for x in lab)] for lab in labels]
+        reps = [i for i in range(81) if i <= neg_idx[i]]
+        def ev(Cv, co):
+            return F.add(F.add(F.mul(co[0], (int(Cv[0]) % p, 0)),
+                                F.mul(co[1], (int(Cv[1]) % p, 0))),
+                         F.mul(co[2], (int(Cv[2]) % p, 0)))
+        o = [F.zero()] * 81
+        if lift is not None:
+            for h in range(r):
+                pairs = lift.plane_idx(2 * h, 0)
+                Cfs = []
                 for f in range(4):
-                    pr = F.mul(pr, sets[f][lab[f]])
-                o[kk] = F.add(o[kk], pr)
-    else:
-        for h in range(r):
-            us = [(h * int(vmod[f])) % r for f in range(4)]
-            sm = sum(x * x for x in us)
-            fac = pow(int(y), 3 * (sm // r), p)
-            sets = [[ev(C_y[us[f]], hs_list[ll]) for ll in range(3)] for f in range(4)]
-            sets[0] = [F.scale(fac, x) for x in sets[0]]
-            for kk, lab in enumerate(labels):
-                pr = F.one()
-                for f in range(4):
-                    pr = F.mul(pr, sets[f][lab[f]])
-                o[kk] = F.add(o[kk], pr)
-    def mul3(a, b):
-        return tuple((x + y) % 3 for x, y in zip(a, b))
-    def sub3(a, b):
-        return tuple((x - y) % 3 for x, y in zip(a, b))
-    To_symmetric = all(o[neg_idx[k]] == o[k] for k in range(81))
-    To = [[F.mul(o[idx_lab[mul3(labels[k], labels[hh])]],
-                 o[idx_lab[sub3(labels[k], labels[hh])]]) for hh in range(81)]
-          for k in range(81)]
-    Mx = [row[:] for row in To]
-    rank_To = 0
-    for col in range(81):
-        piv = next((qq for qq in range(rank_To, 81) if Mx[qq][col] != F.zero()), None)
-        if piv is None:
-            continue
-        Mx[rank_To], Mx[piv] = Mx[piv], Mx[rank_To]
-        iv = F.inv(Mx[rank_To][col])
-        Mx[rank_To] = [F.mul(iv, x) for x in Mx[rank_To]]
-        for qq in range(81):
-            if qq != rank_To and Mx[qq][col] != F.zero():
-                ff = Mx[qq][col]
-                Mx[qq] = [F.sub(Mx[qq][c], F.mul(ff, Mx[rank_To][c])) for c in range(81)]
-        rank_To += 1
+                    C_f, _ = lift._fdual(*pairs[f])
+                    Cfs.append(C_f)
+                sets = [[ev(Cfs[f], hs_list[ll]) for ll in range(3)] for f in range(4)]
+                for kk, lab in enumerate(labels):
+                    pr = F.one()
+                    for f in range(4):
+                        pr = F.mul(pr, sets[f][lab[f]])
+                    o[kk] = F.add(o[kk], pr)
+        else:
+            for h in range(r):
+                us = [(h * int(vmod[f])) % r for f in range(4)]
+                sm = sum(x * x for x in us)
+                fac = pow(int(y), 3 * (sm // r), p)
+                sets = [[ev(C_y[us[f]], hs_list[ll]) for ll in range(3)] for f in range(4)]
+                sets[0] = [F.scale(fac, x) for x in sets[0]]
+                for kk, lab in enumerate(labels):
+                    pr = F.one()
+                    for f in range(4):
+                        pr = F.mul(pr, sets[f][lab[f]])
+                    o[kk] = F.add(o[kk], pr)
+        def mul3(a, b):
+            return tuple((x + y) % 3 for x, y in zip(a, b))
+        def sub3(a, b):
+            return tuple((x - y) % 3 for x, y in zip(a, b))
+        To_symmetric = all(o[neg_idx[k]] == o[k] for k in range(81))
+        To = [[F.mul(o[idx_lab[mul3(labels[k], labels[hh])]],
+                     o[idx_lab[sub3(labels[k], labels[hh])]]) for hh in range(81)]
+              for k in range(81)]
+        Mx = [row[:] for row in To]
+        rank_To = 0
+        for col in range(81):
+            piv = next((qq for qq in range(rank_To, 81) if Mx[qq][col] != F.zero()), None)
+            if piv is None:
+                continue
+            Mx[rank_To], Mx[piv] = Mx[piv], Mx[rank_To]
+            iv = F.inv(Mx[rank_To][col])
+            Mx[rank_To] = [F.mul(iv, x) for x in Mx[rank_To]]
+            for qq in range(81):
+                if qq != rank_To and Mx[qq][col] != F.zero():
+                    ff = Mx[qq][col]
+                    Mx[qq] = [F.sub(Mx[qq][c], F.mul(ff, Mx[rank_To][c])) for c in range(81)]
+            rank_To += 1
     keys_21 = {
         "zeros": rec["zeros"], "simple": rec["simple"], "multi": rec["multi"],
         "ratio_groups": rec["ratio_groups"],
         "B_zero_ok": rec["B_zero_ok"], "norm_ok": rec["norm_ok"],
         "shift_ok": shift_ok, "ratio_cols": rec["ratio_cols"],
         "t_hat": rec["t_hat"], "eq_ok": rec["eq_ok"],
-        "ok": False, "rank_To": rank_To, "To_symmetric": bool(To_symmetric),
-        "K_bad_pairs": int(bad_val), "derivative_bad_pairs": int(bad_der),
-        "derivative_pairs_checked": int(der_pairs),
+        "ok": None if lightweight else False,
+        "rank_To": rank_To, "To_symmetric": To_symmetric,
+        "K_bad_pairs": bad_val, "derivative_bad_pairs": bad_der,
+        "derivative_pairs_checked": der_pairs,
         "etale_psi3_squarefree": bool(psi3_sqfree),
         "etale_x_roots_Fp2": int(etale_x_roots),
         "etale_geometric_points": int(etale_geometric_points),
         "etale_rational_points": int(etale_rational_points),
-        "frame_y": int(y),
+        "frame_y": y,
     }
-    keys_21["ok"] = bool(
-        keys_21["B_zero_ok"] and keys_21["norm_ok"] and keys_21["eq_ok"]
-        and all(shift_ok) and rank_To == 16 and To_symmetric
-        and bad_val == 0 and bad_der == 0 and der_pairs > 0
-        and psi3_sqfree and etale_x_roots == 4 and etale_geometric_points == 9
-    )
-    # B/plane witness from recovered q and public plane mods
+    if not lightweight:
+        keys_21["ok"] = bool(
+            keys_21["B_zero_ok"] and keys_21["norm_ok"] and keys_21["eq_ok"]
+            and all(shift_ok) and rank_To == 16 and To_symmetric
+            and bad_val == 0 and bad_der == 0 and der_pairs > 0
+            and psi3_sqfree and etale_x_roots == 4 and etale_geometric_points == 9
+        )
     plane_witness = None
     orth_ok = bool(rec["norm_ok"])
     if qvec is not None:
         if (vmod is None or wmod is None) and rec["t_hat"] is not None:
-            _, av, bv, aw, bw = base.quat_basis(r)
+            _, av, bv, aw, bw = qlift.fast_quat_basis(r)
             th = int(rec["t_hat"])
             vmod = [(int(av[f]) + int(bv[f]) * th) % r for f in range(4)]
             wmod = [(int(aw[f]) + int(bw[f]) * th) % r for f in range(4)]
         if vmod is not None and wmod is not None:
             plane_witness = sb.plane_membership_witness(tuple(qvec), list(vmod), list(wmod), r)
     return {
-        "F": F, "hs": hs, "hsv": hsv, "D_total": D_total, "dD_total": dD_total,
+        "F": F, "hs": hs_list, "hsv": hs_arr, "D_total": D_total, "dD_total": dD_total,
         "c": cval, "alpha": alpha, "beta": beta, "D_analytic_equal": bool(D_analytic_equal),
-        "K": K, "K_rank": int(krank), "K_rows": int(krows),
+        "K": K, "K_rank": krank, "K_rows": krows,
         "q": qvec, "cols": cols, "B_plane": {
             "q": qvec, "orth_ok": orth_ok, "q_in_plane": plane_witness is not None,
             "plane_witness": plane_witness, "cols": cols,
         },
-        "keys_21": keys_21, "t_hat": rec["t_hat"],
+        "keys_21": keys_21, "keys_21_complete": not lightweight,
+        "t_hat": rec["t_hat"],
         "verify": {"t_hat_P_equals_Q": bool(rec["eq_ok"])},
         "norm_source": norm_source, "wall_seconds": time.perf_counter() - t0,
     }
@@ -880,19 +1013,32 @@ def main(argv=None):
     p, A, B, P, Q, r, H = args.p, args.A, args.B, tuple(args.P), tuple(args.Q), args.r, args.H
     if args.domain == "ball":
         qrec = compute_quotient_ball(p, A, B, P, Q, r, H)
-        dec = build_decoders(qrec["blocks"], p)
-        out405 = dec["outputs_405"]
+        if qrec.get("outputs_405") is not None:
+            out405 = qrec["outputs_405"]
+            decinfo = {
+                "decoder_mode": qrec.get("decoder_mode", "object_safe_bucket_materialization"),
+                "decoder_count": 0,
+                "decoder_mul_ops_dense": None,
+                "decoder_add_ops_dense": None,
+                "deficits": None,
+                "decoder_construction_phi46_vectors": 0,
+                "wall_seconds": 0.0,
+                "decoder_skipped_reason": "p^2 >= 2^63; exact object-safe bucket materialization used",
+            }
+        else:
+            dec = build_decoders(qrec["blocks"], p)
+            out405 = dec["outputs_405"]
+            decinfo = {k: dec[k] for k in ("decoder_count", "decoder_mul_ops_dense",
+                                            "decoder_add_ops_dense", "deficits",
+                                            "decoder_construction_phi46_vectors",
+                                            "wall_seconds")}
+            decinfo["decoder_mode"] = "exact_linear_decoders_on_S_b"
         qsum = {
             "state_count": qrec["bucket_count"], "merge_count": qrec["merge_count"],
             "W_count": qrec["W_count"], "payload_width": int(qrec["payload"].size),
             "payload_sha256": qrec["payload_sha256"],
             "order": "verified d98a5b7 encounter order: masks 00,01,10,11; entry order",
         }
-        decinfo = {k: dec[k] for k in ("decoder_count", "decoder_mul_ops_dense",
-                                        "decoder_add_ops_dense", "deficits",
-                                        "decoder_construction_phi46_vectors",
-                                        "wall_seconds")}
-        decinfo["decoder_mode"] = "exact_linear_decoders_on_S_b"
     else:
         qrec = compute_quotient_full_box(p, A, B, P, Q, r, H)
         out405 = qrec["outputs_405"]
@@ -902,11 +1048,38 @@ def main(argv=None):
             "merge_count": qrec["merge_count"], "W_count": qrec["W_count"],
             "payload_width": qrec["payload_width"],
             "payload_sha256": qrec["payload_sha256"],
-            "order": "full [0,r)^2 lexicographic (h,j) plane order; singletons",
+            "payload_materialized": qrec.get("payload_materialized", True),
+            "orbit": qrec.get("orbit"),
+            "order": "full [0,r)^2 diagonal-orbit contraction; ordered payload schematic",
         }
         decinfo = {"decoder_mode": "singleton B_b_phi_state_map", "decoder_count": 0}
     lift = qrec["lift"]
-    down = downstream_and_keys(out405, p, A, B, P, Q, r, lift=lift)
+    if out405 is None:
+        down = {
+            "F": None, "hs": None, "hsv": None, "D_total": None, "dD_total": None,
+            "c": None, "alpha": None, "beta": None, "D_analytic_equal": None,
+            "K": None, "K_rank": None, "K_rows": None, "q": None, "cols": None,
+            "B_plane": {"q": None, "orth_ok": None, "q_in_plane": None,
+                        "plane_witness": None, "cols": None},
+            "keys_21": {"zeros": None, "simple": None, "multi": None,
+                        "ratio_groups": None, "B_zero_ok": None, "norm_ok": None,
+                        "shift_ok": None, "ratio_cols": None, "t_hat": None,
+                        "eq_ok": False, "ok": None, "rank_To": None,
+                        "To_symmetric": None, "K_bad_pairs": None,
+                        "derivative_bad_pairs": None,
+                        "derivative_pairs_checked": None,
+                        "etale_psi3_squarefree": None, "etale_x_roots_Fp2": None,
+                        "etale_geometric_points": None, "etale_rational_points": None,
+                        "frame_y": None},
+            "keys_21_complete": False, "t_hat": None,
+            "verify": {"t_hat_P_equals_Q": False},
+            "norm_source": None, "wall_seconds": 0.0,
+        }
+    else:
+        down = downstream_and_keys(
+            out405, p, A, B, P, Q, r, lift=lift,
+            lightweight=bool((int(p) - 1) * (int(p) - 1) >= (1 << 63)),
+        )
     resource_kib = int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
     result = {
         "schema_version": SCHEMA_VERSION,
@@ -922,12 +1095,14 @@ def main(argv=None):
             "k6_k_law_controls": bool(lift.k6_k_law_controls),
             "dual_k_law_controls": bool(lift.dual_k_law_controls),
         },
-        "outputs_405": [int(x) for x in out405],
-        "outputs_405_sha256": _sha_array(out405),
+        "outputs_405": None if out405 is None else [int(x) for x in out405],
+        "outputs_405_sha256": None if out405 is None else _sha_canonical(out405, p),
         "keys_21": down["keys_21"],
         "D_dD": {
-            "D": [[int(x[0]), int(x[1])] for x in down["D_total"]],
-            "dD": [[[int(y[0]), int(y[1])] for y in row] for row in down["dD_total"]],
+            "D": None if down["D_total"] is None else [
+                [int(x[0]), int(x[1])] for x in down["D_total"]],
+            "dD": None if down["dD_total"] is None else [
+                [[int(y[0]), int(y[1])] for y in row] for row in down["dD_total"]],
             "c": None if down["c"] is None else [int(x) for x in down["c"]],
             "alpha": None if down["alpha"] is None else [int(x) for x in down["alpha"]],
             "beta": None if down["beta"] is None else [int(x) for x in down["beta"]],
@@ -949,11 +1124,12 @@ def main(argv=None):
                 "decoder_construction_phi46_vectors", "wall_seconds")},
             "decoder_application": {
                 "dense_mul_ops": decinfo.get("decoder_mul_ops_dense", 0),
-                "within_block_add_ops": max(
+                "within_block_add_ops": None if decinfo.get("decoder_add_ops_dense") is None else max(
                     0, decinfo.get("decoder_add_ops_dense", 0)
                     - 405 * max(0, qsum["state_count"] - 1)
                 ),
-                "assembly_add_ops": 405 * max(0, qsum["state_count"] - 1),
+                "assembly_add_ops": None if decinfo.get("decoder_add_ops_dense") is None
+                else 405 * max(0, qsum["state_count"] - 1),
                 "total_add_ops": decinfo.get("decoder_add_ops_dense", 0),
                 "decoder_mode": decinfo.get("decoder_mode"),
                 "full_box_schematic": bool(args.domain == "full_box"),

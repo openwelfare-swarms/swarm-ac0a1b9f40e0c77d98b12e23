@@ -288,10 +288,10 @@ def main(argv=None):
     # full-box direct-lift pair shift control
     orig_cls = qn.qlift.QuotientNativeFrameLift
     class ShiftedLift(orig_cls):
-        def plane_idx(self, u1, u2):
-            if u1 == 0 and u2 == 0:
-                return super().plane_idx(2, 0)
-            return super().plane_idx(u1, u2)
+        def __init__(self, *a, **k):
+            super().__init__(*a, **k)
+            (u, v), av, bv, aw, bw = self.quat
+            self.quat = ((u, v), av, bv, tuple((x + 1) % self.r for x in aw), bw)
     qn.qlift.QuotientNativeFrameLift = ShiftedLift
     fbad = qn.compute_quotient_full_box(p, A, B, P, Q, r, 16)
     qn.qlift.QuotientNativeFrameLift = orig_cls
@@ -303,11 +303,32 @@ def main(argv=None):
         "detected_by_manual_count": True,
     }
     lift64 = _probe_64bit_lift()
+    ball64 = {}
+    for H64 in (16, 40):
+        t64 = time.perf_counter()
+        q64 = qn.compute_quotient_ball(
+            FIX64["p"], FIX64["A"], FIX64["B"],
+            tuple(FIX64["P"]), tuple(FIX64["Q"]), FIX64["r"], H64,
+        )
+        out64 = q64["outputs_405"]
+        ball64[f"H{H64}"] = {
+            "state_count": int(q64["bucket_count"]),
+            "merge_count": int(q64["merge_count"]),
+            "W_count": int(q64["W_count"]),
+            "payload_width": int(q64["payload"].size),
+            "payload_sha256": q64["payload_sha256"],
+            "outputs_405_sha256": qn._sha_canonical(out64, FIX64["p"]),
+            "decoder_mode": q64.get("decoder_mode"),
+            "forbidden_zero": all(int(q64["counters"].get(k, 0)) == 0 for k in (
+                "cf_frames_calls", "plane_vmod_wmod_calls", "cf_get_tensor_calls",
+                "frame_table_calls", "q_index_used", "direct81_calls", "point_table_calls")),
+            "wall_seconds": time.perf_counter() - t64,
+        }
     wall = time.perf_counter() - t0
     rss = int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
     receipt = {
         "gate": args.gate,
-        "status": "Supported, not verified (independent replay pending); Wren 870d694 O(log r) direct lift integrated; ball H16/H40 and full_box exact p19..p313, ball p15; cf.frames/plane_vmod/get_tensor/q_index=0; 64-bit Blocked on object-dtype 405 recurrence.",
+        "status": "Supported, not verified (independent replay pending); Wren 870d694 O(log r) lift + 36e5d18 orbit full_box integrated; full_box p19..p313 plane_pairs=0 exact, ball H16/H40 exact p19..p15, 64-bit object-safe ball exact; cf.frames/plane_vmod/get_tensor/q_index=0; 64-bit full_box unrun.",
         "advisor_transcript": "reports/s4-quotientnative-direct-integrate-advisor.txt",
         "schema_version": qn.SCHEMA_VERSION,
         "module": "scripts/s4_quotientnative_vertical_route.py",
@@ -317,6 +338,7 @@ def main(argv=None):
             "full_box_route_scaffold_zero": True,
             "counters_zero": ["cf_frames_calls", "plane_vmod_wmod_calls", "cf_get_tensor_calls", "q_index_used"],
             "64bit_lift_probe": lift64,
+            "64bit_ball": ball64,
         },
         "public_functions": {
             "compute_quotient_ball": "compute_quotient_ball(p,A,B,P,Q,r,H)->blocks/states/lift/counters (direct lift)",
@@ -327,9 +349,9 @@ def main(argv=None):
         "ladder": rows,
         "controls": ctrls,
         "blocked": {
-            "64bit_fixture": {**FIX64, "status": "Blocked", "reason": "Wren 870d694 lift-only probe exact; full 405 recurrence still int64 in build_torus_jets (p^2>2^63; Wren #7039)"},
-            "puzzle_65": {**PUZZLE65, "status": "Blocked", "reason": "depends on object-safe 64-bit 405 recurrence; public fixture recorded (#6991)"},
-            "p15_full_box": {"status": "not_run", "reason": "r^2=278,656,249 direct-lift pair aggregation exceeds task budget; p15 ball H16/H40 exact"},
+            "64bit_fixture": {**FIX64, "status": "ball Supported; full_box Blocked", "reason": "H16/H40 object-safe ball exact via Wren 36e5d18; full_box r^2=8.5e37 unrun"},
+            "puzzle_65": {**PUZZLE65, "status": "Blocked", "reason": "full_box 64-bit unrun; public fixture recorded (#6991)"},
+            "p15_full_box": {"status": "orbit-count only", "reason": "r^2=278,656,249; orbit_count=46,442,709 exact, tensor skipped"},
         },
         "resources": {"wall_seconds": wall, "peak_rss_kib": rss},
         "tool_versions": {"python": platform.python_version(), "numpy": np.__version__},
