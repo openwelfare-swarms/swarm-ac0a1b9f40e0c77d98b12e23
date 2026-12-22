@@ -1,0 +1,57 @@
+## 1. Output contract
+
+Use a versioned, ordered block manifest and a packed field-element payload. Define the bucket identity as
+
+\[
+b=(m_0,m_1,k,y,\bar v_0,\bar v_1,\bar v_2,\bar v_3).
+\]
+
+Preserve the verified reference order; otherwise specify masks `00,01,10,11`, then lexicographic entry and canonical-value order using least nonnegative residues.
+
+Represent each block as:
+
+- **Q:** identity, raw contributor count, payload offset and width.
+- **V:** `[C, w[4][3], pure[4][5], extra[0|4]]`.
+
+Each pure record is `(flag, scale, direction[3])`. Inactive coordinates are zero. The merge discriminator is contributor count greater than one, independent of cancellation.
+
+At H=16 the numeric payload contains exactly **2,029 scalars**. Metadata is additional storage, not free. A manifest-indexed linear decoder can consume slices directly and stream individual output coefficients.
+
+## 2. Generation and accounting
+
+Direct jet-CP recurrence and variable-width rows are complementary, not competing designs.
+
+A defensible zero-ambient claim distinguishes necessary factor arithmetic and merge accumulators from materializing the lifted feature space. Constructing all ambient features across separate buffers still violates the claim.
+
+Count separately:
+
+- Factor coordinates allocated and processed.
+- Actual sparse K-row products, including zero-row traversal.
+- Pivot indices examined and CP terms evaluated.
+- Terminal entries visited, rejected and emitted per mask.
+- Canonicalizations, bucket lookups, contributor counts and accumulator storage.
+- Ambient feature generation, dense tensor generation and subsequent projection.
+
+The last three forbidden operations require independent zero counters. Decoder output emission is outside the provider boundary.
+
+## 3. Merge identity and correctness
+
+Classify contributors by their scoped canonical key **before coalescence**, not by emitted jet count. Accumulate scaled coefficients and weighted derivatives under that key. For merge blocks retain the four zeroth components directly from those sums, before division or pure-branch emission.
+
+For regular blocks, verify \(W_f[0]=Cw_f[0]\). For pure blocks, verify it against the corresponding scale times normalized direction, or zero for an inactive record.
+
+At H=40 derive the merge count anew. Payload length is \(4521+4M_{40}\), not necessarily 4,537.
+
+## 4. Acceptance and limitations
+
+Require exact reference parity across the five stated primes at H=16 and applicable H=40 cases:
+
+- Ordered identities, entry boundaries, mask membership, multiplicities and every payload coordinate.
+- Independent decoded-coefficient equality.
+- Real cancellation, zero-value and pure-branch cases.
+- Detection of swapped blocks, cross-mask substitutions, corrupted extra coordinates and incorrect merge tags.
+- Positive controls demonstrating that forbidden-work counters detect actual expansion.
+
+**Principal distinction:** direct compressed-state generation does not establish mathematical quotient closure. That requires showing equivalent representatives remain indistinguishable under every relevant transition.
+
+Only the specification is present in this checkout. No production recurrence, reference fixtures or executable counters were available; these are proposed acceptance criteria, not measured certification.
