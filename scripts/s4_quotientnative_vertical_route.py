@@ -41,6 +41,7 @@ import s4_global_jet_sufficiency as wg
 import s4_k4_cp_term_compression as jm
 import s4_k4_jet_contraction_fusion as fusion
 import s4_k4_stream_noquadratic as stream
+import s4_quotientnative_lift as qlift
 import deep_compress_probe as deep
 
 MASKS = ((0, 0), (0, 1), (1, 0), (1, 1))
@@ -192,17 +193,34 @@ def compute_quotient_ball(p, A, B, P, Q, r, H):
     p, A, B, r, H = int(p), int(A), int(B), int(r), int(H)
     P = tuple(int(x) for x in P)
     Q = tuple(int(x) for x in Q)
-    C_cf, dC_cf, _s, _V, _W = _frame_table(p, A, B, P, r)
-    vmod, wmod = _vmod_wmod_from_frames(p, A, B, P, Q, r, C_cf)
+    lift = qlift.QuotientNativeFrameLift(p, A, B, P, Q, r)
     calls = {}
     counters = {
         "normalize_calls": 0, "materialize_jets_calls": 0,
         "materialize_jets_elements": 0, "normalize_input_terms": 0,
         "normalize_output_terms": 0,
     }
+    scaffold_counts = {
+        "cf_frames_calls": 0, "plane_vmod_wmod_calls": 0,
+        "cf_get_tensor_calls": 0, "frame_table_calls": 0,
+    }
     orig_norm = jm.normalize_jets
     orig_mat = jm.materialize_jets
     orig_vmod = jm.plane_vmod_wmod
+    orig_frames = cf.frames
+    orig_get = cf.get_tensor
+
+    def frames_wrap(*a, **k):
+        scaffold_counts["cf_frames_calls"] += 1
+        return orig_frames(*a, **k)
+
+    def vmod_wrap(*a, **k):
+        scaffold_counts["plane_vmod_wmod_calls"] += 1
+        return orig_vmod(*a, **k)
+
+    def get_wrap(*a, **k):
+        scaffold_counts["cf_get_tensor_calls"] += 1
+        return orig_get(*a, **k)
 
     def norm_wrap(terms, pp):
         out = orig_norm(terms, pp)
@@ -219,13 +237,24 @@ def compute_quotient_ball(p, A, B, P, Q, r, H):
 
     jm.normalize_jets = norm_wrap
     jm.materialize_jets = mat_wrap
-    jm.plane_vmod_wmod = lambda *a, **k: (vmod, wmod)
+    jm.plane_vmod_wmod = vmod_wrap
+    cf.frames = frames_wrap
+    cf.get_tensor = get_wrap
     try:
-        res, pairs, wall = fusion.build_torus_jets(p, A, B, P, Q, r, H, route_derivs=False)
+        res, pairs, wall = fusion.build_torus_jets(
+            p, A, B, P, Q, r, H, route_derivs=False,
+            plane_idx_fn=lift.plane_idx,
+            frame_monomials_fn=lift.frame_monomials,
+            k_lift_fn=lift.k_lift,
+        )
     finally:
         jm.normalize_jets = orig_norm
         jm.materialize_jets = orig_mat
         jm.plane_vmod_wmod = orig_vmod
+        cf.frames = orig_frames
+        cf.get_tensor = orig_get
+    if any(scaffold_counts.values()):
+        raise AssertionError(f"O(r) scaffold used in direct-lift ball route: {scaffold_counts}")
     groups, derived_pure, raw_total, canonicalizations = _group_contributors(res, calls, p)
     blocks = []
     payload_blocks = []
@@ -300,7 +329,7 @@ def compute_quotient_ball(p, A, B, P, Q, r, H):
     payload = np.concatenate(payload_blocks).astype(np.int64) % p
     payload_ws = sum(int(b["extra_W"].size) for b in blocks)
     return {
-        "domain": "ball", "p": p, "r": r, "H": H, "blocks": blocks,
+        "domain": "ball", "p": p, "r": r, "H": H, "blocks": blocks, "lift": lift,
         "bucket_count": len(blocks), "merge_count": sum(1 for b in blocks if b["merge"]),
         "W_count": payload_ws, "payload": payload,
         "payload_sha256": _sha_array(payload),
@@ -310,6 +339,17 @@ def compute_quotient_ball(p, A, B, P, Q, r, H):
             **counters, "q_index_used": 0, "point_table_calls": 0,
             "direct81_calls": 0, "plane_pairs": 0, "r2_plane_scan": False,
             "forward_jet_pairs": int(pairs), "canonicalizations": int(canonicalizations),
+            **scaffold_counts,
+            "lift_base_calls": int(lift.base_calls),
+            "lift_psi_calls": int(lift.psi_calls),
+            "lift_zeta_calls": int(lift.zeta_calls),
+            "lift_psi_builds": int(lift.psi_builds),
+            "lift_recursive_evals": int(lift.recursive_evals),
+            "lift_monomial_calls": int(lift.monomial_calls),
+            "lift_fdual_cache_entries": int(len(lift._fdual_cache)),
+            "lift_mono_cache_entries": int(len(lift._mono_cache)),
+            "lift_k6_k_law_controls": bool(lift.k6_k_law_controls),
+            "lift_dual_k_law_controls": bool(lift.dual_k_law_controls),
         },
         "ambient_counters": {
             "ambient_coordinates_generated": 0, "phi46_vectors_generated": 0,
@@ -394,41 +434,72 @@ def build_decoders(blocks, p):
     }
 
 
+def _norm_frame_pair(C, dC, p):
+    """Natural-order frame normalization for direct lift pairs."""
+    c0 = int(C[0]) % p
+    if c0:
+        inv = pow(c0, -1, p)
+        vv = (1, int(C[1]) * inv % p, int(C[2]) * inv % p)
+        ww = (int(dC[0]) * inv % p, int(dC[1]) * inv % p, int(dC[2]) * inv % p)
+        return vv, ww, c0
+    vv, ww, s = jm._norm_factor(
+        np.asarray(C, dtype=np.int64), np.asarray(dC, dtype=np.int64), p
+    )
+    return (int(vv[0]), int(vv[1]), int(vv[2])), (int(ww[0]), int(ww[1]), int(ww[2])), int(s)
+
+
 def compute_quotient_full_box(p, A, B, P, Q, r, H):
-    """Full [0,r)^2 quotient-state aggregation; dynamic blocks (no 61/16 hardcode)."""
+    """Full [0,r)^2 quotient-state aggregation via direct O(log r) lift pairs."""
     t0 = time.perf_counter()
     p, A, B, r = int(p), int(A), int(B), int(r)
-    C_cf, dC_cf, s, V, W = _frame_table(p, A, B, P, r)
-    vmod, wmod = _vmod_wmod_from_frames(p, A, B, P, Q, r, C_cf)
-    pts = np.arange(r, dtype=np.int64)
+    P = tuple(int(x) for x in P)
+    Q = tuple(int(x) for x in Q)
+    lift = qlift.QuotientNativeFrameLift(p, A, B, P, Q, r)
+    scaffold = {"cf_frames_calls": 0, "plane_vmod_wmod_calls": 0, "cf_get_tensor_calls": 0}
+    orig_frames, orig_vmod, orig_get = cf.frames, jm.plane_vmod_wmod, cf.get_tensor
+    cf.frames = lambda *a, **k: (scaffold.__setitem__("cf_frames_calls", scaffold["cf_frames_calls"] + 1) or orig_frames(*a, **k))
+    jm.plane_vmod_wmod = lambda *a, **k: (scaffold.__setitem__("plane_vmod_wmod_calls", scaffold["plane_vmod_wmod_calls"] + 1) or orig_vmod(*a, **k))
+    cf.get_tensor = lambda *a, **k: (scaffold.__setitem__("cf_get_tensor_calls", scaffold["cf_get_tensor_calls"] + 1) or orig_get(*a, **k))
     out = np.zeros(405, dtype=np.int64)
     distinct = set()
     hash_state = hashlib.sha256()
-    for h in range(r):
-        us = [((int(h) * int(vmod[f]) + pts * int(wmod[f])) % r).astype(np.int64)
-              for f in range(4)]
-        S = np.stack([s[u] for u in us], axis=1) % p  # (r,4)
-        c = (S[:, 0] * S[:, 1] % p * S[:, 2] % p * S[:, 3] % p) % p
-        Vs = [V[u] for u in us]      # each (r,3)
-        Ws = [W[u] for u in us]
-        Vt = np.einsum("ni,nj,nk,nl->nijkl", Vs[0], Vs[1], Vs[2], Vs[3]).reshape(r, 81) % p
-        out[:81] = (out[:81] + (Vt * c[:, None]).sum(axis=0)) % p
-        for dd in range(4):
-            Z = Vs.copy()
-            Z[dd] = Ws[dd]
-            T = np.einsum("ni,nj,nk,nl->nijkl", Z[0], Z[1], Z[2], Z[3]).reshape(r, 81) % p
-            out[81 + 81 * dd:81 + 81 * (dd + 1)] = (
-                out[81 + 81 * dd:81 + 81 * (dd + 1)] + (T * c[:, None]).sum(axis=0)
-            ) % p
-        if r <= 349:
+    fdual_requests = 0
+    try:
+        for h in range(r):
+            V = [np.empty((r, 3), dtype=np.int64) for _ in range(4)]
+            W = [np.empty((r, 3), dtype=np.int64) for _ in range(4)]
+            S = np.empty((r, 4), dtype=np.int64)
             for j in range(r):
-                key = (int(us[0][j]), int(us[1][j]), int(us[2][j]), int(us[3][j]))
-                distinct.add(key)
-                hash_state.update(np.array(key, dtype=np.int64).tobytes())
+                pairs = lift.plane_idx(2 * h, 2 * j)
+                if r <= 349:
+                    distinct.add(tuple(pairs))
+                    hash_state.update(np.array([c for pair in pairs for c in pair], dtype=np.int64).tobytes())
+                for f in range(4):
+                    a, b = pairs[f]
+                    C, dC = lift._fdual(a, b)
+                    fdual_requests += 1
+                    vv, ww, s = _norm_frame_pair(C, dC, p)
+                    V[f][j] = vv
+                    W[f][j] = ww
+                    S[j, f] = s
+            c = S[:, 0] * S[:, 1] % p * S[:, 2] % p * S[:, 3] % p
+            Vt = np.einsum("ni,nj,nk,nl->nijkl", V[0], V[1], V[2], V[3]).reshape(r, 81) % p
+            out[:81] = (out[:81] + (Vt * c[:, None]).sum(axis=0)) % p
+            for dd in range(4):
+                Z = [V[0], V[1], V[2], V[3]]
+                Z[dd] = W[dd]
+                T = np.einsum("ni,nj,nk,nl->nijkl", Z[0], Z[1], Z[2], Z[3]).reshape(r, 81) % p
+                out[81 + 81 * dd:81 + 81 * (dd + 1)] = (
+                    out[81 + 81 * dd:81 + 81 * (dd + 1)] + (T * c[:, None]).sum(axis=0)
+                ) % p
+    finally:
+        cf.frames, jm.plane_vmod_wmod, cf.get_tensor = orig_frames, orig_vmod, orig_get
+    if any(scaffold.values()):
+        raise AssertionError(f"O(r) scaffold used in direct-lift full_box: {scaffold}")
     blocks = int(r * r)
     distinct_keys = len(distinct) if r <= 349 else None
     return {
-        "domain": "full_box", "p": p, "r": r, "H": int(H),
+        "domain": "full_box", "p": p, "r": r, "H": int(H), "lift": lift,
         "blocks": None, "bucket_count": blocks,
         "distinct_canonical_keys": distinct_keys,
         "merge_count": (blocks - distinct_keys) if distinct_keys is not None else None,
@@ -439,6 +510,15 @@ def compute_quotient_full_box(p, A, B, P, Q, r, H):
         "counters": {
             "q_index_used": 0, "point_table_calls": 0, "direct81_calls": 0,
             "plane_pairs": int(r * r), "r2_plane_scan": True,
+            **scaffold, "frame_table_calls": 0,
+            "lift_base_calls": int(lift.base_calls),
+            "lift_psi_calls": int(lift.psi_calls),
+            "lift_zeta_calls": int(lift.zeta_calls),
+            "lift_fdual_requests": int(fdual_requests),
+            "lift_fdual_cache_entries": int(len(lift._fdual_cache)),
+            "lift_recursive_evals": int(lift.recursive_evals),
+            "lift_k6_k_law_controls": bool(lift.k6_k_law_controls),
+            "lift_dual_k_law_controls": bool(lift.dual_k_law_controls),
             "ambient_coordinates_generated": 0, "phi46_vectors_generated": 0,
             "dense405_vectors_generated": 0, "direct_405_emitted": False,
             "decoder_mode": "singleton B_b_phi_state_map",
@@ -620,7 +700,7 @@ def _poly_gcd(a, b, p):
     return a
 
 
-def downstream_and_keys(out405, p, A, B, P, Q, r, vmod, wmod):
+def downstream_and_keys(out405, p, A, B, P, Q, r, vmod=None, wmod=None, lift=None):
     t0 = time.perf_counter()
     F, hs, hsv, norm_source, e3_points = stream._setup_hs_fast(p, A, B)
     hs_arr = np.asarray(hsv, dtype=np.int64) % p
@@ -690,17 +770,31 @@ def downstream_and_keys(out405, p, A, B, P, Q, r, vmod, wmod):
                             F.mul(co[1], (int(Cv[1]) % p, 0))),
                      F.mul(co[2], (int(Cv[2]) % p, 0)))
     o = [F.zero()] * 81
-    for h in range(r):
-        us = [(h * int(vmod[f])) % r for f in range(4)]
-        sm = sum(x * x for x in us)
-        fac = pow(int(y), 3 * (sm // r), p)
-        sets = [[ev(C_y[us[f]], hs_list[ll]) for ll in range(3)] for f in range(4)]
-        sets[0] = [F.scale(fac, x) for x in sets[0]]
-        for kk, lab in enumerate(labels):
-            pr = F.one()
+    if lift is not None:
+        for h in range(r):
+            pairs = lift.plane_idx(2 * h, 0)
+            Cfs = []
             for f in range(4):
-                pr = F.mul(pr, sets[f][lab[f]])
-            o[kk] = F.add(o[kk], pr)
+                C_f, _ = lift._fdual(*pairs[f])
+                Cfs.append(C_f)
+            sets = [[ev(Cfs[f], hs_list[ll]) for ll in range(3)] for f in range(4)]
+            for kk, lab in enumerate(labels):
+                pr = F.one()
+                for f in range(4):
+                    pr = F.mul(pr, sets[f][lab[f]])
+                o[kk] = F.add(o[kk], pr)
+    else:
+        for h in range(r):
+            us = [(h * int(vmod[f])) % r for f in range(4)]
+            sm = sum(x * x for x in us)
+            fac = pow(int(y), 3 * (sm // r), p)
+            sets = [[ev(C_y[us[f]], hs_list[ll]) for ll in range(3)] for f in range(4)]
+            sets[0] = [F.scale(fac, x) for x in sets[0]]
+            for kk, lab in enumerate(labels):
+                pr = F.one()
+                for f in range(4):
+                    pr = F.mul(pr, sets[f][lab[f]])
+                o[kk] = F.add(o[kk], pr)
     def mul3(a, b):
         return tuple((x + y) % 3 for x, y in zip(a, b))
     def sub3(a, b):
@@ -748,7 +842,13 @@ def downstream_and_keys(out405, p, A, B, P, Q, r, vmod, wmod):
     plane_witness = None
     orth_ok = bool(rec["norm_ok"])
     if qvec is not None:
-        plane_witness = sb.plane_membership_witness(tuple(qvec), list(vmod), list(wmod), r)
+        if (vmod is None or wmod is None) and rec["t_hat"] is not None:
+            _, av, bv, aw, bw = base.quat_basis(r)
+            th = int(rec["t_hat"])
+            vmod = [(int(av[f]) + int(bv[f]) * th) % r for f in range(4)]
+            wmod = [(int(aw[f]) + int(bw[f]) * th) % r for f in range(4)]
+        if vmod is not None and wmod is not None:
+            plane_witness = sb.plane_membership_witness(tuple(qvec), list(vmod), list(wmod), r)
     return {
         "F": F, "hs": hs, "hsv": hsv, "D_total": D_total, "dD_total": dD_total,
         "c": cval, "alpha": alpha, "beta": beta, "D_analytic_equal": bool(D_analytic_equal),
@@ -805,10 +905,8 @@ def main(argv=None):
             "order": "full [0,r)^2 lexicographic (h,j) plane order; singletons",
         }
         decinfo = {"decoder_mode": "singleton B_b_phi_state_map", "decoder_count": 0}
-    # Public plane directions from the frame table for exact downstream setup.
-    C_cf, _dC_cf, _s, _V, _W = _frame_table(p, A, B, P, r)
-    vmod, wmod = _vmod_wmod_from_frames(p, A, B, P, Q, r, C_cf)
-    down = downstream_and_keys(out405, p, A, B, P, Q, r, vmod, wmod)
+    lift = qrec["lift"]
+    down = downstream_and_keys(out405, p, A, B, P, Q, r, lift=lift)
     resource_kib = int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
     result = {
         "schema_version": SCHEMA_VERSION,
@@ -817,6 +915,13 @@ def main(argv=None):
         "input": {"p": p, "A": A, "B": B, "P": list(P), "Q": list(Q), "r": r, "H": H,
                   "domain": args.domain, "public_range": args.range},
         "quotient": qsum,
+        "lift": {
+            "class": "QuotientNativeFrameLift",
+            "source": "Wren 870d694 s4_quotientnative_lift.py",
+            "k6_indices": [int(x) for x in lift.k6_indices],
+            "k6_k_law_controls": bool(lift.k6_k_law_controls),
+            "dual_k_law_controls": bool(lift.dual_k_law_controls),
+        },
         "outputs_405": [int(x) for x in out405],
         "outputs_405_sha256": _sha_array(out405),
         "keys_21": down["keys_21"],
@@ -862,6 +967,10 @@ def main(argv=None):
                 "q_index_used": qrec["counters"].get("q_index_used"),
                 "point_table_calls": qrec["counters"].get("point_table_calls"),
                 "direct81_calls": qrec["counters"].get("direct81_calls"),
+                "cf_frames_calls": qrec["counters"].get("cf_frames_calls"),
+                "plane_vmod_wmod_calls": qrec["counters"].get("plane_vmod_wmod_calls"),
+                "cf_get_tensor_calls": qrec["counters"].get("cf_get_tensor_calls"),
+                "frame_table_calls": qrec["counters"].get("frame_table_calls", 0),
                 "plane_pairs": qrec["counters"].get("plane_pairs"),
                 "r2_plane_scan": qrec["counters"].get("r2_plane_scan"),
                 "ambient": qrec["ambient_counters"],

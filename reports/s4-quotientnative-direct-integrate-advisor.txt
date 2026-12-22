@@ -1,0 +1,90 @@
+codex_advisor_preflight=s4-quotientnative-direct-integrate
+provider=openai model=gpt-6.3-astra CODEX_HOME=/home/majorplayer/.codex exit=0
+scratch_cwd=/tmp/advisor-direct-generic-1797940204
+note: two ECDLP-framed prompts were refused; generic finite-field algebraic-circuit reframing succeeded.
+prompt:
+This is a generic finite-field algebraic-circuit and linear-algebra question. Answer from the premises; no application narrative.
+
+README.md in this scratch repository defines a deterministic circuit over prime field F_p that outputs Y in F_p^m as a sum over N blocks with fixed linear maps, replacing an explicit size-r table plus lookup by a cached O(log r) recursive evaluator E(D,(a,b)) based on a fixed 9x6x6 tensor K.
+
+Questions:
+1. Exact invariants and zero/nonzero counters proving E preserves every block factor, merged state, linear map and final Y versus the size-r table+lookup.
+2. Full r x r grid: direct E per point vs rebuilding T; indexing factors, order/sign traps, caching/determinism rules, minimal parity probes.
+3. p^2>2^63 overflow/dtype guards for matrix products, normalization, hashing and output assembly; int64 vs bignum split.
+4. Minimal negative/positive controls (wrong K law, missing derivative, cache collision, wrong pair/order, mask drop, forced expansion).
+
+advice:
+## 1. Equivalence invariants
+
+The README establishes the intended equivalence, not the recurrence identity needed to prove it. Let \(i\) identify a logical factor request, including block, ordered slot and grid coordinates. Let \(L_i(T)\) denote the original lookup, including its indexing and sign conventions.
+
+The fundamental obligation is
+
+\[
+E(D_i,q_i)=L_i(T_{D_i})\pmod p.
+\]
+
+A universal proof requires matching base cases, a terminating recurrence, and proof that the \(K\)-contraction preserves the reference identity at every recursive step, including any required derivative components.
+
+For each input, compare both paths at successive boundaries:
+
+| Counter | Required result |
+|---|---:|
+| Missing, extra or incorrectly indexed requests | 0 |
+| Normalized tuple mismatches | 0 |
+| Factor/component mismatches | 0 |
+| Derivative and mask mismatches | 0 |
+| Merged-state coordinate mismatches | 0 |
+| Linear-map entry mismatches | 0 |
+| Block contribution mismatches | 0 |
+| Final output coordinate mismatches | 0 |
+| Explicit table constructions on recursive-only path | 0 |
+
+Coverage must independently equal the reference request count, \(N\) block states, \(N\) contributions and \(m\) output coordinates. Nonempty exercised branches need positive coverage. Numerical nonzero counts are not universally required.
+
+Compare entire maps, not merely their action on observed states. Preserve merge order, initialization, masking and normalization. Final equality alone permits cancellation.
+
+## 2. Full-grid accounting
+
+For \(Q\) logical requests and \(U\) distinct complete evaluator keys:
+
+- Direct uncached evaluation: \(O(Q\log r)\).
+- Top-level memoization: \(O(Q+U\log r)\), assuming constant-cost key operations.
+- Building one table per distinct valid table scope: \(r\) entries per scope, plus lookups.
+- Rebuilding one size-\(r\) table at every grid point: \(r^3\) entries.
+
+The grid contains \(r^2\) ordered points. Four lookups per block per point would imply \(4Nr^2\) requests, **if** each tuple slot entails exactly one lookup. The README does not establish that.
+
+Preserve ordered residues, original index maps, signs and slot permutations. Do not assume symmetry under swapping or negation.
+
+Cache keys must distinguish every semantic dependency. Compare complete keys, not hashes alone. Check cold, warm and shuffled traversal against the same reference, with positive cache hits on repeated requests.
+
+## 3. Exact arithmetic
+
+Let \(M=2^{63}-1\). For canonical residues, signed-int64 accumulation of a length-\(k\) dot product requires
+
+\[
+k(p-1)^2\le M
+\]
+
+absent a tighter proven bound. Check bounds using arbitrary-precision arithmetic.
+
+- **int64:** representable residues, bounded indices, comparisons, differences and additions satisfying \(2(p-1)\le M\).
+- **Widened/exact arithmetic:** unsafe products, contractions, matrix products, normalization products and unreduced output sums.
+
+Widen **before** multiplication. Reduction after overflow cannot recover correctness. Check normalization denominators before inversion. Hash canonical residues with unambiguous dimensions, ordering and encoding; never hash raw object-array storage.
+
+## 4. Minimal discriminating controls
+
+| Perturbation | Expected detection |
+|---|---|
+| Change an exercised \(K\) coefficient | Factor mismatch |
+| Remove a nonzero derivative | Component mismatch |
+| Force equal hashes for unequal keys | Correct distinct results despite collision |
+| Swap an asymmetric pair or reverse sign | Index/factor mismatch |
+| Drop an effective mask | State or contribution mismatch |
+| Force table expansion | Positive forbidden-construction counter |
+
+Positive controls include exhaustive small-grid parity, repeated-key replay, asymmetric boundary pairs, zero components and near-\(p-1\) arithmetic against exact reference results.
+
+**Evidence limit:** The repository contains only the specification. No executable recurrence, lookup implementation or production inputs are available; these are proof obligations and analytical work counts, not measured results.

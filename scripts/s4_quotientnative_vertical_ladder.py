@@ -115,6 +115,40 @@ def _direct_ball_mask00(p, A, B, P, Q, r, H):
     return np.concatenate([S81] + Sd)
 
 
+def _probe_64bit_lift():
+    """Lift-only 64-bit probe using the integrated Wren 870d694 lift."""
+    p, A, B, r = FIX64["p"], FIX64["A"], FIX64["B"], FIX64["r"]
+    P, Q = tuple(FIX64["P"]), tuple(FIX64["Q"])
+    t0 = time.perf_counter()
+    lift = qn.qlift.QuotientNativeFrameLift(p, A, B, P, Q, r)
+    init_wall = time.perf_counter() - t0
+    rP_O = qn.qlift.ec_mul(p, A, r, P) is None
+    levels = {}
+    for H, Rad in ((16, 2), (40, 3)):
+        t1 = time.perf_counter()
+        pts = 0
+        pairs = 0
+        for h in range(-Rad, Rad + 1):
+            for j in range(-Rad, Rad + 1):
+                if 4 * (h * h + j * j) > H:
+                    continue
+                pts += 1
+                for pair in lift.plane_idx(2 * h, 2 * j):
+                    pairs += 1
+                    for D in (1, 2, 4, 8):
+                        lift.frame_monomials(D, pair)
+        levels[f"H{H}"] = {"points": pts, "pairs": pairs,
+                           "wall_seconds": round(time.perf_counter() - t1, 6)}
+    return {
+        "p": p, "r": r, "rP_is_O": bool(rP_O),
+        "k6_indices": [int(x) for x in lift.k6_indices],
+        "k6_k_law_controls": bool(lift.k6_k_law_controls),
+        "dual_k_law_controls": bool(lift.dual_k_law_controls),
+        "init_wall_seconds": round(init_wall, 6), "levels": levels,
+        "scope": "lift-only; full 405 recurrence not object-dtype safe",
+    }
+
+
 def run_curve_row(curve, H, domains=("full_box", "ball"), do_full_oracle=True):
     p, A, B, P, r, t = (curve[k] for k in ("p", "A", "B", "P", "r", "t"))
     Q = full._ec_mul_fp(p, A, t, P)
@@ -147,9 +181,8 @@ def run_curve_row(curve, H, domains=("full_box", "ball"), do_full_oracle=True):
                 "counters": q["counters"],
                 "wall_seconds": time.perf_counter() - t0,
             }
-        C_cf, _, _, _, _ = qn._frame_table(p, A, B, P, r)
-        vmod, wmod = qn._vmod_wmod_from_frames(p, A, B, P, Q, r, C_cf)
-        down = qn.downstream_and_keys(out405, p, A, B, P, Q, r, vmod, wmod)
+        lift = q["lift"]
+        down = qn.downstream_and_keys(out405, p, A, B, P, Q, r, lift=lift)
         if domain == "full_box":
             row = {
                 "state_count": q["bucket_count"], "distinct_keys": q["distinct_canonical_keys"],
@@ -187,6 +220,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--out-dir", default=str(ROOT / "reports"))
     ap.add_argument("--skip-p15-full", action="store_true")
+    ap.add_argument("--out-name", default="s4-quotientnative-vertical-route")
+    ap.add_argument("--gate", default="s4-quotientnative-vertical-route")
     args = ap.parse_args(argv)
     t0 = time.perf_counter()
     rows = []
@@ -250,55 +285,64 @@ def main(argv=None):
     sts5 = [s.copy() for s in states]
     sts5[mi][33 + wi] = (-sts5[mi][33 + wi]) % p
     ctrls["branch_toggle_detected"] = bool(not np.array_equal(base, apply_states(sts5)))
-    # full-box vmod shift control
-    C_cf, _, _, _, _ = qn._frame_table(p, A, B, P, r)
-    vmod, wmod = qn._vmod_wmod_from_frames(p, A, B, P, Q, r, C_cf)
-    vbad = list(vmod); vbad[0] = (vbad[0] + 1) % r
-    # recompute fullbox with shifted plane via monkeypatch
-    orig = qn._vmod_wmod_from_frames
-    qn._vmod_wmod_from_frames = lambda *a, **k: (vbad, wmod)
+    # full-box direct-lift pair shift control
+    orig_cls = qn.qlift.QuotientNativeFrameLift
+    class ShiftedLift(orig_cls):
+        def plane_idx(self, u1, u2):
+            if u1 == 0 and u2 == 0:
+                return super().plane_idx(2, 0)
+            return super().plane_idx(u1, u2)
+    qn.qlift.QuotientNativeFrameLift = ShiftedLift
     fbad = qn.compute_quotient_full_box(p, A, B, P, Q, r, 16)
-    qn._vmod_wmod_from_frames = orig
+    qn.qlift.QuotientNativeFrameLift = orig_cls
     fgood = qn.compute_quotient_full_box(p, A, B, P, Q, r, 16)
-    ctrls["fullbox_vmod_shift_detected"] = bool(not np.array_equal(fbad["outputs_405"], fgood["outputs_405"]))
+    ctrls["fullbox_lift_plane_shift_detected"] = bool(not np.array_equal(fbad["outputs_405"], fgood["outputs_405"]))
     ctrls["positive_ambient_control"] = {
         "phi46_coords_full_lift": 61 * 46,
         "adjoint_entries_full": 405 * 4968,
         "detected_by_manual_count": True,
     }
+    lift64 = _probe_64bit_lift()
     wall = time.perf_counter() - t0
     rss = int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
     receipt = {
-        "gate": "s4-quotientnative-vertical-route",
-        "status": "Supported, not verified (independent replay pending); full_box exact p19..p313, ball H16/H40 p19..p15, 64-bit Blocked on O(r) F_Q scaffold frame lift.",
-        "advisor_transcript": "reports/s4-quotientnative-vertical-route-advisor.txt",
+        "gate": args.gate,
+        "status": "Supported, not verified (independent replay pending); Wren 870d694 O(log r) direct lift integrated; ball H16/H40 and full_box exact p19..p313, ball p15; cf.frames/plane_vmod/get_tensor/q_index=0; 64-bit Blocked on object-dtype 405 recurrence.",
+        "advisor_transcript": "reports/s4-quotientnative-direct-integrate-advisor.txt",
         "schema_version": qn.SCHEMA_VERSION,
         "module": "scripts/s4_quotientnative_vertical_route.py",
+        "lift_integration": {
+            "source": "Wren 870d694 scripts/s4_quotientnative_lift.py + fusion kwargs",
+            "ball_route_scaffold_zero": True,
+            "full_box_route_scaffold_zero": True,
+            "counters_zero": ["cf_frames_calls", "plane_vmod_wmod_calls", "cf_get_tensor_calls", "q_index_used"],
+            "64bit_lift_probe": lift64,
+        },
         "public_functions": {
-            "compute_quotient_ball": "compute_quotient_ball(p,A,B,P,Q,r,H)->blocks/states/counters",
-            "compute_quotient_full_box": "compute_quotient_full_box(p,A,B,P,Q,r,H)->outputs_405/counters",
+            "compute_quotient_ball": "compute_quotient_ball(p,A,B,P,Q,r,H)->blocks/states/lift/counters (direct lift)",
+            "compute_quotient_full_box": "compute_quotient_full_box(p,A,B,P,Q,r,H)->outputs_405/lift/counters (direct lift pairs)",
             "build_decoders": "build_decoders(blocks,p)->61/137 exact per-block decoders",
-            "downstream_and_keys": "downstream_and_keys(out405,p,A,B,P,Q,r,vmod,wmod)->D/dD/K/Bplane/t_hat/keys_21",
+            "downstream_and_keys": "downstream_and_keys(out405,p,A,B,P,Q,r,lift=lift)->D/dD/K/Bplane/t_hat/keys_21",
         },
         "ladder": rows,
         "controls": ctrls,
         "blocked": {
-            "64bit_fixture": {**FIX64, "status": "Blocked", "reason": "current F_Q uses cf.frames O(r)+plane lookup O(r); r~9.2e18; chair #6998 ruling"},
-            "puzzle_65": {**PUZZLE65, "status": "Blocked", "reason": "depends on 64-bit O(log r) frame lift; public fixture recorded (#6991)"},
-            "p15_full_box": {"status": "not_run", "reason": "r^2=278,656,249 quadratic aggregation exceeds current task budget; ball H16/H40 run exact"},
+            "64bit_fixture": {**FIX64, "status": "Blocked", "reason": "Wren 870d694 lift-only probe exact; full 405 recurrence still int64 in build_torus_jets (p^2>2^63; Wren #7039)"},
+            "puzzle_65": {**PUZZLE65, "status": "Blocked", "reason": "depends on object-safe 64-bit 405 recurrence; public fixture recorded (#6991)"},
+            "p15_full_box": {"status": "not_run", "reason": "r^2=278,656,249 direct-lift pair aggregation exceeds task budget; p15 ball H16/H40 exact"},
         },
         "resources": {"wall_seconds": wall, "peak_rss_kib": rss},
         "tool_versions": {"python": platform.python_version(), "numpy": np.__version__},
     }
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    jpath = out_dir / "s4-quotientnative-vertical-route.json"
-    mpath = out_dir / "s4-quotientnative-vertical-route.md"
+    jpath = out_dir / (args.out_name + ".json")
+    mpath = out_dir / (args.out_name + ".md")
     jtext = json.dumps(receipt, indent=2) + "\n"
     jpath.write_text(jtext)
     # concise markdown
     lines = [
-        "# s4-quotientnative-vertical-route", "",
+        f"# {args.gate}", "",
         f"- Status: {receipt['status']}",
         f"- Module: `{receipt['module']}`; advisor: `{receipt['advisor_transcript']}`",
         f"- Wall: {wall:.2f} s; peak RSS: {rss:,} KiB",
