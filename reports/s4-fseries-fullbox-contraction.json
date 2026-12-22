@@ -1,0 +1,348 @@
+{
+  "gate": "s4-fseries-fullbox-contraction",
+  "status": "Supported, not verified: exact 405 parity p313/p1033/p15 and exact Section 4.2 diagonal-weight Fseries key witness.  Terminal list is < r^2, but the literal m-dimensional Fseries table has at least (2r+1)^2 distinct (T,Y) keys > r^2; concrete termination witness, no sub-r^2 provider claim.",
+  "rows": [
+    {
+      "curve": "p313_r349",
+      "p": 313,
+      "r": 349,
+      "r2": 121801,
+      "section4": {
+        "r": 349,
+        "W_seq": [
+          698,
+          394,
+          269,
+          209,
+          177,
+          158,
+          147
+        ],
+        "l": 6,
+        "d": 2,
+        "m": 15,
+        "M0_prime": 1024,
+        "M": [
+          1,
+          1024,
+          1024,
+          512,
+          512,
+          512,
+          512,
+          256,
+          256,
+          256,
+          256,
+          256,
+          256,
+          256,
+          256
+        ],
+        "diagonal_weights": [
+          1048576,
+          1,
+          1,
+          4,
+          4,
+          4,
+          4,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "H_section4_2": 125829120,
+        "terminal_nonnegative_points": 34146,
+        "terminal_less_than_r2": true,
+        "r2": 121801
+      },
+      "terminal_only_control": {
+        "terminal_mod_p": 29,
+        "r2_mod_p": 44,
+        "unweighted_terminal_equals_box": false
+      },
+      "fseries_key_witness": {
+        "admissible_for_all_0_to_2r": true,
+        "distinct_TY_keys_lower_bound": 488601,
+        "r2": 121801,
+        "keys_over_r2": 4.011469528164794,
+        "exhaustive_injectivity_r_le_349": true,
+        "injectivity_proof": "fix a-b; a^2+b^2 is strictly increasing in b>=0, so T distinct"
+      },
+      "fixed_star_lattice_lower_bound": 11605226961,
+      "fixed_star_exceeds_r2": true,
+      "exact_405_hash": "10babe2c52e02837736cfa33e6fa78d2e6685c981e50f2e6df3b1196eebf281f",
+      "exact_405_parity": true,
+      "shared_pair_ops": {
+        "n": 1047,
+        "value_only_precompute_muls": 548628,
+        "all_five_precompute_muls": 1644837,
+        "value_only_final_muls": 9865881,
+        "all_five_final_muls": 49329405,
+        "all_five_additions": 49329000,
+        "all_five_total_muls": 50974242,
+        "baseline_all_five_muls": 147988215,
+        "all_five_muls_over_r2": 418.50429799426934,
+        "max_exact_matmul_bound": 11856596544
+      },
+      "fast_fullbox_counters": {
+        "scan_pairs": 121801,
+        "frame_table_entries": 349,
+        "chunk_size": 128,
+        "chunks": 3,
+        "matmul_models": [
+          "float64-exact"
+        ],
+        "max_exact_sum_bound": 4348551168,
+        "float_exact_limit_2pow53": 9007199254740992,
+        "wall_seconds": 0.063
+      },
+      "streaming_reference_ops": {
+        "multiplications": 16584480,
+        "additions": 13257756,
+        "field_element_storage": 2635,
+        "r2_plane_pairs": 121801
+      },
+      "wall_seconds": 0.957
+    },
+    {
+      "curve": "p1033_r1087",
+      "p": 1033,
+      "r": 1087,
+      "r2": 1181569,
+      "section4": {
+        "r": 1087,
+        "W_seq": [
+          2174,
+          840,
+          446,
+          292,
+          221,
+          183,
+          162,
+          149
+        ],
+        "l": 7,
+        "d": 2,
+        "m": 17,
+        "M0_prime": 4096,
+        "M": [
+          1,
+          4096,
+          4096,
+          1024,
+          1024,
+          512,
+          512,
+          512,
+          512,
+          256,
+          256,
+          256,
+          256,
+          256,
+          256,
+          256,
+          256
+        ],
+        "diagonal_weights": [
+          16777216,
+          1,
+          1,
+          16,
+          16,
+          64,
+          64,
+          64,
+          64,
+          256,
+          256,
+          256,
+          256,
+          256,
+          256,
+          256,
+          256
+        ],
+        "H_section4_2": 2281701376,
+        "terminal_nonnegative_points": 35080,
+        "terminal_less_than_r2": true,
+        "r2": 1181569
+      },
+      "terminal_only_control": {
+        "terminal_mod_p": 991,
+        "r2_mod_p": 850,
+        "unweighted_terminal_equals_box": false
+      },
+      "fseries_key_witness": {
+        "admissible_for_all_0_to_2r": true,
+        "distinct_TY_keys_lower_bound": 4730625,
+        "r2": 1181569,
+        "keys_over_r2": 4.0036806991381795,
+        "exhaustive_injectivity_r_le_349": null,
+        "injectivity_proof": "fix a-b; a^2+b^2 is strictly increasing in b>=0, so T distinct"
+      },
+      "fixed_star_lattice_lower_bound": 372832556321,
+      "fixed_star_exceeds_r2": true,
+      "exact_405_hash": "55955df0c08c43dda0d01dac0fd9e9f6fba6c21faa07d2810ccd2f6096b6aa05",
+      "exact_405_parity": true,
+      "shared_pair_ops": {
+        "n": 3261,
+        "value_only_precompute_muls": 5318691,
+        "all_five_precompute_muls": 15952812,
+        "value_only_final_muls": 95707089,
+        "all_five_final_muls": 478535445,
+        "all_five_additions": 478535040,
+        "all_five_total_muls": 494488257,
+        "baseline_all_five_muls": 1435606335,
+        "all_five_muls_over_r2": 418.5013799448022,
+        "max_exact_matmul_bound": 1258399342656
+      },
+      "fast_fullbox_counters": {
+        "scan_pairs": 1181569,
+        "frame_table_entries": 1087,
+        "chunk_size": 128,
+        "chunks": 9,
+        "matmul_models": [
+          "float64-exact"
+        ],
+        "max_exact_sum_bound": 148183179264,
+        "float_exact_limit_2pow53": 9007199254740992,
+        "wall_seconds": 0.629
+      },
+      "streaming_reference_ops": {
+        "multiplications": 159952050,
+        "additions": 127931886,
+        "field_element_storage": 7063,
+        "r2_plane_pairs": 1181569
+      },
+      "wall_seconds": 6.87
+    },
+    {
+      "curve": "p15_r16693",
+      "p": 16477,
+      "r": 16693,
+      "r2": 278656249,
+      "section4": {
+        "r": 16693,
+        "W_seq": [
+          33386,
+          5185,
+          1498,
+          655,
+          378,
+          262,
+          205,
+          174
+        ],
+        "l": 7,
+        "d": 2,
+        "m": 17,
+        "M0_prime": 65536,
+        "M": [
+          1,
+          65536,
+          65536,
+          8192,
+          8192,
+          2048,
+          2048,
+          1024,
+          1024,
+          512,
+          512,
+          512,
+          512,
+          256,
+          256,
+          256,
+          256
+        ],
+        "diagonal_weights": [
+          4294967296,
+          1,
+          1,
+          64,
+          64,
+          1024,
+          1024,
+          4096,
+          4096,
+          16384,
+          16384,
+          16384,
+          16384,
+          65536,
+          65536,
+          65536,
+          65536
+        ],
+        "H_section4_2": 584115552256,
+        "terminal_nonnegative_points": 47803,
+        "terminal_less_than_r2": true,
+        "r2": 278656249
+      },
+      "terminal_only_control": {
+        "terminal_mod_p": 14849,
+        "r2_mod_p": 13702,
+        "unweighted_terminal_equals_box": false
+      },
+      "fseries_key_witness": {
+        "admissible_for_all_0_to_2r": true,
+        "distinct_TY_keys_lower_bound": 1114691769,
+        "r2": 278656249,
+        "keys_over_r2": 4.0002396249868415,
+        "exhaustive_injectivity_r_le_349": null,
+        "injectivity_proof": "fix a-b; a^2+b^2 is strictly increasing in b>=0, so T distinct"
+      },
+      "fixed_star_lattice_lower_bound": 372832556321,
+      "fixed_star_exceeds_r2": true,
+      "exact_405_hash": "9d621802f4214ef6216e09340435888a65b69a40ef408b4d33f0faa9204d5a47",
+      "exact_405_parity": true,
+      "shared_pair_ops": null,
+      "fast_fullbox_counters": {
+        "scan_pairs": 278656249,
+        "frame_table_entries": 16693,
+        "chunk_size": 128,
+        "chunks": 131,
+        "matmul_models": [
+          "float64-exact"
+        ],
+        "max_exact_sum_bound": 580026625173504,
+        "float_exact_limit_2pow53": 9007199254740992,
+        "wall_seconds": 214.748
+      },
+      "streaming_reference_ops": {
+        "multiplications": 37625354280,
+        "additions": 30099832308,
+        "field_element_storage": 100699,
+        "r2_plane_pairs": 278656249
+      },
+      "wall_seconds": 214.962
+    }
+  ],
+  "conclusion": {
+    "terminal_list_below_r2": true,
+    "literal_diagonal_fseries_table_below_r2": false,
+    "witness": "admissible vectors z_*=1, y0=(a,-b), a,b<=2r",
+    "terminal_only_unweighted_control_fails": true,
+    "exact_reference_provider": "streaming row-factored S81/Sd81 (still O(r^2) scan)",
+    "no_r2_plane_scan_sub_r2_claim": false,
+    "no_100x_rho_256b_claim": true
+  },
+  "advisor": {
+    "evidence": "reports/s4-fseries-fullbox-contraction-advisor.txt",
+    "summary": "Advisor: terminal v list is not the m-dimensional Fseries table; diagonal norm lattice volume exceeds r^2; exact streaming provider is needed for parity; fixed-star lower bound and constant-sequence controls are decisive."
+  },
+  "receipt": {
+    "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python scripts/s4_fseries_fullbox_contraction.py",
+    "script_sha256": "8f3f588639b61fb3849e385fcba4c3c0857140d3f6df6038619c62c28585d365",
+    "peak_rss_kib": 1562464,
+    "wall_seconds": 222.82
+  }
+}

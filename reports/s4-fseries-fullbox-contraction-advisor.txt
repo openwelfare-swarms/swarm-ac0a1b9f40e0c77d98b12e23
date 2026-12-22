@@ -1,0 +1,11 @@
+# Advisor preflight: finite-ring contraction audit
+
+Official Astra session (provider openai, model gpt-6.3-astra, clean scratch repo) returned the following concrete verdict.
+
+- Terminal-v counts are exact and below r^2: 34,146 / 35,080 / 47,803.
+- The literal Section 4.2 diagonal-weight Fseries lattice domain is an m-dimensional ellipsoid (m=15 for r=349, m=17 for r=1087 and r=16693), not the 2D terminal disk. Even after fixing z_*=1, it contains at least 11,605,226,961 / 372,832,556,321 / 372,832,556,321 integer vectors; the smaller shell bound 3^(m-1)+2(m-1)3^(m-2) is 49,424,013 / 502,211,745 / 502,211,745. All exceed r^2.
+- Even if the T and Y marks are retained, the admissible slice z_*=1, y0=(a,-b), all other coordinates zero, 0<=a,b<=2r, gives (2r+1)^2 = 488,601 / 4,730,625 / 1,114,691,769 distinct (T,Y) keys, strictly above r^2. Thus the reported terminal-v count is not the Fseries table support.
+- Terminal-v-only unweighted sums fail the constant-sequence control: for p=313,1033,16477 the terminal count mod p is 29 / 991 / 14,849 while r^2 mod p is 44 / 850 / 13,702, respectively.
+- Essential extraction data are not determined by weights alone: a correct U_{1,0} extraction needs a partition-of-unity functional lambda_e satisfying sum_{x: pi(x)=a} lambda_{E(x)}=1 for each plane residue a. The diagonal weights alone do not specify lambda_e.
+- The advisor's exact streaming row-factored reference provider (still O(r^2)) uses 135 r^2 + 405 r multiplications, 108 r(r-1) + 405(r-1) additions, and 6r+541 field elements. It is a parity reference, not a sub-r^2 contraction.
+- Verdict: terminal list < r^2 is verified; full Fseries lattice/domain < r^2 is refuted under the stated diagonal norm; collected nonzero support remains undetermined; fixed scalar weights on terminal-v evaluations are insufficient; no sub-r^2 execution is established.

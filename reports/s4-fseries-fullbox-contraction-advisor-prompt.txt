@@ -1,0 +1,15 @@
+Pure finite-ring algebra/contraction question. No curves, cryptography, attacks, or inverse problems.
+
+Target: F is an explicit sequence in F_p^3 of period r, satisfying the exact bidegree-(2,2) K identity
+  K(F(u),F(v)) = F(u+v) tensor F(u-v)
+for all u,v mod r (and first variations dF under dual numbers). Four linear forms L_0..L_3 on (h,j) in Z_r^2 are pairwise independent. We need all 81 coordinates of
+  S = sum_{h,j in [0,r)} F(L_0(h,j)) tensor F(L_1(h,j)) tensor F(L_2(h,j)) tensor F(L_3(h,j))
+and the four derivative channels (replace one F by dF). Direct summation has r^2 terms.
+
+Existing Section 4 interval recursion for d=2 starts W_0=2r, b_j=ceil(W_j^(1/3)), W_{j+1}=ceil(5 W_j^(2/3)), l minimal with (2/3)^l ceil(log2(2r))<=1, and W_l <= ~174. It expands the box [0,r)^2 into a sum over terminal nonnegative v with ||v||^2 <= d W_l^2. The exact counts are 34,146 for r=349, 35,080 for r=1087, and 47,803 for r=16693, all < r^2 (121801, 1181569, 278656249).
+Section 4.2 adds one variable z_*=1 and free variables y^(0),w^(0),...,w^(l-1) (m=1+d(l+1)), diagonal weights
+  M_* = 1, M_i recorded from W_j and rounded up to a power of two, M0'=max M_i,
+  w_i=(M0'/M_i)^2, H=4 m d (M0')^2,
+and uses the Fseries table
+  U_{D,delta} = sum_{x in Z^m+delta/2, N(2x)-mu_delta<=H} T^{...} X^{Q_j(2x)} Z^{L(2x)} Y^{sum 2x_i} V_D(F(M x)).
+Questions: (1) exact extraction from U_{1,0} without r^2 enumeration; (2) whether actual Fseries table support or terminal-v-only contraction is <r^2 at these r; (3) smallest executable procedure and whether degree D=H is required; (4) falsification/control test. Use only exact finite-ring arithmetic.
