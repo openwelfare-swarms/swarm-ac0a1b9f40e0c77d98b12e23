@@ -1,0 +1,75 @@
+codex_advisor_prompt bytes_total=1460
+codex_advisor_session raw_slug=s4-jet-support-h-ladder-ring-2 normalized_slug=s4-jet-support-h-ladder-ring-2 mode=create sid_prefix=pending- phase=none model=gpt-6.3-astra provider=codex
+codex_advisor_provider_stderr bytes=8263 shown=tail
+interchangeable. Streaming may reduce occupancy without reducing generation.
+- **Upper versus lower bounds:** A naive enumeration cost is an algorithm-specific upper bound, not a necessary arithmetic lower bound. Observations alone establish neither asymptotic bound. ([algs4.cs.princeton.edu](https://algs4.cs.princeton.edu/lectures/keynote/14AnalysisOfAlgorithms-2x2.pdf#page=15))
+- **Normalization and setup:** Include factor canonicalization, equality checks, coefficient accumulation, zero removal, support indexing and preprocessing. Separate one-time setup from repeated evaluation.
+- **Field versus bit model:** Unit-cost field operations are legitimate under an explicitly stated arithmetic model. Variable field sizes require representation-dependent arithmetic and storage accounting. ([shoup.net](https://shoup.net/ntb/ntb-v2_2.pdf#page=481))
+- **Cancellation:** Exact cancellation can reduce retained size without undoing generation work. Record merges and zero eliminations separately; the difference between generated pairs and retained terms is not necessarily a cancellation count.
+
+## 3. Conservative conclusion for the later schedule
+
+At \(H=40\), the observed representation contains 37 retained terms, construction generates 3,355 pair products, and contraction consumes 36,630 field multiplications. These are exact finite-instance observations, not end-to-end resource bounds.
+
+If \(H\) is genuinely fixed independently of \(N\), a purely \(H\)-dependent cost is formally constant with respect to \(N\), **but its magnitude remains unknown**, and other costs may still depend on \(N\).
+
+The six rungs establish neither feasibility near \(N\approx16{,}693\) nor polynomial, linear or subquadratic asymptotic growth. A defensible conclusion is that **the sampled normalized representations remain small while generation grows appreciably faster across the measured range; behavior beyond that range, peak storage and total arithmetic cost remain unverified.**
+tokens used
+36,535
+codex_advisor_complete status=0 provider=codex
+## 1. Quantities and local growth test
+
+**Define \(T(H)\) before assigning it a growth exponent.** Retained representation size, construction work, contraction work and peak storage are different functions.
+
+| Quantity | What it establishes |
+|---|---|
+| Support keys \(K(H)\) | Number of occupied support positions |
+| Generated terms \(G(H)\) | Cumulative construction volume before normalization |
+| Maximum live terms \(L(H)\) | Peak simultaneous representation size |
+| Final retained terms \(R(H)\) | Normalized representation size |
+| Peak memory \(B(H)\) | Actual storage requirement, including temporaries and indexing |
+| Field multiplications/additions \(M(H),A(H)\) | Arithmetic work, separated by phase |
+| Coefficient bit lengths | Representation and bit-complexity costs when field size or representation varies |
+
+Record all seven for a complete resource claim. For a retained-term growth claim alone, \(R(H)\) is the relevant observable. Generated pair products should be distinguished from generated jet terms unless their correspondence is established.
+
+A defensible empirical test is the adjacent-rung logarithmic slope, generalizing the doubling-ratio test to unequal cutoff ratios. ([algs4.cs.princeton.edu](https://algs4.cs.princeton.edu/lectures/keynote/14AnalysisOfAlgorithms-2x2.pdf#page=6))
+
+\[
+p_X(a,b)=\frac{\log(X(b)/X(a))}{\log(b/a)}.
+\]
+
+Calculated from the supplied exact counts:
+
+| \(H\) interval | Support keys | Retained terms | Generated pairs | Contraction multiplications |
+|---|---:|---:|---:|---:|
+| 4–8 | 1.000 | 0.848 | 2.033 | 0.848 |
+| 8–16 | 0.415 | 0.531 | 1.565 | 0.531 |
+| 16–24 | 1.000 | 1.183 | 1.355 | 1.183 |
+| 24–32 | 0.776 | 0.606 | 1.901 | 0.606 |
+| 32–40 | 1.508 | 1.757 | 1.586 | 1.757 |
+| **4–40 overall** | **0.845** | **0.869** | **1.713** | **0.869** |
+
+Every supplied rung satisfies exactly
+
+\[
+M_{\mathrm{contract}}(H)=990R(H).
+\]
+
+Thus contraction multiplication counts provide no independent evidence about the growth exponent. The local slopes fluctuate substantially; no stable asymptotic exponent is established.
+
+## 2. Essential accounting distinctions
+
+- **Generated versus retained versus live:** Cumulative work, final size and peak occupancy are not interchangeable. Streaming may reduce occupancy without reducing generation.
+- **Upper versus lower bounds:** A naive enumeration cost is an algorithm-specific upper bound, not a necessary arithmetic lower bound. Observations alone establish neither asymptotic bound. ([algs4.cs.princeton.edu](https://algs4.cs.princeton.edu/lectures/keynote/14AnalysisOfAlgorithms-2x2.pdf#page=15))
+- **Normalization and setup:** Include factor canonicalization, equality checks, coefficient accumulation, zero removal, support indexing and preprocessing. Separate one-time setup from repeated evaluation.
+- **Field versus bit model:** Unit-cost field operations are legitimate under an explicitly stated arithmetic model. Variable field sizes require representation-dependent arithmetic and storage accounting. ([shoup.net](https://shoup.net/ntb/ntb-v2_2.pdf#page=481))
+- **Cancellation:** Exact cancellation can reduce retained size without undoing generation work. Record merges and zero eliminations separately; the difference between generated pairs and retained terms is not necessarily a cancellation count.
+
+## 3. Conservative conclusion for the later schedule
+
+At \(H=40\), the observed representation contains 37 retained terms, construction generates 3,355 pair products, and contraction consumes 36,630 field multiplications. These are exact finite-instance observations, not end-to-end resource bounds.
+
+If \(H\) is genuinely fixed independently of \(N\), a purely \(H\)-dependent cost is formally constant with respect to \(N\), **but its magnitude remains unknown**, and other costs may still depend on \(N\).
+
+The six rungs establish neither feasibility near \(N\approx16{,}693\) nor polynomial, linear or subquadratic asymptotic growth. A defensible conclusion is that **the sampled normalized representations remain small while generation grows appreciably faster across the measured range; behavior beyond that range, peak storage and total arithmetic cost remain unverified.**
