@@ -1,0 +1,19 @@
+Pure finite-ring algebra question. No curves, cryptography, attacks, or inverse problems.
+The file instance.py defines a finite object over F_19:
+- p=19, r=13, G=Z_13^2.
+- C[a][b] is an explicit 3-vector in F_19^3 for every (a,b) in G (169 vectors).
+- dC[a][b] is the explicit first variation in F_19^3.
+- K6 is an explicit array shape 3x3x6x6. With monomials q(F)=(y^2, xy, x^2, zy, zx, z^2) in that order for F=(z,x,y) as in instance.py,
+  K(F,G)[i][j] = sum_{a,b} q(F)[a] * q(G)[b] * K6[i][j][a][b].
+  The exact identity K(C[u],C[v]) = C[u+v] tensor C[u-v] holds for all u,v in G.
+- av,bv,aw,bw are four 4-tuples mod 13. For h,j in Z_13 define the four group points
+    g_f(h,j) = (h*av[f]+j*aw[f] mod 13, h*bv[f]+j*bw[f] mod 13), f=0..3.
+- The target is the 81-vector
+    S = sum_{h,j in Z_13} C[g_0(h,j)] tensor C[g_1(h,j)] tensor C[g_2(h,j)] tensor C[g_3(h,j)].
+
+The diagonal scalar c in {1,3,4,9,10,12} satisfies C(c*u)=D_c C(u) for all u in G, reducing 169 terms to 28 nonzero orbits plus origin. The question is whether there is an exact contraction using o(r^2) evaluations/terms for general prime r (or specifically this instance) using the K identity / linear-form structure, or a rank/additive obstruction.
+
+Questions:
+1. Give an exact algorithm for S with far fewer than r^2 frame evaluations, or a rigorous obstruction showing r^2 pair terms are forced.
+2. State exact field-operation counts, and whether the four maps g_f permit separability, K-pairing, Fourier/character, or low-rank factorization.
+3. Provide an exact falsification oracle/control.

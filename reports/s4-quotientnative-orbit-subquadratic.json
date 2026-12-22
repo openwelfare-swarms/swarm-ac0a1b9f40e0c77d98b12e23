@@ -1,0 +1,389 @@
+{
+  "gate": "s4-quotientnative-orbit-subquadratic",
+  "status": "Supported, not verified: exact one-dimensional lift collapse C(a,b)=F(a+beta*b), full 405 value+derivative contraction exact on p19..p313 and p15, exact G-orbit counts and value invariant dimensions, fixed finite group compression; no sub-r^2 claim.",
+  "rows": [
+    {
+      "curve": "canonical_p19_r13",
+      "p": 19,
+      "r": 13,
+      "r2": 169,
+      "beta": 7,
+      "collapse": {
+        "exact": true,
+        "checked": 169,
+        "mode": "exhaustive"
+      },
+      "symmetry_H_order": 6,
+      "symmetry_group_order": 72,
+      "value_invariant_dim": 3,
+      "value_invariant_basis_free_cols": [
+        0,
+        13,
+        80
+      ],
+      "orbit_count": {
+        "group_order": 72,
+        "line_elements": 16,
+        "fixed_point_sum": 432,
+        "orbit_count": 6,
+        "asymptotic": "Theta(r^2 / 72), fixed finite group"
+      },
+      "fast_contraction": {
+        "scan_pairs": 169,
+        "frame_table_entries": 13,
+        "chunk_size": 128,
+        "chunks": 1,
+        "matmul_models": [
+          "float64-exact"
+        ],
+        "max_exact_sum_bound": 54756,
+        "float_exact_limit_2pow53": 9007199254740992,
+        "wall_seconds": 0.004
+      },
+      "verification": {
+        "lift_table_vs_cf_frames": true,
+        "rows_vs_plane_vmod_wmod": true,
+        "reference_405_exact": true
+      },
+      "value_nonzero": [
+        [
+          0,
+          5
+        ],
+        [
+          13,
+          9
+        ],
+        [
+          31,
+          9
+        ],
+        [
+          37,
+          9
+        ],
+        [
+          39,
+          9
+        ],
+        [
+          80,
+          9
+        ]
+      ],
+      "derivative_nonzero_counts": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "output_sha256": "7d550556b5aaccd536b2e9a98f05565adcaed3f36fc977efdebbcda18391593a",
+      "wall_seconds": 0.104
+    },
+    {
+      "curve": "larger_p37_r31",
+      "p": 37,
+      "r": 31,
+      "r2": 961,
+      "beta": 12,
+      "collapse": {
+        "exact": true,
+        "checked": 961,
+        "mode": "exhaustive"
+      },
+      "symmetry_H_order": 2,
+      "symmetry_group_order": 24,
+      "value_invariant_dim": 7,
+      "value_invariant_basis_free_cols": [
+        0,
+        1,
+        4,
+        13,
+        40,
+        23,
+        80
+      ],
+      "orbit_count": {
+        "group_order": 24,
+        "line_elements": 8,
+        "fixed_point_sum": 1224,
+        "orbit_count": 51,
+        "asymptotic": "Theta(r^2 / 24), fixed finite group"
+      },
+      "fast_contraction": {
+        "scan_pairs": 961,
+        "frame_table_entries": 31,
+        "chunk_size": 128,
+        "chunks": 1,
+        "matmul_models": [
+          "float64-exact"
+        ],
+        "max_exact_sum_bound": 1245456,
+        "float_exact_limit_2pow53": 9007199254740992,
+        "wall_seconds": 0.001
+      },
+      "verification": {
+        "lift_table_vs_cf_frames": true,
+        "rows_vs_plane_vmod_wmod": true,
+        "reference_405_exact": true
+      },
+      "value_nonzero": [
+        [
+          80,
+          1
+        ]
+      ],
+      "derivative_nonzero_counts": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "output_sha256": "04dc8584a4f96e0f24e6eed91013a56a60d20824c6303392cc4951272301ad6c",
+      "wall_seconds": 0.08
+    },
+    {
+      "curve": "larger_p67_r73",
+      "p": 67,
+      "r": 73,
+      "r2": 5329,
+      "beta": 3,
+      "collapse": {
+        "exact": true,
+        "checked": 5329,
+        "mode": "exhaustive"
+      },
+      "symmetry_H_order": 6,
+      "symmetry_group_order": 24,
+      "value_invariant_dim": 3,
+      "value_invariant_basis_free_cols": [
+        0,
+        13,
+        80
+      ],
+      "orbit_count": {
+        "group_order": 24,
+        "line_elements": 0,
+        "fixed_point_sum": 5352,
+        "orbit_count": 223,
+        "asymptotic": "Theta(r^2 / 24), fixed finite group"
+      },
+      "fast_contraction": {
+        "scan_pairs": 5329,
+        "frame_table_entries": 73,
+        "chunk_size": 128,
+        "chunks": 1,
+        "matmul_models": [
+          "float64-exact"
+        ],
+        "max_exact_sum_bound": 23213124,
+        "float_exact_limit_2pow53": 9007199254740992,
+        "wall_seconds": 0.003
+      },
+      "verification": {
+        "lift_table_vs_cf_frames": true,
+        "rows_vs_plane_vmod_wmod": true,
+        "reference_405_exact": true
+      },
+      "value_nonzero": [
+        [
+          0,
+          27
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          31,
+          13
+        ],
+        [
+          37,
+          13
+        ],
+        [
+          39,
+          13
+        ],
+        [
+          80,
+          33
+        ]
+      ],
+      "derivative_nonzero_counts": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "output_sha256": "d81f771e93d1688731fd96c154f89d3bb1450ea2dc12a988f10922d9fabb9869",
+      "wall_seconds": 0.284
+    },
+    {
+      "curve": "larger_p313_r349",
+      "p": 313,
+      "r": 349,
+      "r2": 121801,
+      "beta": 17,
+      "collapse": {
+        "exact": true,
+        "checked": 121801,
+        "mode": "exhaustive"
+      },
+      "symmetry_H_order": 6,
+      "symmetry_group_order": 24,
+      "value_invariant_dim": 3,
+      "value_invariant_basis_free_cols": [
+        0,
+        13,
+        80
+      ],
+      "orbit_count": {
+        "group_order": 24,
+        "line_elements": 0,
+        "fixed_point_sum": 121824,
+        "orbit_count": 5076,
+        "asymptotic": "Theta(r^2 / 24), fixed finite group"
+      },
+      "fast_contraction": {
+        "scan_pairs": 121801,
+        "frame_table_entries": 349,
+        "chunk_size": 128,
+        "chunks": 3,
+        "matmul_models": [
+          "float64-exact"
+        ],
+        "max_exact_sum_bound": 4348551168,
+        "float_exact_limit_2pow53": 9007199254740992,
+        "wall_seconds": 0.095
+      },
+      "verification": {
+        "lift_table_vs_cf_frames": true,
+        "rows_vs_plane_vmod_wmod": true,
+        "reference_405_exact": true
+      },
+      "value_nonzero": [
+        [
+          0,
+          309
+        ],
+        [
+          13,
+          40
+        ],
+        [
+          31,
+          40
+        ],
+        [
+          37,
+          40
+        ],
+        [
+          39,
+          40
+        ],
+        [
+          80,
+          156
+        ]
+      ],
+      "derivative_nonzero_counts": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "output_sha256": "10babe2c52e02837736cfa33e6fa78d2e6685c981e50f2e6df3b1196eebf281f",
+      "wall_seconds": 6.93
+    },
+    {
+      "curve": "p15_p16477_r16693",
+      "p": 16477,
+      "r": 16693,
+      "r2": 278656249,
+      "beta": 7,
+      "collapse": {
+        "exact": true,
+        "checked": 86762,
+        "mode": "deterministic-sample"
+      },
+      "symmetry_H_order": 6,
+      "symmetry_group_order": 24,
+      "value_invariant_dim": 3,
+      "value_invariant_basis_free_cols": [
+        0,
+        13,
+        80
+      ],
+      "orbit_count": {
+        "group_order": 24,
+        "line_elements": 0,
+        "fixed_point_sum": 278656272,
+        "orbit_count": 11610678,
+        "asymptotic": "Theta(r^2 / 24), fixed finite group"
+      },
+      "fast_contraction": {
+        "scan_pairs": 278656249,
+        "frame_table_entries": 16693,
+        "chunk_size": 128,
+        "chunks": 131,
+        "matmul_models": [
+          "float64-exact"
+        ],
+        "max_exact_sum_bound": 580026625173504,
+        "float_exact_limit_2pow53": 9007199254740992,
+        "wall_seconds": 311.242
+      },
+      "verification": {
+        "lift_table_vs_cf_frames": true,
+        "rows_vs_plane_vmod_wmod": true,
+        "reference_405_exact": true
+      },
+      "value_nonzero": [
+        [
+          80,
+          1
+        ]
+      ],
+      "derivative_nonzero_counts": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "output_sha256": "9d621802f4214ef6216e09340435888a65b69a40ef408b4d33f0faa9204d5a47",
+      "wall_seconds": 317.331
+    }
+  ],
+  "k_linearity_obstruction": {
+    "p": 19,
+    "r": 13,
+    "pair_samples": 169,
+    "rank_F_pair_tensors": 9,
+    "constant_linear_K_matches": 9,
+    "no_constant_linear_K_3x3": true,
+    "reason": "K is bidegree (2,2) in the frames, not linear in F(u) tensor F(v)"
+  },
+  "advisor_p19_exception": {
+    "p": 19,
+    "r": 13,
+    "five_term_exact_vs_reference": true,
+    "advisor_rank": 5,
+    "scope": "fixed p19/r13 exception; no uniform o(r^2) consequence"
+  },
+  "conclusion": {
+    "orbit_count_still_theta_r2": true,
+    "explanation": "G has fixed order 24 or 72 independent of r; Burnside orbits are Theta(r^2/|G|).  The exact scan still evaluates r^2 pairs. K is bidegree (2,2), so it does not give a constant linear 3x3->3x3 map and cannot be pulled outside the four-form sum.",
+    "p15_tensor_attempted": true,
+    "p15_exact_via_lift_table_and_linear_forms": true,
+    "no_100x_rho_256b_claim": true
+  },
+  "receipt": {
+    "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python scripts/s4_quotientnative_orbit_subquadratic.py",
+    "script_sha256": "f9e25a5e2c083bfa08127b27e2b3781788720d253347e847ed03898ff4b58556",
+    "peak_rss_kib": 1707200,
+    "wall_seconds": 324.742
+  }
+}

@@ -1,0 +1,555 @@
+## 1. Exact answer
+
+Write \(e_z,e_x,e_y\) for the standard basis vectors in the supplied coordinate order. Then
+
+\[
+\boxed{
+\begin{aligned}
+S={}&5e_z^{\otimes4}+9e_y^{\otimes4}\\
+&+9\big(
+e_z\otimes e_x\otimes e_x\otimes e_x\\
+&\qquad+e_x\otimes e_z\otimes e_x\otimes e_x\\
+&\qquad+e_x\otimes e_x\otimes e_z\otimes e_x\\
+&\qquad+e_x\otimes e_x\otimes e_x\otimes e_z
+\big).
+\end{aligned}
+}
+\]
+
+Equivalently, the only nonzero entries of the flattened 81-vector, using zero-based lexicographic indexing, are
+
+| Index | Coordinates | Value |
+|---:|:---:|---:|
+| 0 | zzzz | 5 |
+| 13 | zxxx | 9 |
+| 31 | xzxx | 9 |
+| 37 | xxzx | 9 |
+| 39 | xxxz | 9 |
+| 80 | yyyy | 9 |
+
+All other 75 entries vanish.
+
+## 2. First reduction: the table factors through one linear form
+
+Define
+
+\[
+F(t)=C[0][t].
+\]
+
+The supplied table satisfies the stronger identity
+
+\[
+\boxed{C[a][b]=F(2a+b\bmod13).}
+\]
+
+This was checked exactly on all 169 entries.
+
+Consequently, the four effective linear forms are
+
+\[
+\begin{aligned}
+L_0&=h+7j,\\
+L_1&=6h+j,\\
+L_2&=8h+9j,\\
+L_3&=9h+5j,
+\end{aligned}
+\qquad\pmod{13}.
+\]
+
+Thus the target becomes
+
+\[
+S=\sum_{h,j}F(L_0)\otimes F(L_1)
+                 \otimes F(L_2)\otimes F(L_3).
+\]
+
+Moreover, the diagonal actions are explicitly
+
+| \(c\) | \(D_c\), diagonal entries modulo 19 |
+|---:|:---|
+| 1 | \((1,1,1)\) |
+| 3 | \((1,11,1)\) |
+| 4 | \((18,12,1)\) |
+| 9 | \((1,7,1)\) |
+| 10 | \((18,8,1)\) |
+| 12 | \((18,18,1)\) |
+
+All six actions were checked on every supplied point.
+
+Since
+
+\[
+\mathbb F_{13}^{\times}=H\sqcup 2H,
+\qquad H=\{1,3,4,9,10,12\},
+\]
+
+the entire table is determined by
+
+\[
+F(0)=(0,0,1),\qquad
+F(1)=(8,7,8),\qquad
+F(2)=(12,10,17).
+\]
+
+This leaves just two nontrivial vector inputs.
+
+## 3. Second reduction: five nonzero orbits
+
+The scalar symmetry in the README is not the full useful symmetry.
+
+Consider the following three invertible transformations of the summation variables:
+
+\[
+\begin{aligned}
+M(h,j)&=(4h,4j),\\
+A(h,j)&=(-h+5j,h+5j),\\
+B(h,j)&=(j,-h).
+\end{aligned}
+\]
+
+Writing \(L=(L_0,L_1,L_2,L_3)\), direct matrix multiplication gives
+
+\[
+\begin{aligned}
+L(M(h,j))&=4L(h,j),\\
+L(A(h,j))&=(L_1,L_2,L_0,L_3),\\
+L(B(h,j))&=(L_1,-L_0,-L_3,L_2).
+\end{aligned}
+\]
+
+I checked all three identities on all 169 points.
+
+### Coordinate elimination
+
+Because \(M\) permutes the summation domain,
+
+\[
+S=D_4^{\otimes4}S.
+\]
+
+For a coordinate containing \(n_z\) copies of \(z\) and \(n_x\) copies of \(x\), its eigenvalue is
+
+\[
+(-1)^{n_z}12^{n_x}.
+\]
+
+Only eigenvalue-one coordinates survive. They have types
+
+\[
+yyyy,\quad zzyy,\quad zzzz,\quad zxxx,
+\]
+
+including permutations.
+
+Now \(A,B\) generate a transitive permutation action on the four slots and on their six unordered pairs.
+
+The transformation \(B\) sends the \(zzyy\) coordinate to its negative, because exactly one of its two \(z\)-slots acquires a minus sign. Hence
+
+\[
+S_{zzyy}=0.
+\]
+
+The permutation action forces all six such coordinates to vanish.
+
+Likewise, the four \(zxxx\) coordinates are equal: every signed permutation above contributes an even number of minus signs to these coordinates.
+
+We therefore need only three scalars:
+
+\[
+\alpha=S_{zzzz},\qquad
+\beta=S_{yyyy},\qquad
+\gamma=S_{zxxx}.
+\]
+
+### Orbit certificate
+
+For a frame \(V_0,\ldots,V_3\), write \(V_i=(z_i,x_i,y_i)\), and define
+
+\[
+Y=\prod_i y_i,\qquad
+Z=\prod_i z_i,\qquad
+T=\sum_{i=0}^3 z_i\prod_{k\ne i}x_k.
+\]
+
+These three quantities are invariant under \(M,A,B\).
+
+Exact enumeration of the generated orbits gives:
+
+| Representative \((h,j)\) | Orbit size | \((L_0,L_1,L_2,L_3)\) | \(Y\) | \(Z\) | \(T\) |
+|:---:|---:|:---|---:|---:|---:|
+| \((0,0)\) | 1 | \((0,0,0,0)\) | 1 | 0 | 0 |
+| \((0,1)\) | 72 | \((7,1,9,5)\) | 9 | 18 | 8 |
+| \((1,2)\) | 24 | \((2,8,0,6)\) | 11 | 0 | 0 |
+| \((1,3)\) | 24 | \((9,9,9,11)\) | 2 | 12 | 18 |
+| \((1,6)\) | 24 | \((4,12,10,0)\) | 18 | 0 | 0 |
+| \((1,9)\) | 24 | \((12,2,11,2)\) | 12 | 11 | 7 |
+
+The six orbits were checked to be disjoint, exhaustive, and invariant in all three quantities:
+
+\[
+1+72+4\cdot24=169.
+\]
+
+Consequently,
+
+\[
+\begin{aligned}
+\alpha
+&=72(18)+24(12+11)=5,\\
+\beta
+&=1+72(9)+24(11+2+18+12)=9,\\
+4\gamma
+&=72(8)+24(18+7)=17.
+\end{aligned}
+\]
+
+Since \(4^{-1}=5\pmod{19}\),
+
+\[
+\gamma=9.
+\]
+
+**This already gives a contraction using five nonzero frame evaluations instead of 169.** The next step removes even those frame evaluations.
+
+## 4. Explicit 35-operation contraction
+
+Treat the two nonzero representative vectors as inputs, rather than hardcoding the answer:
+
+\[
+F(1)=(z,x,y),\qquad F(2)=(w,u,v).
+\]
+
+Expanding the orbit contributions using the diagonal action table gives
+
+\[
+\boxed{\alpha=4z^2w^2+5zw^3-5z^3w}
+\]
+
+\[
+\boxed{
+\beta=1+15y^2v^2+
+5(y^3+v^3+y^3v+yv^3)
+}
+\]
+
+and
+
+\[
+\boxed{
+\begin{aligned}
+\gamma={}&11zux^2-11zu^2x+6zu^3\\
+&-6wx^3-7wx^2u-wxu^2.
+\end{aligned}
+}
+\]
+
+These are polynomial identities in the six input coordinates. I checked their coefficients by independently accumulating the formal monomials from every one of the 169 frames, not merely by substituting the supplied numerical values.
+
+### Straight-line algorithm
+
+All arithmetic below is in \(\mathbb F_{19}\).
+
+```python
+def contract(C):
+    z, x, y = C[0][1]
+    w, u, v = C[0][2]
+
+    m = z*w
+    alpha = m*(4*m + 5*(w-z)*(w+z))
+
+    s = y+v
+    n = s*s
+    t = y*v
+    beta = 1 + 5*(s*(n-3*t) + t*(n+t))
+
+    gamma = (
+        z*u*(11*(x*x-x*u) + 6*u*u)
+        - w*x*(6*x+u)*(x+u)
+    )
+
+    S = [0]*81
+    S[0] = alpha % 19
+    S[80] = beta % 19
+    for i in (13, 31, 37, 39):
+        S[i] = gamma % 19
+    return S
+```
+
+### Exact operation count
+
+Counting multiplication by a field constant as one multiplication, squaring as one multiplication, and subtraction as one addition:
+
+| Computation | Multiplications | Additions/subtractions |
+|---|---:|---:|
+| \(\alpha\) | 5 | 3 |
+| \(\beta\) | 6 | 5 |
+| \(\gamma\) | 11 | 5 |
+| **Total** | **22** | **13** |
+
+Additionally:
+
+- 2 nonzero vector lookups;
+- 0 field inversions;
+- 0 \(K\)-evaluations;
+- 0 enumerated input frames at evaluation time.
+
+Output assignments and modular representation are not counted as field operations. The exhaustive discovery and verification work is separate from this evaluation cost.
+
+For comparison, a straightforward dense implementation forming two \(3\times3\) outer products and their \(9\times9\) outer product at each point requires
+
+\[
+169(9+9+81)=16\,731
+\]
+
+multiplications and
+
+\[
+168\cdot81=13\,608
+\]
+
+additions, using the first frame to initialize the accumulator.
+
+## 5. Separability, \(K\)-pairing, Fourier structure and rank
+
+### Direct separability: obstruction
+
+The coefficient matrix of the effective forms is
+
+\[
+L=
+\begin{pmatrix}
+1&7\\
+6&1\\
+8&9\\
+9&5
+\end{pmatrix}.
+\]
+
+Its six pairwise determinants, in order \(01,02,03,12,13,23\), are
+
+\[
+(11,5,7,7,8,11)\pmod{13}.
+\]
+
+Every determinant is nonzero. The forms therefore occupy four distinct projective directions.
+
+An invertible change of summation variables cannot turn them into just two directions. Thus the original four factors do not admit direct two-axis separability.
+
+### \(K\)-pairing: exact obstruction to the natural pairing
+
+The supplied \(K\)-identity was independently verified on all
+
+\[
+169^2=28\,561
+\]
+
+ordered point pairs, with zero mismatches.
+
+Nevertheless, applying it to two pairs does not produce a common pair of independent summation axes using the available diagonal rescalings.
+
+For a proposed partition \((a,b)\mid(c,d)\) of the four coefficient rows, write
+
+\[
+\Delta(a,b)=\det(a,b).
+\]
+
+For the axes \(a+\lambda b,a-\lambda b\) to coincide with the two corresponding axes obtained from \(c,d\), a necessary condition is
+
+\[
+\lambda^2=
+\frac{\Delta(a,c)\Delta(a,d)}
+     {\Delta(b,c)\Delta(b,d)}.
+\]
+
+For the three possible partitions, taking \(a=L_0\), exact computation gives
+
+| Partition | Required \(\lambda^2\) |
+|---|---:|
+| \(01\mid23\) | 12 |
+| \(02\mid13\) | 12 |
+| \(03\mid12\) | 12 |
+
+But the available rescaling ratios belong to \(H\), and
+
+\[
+H^2=\{1,3,9\}.
+\]
+
+Therefore \(12\notin H^2\).
+
+This rules out that specific common-axis, two-pair \(K\)-contraction. It does not purport to rule out arbitrary circuits using \(K\).
+
+### Fourier/character contraction
+
+There is no nontrivial thirteenth root of unity in \(\mathbb F_{19}\), since
+
+\[
+13\nmid18.
+\]
+
+The smallest extension containing one has degree
+
+\[
+\operatorname{ord}_{13}(19)=12.
+\]
+
+The Fourier frequency constraint is
+
+\[
+L^\mathsf{T}k=0,\qquad k\in\mathbb F_{13}^4.
+\]
+
+Since \(L\) has rank two, exactly \(13^2=169\) frequency tuples satisfy it. I also enumerated this kernel directly.
+
+Thus the standard Fourier expansion does not itself reduce the number of admissible tuples. The useful reduction here comes from the signed permutation and scalar symmetries.
+
+### Exact tensor rank: 5
+
+There is an explicit symmetric five-term decomposition:
+
+\[
+\boxed{
+\begin{aligned}
+S={}&9e_y^{\otimes4}
++16e_z^{\otimes4}\\
+&+12(e_z+e_x)^{\otimes4}\\
+&+18(e_z+2e_x)^{\otimes4}\\
+&+16(e_z+16e_x)^{\otimes4}.
+\end{aligned}
+}
+\]
+
+Indeed, for
+
+\[
+(t_i)=(0,1,2,16),\qquad
+(w_i)=(16,12,18,16),
+\]
+
+the five moments are
+
+\[
+\left(\sum_i w_it_i^k\right)_{k=0}^4
+=(5,0,0,9,0).
+\]
+
+I checked the decomposition against the direct 169-point sum in all 81 entries.
+
+#### Lower bound
+
+The \(12\mid34\) flattening has rank four, with image
+
+\[
+W=\operatorname{span}
+\{zz,\;zx+xz,\;xx,\;yy\}.
+\]
+
+If tensor rank were four, every two-slot factor in a minimal decomposition would lie in \(W\). The same holds for every other two-slot flattening.
+
+Every nonzero decomposable two-tensor in \(W\) is either proportional to \(yy\), or is a symmetric square of a vector in \(\operatorname{span}\{z,x\}\). Applying this observation to all slot pairs forces each four-slot summand to be a scalar multiple of a fourth power, either in the binary \(z,x\) subspace or along \(y\).
+
+Hence a rank-four decomposition would require a three-term binary fourth-power decomposition of the moments
+
+\[
+(m_0,m_1,m_2,m_3,m_4)=(5,0,0,9,0).
+\]
+
+For three finite slopes, their monic root polynomial
+
+\[
+P(t)=t^3-at^2+bt-c
+\]
+
+must satisfy the moment recurrence. The two recurrence equations force
+
+\[
+c=17,\qquad a=0.
+\]
+
+Thus the polynomial must be
+
+\[
+P(t)=t^3+bt+2.
+\]
+
+The exhaustive root counts over \(\mathbb F_{19}\), for \(b=0,\ldots,18\), are
+
+```text
+0 1 1 1 0 2 0 1 1 0 1 1 1 1 1 1 2 2 1
+```
+
+No such polynomial has three distinct roots.
+
+A slope at infinity would leave only two finite slopes to produce \(m_0,\ldots,m_3\). Their quadratic recurrence, together with \(m_1=m_2=0\) and \(m_0\ne0\), forces \(m_3=0\), a contradiction.
+
+Therefore rank four is impossible, and the five-term decomposition proves
+
+\[
+\boxed{\operatorname{rank}_{\mathbb F_{19}}S=5.}
+\]
+
+## 6. Exact falsification oracle
+
+The following control computes the original expression directly, without using the linear-form reduction, diagonal symmetry, orbit partition or contraction formulas.
+
+```python
+from instance import C, av, bv, aw, bw
+from itertools import product
+from math import prod
+
+def direct():
+    I = list(product(range(3), repeat=4))
+    S = [0]*81
+
+    for h, j in product(range(13), repeat=2):
+        frame = [
+            C[(h*a+j*c) % 13][(h*b+j*d) % 13]
+            for a, b, c, d in zip(av, bv, aw, bw)
+        ]
+
+        for k, idx in enumerate(I):
+            S[k] = (
+                S[k]
+                + prod(v[i] for v, i in zip(frame, idx))
+            ) % 19
+
+    return S
+
+expected = direct()
+candidate = contract(C)
+
+assert expected == candidate
+
+assert [(i, s) for i, s in enumerate(expected) if s] == [
+    (0, 5), (13, 9), (31, 9),
+    (37, 9), (39, 9), (80, 9)
+]
+```
+
+**Executed verification results:**
+
+| Check | Result |
+|---|---:|
+| Table linear-form factorization | 169/169 |
+| Diagonal actions | 1,014/1,014 |
+| Three variable transformations | 507/507 |
+| Orbit coverage | 169/169 |
+| \(K\)-identity | 28,561/28,561 pairs |
+| Formal contraction coefficients | 81/81 coordinates |
+| Numerical contraction versus direct sum | 81/81 coordinates |
+| Rank-five decomposition versus direct sum | 81/81 coordinates |
+| Negative control: omit origin | Exactly 1 mismatching coordinate |
+
+## Conclusion
+
+The proposed \(r^2\)-term necessity is **refuted for this instance**.
+
+The decisive structure is the combination of:
+
+1. A hidden one-dimensional quotient of the supplied table.
+2. A larger signed permutation symmetry of the effective linear forms.
+3. An orbit contraction that reduces 169 points to five nonzero representatives.
+4. A polynomial contraction reducing those representatives to two vector inputs and 35 field operations.
+
+This is an exact fixed-instance result. It does not establish a uniform \(o(r^2)\) algorithm for arbitrary primes and arbitrary tables satisfying the \(K\)-identity alone.
