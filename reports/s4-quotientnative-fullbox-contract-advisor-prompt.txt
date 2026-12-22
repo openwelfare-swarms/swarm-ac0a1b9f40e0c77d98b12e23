@@ -1,0 +1,17 @@
+Exact finite-field tensor check over F_19, with all objects explicitly finite. No family, asymptotic claim, inverse problem, or optimization target is involved.
+
+Let F=F_19. Index 0..12 cyclic. Define the 13 explicit 3-vectors
+C_0=(0,0,1),
+C_1=(12,10,17), C_2=(11,8,8), C_3=(12,15,17), C_4=(7,6,17),
+C_5=(11,18,8), C_6=(11,12,8), C_7=(8,7,8), C_8=(8,1,8),
+C_9=(12,13,17), C_10=(7,4,17), C_11=(8,11,8), C_12=(7,9,17).
+These vectors satisfy the exact identity K(C_u,C_v)=C_{u+v} tensor C_{u-v} for all u,v in Z_13, where K is the known 9x6x6 array recovered by quadratic interpolation from these 13 vectors and indices are mod 13.
+
+Let v=(7,3,4,11) and w=(10,7,11,9) in F_13^4. For h,j in {0,...,12} define u_f=(h v_f + j w_f) mod 13 (f=0..3). Define the explicit 81-vector
+  S = sum_{h=0}^{12} sum_{j=0}^{12} C_{u_0} tensor C_{u_1} tensor C_{u_2} tensor C_{u_3} in F_19^81.
+Direct summation has 169 terms and gives 6 nonzero entries (first entry 5 at position (0,0,0,0)).
+
+Questions about this finite table only:
+1. Does the K identity imply an exact algebraic formula for S using fewer than 169 outer-product terms (for example a K contraction, a single 13-term sum, or a rank factorization)? If yes, state the formula; if no, state the exact reason no shorter formula is forced by the K identity.
+2. Is the 6-entry support invariant under the induced Z_13 x Z_13 shifts, and does it determine the other entries of S without summing all 169 terms?
+3. Give a concrete falsification test for any proposed formula.

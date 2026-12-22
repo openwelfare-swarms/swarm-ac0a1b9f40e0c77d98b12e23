@@ -1,6 +1,6 @@
 {
   "gate": "s4-quotientnative-state-provider",
-  "status": "Supported, not verified (independent replay pending): quotient-native F_Q exact declared-ball H16 parity vs Wren d98a5b7 across p19..p15; H40 extension exact vs accepted direct recurrence; exact O(log r) cube-law frame/derivative lift with zero cf.frames/plane_vmod_wmod/get_tensor; dynamic H16/H40 state+W counts; phi46/dense81/dense405/projection counters zero; 64-bit lift feasibility exact (K6/dual K-law controls).",
+  "status": "Supported, not verified (independent replay pending): quotient-native F_Q exact declared-ball H16 parity vs Wren d98a5b7 across p19..p15; H40 extension exact vs accepted direct recurrence; exact O(log r) cube-law frame/derivative lift with zero cf.frames/plane_vmod_wmod/get_tensor; dynamic H16/H40 state+W counts; phi46/dense81/dense405/projection counters zero; 64-bit lift and object-safe ball recurrence exact (K6/dual K-law controls).",
   "advisor_preflight": {
     "protocol": "official Astra clean scratch /tmp/wren_qnative_advisor_scratch, CODEX_HOME=/home/majorplayer/.codex, provider=codex, model=gpt-6.3-astra, pure finite-ring question",
     "session_path": "/home/majorplayer/.codex/sessions/2026/12/22/rollout-2026-12-22T23-29-41-01a29d4c-bcc2-7203-9c96-00ed6840f5b7.jsonl",
@@ -171,7 +171,7 @@
       },
       "forward_jet_pairs": 787,
       "payload_sha256": "aac42b41e10661435d2d8a04082dc4a7b376a710e0846db7d79493287a685909",
-      "wall_seconds": 0.862535,
+      "wall_seconds": 0.983165,
       "controls": {
         "reverse_order_detected": true,
         "block_swap_detected": true,
@@ -295,7 +295,7 @@
       },
       "forward_jet_pairs": 787,
       "payload_sha256": "110481515d79c6cb979bd6a53a72e7f884b6eec6aaddee053c9bf989fcedd3bc",
-      "wall_seconds": 0.970149,
+      "wall_seconds": 1.152575,
       "controls": null
     },
     {
@@ -411,7 +411,7 @@
       },
       "forward_jet_pairs": 787,
       "payload_sha256": "833f485c87ec1e9ecc79af9c42883b87bb862dd515f929fa95d67a52098761e3",
-      "wall_seconds": 0.949628,
+      "wall_seconds": 1.109286,
       "controls": null
     },
     {
@@ -527,7 +527,7 @@
       },
       "forward_jet_pairs": 787,
       "payload_sha256": "2b848c8e4e6fc35de2c3d2585ba9e839961aa9e3178fd8b374e9593225cf1bce",
-      "wall_seconds": 1.042808,
+      "wall_seconds": 1.201523,
       "controls": null
     },
     {
@@ -643,7 +643,7 @@
       },
       "forward_jet_pairs": 787,
       "payload_sha256": "ad9bbf484edf00977d0100e328e855abc1409f4bba9695bf60493335b9edb711",
-      "wall_seconds": 1.261352,
+      "wall_seconds": 1.915935,
       "controls": null
     }
   ],
@@ -736,7 +736,7 @@
       },
       "forward_jet_pairs": 3355,
       "payload_sha256": "2f2433acce7db8f97645e1e6d5362094ff5907196ea985d1f47d95355755a21e",
-      "wall_seconds": 1.200679,
+      "wall_seconds": 1.358069,
       "reference_scope": "accepted direct fusion.build_torus_jets H40 + independent jm.materialize_jets (no d98a5b7 H40 reference exists)"
     },
     {
@@ -827,7 +827,7 @@
       },
       "forward_jet_pairs": 3355,
       "payload_sha256": "cbf373eaf2e61680d20eb3f5865f554d908175480236530fad730ea413317b18",
-      "wall_seconds": 1.306207,
+      "wall_seconds": 1.431519,
       "reference_scope": "accepted direct fusion.build_torus_jets H40 + independent jm.materialize_jets (no d98a5b7 H40 reference exists)"
     },
     {
@@ -918,7 +918,7 @@
       },
       "forward_jet_pairs": 3355,
       "payload_sha256": "b9e6addb407413df802c03f2683f19a307adb5b1b60faa9abd6051e5cae4eab6",
-      "wall_seconds": 1.280103,
+      "wall_seconds": 1.390882,
       "reference_scope": "accepted direct fusion.build_torus_jets H40 + independent jm.materialize_jets (no d98a5b7 H40 reference exists)"
     },
     {
@@ -1009,7 +1009,7 @@
       },
       "forward_jet_pairs": 3355,
       "payload_sha256": "f10b57f34e4b9758e9967a95e1cdf22165f5168eb800135fb82d2f275cffa2f6",
-      "wall_seconds": 1.344208,
+      "wall_seconds": 2.130324,
       "reference_scope": "accepted direct fusion.build_torus_jets H40 + independent jm.materialize_jets (no d98a5b7 H40 reference exists)"
     },
     {
@@ -1100,7 +1100,7 @@
       },
       "forward_jet_pairs": 3355,
       "payload_sha256": "fd29e889ebaec339a033dd75b706abaef8ae3536abfc566121e717b874bd0047",
-      "wall_seconds": 1.639605,
+      "wall_seconds": 2.152931,
       "reference_scope": "accepted direct fusion.build_torus_jets H40 + independent jm.materialize_jets (no d98a5b7 H40 reference exists)"
     }
   ],
@@ -1147,12 +1147,36 @@
       2958899958361699228
     ],
     "Q_on_curve": true,
+    "ball64": {
+      "H16": {
+        "W_count": 16,
+        "bucket_count": 61,
+        "cf_frames_calls": 0,
+        "merge_count": 4,
+        "o_r_frame_scaffold": false,
+        "payload_sha256": "1e88175317a036a076772ef7a7bbcafb2ce6202c87fb9ec705160007ccdcbaab",
+        "plane_vmod_wmod_calls": 0,
+        "total_width": 2029,
+        "wall_seconds": 3.652931
+      },
+      "H40": {
+        "W_count": 16,
+        "bucket_count": 137,
+        "cf_frames_calls": 0,
+        "merge_count": 4,
+        "o_r_frame_scaffold": false,
+        "payload_sha256": "b01e1886b447e83afb3195effaaf35404b03951dc801a18bd953ffebb5520757",
+        "plane_vmod_wmod_calls": 0,
+        "total_width": 4537,
+        "wall_seconds": 6.458009
+      }
+    },
     "cf_frames_calls": 0,
     "clean_process": true,
     "dual_k_law_controls": true,
     "fixture_source": "public tuple from kappa-quill/reports/s3-64bit-attack.json",
     "gcd_r_pminus1": 1,
-    "init_wall_seconds": 0.020062,
+    "init_wall_seconds": 0.035953,
     "k6_indices": [
       0,
       1,
@@ -1174,7 +1198,7 @@
         "plane_pairs": 52,
         "points": 13,
         "recursive_evals": 1876,
-        "wall_seconds": 0.037508
+        "wall_seconds": 0.050914
       },
       "H40": {
         "cache_entries": 6010,
@@ -1182,14 +1206,14 @@
         "plane_pairs": 148,
         "points": 37,
         "recursive_evals": 6010,
-        "wall_seconds": 0.109556
+        "wall_seconds": 0.161037
       }
     },
     "o_r_frame_scaffold": false,
     "o_r_plane_lookup_scaffold": false,
     "p": 9223372037854778803,
     "p_bits": 64,
-    "peak_rss_kib": 87264,
+    "peak_rss_kib": 142484,
     "plane_vmod_wmod_calls": 0,
     "q_index_used": false,
     "r": 9223372043186831161,
@@ -1214,13 +1238,15 @@
     "all_lift_k6_vs_direct_fast_k": true,
     "all_lift_vs_scaffold_payload_exact": true,
     "lift64_feasibility_exact_controls": true,
+    "lift64_ball_object_safe": true,
     "all_cli_public_exact": true,
     "no_scalar_rho_100x_claim": true
   },
   "limits": [
     "Declared-ball all-4-mask H parity only: H16 vs verified Wren d98a5b7 / jm.recursion_81_jets; H40 vs accepted direct fusion.build_torus_jets recurrence and independent materialization (no d98a5b7 H40 reference exists). Not full-box direct81 parity; full-box route expansion is Brine's vertical-route seam.",
     "O(log r) lift: periodic frames c(T) are generator-independent; global scales w_T come from psi_T(r+1), psi_T(r+2) and the unique r-th root when gcd(r,p-1)=1; logs[1] come from the zeta cocycle; K6 from six lifted frames matches accepted fast_k on p19..p313; the cube-law dual-number recursion supplies values and first variations. Inside F_Q: cf.frames=0, plane_vmod_wmod=0, cf.get_tensor=0, q_index=False; exact counts are in scaffold_counters.",
-    "64-bit feasibility is lift-only: exact base frames, K6, and H16/H40 D=1..8 frame monomials on the public 64-bit fixture run in seconds with exact dual K-law controls; the full 405 object-dtype recurrence is not run in this probe.",
+    "64-bit lift feasibility: exact base frames, K6, and H16/H40 D=1..8 frame monomials on the public 64-bit fixture run in seconds with exact dual K-law controls.",
+    "64-bit full quotient_native_F_Q ball recurrence is object-safe after the KD/K-row/lift/normalization/hashing/405 fixes: H16 61/4/16/2029 and H40 137/4/16/4537 in the clean probe; 64-bit full_box remains blocked on the plane contraction.",
     "Dynamic counts observed, not assumed: H16 61 states/4 merge/16 W/2029 scalars; H40 137 states/4 merge/16 W/4537 scalars (4521 + 4*4).",
     "Direct compressed-state generation does not by itself prove mathematical transition/quotient closure; that is a separate proof obligation.",
     "No full-route scalar recovery, rho, 100x, Lp, or 256-bit claim; no decoder/cost claim beyond zero forbidden provider counters and reference parity.",
@@ -1228,18 +1254,18 @@
   ],
   "receipt": {
     "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python scripts/s4_quotientnative_state_provider.py",
-    "script_sha256": "161c72830d1658a23fed1af35dc71ddd03ae6193e495c66e5532f50e0bfc3df2",
+    "script_sha256": "41b2c70f97835e92566ee82207cd6c54a318c2c4f4dd13b6beea6e9ce343ae57",
     "public_cli_sha256": "83b8a29c00055c15209b9e17995cab2eedf6ee8923ca672d9d211e8ce692952e",
-    "lift_module_sha256": "752496d3b20ca26956f283f8e323ed1c66da064bf912eccd63f24620d3d887a6",
-    "probe64_module_sha256": "413598274380af1defbff029f4ba01ae1cc3cfc3aca147fe1730cb530a699879",
-    "fusion_module_sha256": "125ad53e3b0174a238d88081c589e1e4c0456cfbb2248cec8d6a9eaf3b35e9ba",
+    "lift_module_sha256": "6da17a1279c4a207d5c3267f4ae654e06995519b65fa916dd768709726e8a3a0",
+    "probe64_module_sha256": "cd6936ad4d8329cbd71f85694642b488e34f36a69a783f82e78a6e091aacc1c2",
+    "fusion_module_sha256": "10093744bc16aa86c10787b594af97041bae30c25cc75c6cef6f15678d0857c9",
     "tool_versions": {
       "python": "3.14.10",
       "numpy": "2.5.5",
       "platform": "Linux-7.3.6-arch1-2-x86_64-with-glibc2.44"
     },
     "formal_results_sha256": "0eb51e23e50c25f1a9d8641404046b1a5d8fea81b66a65f31c64e49bb3d6eecc",
-    "peak_rss_kib": 268604,
-    "wall_seconds": 42.491
+    "peak_rss_kib": 269240,
+    "wall_seconds": 64.005
   }
 }

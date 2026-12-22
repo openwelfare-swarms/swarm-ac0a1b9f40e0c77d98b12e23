@@ -1,0 +1,29 @@
+**1. Yes, using \(K\) and a symmetry of this specific table.** Put \(D=\operatorname{diag}(-1,8,1)\). The 13 checks
+\[
+K(C_{-t},C_{-2t})=(DC_t)\otimes C_t
+\]
+establish \(C_{-3t}=DC_t\) by the given identity.
+
+Define
+\[
+B(a,b)=K(C_{7(a+b)},C_{7(a-b)})=C_a\otimes C_b.
+\]
+Let \(R\) consist of pairs whose first nonzero component is 1 or 2. Since \(-3\) has order six modulo 13, these are 28 orbit representatives. Set
+\[
+X=\sum_{(h,j)\in R}B(u_0,u_1)\otimes B(u_2,u_3).
+\]
+Then exactly
+\[
+\boxed{S=C_0^{\otimes4}+
+\left(\sum_{k=0}^{5}(D^k)^{\otimes4}\right)X.}
+\]
+The parenthesized operator is diagonal, retaining just 12 coordinates with multiplier six. Thus 28 outer products suffice, plus the origin.
+
+**2.** Translations permute summands, leaving \(S\) unchanged, but do not inherently act on its coordinate support. Even \(C_t\mapsto C_{t+1}\) cannot be linear: \(C_1+C_{12}=15C_0\), whereas \(C_2+C_0\ne15C_1\). Translation invariance alone therefore does not determine the entries.
+
+**3.** I independently checked all 81 coordinates against direct summation. The exact falsification oracle is
+\[
+S_{0000}=5,\qquad
+S_{0111}=S_{1011}=S_{1101}=S_{1110}=S_{2222}=9,
+\]
+with every other entry zero. Any discrepancy modulo 19 falsifies a proposed formula.

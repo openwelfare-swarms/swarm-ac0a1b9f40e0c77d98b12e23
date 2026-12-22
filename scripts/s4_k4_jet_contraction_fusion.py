@@ -72,7 +72,8 @@ def build_torus_jets(p,A,B,P,Q,r,H,route_derivs=False, plane_idx_fn=None, frame_
     if k_lift_fn is None or frame_monomials_fn is None:
         C_cf,dC_cf=cf.frames(p,A,B,P,r)
     K_lift=k_lift_fn if k_lift_fn is not None else cf.get_tensor(C_cf,p)
-    KD={d:np.asarray(K_lift(d),dtype=np.int64)%p for d in (1,2,4)}
+    kd_dtype=jm._dtype_for_p(p)
+    KD={d:np.asarray(K_lift(d),dtype=kd_dtype)%p for d in (1,2,4)}
     if frame_monomials_fn is None:
         zero=[0,0,0]; VD={}; VDD={}
         for d in (1,2,4,8):

@@ -115,8 +115,9 @@ def _norm_raw(coef_raw, facs, p):
         if int(s) % p == 0:
             return None
         prod_s = (prod_s * int(s)) % p
-        vv = np.asarray(vv, dtype=np.int64) % p
-        ww = np.asarray(ww, dtype=np.int64) % p
+        dt = jm._dtype_for_p(p)
+        vv = np.asarray(vv, dtype=dt) % p
+        ww = np.asarray(ww, dtype=dt) % p
         vlist.append(vv)
         wlist.append(ww)
         if not np.any(vv):
@@ -127,9 +128,40 @@ def _norm_raw(coef_raw, facs, p):
     return c, vlist, wlist, zpos
 
 
+def _key_part(v, p):
+    if np.asarray(v).dtype == object:
+        return tuple(int(x) for x in np.asarray(v, dtype=object).reshape(-1))
+    return np.asarray(v, dtype=np.int64).tobytes()
+
+
+def _key_vec(kb, p):
+    if isinstance(kb, bytes):
+        return np.frombuffer(kb, dtype=np.int64) % p
+    return np.asarray(kb, dtype=object) % p
+
+
+def _key_hex(vs, p):
+    if all(np.asarray(v).dtype != object for v in vs):
+        return hashlib.sha256(b"".join(np.asarray(v, dtype=np.int64).tobytes() for v in vs)).hexdigest()
+    nb = (int(p).bit_length() + 7) // 8
+    return hashlib.sha256(
+        b"".join(int(x).to_bytes(nb, "little") for v in vs for x in np.asarray(v, dtype=object).reshape(-1))
+    ).hexdigest()
+
+
+def _payload_sha(payload, p):
+    if np.asarray(payload).dtype != object:
+        return hashlib.sha256(np.ascontiguousarray(payload, dtype=np.int64).tobytes()).hexdigest()
+    nb = (int(p).bit_length() + 7) // 8
+    return hashlib.sha256(
+        b"".join(int(x).to_bytes(nb, "little") for x in np.asarray(payload, dtype=object).reshape(-1))
+    ).hexdigest()
+
+
 def _group_contributors(res, calls, p):
     """Group final raw contributors by canonical key before coalescence."""
     groups = {}
+    dt = jm._dtype_for_p(p)
     raw_total = 0
     canonicalizations = 0
     for mask in MASKS:
@@ -147,20 +179,20 @@ def _group_contributors(res, calls, p):
                 c, vlist, wlist, zpos = nr
                 Wc = np.concatenate([(c * wlist[f]) % p for f in range(4)])
                 if len(zpos) == 0:
-                    key = ("reg", tuple(v.tobytes() for v in vlist))
+                    key = ("reg", tuple(_key_part(v, p) for v in vlist))
                 elif len(zpos) == 1:
                     c0 = zpos[0]
-                    key = ("pure", c0, tuple(v.tobytes() for v in vlist), wlist[c0].tobytes())
+                    key = ("pure", c0, tuple(_key_part(v, p) for v in vlist), _key_part(wlist[c0], p))
                 else:
                     continue
-                st = groups.setdefault(key, {"count": 0, "C": 0, "W": np.zeros(12, dtype=np.int64)})
+                st = groups.setdefault(key, {"count": 0, "C": 0, "W": np.zeros(12, dtype=dt)})
                 st["count"] += 1
                 st["C"] = (st["C"] + c) % p
                 st["W"] = (st["W"] + Wc) % p
     derived_pure = {}
     for key, st in list(groups.items()):
         if key[0] == "reg" and int(st["C"]) % p == 0:
-            vlist = [np.frombuffer(vb, dtype=np.int64) % p for vb in key[1]]
+            vlist = [_key_vec(vb, p) for vb in key[1]]
             W = st["W"].reshape(4, 3)
             for c0 in range(4):
                 wc = W[c0] % p
@@ -170,14 +202,15 @@ def _group_contributors(res, calls, p):
                 s = int(wc[nz[0]]) % p
                 u = (wc * pow(s, -1, p)) % p
                 vpure = [v.copy() for v in vlist]
-                vpure[c0] = np.zeros(3, dtype=np.int64)
-                pkey = ("pure", c0, tuple(v.tobytes() for v in vpure), u.tobytes())
+                vpure[c0] = np.zeros(3, dtype=dt)
+                pkey = ("pure", c0, tuple(_key_part(v, p) for v in vpure), _key_part(u, p))
                 derived_pure[pkey] = {"count": int(st["count"]), "C": 0, "W": st["W"].copy()}
     return groups, derived_pure, raw_total, canonicalizations
 
 
 def _build_blocks(res, calls, p):
     groups, derived_pure, raw_total, canonicalizations = _group_contributors(res, calls, p)
+    dt = jm._dtype_for_p(p)
     blocks = []
     payload_blocks = []
     w_blocks = []
@@ -186,21 +219,21 @@ def _build_blocks(res, calls, p):
     for mask in MASKS:
         for ekey, ent in res[mask].items():
             for coef, facs in ent["jets"]:
-                vlist = [np.asarray(facs[f][0], dtype=np.int64) % p for f in range(4)]
-                wlist = [np.asarray(facs[f][1], dtype=np.int64) % p for f in range(4)]
+                vlist = [np.asarray(facs[f][0], dtype=dt) % p for f in range(4)]
+                wlist = [np.asarray(facs[f][1], dtype=dt) % p for f in range(4)]
                 zpos = [f for f in range(4) if not np.any(vlist[f])]
                 if len(zpos) == 0:
                     C = int(coef) % p
                     w = np.stack(wlist) % p
-                    pure_stats = np.zeros((4, 5), dtype=np.int64)
-                    key = ("reg", tuple(v.tobytes() for v in vlist))
+                    pure_stats = np.zeros((4, 5), dtype=dt)
+                    key = ("reg", tuple(_key_part(v, p) for v in vlist))
                     st = groups.get(key)
                     if st is None:
                         Wsum = np.concatenate([(C * w[f]) % p for f in range(4)])
                         st = {"count": 1, "C": C, "W": Wsum}
                     contrib = int(st["count"])
                     merge = contrib > 1
-                    extra = st["W"].reshape(4, 3)[:, 0].copy() if merge else np.zeros(0, dtype=np.int64)
+                    extra = st["W"].reshape(4, 3)[:, 0].copy() if merge else np.zeros(0, dtype=dt)
                     is_pure = False
                 else:
                     if len(zpos) != 1:
@@ -208,20 +241,20 @@ def _build_blocks(res, calls, p):
                     c0 = zpos[0]
                     pure_final += 1
                     C = 0
-                    w = np.zeros((4, 3), dtype=np.int64)
-                    pure_stats = np.zeros((4, 5), dtype=np.int64)
+                    w = np.zeros((4, 3), dtype=dt)
+                    pure_stats = np.zeros((4, 5), dtype=dt)
                     pure_stats[c0, 0] = 1
                     pure_stats[c0, 1] = int(coef) % p
                     pure_stats[c0, 2:5] = wlist[c0] % p
-                    pkey = ("pure", c0, tuple(v.tobytes() for v in vlist), wlist[c0].tobytes())
+                    pkey = ("pure", c0, tuple(_key_part(v, p) for v in vlist), _key_part(wlist[c0], p))
                     st = groups.get(pkey) or derived_pure.get(pkey)
                     if st is None:
-                        st = {"count": 1, "C": 0, "W": np.zeros(12, dtype=np.int64)}
+                        st = {"count": 1, "C": 0, "W": np.zeros(12, dtype=dt)}
                     contrib = int(st["count"])
                     merge = contrib > 1
-                    extra = st["W"].reshape(4, 3)[:, 0].copy() if merge else np.zeros(0, dtype=np.int64)
+                    extra = st["W"].reshape(4, 3)[:, 0].copy() if merge else np.zeros(0, dtype=dt)
                     is_pure = True
-                state33 = np.concatenate(([C], w.reshape(12), pure_stats.reshape(20))).astype(np.int64) % p
+                state33 = np.concatenate((np.array([C], dtype=dt), w.reshape(12), pure_stats.reshape(20))).astype(dt) % p
                 payload = np.concatenate((state33, extra)) if merge else state33.copy()
                 width = int(payload.size)
                 bidx = len(blocks)
@@ -230,9 +263,7 @@ def _build_blocks(res, calls, p):
                     "mask": [int(mask[0]), int(mask[1])],
                     "entry_key": [int(ekey[0]), int(ekey[1])],
                     "factor_vecs": [v.copy() for v in vlist],
-                    "canonical_key_hex": hashlib.sha256(
-                        b"".join(v.tobytes() for v in vlist)
-                    ).hexdigest(),
+                    "canonical_key_hex": _key_hex(vlist, p),
                     "contributor_count": contrib,
                     "merge": bool(merge),
                     "pure": bool(is_pure),
@@ -258,7 +289,7 @@ def _build_blocks(res, calls, p):
                             }
                         )
                 offset += width
-    payload = np.concatenate(payload_blocks).astype(np.int64) % p
+    payload = np.concatenate(payload_blocks).astype(dt) % p
     return blocks, payload, w_blocks, {
         "raw_final_contributors": int(raw_total),
         "extraction_canonicalizations": int(canonicalizations),
@@ -544,11 +575,12 @@ def quotient_native_F_Q(p, A, B, P, Q, r, H):
         fusion.eval_jets_at_index = orig_eval
         fusion.first_nonzero_index = orig_first
     blocks, payload, w_blocks, bcounts = _build_blocks(res, calls, p)
-    state33 = np.array([b["state_33"] for b in blocks], dtype=np.int64) % p
+    dt = jm._dtype_for_p(p)
+    state33 = np.array([b["state_33"] for b in blocks], dtype=dt) % p
     extra_flat = (
         np.concatenate([b["extra_W"] for b in blocks if b["extra_W"].size])
         if bcounts["W_coords"]
-        else np.zeros(0, dtype=np.int64)
+        else np.zeros(0, dtype=dt)
     )
     ambient_counters = {
         "ambient_coordinates_generated": 0,
@@ -633,37 +665,44 @@ def quotient_native_F_Q(p, A, B, P, Q, r, H):
         "forward_jet_pairs": int(pairs),
         "recurrence_wall_seconds": float(wall),
         "wall_seconds": round(time.perf_counter() - t0, 6),
-        "payload_sha256": hashlib.sha256(
-            np.ascontiguousarray(payload, dtype=np.int64).tobytes()
-        ).hexdigest(),
+        "payload_sha256": _payload_sha(payload, p),
     }
 
 
 def materialize_405_from_blocks(blocks, p):
     """Reference decoder outside the provider: bucket states -> 5x81 coefficients."""
-    out = np.zeros(405, dtype=np.int64)
+    dt = jm._dtype_for_p(p)
+    out = np.zeros(405, dtype=dt)
+    def outer_mod(a, b):
+        if dt is np.int64:
+            return (np.multiply.outer(a, b) % p).reshape(-1)
+        return np.array(
+            [int(x) * int(y) % p for x in np.asarray(a, dtype=object).reshape(-1)
+             for y in np.asarray(b, dtype=object).reshape(-1)],
+            dtype=object,
+        )
     for b in blocks:
-        v = [np.asarray(x, dtype=np.int64) % p for x in b["factor_vecs"]]
+        v = [np.asarray(x, dtype=dt) % p for x in b["factor_vecs"]]
         C = int(b["C"]) % p
-        w = np.asarray(b["w"], dtype=np.int64).reshape(4, 3) % p
-        pure = np.asarray(b["pure_stats"], dtype=np.int64).reshape(4, 5) % p
+        w = np.asarray(b["w"], dtype=dt).reshape(4, 3) % p
+        pure = np.asarray(b["pure_stats"], dtype=dt).reshape(4, 5) % p
         W = []
         for f in range(4):
             if not np.any(v[f]):
                 if int(pure[f, 0]) % p:
                     W.append((int(pure[f, 1]) * pure[f, 2:5]) % p)
                 else:
-                    W.append(np.zeros(3, dtype=np.int64))
+                    W.append(np.zeros(3, dtype=dt))
             else:
                 W.append((C * w[f]) % p)
-        Vt = np.ones(1, dtype=np.int64)
+        Vt = np.ones(1, dtype=dt)
         for f in range(4):
-            Vt = wg._outer_mod(Vt, v[f], p)
+            Vt = outer_mod(Vt, v[f])
         out[:81] = (out[:81] + C * Vt) % p
         for f in range(4):
-            T = np.ones(1, dtype=np.int64)
+            T = np.ones(1, dtype=dt)
             for g in range(4):
-                T = wg._outer_mod(T, W[f] if g == f else v[g], p)
+                T = outer_mod(T, W[f] if g == f else v[g])
             out[81 + 81 * f : 81 + 81 * (f + 1)] = (
                 out[81 + 81 * f : 81 + 81 * (f + 1)] + T
             ) % p
@@ -673,7 +712,7 @@ def materialize_405_from_blocks(blocks, p):
 def public_manifest(prov, peak_rss_kib=None):
     """Public-only JSON manifest for the F_Q state provider (no oracle/reference fields)."""
     def ilist(x):
-        return np.asarray(x, dtype=np.int64).tolist()
+        return [int(v) for v in np.asarray(x, dtype=object).reshape(-1)]
 
     blocks = []
     for b in prov["blocks"]:
@@ -1194,7 +1233,7 @@ def main():
     status = (
         "Supported, not verified (independent replay pending): quotient-native F_Q exact declared-ball H16 parity vs Wren d98a5b7 across p19..p15; "
         "H40 extension exact vs accepted direct recurrence; exact O(log r) cube-law frame/derivative lift with zero cf.frames/plane_vmod_wmod/get_tensor; "
-        "dynamic H16/H40 state+W counts; phi46/dense81/dense405/projection counters zero; 64-bit lift feasibility exact (K6/dual K-law controls)."
+        "dynamic H16/H40 state+W counts; phi46/dense81/dense405/projection counters zero; 64-bit lift and object-safe ball recurrence exact (K6/dual K-law controls)."
     )
     result = {
         "gate": "s4-quotientnative-state-provider",
@@ -1317,13 +1356,27 @@ def main():
                 and lift64["plane_vmod_wmod_calls"] == 0
                 and lift64["q_index_used"] is False
             ),
+            "lift64_ball_object_safe": bool(
+                not lift64.get("error")
+                and lift64.get("ball64", {}).get("H16", {}).get("bucket_count") == 61
+                and lift64.get("ball64", {}).get("H16", {}).get("W_count") == 16
+                and lift64.get("ball64", {}).get("H16", {}).get("total_width") == 2029
+                and lift64.get("ball64", {}).get("H40", {}).get("bucket_count") == 137
+                and lift64.get("ball64", {}).get("H40", {}).get("W_count") == 16
+                and lift64.get("ball64", {}).get("H40", {}).get("total_width") == 4537
+                and lift64.get("ball64", {}).get("H16", {}).get("cf_frames_calls") == 0
+                and lift64.get("ball64", {}).get("H16", {}).get("plane_vmod_wmod_calls") == 0
+                and lift64.get("ball64", {}).get("H40", {}).get("cf_frames_calls") == 0
+                and lift64.get("ball64", {}).get("H40", {}).get("plane_vmod_wmod_calls") == 0
+            ),
             "all_cli_public_exact": cli_ctl["ok"],
             "no_scalar_rho_100x_claim": True,
         },
         "limits": [
             "Declared-ball all-4-mask H parity only: H16 vs verified Wren d98a5b7 / jm.recursion_81_jets; H40 vs accepted direct fusion.build_torus_jets recurrence and independent materialization (no d98a5b7 H40 reference exists). Not full-box direct81 parity; full-box route expansion is Brine's vertical-route seam.",
             "O(log r) lift: periodic frames c(T) are generator-independent; global scales w_T come from psi_T(r+1), psi_T(r+2) and the unique r-th root when gcd(r,p-1)=1; logs[1] come from the zeta cocycle; K6 from six lifted frames matches accepted fast_k on p19..p313; the cube-law dual-number recursion supplies values and first variations. Inside F_Q: cf.frames=0, plane_vmod_wmod=0, cf.get_tensor=0, q_index=False; exact counts are in scaffold_counters.",
-            "64-bit feasibility is lift-only: exact base frames, K6, and H16/H40 D=1..8 frame monomials on the public 64-bit fixture run in seconds with exact dual K-law controls; the full 405 object-dtype recurrence is not run in this probe.",
+            "64-bit lift feasibility: exact base frames, K6, and H16/H40 D=1..8 frame monomials on the public 64-bit fixture run in seconds with exact dual K-law controls.",
+            "64-bit full quotient_native_F_Q ball recurrence is object-safe after the KD/K-row/lift/normalization/hashing/405 fixes: H16 61/4/16/2029 and H40 137/4/16/4537 in the clean probe; 64-bit full_box remains blocked on the plane contraction.",
             "Dynamic counts observed, not assumed: H16 61 states/4 merge/16 W/2029 scalars; H40 137 states/4 merge/16 W/4537 scalars (4521 + 4*4).",
             "Direct compressed-state generation does not by itself prove mathematical transition/quotient closure; that is a separate proof obligation.",
             "No full-route scalar recovery, rho, 100x, Lp, or 256-bit claim; no decoder/cost claim beyond zero forbidden provider counters and reference parity.",
@@ -1430,6 +1483,12 @@ def main():
             f"- {key}: points={lv['points']}, plane_pairs={lv['plane_pairs']}, "
             f"frame_monomials={lv['monomial_calls']}, recursive_evals={lv['recursive_evals']}, "
             f"cache={lv['cache_entries']}, wall={lv['wall_seconds']}s"
+        )
+    for key, bv in l64.get("ball64", {}).items():
+        lines.append(
+            f"- 64-bit ball {key}: buckets={bv['bucket_count']}, merges={bv['merge_count']}, "
+            f"W={bv['W_count']}, width={bv['total_width']}, cf.frames={bv['cf_frames_calls']}, "
+            f"plane_vmod={bv['plane_vmod_wmod_calls']}, sha={bv['payload_sha256']}, wall={bv['wall_seconds']}s"
         )
     lines.append(f"- scope: {l64['scope']}")
     lines.append("")

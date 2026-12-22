@@ -192,6 +192,13 @@ def _norm_factor(v, w, p):
     return v, w, 0
 
 
+def _vec_key(x):
+    xa = np.asarray(x)
+    if xa.dtype == object:
+        return tuple(int(v) for v in xa.reshape(-1))
+    return xa.tobytes()
+
+
 def normalize_jets(terms, p):
     """Exact canonicalization and merging of first-order jet CP terms.
 
@@ -233,14 +240,14 @@ def normalize_jets(terms, p):
             wc = wlist[c0]
             if not np.any(wc):
                 continue
-            key = ("p", c0, tuple(x.tobytes() for x in vlist), wc.tobytes())
+            key = ("p", c0, tuple(_vec_key(x) for x in vlist), _vec_key(wc))
             if key not in pure:
                 pure[key] = [coef, [x.copy() for x in vlist], wc.copy(), c0]
                 pure_order.append(key)
             else:
                 pure[key][0] = (pure[key][0] + coef) % p
             continue
-        key = tuple(x.tobytes() for x in vlist)
+        key = tuple(_vec_key(x) for x in vlist)
         if key not in regular:
             regular[key] = [
                 coef,
@@ -270,7 +277,7 @@ def normalize_jets(terms, p):
                 _, ww, s = _norm_factor(zero, Wc, p)
                 base_v = [x.copy() for x in vlist]
                 base_v[c] = zero
-                key2 = ("p", c, tuple(x.tobytes() for x in base_v), ww.tobytes())
+                key2 = ("p", c, tuple(_vec_key(x) for x in base_v), _vec_key(ww))
                 if key2 not in pure:
                     pure[key2] = [s % p, base_v, ww.copy(), c]
                     pure_order.append(key2)

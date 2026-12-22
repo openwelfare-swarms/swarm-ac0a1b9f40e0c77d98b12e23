@@ -1,0 +1,241 @@
+{
+  "gate": "s4-quotientnative-fullbox-contract",
+  "status": "Supported, not verified: exact 405 diagonal-symmetry orbit contraction p19..p313 with plane_pairs=0 and exact log/cocycle derivative lift (p19 169->28 reps+origin; p37 480; p67 888; p313 20300); p15 orbit count 46,442,709 exact, tensor run skipped; advisor finite obstruction (no zero/13-term identity).",
+  "advisor_finite_obstruction": {
+    "p": 19,
+    "r": 13,
+    "ordered_pairs": 169,
+    "nonzero_orbits": 28,
+    "origin_terms": 1,
+    "minimal_orbit_terms": 29,
+    "plane_pairs_zero_refuted_symmetry_only": true,
+    "falsification_oracle": "p19 value nonzero: index0=5, indices 13,31,37,39,80=9, all other coordinates 0",
+    "advisor_answer_sha256": "56478c7ee1cc3ff4725a0d55ee33ca3fcdc30dcf0b05137966a9d76da5744a6a"
+  },
+  "derivative_scaling_witness": {
+    "p": 19,
+    "r": 13,
+    "c": 3,
+    "u": 1,
+    "dC_at_cu": [
+      8,
+      14,
+      1
+    ],
+    "c_inv_D_c_dC_at_u": [
+      4,
+      7,
+      10
+    ],
+    "meaning": "dC(cu) != c^{-1} D_c dC(u); corrected exact law dC(cT)=3*(c*logs(T)+L0(cT))*C(cT)+C0(cT)*v(cT) gives exact 405 derivative channels without extra traces."
+  },
+  "rows": [
+    {
+      "curve": "canonical_p19_r13",
+      "p": 19,
+      "r": 13,
+      "r2": 169,
+      "symmetry_multipliers": [
+        1,
+        3,
+        4,
+        9,
+        10,
+        12
+      ],
+      "symmetry_order": 6,
+      "orbit_count": 29,
+      "orbit_reps_evaluated": 28,
+      "plane_pairs": 0,
+      "r2_plane_pairs_avoided": true,
+      "value_orbits_exact": true,
+      "derivative_scaling_exact": true,
+      "exact_405_vs_direct_reference": true,
+      "value_nonzero": [
+        [
+          0,
+          5
+        ],
+        [
+          13,
+          9
+        ],
+        [
+          31,
+          9
+        ],
+        [
+          37,
+          9
+        ],
+        [
+          39,
+          9
+        ],
+        [
+          80,
+          9
+        ]
+      ],
+      "first_row_sha256": "7d550556b5aaccd536b2e9a98f05565adcaed3f36fc977efdebbcda18391593a",
+      "wall_seconds": 0.021636
+    },
+    {
+      "curve": "larger_p37_r31",
+      "p": 37,
+      "r": 31,
+      "r2": 961,
+      "symmetry_multipliers": [
+        1,
+        30
+      ],
+      "symmetry_order": 2,
+      "orbit_count": 481,
+      "orbit_reps_evaluated": 480,
+      "plane_pairs": 0,
+      "r2_plane_pairs_avoided": true,
+      "value_orbits_exact": true,
+      "derivative_scaling_exact": true,
+      "exact_405_vs_direct_reference": true,
+      "value_nonzero": [
+        [
+          80,
+          1
+        ]
+      ],
+      "first_row_sha256": "04dc8584a4f96e0f24e6eed91013a56a60d20824c6303392cc4951272301ad6c",
+      "wall_seconds": 0.16161
+    },
+    {
+      "curve": "larger_p67_r73",
+      "p": 67,
+      "r": 73,
+      "r2": 5329,
+      "symmetry_multipliers": [
+        1,
+        8,
+        9,
+        64,
+        65,
+        72
+      ],
+      "symmetry_order": 6,
+      "orbit_count": 889,
+      "orbit_reps_evaluated": 888,
+      "plane_pairs": 0,
+      "r2_plane_pairs_avoided": true,
+      "value_orbits_exact": true,
+      "derivative_scaling_exact": true,
+      "exact_405_vs_direct_reference": true,
+      "value_nonzero": [
+        [
+          0,
+          27
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          31,
+          13
+        ],
+        [
+          37,
+          13
+        ],
+        [
+          39,
+          13
+        ],
+        [
+          80,
+          33
+        ]
+      ],
+      "first_row_sha256": "d81f771e93d1688731fd96c154f89d3bb1450ea2dc12a988f10922d9fabb9869",
+      "wall_seconds": 0.807057
+    },
+    {
+      "curve": "larger_p313_r349",
+      "p": 313,
+      "r": 349,
+      "r2": 121801,
+      "symmetry_multipliers": [
+        1,
+        122,
+        123,
+        226,
+        227,
+        348
+      ],
+      "symmetry_order": 6,
+      "orbit_count": 20301,
+      "orbit_reps_evaluated": 20300,
+      "plane_pairs": 0,
+      "r2_plane_pairs_avoided": true,
+      "value_orbits_exact": true,
+      "derivative_scaling_exact": true,
+      "exact_405_vs_direct_reference": true,
+      "value_nonzero": [
+        [
+          0,
+          309
+        ],
+        [
+          13,
+          40
+        ],
+        [
+          31,
+          40
+        ],
+        [
+          37,
+          40
+        ],
+        [
+          39,
+          40
+        ],
+        [
+          80,
+          156
+        ]
+      ],
+      "first_row_sha256": "10babe2c52e02837736cfa33e6fa78d2e6685c981e50f2e6df3b1196eebf281f",
+      "wall_seconds": 25.296086
+    },
+    {
+      "curve": "p15_p16477_r16693",
+      "p": 16477,
+      "r": 16693,
+      "r2": 278656249,
+      "symmetry_multipliers": [
+        1,
+        5153,
+        5154,
+        11539,
+        11540,
+        16692
+      ],
+      "symmetry_order": 6,
+      "orbit_count": 46442709,
+      "orbit_reps_evaluated": null,
+      "plane_pairs": 0,
+      "r2_plane_pairs_avoided": true,
+      "value_orbits_exact": null,
+      "derivative_scaling_exact": null,
+      "direct_405_exact": null,
+      "exact_405_vs_direct_reference": null,
+      "note": "p15 orbit reps exceed runtime budget; count exact, tensor evaluation not run",
+      "wall_seconds": 0.295913
+    }
+  ],
+  "receipt": {
+    "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python scripts/s4_quotientnative_fullbox_contract.py",
+    "script_sha256": "9da31801657219026cd82286eda675d9ea18adbfa6ab26144b738accf215d6d8",
+    "peak_rss_kib": 128808,
+    "wall_seconds": 26.583
+  }
+}

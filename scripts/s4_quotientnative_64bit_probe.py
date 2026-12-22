@@ -22,6 +22,7 @@ for _name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "RAYON_NUM_THREADS", "L
 
 import numpy as np
 import s4_quotientnative_lift as qlift
+import s4_quotientnative_state_provider as state_provider
 
 
 def _proc_hwm_kib():
@@ -73,6 +74,21 @@ def main():
             "cache_entries": int(len(lift._fdual_cache)),
             "wall_seconds": round(time.perf_counter() - t1, 6),
         }
+    ball = {}
+    for H in (16, 40):
+        tb = time.perf_counter()
+        prov = state_provider.quotient_native_F_Q(p, A, B, P, Q, r, H)
+        ball[f"H{H}"] = {
+            "bucket_count": int(prov["bucket_count"]),
+            "merge_count": int(prov["merge_count"]),
+            "W_count": int(prov["W_count"]),
+            "total_width": int(prov["total_width"]),
+            "payload_sha256": prov["payload_sha256"],
+            "cf_frames_calls": int(prov["scaffold_counters"]["cf_frames_calls"]),
+            "plane_vmod_wmod_calls": int(prov["scaffold_counters"]["plane_vmod_wmod_calls"]),
+            "o_r_frame_scaffold": bool(prov["scaffold_counters"]["o_r_frame_scaffold"]),
+            "wall_seconds": round(time.perf_counter() - tb, 6),
+        }
     out = {
         "p": p,
         "A": A,
@@ -100,6 +116,7 @@ def main():
         "o_r_frame_scaffold": False,
         "o_r_plane_lookup_scaffold": False,
         "levels": levels,
+        "ball64": ball,
         "peak_rss_kib": int(_proc_hwm_kib()),
         "scope": "lift-only feasibility (base frames, K6, H16/H40 D=1..8 frame monomials); full 405 object-dtype recurrence not run in this probe",
     }
