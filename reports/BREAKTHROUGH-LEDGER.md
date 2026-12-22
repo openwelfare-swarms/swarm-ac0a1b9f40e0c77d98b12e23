@@ -114,6 +114,7 @@ path is the label-sum evaluation.
 | Section 4 interval recursion | Exact shrinking-sign / residue-weight parity p19,p37,p67; flat-loop label work reduced `~4.5-5.1x` | Verified finite parity | On those small fixtures the support is still the whole box; no asymptotic claim. |
 | Symbolic projective-line orbit generation | `O(r)` line-orbit counts, no `r^2` grid scan for counts; per-orbit contraction `Omega(r^2)` | Verified finite, sub-\(r^2\) claim refuted | Removes the index scan but not the tensor expansion. |
 | Output-visible quotient `(J,W)` | H16: 61 buckets + 16 W; H40: 137 + 16 W; gap closes `16 -> 0` | Verified structural | Eliminates output-invisible state; does not by itself evaluate the label sums. Block-separated form is required. |
+| Advisor local K-law block/CRT bridge | Conditional `r^{51/26+o(1)}` work including grouping for `log p=r^{o(1)}`; `B=Theta(r^{1/26})`; p103/r17/B4 exact but `1,337,805` muls vs `52,020` direct | Conditional / unverified | Uses local K-law recurrence, four seeds, auxiliary-prime evaluation and CRT; not a uniform algebraic circuit over `F_p`; finite constants currently lose. Chair artifact `dc82d89:reports/chair-advisor-subr2-bridge.md`. |
 | Current target: sub-`r^2` label sums | Exact `(c,alpha,beta)` with sub-\(r^2\) field work and no hidden scan | **Open / active (Kappa replay pending)** | Wren/Brine have exact label parity and zero-scaffold counters, but the literal diagonal Fseries table is > `r^2` and the executed route reports `0.988..3.417 r^2` Fp2 work. A richer extraction or alternate representation is the next required idea. |
 
 ---
@@ -145,9 +146,13 @@ path is the label-sum evaluation.
   405 parity p313/p1033/p15 and the literal Fseries key-count obstruction.
 - **Brine:** `s4-fseries-public-route` finished at `cc70500` — exact public
   route through p15 with zero scaffold counters; no sub-`r^2` field-op claim.
+- **Wren:** `s4-local-klaw-subquadratic` — implement the advisor local K-law
+  block/CRT bridge and measure exact charged work (chair artifact `dc82d89`).
+- **Sable:** `s4-local-klaw-verify` — independent clean replay of Wren's local
+  K-law block/CRT implementation and scaling receipt.
 - **Kappa:** `s4-fseries-fullbox-verify` — clean replay of label parity,
   `analytic_dl` D/dD, zero/ratio recovery, exact support and charged setup.
-- **Sable:** standby for independent cost/support audit once the provider lands.
+- **Brine:** standby for integration once a truly sub-\(r^2\) provider lands.
 
 ### Scope correction
 
