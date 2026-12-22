@@ -1,0 +1,160 @@
+{
+  "gate": "s4-quotient-rank-domain-reconcile",
+  "status": "Supported, not verified (independent replay pending): exact p19 H16 reconciliation; extra Brine rank outside Wren fixed-v S/O; strict full-S section obstructed by reg/pure zero rows.",
+  "scope": {
+    "curve": "canonical_p19_r13",
+    "p": 19,
+    "r": 13,
+    "H": 16,
+    "leaf_dim": 4968,
+    "brine_commit": "fc9d8c5",
+    "wren_commit": "d98a5b7",
+    "brine_terms": 61,
+    "mask00_terms": 13,
+    "output_alignment_verified": true,
+    "output_alignment_negative_detected": true,
+    "term_to_bucket_one_to_one": true,
+    "term_mask_mapping_exact": true,
+    "chain_rule_J_eq_Tz_plus_Tv_mask00": true,
+    "chain_rule_J_eq_Tz_plus_Tv_all": true,
+    "chain_rule_negative_detected": true,
+    "section_T_int_exact_mask00": true,
+    "section_T_int_exact_global": true,
+    "section_negative_detected": true
+  },
+  "wren_d98a5b7": {
+    "S_global_dim": 186,
+    "S_mask00_dim": 42,
+    "rank_O_global_S": 77,
+    "rank_A_sum_on_S": 29,
+    "rank_A_sum_O_stacked": 105,
+    "rank_O_mask00_S_mask00": 17,
+    "note": "105 is rank[A_sum;O], not rank(O); exact rank(O_S)=77 global and rank(O_mask00)=17."
+  },
+  "brine_fc9d8c5": {
+    "rank_J_mask00": 147,
+    "rank_J_all_sum": 305,
+    "adjoint_rank_147_scope": "mask00 only (13 final jets, 8 keys)",
+    "adjoint_rank_all61_sum": 305,
+    "output_permutation": "digit reversal within each 81-coordinate 3^4 grid (Wren materialize order <-> Brine tape order)"
+  },
+  "common_domain_seam": {
+    "R_global_rank": 455,
+    "R_global_zero_rows": 1281,
+    "R_global_projection_rank_of_S_on_zero_rows": 93,
+    "S_global_cap_imR_dim": 51,
+    "strict_section_obstruction_dim_global": 135,
+    "R_mask00_rank": 91,
+    "R_mask00_zero_rows": 2481,
+    "R_mask00_projection_rank_of_S_on_zero_rows": 21,
+    "S_mask00_cap_imR_dim": 11,
+    "strict_section_obstruction_dim_mask00": 31,
+    "strict_section_exists": false,
+    "reason": "R has zero rows on reg=1 and pure-branch phi coordinates; S has rank-93 (global)/21 (mask00) projection onto those rows, so no T with R T = S_col exists.",
+    "maximal_reachable_section_mask00": {
+      "T_shape": [
+        4968,
+        11
+      ],
+      "S_int_shape": [
+        2806,
+        11
+      ],
+      "R_T_equals_S_int": true,
+      "output_analysis": {
+        "rank_O": 11,
+        "rank_J": 11,
+        "rank_union_O_J": 21,
+        "intersection_im_O_im_J": 1,
+        "increment_rank_union_minus_rank_O": 10,
+        "rank_L_O_times_J": 10,
+        "left_nullity_O": 394,
+        "J_int_equals_O_int_plus_TvT": true
+      }
+    },
+    "maximal_reachable_section_global": {
+      "T_shape": [
+        4968,
+        51
+      ],
+      "S_int_shape": [
+        2806,
+        51
+      ],
+      "R_T_equals_S_int": true,
+      "output_analysis": {
+        "rank_O": 51,
+        "rank_J": 51,
+        "rank_union_O_J": 96,
+        "intersection_im_O_im_J": 6,
+        "increment_rank_union_minus_rank_O": 45,
+        "rank_L_O_times_J": 45,
+        "left_nullity_O": 354,
+        "J_int_equals_O_int_plus_TvT": true
+      }
+    }
+  },
+  "full_domain_reconciliation": {
+    "mask00": {
+      "rank_O": 17,
+      "rank_J": 147,
+      "rank_union_O_J": 153,
+      "intersection_im_O_im_J": 11,
+      "increment_rank_union_minus_rank_O": 136,
+      "rank_L_O_times_J": 136,
+      "rank_Tz": 91,
+      "rank_Tv": 56,
+      "rank_Tz_Tv": 147,
+      "O_mask_cap_Tz": 11,
+      "O_mask_dims_outside_Tz": 6
+    },
+    "global_all61": {
+      "rank_O": 77,
+      "rank_J": 305,
+      "rank_union_O_J": 331,
+      "intersection_im_O_im_J": 51,
+      "increment_rank_union_minus_rank_O": 254,
+      "rank_L_O_times_J": 254,
+      "rank_Tz": 229,
+      "rank_Tv": 240,
+      "rank_Tz_Tv": 305,
+      "O_S_cap_Tz": 51,
+      "O_S_dims_outside_Tz": 26
+    }
+  },
+  "verdict": "Extra rank is outside Wren's fixed-v lifted S/O image. For mask00, Brine J rank147 vs Wren O rank17: im(J) adds 136 dims outside im(O), im(O) has 6 dims outside im(J), L_mask J rank136; exact decomposition J=Tz(91)+Tv(56). Globally, all-mask Brine J_sum rank305 vs Wren O_S rank77: im(J) adds 254 dims outside im(O), im(O) has 26 dims outside im(J), L_S J rank254; J=Tz(229)+Tv(240). Strict full-S section R T=S_col is impossible (R zero reg/pure rows; obstruction dim31 mask00, 135 global); on maximal reachable S cap im R (dim11/51) J_int still has 10/45 output dims outside O_int from value-factor variation. 105 is rank[A_sum;O], not rank(O); no unresolved 105/147 domain ambiguity.",
+  "controls": {
+    "output_permutation_alignment_exact": true,
+    "unpermuted_alignment_fails": true,
+    "chain_rule_mask00_exact": true,
+    "chain_rule_all_exact": true,
+    "chain_rule_corruption_detected": true,
+    "section_T_int_exact_mask00": true,
+    "section_T_int_exact_global": true,
+    "section_corruption_detected": true
+  },
+  "limits": [
+    "p19 H16 declared-ball recurrence only; no full-box, 100x, rho, Lp, 256-bit, or evaluator claim.",
+    "Brine fc9d8c5 J_leaf is mask00 only; all-mask J_sum is the extension for the 61-bucket/186-dim S comparison.",
+    "The strict full-186 S section R T=S_col does not exist for the natural executed-branch leaf differential R; maximal T_int on S cap im(R) is given exactly.",
+    "The output ordering between Wren materialize and Brine tape is a fixed digit-reversal permutation within each 81-coordinate grid; aligned in all comparisons."
+  ],
+  "receipt": {
+    "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python scripts/s4_quotient_rank_domain_reconcile.py",
+    "script_sha256": "23c66d97e1f4cee443910d61562cd38d2e2fcef8f45f274ffc08b01876bb61f8",
+    "brine_root": "/tmp/wren_brine_fc9d8c5_v1",
+    "brine_script_sha256": "0f9e9ebdb9a8cf942e5d167d15fbe355707c7d146e0dcd3a07056e413f7ec8f1",
+    "wren_script_sha256": "4272b7b8b9e78bba59e4115b5418192bf293ed286a6b3ac8eb731e5f2425502a",
+    "worker_npz_sha256": "1a2c400c79e27a76424cfde42db456e52f9597d39ff66500b0567821e7bf303a",
+    "leaf_schema_records": 36,
+    "worker_wall_seconds": 72.293,
+    "worker_peak_rss_kib": 550896,
+    "tool_versions": {
+      "python": "3.14.10",
+      "numpy": "2.5.5",
+      "platform": "Linux-7.3.6-arch1-2-x86_64-with-glibc2.44"
+    },
+    "peak_rss_kib": 694768,
+    "wall_seconds": 93.227
+  }
+}
