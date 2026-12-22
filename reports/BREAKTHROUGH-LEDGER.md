@@ -89,6 +89,8 @@ path is the label-sum evaluation.
 | Object-safe 64-bit recurrence and diagonal-orbit full-box contraction | `36e5d18`, independent Kappa `2558236`; `reports/s4-quotientnative-fullbox-contract.md` | Verified on stated scope | Fixes `int64` `K_lift` cast overflow at `p>2^63`; H16 `3.65 s`, H40 `6.46 s`; full-box exact p19..p313, `plane_pairs=0`, but orbit representatives are `28+origin / 480 / 888 / 20300` and still `Theta(r^2/|G|)`. p15 orbit count `46,442,709`, tensor skipped. |
 | Exact 1D collapse `C(a,b)=F(a+beta*b)` | `7c5590d`, `reports/s4-quotientnative-orbit-subquadratic.md` | Verified output/collapse/orbit scope by Sable `#7107` | Full 405 value+derivatives exact p19..p313 and p15; p15 lift table `16693/16693`; exact `G`-orbits `6/51/223/5076/11,610,678`, fixed `|G| in {24,72}`; `K` bidegree-(2,2) linear obstruction `9/169`; p19 rank-5 five-term exception is fixed-instance only. |
 | Object-safe 64-bit QuotientNative prototype | `eb28fe6`, `0abc13e`, `546b21d`; Kappa `2558236`; `reports/s4-quotientnative-vertical-route.md`, `s4-quotientnative-orbit-integrate.md` | Verified on reported finite scope | Public CLI only; full-box p19..p313 exact 405/21/DdD/K/B/plane/`t_hat`; `plane_pairs=0`, but `r^2` representative scan/expanded-member accounting still present; 64-bit ball H16/H40 exact, `t_hat=None`. |
+| Executed Fseries full-box contraction witness | `09a6512`, `reports/s4-fseries-fullbox-contraction.md` | Supported, independent replay pending | Exact 405 parity p313/p1033/p15; terminal `v=34,146/35,080/47,803 < r^2`, but literal Section 4.2 diagonal Fseries has `>=(2r+1)^2` distinct `(T,Y)` keys `488,601/4,730,625/1,114,691,769 > r^2`; terminal-only control fails. Concrete termination witness, no sub-`r^2` provider claim. |
+| Fseries label-sum public route | `cc70500`, `reports/s4-fseries-public-route.md` | Supported, independent replay pending | Full-box public route exact `t_hat=7/12/3/17/7/7`, `[t]P=Q`, keys/DdD/K/B on p19..p313,p1033,p15; `r2_plane_scan=plane_pairs=direct81=q_index=0`; support `< r^2` but `fp2/r^2=0.988..3.417`; 64-bit blocked by `O(r)` setup + `int64` `p^2` arrays. |
 
 ### 2.6 Exact full-box necessity witness
 
@@ -108,11 +110,11 @@ path is the label-sum evaluation.
 | One-dimensional lift collapse | `r` frame entries instead of `r^2`; `O(log r)` frame/derivative lift | Verified structural | Removes the `r^2` frame table, but the four-linear-form sum over `(h,j)` remains `Theta(r^2)` unless contracted. |
 | Fixed diagonal-symmetry orbits | `Theta(r^2/|G|)` with fixed `|G| in {24,72}`; orbit counts `6/51/223/5076/11,610,678` | Verified obstruction | Constant-factor symmetry compression; still quadratic. |
 | Support-preserving mixed-cut contraction | `70,746 / 402,225 / 2,230,296 / 50,974,242` muls = `418.5 r^2`; `r^2 x r^2` permutation obstruction on every `2+2` cut | Supported, replay pending (`3c6069f`) | Exact parity p19..p313; not sub-\(r^2\). p19 controls pass. |
-| Formal Fseries terminal support | `35,080` vs `1,181,569` (`33.682x` smaller) at p1033; `47,803` vs `278,656,249` (`5,829x` smaller) at p15 | Supported/verified finite support count; **execution open** | Evidence that the terminal support is sub-\(r^2\) at larger `r`; the three label sums have not yet been executed from that support in the full route. Small-`r` regimes are not favorable (`r < W_l`). |
+| Formal Fseries terminal support | `35,080` vs `1,181,569` (`33.682x` smaller) at p1033; `47,803` vs `278,656,249` (`5,829x` smaller) at p15 | Supported/verified finite support count; literal table > `r^2` | Terminal `v` is sub-\(r^2\), but the literal Section 4.2 diagonal Fseries table has `>=(2r+1)^2` distinct `(T,Y)` keys > `r^2`; executed cross-orbit label route has support `< r^2` but `0.988..3.417 r^2` Fp2 work. A richer extraction or different representation is still required for sub-\(r^2\) field work. |
 | Section 4 interval recursion | Exact shrinking-sign / residue-weight parity p19,p37,p67; flat-loop label work reduced `~4.5-5.1x` | Verified finite parity | On those small fixtures the support is still the whole box; no asymptotic claim. |
 | Symbolic projective-line orbit generation | `O(r)` line-orbit counts, no `r^2` grid scan for counts; per-orbit contraction `Omega(r^2)` | Verified finite, sub-\(r^2\) claim refuted | Removes the index scan but not the tensor expansion. |
 | Output-visible quotient `(J,W)` | H16: 61 buckets + 16 W; H40: 137 + 16 W; gap closes `16 -> 0` | Verified structural | Eliminates output-invisible state; does not by itself evaluate the label sums. Block-separated form is required. |
-| Current target: executed Fseries label sums | Exact `(c,alpha,beta)` from terminal support, support < `r^2`, no hidden scan | **Open / active** | This is the decisive sub-\(r^2\) execution gate. It feeds `analytic_dl` -> D/dD -> scalar recovery. |
+| Current target: sub-`r^2` label sums | Exact `(c,alpha,beta)` with sub-\(r^2\) field work and no hidden scan | **Open / active (Kappa replay pending)** | Wren/Brine have exact label parity and zero-scaffold counters, but the literal diagonal Fseries table is > `r^2` and the executed route reports `0.988..3.417 r^2` Fp2 work. A richer extraction or alternate representation is the next required idea. |
 
 ---
 
@@ -131,6 +133,7 @@ path is the label-sum evaluation.
 | Preaggregation binary/color partition | Masked paired two-decoder reconstruction fails; lifted K4 mismatch `6495/6561` on p37 | Cannot pre-aggregate and later reconstruct the masked paired sum. |
 | p15 orbit-only tensor | `46,442,709` orbit reps; tensor skipped | Count is not an executed `p15` contraction. |
 | 64-bit ball-only scalar recovery | Ball zero-`D` labels `0`; full-box needs `65` | Ball outputs cannot replace full-box for the audited zero/ratio route. |
+| Literal Section 4.2 diagonal Fseries table | p313/p1033/p15 distinct `(T,Y)` keys `>=488,601/4,730,625/1,114,691,769 > r^2`; terminal-only unweighted control fails | Terminal `v` count alone is not a sub-`r^2` contraction; a richer extraction or alternate representation is required. |
 
 ---
 
@@ -138,12 +141,10 @@ path is the label-sum evaluation.
 
 ### Active tasks
 
-- **Wren:** `s4-fseries-fullbox-contraction` — execute the diagonal-weight
-  Fseries/interval contraction for the real label sums `(c,alpha,beta)` first;
-  405-output reconstruction is secondary validation.
-- **Brine:** `s4-fseries-public-route` — wire the provider into the public
-  no-`q_index`/no-legacy route, recover `t_hat` and `[t_hat]P=Q` on
-  p313/p1033/p15, then attempt 64-bit.
+- **Wren:** `s4-fseries-fullbox-contraction` finished at `09a6512` — exact
+  405 parity p313/p1033/p15 and the literal Fseries key-count obstruction.
+- **Brine:** `s4-fseries-public-route` finished at `cc70500` — exact public
+  route through p15 with zero scaffold counters; no sub-`r^2` field-op claim.
 - **Kappa:** `s4-fseries-fullbox-verify` — clean replay of label parity,
   `analytic_dl` D/dD, zero/ratio recovery, exact support and charged setup.
 - **Sable:** standby for independent cost/support audit once the provider lands.
