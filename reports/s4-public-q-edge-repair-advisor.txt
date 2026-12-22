@@ -1,0 +1,250 @@
+codex_advisor_preflight=s4-public-q-edge-repair
+provider=openai model=gpt-6.3-astra CODEX_HOME=/home/majorplayer/.codex exit=0
+scratch_cwd=/tmp/advisor-qedge-1797983119
+prompt:
+# Finite-field linear-action question
+
+Let r be a prime and let a_1,...,a_4 be four nonzero row vectors in F_r^2. Let G be the set of invertible 2x2 matrices M over F_r for which each a_f M is a nonzero scalar multiple of some a_g; write a_f M = lambda_f a_{pi(f)}.
+
+Questions:
+1. If two or more of the four projective lines [a_f] coincide, is there necessarily a bijection pi of {1,2,3,4} realizing this equivalence? What exact condition guarantees it?
+2. How should a recursive construction be extended when one of the base sums of two points is the zero vector (origin), while preserving a group law for frames on the cyclic subgroup?
+3. What finite invariants and negative controls prove that a computed group action is exact and that a frame recursion agrees with direct evaluation at the special origin / duplicate-line cases?
+
+advice:
+## 1. Coincident projective lines and bijectivity
+
+**No.** The defining condition for \(G\) guarantees a bijection of the distinct projective lines, but not necessarily a bijection of the four indexed vectors.
+
+Let
+\[
+S=\{[a_1],\ldots,[a_4]\},\qquad
+I_L=\{f:[a_f]=L\},\qquad
+m(L)=|I_L|.
+\]
+
+For \(M\in G\), define
+\[
+\sigma_M(L)=LM.
+\]
+
+Since \(M\) is invertible, \(\sigma_M\) is injective on projective lines. Since \(S\) is finite and \(\sigma_M(S)\subseteq S\), it is a bijection of \(S\).
+
+However, an indexed bijection \(\pi_M\) satisfying
+\[
+a_fM=\lambda_f(M)a_{\pi_M(f)},
+\qquad \lambda_f(M)\in\mathbb F_r^\times,
+\]
+exists **if and only if**
+\[
+\boxed{m(L)=m(\sigma_M(L))\quad\text{for every }L\in S.}
+\]
+
+**Proof.** Necessity follows because \(\pi_M\) must map \(I_L\) bijectively onto \(I_{\sigma_M(L)}\). Conversely, equality of these cardinalities permits a bijection between each corresponding pair of fibers. Their disjoint union gives the required \(\pi_M\). \(\square\)
+
+### Counterexample
+
+Take
+\[
+a_1=a_2=a_3=(1,0),\qquad a_4=(0,1),
+\]
+and
+\[
+M=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+
+Then \(M\in G\), but it exchanges lines of multiplicities \(3\) and \(1\). Consequently, no indexed bijection exists.
+
+### Coherent choice of bijections
+
+For the entire matrix set \(G\), the necessary and sufficient condition is that \(m\) be constant on every \(G\)-orbit in \(S\).
+
+When this holds, fix an ordering of each fiber:
+\[
+I_L=\{i_{L,1},\ldots,i_{L,m(L)}\}.
+\]
+
+Define
+\[
+\pi_M(i_{L,j})=i_{\sigma_M(L),j}.
+\]
+
+This choice ensures the identities
+\[
+\boxed{\pi_{MN}=\pi_N\circ\pi_M}
+\]
+and
+\[
+\boxed{\lambda_f(MN)
+=\lambda_f(M)\lambda_{\pi_M(f)}(N).}
+\]
+
+The order of composition follows from the row-vector convention
+\[
+a_f(MN)=(a_fM)N.
+\]
+
+Arbitrarily choosing a valid bijection independently for each matrix need not satisfy these identities.
+
+## 2. Extending the recursion at the origin
+
+The README does not specify the frame operation or recursion, so the precise extension depends on their definitions. Nevertheless, the required algebraic condition is unambiguous.
+
+Write \(F(P)\) for the frame at \(P\), write \(\star\) for frame composition, and let \(E\) denote its identity. Suppose the intended law is
+\[
+F(P+Q)=F(P)\star F(Q).
+\]
+
+Then the recursion must explicitly include
+\[
+\boxed{F(O)=E,}
+\]
+where \(O\) denotes the origin.
+
+Indeed,
+\[
+F(P)=F(P+O)=F(P)\star F(O),
+\]
+so cancellation forces \(F(O)=E\).
+
+Similarly,
+\[
+F(P)\star F(-P)=F(O)=E,
+\]
+and hence
+\[
+\boxed{F(-P)=F(P)^{-1}.}
+\]
+
+Thus, whenever a base sum satisfies \(P+Q=O\), its frame must be the identity frame. The complete boundary conditions are
+\[
+\begin{aligned}
+F(O)&=E,\\
+F(O+P)&=F(P),\\
+F(P+O)&=F(P),\\
+F(P+(-P))&=E.
+\end{aligned}
+\]
+
+The origin must be treated as a distinguished case, not as a projective line: the zero vector has no projective class.
+
+If \(P\) has order \(n\), consistency throughout the cyclic subgroup requires
+\[
+F(kP)=F(P)^{\star k},
+\qquad
+\boxed{F(P)^{\star n}=E.}
+\]
+
+The latter condition guarantees independence of the integer representative of \(k\bmod n\).
+
+If frames are represented by matrices in \(G\) with ordinary multiplication, then \(E=I_2\).
+
+## 3. Finite invariants and negative controls
+
+### A. Exactness of the matrix set
+
+For a proposed set \(\widehat G\), the decisive invariant is
+\[
+\boxed{
+M\in\widehat G
+\iff
+\det M\ne0
+\ \land\
+\forall f\ \exists g:
+\det\begin{pmatrix}a_fM\\a_g\end{pmatrix}=0.
+}
+\]
+
+This equivalence must hold for every \(2\times2\) matrix over \(\mathbb F_r\).
+
+Both directions matter:
+
+- **Soundness:** every included matrix satisfies the defining condition.
+- **Completeness:** every matrix satisfying the defining condition is included.
+
+Additionally, verify
+\[
+I_2\in\widehat G,\qquad
+M^{-1}\in\widehat G,\qquad
+MN\in\widehat G
+\]
+for all \(M,N\in\widehat G\).
+
+These three conditions alone do not prove completeness.
+
+### B. Exactness of the indexed action
+
+Whenever multiplicity preservation holds, verify the following finite identities:
+
+| Invariant | Required equality |
+|---|---|
+| Multiplicity preservation | \(m(L)=m(LM)\) |
+| Bijectivity | \(\{\pi_M(1),\ldots,\pi_M(4)\}=\{1,2,3,4\}\) |
+| Scalar validity | \(\lambda_f(M)\ne0\) |
+| Exact vector equality | \(a_fM=\lambda_f(M)a_{\pi_M(f)}\) |
+| Identity | \(\pi_{I_2}(f)=f,\quad\lambda_f(I_2)=1\) |
+| Composition | \(\pi_{MN}(f)=\pi_N(\pi_M(f))\) |
+| Scalar composition | \(\lambda_f(MN)=\lambda_f(M)\lambda_{\pi_M(f)}(N)\) |
+| Inverse | \(\pi_{M^{-1}}=\pi_M^{-1}\) |
+
+All identities are quantified over every applicable index, line, and matrix.
+
+If multiplicity preservation fails, the indexed action must be reported as nonexistent for that matrix, even though its action on the distinct lines remains well-defined.
+
+### C. Exactness of the frame recursion
+
+Let \(R\) denote recursive evaluation and \(D\) denote independently defined direct evaluation. For a point \(P\) of order \(n\), require
+\[
+\boxed{R(kP)=D(kP)\quad(0\le k<n).}
+\]
+
+In addition, verify the complete composition law
+\[
+\boxed{
+R(((i+j)\bmod n)P)
+=R(iP)\star R(jP)
+}
+\]
+for every \(0\le i,j<n\).
+
+The distinguished cases are
+\[
+\begin{aligned}
+R(O)&=D(O)=E,\\
+R(iP)\star R(-iP)&=E,\\
+R(nP)&=E,\\
+R((n+1)P)&=R(P).
+\end{aligned}
+\]
+
+Equality must be checked in the actual frame representation, not merely after passing to projective classes, unless frames themselves are defined only projectively.
+
+### D. Negative controls
+
+Each deliberately invalid case should violate its corresponding invariant.
+
+| Negative control | Expected failure |
+|---|---|
+| Singular matrix | Invertibility |
+| Matrix mapping a line outside \(S\) | Set membership |
+| Omission of a valid matrix | Completeness |
+| Exchange of lines of multiplicities \(3\) and \(1\) | Indexed bijectivity |
+| Repeated target index in \(\pi_M\) | Bijectivity |
+| Inconsistent choices among duplicate indices | Identity or composition |
+| Incorrect nonzero scalar | Exact vector equality |
+| Reversed composition order for noncommuting actions | Composition |
+| Nonidentity frame at \(O\) | Identity law |
+| Incorrect frame for an inverse point | Cancellation |
+| Incorrect frame at a vanishing base sum | Direct equality and composition |
+
+For duplicate-line coverage, the possible multiplicity partitions of four indices are
+\[
+(4),\quad(3,1),\quad(2,2),\quad(2,1,1),\quad(1,1,1,1),
+\]
+subject to the availability of sufficiently many distinct projective lines over \(\mathbb F_r\).
+
+---
+
+**Conclusion.** The three essential requirements are multiplicity preservation for an indexed bijection, coherent fiberwise choices for an indexed action, and an explicitly defined identity frame at the origin. Exhaustive finite equality against the defining conditions and direct evaluation establishes exactness; the negative controls establish that the proposed checks distinguish the relevant failures.
+
+resolution: Implemented multiplicity-preserving indexed bijection via backtracking matching of candidate (g,lambda) pairs for every G matrix; frame recursion accepts the zero-vector base sum R=O with canonical origin frame ((0,0,1),(0,1,0)); checked K6/dual controls and periodic frame parity, and 20 public edge Q cases with perturbed-Q and duplicate-line negative controls.

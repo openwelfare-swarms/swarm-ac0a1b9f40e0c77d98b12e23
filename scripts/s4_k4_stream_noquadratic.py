@@ -305,26 +305,43 @@ def _find_group(a, r, lambdas):
                     M = (M00, M01, M10, M11)
                     if M in G:
                         continue
-                    perm, lams = [], []
+                    cands = []
                     ok = True
                     for f in range(4):
                         v = ((a[f][0] * M00 + a[f][1] * M10) % r,
                              (a[f][0] * M01 + a[f][1] * M11) % r)
-                        hit = None
+                        opts = []
                         for g in range(4):
                             for lam in lambdas:
                                 if ((lam * a[g][0]) % r, (lam * a[g][1]) % r) == v:
-                                    hit = (g, int(lam))
-                                    break
-                            if hit:
-                                break
-                        if hit is None:
+                                    opts.append((g, int(lam)))
+                        if not opts:
                             ok = False
                             break
-                        perm.append(hit[0])
-                        lams.append(hit[1])
+                        cands.append(sorted(set(opts)))
                     if ok:
-                        G[M] = (tuple(perm), tuple(lams))
+                        # Degenerate Q can make two of the four projective
+                        # a_f lines coincide.  Pick a matching permutation
+                        # (bijection on factors) instead of the first hit.
+                        chosen = []
+                        used = set()
+                        def match(fi):
+                            if fi == 4:
+                                return True
+                            for g, lam in cands[fi]:
+                                if g in used:
+                                    continue
+                                used.add(g)
+                                chosen.append((g, lam))
+                                if match(fi + 1):
+                                    return True
+                                chosen.pop()
+                                used.remove(g)
+                            return False
+                        if match(0):
+                            perm = tuple(x[0] for x in chosen)
+                            lams = tuple(x[1] for x in chosen)
+                            G[M] = (perm, lams)
     return G
 
 

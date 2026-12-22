@@ -859,6 +859,36 @@ def run_curve(name, p, A, B, P, Q, r, compare_route=True, batch=200000, verbose=
         contracts = _make_contracts(entries, p)
         contracts = [_precompute_special(c, setup["tables"], r, p) if c and c.get("kind") in ("parity", "wstate", "cp3") else c for c in contracts]
         type_entries = {0: entries}
+    elif setup["const_sc"]:
+        # Duplicate projective a_f lines (edge Q) can produce nontrivial
+        # point stabilizers.  With p0-independent transform scalars, the
+        # contract depends only on the stabilizer type, which is constant for
+        # all t in a line_spec.  Group representatives by type and evaluate
+        # them in vectorized batches instead of one Python call per point.
+        sig_to_type = {}
+        contracts_by_type = {}
+        type_entries = {}
+        type_reps = {}
+        for vh, vj, ts, line_osz, ksz in line_specs:
+            if len(ts) == 0:
+                continue
+            t_first = int(ts[0])
+            p0 = ((int(vh) * t_first) % r, (int(vj) * t_first) % r)
+            entries, sig, osz = _orbit_entries(p0, G, specs, lam_info, p, r, vmod, wmod)
+            if sig not in sig_to_type:
+                tid = len(sig_to_type)
+                sig_to_type[sig] = tid
+                type_entries[tid] = entries
+                cs = _make_contracts(entries, p)
+                cs = [_precompute_special(c, setup["tables"], r, p)
+                      if c and c.get("kind") in ("parity", "wstate", "cp3") else c for c in cs]
+                contracts_by_type[tid] = (osz, cs)
+            tid = sig_to_type[sig]
+            bucket = type_reps.setdefault(tid, [])
+            for t in ts:
+                bucket.append(((int(vh) * int(t)) % r, (int(vj) * int(t)) % r))
+        assert sum(len(v) for v in type_reps.values()) == total_nonzero_reps
+        rep_types = None
     else:
         # enumerate orbit reps (small curves only)
         reps = []
@@ -892,6 +922,13 @@ def run_curve(name, p, A, B, P, Q, r, compare_route=True, batch=200000, verbose=
         type_costs[0] = {"fp2_muls": int(fp2), "scalar_muls": int(scalar),
                          "channels": [c["kind"] if c else "zero" for c in cs],
                          "orbit_size": int(len(G))}
+    elif setup["const_sc"]:
+        for tid, (osz, cs) in contracts_by_type.items():
+            fp2 = sum(c["fp2_muls"] for c in cs if c)
+            scalar = sum(c.get("scalar_muls", 0) for c in cs if c)
+            type_costs[tid] = {"fp2_muls": int(fp2), "scalar_muls": int(scalar),
+                               "channels": [c["kind"] if c else "zero" for c in cs],
+                               "orbit_size": int(osz)}
     else:
         for tid, osz, cs in contracts_by_type:
             fp2 = sum(c["fp2_muls"] for c in cs if c)
@@ -921,6 +958,26 @@ def run_curve(name, p, A, B, P, Q, r, compare_route=True, batch=200000, verbose=
                 totals[ch] = (totals[ch] + vals_out.sum(axis=0)) % p
             eval_fp2 += N * cost["fp2_muls"]
             eval_scalar += N * cost["scalar_muls"]
+    elif setup["const_sc"]:
+        tp = setup["tables"]; nr = setup["nr"]
+        vmod_arr = np.array(vmod, dtype=np.int64)
+        wmod_arr = np.array(wmod, dtype=np.int64)
+        for tid, pairs in type_reps.items():
+            osz, cs = contracts_by_type[tid]
+            cost = type_costs[tid]
+            for start in range(0, len(pairs), batch):
+                chunk = pairs[start:start + batch]
+                h_arr = np.array([x[0] for x in chunk], dtype=np.int64)
+                j_arr = np.array([x[1] for x in chunk], dtype=np.int64)
+                us = (h_arr[:, None] * vmod_arr[None, :]
+                      + j_arr[:, None] * wmod_arr[None, :]) % r
+                for ch, c in enumerate(cs):
+                    if c is None:
+                        continue
+                    vals_out = _eval_contract(c, tp, us, r, p, nr)
+                    totals[ch] = (totals[ch] + vals_out.sum(axis=0)) % p
+                eval_fp2 += len(chunk) * cost["fp2_muls"]
+                eval_scalar += len(chunk) * cost["scalar_muls"]
     else:
         for p0, tid in rep_types:
             h, j = p0
@@ -957,6 +1014,10 @@ def run_curve(name, p, A, B, P, Q, r, compare_route=True, batch=200000, verbose=
         us_list = []
         if all_trivial and setup["const_sc"]:
             cs_for_neg = contracts
+        elif setup["const_sc"]:
+            tid0 = next(iter(type_reps))
+            h, j = type_reps[tid0][0]
+            _, cs_for_neg = contracts_by_type[tid0]
         else:
             us_list_rep = None
             _, _, cs_for_neg = contracts_by_type[0]
@@ -964,7 +1025,7 @@ def run_curve(name, p, A, B, P, Q, r, compare_route=True, batch=200000, verbose=
         if all_trivial and setup["const_sc"]:
             for hh, jj in stream._iter_rep_batches(line_specs, r, 1):
                 h, j = int(hh[0]), int(jj[0]); break
-        else:
+        elif not setup["const_sc"]:
             h, j = rep_types[0][0]
         us1 = np.array([[(h * int(vmod[f]) + j * int(wmod[f])) % r
                          for f in range(4)]], dtype=np.int64)
@@ -1009,7 +1070,12 @@ def run_curve(name, p, A, B, P, Q, r, compare_route=True, batch=200000, verbose=
     }
     # orbit count by type for small curves
     if not (all_trivial and setup["const_sc"]):
-        cnt = Counter(tid for _, tid in rep_types)
+        if setup["const_sc"]:
+            cnt = Counter()
+            for tid, pairs in type_reps.items():
+                cnt[tid] = len(pairs)
+        else:
+            cnt = Counter(tid for _, tid in rep_types)
         out["type_counts"] = {str(k): int(v) for k, v in cnt.items()}
     else:
         out["type_counts"] = {"0": int(total_nonzero_reps)}

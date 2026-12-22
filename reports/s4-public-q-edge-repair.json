@@ -1,0 +1,1217 @@
+{
+  "gate": "s4-public-q-edge-repair",
+  "status": "Supported, not verified (independent replay pending): Q=-P lift and r=1mod4 duplicate-projective-line fourth-root Q repaired; public full_box Fseries route exact on every edge Q for p19..p313,p1033,p15; no fallback.",
+  "advisor_transcript": "reports/s4-public-q-edge-repair-advisor.txt",
+  "script": "scripts/s4_public_q_edge_repair.py",
+  "script_sha256": "252814d484242b44dc320a30e873b84db5b0db2e6b87504d97394abfa5d0660c",
+  "all_checks_pass": true,
+  "checks": {
+    "all_edge_cli_exit_zero": true,
+    "all_edge_t_hat_matches": true,
+    "all_edge_verify": true,
+    "all_edge_405_matches_DdD": true,
+    "all_edge_keys_21": true,
+    "all_edge_D_analytic": true,
+    "all_edge_K_323_328": true,
+    "all_edge_B_plane": true,
+    "all_edge_forbidden_zero": true,
+    "all_edge_fseries_scalar_path": true,
+    "orbit_405_parity_p19_p313": true,
+    "q_minus_p_lift_fixed_all": true,
+    "all_G_perms_bijective": true,
+    "r1mod4_duplicate_lines_present": true,
+    "perturbed_q_controls": true
+  },
+  "edge_rows": [
+    {
+      "curve": "canonical_p19_r13",
+      "p": 19,
+      "r": 13,
+      "t": 1,
+      "exit_code": 0,
+      "t_is_fourth_root": true,
+      "Q_is_tP": true,
+      "t_hat": 1,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      },
+      "keys_21_ok": true,
+      "D_analytic_equal": true,
+      "K_rank": 323,
+      "K_rows": 328,
+      "B_plane_q_in_plane": true,
+      "B_plane_orth_ok": true,
+      "producer": "fseries",
+      "provider": "s4_fseries_cross_orbit+Hs_inverse",
+      "scalar_path": "label_sums",
+      "outputs_405_sha256": "45f30a787901c61a9c1fb1fbdae68b7267564d2eddfc0536b69fb96bd69269d0",
+      "outputs_405_matches_DdD": true,
+      "D_sha256": "6ab0cb440387ad429c6338b06a9d9d552b0c7845d4dc515c0b568a97bae0bb5e",
+      "dD_sha256": "8c9ec8d38e08f4795ada455ba3d67f2d9780b86926e3a8753bcd44dd854eef02",
+      "forbidden": {
+        "r2_plane_scan": 0,
+        "plane_pairs": 0,
+        "direct81_calls": 0,
+        "q_index_used": 0,
+        "cf_frames_calls": 1,
+        "point_table_calls": 1
+      },
+      "wall_seconds": 0.3412702999994508,
+      "cmd": "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python /home/majorplayer/Projects/owf-curve-research-worktrees/brine-loom/scripts/s4_quotientnative_vertical_route.py --p 19 --A 0 --B 2 --P 4 3 --Q 4 3 --r 13 --H 16 --domain full_box --fullbox-provider fseries --out /tmp/s4-q-edge-pve06t2g/out.json",
+      "orbit_reference": {
+        "curve": "canonical_p19_r13",
+        "t": 1,
+        "outputs_405_sha256": "45f30a787901c61a9c1fb1fbdae68b7267564d2eddfc0536b69fb96bd69269d0",
+        "t_hat": 1,
+        "verify": {
+          "t_hat_P_equals_Q": true
+        },
+        "keys_21_ok": true,
+        "D_analytic_equal": true,
+        "wall_seconds": 0.051787500000500586
+      },
+      "orbit_405_match": true,
+      "orbit_t_hat_match": true
+    },
+    {
+      "curve": "canonical_p19_r13",
+      "p": 19,
+      "r": 13,
+      "t": 5,
+      "exit_code": 0,
+      "t_is_fourth_root": true,
+      "Q_is_tP": true,
+      "t_hat": 5,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      },
+      "keys_21_ok": true,
+      "D_analytic_equal": true,
+      "K_rank": 323,
+      "K_rows": 328,
+      "B_plane_q_in_plane": true,
+      "B_plane_orth_ok": true,
+      "producer": "fseries",
+      "provider": "s4_fseries_cross_orbit+Hs_inverse",
+      "scalar_path": "label_sums",
+      "outputs_405_sha256": "f16a0a5646b26b45a441cc370af3b61f05e755538b04381f3a7121c45bdc72c9",
+      "outputs_405_matches_DdD": true,
+      "D_sha256": "6ab0cb440387ad429c6338b06a9d9d552b0c7845d4dc515c0b568a97bae0bb5e",
+      "dD_sha256": "5660d04b46219875a6e77f0bdbc2893fdd0544e4fac8bb6c6219c28dd941d2c9",
+      "forbidden": {
+        "r2_plane_scan": 0,
+        "plane_pairs": 0,
+        "direct81_calls": 0,
+        "q_index_used": 0,
+        "cf_frames_calls": 1,
+        "point_table_calls": 1
+      },
+      "wall_seconds": 0.49685609999960434,
+      "cmd": "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python /home/majorplayer/Projects/owf-curve-research-worktrees/brine-loom/scripts/s4_quotientnative_vertical_route.py --p 19 --A 0 --B 2 --P 4 3 --Q 12 18 --r 13 --H 16 --domain full_box --fullbox-provider fseries --out /tmp/s4-q-edge-w48ckie9/out.json",
+      "orbit_reference": {
+        "curve": "canonical_p19_r13",
+        "t": 5,
+        "outputs_405_sha256": "f16a0a5646b26b45a441cc370af3b61f05e755538b04381f3a7121c45bdc72c9",
+        "t_hat": 5,
+        "verify": {
+          "t_hat_P_equals_Q": true
+        },
+        "keys_21_ok": true,
+        "D_analytic_equal": true,
+        "wall_seconds": 0.0538630999999441
+      },
+      "orbit_405_match": true,
+      "orbit_t_hat_match": true
+    },
+    {
+      "curve": "canonical_p19_r13",
+      "p": 19,
+      "r": 13,
+      "t": 8,
+      "exit_code": 0,
+      "t_is_fourth_root": true,
+      "Q_is_tP": true,
+      "t_hat": 8,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      },
+      "keys_21_ok": true,
+      "D_analytic_equal": true,
+      "K_rank": 323,
+      "K_rows": 328,
+      "B_plane_q_in_plane": true,
+      "B_plane_orth_ok": true,
+      "producer": "fseries",
+      "provider": "s4_fseries_cross_orbit+Hs_inverse",
+      "scalar_path": "label_sums",
+      "outputs_405_sha256": "06c064a8f9b89de6e50871c56cd40f80cc204ef717950207a98c3d6bf23d6070",
+      "outputs_405_matches_DdD": true,
+      "D_sha256": "6ab0cb440387ad429c6338b06a9d9d552b0c7845d4dc515c0b568a97bae0bb5e",
+      "dD_sha256": "9cffdfe21d323ad9068bdc016fe29e2dfe70235e0a3dce932c7975fd592add75",
+      "forbidden": {
+        "r2_plane_scan": 0,
+        "plane_pairs": 0,
+        "direct81_calls": 0,
+        "q_index_used": 0,
+        "cf_frames_calls": 1,
+        "point_table_calls": 1
+      },
+      "wall_seconds": 0.4941060999999536,
+      "cmd": "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python /home/majorplayer/Projects/owf-curve-research-worktrees/brine-loom/scripts/s4_quotientnative_vertical_route.py --p 19 --A 0 --B 2 --P 4 3 --Q 12 1 --r 13 --H 16 --domain full_box --fullbox-provider fseries --out /tmp/s4-q-edge-zwfgzjx5/out.json",
+      "orbit_reference": {
+        "curve": "canonical_p19_r13",
+        "t": 8,
+        "outputs_405_sha256": "06c064a8f9b89de6e50871c56cd40f80cc204ef717950207a98c3d6bf23d6070",
+        "t_hat": 8,
+        "verify": {
+          "t_hat_P_equals_Q": true
+        },
+        "keys_21_ok": true,
+        "D_analytic_equal": true,
+        "wall_seconds": 0.05156079999960639
+      },
+      "orbit_405_match": true,
+      "orbit_t_hat_match": true
+    },
+    {
+      "curve": "canonical_p19_r13",
+      "p": 19,
+      "r": 13,
+      "t": 12,
+      "exit_code": 0,
+      "t_is_fourth_root": true,
+      "Q_is_tP": true,
+      "t_hat": 12,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      },
+      "keys_21_ok": true,
+      "D_analytic_equal": true,
+      "K_rank": 323,
+      "K_rows": 328,
+      "B_plane_q_in_plane": true,
+      "B_plane_orth_ok": true,
+      "producer": "fseries",
+      "provider": "s4_fseries_cross_orbit+Hs_inverse",
+      "scalar_path": "label_sums",
+      "outputs_405_sha256": "3a2ea2fa7f1db44d434ee0254df5216c05508f8ee2f44c81a422f139f0eacca0",
+      "outputs_405_matches_DdD": true,
+      "D_sha256": "6ab0cb440387ad429c6338b06a9d9d552b0c7845d4dc515c0b568a97bae0bb5e",
+      "dD_sha256": "b1cc82fcf0ceb6f4243003bc2edfb380b280c033d40af367ccabdcebe3b5cad2",
+      "forbidden": {
+        "r2_plane_scan": 0,
+        "plane_pairs": 0,
+        "direct81_calls": 0,
+        "q_index_used": 0,
+        "cf_frames_calls": 1,
+        "point_table_calls": 1
+      },
+      "wall_seconds": 0.5033126999996966,
+      "cmd": "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python /home/majorplayer/Projects/owf-curve-research-worktrees/brine-loom/scripts/s4_quotientnative_vertical_route.py --p 19 --A 0 --B 2 --P 4 3 --Q 4 16 --r 13 --H 16 --domain full_box --fullbox-provider fseries --out /tmp/s4-q-edge-qffu3c3j/out.json",
+      "orbit_reference": {
+        "curve": "canonical_p19_r13",
+        "t": 12,
+        "outputs_405_sha256": "3a2ea2fa7f1db44d434ee0254df5216c05508f8ee2f44c81a422f139f0eacca0",
+        "t_hat": 12,
+        "verify": {
+          "t_hat_P_equals_Q": true
+        },
+        "keys_21_ok": true,
+        "D_analytic_equal": true,
+        "wall_seconds": 0.052222499999516
+      },
+      "orbit_405_match": true,
+      "orbit_t_hat_match": true
+    },
+    {
+      "curve": "larger_p37_r31",
+      "p": 37,
+      "r": 31,
+      "t": 1,
+      "exit_code": 0,
+      "t_is_fourth_root": true,
+      "Q_is_tP": true,
+      "t_hat": 1,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      },
+      "keys_21_ok": true,
+      "D_analytic_equal": true,
+      "K_rank": 323,
+      "K_rows": 328,
+      "B_plane_q_in_plane": true,
+      "B_plane_orth_ok": true,
+      "producer": "fseries",
+      "provider": "s4_fseries_cross_orbit+Hs_inverse",
+      "scalar_path": "label_sums",
+      "outputs_405_sha256": "b0e985606ff55635a9bb6048b7efd79d493d9c64eab88961eaad6b82019dd78b",
+      "outputs_405_matches_DdD": true,
+      "D_sha256": "53b98383d2b731d8fa77a0e0612b1cba6316170c40129def74480d4fb40ae3af",
+      "dD_sha256": "ab4dd72b3a3ee7356b1d38834a3ee699067f68bde114b342d83face28e5c002a",
+      "forbidden": {
+        "r2_plane_scan": 0,
+        "plane_pairs": 0,
+        "direct81_calls": 0,
+        "q_index_used": 0,
+        "cf_frames_calls": 1,
+        "point_table_calls": 1
+      },
+      "wall_seconds": 0.5844596999995701,
+      "cmd": "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python /home/majorplayer/Projects/owf-curve-research-worktrees/brine-loom/scripts/s4_quotientnative_vertical_route.py --p 37 --A 5 --B 11 --P 0 14 --Q 0 14 --r 31 --H 16 --domain full_box --fullbox-provider fseries --out /tmp/s4-q-edge-b_ekz7el/out.json",
+      "orbit_reference": {
+        "curve": "larger_p37_r31",
+        "t": 1,
+        "outputs_405_sha256": "b0e985606ff55635a9bb6048b7efd79d493d9c64eab88961eaad6b82019dd78b",
+        "t_hat": 1,
+        "verify": {
+          "t_hat_P_equals_Q": true
+        },
+        "keys_21_ok": true,
+        "D_analytic_equal": true,
+        "wall_seconds": 0.18329050000011193
+      },
+      "orbit_405_match": true,
+      "orbit_t_hat_match": true
+    },
+    {
+      "curve": "larger_p37_r31",
+      "p": 37,
+      "r": 31,
+      "t": 30,
+      "exit_code": 0,
+      "t_is_fourth_root": true,
+      "Q_is_tP": true,
+      "t_hat": 30,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      },
+      "keys_21_ok": true,
+      "D_analytic_equal": true,
+      "K_rank": 323,
+      "K_rows": 328,
+      "B_plane_q_in_plane": true,
+      "B_plane_orth_ok": true,
+      "producer": "fseries",
+      "provider": "s4_fseries_cross_orbit+Hs_inverse",
+      "scalar_path": "label_sums",
+      "outputs_405_sha256": "c7009268c477735d5608379f34706144611e4528fe544534ce3006556afbe154",
+      "outputs_405_matches_DdD": true,
+      "D_sha256": "53b98383d2b731d8fa77a0e0612b1cba6316170c40129def74480d4fb40ae3af",
+      "dD_sha256": "a79a9a94f5e72a6efb288fd9fe85231e67386b93811e66bc68e7ea61090b4282",
+      "forbidden": {
+        "r2_plane_scan": 0,
+        "plane_pairs": 0,
+        "direct81_calls": 0,
+        "q_index_used": 0,
+        "cf_frames_calls": 1,
+        "point_table_calls": 1
+      },
+      "wall_seconds": 0.5783166000001074,
+      "cmd": "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python /home/majorplayer/Projects/owf-curve-research-worktrees/brine-loom/scripts/s4_quotientnative_vertical_route.py --p 37 --A 5 --B 11 --P 0 14 --Q 0 23 --r 31 --H 16 --domain full_box --fullbox-provider fseries --out /tmp/s4-q-edge-6229xu1x/out.json",
+      "orbit_reference": {
+        "curve": "larger_p37_r31",
+        "t": 30,
+        "outputs_405_sha256": "c7009268c477735d5608379f34706144611e4528fe544534ce3006556afbe154",
+        "t_hat": 30,
+        "verify": {
+          "t_hat_P_equals_Q": true
+        },
+        "keys_21_ok": true,
+        "D_analytic_equal": true,
+        "wall_seconds": 0.1923614000006637
+      },
+      "orbit_405_match": true,
+      "orbit_t_hat_match": true
+    },
+    {
+      "curve": "larger_p67_r73",
+      "p": 67,
+      "r": 73,
+      "t": 1,
+      "exit_code": 0,
+      "t_is_fourth_root": true,
+      "Q_is_tP": true,
+      "t_hat": 1,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      },
+      "keys_21_ok": true,
+      "D_analytic_equal": true,
+      "K_rank": 323,
+      "K_rows": 328,
+      "B_plane_q_in_plane": true,
+      "B_plane_orth_ok": true,
+      "producer": "fseries",
+      "provider": "s4_fseries_cross_orbit+Hs_inverse",
+      "scalar_path": "label_sums",
+      "outputs_405_sha256": "8df89e7ade8262cf1934a84b9ccc31981e8fc8bbffb3b6709e74185c25168105",
+      "outputs_405_matches_DdD": true,
+      "D_sha256": "c7e25277817aa26e8406608b50f8a3152e53caefcb89cf693c3a3f3f0d1cd4c3",
+      "dD_sha256": "6ccb9f11f5799fefcef55e478fd81787c2bd0715e4782d395e5bc6b90f634be4",
+      "forbidden": {
+        "r2_plane_scan": 0,
+        "plane_pairs": 0,
+        "direct81_calls": 0,
+        "q_index_used": 0,
+        "cf_frames_calls": 1,
+        "point_table_calls": 1
+      },
+      "wall_seconds": 0.5500388999998904,
+      "cmd": "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python /home/majorplayer/Projects/owf-curve-research-worktrees/brine-loom/scripts/s4_quotientnative_vertical_route.py --p 67 --A 0 --B 2 --P 2 12 --Q 2 12 --r 73 --H 16 --domain full_box --fullbox-provider fseries --out /tmp/s4-q-edge-yowhdnzr/out.json",
+      "orbit_reference": {
+        "curve": "larger_p67_r73",
+        "t": 1,
+        "outputs_405_sha256": "8df89e7ade8262cf1934a84b9ccc31981e8fc8bbffb3b6709e74185c25168105",
+        "t_hat": 1,
+        "verify": {
+          "t_hat_P_equals_Q": true
+        },
+        "keys_21_ok": true,
+        "D_analytic_equal": true,
+        "wall_seconds": 0.47104269999999815
+      },
+      "orbit_405_match": true,
+      "orbit_t_hat_match": true
+    },
+    {
+      "curve": "larger_p67_r73",
+      "p": 67,
+      "r": 73,
+      "t": 27,
+      "exit_code": 0,
+      "t_is_fourth_root": true,
+      "Q_is_tP": true,
+      "t_hat": 27,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      },
+      "keys_21_ok": true,
+      "D_analytic_equal": true,
+      "K_rank": 323,
+      "K_rows": 328,
+      "B_plane_q_in_plane": true,
+      "B_plane_orth_ok": true,
+      "producer": "fseries",
+      "provider": "s4_fseries_cross_orbit+Hs_inverse",
+      "scalar_path": "label_sums",
+      "outputs_405_sha256": "aad354a8e594b79cdb919fe3e1c5835a40b017724221bc5c1a8744982da4b1d6",
+      "outputs_405_matches_DdD": true,
+      "D_sha256": "c7e25277817aa26e8406608b50f8a3152e53caefcb89cf693c3a3f3f0d1cd4c3",
+      "dD_sha256": "65b532d783354a303327baffc6525b8cb34f31859778ffb0074ec24181d2ff4c",
+      "forbidden": {
+        "r2_plane_scan": 0,
+        "plane_pairs": 0,
+        "direct81_calls": 0,
+        "q_index_used": 0,
+        "cf_frames_calls": 1,
+        "point_table_calls": 1
+      },
+      "wall_seconds": 0.384310500000538,
+      "cmd": "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python /home/majorplayer/Projects/owf-curve-research-worktrees/brine-loom/scripts/s4_quotientnative_vertical_route.py --p 67 --A 0 --B 2 --P 2 12 --Q 55 63 --r 73 --H 16 --domain full_box --fullbox-provider fseries --out /tmp/s4-q-edge-ayp4lpiw/out.json",
+      "orbit_reference": {
+        "curve": "larger_p67_r73",
+        "t": 27,
+        "outputs_405_sha256": "aad354a8e594b79cdb919fe3e1c5835a40b017724221bc5c1a8744982da4b1d6",
+        "t_hat": 27,
+        "verify": {
+          "t_hat_P_equals_Q": true
+        },
+        "keys_21_ok": true,
+        "D_analytic_equal": true,
+        "wall_seconds": 0.4665628000002471
+      },
+      "orbit_405_match": true,
+      "orbit_t_hat_match": true
+    },
+    {
+      "curve": "larger_p67_r73",
+      "p": 67,
+      "r": 73,
+      "t": 46,
+      "exit_code": 0,
+      "t_is_fourth_root": true,
+      "Q_is_tP": true,
+      "t_hat": 46,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      },
+      "keys_21_ok": true,
+      "D_analytic_equal": true,
+      "K_rank": 323,
+      "K_rows": 328,
+      "B_plane_q_in_plane": true,
+      "B_plane_orth_ok": true,
+      "producer": "fseries",
+      "provider": "s4_fseries_cross_orbit+Hs_inverse",
+      "scalar_path": "label_sums",
+      "outputs_405_sha256": "c81f0f7d92c3eb8104391fabc975186d9f2d0f9bf8b920bb4ddbf1c5dbe8123a",
+      "outputs_405_matches_DdD": true,
+      "D_sha256": "c7e25277817aa26e8406608b50f8a3152e53caefcb89cf693c3a3f3f0d1cd4c3",
+      "dD_sha256": "83bdadcc18ddf2ea663e831699c9c68705c2e2b2d36dac0b06e574eb92db3505",
+      "forbidden": {
+        "r2_plane_scan": 0,
+        "plane_pairs": 0,
+        "direct81_calls": 0,
+        "q_index_used": 0,
+        "cf_frames_calls": 1,
+        "point_table_calls": 1
+      },
+      "wall_seconds": 0.5882497000002331,
+      "cmd": "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python /home/majorplayer/Projects/owf-curve-research-worktrees/brine-loom/scripts/s4_quotientnative_vertical_route.py --p 67 --A 0 --B 2 --P 2 12 --Q 55 4 --r 73 --H 16 --domain full_box --fullbox-provider fseries --out /tmp/s4-q-edge-rn3_6mfm/out.json",
+      "orbit_reference": {
+        "curve": "larger_p67_r73",
+        "t": 46,
+        "outputs_405_sha256": "c81f0f7d92c3eb8104391fabc975186d9f2d0f9bf8b920bb4ddbf1c5dbe8123a",
+        "t_hat": 46,
+        "verify": {
+          "t_hat_P_equals_Q": true
+        },
+        "keys_21_ok": true,
+        "D_analytic_equal": true,
+        "wall_seconds": 0.5122707000000446
+      },
+      "orbit_405_match": true,
+      "orbit_t_hat_match": true
+    },
+    {
+      "curve": "larger_p67_r73",
+      "p": 67,
+      "r": 73,
+      "t": 72,
+      "exit_code": 0,
+      "t_is_fourth_root": true,
+      "Q_is_tP": true,
+      "t_hat": 72,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      },
+      "keys_21_ok": true,
+      "D_analytic_equal": true,
+      "K_rank": 323,
+      "K_rows": 328,
+      "B_plane_q_in_plane": true,
+      "B_plane_orth_ok": true,
+      "producer": "fseries",
+      "provider": "s4_fseries_cross_orbit+Hs_inverse",
+      "scalar_path": "label_sums",
+      "outputs_405_sha256": "9879d4ce55f6678447d12da0dd3bd7716ec833fc58762b6ade7cae9ca43aff70",
+      "outputs_405_matches_DdD": true,
+      "D_sha256": "c7e25277817aa26e8406608b50f8a3152e53caefcb89cf693c3a3f3f0d1cd4c3",
+      "dD_sha256": "9b46cc179e24095d1dfab2b7aef9b8ee37aec1b34b3636e5043b1d3246edeb9a",
+      "forbidden": {
+        "r2_plane_scan": 0,
+        "plane_pairs": 0,
+        "direct81_calls": 0,
+        "q_index_used": 0,
+        "cf_frames_calls": 1,
+        "point_table_calls": 1
+      },
+      "wall_seconds": 0.4363592999998218,
+      "cmd": "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python /home/majorplayer/Projects/owf-curve-research-worktrees/brine-loom/scripts/s4_quotientnative_vertical_route.py --p 67 --A 0 --B 2 --P 2 12 --Q 2 55 --r 73 --H 16 --domain full_box --fullbox-provider fseries --out /tmp/s4-q-edge-ux303wv7/out.json",
+      "orbit_reference": {
+        "curve": "larger_p67_r73",
+        "t": 72,
+        "outputs_405_sha256": "9879d4ce55f6678447d12da0dd3bd7716ec833fc58762b6ade7cae9ca43aff70",
+        "t_hat": 72,
+        "verify": {
+          "t_hat_P_equals_Q": true
+        },
+        "keys_21_ok": true,
+        "D_analytic_equal": true,
+        "wall_seconds": 0.5134453999999096
+      },
+      "orbit_405_match": true,
+      "orbit_t_hat_match": true
+    },
+    {
+      "curve": "larger_p313_r349",
+      "p": 313,
+      "r": 349,
+      "t": 1,
+      "exit_code": 0,
+      "t_is_fourth_root": true,
+      "Q_is_tP": true,
+      "t_hat": 1,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      },
+      "keys_21_ok": true,
+      "D_analytic_equal": true,
+      "K_rank": 323,
+      "K_rows": 328,
+      "B_plane_q_in_plane": true,
+      "B_plane_orth_ok": true,
+      "producer": "fseries",
+      "provider": "s4_fseries_cross_orbit+Hs_inverse",
+      "scalar_path": "label_sums",
+      "outputs_405_sha256": "a3cc110ae7c7f9a52150612293b8cb6ddbb6f30f8f8bb95857a0fbb927e7befb",
+      "outputs_405_matches_DdD": true,
+      "D_sha256": "4cd83ac3be29a1f83cd5760faf603397760f9df41a40e89993fd437c8be2b403",
+      "dD_sha256": "b39f27361cf2aca0aa9a20b5f1ce93c3fa7eb40e965b4c47ef68ca74f1c83fc0",
+      "forbidden": {
+        "r2_plane_scan": 0,
+        "plane_pairs": 0,
+        "direct81_calls": 0,
+        "q_index_used": 0,
+        "cf_frames_calls": 1,
+        "point_table_calls": 1
+      },
+      "wall_seconds": 0.6438492999996015,
+      "cmd": "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python /home/majorplayer/Projects/owf-curve-research-worktrees/brine-loom/scripts/s4_quotientnative_vertical_route.py --p 313 --A 0 --B 10 --P 1 18 --Q 1 18 --r 349 --H 16 --domain full_box --fullbox-provider fseries --out /tmp/s4-q-edge-48828p9n/out.json",
+      "orbit_reference": {
+        "curve": "larger_p313_r349",
+        "t": 1,
+        "outputs_405_sha256": "a3cc110ae7c7f9a52150612293b8cb6ddbb6f30f8f8bb95857a0fbb927e7befb",
+        "t_hat": 1,
+        "verify": {
+          "t_hat_P_equals_Q": true
+        },
+        "keys_21_ok": true,
+        "D_analytic_equal": true,
+        "wall_seconds": 14.635786100000587
+      },
+      "orbit_405_match": true,
+      "orbit_t_hat_match": true
+    },
+    {
+      "curve": "larger_p313_r349",
+      "p": 313,
+      "r": 349,
+      "t": 136,
+      "exit_code": 0,
+      "t_is_fourth_root": true,
+      "Q_is_tP": true,
+      "t_hat": 136,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      },
+      "keys_21_ok": true,
+      "D_analytic_equal": true,
+      "K_rank": 323,
+      "K_rows": 328,
+      "B_plane_q_in_plane": true,
+      "B_plane_orth_ok": true,
+      "producer": "fseries",
+      "provider": "s4_fseries_cross_orbit+Hs_inverse",
+      "scalar_path": "label_sums",
+      "outputs_405_sha256": "acb9b88a2504815d33498cad3973669202716ed2395bfa9bc2dee55336af5492",
+      "outputs_405_matches_DdD": true,
+      "D_sha256": "4cd83ac3be29a1f83cd5760faf603397760f9df41a40e89993fd437c8be2b403",
+      "dD_sha256": "374e2beef3a6bd4024bc3e73e0241c73d614e066568e6e507b8f490c45021bac",
+      "forbidden": {
+        "r2_plane_scan": 0,
+        "plane_pairs": 0,
+        "direct81_calls": 0,
+        "q_index_used": 0,
+        "cf_frames_calls": 1,
+        "point_table_calls": 1
+      },
+      "wall_seconds": 0.6468794000002163,
+      "cmd": "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python /home/majorplayer/Projects/owf-curve-research-worktrees/brine-loom/scripts/s4_quotientnative_vertical_route.py --p 313 --A 0 --B 10 --P 1 18 --Q 223 204 --r 349 --H 16 --domain full_box --fullbox-provider fseries --out /tmp/s4-q-edge-4snjqc_a/out.json",
+      "orbit_reference": {
+        "curve": "larger_p313_r349",
+        "t": 136,
+        "outputs_405_sha256": "acb9b88a2504815d33498cad3973669202716ed2395bfa9bc2dee55336af5492",
+        "t_hat": 136,
+        "verify": {
+          "t_hat_P_equals_Q": true
+        },
+        "keys_21_ok": true,
+        "D_analytic_equal": true,
+        "wall_seconds": 15.2121946999996
+      },
+      "orbit_405_match": true,
+      "orbit_t_hat_match": true
+    },
+    {
+      "curve": "larger_p313_r349",
+      "p": 313,
+      "r": 349,
+      "t": 213,
+      "exit_code": 0,
+      "t_is_fourth_root": true,
+      "Q_is_tP": true,
+      "t_hat": 213,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      },
+      "keys_21_ok": true,
+      "D_analytic_equal": true,
+      "K_rank": 323,
+      "K_rows": 328,
+      "B_plane_q_in_plane": true,
+      "B_plane_orth_ok": true,
+      "producer": "fseries",
+      "provider": "s4_fseries_cross_orbit+Hs_inverse",
+      "scalar_path": "label_sums",
+      "outputs_405_sha256": "a10d707c8ea51c31c518ae0e95c7a183d02f2335e822946aa0b170e4eeb321ba",
+      "outputs_405_matches_DdD": true,
+      "D_sha256": "4cd83ac3be29a1f83cd5760faf603397760f9df41a40e89993fd437c8be2b403",
+      "dD_sha256": "ecdc087e471611f0d7b1d791e055cb345176d3daa2369b0734e1000b60cf6570",
+      "forbidden": {
+        "r2_plane_scan": 0,
+        "plane_pairs": 0,
+        "direct81_calls": 0,
+        "q_index_used": 0,
+        "cf_frames_calls": 1,
+        "point_table_calls": 1
+      },
+      "wall_seconds": 1.0423107000005984,
+      "cmd": "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python /home/majorplayer/Projects/owf-curve-research-worktrees/brine-loom/scripts/s4_quotientnative_vertical_route.py --p 313 --A 0 --B 10 --P 1 18 --Q 223 109 --r 349 --H 16 --domain full_box --fullbox-provider fseries --out /tmp/s4-q-edge-pvbuybpo/out.json",
+      "orbit_reference": {
+        "curve": "larger_p313_r349",
+        "t": 213,
+        "outputs_405_sha256": "a10d707c8ea51c31c518ae0e95c7a183d02f2335e822946aa0b170e4eeb321ba",
+        "t_hat": 213,
+        "verify": {
+          "t_hat_P_equals_Q": true
+        },
+        "keys_21_ok": true,
+        "D_analytic_equal": true,
+        "wall_seconds": 14.799597400000494
+      },
+      "orbit_405_match": true,
+      "orbit_t_hat_match": true
+    },
+    {
+      "curve": "larger_p313_r349",
+      "p": 313,
+      "r": 349,
+      "t": 348,
+      "exit_code": 0,
+      "t_is_fourth_root": true,
+      "Q_is_tP": true,
+      "t_hat": 348,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      },
+      "keys_21_ok": true,
+      "D_analytic_equal": true,
+      "K_rank": 323,
+      "K_rows": 328,
+      "B_plane_q_in_plane": true,
+      "B_plane_orth_ok": true,
+      "producer": "fseries",
+      "provider": "s4_fseries_cross_orbit+Hs_inverse",
+      "scalar_path": "label_sums",
+      "outputs_405_sha256": "addec6d963364572c6ac8f5f1abddb9688417ab228f2a99346f18e3065605053",
+      "outputs_405_matches_DdD": true,
+      "D_sha256": "4cd83ac3be29a1f83cd5760faf603397760f9df41a40e89993fd437c8be2b403",
+      "dD_sha256": "ec8ee2f5c1c622aa0e3e9266848455017ee23ced5e05f5c49735e69e69918e29",
+      "forbidden": {
+        "r2_plane_scan": 0,
+        "plane_pairs": 0,
+        "direct81_calls": 0,
+        "q_index_used": 0,
+        "cf_frames_calls": 1,
+        "point_table_calls": 1
+      },
+      "wall_seconds": 1.066182700000354,
+      "cmd": "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python /home/majorplayer/Projects/owf-curve-research-worktrees/brine-loom/scripts/s4_quotientnative_vertical_route.py --p 313 --A 0 --B 10 --P 1 18 --Q 1 295 --r 349 --H 16 --domain full_box --fullbox-provider fseries --out /tmp/s4-q-edge-mxwtjcql/out.json",
+      "orbit_reference": {
+        "curve": "larger_p313_r349",
+        "t": 348,
+        "outputs_405_sha256": "addec6d963364572c6ac8f5f1abddb9688417ab228f2a99346f18e3065605053",
+        "t_hat": 348,
+        "verify": {
+          "t_hat_P_equals_Q": true
+        },
+        "keys_21_ok": true,
+        "D_analytic_equal": true,
+        "wall_seconds": 14.871751800000311
+      },
+      "orbit_405_match": true,
+      "orbit_t_hat_match": true
+    },
+    {
+      "curve": "larger_p1033_r1087",
+      "p": 1033,
+      "r": 1087,
+      "t": 1,
+      "exit_code": 0,
+      "t_is_fourth_root": true,
+      "Q_is_tP": true,
+      "t_hat": 1,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      },
+      "keys_21_ok": true,
+      "D_analytic_equal": true,
+      "K_rank": 323,
+      "K_rows": 328,
+      "B_plane_q_in_plane": true,
+      "B_plane_orth_ok": true,
+      "producer": "fseries",
+      "provider": "s4_fseries_cross_orbit+Hs_inverse",
+      "scalar_path": "label_sums",
+      "outputs_405_sha256": "8da106bd2eb7dbec50f2fbde69d6ae7016462a35df0565c22d1fc333ab3eae87",
+      "outputs_405_matches_DdD": true,
+      "D_sha256": "810015909e53d4fd2355eb52d4060f1297ed9a3052065e5b971868843398ad60",
+      "dD_sha256": "e9b7c9b82da5104a0759633af153f5367273dc50ea2a02550d2d5612111b2b52",
+      "forbidden": {
+        "r2_plane_scan": 0,
+        "plane_pairs": 0,
+        "direct81_calls": 0,
+        "q_index_used": 0,
+        "cf_frames_calls": 1,
+        "point_table_calls": 1
+      },
+      "wall_seconds": 2.3860937999997986,
+      "cmd": "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python /home/majorplayer/Projects/owf-curve-research-worktrees/brine-loom/scripts/s4_quotientnative_vertical_route.py --p 1033 --A 0 --B 5 --P 1 218 --Q 1 218 --r 1087 --H 16 --domain full_box --fullbox-provider fseries --out /tmp/s4-q-edge-2t__4up6/out.json",
+      "orbit_reference": null,
+      "orbit_405_match": null,
+      "orbit_t_hat_match": null
+    },
+    {
+      "curve": "larger_p1033_r1087",
+      "p": 1033,
+      "r": 1087,
+      "t": 1086,
+      "exit_code": 0,
+      "t_is_fourth_root": true,
+      "Q_is_tP": true,
+      "t_hat": 1086,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      },
+      "keys_21_ok": true,
+      "D_analytic_equal": true,
+      "K_rank": 323,
+      "K_rows": 328,
+      "B_plane_q_in_plane": true,
+      "B_plane_orth_ok": true,
+      "producer": "fseries",
+      "provider": "s4_fseries_cross_orbit+Hs_inverse",
+      "scalar_path": "label_sums",
+      "outputs_405_sha256": "24e2e117612284396ec829559e3e2597155026400f6e67abb6e393272395f388",
+      "outputs_405_matches_DdD": true,
+      "D_sha256": "810015909e53d4fd2355eb52d4060f1297ed9a3052065e5b971868843398ad60",
+      "dD_sha256": "371d29bd45385fcb3b577644774617453ef6e430d9ede2e36e6490ce6a97f658",
+      "forbidden": {
+        "r2_plane_scan": 0,
+        "plane_pairs": 0,
+        "direct81_calls": 0,
+        "q_index_used": 0,
+        "cf_frames_calls": 1,
+        "point_table_calls": 1
+      },
+      "wall_seconds": 2.164273599999433,
+      "cmd": "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python /home/majorplayer/Projects/owf-curve-research-worktrees/brine-loom/scripts/s4_quotientnative_vertical_route.py --p 1033 --A 0 --B 5 --P 1 218 --Q 1 815 --r 1087 --H 16 --domain full_box --fullbox-provider fseries --out /tmp/s4-q-edge-55j_m2ck/out.json",
+      "orbit_reference": null,
+      "orbit_405_match": null,
+      "orbit_t_hat_match": null
+    },
+    {
+      "curve": "p15_p16477_r16693",
+      "p": 16477,
+      "r": 16693,
+      "t": 1,
+      "exit_code": 0,
+      "t_is_fourth_root": true,
+      "Q_is_tP": true,
+      "t_hat": 1,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      },
+      "keys_21_ok": true,
+      "D_analytic_equal": true,
+      "K_rank": 323,
+      "K_rows": 328,
+      "B_plane_q_in_plane": true,
+      "B_plane_orth_ok": true,
+      "producer": "fseries",
+      "provider": "s4_fseries_cross_orbit+Hs_inverse",
+      "scalar_path": "label_sums",
+      "outputs_405_sha256": "7ae7d8fa1876238121088d50640ff0c362b0bc03d61cf4763edd03e194ce9625",
+      "outputs_405_matches_DdD": true,
+      "D_sha256": "152ce18adfc11b9ea1694214dcde45feddf0f1c2c314e8be243ef705b2895aa4",
+      "dD_sha256": "06c995ec1b4457b28b6dfc159a45bd09f778513183a668bc40cf8838609e4cbf",
+      "forbidden": {
+        "r2_plane_scan": 0,
+        "plane_pairs": 0,
+        "direct81_calls": 0,
+        "q_index_used": 0,
+        "cf_frames_calls": 1,
+        "point_table_calls": 1
+      },
+      "wall_seconds": 9.984770799999751,
+      "cmd": "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python /home/majorplayer/Projects/owf-curve-research-worktrees/brine-loom/scripts/s4_quotientnative_vertical_route.py --p 16477 --A 0 --B 2 --P 14928 11036 --Q 14928 11036 --r 16693 --H 16 --domain full_box --fullbox-provider fseries --out /tmp/s4-q-edge-qtn__v01/out.json",
+      "orbit_reference": null,
+      "orbit_405_match": null,
+      "orbit_t_hat_match": null
+    },
+    {
+      "curve": "p15_p16477_r16693",
+      "p": 16477,
+      "r": 16693,
+      "t": 5349,
+      "exit_code": 0,
+      "t_is_fourth_root": true,
+      "Q_is_tP": true,
+      "t_hat": 5349,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      },
+      "keys_21_ok": true,
+      "D_analytic_equal": true,
+      "K_rank": 323,
+      "K_rows": 328,
+      "B_plane_q_in_plane": true,
+      "B_plane_orth_ok": true,
+      "producer": "fseries",
+      "provider": "s4_fseries_cross_orbit+Hs_inverse",
+      "scalar_path": "label_sums",
+      "outputs_405_sha256": "27bc5d4808c6ba95adb6f1cac2a89021d6ee0b66bafe75f6d8f53ce94782bafb",
+      "outputs_405_matches_DdD": true,
+      "D_sha256": "152ce18adfc11b9ea1694214dcde45feddf0f1c2c314e8be243ef705b2895aa4",
+      "dD_sha256": "f3619ecf3fbc36f313a4d0dc94954be21416301df59a5f7492d43fab3dad4dc4",
+      "forbidden": {
+        "r2_plane_scan": 0,
+        "plane_pairs": 0,
+        "direct81_calls": 0,
+        "q_index_used": 0,
+        "cf_frames_calls": 1,
+        "point_table_calls": 1
+      },
+      "wall_seconds": 8.582901400000083,
+      "cmd": "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python /home/majorplayer/Projects/owf-curve-research-worktrees/brine-loom/scripts/s4_quotientnative_vertical_route.py --p 16477 --A 0 --B 2 --P 14928 11036 --Q 13892 4749 --r 16693 --H 16 --domain full_box --fullbox-provider fseries --out /tmp/s4-q-edge-lbh83bdk/out.json",
+      "orbit_reference": null,
+      "orbit_405_match": null,
+      "orbit_t_hat_match": null
+    },
+    {
+      "curve": "p15_p16477_r16693",
+      "p": 16477,
+      "r": 16693,
+      "t": 11344,
+      "exit_code": 0,
+      "t_is_fourth_root": true,
+      "Q_is_tP": true,
+      "t_hat": 11344,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      },
+      "keys_21_ok": true,
+      "D_analytic_equal": true,
+      "K_rank": 323,
+      "K_rows": 328,
+      "B_plane_q_in_plane": true,
+      "B_plane_orth_ok": true,
+      "producer": "fseries",
+      "provider": "s4_fseries_cross_orbit+Hs_inverse",
+      "scalar_path": "label_sums",
+      "outputs_405_sha256": "8da62f0110bfc22d55f83b5c97e0124fb8c4eb430b83802b8c0d3827c6d180fb",
+      "outputs_405_matches_DdD": true,
+      "D_sha256": "152ce18adfc11b9ea1694214dcde45feddf0f1c2c314e8be243ef705b2895aa4",
+      "dD_sha256": "7cedf29a1e8a15e855aafd157be91aa8ed58ee0312d382f4f853e9c6ef974160",
+      "forbidden": {
+        "r2_plane_scan": 0,
+        "plane_pairs": 0,
+        "direct81_calls": 0,
+        "q_index_used": 0,
+        "cf_frames_calls": 1,
+        "point_table_calls": 1
+      },
+      "wall_seconds": 9.515982500000064,
+      "cmd": "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python /home/majorplayer/Projects/owf-curve-research-worktrees/brine-loom/scripts/s4_quotientnative_vertical_route.py --p 16477 --A 0 --B 2 --P 14928 11036 --Q 13892 11728 --r 16693 --H 16 --domain full_box --fullbox-provider fseries --out /tmp/s4-q-edge-8wx_cxsp/out.json",
+      "orbit_reference": null,
+      "orbit_405_match": null,
+      "orbit_t_hat_match": null
+    },
+    {
+      "curve": "p15_p16477_r16693",
+      "p": 16477,
+      "r": 16693,
+      "t": 16692,
+      "exit_code": 0,
+      "t_is_fourth_root": true,
+      "Q_is_tP": true,
+      "t_hat": 16692,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      },
+      "keys_21_ok": true,
+      "D_analytic_equal": true,
+      "K_rank": 323,
+      "K_rows": 328,
+      "B_plane_q_in_plane": true,
+      "B_plane_orth_ok": true,
+      "producer": "fseries",
+      "provider": "s4_fseries_cross_orbit+Hs_inverse",
+      "scalar_path": "label_sums",
+      "outputs_405_sha256": "3bf970276c5cdc27497505f732a2f6b47cd79b1d9ec20f1d624216ccc562f783",
+      "outputs_405_matches_DdD": true,
+      "D_sha256": "152ce18adfc11b9ea1694214dcde45feddf0f1c2c314e8be243ef705b2895aa4",
+      "dD_sha256": "41dfe449ae10f76fb3622367b23ca76c6464578c3edc9af93c7bbe834e02009e",
+      "forbidden": {
+        "r2_plane_scan": 0,
+        "plane_pairs": 0,
+        "direct81_calls": 0,
+        "q_index_used": 0,
+        "cf_frames_calls": 1,
+        "point_table_calls": 1
+      },
+      "wall_seconds": 13.494307599999956,
+      "cmd": "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python /home/majorplayer/Projects/owf-curve-research-worktrees/brine-loom/scripts/s4_quotientnative_vertical_route.py --p 16477 --A 0 --B 2 --P 14928 11036 --Q 14928 5441 --r 16693 --H 16 --domain full_box --fullbox-provider fseries --out /tmp/s4-q-edge-te1w252q/out.json",
+      "orbit_reference": null,
+      "orbit_405_match": null,
+      "orbit_t_hat_match": null
+    }
+  ],
+  "lift_group_controls": [
+    {
+      "curve": "canonical_p19_r13",
+      "p": 19,
+      "r": 13,
+      "r_mod_4": 1,
+      "q_minus_p_lift_R_is_O": true,
+      "q_minus_p_k6_controls": true,
+      "q_minus_p_fdual_matches_periodic": true,
+      "fourth_root_controls": [
+        {
+          "t": 1,
+          "distinct_projective_lines": 2,
+          "duplicate_lines": true,
+          "G_size": 288,
+          "all_G_perms_bijective": true
+        },
+        {
+          "t": 5,
+          "distinct_projective_lines": 2,
+          "duplicate_lines": true,
+          "G_size": 288,
+          "all_G_perms_bijective": true
+        },
+        {
+          "t": 8,
+          "distinct_projective_lines": 2,
+          "duplicate_lines": true,
+          "G_size": 288,
+          "all_G_perms_bijective": true
+        },
+        {
+          "t": 12,
+          "distinct_projective_lines": 2,
+          "duplicate_lines": true,
+          "G_size": 288,
+          "all_G_perms_bijective": true
+        }
+      ]
+    },
+    {
+      "curve": "larger_p37_r31",
+      "p": 37,
+      "r": 31,
+      "r_mod_4": 3,
+      "q_minus_p_lift_R_is_O": true,
+      "q_minus_p_k6_controls": true,
+      "q_minus_p_fdual_matches_periodic": true,
+      "fourth_root_controls": [
+        {
+          "t": 1,
+          "distinct_projective_lines": 4,
+          "duplicate_lines": false,
+          "G_size": 8,
+          "all_G_perms_bijective": true
+        },
+        {
+          "t": 30,
+          "distinct_projective_lines": 4,
+          "duplicate_lines": false,
+          "G_size": 8,
+          "all_G_perms_bijective": true
+        }
+      ]
+    },
+    {
+      "curve": "larger_p67_r73",
+      "p": 67,
+      "r": 73,
+      "r_mod_4": 1,
+      "q_minus_p_lift_R_is_O": true,
+      "q_minus_p_k6_controls": true,
+      "q_minus_p_fdual_matches_periodic": true,
+      "fourth_root_controls": [
+        {
+          "t": 1,
+          "distinct_projective_lines": 2,
+          "duplicate_lines": true,
+          "G_size": 288,
+          "all_G_perms_bijective": true
+        },
+        {
+          "t": 27,
+          "distinct_projective_lines": 2,
+          "duplicate_lines": true,
+          "G_size": 288,
+          "all_G_perms_bijective": true
+        },
+        {
+          "t": 46,
+          "distinct_projective_lines": 2,
+          "duplicate_lines": true,
+          "G_size": 288,
+          "all_G_perms_bijective": true
+        },
+        {
+          "t": 72,
+          "distinct_projective_lines": 2,
+          "duplicate_lines": true,
+          "G_size": 288,
+          "all_G_perms_bijective": true
+        }
+      ]
+    },
+    {
+      "curve": "larger_p313_r349",
+      "p": 313,
+      "r": 349,
+      "r_mod_4": 1,
+      "q_minus_p_lift_R_is_O": true,
+      "q_minus_p_k6_controls": true,
+      "q_minus_p_fdual_matches_periodic": true,
+      "fourth_root_controls": [
+        {
+          "t": 1,
+          "distinct_projective_lines": 2,
+          "duplicate_lines": true,
+          "G_size": 288,
+          "all_G_perms_bijective": true
+        },
+        {
+          "t": 136,
+          "distinct_projective_lines": 2,
+          "duplicate_lines": true,
+          "G_size": 288,
+          "all_G_perms_bijective": true
+        },
+        {
+          "t": 213,
+          "distinct_projective_lines": 2,
+          "duplicate_lines": true,
+          "G_size": 288,
+          "all_G_perms_bijective": true
+        },
+        {
+          "t": 348,
+          "distinct_projective_lines": 2,
+          "duplicate_lines": true,
+          "G_size": 288,
+          "all_G_perms_bijective": true
+        }
+      ]
+    },
+    {
+      "curve": "larger_p1033_r1087",
+      "p": 1033,
+      "r": 1087,
+      "r_mod_4": 3,
+      "q_minus_p_lift_R_is_O": true,
+      "q_minus_p_k6_controls": true,
+      "q_minus_p_fdual_matches_periodic": true,
+      "fourth_root_controls": [
+        {
+          "t": 1,
+          "distinct_projective_lines": 4,
+          "duplicate_lines": false,
+          "G_size": 24,
+          "all_G_perms_bijective": true
+        },
+        {
+          "t": 1086,
+          "distinct_projective_lines": 4,
+          "duplicate_lines": false,
+          "G_size": 24,
+          "all_G_perms_bijective": true
+        }
+      ]
+    },
+    {
+      "curve": "p15_p16477_r16693",
+      "p": 16477,
+      "r": 16693,
+      "r_mod_4": 1,
+      "q_minus_p_lift_R_is_O": true,
+      "q_minus_p_k6_controls": true,
+      "q_minus_p_fdual_matches_periodic": true,
+      "fourth_root_controls": [
+        {
+          "t": 1,
+          "distinct_projective_lines": 2,
+          "duplicate_lines": true,
+          "G_size": 288,
+          "all_G_perms_bijective": true
+        },
+        {
+          "t": 5349,
+          "distinct_projective_lines": 2,
+          "duplicate_lines": true,
+          "G_size": 288,
+          "all_G_perms_bijective": true
+        },
+        {
+          "t": 11344,
+          "distinct_projective_lines": 2,
+          "duplicate_lines": true,
+          "G_size": 288,
+          "all_G_perms_bijective": true
+        },
+        {
+          "t": 16692,
+          "distinct_projective_lines": 2,
+          "duplicate_lines": true,
+          "G_size": 288,
+          "all_G_perms_bijective": true
+        }
+      ]
+    }
+  ],
+  "perturbed_q_controls": [
+    {
+      "curve": "canonical_p19_r13",
+      "t": 2,
+      "exit_code": 0,
+      "t_hat": 2,
+      "t_hat_equals_t": true,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      }
+    },
+    {
+      "curve": "larger_p37_r31",
+      "t": 7,
+      "exit_code": 0,
+      "t_hat": 7,
+      "t_hat_equals_t": true,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      }
+    },
+    {
+      "curve": "larger_p67_r73",
+      "t": 11,
+      "exit_code": 0,
+      "t_hat": 11,
+      "t_hat_equals_t": true,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      }
+    }
+  ],
+  "scope": {
+    "edge_set": "fourth roots of unity t in F_r^*: [1,-1] for r=3 mod 4; [1,sqrt(-1),-sqrt(-1),-1] for r=1 mod 4",
+    "route": "public full_box CLI with default Fseries label-sum provider; no orbit/direct fallback",
+    "orbit_405_parity": "p19..p313 only (p1033/p15 405 has no independent orbit oracle here; scalar/DdD/keys/K/B exact)",
+    "no_64bit_claim": true,
+    "no_sub_r2_field_op_claim": true
+  },
+  "resources": {
+    "wall_seconds": 127.22052050000002,
+    "peak_rss_kib": 316052
+  },
+  "tool_versions": {
+    "python": "3.14.10",
+    "numpy": "2.5.5"
+  },
+  "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python scripts/s4_public_q_edge_repair.py"
+}

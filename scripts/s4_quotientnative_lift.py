@@ -348,8 +348,6 @@ class QuotientNativeFrameLift:
         self.p_dtype = jm._dtype_for_p(self.p)
         self.quat = fast_quat_basis(self.r)
         self.R = ec_add(self.p, self.A, self.P, self.Q)
-        if self.R is None:
-            raise ValueError("P+Q=O not supported by this lift")
         self.base_calls = 0
         self.psi_builds = 0
         self.psi_calls = 0
@@ -365,6 +363,11 @@ class QuotientNativeFrameLift:
         self.w_P = None
         self.k6_indices = None
         for key, T in (((1, 0), self.P), ((0, 1), self.Q), ((1, 1), self.R)):
+            if T is None:
+                # P+Q=O: the origin frame is the unit value frame with
+                # canonical derivative (0,1,0), matching _fdual(0,0).
+                self.base[key] = ((0, 0, 1), (0, 1, 0))
+                continue
             c, dc, w, z0, psi, pcalls = self._base_frame(T)
             self.base[key] = (c, dc)
             self.psi_calls += pcalls
