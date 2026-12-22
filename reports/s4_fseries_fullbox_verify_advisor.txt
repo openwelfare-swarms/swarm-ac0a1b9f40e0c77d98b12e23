@@ -1,0 +1,84 @@
+**The stated premises are insufficient to establish a subquadratic contraction.** In particular, an unrestricted scalar table `fac` has \(r^2\) independent entries. Taking \(C(t)=(1,0,0)\) makes \(V_{1111}=\sum_{h,j}\mathrm{fac}(h,j)\), which requires reading every entry in the worst case unless additional structure or preprocessing is assumed.
+
+Also, the four variation tables \(\partial_k C\) must be specified explicitly; a finite table alone does not determine derivatives.
+
+### 1. Parity and verification
+
+**Small instances:**
+
+- Implement an independent direct evaluator using exact integer arithmetic with reduction modulo \(p\).
+- Enumerate every ordered pair \(0\le h,j<r\).
+- Compute all four linear forms independently.
+- Evaluate the tensor and its four first variations directly, using the product rule.
+- Compare all **405 individual residues**, requiring zero mismatches.
+- Include constant, sparse, asymmetric, zero-weight, and boundary-heavy inputs.
+
+**Moderate/large instances:**
+
+Require a proved recursion invariant, independently checked input tables, exact support enumeration, multiplicity certificates, and verification of every recursive transition. Sampled comparisons provide additional evidence, not universal parity.
+
+For arbitrary `fac`, a subquadratic verification claim additionally requires a justified representation or authenticated preprocessing assumption. A small terminal support alone is insufficient.
+
+### 2. Structural identities and negative controls
+
+For integer-valued keys,
+
+\[
+2T-Y^2=4(h-j)^2,
+\qquad
+h,j=\frac{Y\pm\sqrt{2T-Y^2}}4.
+\]
+
+Thus a valid key requires exact square, divisibility, and range checks. It identifies at most two ordered pairs. For modular keys, the analogous reconstruction requires odd \(r\); handle \(r=2\) separately.
+
+The verifier must establish:
+
+- **Coverage:** every original ordered pair contributes exactly once, accounting for multiplicities.
+- **Recursion:** each parent contribution equals the weighted sum of its children.
+- **Boundaries:** adjacent intervals form an exact partition, with consistent endpoint conventions.
+- **Symmetry:** off-diagonal contributions are \(F(h,j)+F(j,h)\), not automatically \(2F(h,j)\). Diagonal contributions occur once.
+- **Periodicity:** \(L_i(h+ar,j+br)=L_i(h,j)\pmod r\). Integer-valued keys themselves are not periodic.
+- **Terminal support:** independently reproduce the inclusive count
+  \[
+  \sum_{x=0}^{\lfloor\sqrt{2W_l^2}\rfloor}
+  \left(1+\lfloor\sqrt{2W_l^2-x^2}\rfloor\right).
+  \]
+
+| Injected defect | Decisive negative control |
+|---|---|
+| Dropped weight | Single nonzero scalar-table entry |
+| Wrong sign | Asymmetric inputs with nonzero expected contribution, odd \(p\) |
+| Omitted terminal point | Exact support-set difference and boundary enumeration |
+| Shifted period | Nonconstant tables and nonzero linear-form coefficients |
+| Stale cache | Change one input between successive evaluations; compare with cold execution |
+| Hidden \(r^2\) scan | Instrument loop iterations, table accesses, allocations and preprocessing |
+
+The ladder specifies widths, not a proof of contribution preservation.
+
+### 3. Independent work accounting
+
+Report separate counters for:
+
+| Category | Required measurement |
+|---|---|
+| Support | Distinct points and total visits, including repeated visits |
+| Field arithmetic | Multiplications, additions, inversions and reductions |
+| Tensor assembly | Actual products, including reuse; \(9+27+81=117\) for sequential assembly |
+| Variations | All product-rule terms and their accumulation |
+| Setup | Table generation, scalar-weight preparation, frames and linear-form rows |
+| Recursion | Transitions, boundary corrections and block accumulation |
+| Memory | Peak live bytes, persistent tables and cache size |
+| Verification | Separate reference, certificate and checking costs |
+
+Measure cold-start and warm-cache execution separately. Account for all generated or loaded tables. Check scaling across multiple \(r\), and reconcile reported work against instrumented accesses and arithmetic counts.
+
+A ratio \(T(r)/r^2<1\) establishes **support-count reduction only**, not total-work reduction or asymptotic complexity.
+
+### 4. Honest status wording
+
+- **Small:** “Verified exact parity of all 405 outputs on the enumerated instances.”
+- **Moderate/large:** “Structural and support checks passed; direct full-box parity was not independently established.” Upgrade only if an exact equivalence proof closes that gap.
+- **Wide arithmetic:** “Verified the specified wide-arithmetic operations against an independent arbitrary-precision reference; full 405-output contraction remains unverified.”
+- **Complexity:** “Observed reduced terminal support; end-to-end subquadratic work has not been established.”
+
+**Overall status from the premises alone: not verified.** The missing recursive transition identities, unrestricted scalar-table cost, and unspecified variations prevent a stronger conclusion.

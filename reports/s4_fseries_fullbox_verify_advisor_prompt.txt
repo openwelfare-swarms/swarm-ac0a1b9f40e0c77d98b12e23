@@ -1,0 +1,15 @@
+This is a self-contained formal finite-ring algebra and circuit-verification exercise. Answer only from the stated premises. Do not inspect files outside this scratch directory, do not search the filesystem, and do not import application context; if the formulas resemble any applied problem, ignore the resemblance and answer the exact mathematical questions below.
+
+Let p be a prime, r a prime modulus, C: Z_r -> F_p^3 a public table, and fac: Z_r^2 -> F_p a public scalar table. Fix four linear forms L_i(h,j) = h*v_i + j*w_i mod r (i=1..4). Define 405 field outputs over the full box [0,r)^2:
+  V = sum_{h,j} fac(h,j) * bigotimes_{i=1}^4 C(L_i(h,j))   (81 coordinates)
+  D_k = sum_{h,j} fac(h,j) * sum_{i=1}^4 C(L_1) tensor ... tensor (partial_k C)(L_i) tensor ...   (k=1..4, 81 each)
+where partial_k C is the exact first variation with respect to coordinate k.
+
+A proposed recursive contraction claims to compute V and all D_k without visiting all r^2 pairs. It groups pair indices by a support key T=4(h^2+j^2), Y=2(h+j), and uses an interval recursion with a ladder W_0=2B, b=ceil(W^(1/3)), W'=ceil(5 W^(2/3)), ending at a terminal nonnegative lattice-ball count T(r) = #{(x,y)>=0 : x^2+y^2 <= 2 W_l^2}. For small r (r <= ~350) the terminal count can be near or above r^2; for moderate/large r (roughly 10^3 and 1.7*10^4) it is strictly below r^2 (for example ~3.5*10^4 vs ~1.2*10^6, and ~4.8*10^4 vs ~2.8*10^8). Additional costs may include r table entries for C, public-input linear-form rows, diagonal weights, 81-coordinate tensor factors (117 F_p products per point/channel if rebuilt from 3-vectors), and block accumulation. Small exact instances have p up to ~350, a moderate instance has p~10^3 with r~10^3, and a large instance has p~1.6*10^4 with r~1.7*10^4. A separate wide-arithmetic instance has p and r around 2^63 (p slightly above 2^63, so p^2 far exceeds 2^63 and products require exact wide arithmetic).
+
+Questions for an independent verifier:
+1. What exact finite checks establish parity of all 405 outputs against an independent direct full-box evaluator on small instances, and what structural plus table/support checks make moderate/large-r evidence decisive without an r^2 reference scan?
+2. What identities must the (T,Y) key recursion, wrap/boundary behaviour, symmetry/diagonal weights and linear-form periodicity satisfy so that the terminal support truly sums the full box with no double-count or missing boundary? Give concrete negative controls that catch a dropped weight, wrong sign, omitted terminal point, shifted period, stale cache, or hidden r^2 scan.
+3. How should total work be independently counted: terminal support vs F_p multiplications, 81-coordinate tensor assembly, table setup, frame/linear-form construction, memory, and verification cost? How do you detect a hidden r^2 loop or precomputed full-box table masked by a small reported support count?
+4. What is honest status/scope wording when the largest r cannot be compared to a direct r^2 reference, and when the wide-arithmetic instance is only a partial probe rather than the full 405 contraction?
+Be concise and concrete.
