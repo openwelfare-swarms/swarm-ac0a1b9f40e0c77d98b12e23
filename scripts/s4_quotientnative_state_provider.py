@@ -50,6 +50,7 @@ import geom_e2e_full as full
 import geom_e2e_prototype as base
 import s4_k4_cp_term_compression as jm
 import s4_k4_jet_contraction_fusion as fusion
+import s4_quotientnative_lift as qlift
 import s4_jet_direct_output_contraction as jd
 import s4_global_jet_sufficiency as wg
 
@@ -270,7 +271,7 @@ def _build_blocks(res, calls, p):
     }
 
 
-def quotient_native_F_Q(p, A, B, P, Q, r, H):
+def quotient_native_F_Q_scaffold(p, A, B, P, Q, r, H):
     """Public quotient-native terminal state provider."""
     t0 = time.perf_counter()
     p, A, B, r, H = int(p), int(A), int(B), int(r), int(H)
@@ -429,6 +430,205 @@ def quotient_native_F_Q(p, A, B, P, Q, r, H):
             "source": "deep.fast_k + _lift_from_Kfast (no dense cf.get_tensor inside provider)",
             "provider_cf_get_tensor_wrapper_calls": int(get_tensor_calls),
             "dense_cf_get_tensor_calls": 0,
+        },
+        "forward_jet_pairs": int(pairs),
+        "recurrence_wall_seconds": float(wall),
+        "wall_seconds": round(time.perf_counter() - t0, 6),
+        "payload_sha256": hashlib.sha256(
+            np.ascontiguousarray(payload, dtype=np.int64).tobytes()
+        ).hexdigest(),
+    }
+
+
+def quotient_native_F_Q(p, A, B, P, Q, r, H):
+    """Public quotient-native terminal state provider using the O(log r) lift."""
+    t0 = time.perf_counter()
+    p, A, B, r, H = int(p), int(A), int(B), int(r), int(H)
+    P = tuple(int(x) for x in P)
+    Q = tuple(int(x) for x in Q)
+    lift = qlift.QuotientNativeFrameLift(p, A, B, P, Q, r)
+    counters = {
+        "materialize_jets_calls": 0,
+        "materialize_jets_elements": 0,
+        "normalize_calls": 0,
+        "normalize_input_terms": 0,
+        "normalize_output_terms": 0,
+        "pivot_eval_calls": 0,
+        "pivot_eval_terms": 0,
+        "first_nonzero_calls": 0,
+        "pivot_indices_scanned": 0,
+    }
+    frame_calls = {"calls": 0, "table_builds": 0, "table_entries": 0}
+    plane_calls = {"calls": 0, "point_table_entries": 0}
+    get_tensor_calls = 0
+    plane_idx_calls = 0
+    frame_mono_calls = 0
+    calls = {}
+    orig_norm = jm.normalize_jets
+    orig_mat = jm.materialize_jets
+    orig_frames = cf.frames
+    orig_get = cf.get_tensor
+    orig_plane = jm.plane_vmod_wmod
+    orig_eval = fusion.eval_jets_at_index
+    orig_first = fusion.first_nonzero_index
+
+    def frames_wrap(*args, **kwargs):
+        frame_calls["calls"] += 1
+        return orig_frames(*args, **kwargs)
+
+    def plane_wrap(*args, **kwargs):
+        plane_calls["calls"] += 1
+        return orig_plane(*args, **kwargs)
+
+    def get_wrap(*args, **kwargs):
+        nonlocal get_tensor_calls
+        get_tensor_calls += 1
+        return orig_get(*args, **kwargs)
+
+    def plane_idx_wrap(u1, u2):
+        nonlocal plane_idx_calls
+        plane_idx_calls += 1
+        return lift.plane_idx(u1, u2)
+
+    def frame_mono_wrap(D, pair):
+        nonlocal frame_mono_calls
+        frame_mono_calls += 1
+        return lift.frame_monomials(D, pair)
+
+    def norm_wrap(terms, pp):
+        out = orig_norm(terms, pp)
+        calls[id(out)] = (terms, out)
+        counters["normalize_calls"] += 1
+        counters["normalize_input_terms"] += len(terms)
+        counters["normalize_output_terms"] += len(out)
+        return out
+
+    def mat_wrap(terms, n_dim, pp):
+        out = orig_mat(terms, n_dim, pp)
+        counters["materialize_jets_calls"] += 1
+        counters["materialize_jets_elements"] += int(n_dim) * 5
+        return out
+
+    def eval_wrap(jets, bD, idx, pp):
+        counters["pivot_eval_calls"] += 1
+        counters["pivot_eval_terms"] += len(jets)
+        return orig_eval(jets, bD, idx, pp)
+
+    def first_wrap(jets, bD, pp):
+        counters["first_nonzero_calls"] += 1
+        res = orig_first(jets, bD, pp)
+        counters["pivot_indices_scanned"] += int(res) + 1
+        return res
+
+    jm.normalize_jets = norm_wrap
+    jm.materialize_jets = mat_wrap
+    cf.frames = frames_wrap
+    cf.get_tensor = get_wrap
+    jm.plane_vmod_wmod = plane_wrap
+    fusion.eval_jets_at_index = eval_wrap
+    fusion.first_nonzero_index = first_wrap
+    try:
+        res, pairs, wall = fusion.build_torus_jets(
+            p, A, B, P, Q, r, H,
+            route_derivs=False,
+            plane_idx_fn=plane_idx_wrap,
+            frame_monomials_fn=frame_mono_wrap,
+            k_lift_fn=lift.k_lift,
+        )
+    finally:
+        jm.normalize_jets = orig_norm
+        jm.materialize_jets = orig_mat
+        cf.frames = orig_frames
+        cf.get_tensor = orig_get
+        jm.plane_vmod_wmod = orig_plane
+        fusion.eval_jets_at_index = orig_eval
+        fusion.first_nonzero_index = orig_first
+    blocks, payload, w_blocks, bcounts = _build_blocks(res, calls, p)
+    state33 = np.array([b["state_33"] for b in blocks], dtype=np.int64) % p
+    extra_flat = (
+        np.concatenate([b["extra_W"] for b in blocks if b["extra_W"].size])
+        if bcounts["W_coords"]
+        else np.zeros(0, dtype=np.int64)
+    )
+    ambient_counters = {
+        "ambient_coordinates_generated": 0,
+        "phi46_vectors_generated": 0,
+        "phi46_coords_generated": 0,
+        "dense81_vectors_generated": 0,
+        "dense405_vectors_generated": 0,
+        "ambient_PAO_arrays_generated": 0,
+        "projection_after_generation": 0,
+    }
+    scaffold_counters = {
+        "q_index_used": False,
+        "frame_lift": "exact O(log r) cube-law dual-number lift (cf.frames/plane_vmod_wmod not called)",
+        "cf_frames_calls": int(frame_calls["calls"]),
+        "cf_frames_table_builds": int(frame_calls["table_builds"]),
+        "cf_frames_table_entries": int(frame_calls["table_entries"]),
+        "cf_frames_scale_search_bound": 0,
+        "plane_vmod_wmod_calls": int(plane_calls["calls"]),
+        "plane_point_table_entries": int(plane_calls["point_table_entries"]),
+        "vd_degree_tables": 0,
+        "vd_table_entries": 0,
+        "o_r_frame_scaffold": False,
+        "o_r_plane_lookup_scaffold": False,
+        "dense_cf_get_tensor_calls": int(get_tensor_calls),
+        "frame_lift_base_evals": int(lift.base_calls),
+        "frame_lift_psi_builds": int(lift.psi_builds),
+        "frame_lift_psi_calls": int(lift.psi_calls),
+        "frame_lift_zeta_calls": int(lift.zeta_calls),
+        "frame_lift_sqrt_calls": int(lift.sqrt_calls),
+        "frame_lift_recursive_evals": int(lift.recursive_evals),
+        "frame_lift_monomial_calls": int(lift.monomial_calls),
+        "frame_lift_cache_entries": int(len(lift._fdual_cache)),
+        "k6_indices": [int(x) for x in lift.k6_indices],
+        "k6_rank": 6,
+        "k6_nonzeros": int(len(lift.k_nz)),
+        "k6_k_law_controls": bool(lift.k6_k_law_controls),
+        "dual_k_law_controls": bool(lift.dual_k_law_controls),
+        "plane_idx_calls": int(plane_idx_calls),
+        "frame_monomial_lookup_calls": int(frame_mono_calls),
+        "gcd_r_pminus1": int(math.gcd(r, p - 1)),
+    }
+    assert counters["materialize_jets_calls"] == 0
+    assert frame_calls["calls"] == 0 and plane_calls["calls"] == 0 and get_tensor_calls == 0
+    return {
+        "p": p, "r": r, "H": H,
+        "bucket_count": len(blocks),
+        "mask_counts": {str(m): sum(1 for b in blocks if tuple(b["mask"]) == m) for m in MASKS},
+        "merge_count": bcounts["merge_buckets"],
+        "W_count": bcounts["W_coords"],
+        "base_width": int(len(blocks) * 33),
+        "extra_width": bcounts["W_coords"],
+        "total_width": int(payload.size),
+        "blocks": blocks,
+        "state_33": state33,
+        "payload": payload,
+        "extra_W_flat": extra_flat,
+        "W_blocks": w_blocks,
+        "metadata": {
+            "bucket_count": len(blocks),
+            "merge_count": bcounts["merge_buckets"],
+            "W_count": bcounts["W_coords"],
+            "base_width": int(len(blocks) * 33),
+            "extra_width": bcounts["W_coords"],
+            "total_width": int(payload.size),
+            "mask_order": [list(m) for m in MASKS],
+            "bucket_identity": "(mask0,mask1,entry_key0,entry_key1,canonical_value_tuple_v0..v3)",
+            "block_payload": "[C, w[4][3], pure[4][5], extra_W_f0(4 if merge)]",
+            "pure_record": "[flag, scale, direction[3]] per factor",
+            "order": "masks (0,0),(0,1),(1,0),(1,1); entry insertion order; final jet list order",
+        },
+        "counters": counters,
+        "extraction_counts": bcounts,
+        "ambient_counters": ambient_counters,
+        "scaffold_counters": scaffold_counters,
+        "fast_k": {
+            "used_fast_k": True,
+            "source": "K6 fitted from 6 lifted frames + jd._lift_from_Kfast",
+            "dense_cf_get_tensor_calls": int(get_tensor_calls),
+            "k6_indices": [int(x) for x in lift.k6_indices],
+            "k6_nonzeros": int(len(lift.k_nz)),
         },
         "forward_jet_pairs": int(pairs),
         "recurrence_wall_seconds": float(wall),
@@ -700,12 +900,27 @@ def compare_h16(curve):
             or sum(len(b["extra_W"]) for b in merge_toggled)
             != sum(len(b["extra_W"]) for b in refb)
         )
+        prov_scaf = quotient_native_F_Q_scaffold(p, curve["A"], curve["B"], curve["P"], Q, curve["r"], 16)
+        lift_equals_scaffold = bool(
+            prov_scaf["payload_sha256"] == prov["payload_sha256"]
+            and prov_scaf["bucket_count"] == prov["bucket_count"]
+            and prov_scaf["W_count"] == prov["W_count"]
+        )
+        lift_zero_scaffold = bool(
+            prov["scaffold_counters"]["o_r_frame_scaffold"] is False
+            and prov["scaffold_counters"]["cf_frames_calls"] == 0
+            and prov["scaffold_counters"]["plane_vmod_wmod_calls"] == 0
+            and prov_scaf["scaffold_counters"]["o_r_frame_scaffold"] is True
+            and prov_scaf["scaffold_counters"]["cf_frames_calls"] > 0
+        )
         controls = {
             "reverse_order_detected": bool(not id_rev),
             "block_swap_detected": bool(not sw_state_ok),
             "extra_W_corruption_detected": bool(extra_bad),
             "cross_mask_swap_detected": bool(cross_bad),
             "merge_count_mismatch_detected": bool(merge_bad),
+            "lift_vs_scaffold_payload_exact": lift_equals_scaffold,
+            "lift_zero_r_scaffold_detected": lift_zero_scaffold,
         }
     if curve["r"] <= 1087:
         pack_ref, _ = _fast_k_pack(
@@ -718,6 +933,7 @@ def compare_h16(curve):
         k_scope = "r>1087 reference cf.get_tensor skipped (O(r^2)); accepted fast K used"
     return {
         "curve": curve["name"],
+        "H": 16,
         "p": p,
         "r": int(curve["r"]),
         "bucket_count": prov["bucket_count"],
@@ -804,6 +1020,7 @@ def compare_h40(curve):
         k_scope = "r>1087 reference cf.get_tensor skipped (O(r^2)); accepted fast K used"
     return {
         "curve": curve["name"],
+        "H": 40,
         "p": p,
         "r": int(curve["r"]),
         "bucket_count": prov["bucket_count"],
@@ -926,6 +1143,24 @@ def cli_public_control(expected_payload_sha256):
     }
 
 
+def probe_64bit_lift():
+    """Run the clean-process 64-bit lift feasibility probe."""
+    probe = ROOT / "scripts" / "s4_quotientnative_64bit_probe.py"
+    env = dict(os.environ)
+    for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "RAYON_NUM_THREADS", "LEAN_NUM_THREADS"):
+        env.setdefault(name, "1")
+    cp = subprocess.run(
+        [sys.executable, str(probe)],
+        capture_output=True, text=True, env=env, timeout=180,
+    )
+    if cp.returncode != 0:
+        return {"error": "64-bit probe failed", "exit_code": int(cp.returncode),
+                "stderr_tail": cp.stderr[-500:], "clean_process": True}
+    out = json.loads(cp.stdout)
+    out["clean_process"] = True
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out-json", default=str(ROOT / "reports" / "s4-quotientnative-state-provider.json"))
@@ -945,6 +1180,7 @@ def main():
     pure_ctl = pure_branch_control(19)
     p19_h16 = next(r for r in h16_rows if r["p"] == 19)
     cli_ctl = cli_public_control(p19_h16["payload_sha256"])
+    lift64 = probe_64bit_lift()
     advisor_path = Path(
         "/home/majorplayer/.codex/sessions/2026/12/22/"
         "rollout-2026-12-22T23-29-41-01a29d4c-bcc2-7203-9c96-00ed6840f5b7.jsonl"
@@ -957,8 +1193,8 @@ def main():
     formal = ROOT / "artifacts" / "prime-field-formal-source" / "formal-results.txt"
     status = (
         "Supported, not verified (independent replay pending): quotient-native F_Q exact declared-ball H16 parity vs Wren d98a5b7 across p19..p15; "
-        "H40 extension exact vs accepted direct recurrence; dynamic H16/H40 state+W counts; phi46/dense81/dense405/projection counters zero; "
-        "O(r)/O(p) frame and plane-lookup scaffold explicitly counted (no q_index input)."
+        "H40 extension exact vs accepted direct recurrence; exact O(log r) cube-law frame/derivative lift with zero cf.frames/plane_vmod_wmod/get_tensor; "
+        "dynamic H16/H40 state+W counts; phi46/dense81/dense405/projection counters zero; 64-bit lift feasibility exact (K6/dual K-law controls)."
     )
     result = {
         "gate": "s4-quotientnative-state-provider",
@@ -981,6 +1217,7 @@ def main():
         },
         "provider_interface": {
             "callable": "quotient_native_F_Q(p, A, B, P, Q, r, H)",
+            "frame_lift": "scripts/s4_quotientnative_lift.py: QuotientNativeFrameLift (exact O(log r) cube-law dual-number frames; no cf.frames, plane_vmod_wmod, cf.get_tensor, or q_index)",
             "public_manifest": "public_manifest(prov, peak_rss_kib=None) -> JSON-ready quotientnative.F_Q.v1 dict",
             "public_cli": "scripts/fq_public_cli.py --public-json '{\"p\":19,\"A\":0,\"B\":2,\"P\":[4,3],\"Q\":[8,1],\"r\":13,\"H\":16}'",
             "returns": [
@@ -1004,6 +1241,7 @@ def main():
         "forbidden_positive_control": positive,
         "pure_branch_control": pure_ctl,
         "cli_public_control": cli_ctl,
+        "lift64_feasibility": lift64,
         "verdict": {
             "all_h16_identity_exact": all(r["identity_parity"] for r in h16_rows),
             "all_h16_state_exact": all(
@@ -1045,19 +1283,47 @@ def main():
                 and r["total_width"] == 33 * r["bucket_count"] + r["W_count"]
                 for r in h40_rows
             ),
-            "all_scaffold_counted_no_q_index": all(
+            "all_lift_zero_r_scaffold": all(
                 r["scaffold_counters"]["q_index_used"] is False
-                and r["scaffold_counters"]["cf_frames_table_entries"] == r["r"]
-                and r["scaffold_counters"]["plane_point_table_entries"] == r["r"] - 1
+                and r["scaffold_counters"]["cf_frames_calls"] == 0
+                and r["scaffold_counters"]["plane_vmod_wmod_calls"] == 0
+                and r["scaffold_counters"]["vd_table_entries"] == 0
+                and r["scaffold_counters"]["o_r_frame_scaffold"] is False
+                and r["scaffold_counters"]["o_r_plane_lookup_scaffold"] is False
                 and r["fast_k"]["dense_cf_get_tensor_calls"] == 0
+                and r["scaffold_counters"]["k6_k_law_controls"] is True
+                and r["scaffold_counters"]["dual_k_law_controls"] is True
                 for r in h16_rows + h40_rows
+            ),
+            "all_lift_k6_vs_direct_fast_k": all(
+                r["fast_k"]["K_d124_parity_vs_cf"] is True
+                for r in h16_rows + h40_rows
+                if r["r"] <= 1087
+            ),
+            "all_lift_vs_scaffold_payload_exact": all(
+                r["controls"]["lift_vs_scaffold_payload_exact"]
+                for r in h16_rows
+                if r.get("controls")
+            ),
+            "lift64_feasibility_exact_controls": bool(
+                not lift64.get("error")
+                and lift64["rP_is_O"]
+                and lift64["P_on_curve"]
+                and lift64["Q_on_curve"]
+                and lift64["k6_k_law_controls"]
+                and lift64["dual_k_law_controls"]
+                and lift64["gcd_r_pminus1"] == 1
+                and lift64["cf_frames_calls"] == 0
+                and lift64["plane_vmod_wmod_calls"] == 0
+                and lift64["q_index_used"] is False
             ),
             "all_cli_public_exact": cli_ctl["ok"],
             "no_scalar_rho_100x_claim": True,
         },
         "limits": [
             "Declared-ball all-4-mask H parity only: H16 vs verified Wren d98a5b7 / jm.recursion_81_jets; H40 vs accepted direct fusion.build_torus_jets recurrence and independent materialization (no d98a5b7 H40 reference exists). Not full-box direct81 parity; full-box route expansion is Brine's vertical-route seam.",
-            "Scaffold caveat: F_Q output is quotient-native (no phi46/dense81/dense405/projection/materialize), but the frame/torsion lift still calls cf.frames (O(r) frame table + O(p) scale scan bound) and plane_vmod_wmod (O(r) point lookup); no q_index input. Candidate O(log r) frame/torsion lift is not yet implemented; exact scaffold counts are in scaffold_counters.",
+            "O(log r) lift: periodic frames c(T) are generator-independent; global scales w_T come from psi_T(r+1), psi_T(r+2) and the unique r-th root when gcd(r,p-1)=1; logs[1] come from the zeta cocycle; K6 from six lifted frames matches accepted fast_k on p19..p313; the cube-law dual-number recursion supplies values and first variations. Inside F_Q: cf.frames=0, plane_vmod_wmod=0, cf.get_tensor=0, q_index=False; exact counts are in scaffold_counters.",
+            "64-bit feasibility is lift-only: exact base frames, K6, and H16/H40 D=1..8 frame monomials on the public 64-bit fixture run in seconds with exact dual K-law controls; the full 405 object-dtype recurrence is not run in this probe.",
             "Dynamic counts observed, not assumed: H16 61 states/4 merge/16 W/2029 scalars; H40 137 states/4 merge/16 W/4537 scalars (4521 + 4*4).",
             "Direct compressed-state generation does not by itself prove mathematical transition/quotient closure; that is a separate proof obligation.",
             "No full-route scalar recovery, rho, 100x, Lp, or 256-bit claim; no decoder/cost claim beyond zero forbidden provider counters and reference parity.",
@@ -1069,6 +1335,15 @@ def main():
             "public_cli_sha256": hashlib.sha256(
                 (ROOT / "scripts" / "fq_public_cli.py").read_bytes()
             ).hexdigest() if (ROOT / "scripts" / "fq_public_cli.py").exists() else None,
+            "lift_module_sha256": hashlib.sha256(
+                (ROOT / "scripts" / "s4_quotientnative_lift.py").read_bytes()
+            ).hexdigest() if (ROOT / "scripts" / "s4_quotientnative_lift.py").exists() else None,
+            "probe64_module_sha256": hashlib.sha256(
+                (ROOT / "scripts" / "s4_quotientnative_64bit_probe.py").read_bytes()
+            ).hexdigest() if (ROOT / "scripts" / "s4_quotientnative_64bit_probe.py").exists() else None,
+            "fusion_module_sha256": hashlib.sha256(
+                (ROOT / "scripts" / "s4_k4_jet_contraction_fusion.py").read_bytes()
+            ).hexdigest(),
             "tool_versions": {
                 "python": platform.python_version(),
                 "numpy": np.__version__,
@@ -1098,7 +1373,7 @@ def main():
     lines.append("- Identity: mask, final entry key, canonical value tuple `v0..v3`; order matches verified d98a5b7 encounter order.")
     lines.append("- Decoder helper: `materialize_405_from_blocks(blocks, p)` (probe/decoder outside provider).")
     lines.append("- Declared-ball all-4-mask H parity only (H16 vs d98a5b7, H40 vs accepted direct recurrence); not full-box direct81 parity.")
-    lines.append("- Scaffold caveat: no phi46/dense81/dense405/projection/materialize, but frame/torsion lift still uses `cf.frames` O(r)/O(p) and `plane_vmod_wmod` O(r) point lookup; no q_index input; exact counts below.")
+    lines.append("- Frame lift: `s4_quotientnative_lift.QuotientNativeFrameLift` gives exact O(log r) values+derivatives via periodic frames, O(log p) global scale w, zeta cocycle logs, K6 from six lifted frames, and dual-number cube law; no `cf.frames`, `plane_vmod_wmod`, `cf.get_tensor`, or `q_index`.")
     lines.append("")
     lines.append("## H16 exact parity vs Wren d98a5b7")
     lines.append("")
@@ -1125,17 +1400,38 @@ def main():
             f"{all(v==0 for v in r['ambient_counters'].values())} | {r['wall_seconds']:.3f}s |"
         )
     lines.append("")
-    lines.append("## Scaffold counts (H16 and H40 identical per curve)")
+    lines.append("## O(log r) lift counts (zero O(r)/O(p) scaffold)")
     lines.append("")
-    lines.append("| curve | r | cf_frames calls/builds/entries | scale-scan bound | plane calls/point entries | q_index | dense cf.get_tensor |")
-    lines.append("|---|---:|---|---:|---|---|---:|")
-    for r in h16_rows:
+    lines.append("| curve | H | cf.frames | plane_vmod | frame_lift_rec | psi_calls | frame_mono_lookups | k6_nz | q_index | dense cf.get_tensor |")
+    lines.append("|---|---:|---:|---:|---:|---:|---:|---:|---|---:|")
+    for r in h16_rows + h40_rows:
         s = r["scaffold_counters"]
         lines.append(
-            f"| {r['curve']} | {r['r']} | {s['cf_frames_calls']}/{s['cf_frames_table_builds']}/{s['cf_frames_table_entries']} | "
-            f"{s['cf_frames_scale_search_bound']} | {s['plane_vmod_wmod_calls']}/{s['plane_point_table_entries']} | "
-            f"{s['q_index_used']} | {s['dense_cf_get_tensor_calls']} |"
+            f"| {r['curve']} | {r['H']} | {s['cf_frames_calls']} | {s['plane_vmod_wmod_calls']} | "
+            f"{s['frame_lift_recursive_evals']} | {s['frame_lift_psi_calls']} | {s['frame_monomial_lookup_calls']} | "
+            f"{s['k6_nonzeros']} | {s['q_index_used']} | {s['dense_cf_get_tensor_calls']} |"
         )
+    lines.append("")
+    lines.append("## 64-bit lift feasibility (public fixture)")
+    lines.append("")
+    l64 = lift64
+    lines.append(
+        f"- p_bits={l64['p_bits']}, r_bits={l64['r_bits']}, gcd(r,p-1)={l64['gcd_r_pminus1']}, "
+        f"init={l64['init_wall_seconds']}s, k6_indices={l64['k6_indices']}, k6_nonzeros={l64['k6_nonzeros']}, "
+        f"k_lift_1_shape={l64['k_lift_1_shape']}"
+    )
+    lines.append(
+        f"- controls: rP=O {l64['rP_is_O']}, P_on_curve {l64['P_on_curve']}, Q_on_curve {l64['Q_on_curve']}, "
+        f"K6_K-law {l64['k6_k_law_controls']}, dual_K-law {l64['dual_k_law_controls']}, q_index {l64['q_index_used']}, "
+        f"cf.frames {l64['cf_frames_calls']}, plane_vmod {l64['plane_vmod_wmod_calls']}, peak_rss {l64['peak_rss_kib']} KiB"
+    )
+    for key, lv in l64["levels"].items():
+        lines.append(
+            f"- {key}: points={lv['points']}, plane_pairs={lv['plane_pairs']}, "
+            f"frame_monomials={lv['monomial_calls']}, recursive_evals={lv['recursive_evals']}, "
+            f"cache={lv['cache_entries']}, wall={lv['wall_seconds']}s"
+        )
+    lines.append(f"- scope: {l64['scope']}")
     lines.append("")
     lines.append("## Counters and controls")
     lines.append("")

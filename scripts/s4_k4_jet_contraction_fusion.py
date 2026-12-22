@@ -60,23 +60,28 @@ def apply_krow_jet_dense(Ujet,Vjet,Krows,p):
         out.append((yv,yw))
     return (coef,tuple(out))
 
-def build_torus_jets(p,A,B,P,Q,r,H,route_derivs=False):
+def build_torus_jets(p,A,B,P,Q,r,H,route_derivs=False, plane_idx_fn=None, frame_monomials_fn=None, k_lift_fn=None):
     t0=time.perf_counter()
-    vmod,wmod=jm.plane_vmod_wmod(p,A,P,Q,r)
-    C_cf,dC_cf=cf.frames(p,A,B,P,r)
-    K_lift=cf.get_tensor(C_cf,p)
-    KD={d:np.asarray(K_lift(d),dtype=np.int64)%p for d in (1,2,4)}
     bD={1:3,2:6,4:15,8:45}; n_dim={1:81,2:1296,4:50625}
-    zero=[0,0,0]; VD={}; VDD={}
-    for d in (1,2,4,8):
-        vals=[]; ders=[]
-        for u in range(r):
-            m=cf.monomials(C_cf[u],zero,d,p); md=cf.monomials(C_cf[u],dC_cf[u],d,p)
-            vals.append(m[0]); ders.append(md[1])
-        VD[d]=np.array(vals,dtype=np.int64)%p; VDD[d]=np.array(ders,dtype=np.int64)%p
-    masks=list(product((0,1),repeat=2)); mu={m:m[0]+m[1] for m in masks}
     inv2r=pow(2,-1,r); inv2p=pow(2,-1,p); shift_forms=((1,0),(0,1),(1,1),(1,2))
-    def plane_idx(u1,u2): return [((vmod[i]*u1+wmod[i]*u2)*inv2r)%r for i in range(4)]
+    if plane_idx_fn is None:
+        vmod,wmod=jm.plane_vmod_wmod(p,A,P,Q,r)
+        def plane_idx(u1,u2): return [((vmod[i]*u1+wmod[i]*u2)*inv2r)%r for i in range(4)]
+    else:
+        plane_idx=plane_idx_fn
+    if k_lift_fn is None or frame_monomials_fn is None:
+        C_cf,dC_cf=cf.frames(p,A,B,P,r)
+    K_lift=k_lift_fn if k_lift_fn is not None else cf.get_tensor(C_cf,p)
+    KD={d:np.asarray(K_lift(d),dtype=np.int64)%p for d in (1,2,4)}
+    if frame_monomials_fn is None:
+        zero=[0,0,0]; VD={}; VDD={}
+        for d in (1,2,4,8):
+            vals=[]; ders=[]
+            for u in range(r):
+                m=cf.monomials(C_cf[u],zero,d,p); md=cf.monomials(C_cf[u],dC_cf[u],d,p)
+                vals.append(m[0]); ders.append(md[1])
+            VD[d]=np.array(vals,dtype=np.int64)%p; VDD[d]=np.array(ders,dtype=np.int64)%p
+    masks=list(product((0,1),repeat=2)); mu={m:m[0]+m[1] for m in masks}
     def direct_entries(mask,D,limit):
         Bnd=math.isqrt(mu[mask]+limit)
         ranges=[[x for x in range(-Bnd,Bnd+1) if x%2==mask[i]] for i in range(2)]
@@ -85,7 +90,14 @@ def build_torus_jets(p,A,B,P,Q,r,H,route_derivs=False):
             for u2 in ranges[1]:
                 T=u1*u1+u2*u2-mu[mask]
                 if T>limit: continue
-                idx=plane_idx(u1,u2); vals=[VD[D][z] for z in idx]; ders=[VDD[D][z] for z in idx]
+                idx=plane_idx(u1,u2)
+                if frame_monomials_fn is None:
+                    vals=[VD[D][z] for z in idx]; ders=[VDD[D][z] for z in idx]
+                else:
+                    vals=[]; ders=[]
+                    for z in idx:
+                        vv,dd=frame_monomials_fn(D,z)
+                        vals.append(vv); ders.append(dd)
                 slot=raw.setdefault((T,u1+u2),[]); facs=[]
                 for f in range(4):
                     hf=(shift_forms[f][0]*u1+shift_forms[f][1]*u2)%p
