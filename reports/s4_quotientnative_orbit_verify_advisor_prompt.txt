@@ -1,0 +1,13 @@
+This is a pure finite-field algebraic-circuit and symmetry-orbit verification question. No number-theoretic or cryptanalytic framing is intended; answer from the premises.
+
+Let F_p be a prime field with p > 2^63, and let r be a prime modulus. A deterministic circuit receives only a public tuple x = (p, a, b, P, Q, r, H) and returns (i) an ordered manifest of 61 or 137 blocks with block payloads and 16 extra coordinates, and (ii) 405 field coordinates grouped as five channels of 81 coordinates, plus counters and resource fields. For p > 2^63, intermediate scalars exceed signed 64-bit integers; the candidate claims an object-safe exact arithmetic path (arbitrary-precision integer / object dtype) with no overflow.
+
+For the 405 full-box contraction, a diagonal symmetry action of order 24 acts on index pairs (h,j) in Z_r^2. The candidate contracts over orbits and reports ordered pair evaluations plane_pairs = 0, but it still builds an orbit index table by scanning all (h,j) in [0,r)^2 and evaluates r^2 outer products as representatives x 24 + origin. Other counters report q_index=0, direct81=0, ambient=0, frame_table=0.
+
+Questions:
+1. What independent checks establish that object-safe arithmetic is genuinely overflow-free at p > 2^63, and what exact controls should catch an int64 cast or silent wrap?
+2. How should an auditor independently verify diagonal-orbit exactness for all 405 value and derivative outputs: orbit enumeration, representative counts, stabilizer/fixed points, equality against a direct reference, and negative controls?
+3. Is it valid to report plane_pairs=0 when ordered pair evaluations are 0 but the r^2 index scan and r^2 representative-times-symmetry outer-product work remain? What is the precise work decomposition and small constant-factor versus sub-r^2 conclusion?
+4. What minimal controls and counter cross-checks make a clean-archive replay decisive (swapped orbits, dropped representative, wrong stabilizer, corrupted counter, non-object dtype, wrong origin)?
+
+Be concise and concrete.

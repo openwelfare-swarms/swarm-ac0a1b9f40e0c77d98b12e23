@@ -1,0 +1,86 @@
+## 1. Overflow-free arithmetic
+
+Object dtype alone is insufficient. An object array can contain fixed-width NumPy scalars that overflow during arithmetic.
+
+Require three independent checks.
+
+- **Type audit.** Inspect intermediate operands, products, accumulators, derivative calculations and reductions. Require arbitrary-precision integers throughout arithmetic, including scalar extraction and array construction.
+- **Independent oracle.** Compare every output against a separately implemented Python-integer reference using exact modular arithmetic.
+- **Boundary probes.** Exercise \(0,1,2^{63}-1,2^{63},p-2,p-1\), negative intermediates and unreduced products and sums.
+
+Useful exact assertions include
+
+\[
+(p-1)^2\bmod p=1,\qquad
+2(p-1)\bmod p=p-2.
+\]
+
+Inject an `int64` cast, a fixed-width multiplication and a wrapping accumulator separately. Each mutation must trigger a type violation, arithmetic mismatch or explicit overflow exception.
+
+## 2. Diagonal-orbit exactness
+
+Independently enumerate the action of \(G\), with \(|G|=24\), on \(X=\mathbb Z_r^2\).
+
+Verify the following.
+
+- Every pair belongs to exactly one orbit.
+- Every representative generates precisely its recorded orbit.
+- For every \(x\),
+
+\[
+|\operatorname{Orb}(x)|\,|\operatorname{Stab}(x)|=24.
+\]
+
+- Independently check the orbit count using Burnside's lemma,
+
+\[
+|X/G|=\frac1{24}\sum_{g\in G}|\operatorname{Fix}(g)|.
+\]
+
+**The representative count is conditional.** If the origin is fixed and every nonzero pair has trivial stabilizer, then
+
+\[
+N_{\text{nonzero}}=\frac{r^2-1}{24},
+\qquad
+N_{\text{total}}=1+\frac{r^2-1}{24}.
+\]
+
+Order 24 alone does not establish that assumption.
+
+Compare the contracted result with an independently computed exhaustive reference, coordinate by coordinate, across all \(5\times81=405\) outputs. Verify derivative transformation rules separately. Compare individual orbit contributions before aggregation to expose cancellation errors.
+
+## 3. Work accounting
+
+`plane_pairs=0` is valid only if its documented meaning is **direct ordered-pair evaluator calls**.
+
+Under the free-action assumption above, the accounting is
+
+| Operation | Count |
+|---|---:|
+| Direct ordered-pair evaluator calls | \(0\) |
+| Orbit-index scan visits | \(r^2\) |
+| Nonzero representatives | \((r^2-1)/24\) |
+| Symmetry-expanded contributions | \(r^2-1\) |
+| Origin contribution | \(1\) |
+| Total outer products | \(r^2\) |
+
+Report these separately.
+
+The implementation retains **\(\Theta(r^2)\) work** from both scanning and outer products. It may reduce the cost of representative-dependent calculations by a constant factor. The premises establish neither a 24-fold overall speedup nor subquadratic execution.
+
+## 4. Minimal decisive replay controls
+
+| Injected fault | Required detection |
+|---|---|
+| Incorrect orbit association | Independent membership or per-orbit contribution mismatch |
+| Dropped representative | Coverage and contribution mismatch |
+| Wrong stabilizer | Orbit–stabilizer or multiplicity failure |
+| Corrupted counter | Independently observed operation-count mismatch |
+| Fixed-width arithmetic | Type audit or exact-oracle mismatch |
+| Wrong origin | Origin contribution or multiplicity mismatch |
+
+A mere permutation of complete orbit records can preserve the sum. Test an incorrect association between representatives and their contributions, or verify canonical ordering independently.
+
+Run from a clean archive with pinned dependencies, recorded input and archive hashes, and no inherited caches. Independently collect operation counts and compare the complete ordered manifest, payloads, 16 extra coordinates, all 405 outputs and resource fields.
+
+**Acceptance requires** exact agreement on positive cases and detection of every applicable injected fault. Passing finite replays establishes correctness on those cases. A universal overflow-free or symmetry-exactness claim additionally requires an arithmetic-path and action proof.

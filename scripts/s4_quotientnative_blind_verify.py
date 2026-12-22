@@ -1409,6 +1409,8 @@ def verify_run(public: dict, candidate_json: dict, parent_secret: int | None,
         "W_count": W_count,
         "merge_count": qmeta.get("merge_count"),
         "payload_sha256": qmeta.get("payload_sha256"),
+        "payload_materialized": qmeta.get("payload_materialized"),
+        "orbit": qmeta.get("orbit"),
         "state_count_expected": None,
     }
     if cand_domain == "ball":
