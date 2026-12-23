@@ -1,0 +1,372 @@
+{
+  "input": {
+    "p": 37,
+    "A": 5,
+    "B": 11,
+    "P": [
+      0,
+      14
+    ],
+    "Q": [
+      21,
+      33
+    ],
+    "r": 31,
+    "Q_public_only": true
+  },
+  "lift": {
+    "source": "QuotientNativeFrameLift (870d694 lift)",
+    "round_trip_F_dF_matches_advisor": true,
+    "counters": {
+      "base_calls": 3,
+      "psi_builds": 3,
+      "psi_calls": 54,
+      "zeta_calls": 3,
+      "sqrt_calls": 3,
+      "recursive_evals": 67,
+      "monomial_calls": 0,
+      "k_nz": 84,
+      "k6_k_law_controls": true,
+      "dual_k_law_controls": true
+    }
+  },
+  "projection": {
+    "H": [
+      [
+        [
+          35,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          23,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          6
+        ]
+      ],
+      [
+        [
+          23,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          31
+        ]
+      ]
+    ],
+    "H_matches_advisor": true,
+    "M_rows": 6,
+    "M_cols": 27,
+    "M_generation_ops": {
+      "M": 810,
+      "A": 324
+    },
+    "H_source": "stream._setup_hs_fast",
+    "norm_source": "e3_points",
+    "E3_points_count": 8
+  },
+  "padded_circuit": {
+    "table_only_stages": {
+      "K_setup": {
+        "M": 4878,
+        "A": 3600
+      },
+      "A": {
+        "M": 388751,
+        "A": 322869
+      },
+      "S": {
+        "M": 391262,
+        "A": 325299
+      },
+      "AM": {
+        "M": 393773,
+        "A": 327705
+      },
+      "S_and_AM": {
+        "M": 396284,
+        "A": 330135
+      }
+    },
+    "K_supplied_stages": {
+      "K_setup": {
+        "M": 0,
+        "A": 0
+      },
+      "A": {
+        "M": 384059,
+        "A": 319269
+      },
+      "S": {
+        "M": 386570,
+        "A": 321699
+      },
+      "AM": {
+        "M": 389081,
+        "A": 324105
+      },
+      "S_and_AM": {
+        "M": 391592,
+        "A": 326535
+      }
+    },
+    "table_only_counts": {
+      "M": 393773,
+      "A": 327705
+    },
+    "K_supplied_counts": {
+      "M": 389081,
+      "A": 324105
+    },
+    "table_only_S_and_AM_counts": {
+      "M": 396284,
+      "A": 330135
+    },
+    "K_table_only_returned": true,
+    "zero_division_circuit": true,
+    "grouping_keys": 0,
+    "auxiliary_primes": 0,
+    "crt_ops": 0,
+    "crt_inversions": 0
+  },
+  "exactness": {
+    "A_vs_direct": true,
+    "S_vs_direct": true,
+    "AM_vs_direct": true,
+    "derivatives_vs_direct": true,
+    "out405_vs_direct": true,
+    "shapes_checked": {
+      "A": [
+        31,
+        27
+      ],
+      "S": 81,
+      "AM": [
+        31,
+        6
+      ],
+      "out405": 405
+    },
+    "S_nonzero": [
+      [
+        80,
+        1
+      ]
+    ]
+  },
+  "hashes": {
+    "F_dF_sha256": "ac13d290bc882da4927be7663c442e822ff1e37f69cea9059a25f3badcf8fee5",
+    "A_sha256": "bc6ac8ce4eaf2f2b49e507cdefeaa2f6a9f593b6ef2afb2dd08979e980415b71",
+    "S_sha256": "740d872e5cd706cbe37455f84eec3e34f9b178b62b9b5423d33a7832abbcdf0a",
+    "AM_sha256": "4e114de891ac480c2ad8ffb882652b06df84c7f3ece955e59ec2429438fc47d8",
+    "out405_sha256": "c315683d659ddceee45baa191f6d6970c6ffe39d0cf80563d9cf03e5a2a58fc8",
+    "out405_reference_sha256": "c315683d659ddceee45baa191f6d6970c6ffe39d0cf80563d9cf03e5a2a58fc8",
+    "advisor_31_txt_sha256": "8999ad9d255468da9edfc31a77bf59839092023b38c532921129d91c47722097"
+  },
+  "counters": {
+    "padded_table_only_AM": {
+      "M": 393773,
+      "A": 327705
+    },
+    "padded_K_supplied_AM": {
+      "M": 389081,
+      "A": 324105
+    },
+    "M_generation": {
+      "M": 810,
+      "A": 324
+    },
+    "derivative_completion": {
+      "M": 287928,
+      "A": 235953
+    },
+    "direct_value_reference": {
+      "M": 95139,
+      "A": 77841
+    },
+    "direct_derivatives_reference": [
+      {
+        "M": 95139,
+        "A": 77841
+      },
+      {
+        "M": 95139,
+        "A": 77841
+      },
+      {
+        "M": 95139,
+        "A": 77841
+      },
+      {
+        "M": 95139,
+        "A": 77841
+      }
+    ],
+    "prototype_total_with_M_and_derivatives": {
+      "M": 685022,
+      "A": 566412
+    },
+    "prototype_total_note": "sum of table-only padded circuit computing S and A_M, M-row generation, and exact derivative completion; direct references excluded"
+  },
+  "downstream": {
+    "zeros": 65,
+    "simple": 32,
+    "multi": 33,
+    "ratio_groups": 4,
+    "B_zero_ok": true,
+    "norm_ok": true,
+    "ratio_cols": 4,
+    "t_hat": 12,
+    "verify": {
+      "t_hat_P_equals_Q": true
+    },
+    "q": [
+      3,
+      -2,
+      3,
+      -3
+    ],
+    "cols": [
+      [
+        3,
+        -2,
+        3,
+        -3
+      ],
+      [
+        2,
+        3,
+        -3,
+        -3
+      ],
+      [
+        -3,
+        3,
+        3,
+        -2
+      ],
+      [
+        3,
+        3,
+        2,
+        3
+      ]
+    ],
+    "D_analytic_equal": true,
+    "D_D_sha256": "0f9268b0adad375705a7f4a953c3c65a5d1ab1765b914905e39f1a956e0bd8da",
+    "c": [
+      4,
+      0
+    ],
+    "alpha": [
+      0,
+      35
+    ],
+    "beta": [
+      0,
+      33
+    ],
+    "K_rank": 323,
+    "K_rows": 328,
+    "K_bad_value_pairs": 0,
+    "K_bad_derivative_pairs": 0,
+    "K_derivative_pairs_checked": 256,
+    "frame_y": 14,
+    "hs_sha256": "c96e8e061c596068ae91ac5622c0f9fbabe8fbb002812b5cf003f6cadbe0ba05",
+    "wall_seconds": 0.061791
+  },
+  "scope": {
+    "p37_fixture": true,
+    "full_405": true,
+    "no_sub_r2_claim": true,
+    "derivative_blocker": "advisor circuit gives A/S/A_M value contraction only; four derivative channels are completed by exact O(r^2) slot contractions (slot 0 via A; slots 1..3 direct)",
+    "fixture_limit": "advisor L [(1,0),(0,1),(5,6),(6,26)] is the verified p37 fixture orbit; arbitrary Q/plane centering is not yet implemented",
+    "divisions_note": "0 divisions inside the padded circuit (inv37 uses x^35); the public lift/setup uses modular inverses separately"
+  },
+  "wall_seconds": 0.789688,
+  "fixture_check": {
+    "external_fixture_t": 12,
+    "Q": [
+      21,
+      33
+    ],
+    "recovered_t_hat": 12,
+    "recovered_equals_fixture_t": true,
+    "t_hat_P_equals_Q": true,
+    "secret_passed_to_solver": false
+  },
+  "negative_controls": {
+    "output_perturbation": {
+      "control": "erase value coordinate 80",
+      "expected_failure": true,
+      "t_hat": null,
+      "t_hat_P_equals_Q": false,
+      "failed_as_expected": true
+    },
+    "K_perturbation": {
+      "control": "perturb K[0][0][0] by +1",
+      "expected_failure": true,
+      "mismatches": {
+        "A": 785,
+        "S": 13,
+        "AM": 173
+      },
+      "failed_as_expected": true
+    }
+  },
+  "advisor_artifact_replay": {
+    "available": true,
+    "artifact_dir": "/tmp/advisor-box37/unpacked",
+    "archive_sha256": "5cc1aeffae758c4c03d203e4bd44bdd781c1cdb41df3547af08321f93541883e",
+    "file_hashes": {
+      "circuit.py": "d0e5086d2fd6fd7dd31d3092b74960c0a9a43026defbe3306f98dfed80215b57",
+      "31.txt": "8999ad9d255468da9edfc31a77bf59839092023b38c532921129d91c47722097",
+      "inner-31.csv": "1210b08a32567ad01777a6f9993bd51e5dddaaaeffc54ff2bd9a91b00b44d5d2",
+      "output-31.csv": "5496572faa8e417a035c82ad86dad9f9127d242066e97512acc3be773a305184",
+      "fibres-31.csv": "911deb7f07e0d116e7c341539310c9cc179e4fd2c5d23f79eb7dcda3d21dae34",
+      "proof.md": "8b9f75e5d2ff69bf5144ef2131cff4bc1d51c7b6fdaf280474646779ccaabfc2",
+      "verified.log": "8a70d20c874cf2f84dff6bb9eddfafc9324162811ad3036e84d74f05bf531006"
+    },
+    "F_dF_matches_31_txt": true,
+    "A_matches_inner_csv": true,
+    "S_matches_output_csv": true,
+    "AM_matches_fibres_csv": true
+  },
+  "gate": "s4-p37-padded-prototype",
+  "status": "Supported, not verified: exact p37 public-input prototype; table-only padded circuit reproduces A 837/837, S 81/81, A_M 186/186; full 405 exact with honest O(r^2) derivative completion; downstream t_hat=12 and [t_hat]P=Q pass; zero circuit divisions/grouping/aux/CRT; no sub-r^2/100x/rho/256-bit claim.",
+  "receipt": {
+    "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python scripts/s4_p37_padded_prototype.py",
+    "script_sha256": "fac8db59ebe569b4dd5b50b86ca1b4217f58b1318b1de3d0ad2ee869a74b1cd7",
+    "python": "3.14.10",
+    "numpy": "2.5.5",
+    "peak_rss_kib": 97056,
+    "wall_seconds": 0.981802,
+    "thread_env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "RAYON_NUM_THREADS": "1",
+      "LEAN_NUM_THREADS": "1"
+    }
+  }
+}
