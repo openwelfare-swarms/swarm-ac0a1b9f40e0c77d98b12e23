@@ -1,0 +1,89 @@
+**Verification scope:** The following are acceptance criteria, not claims that an implementation has passed. The premises do not specify the actual kernel equations, normalization convention, or case data.
+
+### 1. Group correctness and completeness
+
+Construct an independent reference set \(G_{\rm ref}\):
+
+- Enumerate every ordered pair of linearly independent columns over \(\mathbb F_r\), giving exactly \((r^2-1)(r^2-r)\) invertible matrices.
+- For each matrix, test all \(24\) permutations independently of the production matching algorithm.
+- Accept \(M\) iff at least one permutation satisfies
+  \[
+  \forall f,\quad \exists\lambda_f\in L:
+  \quad a_fM=\lambda_fa_{\pi(f)}.
+  \]
+- Compare the resulting matrix sets exactly: \(G=G_{\rm ref}\), reporting both set differences.
+
+Separately verify:
+
+| Property | Required assertion |
+|---|---|
+| Invertibility | \(\det M\ne0\) for every member |
+| Identity | \(I\in G\) |
+| Closure | \(MN\in G\) for every \(M,N\in G\) |
+| Inverses | \(M^{-1}\in G\) for every member |
+| Bijection | Each recorded permutation contains \(0,1,2,3\) exactly once |
+| Preservation | All four recorded scalar-vector equations hold, with scalars in \(L\) |
+
+**Existence, not uniqueness, is required.** Duplicate lines can admit multiple witnesses. Also, arbitrary \(L\) does not guarantee that the accepted set is a group; completeness and group correctness are separate obligations.
+
+### 2. Canonical identity frame
+
+First distinguish the free index group from its evaluation group: \(P+Q=0\) cannot hold for independent free generators themselves.
+
+Verify:
+
+- The evaluated index \((1,1)\) genuinely maps to the identity.
+- Independently retrieve the corresponding periodic-table frame and derivative, without invoking the recursive identity branch.
+- Compare both under the specified normalization. If equivalence permits a differentiable scalar \(s\), require
+  \[
+  F=sC,\qquad dF=s\,dC+(ds)C,\qquad s\ne0.
+  \]
+  A primal projective comparison alone is insufficient.
+- Check every applicable periodic alias of the identity.
+- Evaluate the specified six-frame kernel and dual law independently using table-derived and recursive inputs. Compare exact outputs and require both law residuals to vanish.
+- Include inputs where identity occurs in different argument positions and where indices cross period boundaries.
+
+**Negative controls:** perturb the identity frame, derivative, normalization, and periodic index separately. Each relevant check must detect its corresponding incorrect input.
+
+### 3. Orbit partition and batching parity
+
+For \(X=\mathbb F_r^2\setminus\{0\}\), require:
+
+\[
+\bigsqcup_{x\in R}Gx=X,\qquad
+|Gx|=\frac{|G|}{|\operatorname{Stab}_G(x)|},
+\qquad
+\sum_{x\in R}|Gx|=r^2-1.
+\]
+
+Check independently that:
+
+- Every representative belongs to exactly one orbit and one batch.
+- Distinct representative orbits are disjoint.
+- Stabilizers and contract classifications agree with direct evaluation.
+- The assumed parameter-independence actually holds wherever batching uses it.
+- Every batched lane equals its individually evaluated counterpart **before aggregation**.
+- Multiplicities, weighted subtotals, and final totals agree exactly.
+- Singleton batches, incomplete final batches, and reordered representatives preserve results.
+
+Output parity cannot prove absence of a full-grid scan. Audit the executed production path, including preprocessing, and record operation counts, representative counts, batch counts, grid iterations, and fallback invocations. Require zero prohibited scans and fallbacks. Keep independent reference enumeration outside those measurements.
+
+### 4. Per-case evidence and negative controls
+
+Record one row for each of the 20 special cases and each ordinary scalar control:
+
+| Evidence | Record |
+|---|---|
+| Inputs | Case ID, primes, forms, scalar list, period, configuration |
+| Symmetries | Candidate/reference sizes, set differences, group failures |
+| Frames | Primal, derivative, normalization and periodicity mismatches |
+| Kernel | Number checked, primal and dual residual failures |
+| Orbits | Representative count, coverage, overlaps, multiplicity errors |
+| Batching | Lane mismatches, subtotal mismatches, final equality |
+| Execution | Grid iterations, fallbacks, operation counts |
+| Controls | Mutations introduced and detected |
+| Status | Verified, supported but not verified, refuted, or blocked |
+
+Include negative controls for greedy nonbijective matching, omitted matrices, incorrect scalar membership, corrupted derivatives, incorrect orbit multiplicities, duplicated or omitted representatives, and misaligned batch lanes.
+
+**Largest modulus:** If exhaustive independent evaluation is unavailable, report exactly which checks were exhaustive and which were sampled. Freeze sample size, selection method, seed, and pass threshold beforehand. Report zero observed mismatches as such—not as exhaustive equivalence. A verified group or partition certificate does not establish an independently unverified final sum.

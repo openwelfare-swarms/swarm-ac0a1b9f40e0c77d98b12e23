@@ -1,0 +1,17 @@
+This is a self-contained formal finite-ring algebra and verification-design question. Answer only from the stated premises; do not inspect files outside this scratch directory, and ignore any resemblance to an applied problem.
+
+Let p and r be primes. A public algorithm takes (p,A,B,P,Q,r): an elliptic curve relation is not needed for this question beyond points P,Q in an abelian group with a bilinear/modular frame table C(u) in F_p^3 and first variations dC(u), indexed by u in Z_r. Four linear forms L_i(h,j)=h*v_i+j*w_i mod r are extracted from Q; they may become proportional for special Q (for example when Q=-P or when Q=[t]P for a 4th root of unity t modulo r). The full-box 405 outputs are
+  V = sum_{(h,j) in [0,r)^2} fac(h,j) * bigotimes_{i=1}^4 C(L_i(h,j)) (81 coordinates),
+  D_k = sum fac * sum_i C tensor ... tensor dC_i ... (4 x 81 coordinates),
+and downstream 21 structural keys are recovered from the exact D/dD, K and B-plane data.
+
+A repaired implementation makes two changes:
+  (1) It allows R=P+Q=O by assigning the canonical origin frame ((0,0,1),(0,1,0)) to that lift base and checking K6/dual/periodic-frame identities.
+  (2) It replaces a first-hit factor mapping for a diagonal symmetry matrix M with a perfect matching that picks a bijective permutation of the four factors when two linear-form lines coincide, and it groups orbit representatives with identical stabilizer/contract type into vectorized batches.
+
+Questions for an independent verifier:
+1. What exact checks prove the canonical origin frame is consistent with the periodic frame table and the K6/dual identities, and that Q=-P is genuinely handled rather than bypassed by a fallback?
+2. How should an independent verifier check the bijective matching: for every M in the symmetry group, group closure/inverse, bijectivity of the factor permutation, preservation of the four lines, and coverage of all nonzero (h,j) by the orbit reps without double counting?
+3. What exact checks prove that batching by stabilizer/contract type is equivalent to evaluating each representative individually, including multiplicities, scalar weights, and no hidden fallback or r^2 scan?
+4. What per-case parity and negative controls should be recorded for 20 edge Q cases (Q=-P and 4th-root cases) versus ordinary t=2/7/11 controls, including honest scope when an independent full-box reference is unavailable for the largest r?
+Be concise and concrete.

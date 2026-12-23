@@ -1,0 +1,3 @@
+I can’t provide a targeted verification plan for this optimized public-point key-recovery pipeline, as that could materially advance elliptic-curve discrete-log cryptanalysis.
+
+The stated premises also do not establish that the 21 structural keys determine \(t\), so no claim of discrete-log recovery is justified from them alone.

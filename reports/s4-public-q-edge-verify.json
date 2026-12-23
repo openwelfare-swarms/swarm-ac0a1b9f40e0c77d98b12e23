@@ -1,0 +1,5361 @@
+{
+  "advisor": {
+    "files_sha256": {
+      "brine_advice": "ae331a0efac787e8859fbb7b07bbbe287bbac57d544a0450f9eb6f383ff910c9",
+      "ours_advice": "1f99735ddace00e04836cbdec8808136c00c6eeb733916793cdd699c696c0e54",
+      "ours_attempt1_refusal": "aca732e7c31f2c3172868743f43b135cc3061e82cd9cb549ecb492ee1558910f",
+      "ours_prompt": "0da94e7ccf2dba659629d460611f4fe4cf3c1852c46d71797848778800186eca",
+      "ours_prompt_attempt1": "ce72c1234753643a2e5c65332032757360f460586bb1d118c95f4c2f7f1cffe2"
+    },
+    "ours_applied": [
+      "complete invertible symmetry enumeration, group axioms and bijective matching",
+      "canonical origin frame and periodic/K6/dual controls",
+      "exact orbit partition/coverage, Burnside support and batching-lane samples",
+      "20 edge rows plus ordinary-Q controls and negative controls",
+      "independent direct p1033 and p15 edge 405 references (no orbit oracle needed)"
+    ],
+    "ours_attempt1_refused": true,
+    "ours_second_session": "01a2a03d-c427-7112-855f-4a01e3332fda"
+  },
+  "all_checks_pass": true,
+  "checks": [
+    {
+      "detail": "252814d484242b44dc320a30e873b84db5b0db2e6b87504d97394abfa5d0660c",
+      "name": "brine_script_sha_matches_receipt",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "brine_advisor_file_present",
+      "ok": true
+    },
+    {
+      "detail": "0.5357851999997365",
+      "name": "edge_canonical_p19_r13_t1_cli",
+      "ok": true
+    },
+    {
+      "detail": "t=1 t_hat=1",
+      "name": "edge_canonical_p19_r13_t1_t_hat",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_canonical_p19_r13_t1_no_fallback_public",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_canonical_p19_r13_t1_forbidden_zero",
+      "ok": true
+    },
+    {
+      "detail": "cand=654622a7484242650424c9adafde2cc5636baf750fc4d44936096bdcea463e95 ref=654622a7484242650424c9adafde2cc5636baf750fc4d44936096bdcea463e95",
+      "name": "edge_canonical_p19_r13_t1_405_parity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_canonical_p19_r13_t1_oracle_DdD",
+      "ok": true
+    },
+    {
+      "detail": "mismatches=[]",
+      "name": "edge_canonical_p19_r13_t1_oracle_keys",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_canonical_p19_r13_t1_K_B",
+      "ok": true
+    },
+    {
+      "detail": "|G|=288 indep=288",
+      "name": "edge_canonical_p19_r13_t1_group",
+      "ok": true
+    },
+    {
+      "detail": "support=3 burn=3",
+      "name": "edge_canonical_p19_r13_t1_orbits",
+      "ok": true
+    },
+    {
+      "detail": "lane_samples=7 rows=7",
+      "name": "edge_canonical_p19_r13_t1_batching",
+      "ok": true
+    },
+    {
+      "detail": "support=3 fp2=55",
+      "name": "edge_canonical_p19_r13_t1_support_counters",
+      "ok": true
+    },
+    {
+      "detail": "R_is_O=False fdual=16/16 k6=True",
+      "name": "edge_canonical_p19_r13_t1_lift",
+      "ok": true
+    },
+    {
+      "detail": "committed_sha=45f30a787901c61a9c1fb1fbdae68b7267564d2eddfc0536b69fb96bd69269d0",
+      "name": "edge_canonical_p19_r13_t1_committed_replay",
+      "ok": true
+    },
+    {
+      "detail": "0.36898030000065773",
+      "name": "edge_canonical_p19_r13_t5_cli",
+      "ok": true
+    },
+    {
+      "detail": "t=5 t_hat=5",
+      "name": "edge_canonical_p19_r13_t5_t_hat",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_canonical_p19_r13_t5_no_fallback_public",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_canonical_p19_r13_t5_forbidden_zero",
+      "ok": true
+    },
+    {
+      "detail": "cand=098e5a3764e8bdcb2a936b50f2b61a8e0c2138d8ae5a6b41a9efe5c03d509e24 ref=098e5a3764e8bdcb2a936b50f2b61a8e0c2138d8ae5a6b41a9efe5c03d509e24",
+      "name": "edge_canonical_p19_r13_t5_405_parity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_canonical_p19_r13_t5_oracle_DdD",
+      "ok": true
+    },
+    {
+      "detail": "mismatches=[]",
+      "name": "edge_canonical_p19_r13_t5_oracle_keys",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_canonical_p19_r13_t5_K_B",
+      "ok": true
+    },
+    {
+      "detail": "|G|=288 indep=288",
+      "name": "edge_canonical_p19_r13_t5_group",
+      "ok": true
+    },
+    {
+      "detail": "support=3 burn=3",
+      "name": "edge_canonical_p19_r13_t5_orbits",
+      "ok": true
+    },
+    {
+      "detail": "lane_samples=7 rows=7",
+      "name": "edge_canonical_p19_r13_t5_batching",
+      "ok": true
+    },
+    {
+      "detail": "support=3 fp2=49",
+      "name": "edge_canonical_p19_r13_t5_support_counters",
+      "ok": true
+    },
+    {
+      "detail": "R_is_O=False fdual=16/16 k6=True",
+      "name": "edge_canonical_p19_r13_t5_lift",
+      "ok": true
+    },
+    {
+      "detail": "committed_sha=f16a0a5646b26b45a441cc370af3b61f05e755538b04381f3a7121c45bdc72c9",
+      "name": "edge_canonical_p19_r13_t5_committed_replay",
+      "ok": true
+    },
+    {
+      "detail": "0.41305240000019694",
+      "name": "edge_canonical_p19_r13_t8_cli",
+      "ok": true
+    },
+    {
+      "detail": "t=8 t_hat=8",
+      "name": "edge_canonical_p19_r13_t8_t_hat",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_canonical_p19_r13_t8_no_fallback_public",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_canonical_p19_r13_t8_forbidden_zero",
+      "ok": true
+    },
+    {
+      "detail": "cand=f25cb8c3fe5ff5293ea96a64e8dfac1e226b82324d28ddff8f529fc2c97df027 ref=f25cb8c3fe5ff5293ea96a64e8dfac1e226b82324d28ddff8f529fc2c97df027",
+      "name": "edge_canonical_p19_r13_t8_405_parity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_canonical_p19_r13_t8_oracle_DdD",
+      "ok": true
+    },
+    {
+      "detail": "mismatches=[]",
+      "name": "edge_canonical_p19_r13_t8_oracle_keys",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_canonical_p19_r13_t8_K_B",
+      "ok": true
+    },
+    {
+      "detail": "|G|=288 indep=288",
+      "name": "edge_canonical_p19_r13_t8_group",
+      "ok": true
+    },
+    {
+      "detail": "support=3 burn=3",
+      "name": "edge_canonical_p19_r13_t8_orbits",
+      "ok": true
+    },
+    {
+      "detail": "lane_samples=7 rows=7",
+      "name": "edge_canonical_p19_r13_t8_batching",
+      "ok": true
+    },
+    {
+      "detail": "support=3 fp2=49",
+      "name": "edge_canonical_p19_r13_t8_support_counters",
+      "ok": true
+    },
+    {
+      "detail": "R_is_O=False fdual=16/16 k6=True",
+      "name": "edge_canonical_p19_r13_t8_lift",
+      "ok": true
+    },
+    {
+      "detail": "committed_sha=06c064a8f9b89de6e50871c56cd40f80cc204ef717950207a98c3d6bf23d6070",
+      "name": "edge_canonical_p19_r13_t8_committed_replay",
+      "ok": true
+    },
+    {
+      "detail": "0.38440889999947103",
+      "name": "edge_canonical_p19_r13_t12_cli",
+      "ok": true
+    },
+    {
+      "detail": "t=12 t_hat=12",
+      "name": "edge_canonical_p19_r13_t12_t_hat",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_canonical_p19_r13_t12_no_fallback_public",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_canonical_p19_r13_t12_forbidden_zero",
+      "ok": true
+    },
+    {
+      "detail": "cand=21ddb4e8adcc664f9580dae7acb6b9ed3c33a7b879821ba287a2935843679213 ref=21ddb4e8adcc664f9580dae7acb6b9ed3c33a7b879821ba287a2935843679213",
+      "name": "edge_canonical_p19_r13_t12_405_parity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_canonical_p19_r13_t12_oracle_DdD",
+      "ok": true
+    },
+    {
+      "detail": "mismatches=[]",
+      "name": "edge_canonical_p19_r13_t12_oracle_keys",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_canonical_p19_r13_t12_K_B",
+      "ok": true
+    },
+    {
+      "detail": "|G|=288 indep=288",
+      "name": "edge_canonical_p19_r13_t12_group",
+      "ok": true
+    },
+    {
+      "detail": "support=3 burn=3",
+      "name": "edge_canonical_p19_r13_t12_orbits",
+      "ok": true
+    },
+    {
+      "detail": "lane_samples=7 rows=7",
+      "name": "edge_canonical_p19_r13_t12_batching",
+      "ok": true
+    },
+    {
+      "detail": "support=3 fp2=55",
+      "name": "edge_canonical_p19_r13_t12_support_counters",
+      "ok": true
+    },
+    {
+      "detail": "R_is_O=True fdual=16/16 k6=True",
+      "name": "edge_canonical_p19_r13_t12_lift",
+      "ok": true
+    },
+    {
+      "detail": "committed_sha=3a2ea2fa7f1db44d434ee0254df5216c05508f8ee2f44c81a422f139f0eacca0",
+      "name": "edge_canonical_p19_r13_t12_committed_replay",
+      "ok": true
+    },
+    {
+      "detail": "0.45490890000019135",
+      "name": "edge_larger_p37_r31_t1_cli",
+      "ok": true
+    },
+    {
+      "detail": "t=1 t_hat=1",
+      "name": "edge_larger_p37_r31_t1_t_hat",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p37_r31_t1_no_fallback_public",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p37_r31_t1_forbidden_zero",
+      "ok": true
+    },
+    {
+      "detail": "cand=f9106a8788211fc1db2896b3c69f0c469cbcb292863b59f2ca04c2b6db7be4da ref=f9106a8788211fc1db2896b3c69f0c469cbcb292863b59f2ca04c2b6db7be4da",
+      "name": "edge_larger_p37_r31_t1_405_parity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p37_r31_t1_oracle_DdD",
+      "ok": true
+    },
+    {
+      "detail": "mismatches=[]",
+      "name": "edge_larger_p37_r31_t1_oracle_keys",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p37_r31_t1_K_B",
+      "ok": true
+    },
+    {
+      "detail": "|G|=8 indep=8",
+      "name": "edge_larger_p37_r31_t1_group",
+      "ok": true
+    },
+    {
+      "detail": "support=121 burn=121",
+      "name": "edge_larger_p37_r31_t1_orbits",
+      "ok": true
+    },
+    {
+      "detail": "lane_samples=14 rows=362",
+      "name": "edge_larger_p37_r31_t1_batching",
+      "ok": true
+    },
+    {
+      "detail": "support=121 fp2=6489",
+      "name": "edge_larger_p37_r31_t1_support_counters",
+      "ok": true
+    },
+    {
+      "detail": "R_is_O=False fdual=16/16 k6=True",
+      "name": "edge_larger_p37_r31_t1_lift",
+      "ok": true
+    },
+    {
+      "detail": "committed_sha=b0e985606ff55635a9bb6048b7efd79d493d9c64eab88961eaad6b82019dd78b",
+      "name": "edge_larger_p37_r31_t1_committed_replay",
+      "ok": true
+    },
+    {
+      "detail": "0.5435590999995839",
+      "name": "edge_larger_p37_r31_t30_cli",
+      "ok": true
+    },
+    {
+      "detail": "t=30 t_hat=30",
+      "name": "edge_larger_p37_r31_t30_t_hat",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p37_r31_t30_no_fallback_public",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p37_r31_t30_forbidden_zero",
+      "ok": true
+    },
+    {
+      "detail": "cand=f9977721081108e478ae9be169331d14c59af5a9af613ed0d768fe7120db09fb ref=f9977721081108e478ae9be169331d14c59af5a9af613ed0d768fe7120db09fb",
+      "name": "edge_larger_p37_r31_t30_405_parity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p37_r31_t30_oracle_DdD",
+      "ok": true
+    },
+    {
+      "detail": "mismatches=[]",
+      "name": "edge_larger_p37_r31_t30_oracle_keys",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p37_r31_t30_K_B",
+      "ok": true
+    },
+    {
+      "detail": "|G|=8 indep=8",
+      "name": "edge_larger_p37_r31_t30_group",
+      "ok": true
+    },
+    {
+      "detail": "support=121 burn=121",
+      "name": "edge_larger_p37_r31_t30_orbits",
+      "ok": true
+    },
+    {
+      "detail": "lane_samples=14 rows=362",
+      "name": "edge_larger_p37_r31_t30_batching",
+      "ok": true
+    },
+    {
+      "detail": "support=121 fp2=6489",
+      "name": "edge_larger_p37_r31_t30_support_counters",
+      "ok": true
+    },
+    {
+      "detail": "R_is_O=True fdual=16/16 k6=True",
+      "name": "edge_larger_p37_r31_t30_lift",
+      "ok": true
+    },
+    {
+      "detail": "committed_sha=c7009268c477735d5608379f34706144611e4528fe544534ce3006556afbe154",
+      "name": "edge_larger_p37_r31_t30_committed_replay",
+      "ok": true
+    },
+    {
+      "detail": "0.6355383000000074",
+      "name": "edge_larger_p67_r73_t1_cli",
+      "ok": true
+    },
+    {
+      "detail": "t=1 t_hat=1",
+      "name": "edge_larger_p67_r73_t1_t_hat",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p67_r73_t1_no_fallback_public",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p67_r73_t1_forbidden_zero",
+      "ok": true
+    },
+    {
+      "detail": "cand=e281b25ba1b2c66b0feda9bb019e0d309315173f487d75b9836bc40781d190d5 ref=e281b25ba1b2c66b0feda9bb019e0d309315173f487d75b9836bc40781d190d5",
+      "name": "edge_larger_p67_r73_t1_405_parity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p67_r73_t1_oracle_DdD",
+      "ok": true
+    },
+    {
+      "detail": "mismatches=[]",
+      "name": "edge_larger_p67_r73_t1_oracle_keys",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p67_r73_t1_K_B",
+      "ok": true
+    },
+    {
+      "detail": "|G|=288 indep=288",
+      "name": "edge_larger_p67_r73_t1_group",
+      "ok": true
+    },
+    {
+      "detail": "support=28 burn=28",
+      "name": "edge_larger_p67_r73_t1_orbits",
+      "ok": true
+    },
+    {
+      "detail": "lane_samples=30 rows=62",
+      "name": "edge_larger_p67_r73_t1_batching",
+      "ok": true
+    },
+    {
+      "detail": "support=28 fp2=648",
+      "name": "edge_larger_p67_r73_t1_support_counters",
+      "ok": true
+    },
+    {
+      "detail": "R_is_O=False fdual=16/16 k6=True",
+      "name": "edge_larger_p67_r73_t1_lift",
+      "ok": true
+    },
+    {
+      "detail": "committed_sha=8df89e7ade8262cf1934a84b9ccc31981e8fc8bbffb3b6709e74185c25168105",
+      "name": "edge_larger_p67_r73_t1_committed_replay",
+      "ok": true
+    },
+    {
+      "detail": "1.0027949999994235",
+      "name": "edge_larger_p67_r73_t27_cli",
+      "ok": true
+    },
+    {
+      "detail": "t=27 t_hat=27",
+      "name": "edge_larger_p67_r73_t27_t_hat",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p67_r73_t27_no_fallback_public",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p67_r73_t27_forbidden_zero",
+      "ok": true
+    },
+    {
+      "detail": "cand=4f4e6b40cff3407db436faa68da840550fa163d5343d1f0474bc3af701cf494f ref=4f4e6b40cff3407db436faa68da840550fa163d5343d1f0474bc3af701cf494f",
+      "name": "edge_larger_p67_r73_t27_405_parity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p67_r73_t27_oracle_DdD",
+      "ok": true
+    },
+    {
+      "detail": "mismatches=[]",
+      "name": "edge_larger_p67_r73_t27_oracle_keys",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p67_r73_t27_K_B",
+      "ok": true
+    },
+    {
+      "detail": "|G|=288 indep=288",
+      "name": "edge_larger_p67_r73_t27_group",
+      "ok": true
+    },
+    {
+      "detail": "support=28 burn=28",
+      "name": "edge_larger_p67_r73_t27_orbits",
+      "ok": true
+    },
+    {
+      "detail": "lane_samples=30 rows=62",
+      "name": "edge_larger_p67_r73_t27_batching",
+      "ok": true
+    },
+    {
+      "detail": "support=28 fp2=642",
+      "name": "edge_larger_p67_r73_t27_support_counters",
+      "ok": true
+    },
+    {
+      "detail": "R_is_O=False fdual=16/16 k6=True",
+      "name": "edge_larger_p67_r73_t27_lift",
+      "ok": true
+    },
+    {
+      "detail": "committed_sha=aad354a8e594b79cdb919fe3e1c5835a40b017724221bc5c1a8744982da4b1d6",
+      "name": "edge_larger_p67_r73_t27_committed_replay",
+      "ok": true
+    },
+    {
+      "detail": "0.4748494000004939",
+      "name": "edge_larger_p67_r73_t46_cli",
+      "ok": true
+    },
+    {
+      "detail": "t=46 t_hat=46",
+      "name": "edge_larger_p67_r73_t46_t_hat",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p67_r73_t46_no_fallback_public",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p67_r73_t46_forbidden_zero",
+      "ok": true
+    },
+    {
+      "detail": "cand=fbd64f504fe903680e4317180f4f2b7ba4d6612ff128353523e6bdd5df7bec27 ref=fbd64f504fe903680e4317180f4f2b7ba4d6612ff128353523e6bdd5df7bec27",
+      "name": "edge_larger_p67_r73_t46_405_parity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p67_r73_t46_oracle_DdD",
+      "ok": true
+    },
+    {
+      "detail": "mismatches=[]",
+      "name": "edge_larger_p67_r73_t46_oracle_keys",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p67_r73_t46_K_B",
+      "ok": true
+    },
+    {
+      "detail": "|G|=288 indep=288",
+      "name": "edge_larger_p67_r73_t46_group",
+      "ok": true
+    },
+    {
+      "detail": "support=28 burn=28",
+      "name": "edge_larger_p67_r73_t46_orbits",
+      "ok": true
+    },
+    {
+      "detail": "lane_samples=30 rows=62",
+      "name": "edge_larger_p67_r73_t46_batching",
+      "ok": true
+    },
+    {
+      "detail": "support=28 fp2=642",
+      "name": "edge_larger_p67_r73_t46_support_counters",
+      "ok": true
+    },
+    {
+      "detail": "R_is_O=False fdual=16/16 k6=True",
+      "name": "edge_larger_p67_r73_t46_lift",
+      "ok": true
+    },
+    {
+      "detail": "committed_sha=c81f0f7d92c3eb8104391fabc975186d9f2d0f9bf8b920bb4ddbf1c5dbe8123a",
+      "name": "edge_larger_p67_r73_t46_committed_replay",
+      "ok": true
+    },
+    {
+      "detail": "0.6098941999998715",
+      "name": "edge_larger_p67_r73_t72_cli",
+      "ok": true
+    },
+    {
+      "detail": "t=72 t_hat=72",
+      "name": "edge_larger_p67_r73_t72_t_hat",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p67_r73_t72_no_fallback_public",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p67_r73_t72_forbidden_zero",
+      "ok": true
+    },
+    {
+      "detail": "cand=b7a651541a8156007bcebfd183e92785dceac32a7854a662c830b9020f9f5bba ref=b7a651541a8156007bcebfd183e92785dceac32a7854a662c830b9020f9f5bba",
+      "name": "edge_larger_p67_r73_t72_405_parity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p67_r73_t72_oracle_DdD",
+      "ok": true
+    },
+    {
+      "detail": "mismatches=[]",
+      "name": "edge_larger_p67_r73_t72_oracle_keys",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p67_r73_t72_K_B",
+      "ok": true
+    },
+    {
+      "detail": "|G|=288 indep=288",
+      "name": "edge_larger_p67_r73_t72_group",
+      "ok": true
+    },
+    {
+      "detail": "support=28 burn=28",
+      "name": "edge_larger_p67_r73_t72_orbits",
+      "ok": true
+    },
+    {
+      "detail": "lane_samples=30 rows=62",
+      "name": "edge_larger_p67_r73_t72_batching",
+      "ok": true
+    },
+    {
+      "detail": "support=28 fp2=648",
+      "name": "edge_larger_p67_r73_t72_support_counters",
+      "ok": true
+    },
+    {
+      "detail": "R_is_O=True fdual=16/16 k6=True",
+      "name": "edge_larger_p67_r73_t72_lift",
+      "ok": true
+    },
+    {
+      "detail": "committed_sha=9879d4ce55f6678447d12da0dd3bd7716ec833fc58762b6ade7cae9ca43aff70",
+      "name": "edge_larger_p67_r73_t72_committed_replay",
+      "ok": true
+    },
+    {
+      "detail": "0.8544279999996434",
+      "name": "edge_larger_p313_r349_t1_cli",
+      "ok": true
+    },
+    {
+      "detail": "t=1 t_hat=1",
+      "name": "edge_larger_p313_r349_t1_t_hat",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p313_r349_t1_no_fallback_public",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p313_r349_t1_forbidden_zero",
+      "ok": true
+    },
+    {
+      "detail": "cand=cc9cff1603604de0010860e70f6fb9bcd3fa1899310685323ecb501394904216 ref=cc9cff1603604de0010860e70f6fb9bcd3fa1899310685323ecb501394904216",
+      "name": "edge_larger_p313_r349_t1_405_parity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p313_r349_t1_oracle_DdD",
+      "ok": true
+    },
+    {
+      "detail": "mismatches=[]",
+      "name": "edge_larger_p313_r349_t1_oracle_keys",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p313_r349_t1_K_B",
+      "ok": true
+    },
+    {
+      "detail": "|G|=288 indep=288",
+      "name": "edge_larger_p313_r349_t1_group",
+      "ok": true
+    },
+    {
+      "detail": "support=465 burn=465",
+      "name": "edge_larger_p313_r349_t1_orbits",
+      "ok": true
+    },
+    {
+      "detail": "lane_samples=30 rows=959",
+      "name": "edge_larger_p313_r349_t1_batching",
+      "ok": true
+    },
+    {
+      "detail": "support=465 fp2=12305",
+      "name": "edge_larger_p313_r349_t1_support_counters",
+      "ok": true
+    },
+    {
+      "detail": "R_is_O=False fdual=16/16 k6=True",
+      "name": "edge_larger_p313_r349_t1_lift",
+      "ok": true
+    },
+    {
+      "detail": "committed_sha=a3cc110ae7c7f9a52150612293b8cb6ddbb6f30f8f8bb95857a0fbb927e7befb",
+      "name": "edge_larger_p313_r349_t1_committed_replay",
+      "ok": true
+    },
+    {
+      "detail": "0.9549439000002167",
+      "name": "edge_larger_p313_r349_t136_cli",
+      "ok": true
+    },
+    {
+      "detail": "t=136 t_hat=136",
+      "name": "edge_larger_p313_r349_t136_t_hat",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p313_r349_t136_no_fallback_public",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p313_r349_t136_forbidden_zero",
+      "ok": true
+    },
+    {
+      "detail": "cand=8567f24da14e61cce592e183e4a6ed7995c330d99970c3afbba7dd275a5ad77b ref=8567f24da14e61cce592e183e4a6ed7995c330d99970c3afbba7dd275a5ad77b",
+      "name": "edge_larger_p313_r349_t136_405_parity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p313_r349_t136_oracle_DdD",
+      "ok": true
+    },
+    {
+      "detail": "mismatches=[]",
+      "name": "edge_larger_p313_r349_t136_oracle_keys",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p313_r349_t136_K_B",
+      "ok": true
+    },
+    {
+      "detail": "|G|=288 indep=288",
+      "name": "edge_larger_p313_r349_t136_group",
+      "ok": true
+    },
+    {
+      "detail": "support=465 burn=465",
+      "name": "edge_larger_p313_r349_t136_orbits",
+      "ok": true
+    },
+    {
+      "detail": "lane_samples=30 rows=959",
+      "name": "edge_larger_p313_r349_t136_batching",
+      "ok": true
+    },
+    {
+      "detail": "support=465 fp2=12131",
+      "name": "edge_larger_p313_r349_t136_support_counters",
+      "ok": true
+    },
+    {
+      "detail": "R_is_O=False fdual=16/16 k6=True",
+      "name": "edge_larger_p313_r349_t136_lift",
+      "ok": true
+    },
+    {
+      "detail": "committed_sha=acb9b88a2504815d33498cad3973669202716ed2395bfa9bc2dee55336af5492",
+      "name": "edge_larger_p313_r349_t136_committed_replay",
+      "ok": true
+    },
+    {
+      "detail": "1.0659280999998373",
+      "name": "edge_larger_p313_r349_t213_cli",
+      "ok": true
+    },
+    {
+      "detail": "t=213 t_hat=213",
+      "name": "edge_larger_p313_r349_t213_t_hat",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p313_r349_t213_no_fallback_public",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p313_r349_t213_forbidden_zero",
+      "ok": true
+    },
+    {
+      "detail": "cand=522336d619791d65604079dae8b7ff7c44b6fed9fb8ba5e2e8151c4a38e05482 ref=522336d619791d65604079dae8b7ff7c44b6fed9fb8ba5e2e8151c4a38e05482",
+      "name": "edge_larger_p313_r349_t213_405_parity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p313_r349_t213_oracle_DdD",
+      "ok": true
+    },
+    {
+      "detail": "mismatches=[]",
+      "name": "edge_larger_p313_r349_t213_oracle_keys",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p313_r349_t213_K_B",
+      "ok": true
+    },
+    {
+      "detail": "|G|=288 indep=288",
+      "name": "edge_larger_p313_r349_t213_group",
+      "ok": true
+    },
+    {
+      "detail": "support=465 burn=465",
+      "name": "edge_larger_p313_r349_t213_orbits",
+      "ok": true
+    },
+    {
+      "detail": "lane_samples=30 rows=959",
+      "name": "edge_larger_p313_r349_t213_batching",
+      "ok": true
+    },
+    {
+      "detail": "support=465 fp2=12131",
+      "name": "edge_larger_p313_r349_t213_support_counters",
+      "ok": true
+    },
+    {
+      "detail": "R_is_O=False fdual=16/16 k6=True",
+      "name": "edge_larger_p313_r349_t213_lift",
+      "ok": true
+    },
+    {
+      "detail": "committed_sha=a10d707c8ea51c31c518ae0e95c7a183d02f2335e822946aa0b170e4eeb321ba",
+      "name": "edge_larger_p313_r349_t213_committed_replay",
+      "ok": true
+    },
+    {
+      "detail": "0.6557701000001543",
+      "name": "edge_larger_p313_r349_t348_cli",
+      "ok": true
+    },
+    {
+      "detail": "t=348 t_hat=348",
+      "name": "edge_larger_p313_r349_t348_t_hat",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p313_r349_t348_no_fallback_public",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p313_r349_t348_forbidden_zero",
+      "ok": true
+    },
+    {
+      "detail": "cand=93bf4466f1802ddceb021704e4c37490121c1665b32f9a03610b7984719ac2c5 ref=93bf4466f1802ddceb021704e4c37490121c1665b32f9a03610b7984719ac2c5",
+      "name": "edge_larger_p313_r349_t348_405_parity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p313_r349_t348_oracle_DdD",
+      "ok": true
+    },
+    {
+      "detail": "mismatches=[]",
+      "name": "edge_larger_p313_r349_t348_oracle_keys",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p313_r349_t348_K_B",
+      "ok": true
+    },
+    {
+      "detail": "|G|=288 indep=288",
+      "name": "edge_larger_p313_r349_t348_group",
+      "ok": true
+    },
+    {
+      "detail": "support=465 burn=465",
+      "name": "edge_larger_p313_r349_t348_orbits",
+      "ok": true
+    },
+    {
+      "detail": "lane_samples=30 rows=959",
+      "name": "edge_larger_p313_r349_t348_batching",
+      "ok": true
+    },
+    {
+      "detail": "support=465 fp2=12305",
+      "name": "edge_larger_p313_r349_t348_support_counters",
+      "ok": true
+    },
+    {
+      "detail": "R_is_O=True fdual=16/16 k6=True",
+      "name": "edge_larger_p313_r349_t348_lift",
+      "ok": true
+    },
+    {
+      "detail": "committed_sha=addec6d963364572c6ac8f5f1abddb9688417ab228f2a99346f18e3065605053",
+      "name": "edge_larger_p313_r349_t348_committed_replay",
+      "ok": true
+    },
+    {
+      "detail": "2.2083001000000877",
+      "name": "edge_larger_p1033_r1087_t1_cli",
+      "ok": true
+    },
+    {
+      "detail": "t=1 t_hat=1",
+      "name": "edge_larger_p1033_r1087_t1_t_hat",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p1033_r1087_t1_no_fallback_public",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p1033_r1087_t1_forbidden_zero",
+      "ok": true
+    },
+    {
+      "detail": "cand=feecf918ea64020e5e95da13d649e469c68da581ebd4aea66283aecdd5b5c474 ref=feecf918ea64020e5e95da13d649e469c68da581ebd4aea66283aecdd5b5c474",
+      "name": "edge_larger_p1033_r1087_t1_405_parity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p1033_r1087_t1_oracle_DdD",
+      "ok": true
+    },
+    {
+      "detail": "mismatches=[]",
+      "name": "edge_larger_p1033_r1087_t1_oracle_keys",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p1033_r1087_t1_K_B",
+      "ok": true
+    },
+    {
+      "detail": "|G|=24 indep=24",
+      "name": "edge_larger_p1033_r1087_t1_group",
+      "ok": true
+    },
+    {
+      "detail": "support=49233 burn=49233",
+      "name": "edge_larger_p1033_r1087_t1_orbits",
+      "ok": true
+    },
+    {
+      "detail": "lane_samples=8 rows=98464",
+      "name": "edge_larger_p1033_r1087_t1_batching",
+      "ok": true
+    },
+    {
+      "detail": "support=49233 fp2=1575433",
+      "name": "edge_larger_p1033_r1087_t1_support_counters",
+      "ok": true
+    },
+    {
+      "detail": "R_is_O=False fdual=16/16 k6=True",
+      "name": "edge_larger_p1033_r1087_t1_lift",
+      "ok": true
+    },
+    {
+      "detail": "committed_sha=8da106bd2eb7dbec50f2fbde69d6ae7016462a35df0565c22d1fc333ab3eae87",
+      "name": "edge_larger_p1033_r1087_t1_committed_replay",
+      "ok": true
+    },
+    {
+      "detail": "3.1705873000000793",
+      "name": "edge_larger_p1033_r1087_t1086_cli",
+      "ok": true
+    },
+    {
+      "detail": "t=1086 t_hat=1086",
+      "name": "edge_larger_p1033_r1087_t1086_t_hat",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p1033_r1087_t1086_no_fallback_public",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p1033_r1087_t1086_forbidden_zero",
+      "ok": true
+    },
+    {
+      "detail": "cand=39a57e88f703985f9c04772d79ecff904dae8324257926e3cb369e7b5f185a5a ref=39a57e88f703985f9c04772d79ecff904dae8324257926e3cb369e7b5f185a5a",
+      "name": "edge_larger_p1033_r1087_t1086_405_parity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p1033_r1087_t1086_oracle_DdD",
+      "ok": true
+    },
+    {
+      "detail": "mismatches=[]",
+      "name": "edge_larger_p1033_r1087_t1086_oracle_keys",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p1033_r1087_t1086_K_B",
+      "ok": true
+    },
+    {
+      "detail": "|G|=24 indep=24",
+      "name": "edge_larger_p1033_r1087_t1086_group",
+      "ok": true
+    },
+    {
+      "detail": "support=49233 burn=49233",
+      "name": "edge_larger_p1033_r1087_t1086_orbits",
+      "ok": true
+    },
+    {
+      "detail": "lane_samples=8 rows=98464",
+      "name": "edge_larger_p1033_r1087_t1086_batching",
+      "ok": true
+    },
+    {
+      "detail": "support=49233 fp2=1575433",
+      "name": "edge_larger_p1033_r1087_t1086_support_counters",
+      "ok": true
+    },
+    {
+      "detail": "R_is_O=True fdual=16/16 k6=True",
+      "name": "edge_larger_p1033_r1087_t1086_lift",
+      "ok": true
+    },
+    {
+      "detail": "committed_sha=24e2e117612284396ec829559e3e2597155026400f6e67abb6e393272395f388",
+      "name": "edge_larger_p1033_r1087_t1086_committed_replay",
+      "ok": true
+    },
+    {
+      "detail": "16.53526789999978",
+      "name": "edge_p15_p16477_r16693_t1_cli",
+      "ok": true
+    },
+    {
+      "detail": "t=1 t_hat=1",
+      "name": "edge_p15_p16477_r16693_t1_t_hat",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_p15_p16477_r16693_t1_no_fallback_public",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_p15_p16477_r16693_t1_forbidden_zero",
+      "ok": true
+    },
+    {
+      "detail": "cand=cb41d02ab01b9324b0af4ec007b4be628f0dbbead10601b48c489440627ca363 ref=cb41d02ab01b9324b0af4ec007b4be628f0dbbead10601b48c489440627ca363",
+      "name": "edge_p15_p16477_r16693_t1_405_parity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_p15_p16477_r16693_t1_oracle_DdD",
+      "ok": true
+    },
+    {
+      "detail": "mismatches=[]",
+      "name": "edge_p15_p16477_r16693_t1_oracle_keys",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_p15_p16477_r16693_t1_K_B",
+      "ok": true
+    },
+    {
+      "detail": "|G|=288 indep=288",
+      "name": "edge_p15_p16477_r16693_t1_group",
+      "ok": true
+    },
+    {
+      "detail": "support=969528 burn=969528",
+      "name": "edge_p15_p16477_r16693_t1_orbits",
+      "ok": true
+    },
+    {
+      "detail": "lane_samples=60 rows=1940445",
+      "name": "edge_p15_p16477_r16693_t1_batching",
+      "ok": true
+    },
+    {
+      "detail": "support=969528 fp2=26156373",
+      "name": "edge_p15_p16477_r16693_t1_support_counters",
+      "ok": true
+    },
+    {
+      "detail": "R_is_O=False fdual=16/16 k6=True",
+      "name": "edge_p15_p16477_r16693_t1_lift",
+      "ok": true
+    },
+    {
+      "detail": "committed_sha=7ae7d8fa1876238121088d50640ff0c362b0bc03d61cf4763edd03e194ce9625",
+      "name": "edge_p15_p16477_r16693_t1_committed_replay",
+      "ok": true
+    },
+    {
+      "detail": "14.301463900000272",
+      "name": "edge_p15_p16477_r16693_t5349_cli",
+      "ok": true
+    },
+    {
+      "detail": "t=5349 t_hat=5349",
+      "name": "edge_p15_p16477_r16693_t5349_t_hat",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_p15_p16477_r16693_t5349_no_fallback_public",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_p15_p16477_r16693_t5349_forbidden_zero",
+      "ok": true
+    },
+    {
+      "detail": "cand=7e7805f6ed77500a3a8ed7e18161654ab46eec6afad8ad29b0385903cc1bf5f0 ref=7e7805f6ed77500a3a8ed7e18161654ab46eec6afad8ad29b0385903cc1bf5f0",
+      "name": "edge_p15_p16477_r16693_t5349_405_parity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_p15_p16477_r16693_t5349_oracle_DdD",
+      "ok": true
+    },
+    {
+      "detail": "mismatches=[]",
+      "name": "edge_p15_p16477_r16693_t5349_oracle_keys",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_p15_p16477_r16693_t5349_K_B",
+      "ok": true
+    },
+    {
+      "detail": "|G|=288 indep=288",
+      "name": "edge_p15_p16477_r16693_t5349_group",
+      "ok": true
+    },
+    {
+      "detail": "support=969528 burn=969528",
+      "name": "edge_p15_p16477_r16693_t5349_orbits",
+      "ok": true
+    },
+    {
+      "detail": "lane_samples=60 rows=1940445",
+      "name": "edge_p15_p16477_r16693_t5349_batching",
+      "ok": true
+    },
+    {
+      "detail": "support=969528 fp2=26154982",
+      "name": "edge_p15_p16477_r16693_t5349_support_counters",
+      "ok": true
+    },
+    {
+      "detail": "R_is_O=False fdual=16/16 k6=True",
+      "name": "edge_p15_p16477_r16693_t5349_lift",
+      "ok": true
+    },
+    {
+      "detail": "committed_sha=27bc5d4808c6ba95adb6f1cac2a89021d6ee0b66bafe75f6d8f53ce94782bafb",
+      "name": "edge_p15_p16477_r16693_t5349_committed_replay",
+      "ok": true
+    },
+    {
+      "detail": "9.229942199999641",
+      "name": "edge_p15_p16477_r16693_t11344_cli",
+      "ok": true
+    },
+    {
+      "detail": "t=11344 t_hat=11344",
+      "name": "edge_p15_p16477_r16693_t11344_t_hat",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_p15_p16477_r16693_t11344_no_fallback_public",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_p15_p16477_r16693_t11344_forbidden_zero",
+      "ok": true
+    },
+    {
+      "detail": "cand=e559303482deeb3283e74ad8478544e46149b3a497641ad2c0c00b855b4f0100 ref=e559303482deeb3283e74ad8478544e46149b3a497641ad2c0c00b855b4f0100",
+      "name": "edge_p15_p16477_r16693_t11344_405_parity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_p15_p16477_r16693_t11344_oracle_DdD",
+      "ok": true
+    },
+    {
+      "detail": "mismatches=[]",
+      "name": "edge_p15_p16477_r16693_t11344_oracle_keys",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_p15_p16477_r16693_t11344_K_B",
+      "ok": true
+    },
+    {
+      "detail": "|G|=288 indep=288",
+      "name": "edge_p15_p16477_r16693_t11344_group",
+      "ok": true
+    },
+    {
+      "detail": "support=969528 burn=969528",
+      "name": "edge_p15_p16477_r16693_t11344_orbits",
+      "ok": true
+    },
+    {
+      "detail": "lane_samples=60 rows=1940445",
+      "name": "edge_p15_p16477_r16693_t11344_batching",
+      "ok": true
+    },
+    {
+      "detail": "support=969528 fp2=26154982",
+      "name": "edge_p15_p16477_r16693_t11344_support_counters",
+      "ok": true
+    },
+    {
+      "detail": "R_is_O=False fdual=16/16 k6=True",
+      "name": "edge_p15_p16477_r16693_t11344_lift",
+      "ok": true
+    },
+    {
+      "detail": "committed_sha=8da62f0110bfc22d55f83b5c97e0124fb8c4eb430b83802b8c0d3827c6d180fb",
+      "name": "edge_p15_p16477_r16693_t11344_committed_replay",
+      "ok": true
+    },
+    {
+      "detail": "9.850977199999761",
+      "name": "edge_p15_p16477_r16693_t16692_cli",
+      "ok": true
+    },
+    {
+      "detail": "t=16692 t_hat=16692",
+      "name": "edge_p15_p16477_r16693_t16692_t_hat",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_p15_p16477_r16693_t16692_no_fallback_public",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_p15_p16477_r16693_t16692_forbidden_zero",
+      "ok": true
+    },
+    {
+      "detail": "cand=56ee7b125328aebb1bdae2127badf4c4856cbf29dfa22436c5f8221be3fcf48b ref=56ee7b125328aebb1bdae2127badf4c4856cbf29dfa22436c5f8221be3fcf48b",
+      "name": "edge_p15_p16477_r16693_t16692_405_parity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_p15_p16477_r16693_t16692_oracle_DdD",
+      "ok": true
+    },
+    {
+      "detail": "mismatches=[]",
+      "name": "edge_p15_p16477_r16693_t16692_oracle_keys",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_p15_p16477_r16693_t16692_K_B",
+      "ok": true
+    },
+    {
+      "detail": "|G|=288 indep=288",
+      "name": "edge_p15_p16477_r16693_t16692_group",
+      "ok": true
+    },
+    {
+      "detail": "support=969528 burn=969528",
+      "name": "edge_p15_p16477_r16693_t16692_orbits",
+      "ok": true
+    },
+    {
+      "detail": "lane_samples=60 rows=1940445",
+      "name": "edge_p15_p16477_r16693_t16692_batching",
+      "ok": true
+    },
+    {
+      "detail": "support=969528 fp2=26156373",
+      "name": "edge_p15_p16477_r16693_t16692_support_counters",
+      "ok": true
+    },
+    {
+      "detail": "R_is_O=True fdual=16/16 k6=True",
+      "name": "edge_p15_p16477_r16693_t16692_lift",
+      "ok": true
+    },
+    {
+      "detail": "committed_sha=3bf970276c5cdc27497505f732a2f6b47cd79b1d9ec20f1d624216ccc562f783",
+      "name": "edge_p15_p16477_r16693_t16692_committed_replay",
+      "ok": true
+    },
+    {
+      "detail": "0.4730064000004859",
+      "name": "edge_canonical_p19_r13_t2_cli",
+      "ok": true
+    },
+    {
+      "detail": "t=2 t_hat=2",
+      "name": "edge_canonical_p19_r13_t2_t_hat",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_canonical_p19_r13_t2_no_fallback_public",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_canonical_p19_r13_t2_forbidden_zero",
+      "ok": true
+    },
+    {
+      "detail": "cand=f1129efa5a8a899b92283116628b5f55282f212d4d2d3189138fa0df99e367a4 ref=f1129efa5a8a899b92283116628b5f55282f212d4d2d3189138fa0df99e367a4",
+      "name": "edge_canonical_p19_r13_t2_405_parity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_canonical_p19_r13_t2_oracle_DdD",
+      "ok": true
+    },
+    {
+      "detail": "mismatches=[]",
+      "name": "edge_canonical_p19_r13_t2_oracle_keys",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_canonical_p19_r13_t2_K_B",
+      "ok": true
+    },
+    {
+      "detail": "|G|=72 indep=72",
+      "name": "edge_canonical_p19_r13_t2_group",
+      "ok": true
+    },
+    {
+      "detail": "support=6 burn=6",
+      "name": "edge_canonical_p19_r13_t2_orbits",
+      "ok": true
+    },
+    {
+      "detail": "lane_samples=12 rows=12",
+      "name": "edge_canonical_p19_r13_t2_batching",
+      "ok": true
+    },
+    {
+      "detail": "support=6 fp2=175",
+      "name": "edge_canonical_p19_r13_t2_support_counters",
+      "ok": true
+    },
+    {
+      "detail": "R_is_O=False fdual=16/16 k6=True",
+      "name": "edge_canonical_p19_r13_t2_lift",
+      "ok": true
+    },
+    {
+      "detail": "0.3917811999999685",
+      "name": "edge_larger_p37_r31_t7_cli",
+      "ok": true
+    },
+    {
+      "detail": "t=7 t_hat=7",
+      "name": "edge_larger_p37_r31_t7_t_hat",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p37_r31_t7_no_fallback_public",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p37_r31_t7_forbidden_zero",
+      "ok": true
+    },
+    {
+      "detail": "cand=9326e9ff8b1df17deaa7b250cf2f7ffa529a81adad3eb085375bfa1d02493c3a ref=9326e9ff8b1df17deaa7b250cf2f7ffa529a81adad3eb085375bfa1d02493c3a",
+      "name": "edge_larger_p37_r31_t7_405_parity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p37_r31_t7_oracle_DdD",
+      "ok": true
+    },
+    {
+      "detail": "mismatches=[]",
+      "name": "edge_larger_p37_r31_t7_oracle_keys",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p37_r31_t7_K_B",
+      "ok": true
+    },
+    {
+      "detail": "|G|=24 indep=24",
+      "name": "edge_larger_p37_r31_t7_group",
+      "ok": true
+    },
+    {
+      "detail": "support=51 burn=51",
+      "name": "edge_larger_p37_r31_t7_orbits",
+      "ok": true
+    },
+    {
+      "detail": "lane_samples=26 rows=152",
+      "name": "edge_larger_p37_r31_t7_batching",
+      "ok": true
+    },
+    {
+      "detail": "support=51 fp2=3284",
+      "name": "edge_larger_p37_r31_t7_support_counters",
+      "ok": true
+    },
+    {
+      "detail": "R_is_O=False fdual=16/16 k6=True",
+      "name": "edge_larger_p37_r31_t7_lift",
+      "ok": true
+    },
+    {
+      "detail": "0.444434199999705",
+      "name": "edge_larger_p67_r73_t11_cli",
+      "ok": true
+    },
+    {
+      "detail": "t=11 t_hat=11",
+      "name": "edge_larger_p67_r73_t11_t_hat",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p67_r73_t11_no_fallback_public",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p67_r73_t11_forbidden_zero",
+      "ok": true
+    },
+    {
+      "detail": "cand=0c49158e48937cad0ca5ba1734b65f2676b83436b73afdc153e5c9c4f807cc81 ref=0c49158e48937cad0ca5ba1734b65f2676b83436b73afdc153e5c9c4f807cc81",
+      "name": "edge_larger_p67_r73_t11_405_parity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p67_r73_t11_oracle_DdD",
+      "ok": true
+    },
+    {
+      "detail": "mismatches=[]",
+      "name": "edge_larger_p67_r73_t11_oracle_keys",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "edge_larger_p67_r73_t11_K_B",
+      "ok": true
+    },
+    {
+      "detail": "|G|=24 indep=24",
+      "name": "edge_larger_p67_r73_t11_group",
+      "ok": true
+    },
+    {
+      "detail": "support=223 burn=223",
+      "name": "edge_larger_p67_r73_t11_orbits",
+      "ok": true
+    },
+    {
+      "detail": "lane_samples=10 rows=446",
+      "name": "edge_larger_p67_r73_t11_batching",
+      "ok": true
+    },
+    {
+      "detail": "support=223 fp2=6669",
+      "name": "edge_larger_p67_r73_t11_support_counters",
+      "ok": true
+    },
+    {
+      "detail": "R_is_O=False fdual=16/16 k6=True",
+      "name": "edge_larger_p67_r73_t11_lift",
+      "ok": true
+    },
+    {
+      "detail": "20",
+      "name": "all_20_edge_cases",
+      "ok": true
+    },
+    {
+      "detail": "p15 refs from /home/majorplayer/Projects/owf-curve-research-worktrees/kappa-quill/reports/s4-public-q-edge-p15-refs",
+      "name": "all_edge_405_parity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "all_edge_no_fallback",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "all_edge_forbidden_zero",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "all_edge_group_ok",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "all_edge_orbits_ok",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "all_edge_batching_ok",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "all_edge_lift_ok",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "all_edge_oracle_parity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "controls_t2_t7_t11_ok",
+      "ok": true
+    },
+    {
+      "detail": "[]",
+      "name": "negative_controls_all_detected",
+      "ok": true
+    }
+  ],
+  "command": "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python scripts/s4_public_q_edge_verify.py --out-json reports/s4-public-q-edge-verify.json --out-md reports/s4-public-q-edge-verify.md",
+  "gate": "s4-public-q-edge-verify",
+  "negative_controls": {
+    "duplicate_rep_detected": true,
+    "greedy_detected": true,
+    "greedy_nonbijective_witnesses": 288,
+    "greedy_witness_M": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "identity_deriv_perturb_detected": true,
+    "identity_matches_cf": true,
+    "identity_value_perturb_detected": true,
+    "k6_good_ok": true,
+    "k6_perturbed_detected": true,
+    "missing_matrix_breaks": true,
+    "missing_rep_detected": true,
+    "new_G_size": 288,
+    "old_greedy_G_size": 576,
+    "wrong_lambda_membership_detected": true,
+    "wrong_periodic_index_detected": true,
+    "wrong_t_hat_rejected": true
+  },
+  "p15_ref_dir": "/home/majorplayer/Projects/owf-curve-research-worktrees/kappa-quill/reports/s4-public-q-edge-p15-refs",
+  "resources": {
+    "peak_rss_kib": 237584,
+    "wall_seconds": 181.29740219999985
+  },
+  "rows": [
+    {
+      "B_orth_ok": true,
+      "B_plane_validation": {
+        "candidate_witness_ok": true,
+        "cols_ok": true,
+        "independent_witness": [
+          11,
+          2
+        ],
+        "norm_q": true,
+        "valid": true
+      },
+      "B_q_in_plane": true,
+      "D_analytic_equal": true,
+      "G_axioms": {
+        "closure_ok": true,
+        "det_ok": true,
+        "identity_ok": true,
+        "inverse_ok": true,
+        "perms_ok": true,
+        "preserve_ok": true,
+        "size": 288
+      },
+      "G_extra": [],
+      "G_indep_size": 288,
+      "G_matches_complete_enumeration": true,
+      "G_missing": [],
+      "G_size": 288,
+      "K_rank": 323,
+      "K_rows": 328,
+      "Q": [
+        4,
+        3
+      ],
+      "R_is_O": false,
+      "all_trivial": false,
+      "batching_lanes_ok": true,
+      "burnside_integral": true,
+      "burnside_orbits": 3,
+      "candidate_B_plane_valid": true,
+      "const_sc": true,
+      "coverage": {
+        "bad_cells": 0,
+        "max": 1,
+        "min_nonzero": 1,
+        "nonzero_cells": 168,
+        "ok": true
+      },
+      "curve": "canonical_p19_r13",
+      "duplicate_projective_lines": true,
+      "eval_rows_lt_r2": true,
+      "fdual_samples_ok": 16,
+      "fdual_samples_total": 16,
+      "forbidden_zero": true,
+      "independent_support_orbits": 3,
+      "k6_law": {
+        "all_ok": true,
+        "basis_pairs_ok": 36,
+        "basis_pairs_total": 36,
+        "extra_pairs_dual_ok": 6,
+        "extra_pairs_total": 6,
+        "extra_pairs_value_ok": 6
+      },
+      "keys_21_ok": true,
+      "kind": "edge",
+      "lambdas_match_oracle": true,
+      "lane_stats": {
+        "calls": 7,
+        "lane_mismatches": 0,
+        "lane_samples": 7,
+        "lane_swap_checks": 0,
+        "lane_swap_detected": 0,
+        "max_batch": 1,
+        "multi_row_calls": 0,
+        "total_rows": 7
+      },
+      "lift_R_is_O": false,
+      "lift_R_matches_t_minus_one": true,
+      "lift_canonical_origin_frame": false,
+      "lift_k6_flags": true,
+      "lift_k6_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "line_specs_count": 2,
+      "line_specs_match": true,
+      "no_fallback": true,
+      "oracle_B_plane_valid": true,
+      "oracle_D_equal": true,
+      "oracle_K_bad_pairs": 0,
+      "oracle_K_derivative_bad_pairs": 0,
+      "oracle_K_rank": 323,
+      "oracle_K_rows": 328,
+      "oracle_analytic_equal": true,
+      "oracle_c_alpha_beta_equal": true,
+      "oracle_dD_equal": true,
+      "oracle_keys_mismatches": [],
+      "oracle_law_ok": true,
+      "oracle_rc": 0,
+      "outputs_405_equal": true,
+      "outputs_405_matches_committed": true,
+      "outputs_405_sha256": "654622a7484242650424c9adafde2cc5636baf750fc4d44936096bdcea463e95",
+      "p": 19,
+      "probe_run_curve_DD_matches_route": true,
+      "probe_run_curve_fp2_muls": 55,
+      "probe_run_curve_support": 3,
+      "probe_wall": 0.03137779999997292,
+      "producer": "fseries",
+      "provider": "s4_fseries_cross_orbit+Hs_inverse",
+      "public_input_only": true,
+      "r": 13,
+      "r_mod_4": 1,
+      "ref_405_sha256": "654622a7484242650424c9adafde2cc5636baf750fc4d44936096bdcea463e95",
+      "ref_meta": {
+        "modes": [
+          "int64-exact"
+        ],
+        "pairs": 169,
+        "qidx": 1,
+        "sha256": "654622a7484242650424c9adafde2cc5636baf750fc4d44936096bdcea463e95"
+      },
+      "ref_source": null,
+      "reps_count": 2,
+      "reps_hash_match": true,
+      "route_rc": 0,
+      "route_rss_kib": 103572,
+      "route_wall": 0.5357851999997365,
+      "scalar_path": "label_sums",
+      "setup_o_r": true,
+      "signature_checks": {
+        "comparisons": 0,
+        "line_specs": 2,
+        "osz_mismatches": 0,
+        "sig_mismatches": 0
+      },
+      "signature_constancy_ok": true,
+      "support_fp2_over_r2": 0.3254437869822485,
+      "support_matches_burnside": true,
+      "support_orbits": 3,
+      "support_total_fp2_muls": 55,
+      "t": 1,
+      "t_equals_minus_one": false,
+      "t_hat": 1,
+      "t_hat_P_equals_Q_independent": true,
+      "t_is_fourth_root": true,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      },
+      "vmod_match_oracle": true,
+      "wmod_match_oracle": true
+    },
+    {
+      "B_orth_ok": true,
+      "B_plane_validation": {
+        "candidate_witness_ok": true,
+        "cols_ok": true,
+        "independent_witness": [
+          3,
+          11
+        ],
+        "norm_q": true,
+        "valid": true
+      },
+      "B_q_in_plane": true,
+      "D_analytic_equal": true,
+      "G_axioms": {
+        "closure_ok": true,
+        "det_ok": true,
+        "identity_ok": true,
+        "inverse_ok": true,
+        "perms_ok": true,
+        "preserve_ok": true,
+        "size": 288
+      },
+      "G_extra": [],
+      "G_indep_size": 288,
+      "G_matches_complete_enumeration": true,
+      "G_missing": [],
+      "G_size": 288,
+      "K_rank": 323,
+      "K_rows": 328,
+      "Q": [
+        12,
+        18
+      ],
+      "R_is_O": false,
+      "all_trivial": false,
+      "batching_lanes_ok": true,
+      "burnside_integral": true,
+      "burnside_orbits": 3,
+      "candidate_B_plane_valid": true,
+      "const_sc": true,
+      "coverage": {
+        "bad_cells": 0,
+        "max": 1,
+        "min_nonzero": 1,
+        "nonzero_cells": 168,
+        "ok": true
+      },
+      "curve": "canonical_p19_r13",
+      "duplicate_projective_lines": true,
+      "eval_rows_lt_r2": true,
+      "fdual_samples_ok": 16,
+      "fdual_samples_total": 16,
+      "forbidden_zero": true,
+      "independent_support_orbits": 3,
+      "k6_law": {
+        "all_ok": true,
+        "basis_pairs_ok": 36,
+        "basis_pairs_total": 36,
+        "extra_pairs_dual_ok": 6,
+        "extra_pairs_total": 6,
+        "extra_pairs_value_ok": 6
+      },
+      "keys_21_ok": true,
+      "kind": "edge",
+      "lambdas_match_oracle": true,
+      "lane_stats": {
+        "calls": 7,
+        "lane_mismatches": 0,
+        "lane_samples": 7,
+        "lane_swap_checks": 0,
+        "lane_swap_detected": 0,
+        "max_batch": 1,
+        "multi_row_calls": 0,
+        "total_rows": 7
+      },
+      "lift_R_is_O": false,
+      "lift_R_matches_t_minus_one": true,
+      "lift_canonical_origin_frame": false,
+      "lift_k6_flags": true,
+      "lift_k6_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "line_specs_count": 2,
+      "line_specs_match": true,
+      "no_fallback": true,
+      "oracle_B_plane_valid": true,
+      "oracle_D_equal": true,
+      "oracle_K_bad_pairs": 0,
+      "oracle_K_derivative_bad_pairs": 0,
+      "oracle_K_rank": 323,
+      "oracle_K_rows": 328,
+      "oracle_analytic_equal": true,
+      "oracle_c_alpha_beta_equal": true,
+      "oracle_dD_equal": true,
+      "oracle_keys_mismatches": [],
+      "oracle_law_ok": true,
+      "oracle_rc": 0,
+      "outputs_405_equal": true,
+      "outputs_405_matches_committed": true,
+      "outputs_405_sha256": "098e5a3764e8bdcb2a936b50f2b61a8e0c2138d8ae5a6b41a9efe5c03d509e24",
+      "p": 19,
+      "probe_run_curve_DD_matches_route": true,
+      "probe_run_curve_fp2_muls": 49,
+      "probe_run_curve_support": 3,
+      "probe_wall": 0.02984329999981128,
+      "producer": "fseries",
+      "provider": "s4_fseries_cross_orbit+Hs_inverse",
+      "public_input_only": true,
+      "r": 13,
+      "r_mod_4": 1,
+      "ref_405_sha256": "098e5a3764e8bdcb2a936b50f2b61a8e0c2138d8ae5a6b41a9efe5c03d509e24",
+      "ref_meta": {
+        "modes": [
+          "int64-exact"
+        ],
+        "pairs": 169,
+        "qidx": 5,
+        "sha256": "098e5a3764e8bdcb2a936b50f2b61a8e0c2138d8ae5a6b41a9efe5c03d509e24"
+      },
+      "ref_source": null,
+      "reps_count": 2,
+      "reps_hash_match": true,
+      "route_rc": 0,
+      "route_rss_kib": 98932,
+      "route_wall": 0.36898030000065773,
+      "scalar_path": "label_sums",
+      "setup_o_r": true,
+      "signature_checks": {
+        "comparisons": 0,
+        "line_specs": 2,
+        "osz_mismatches": 0,
+        "sig_mismatches": 0
+      },
+      "signature_constancy_ok": true,
+      "support_fp2_over_r2": 0.28994082840236685,
+      "support_matches_burnside": true,
+      "support_orbits": 3,
+      "support_total_fp2_muls": 49,
+      "t": 5,
+      "t_equals_minus_one": false,
+      "t_hat": 5,
+      "t_hat_P_equals_Q_independent": true,
+      "t_is_fourth_root": true,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      },
+      "vmod_match_oracle": true,
+      "wmod_match_oracle": true
+    },
+    {
+      "B_orth_ok": true,
+      "B_plane_validation": {
+        "candidate_witness_ok": true,
+        "cols_ok": true,
+        "independent_witness": [
+          3,
+          2
+        ],
+        "norm_q": true,
+        "valid": true
+      },
+      "B_q_in_plane": true,
+      "D_analytic_equal": true,
+      "G_axioms": {
+        "closure_ok": true,
+        "det_ok": true,
+        "identity_ok": true,
+        "inverse_ok": true,
+        "perms_ok": true,
+        "preserve_ok": true,
+        "size": 288
+      },
+      "G_extra": [],
+      "G_indep_size": 288,
+      "G_matches_complete_enumeration": true,
+      "G_missing": [],
+      "G_size": 288,
+      "K_rank": 323,
+      "K_rows": 328,
+      "Q": [
+        12,
+        1
+      ],
+      "R_is_O": false,
+      "all_trivial": false,
+      "batching_lanes_ok": true,
+      "burnside_integral": true,
+      "burnside_orbits": 3,
+      "candidate_B_plane_valid": true,
+      "const_sc": true,
+      "coverage": {
+        "bad_cells": 0,
+        "max": 1,
+        "min_nonzero": 1,
+        "nonzero_cells": 168,
+        "ok": true
+      },
+      "curve": "canonical_p19_r13",
+      "duplicate_projective_lines": true,
+      "eval_rows_lt_r2": true,
+      "fdual_samples_ok": 16,
+      "fdual_samples_total": 16,
+      "forbidden_zero": true,
+      "independent_support_orbits": 3,
+      "k6_law": {
+        "all_ok": true,
+        "basis_pairs_ok": 36,
+        "basis_pairs_total": 36,
+        "extra_pairs_dual_ok": 6,
+        "extra_pairs_total": 6,
+        "extra_pairs_value_ok": 6
+      },
+      "keys_21_ok": true,
+      "kind": "edge",
+      "lambdas_match_oracle": true,
+      "lane_stats": {
+        "calls": 7,
+        "lane_mismatches": 0,
+        "lane_samples": 7,
+        "lane_swap_checks": 0,
+        "lane_swap_detected": 0,
+        "max_batch": 1,
+        "multi_row_calls": 0,
+        "total_rows": 7
+      },
+      "lift_R_is_O": false,
+      "lift_R_matches_t_minus_one": true,
+      "lift_canonical_origin_frame": false,
+      "lift_k6_flags": true,
+      "lift_k6_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "line_specs_count": 2,
+      "line_specs_match": true,
+      "no_fallback": true,
+      "oracle_B_plane_valid": true,
+      "oracle_D_equal": true,
+      "oracle_K_bad_pairs": 0,
+      "oracle_K_derivative_bad_pairs": 0,
+      "oracle_K_rank": 323,
+      "oracle_K_rows": 328,
+      "oracle_analytic_equal": true,
+      "oracle_c_alpha_beta_equal": true,
+      "oracle_dD_equal": true,
+      "oracle_keys_mismatches": [],
+      "oracle_law_ok": true,
+      "oracle_rc": 0,
+      "outputs_405_equal": true,
+      "outputs_405_matches_committed": true,
+      "outputs_405_sha256": "f25cb8c3fe5ff5293ea96a64e8dfac1e226b82324d28ddff8f529fc2c97df027",
+      "p": 19,
+      "probe_run_curve_DD_matches_route": true,
+      "probe_run_curve_fp2_muls": 49,
+      "probe_run_curve_support": 3,
+      "probe_wall": 0.032122000000526896,
+      "producer": "fseries",
+      "provider": "s4_fseries_cross_orbit+Hs_inverse",
+      "public_input_only": true,
+      "r": 13,
+      "r_mod_4": 1,
+      "ref_405_sha256": "f25cb8c3fe5ff5293ea96a64e8dfac1e226b82324d28ddff8f529fc2c97df027",
+      "ref_meta": {
+        "modes": [
+          "int64-exact"
+        ],
+        "pairs": 169,
+        "qidx": 8,
+        "sha256": "f25cb8c3fe5ff5293ea96a64e8dfac1e226b82324d28ddff8f529fc2c97df027"
+      },
+      "ref_source": null,
+      "reps_count": 2,
+      "reps_hash_match": true,
+      "route_rc": 0,
+      "route_rss_kib": 99008,
+      "route_wall": 0.41305240000019694,
+      "scalar_path": "label_sums",
+      "setup_o_r": true,
+      "signature_checks": {
+        "comparisons": 0,
+        "line_specs": 2,
+        "osz_mismatches": 0,
+        "sig_mismatches": 0
+      },
+      "signature_constancy_ok": true,
+      "support_fp2_over_r2": 0.28994082840236685,
+      "support_matches_burnside": true,
+      "support_orbits": 3,
+      "support_total_fp2_muls": 49,
+      "t": 8,
+      "t_equals_minus_one": false,
+      "t_hat": 8,
+      "t_hat_P_equals_Q_independent": true,
+      "t_is_fourth_root": true,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      },
+      "vmod_match_oracle": true,
+      "wmod_match_oracle": true
+    },
+    {
+      "B_orth_ok": true,
+      "B_plane_validation": {
+        "candidate_witness_ok": true,
+        "cols_ok": true,
+        "independent_witness": [
+          2,
+          2
+        ],
+        "norm_q": true,
+        "valid": true
+      },
+      "B_q_in_plane": true,
+      "D_analytic_equal": true,
+      "G_axioms": {
+        "closure_ok": true,
+        "det_ok": true,
+        "identity_ok": true,
+        "inverse_ok": true,
+        "perms_ok": true,
+        "preserve_ok": true,
+        "size": 288
+      },
+      "G_extra": [],
+      "G_indep_size": 288,
+      "G_matches_complete_enumeration": true,
+      "G_missing": [],
+      "G_size": 288,
+      "K_rank": 323,
+      "K_rows": 328,
+      "Q": [
+        4,
+        16
+      ],
+      "R_is_O": true,
+      "all_trivial": false,
+      "batching_lanes_ok": true,
+      "burnside_integral": true,
+      "burnside_orbits": 3,
+      "candidate_B_plane_valid": true,
+      "const_sc": true,
+      "coverage": {
+        "bad_cells": 0,
+        "max": 1,
+        "min_nonzero": 1,
+        "nonzero_cells": 168,
+        "ok": true
+      },
+      "curve": "canonical_p19_r13",
+      "duplicate_projective_lines": true,
+      "eval_rows_lt_r2": true,
+      "fdual_samples_ok": 16,
+      "fdual_samples_total": 16,
+      "forbidden_zero": true,
+      "independent_support_orbits": 3,
+      "k6_law": {
+        "all_ok": true,
+        "basis_pairs_ok": 36,
+        "basis_pairs_total": 36,
+        "extra_pairs_dual_ok": 6,
+        "extra_pairs_total": 6,
+        "extra_pairs_value_ok": 6
+      },
+      "keys_21_ok": true,
+      "kind": "edge",
+      "lambdas_match_oracle": true,
+      "lane_stats": {
+        "calls": 7,
+        "lane_mismatches": 0,
+        "lane_samples": 7,
+        "lane_swap_checks": 0,
+        "lane_swap_detected": 0,
+        "max_batch": 1,
+        "multi_row_calls": 0,
+        "total_rows": 7
+      },
+      "lift_R_is_O": true,
+      "lift_R_matches_t_minus_one": true,
+      "lift_canonical_origin_frame": true,
+      "lift_k6_flags": true,
+      "lift_k6_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "line_specs_count": 2,
+      "line_specs_match": true,
+      "no_fallback": true,
+      "oracle_B_plane_valid": true,
+      "oracle_D_equal": true,
+      "oracle_K_bad_pairs": 0,
+      "oracle_K_derivative_bad_pairs": 0,
+      "oracle_K_rank": 323,
+      "oracle_K_rows": 328,
+      "oracle_analytic_equal": true,
+      "oracle_c_alpha_beta_equal": true,
+      "oracle_dD_equal": true,
+      "oracle_keys_mismatches": [],
+      "oracle_law_ok": true,
+      "oracle_rc": 0,
+      "outputs_405_equal": true,
+      "outputs_405_matches_committed": true,
+      "outputs_405_sha256": "21ddb4e8adcc664f9580dae7acb6b9ed3c33a7b879821ba287a2935843679213",
+      "p": 19,
+      "probe_run_curve_DD_matches_route": true,
+      "probe_run_curve_fp2_muls": 55,
+      "probe_run_curve_support": 3,
+      "probe_wall": 0.03430539999953908,
+      "producer": "fseries",
+      "provider": "s4_fseries_cross_orbit+Hs_inverse",
+      "public_input_only": true,
+      "r": 13,
+      "r_mod_4": 1,
+      "ref_405_sha256": "21ddb4e8adcc664f9580dae7acb6b9ed3c33a7b879821ba287a2935843679213",
+      "ref_meta": {
+        "modes": [
+          "int64-exact"
+        ],
+        "pairs": 169,
+        "qidx": 12,
+        "sha256": "21ddb4e8adcc664f9580dae7acb6b9ed3c33a7b879821ba287a2935843679213"
+      },
+      "ref_source": null,
+      "reps_count": 2,
+      "reps_hash_match": true,
+      "route_rc": 0,
+      "route_rss_kib": 99012,
+      "route_wall": 0.38440889999947103,
+      "scalar_path": "label_sums",
+      "setup_o_r": true,
+      "signature_checks": {
+        "comparisons": 0,
+        "line_specs": 2,
+        "osz_mismatches": 0,
+        "sig_mismatches": 0
+      },
+      "signature_constancy_ok": true,
+      "support_fp2_over_r2": 0.3254437869822485,
+      "support_matches_burnside": true,
+      "support_orbits": 3,
+      "support_total_fp2_muls": 55,
+      "t": 12,
+      "t_equals_minus_one": true,
+      "t_hat": 12,
+      "t_hat_P_equals_Q_independent": true,
+      "t_is_fourth_root": true,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      },
+      "vmod_match_oracle": true,
+      "wmod_match_oracle": true
+    },
+    {
+      "B_orth_ok": true,
+      "B_plane_validation": {
+        "candidate_witness_ok": true,
+        "cols_ok": true,
+        "independent_witness": [
+          6,
+          27
+        ],
+        "norm_q": true,
+        "valid": true
+      },
+      "B_q_in_plane": true,
+      "D_analytic_equal": true,
+      "G_axioms": {
+        "closure_ok": true,
+        "det_ok": true,
+        "identity_ok": true,
+        "inverse_ok": true,
+        "perms_ok": true,
+        "preserve_ok": true,
+        "size": 8
+      },
+      "G_extra": [],
+      "G_indep_size": 8,
+      "G_matches_complete_enumeration": true,
+      "G_missing": [],
+      "G_size": 8,
+      "K_rank": 323,
+      "K_rows": 328,
+      "Q": [
+        0,
+        14
+      ],
+      "R_is_O": false,
+      "all_trivial": true,
+      "batching_lanes_ok": true,
+      "burnside_integral": true,
+      "burnside_orbits": 121,
+      "candidate_B_plane_valid": true,
+      "const_sc": true,
+      "coverage": {
+        "bad_cells": 0,
+        "max": 1,
+        "min_nonzero": 1,
+        "nonzero_cells": 960,
+        "ok": true
+      },
+      "curve": "larger_p37_r31",
+      "duplicate_projective_lines": false,
+      "eval_rows_lt_r2": true,
+      "fdual_samples_ok": 16,
+      "fdual_samples_total": 16,
+      "forbidden_zero": true,
+      "independent_support_orbits": 121,
+      "k6_law": {
+        "all_ok": true,
+        "basis_pairs_ok": 36,
+        "basis_pairs_total": 36,
+        "extra_pairs_dual_ok": 6,
+        "extra_pairs_total": 6,
+        "extra_pairs_value_ok": 6
+      },
+      "keys_21_ok": true,
+      "kind": "edge",
+      "lambdas_match_oracle": true,
+      "lane_stats": {
+        "calls": 5,
+        "lane_mismatches": 0,
+        "lane_samples": 14,
+        "lane_swap_checks": 18,
+        "lane_swap_detected": 18,
+        "max_batch": 120,
+        "multi_row_calls": 3,
+        "total_rows": 362
+      },
+      "lift_R_is_O": false,
+      "lift_R_matches_t_minus_one": true,
+      "lift_canonical_origin_frame": false,
+      "lift_k6_flags": true,
+      "lift_k6_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "line_specs_count": 8,
+      "line_specs_match": true,
+      "no_fallback": true,
+      "oracle_B_plane_valid": true,
+      "oracle_D_equal": true,
+      "oracle_K_bad_pairs": 0,
+      "oracle_K_derivative_bad_pairs": 0,
+      "oracle_K_rank": 323,
+      "oracle_K_rows": 328,
+      "oracle_analytic_equal": true,
+      "oracle_c_alpha_beta_equal": true,
+      "oracle_dD_equal": true,
+      "oracle_keys_mismatches": [],
+      "oracle_law_ok": true,
+      "oracle_rc": 0,
+      "outputs_405_equal": true,
+      "outputs_405_matches_committed": true,
+      "outputs_405_sha256": "f9106a8788211fc1db2896b3c69f0c469cbcb292863b59f2ca04c2b6db7be4da",
+      "p": 37,
+      "probe_run_curve_DD_matches_route": true,
+      "probe_run_curve_fp2_muls": 6489,
+      "probe_run_curve_support": 121,
+      "probe_wall": 0.038944299999457144,
+      "producer": "fseries",
+      "provider": "s4_fseries_cross_orbit+Hs_inverse",
+      "public_input_only": true,
+      "r": 31,
+      "r_mod_4": 3,
+      "ref_405_sha256": "f9106a8788211fc1db2896b3c69f0c469cbcb292863b59f2ca04c2b6db7be4da",
+      "ref_meta": {
+        "modes": [
+          "int64-exact"
+        ],
+        "pairs": 961,
+        "qidx": 1,
+        "sha256": "f9106a8788211fc1db2896b3c69f0c469cbcb292863b59f2ca04c2b6db7be4da"
+      },
+      "ref_source": null,
+      "reps_count": 120,
+      "reps_hash_match": true,
+      "route_rc": 0,
+      "route_rss_kib": 98992,
+      "route_wall": 0.45490890000019135,
+      "scalar_path": "label_sums",
+      "setup_o_r": true,
+      "signature_checks": {
+        "comparisons": 112,
+        "line_specs": 8,
+        "osz_mismatches": 0,
+        "sig_mismatches": 0
+      },
+      "signature_constancy_ok": true,
+      "support_fp2_over_r2": 6.752341311134235,
+      "support_matches_burnside": true,
+      "support_orbits": 121,
+      "support_total_fp2_muls": 6489,
+      "t": 1,
+      "t_equals_minus_one": false,
+      "t_hat": 1,
+      "t_hat_P_equals_Q_independent": true,
+      "t_is_fourth_root": true,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      },
+      "vmod_match_oracle": true,
+      "wmod_match_oracle": true
+    },
+    {
+      "B_orth_ok": true,
+      "B_plane_validation": {
+        "candidate_witness_ok": true,
+        "cols_ok": true,
+        "independent_witness": [
+          1,
+          28
+        ],
+        "norm_q": true,
+        "valid": true
+      },
+      "B_q_in_plane": true,
+      "D_analytic_equal": true,
+      "G_axioms": {
+        "closure_ok": true,
+        "det_ok": true,
+        "identity_ok": true,
+        "inverse_ok": true,
+        "perms_ok": true,
+        "preserve_ok": true,
+        "size": 8
+      },
+      "G_extra": [],
+      "G_indep_size": 8,
+      "G_matches_complete_enumeration": true,
+      "G_missing": [],
+      "G_size": 8,
+      "K_rank": 323,
+      "K_rows": 328,
+      "Q": [
+        0,
+        23
+      ],
+      "R_is_O": true,
+      "all_trivial": true,
+      "batching_lanes_ok": true,
+      "burnside_integral": true,
+      "burnside_orbits": 121,
+      "candidate_B_plane_valid": true,
+      "const_sc": true,
+      "coverage": {
+        "bad_cells": 0,
+        "max": 1,
+        "min_nonzero": 1,
+        "nonzero_cells": 960,
+        "ok": true
+      },
+      "curve": "larger_p37_r31",
+      "duplicate_projective_lines": false,
+      "eval_rows_lt_r2": true,
+      "fdual_samples_ok": 16,
+      "fdual_samples_total": 16,
+      "forbidden_zero": true,
+      "independent_support_orbits": 121,
+      "k6_law": {
+        "all_ok": true,
+        "basis_pairs_ok": 36,
+        "basis_pairs_total": 36,
+        "extra_pairs_dual_ok": 6,
+        "extra_pairs_total": 6,
+        "extra_pairs_value_ok": 6
+      },
+      "keys_21_ok": true,
+      "kind": "edge",
+      "lambdas_match_oracle": true,
+      "lane_stats": {
+        "calls": 5,
+        "lane_mismatches": 0,
+        "lane_samples": 14,
+        "lane_swap_checks": 18,
+        "lane_swap_detected": 18,
+        "max_batch": 120,
+        "multi_row_calls": 3,
+        "total_rows": 362
+      },
+      "lift_R_is_O": true,
+      "lift_R_matches_t_minus_one": true,
+      "lift_canonical_origin_frame": true,
+      "lift_k6_flags": true,
+      "lift_k6_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "line_specs_count": 8,
+      "line_specs_match": true,
+      "no_fallback": true,
+      "oracle_B_plane_valid": true,
+      "oracle_D_equal": true,
+      "oracle_K_bad_pairs": 0,
+      "oracle_K_derivative_bad_pairs": 0,
+      "oracle_K_rank": 323,
+      "oracle_K_rows": 328,
+      "oracle_analytic_equal": true,
+      "oracle_c_alpha_beta_equal": true,
+      "oracle_dD_equal": true,
+      "oracle_keys_mismatches": [],
+      "oracle_law_ok": true,
+      "oracle_rc": 0,
+      "outputs_405_equal": true,
+      "outputs_405_matches_committed": true,
+      "outputs_405_sha256": "f9977721081108e478ae9be169331d14c59af5a9af613ed0d768fe7120db09fb",
+      "p": 37,
+      "probe_run_curve_DD_matches_route": true,
+      "probe_run_curve_fp2_muls": 6489,
+      "probe_run_curve_support": 121,
+      "probe_wall": 0.04362990000026912,
+      "producer": "fseries",
+      "provider": "s4_fseries_cross_orbit+Hs_inverse",
+      "public_input_only": true,
+      "r": 31,
+      "r_mod_4": 3,
+      "ref_405_sha256": "f9977721081108e478ae9be169331d14c59af5a9af613ed0d768fe7120db09fb",
+      "ref_meta": {
+        "modes": [
+          "int64-exact"
+        ],
+        "pairs": 961,
+        "qidx": 30,
+        "sha256": "f9977721081108e478ae9be169331d14c59af5a9af613ed0d768fe7120db09fb"
+      },
+      "ref_source": null,
+      "reps_count": 120,
+      "reps_hash_match": true,
+      "route_rc": 0,
+      "route_rss_kib": 99016,
+      "route_wall": 0.5435590999995839,
+      "scalar_path": "label_sums",
+      "setup_o_r": true,
+      "signature_checks": {
+        "comparisons": 112,
+        "line_specs": 8,
+        "osz_mismatches": 0,
+        "sig_mismatches": 0
+      },
+      "signature_constancy_ok": true,
+      "support_fp2_over_r2": 6.752341311134235,
+      "support_matches_burnside": true,
+      "support_orbits": 121,
+      "support_total_fp2_muls": 6489,
+      "t": 30,
+      "t_equals_minus_one": true,
+      "t_hat": 30,
+      "t_hat_P_equals_Q_independent": true,
+      "t_is_fourth_root": true,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      },
+      "vmod_match_oracle": true,
+      "wmod_match_oracle": true
+    },
+    {
+      "B_orth_ok": true,
+      "B_plane_validation": {
+        "candidate_witness_ok": true,
+        "cols_ok": true,
+        "independent_witness": [
+          65,
+          8
+        ],
+        "norm_q": true,
+        "valid": true
+      },
+      "B_q_in_plane": true,
+      "D_analytic_equal": true,
+      "G_axioms": {
+        "closure_ok": true,
+        "det_ok": true,
+        "identity_ok": true,
+        "inverse_ok": true,
+        "perms_ok": true,
+        "preserve_ok": true,
+        "size": 288
+      },
+      "G_extra": [],
+      "G_indep_size": 288,
+      "G_matches_complete_enumeration": true,
+      "G_missing": [],
+      "G_size": 288,
+      "K_rank": 323,
+      "K_rows": 328,
+      "Q": [
+        2,
+        12
+      ],
+      "R_is_O": false,
+      "all_trivial": false,
+      "batching_lanes_ok": true,
+      "burnside_integral": true,
+      "burnside_orbits": 28,
+      "candidate_B_plane_valid": true,
+      "const_sc": true,
+      "coverage": {
+        "bad_cells": 0,
+        "max": 1,
+        "min_nonzero": 1,
+        "nonzero_cells": 5328,
+        "ok": true
+      },
+      "curve": "larger_p67_r73",
+      "duplicate_projective_lines": true,
+      "eval_rows_lt_r2": true,
+      "fdual_samples_ok": 16,
+      "fdual_samples_total": 16,
+      "forbidden_zero": true,
+      "independent_support_orbits": 28,
+      "k6_law": {
+        "all_ok": true,
+        "basis_pairs_ok": 36,
+        "basis_pairs_total": 36,
+        "extra_pairs_dual_ok": 6,
+        "extra_pairs_total": 6,
+        "extra_pairs_value_ok": 6
+      },
+      "keys_21_ok": true,
+      "kind": "edge",
+      "lambdas_match_oracle": true,
+      "lane_stats": {
+        "calls": 9,
+        "lane_mismatches": 0,
+        "lane_samples": 30,
+        "lane_swap_checks": 36,
+        "lane_swap_detected": 36,
+        "max_batch": 15,
+        "multi_row_calls": 7,
+        "total_rows": 62
+      },
+      "lift_R_is_O": false,
+      "lift_R_matches_t_minus_one": true,
+      "lift_canonical_origin_frame": false,
+      "lift_k6_flags": true,
+      "lift_k6_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "line_specs_count": 5,
+      "line_specs_match": true,
+      "no_fallback": true,
+      "oracle_B_plane_valid": true,
+      "oracle_D_equal": true,
+      "oracle_K_bad_pairs": 0,
+      "oracle_K_derivative_bad_pairs": 0,
+      "oracle_K_rank": 323,
+      "oracle_K_rows": 328,
+      "oracle_analytic_equal": true,
+      "oracle_c_alpha_beta_equal": true,
+      "oracle_dD_equal": true,
+      "oracle_keys_mismatches": [],
+      "oracle_law_ok": true,
+      "oracle_rc": 0,
+      "outputs_405_equal": true,
+      "outputs_405_matches_committed": true,
+      "outputs_405_sha256": "e281b25ba1b2c66b0feda9bb019e0d309315173f487d75b9836bc40781d190d5",
+      "p": 67,
+      "probe_run_curve_DD_matches_route": true,
+      "probe_run_curve_fp2_muls": 648,
+      "probe_run_curve_support": 28,
+      "probe_wall": 0.09554040000057284,
+      "producer": "fseries",
+      "provider": "s4_fseries_cross_orbit+Hs_inverse",
+      "public_input_only": true,
+      "r": 73,
+      "r_mod_4": 1,
+      "ref_405_sha256": "e281b25ba1b2c66b0feda9bb019e0d309315173f487d75b9836bc40781d190d5",
+      "ref_meta": {
+        "modes": [
+          "int64-exact"
+        ],
+        "pairs": 5329,
+        "qidx": 1,
+        "sha256": "e281b25ba1b2c66b0feda9bb019e0d309315173f487d75b9836bc40781d190d5"
+      },
+      "ref_source": null,
+      "reps_count": 27,
+      "reps_hash_match": true,
+      "route_rc": 0,
+      "route_rss_kib": 101172,
+      "route_wall": 0.6355383000000074,
+      "scalar_path": "label_sums",
+      "setup_o_r": true,
+      "signature_checks": {
+        "comparisons": 22,
+        "line_specs": 5,
+        "osz_mismatches": 0,
+        "sig_mismatches": 0
+      },
+      "signature_constancy_ok": true,
+      "support_fp2_over_r2": 0.12159879902420717,
+      "support_matches_burnside": true,
+      "support_orbits": 28,
+      "support_total_fp2_muls": 648,
+      "t": 1,
+      "t_equals_minus_one": false,
+      "t_hat": 1,
+      "t_hat_P_equals_Q_independent": true,
+      "t_is_fourth_root": true,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      },
+      "vmod_match_oracle": true,
+      "wmod_match_oracle": true
+    },
+    {
+      "B_orth_ok": true,
+      "B_plane_validation": {
+        "candidate_witness_ok": true,
+        "cols_ok": true,
+        "independent_witness": [
+          3,
+          65
+        ],
+        "norm_q": true,
+        "valid": true
+      },
+      "B_q_in_plane": true,
+      "D_analytic_equal": true,
+      "G_axioms": {
+        "closure_ok": true,
+        "det_ok": true,
+        "identity_ok": true,
+        "inverse_ok": true,
+        "perms_ok": true,
+        "preserve_ok": true,
+        "size": 288
+      },
+      "G_extra": [],
+      "G_indep_size": 288,
+      "G_matches_complete_enumeration": true,
+      "G_missing": [],
+      "G_size": 288,
+      "K_rank": 323,
+      "K_rows": 328,
+      "Q": [
+        55,
+        63
+      ],
+      "R_is_O": false,
+      "all_trivial": false,
+      "batching_lanes_ok": true,
+      "burnside_integral": true,
+      "burnside_orbits": 28,
+      "candidate_B_plane_valid": true,
+      "const_sc": true,
+      "coverage": {
+        "bad_cells": 0,
+        "max": 1,
+        "min_nonzero": 1,
+        "nonzero_cells": 5328,
+        "ok": true
+      },
+      "curve": "larger_p67_r73",
+      "duplicate_projective_lines": true,
+      "eval_rows_lt_r2": true,
+      "fdual_samples_ok": 16,
+      "fdual_samples_total": 16,
+      "forbidden_zero": true,
+      "independent_support_orbits": 28,
+      "k6_law": {
+        "all_ok": true,
+        "basis_pairs_ok": 36,
+        "basis_pairs_total": 36,
+        "extra_pairs_dual_ok": 6,
+        "extra_pairs_total": 6,
+        "extra_pairs_value_ok": 6
+      },
+      "keys_21_ok": true,
+      "kind": "edge",
+      "lambdas_match_oracle": true,
+      "lane_stats": {
+        "calls": 9,
+        "lane_mismatches": 0,
+        "lane_samples": 30,
+        "lane_swap_checks": 36,
+        "lane_swap_detected": 36,
+        "max_batch": 15,
+        "multi_row_calls": 7,
+        "total_rows": 62
+      },
+      "lift_R_is_O": false,
+      "lift_R_matches_t_minus_one": true,
+      "lift_canonical_origin_frame": false,
+      "lift_k6_flags": true,
+      "lift_k6_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "line_specs_count": 5,
+      "line_specs_match": true,
+      "no_fallback": true,
+      "oracle_B_plane_valid": true,
+      "oracle_D_equal": true,
+      "oracle_K_bad_pairs": 0,
+      "oracle_K_derivative_bad_pairs": 0,
+      "oracle_K_rank": 323,
+      "oracle_K_rows": 328,
+      "oracle_analytic_equal": true,
+      "oracle_c_alpha_beta_equal": true,
+      "oracle_dD_equal": true,
+      "oracle_keys_mismatches": [],
+      "oracle_law_ok": true,
+      "oracle_rc": 0,
+      "outputs_405_equal": true,
+      "outputs_405_matches_committed": true,
+      "outputs_405_sha256": "4f4e6b40cff3407db436faa68da840550fa163d5343d1f0474bc3af701cf494f",
+      "p": 67,
+      "probe_run_curve_DD_matches_route": true,
+      "probe_run_curve_fp2_muls": 642,
+      "probe_run_curve_support": 28,
+      "probe_wall": 0.11899860000085027,
+      "producer": "fseries",
+      "provider": "s4_fseries_cross_orbit+Hs_inverse",
+      "public_input_only": true,
+      "r": 73,
+      "r_mod_4": 1,
+      "ref_405_sha256": "4f4e6b40cff3407db436faa68da840550fa163d5343d1f0474bc3af701cf494f",
+      "ref_meta": {
+        "modes": [
+          "int64-exact"
+        ],
+        "pairs": 5329,
+        "qidx": 27,
+        "sha256": "4f4e6b40cff3407db436faa68da840550fa163d5343d1f0474bc3af701cf494f"
+      },
+      "ref_source": null,
+      "reps_count": 27,
+      "reps_hash_match": true,
+      "route_rc": 0,
+      "route_rss_kib": 101012,
+      "route_wall": 1.0027949999994235,
+      "scalar_path": "label_sums",
+      "setup_o_r": true,
+      "signature_checks": {
+        "comparisons": 22,
+        "line_specs": 5,
+        "osz_mismatches": 0,
+        "sig_mismatches": 0
+      },
+      "signature_constancy_ok": true,
+      "support_fp2_over_r2": 0.12047288421842747,
+      "support_matches_burnside": true,
+      "support_orbits": 28,
+      "support_total_fp2_muls": 642,
+      "t": 27,
+      "t_equals_minus_one": false,
+      "t_hat": 27,
+      "t_hat_P_equals_Q_independent": true,
+      "t_is_fourth_root": true,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      },
+      "vmod_match_oracle": true,
+      "wmod_match_oracle": true
+    },
+    {
+      "B_orth_ok": true,
+      "B_plane_validation": {
+        "candidate_witness_ok": true,
+        "cols_ok": true,
+        "independent_witness": [
+          3,
+          8
+        ],
+        "norm_q": true,
+        "valid": true
+      },
+      "B_q_in_plane": true,
+      "D_analytic_equal": true,
+      "G_axioms": {
+        "closure_ok": true,
+        "det_ok": true,
+        "identity_ok": true,
+        "inverse_ok": true,
+        "perms_ok": true,
+        "preserve_ok": true,
+        "size": 288
+      },
+      "G_extra": [],
+      "G_indep_size": 288,
+      "G_matches_complete_enumeration": true,
+      "G_missing": [],
+      "G_size": 288,
+      "K_rank": 323,
+      "K_rows": 328,
+      "Q": [
+        55,
+        4
+      ],
+      "R_is_O": false,
+      "all_trivial": false,
+      "batching_lanes_ok": true,
+      "burnside_integral": true,
+      "burnside_orbits": 28,
+      "candidate_B_plane_valid": true,
+      "const_sc": true,
+      "coverage": {
+        "bad_cells": 0,
+        "max": 1,
+        "min_nonzero": 1,
+        "nonzero_cells": 5328,
+        "ok": true
+      },
+      "curve": "larger_p67_r73",
+      "duplicate_projective_lines": true,
+      "eval_rows_lt_r2": true,
+      "fdual_samples_ok": 16,
+      "fdual_samples_total": 16,
+      "forbidden_zero": true,
+      "independent_support_orbits": 28,
+      "k6_law": {
+        "all_ok": true,
+        "basis_pairs_ok": 36,
+        "basis_pairs_total": 36,
+        "extra_pairs_dual_ok": 6,
+        "extra_pairs_total": 6,
+        "extra_pairs_value_ok": 6
+      },
+      "keys_21_ok": true,
+      "kind": "edge",
+      "lambdas_match_oracle": true,
+      "lane_stats": {
+        "calls": 9,
+        "lane_mismatches": 0,
+        "lane_samples": 30,
+        "lane_swap_checks": 36,
+        "lane_swap_detected": 36,
+        "max_batch": 15,
+        "multi_row_calls": 7,
+        "total_rows": 62
+      },
+      "lift_R_is_O": false,
+      "lift_R_matches_t_minus_one": true,
+      "lift_canonical_origin_frame": false,
+      "lift_k6_flags": true,
+      "lift_k6_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "line_specs_count": 5,
+      "line_specs_match": true,
+      "no_fallback": true,
+      "oracle_B_plane_valid": true,
+      "oracle_D_equal": true,
+      "oracle_K_bad_pairs": 0,
+      "oracle_K_derivative_bad_pairs": 0,
+      "oracle_K_rank": 323,
+      "oracle_K_rows": 328,
+      "oracle_analytic_equal": true,
+      "oracle_c_alpha_beta_equal": true,
+      "oracle_dD_equal": true,
+      "oracle_keys_mismatches": [],
+      "oracle_law_ok": true,
+      "oracle_rc": 0,
+      "outputs_405_equal": true,
+      "outputs_405_matches_committed": true,
+      "outputs_405_sha256": "fbd64f504fe903680e4317180f4f2b7ba4d6612ff128353523e6bdd5df7bec27",
+      "p": 67,
+      "probe_run_curve_DD_matches_route": true,
+      "probe_run_curve_fp2_muls": 642,
+      "probe_run_curve_support": 28,
+      "probe_wall": 0.08925440000075469,
+      "producer": "fseries",
+      "provider": "s4_fseries_cross_orbit+Hs_inverse",
+      "public_input_only": true,
+      "r": 73,
+      "r_mod_4": 1,
+      "ref_405_sha256": "fbd64f504fe903680e4317180f4f2b7ba4d6612ff128353523e6bdd5df7bec27",
+      "ref_meta": {
+        "modes": [
+          "int64-exact"
+        ],
+        "pairs": 5329,
+        "qidx": 46,
+        "sha256": "fbd64f504fe903680e4317180f4f2b7ba4d6612ff128353523e6bdd5df7bec27"
+      },
+      "ref_source": null,
+      "reps_count": 27,
+      "reps_hash_match": true,
+      "route_rc": 0,
+      "route_rss_kib": 101244,
+      "route_wall": 0.4748494000004939,
+      "scalar_path": "label_sums",
+      "setup_o_r": true,
+      "signature_checks": {
+        "comparisons": 22,
+        "line_specs": 5,
+        "osz_mismatches": 0,
+        "sig_mismatches": 0
+      },
+      "signature_constancy_ok": true,
+      "support_fp2_over_r2": 0.12047288421842747,
+      "support_matches_burnside": true,
+      "support_orbits": 28,
+      "support_total_fp2_muls": 642,
+      "t": 46,
+      "t_equals_minus_one": false,
+      "t_hat": 46,
+      "t_hat_P_equals_Q_independent": true,
+      "t_is_fourth_root": true,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      },
+      "vmod_match_oracle": true,
+      "wmod_match_oracle": true
+    },
+    {
+      "B_orth_ok": true,
+      "B_plane_validation": {
+        "candidate_witness_ok": true,
+        "cols_ok": true,
+        "independent_witness": [
+          8,
+          8
+        ],
+        "norm_q": true,
+        "valid": true
+      },
+      "B_q_in_plane": true,
+      "D_analytic_equal": true,
+      "G_axioms": {
+        "closure_ok": true,
+        "det_ok": true,
+        "identity_ok": true,
+        "inverse_ok": true,
+        "perms_ok": true,
+        "preserve_ok": true,
+        "size": 288
+      },
+      "G_extra": [],
+      "G_indep_size": 288,
+      "G_matches_complete_enumeration": true,
+      "G_missing": [],
+      "G_size": 288,
+      "K_rank": 323,
+      "K_rows": 328,
+      "Q": [
+        2,
+        55
+      ],
+      "R_is_O": true,
+      "all_trivial": false,
+      "batching_lanes_ok": true,
+      "burnside_integral": true,
+      "burnside_orbits": 28,
+      "candidate_B_plane_valid": true,
+      "const_sc": true,
+      "coverage": {
+        "bad_cells": 0,
+        "max": 1,
+        "min_nonzero": 1,
+        "nonzero_cells": 5328,
+        "ok": true
+      },
+      "curve": "larger_p67_r73",
+      "duplicate_projective_lines": true,
+      "eval_rows_lt_r2": true,
+      "fdual_samples_ok": 16,
+      "fdual_samples_total": 16,
+      "forbidden_zero": true,
+      "independent_support_orbits": 28,
+      "k6_law": {
+        "all_ok": true,
+        "basis_pairs_ok": 36,
+        "basis_pairs_total": 36,
+        "extra_pairs_dual_ok": 6,
+        "extra_pairs_total": 6,
+        "extra_pairs_value_ok": 6
+      },
+      "keys_21_ok": true,
+      "kind": "edge",
+      "lambdas_match_oracle": true,
+      "lane_stats": {
+        "calls": 9,
+        "lane_mismatches": 0,
+        "lane_samples": 30,
+        "lane_swap_checks": 36,
+        "lane_swap_detected": 36,
+        "max_batch": 15,
+        "multi_row_calls": 7,
+        "total_rows": 62
+      },
+      "lift_R_is_O": true,
+      "lift_R_matches_t_minus_one": true,
+      "lift_canonical_origin_frame": true,
+      "lift_k6_flags": true,
+      "lift_k6_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "line_specs_count": 5,
+      "line_specs_match": true,
+      "no_fallback": true,
+      "oracle_B_plane_valid": true,
+      "oracle_D_equal": true,
+      "oracle_K_bad_pairs": 0,
+      "oracle_K_derivative_bad_pairs": 0,
+      "oracle_K_rank": 323,
+      "oracle_K_rows": 328,
+      "oracle_analytic_equal": true,
+      "oracle_c_alpha_beta_equal": true,
+      "oracle_dD_equal": true,
+      "oracle_keys_mismatches": [],
+      "oracle_law_ok": true,
+      "oracle_rc": 0,
+      "outputs_405_equal": true,
+      "outputs_405_matches_committed": true,
+      "outputs_405_sha256": "b7a651541a8156007bcebfd183e92785dceac32a7854a662c830b9020f9f5bba",
+      "p": 67,
+      "probe_run_curve_DD_matches_route": true,
+      "probe_run_curve_fp2_muls": 648,
+      "probe_run_curve_support": 28,
+      "probe_wall": 0.13292270000056305,
+      "producer": "fseries",
+      "provider": "s4_fseries_cross_orbit+Hs_inverse",
+      "public_input_only": true,
+      "r": 73,
+      "r_mod_4": 1,
+      "ref_405_sha256": "b7a651541a8156007bcebfd183e92785dceac32a7854a662c830b9020f9f5bba",
+      "ref_meta": {
+        "modes": [
+          "int64-exact"
+        ],
+        "pairs": 5329,
+        "qidx": 72,
+        "sha256": "b7a651541a8156007bcebfd183e92785dceac32a7854a662c830b9020f9f5bba"
+      },
+      "ref_source": null,
+      "reps_count": 27,
+      "reps_hash_match": true,
+      "route_rc": 0,
+      "route_rss_kib": 101096,
+      "route_wall": 0.6098941999998715,
+      "scalar_path": "label_sums",
+      "setup_o_r": true,
+      "signature_checks": {
+        "comparisons": 22,
+        "line_specs": 5,
+        "osz_mismatches": 0,
+        "sig_mismatches": 0
+      },
+      "signature_constancy_ok": true,
+      "support_fp2_over_r2": 0.12159879902420717,
+      "support_matches_burnside": true,
+      "support_orbits": 28,
+      "support_total_fp2_muls": 648,
+      "t": 72,
+      "t_equals_minus_one": true,
+      "t_hat": 72,
+      "t_hat_P_equals_Q_independent": true,
+      "t_is_fourth_root": true,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      },
+      "vmod_match_oracle": true,
+      "wmod_match_oracle": true
+    },
+    {
+      "B_orth_ok": true,
+      "B_plane_validation": {
+        "candidate_witness_ok": true,
+        "cols_ok": true,
+        "independent_witness": [
+          344,
+          5
+        ],
+        "norm_q": true,
+        "valid": true
+      },
+      "B_q_in_plane": true,
+      "D_analytic_equal": true,
+      "G_axioms": {
+        "closure_ok": true,
+        "det_ok": true,
+        "identity_ok": true,
+        "inverse_ok": true,
+        "perms_ok": true,
+        "preserve_ok": true,
+        "size": 288
+      },
+      "G_extra": [],
+      "G_indep_size": 288,
+      "G_matches_complete_enumeration": true,
+      "G_missing": [],
+      "G_size": 288,
+      "K_rank": 323,
+      "K_rows": 328,
+      "Q": [
+        1,
+        18
+      ],
+      "R_is_O": false,
+      "all_trivial": false,
+      "batching_lanes_ok": true,
+      "burnside_integral": true,
+      "burnside_orbits": 465,
+      "candidate_B_plane_valid": true,
+      "const_sc": true,
+      "coverage": {
+        "bad_cells": 0,
+        "max": 1,
+        "min_nonzero": 1,
+        "nonzero_cells": 121800,
+        "ok": true
+      },
+      "curve": "larger_p313_r349",
+      "duplicate_projective_lines": true,
+      "eval_rows_lt_r2": true,
+      "fdual_samples_ok": 16,
+      "fdual_samples_total": 16,
+      "forbidden_zero": true,
+      "independent_support_orbits": 465,
+      "k6_law": {
+        "all_ok": true,
+        "basis_pairs_ok": 36,
+        "basis_pairs_total": 36,
+        "extra_pairs_dual_ok": 6,
+        "extra_pairs_total": 6,
+        "extra_pairs_value_ok": 6
+      },
+      "keys_21_ok": true,
+      "kind": "edge",
+      "lambdas_match_oracle": true,
+      "lane_stats": {
+        "calls": 9,
+        "lane_mismatches": 0,
+        "lane_samples": 30,
+        "lane_swap_checks": 36,
+        "lane_swap_detected": 36,
+        "max_batch": 406,
+        "multi_row_calls": 7,
+        "total_rows": 959
+      },
+      "lift_R_is_O": false,
+      "lift_R_matches_t_minus_one": true,
+      "lift_canonical_origin_frame": false,
+      "lift_k6_flags": true,
+      "lift_k6_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "line_specs_count": 16,
+      "line_specs_match": true,
+      "no_fallback": true,
+      "oracle_B_plane_valid": true,
+      "oracle_D_equal": true,
+      "oracle_K_bad_pairs": 0,
+      "oracle_K_derivative_bad_pairs": 0,
+      "oracle_K_rank": 323,
+      "oracle_K_rows": 328,
+      "oracle_analytic_equal": true,
+      "oracle_c_alpha_beta_equal": true,
+      "oracle_dD_equal": true,
+      "oracle_keys_mismatches": [],
+      "oracle_law_ok": true,
+      "oracle_rc": 0,
+      "outputs_405_equal": true,
+      "outputs_405_matches_committed": true,
+      "outputs_405_sha256": "cc9cff1603604de0010860e70f6fb9bcd3fa1899310685323ecb501394904216",
+      "p": 313,
+      "probe_run_curve_DD_matches_route": true,
+      "probe_run_curve_fp2_muls": 12305,
+      "probe_run_curve_support": 465,
+      "probe_wall": 1.2819049999998242,
+      "producer": "fseries",
+      "provider": "s4_fseries_cross_orbit+Hs_inverse",
+      "public_input_only": true,
+      "r": 349,
+      "r_mod_4": 1,
+      "ref_405_sha256": "cc9cff1603604de0010860e70f6fb9bcd3fa1899310685323ecb501394904216",
+      "ref_meta": {
+        "modes": [
+          "int64-exact"
+        ],
+        "pairs": 121801,
+        "qidx": 1,
+        "sha256": "cc9cff1603604de0010860e70f6fb9bcd3fa1899310685323ecb501394904216"
+      },
+      "ref_source": null,
+      "reps_count": 464,
+      "reps_hash_match": true,
+      "route_rc": 0,
+      "route_rss_kib": 142832,
+      "route_wall": 0.8544279999996434,
+      "scalar_path": "label_sums",
+      "setup_o_r": true,
+      "signature_checks": {
+        "comparisons": 448,
+        "line_specs": 16,
+        "osz_mismatches": 0,
+        "sig_mismatches": 0
+      },
+      "signature_constancy_ok": true,
+      "support_fp2_over_r2": 0.10102544314086091,
+      "support_matches_burnside": true,
+      "support_orbits": 465,
+      "support_total_fp2_muls": 12305,
+      "t": 1,
+      "t_equals_minus_one": false,
+      "t_hat": 1,
+      "t_hat_P_equals_Q_independent": true,
+      "t_is_fourth_root": true,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      },
+      "vmod_match_oracle": true,
+      "wmod_match_oracle": true
+    },
+    {
+      "B_orth_ok": true,
+      "B_plane_validation": {
+        "candidate_witness_ok": true,
+        "cols_ok": true,
+        "independent_witness": [
+          18,
+          344
+        ],
+        "norm_q": true,
+        "valid": true
+      },
+      "B_q_in_plane": true,
+      "D_analytic_equal": true,
+      "G_axioms": {
+        "closure_ok": true,
+        "det_ok": true,
+        "identity_ok": true,
+        "inverse_ok": true,
+        "perms_ok": true,
+        "preserve_ok": true,
+        "size": 288
+      },
+      "G_extra": [],
+      "G_indep_size": 288,
+      "G_matches_complete_enumeration": true,
+      "G_missing": [],
+      "G_size": 288,
+      "K_rank": 323,
+      "K_rows": 328,
+      "Q": [
+        223,
+        204
+      ],
+      "R_is_O": false,
+      "all_trivial": false,
+      "batching_lanes_ok": true,
+      "burnside_integral": true,
+      "burnside_orbits": 465,
+      "candidate_B_plane_valid": true,
+      "const_sc": true,
+      "coverage": {
+        "bad_cells": 0,
+        "max": 1,
+        "min_nonzero": 1,
+        "nonzero_cells": 121800,
+        "ok": true
+      },
+      "curve": "larger_p313_r349",
+      "duplicate_projective_lines": true,
+      "eval_rows_lt_r2": true,
+      "fdual_samples_ok": 16,
+      "fdual_samples_total": 16,
+      "forbidden_zero": true,
+      "independent_support_orbits": 465,
+      "k6_law": {
+        "all_ok": true,
+        "basis_pairs_ok": 36,
+        "basis_pairs_total": 36,
+        "extra_pairs_dual_ok": 6,
+        "extra_pairs_total": 6,
+        "extra_pairs_value_ok": 6
+      },
+      "keys_21_ok": true,
+      "kind": "edge",
+      "lambdas_match_oracle": true,
+      "lane_stats": {
+        "calls": 9,
+        "lane_mismatches": 0,
+        "lane_samples": 30,
+        "lane_swap_checks": 36,
+        "lane_swap_detected": 36,
+        "max_batch": 406,
+        "multi_row_calls": 7,
+        "total_rows": 959
+      },
+      "lift_R_is_O": false,
+      "lift_R_matches_t_minus_one": true,
+      "lift_canonical_origin_frame": false,
+      "lift_k6_flags": true,
+      "lift_k6_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "line_specs_count": 16,
+      "line_specs_match": true,
+      "no_fallback": true,
+      "oracle_B_plane_valid": true,
+      "oracle_D_equal": true,
+      "oracle_K_bad_pairs": 0,
+      "oracle_K_derivative_bad_pairs": 0,
+      "oracle_K_rank": 323,
+      "oracle_K_rows": 328,
+      "oracle_analytic_equal": true,
+      "oracle_c_alpha_beta_equal": true,
+      "oracle_dD_equal": true,
+      "oracle_keys_mismatches": [],
+      "oracle_law_ok": true,
+      "oracle_rc": 0,
+      "outputs_405_equal": true,
+      "outputs_405_matches_committed": true,
+      "outputs_405_sha256": "8567f24da14e61cce592e183e4a6ed7995c330d99970c3afbba7dd275a5ad77b",
+      "p": 313,
+      "probe_run_curve_DD_matches_route": true,
+      "probe_run_curve_fp2_muls": 12131,
+      "probe_run_curve_support": 465,
+      "probe_wall": 1.3198665999998411,
+      "producer": "fseries",
+      "provider": "s4_fseries_cross_orbit+Hs_inverse",
+      "public_input_only": true,
+      "r": 349,
+      "r_mod_4": 1,
+      "ref_405_sha256": "8567f24da14e61cce592e183e4a6ed7995c330d99970c3afbba7dd275a5ad77b",
+      "ref_meta": {
+        "modes": [
+          "int64-exact"
+        ],
+        "pairs": 121801,
+        "qidx": 136,
+        "sha256": "8567f24da14e61cce592e183e4a6ed7995c330d99970c3afbba7dd275a5ad77b"
+      },
+      "ref_source": null,
+      "reps_count": 464,
+      "reps_hash_match": true,
+      "route_rc": 0,
+      "route_rss_kib": 150700,
+      "route_wall": 0.9549439000002167,
+      "scalar_path": "label_sums",
+      "setup_o_r": true,
+      "signature_checks": {
+        "comparisons": 448,
+        "line_specs": 16,
+        "osz_mismatches": 0,
+        "sig_mismatches": 0
+      },
+      "signature_constancy_ok": true,
+      "support_fp2_over_r2": 0.09959688344102265,
+      "support_matches_burnside": true,
+      "support_orbits": 465,
+      "support_total_fp2_muls": 12131,
+      "t": 136,
+      "t_equals_minus_one": false,
+      "t_hat": 136,
+      "t_hat_P_equals_Q_independent": true,
+      "t_is_fourth_root": true,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      },
+      "vmod_match_oracle": true,
+      "wmod_match_oracle": true
+    },
+    {
+      "B_orth_ok": true,
+      "B_plane_validation": {
+        "candidate_witness_ok": true,
+        "cols_ok": true,
+        "independent_witness": [
+          18,
+          5
+        ],
+        "norm_q": true,
+        "valid": true
+      },
+      "B_q_in_plane": true,
+      "D_analytic_equal": true,
+      "G_axioms": {
+        "closure_ok": true,
+        "det_ok": true,
+        "identity_ok": true,
+        "inverse_ok": true,
+        "perms_ok": true,
+        "preserve_ok": true,
+        "size": 288
+      },
+      "G_extra": [],
+      "G_indep_size": 288,
+      "G_matches_complete_enumeration": true,
+      "G_missing": [],
+      "G_size": 288,
+      "K_rank": 323,
+      "K_rows": 328,
+      "Q": [
+        223,
+        109
+      ],
+      "R_is_O": false,
+      "all_trivial": false,
+      "batching_lanes_ok": true,
+      "burnside_integral": true,
+      "burnside_orbits": 465,
+      "candidate_B_plane_valid": true,
+      "const_sc": true,
+      "coverage": {
+        "bad_cells": 0,
+        "max": 1,
+        "min_nonzero": 1,
+        "nonzero_cells": 121800,
+        "ok": true
+      },
+      "curve": "larger_p313_r349",
+      "duplicate_projective_lines": true,
+      "eval_rows_lt_r2": true,
+      "fdual_samples_ok": 16,
+      "fdual_samples_total": 16,
+      "forbidden_zero": true,
+      "independent_support_orbits": 465,
+      "k6_law": {
+        "all_ok": true,
+        "basis_pairs_ok": 36,
+        "basis_pairs_total": 36,
+        "extra_pairs_dual_ok": 6,
+        "extra_pairs_total": 6,
+        "extra_pairs_value_ok": 6
+      },
+      "keys_21_ok": true,
+      "kind": "edge",
+      "lambdas_match_oracle": true,
+      "lane_stats": {
+        "calls": 9,
+        "lane_mismatches": 0,
+        "lane_samples": 30,
+        "lane_swap_checks": 36,
+        "lane_swap_detected": 36,
+        "max_batch": 406,
+        "multi_row_calls": 7,
+        "total_rows": 959
+      },
+      "lift_R_is_O": false,
+      "lift_R_matches_t_minus_one": true,
+      "lift_canonical_origin_frame": false,
+      "lift_k6_flags": true,
+      "lift_k6_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "line_specs_count": 16,
+      "line_specs_match": true,
+      "no_fallback": true,
+      "oracle_B_plane_valid": true,
+      "oracle_D_equal": true,
+      "oracle_K_bad_pairs": 0,
+      "oracle_K_derivative_bad_pairs": 0,
+      "oracle_K_rank": 323,
+      "oracle_K_rows": 328,
+      "oracle_analytic_equal": true,
+      "oracle_c_alpha_beta_equal": true,
+      "oracle_dD_equal": true,
+      "oracle_keys_mismatches": [],
+      "oracle_law_ok": true,
+      "oracle_rc": 0,
+      "outputs_405_equal": true,
+      "outputs_405_matches_committed": true,
+      "outputs_405_sha256": "522336d619791d65604079dae8b7ff7c44b6fed9fb8ba5e2e8151c4a38e05482",
+      "p": 313,
+      "probe_run_curve_DD_matches_route": true,
+      "probe_run_curve_fp2_muls": 12131,
+      "probe_run_curve_support": 465,
+      "probe_wall": 0.9655464000006759,
+      "producer": "fseries",
+      "provider": "s4_fseries_cross_orbit+Hs_inverse",
+      "public_input_only": true,
+      "r": 349,
+      "r_mod_4": 1,
+      "ref_405_sha256": "522336d619791d65604079dae8b7ff7c44b6fed9fb8ba5e2e8151c4a38e05482",
+      "ref_meta": {
+        "modes": [
+          "int64-exact"
+        ],
+        "pairs": 121801,
+        "qidx": 213,
+        "sha256": "522336d619791d65604079dae8b7ff7c44b6fed9fb8ba5e2e8151c4a38e05482"
+      },
+      "ref_source": null,
+      "reps_count": 464,
+      "reps_hash_match": true,
+      "route_rc": 0,
+      "route_rss_kib": 150748,
+      "route_wall": 1.0659280999998373,
+      "scalar_path": "label_sums",
+      "setup_o_r": true,
+      "signature_checks": {
+        "comparisons": 448,
+        "line_specs": 16,
+        "osz_mismatches": 0,
+        "sig_mismatches": 0
+      },
+      "signature_constancy_ok": true,
+      "support_fp2_over_r2": 0.09959688344102265,
+      "support_matches_burnside": true,
+      "support_orbits": 465,
+      "support_total_fp2_muls": 12131,
+      "t": 213,
+      "t_equals_minus_one": false,
+      "t_hat": 213,
+      "t_hat_P_equals_Q_independent": true,
+      "t_is_fourth_root": true,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      },
+      "vmod_match_oracle": true,
+      "wmod_match_oracle": true
+    },
+    {
+      "B_orth_ok": true,
+      "B_plane_validation": {
+        "candidate_witness_ok": true,
+        "cols_ok": true,
+        "independent_witness": [
+          5,
+          5
+        ],
+        "norm_q": true,
+        "valid": true
+      },
+      "B_q_in_plane": true,
+      "D_analytic_equal": true,
+      "G_axioms": {
+        "closure_ok": true,
+        "det_ok": true,
+        "identity_ok": true,
+        "inverse_ok": true,
+        "perms_ok": true,
+        "preserve_ok": true,
+        "size": 288
+      },
+      "G_extra": [],
+      "G_indep_size": 288,
+      "G_matches_complete_enumeration": true,
+      "G_missing": [],
+      "G_size": 288,
+      "K_rank": 323,
+      "K_rows": 328,
+      "Q": [
+        1,
+        295
+      ],
+      "R_is_O": true,
+      "all_trivial": false,
+      "batching_lanes_ok": true,
+      "burnside_integral": true,
+      "burnside_orbits": 465,
+      "candidate_B_plane_valid": true,
+      "const_sc": true,
+      "coverage": {
+        "bad_cells": 0,
+        "max": 1,
+        "min_nonzero": 1,
+        "nonzero_cells": 121800,
+        "ok": true
+      },
+      "curve": "larger_p313_r349",
+      "duplicate_projective_lines": true,
+      "eval_rows_lt_r2": true,
+      "fdual_samples_ok": 16,
+      "fdual_samples_total": 16,
+      "forbidden_zero": true,
+      "independent_support_orbits": 465,
+      "k6_law": {
+        "all_ok": true,
+        "basis_pairs_ok": 36,
+        "basis_pairs_total": 36,
+        "extra_pairs_dual_ok": 6,
+        "extra_pairs_total": 6,
+        "extra_pairs_value_ok": 6
+      },
+      "keys_21_ok": true,
+      "kind": "edge",
+      "lambdas_match_oracle": true,
+      "lane_stats": {
+        "calls": 9,
+        "lane_mismatches": 0,
+        "lane_samples": 30,
+        "lane_swap_checks": 36,
+        "lane_swap_detected": 36,
+        "max_batch": 406,
+        "multi_row_calls": 7,
+        "total_rows": 959
+      },
+      "lift_R_is_O": true,
+      "lift_R_matches_t_minus_one": true,
+      "lift_canonical_origin_frame": true,
+      "lift_k6_flags": true,
+      "lift_k6_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "line_specs_count": 16,
+      "line_specs_match": true,
+      "no_fallback": true,
+      "oracle_B_plane_valid": true,
+      "oracle_D_equal": true,
+      "oracle_K_bad_pairs": 0,
+      "oracle_K_derivative_bad_pairs": 0,
+      "oracle_K_rank": 323,
+      "oracle_K_rows": 328,
+      "oracle_analytic_equal": true,
+      "oracle_c_alpha_beta_equal": true,
+      "oracle_dD_equal": true,
+      "oracle_keys_mismatches": [],
+      "oracle_law_ok": true,
+      "oracle_rc": 0,
+      "outputs_405_equal": true,
+      "outputs_405_matches_committed": true,
+      "outputs_405_sha256": "93bf4466f1802ddceb021704e4c37490121c1665b32f9a03610b7984719ac2c5",
+      "p": 313,
+      "probe_run_curve_DD_matches_route": true,
+      "probe_run_curve_fp2_muls": 12305,
+      "probe_run_curve_support": 465,
+      "probe_wall": 0.9222132999993846,
+      "producer": "fseries",
+      "provider": "s4_fseries_cross_orbit+Hs_inverse",
+      "public_input_only": true,
+      "r": 349,
+      "r_mod_4": 1,
+      "ref_405_sha256": "93bf4466f1802ddceb021704e4c37490121c1665b32f9a03610b7984719ac2c5",
+      "ref_meta": {
+        "modes": [
+          "int64-exact"
+        ],
+        "pairs": 121801,
+        "qidx": 348,
+        "sha256": "93bf4466f1802ddceb021704e4c37490121c1665b32f9a03610b7984719ac2c5"
+      },
+      "ref_source": null,
+      "reps_count": 464,
+      "reps_hash_match": true,
+      "route_rc": 0,
+      "route_rss_kib": 150792,
+      "route_wall": 0.6557701000001543,
+      "scalar_path": "label_sums",
+      "setup_o_r": true,
+      "signature_checks": {
+        "comparisons": 448,
+        "line_specs": 16,
+        "osz_mismatches": 0,
+        "sig_mismatches": 0
+      },
+      "signature_constancy_ok": true,
+      "support_fp2_over_r2": 0.10102544314086091,
+      "support_matches_burnside": true,
+      "support_orbits": 465,
+      "support_total_fp2_muls": 12305,
+      "t": 348,
+      "t_equals_minus_one": true,
+      "t_hat": 348,
+      "t_hat_P_equals_Q_independent": true,
+      "t_is_fourth_root": true,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      },
+      "vmod_match_oracle": true,
+      "wmod_match_oracle": true
+    },
+    {
+      "B_orth_ok": true,
+      "B_plane_validation": {
+        "candidate_witness_ok": true,
+        "cols_ok": true,
+        "independent_witness": [
+          39,
+          1082
+        ],
+        "norm_q": true,
+        "valid": true
+      },
+      "B_q_in_plane": true,
+      "D_analytic_equal": true,
+      "G_axioms": {
+        "closure_ok": true,
+        "det_ok": true,
+        "identity_ok": true,
+        "inverse_ok": true,
+        "perms_ok": true,
+        "preserve_ok": true,
+        "size": 24
+      },
+      "G_extra": [],
+      "G_indep_size": 24,
+      "G_matches_complete_enumeration": true,
+      "G_missing": [],
+      "G_size": 24,
+      "K_rank": 323,
+      "K_rows": 328,
+      "Q": [
+        1,
+        218
+      ],
+      "R_is_O": false,
+      "all_trivial": true,
+      "batching_lanes_ok": true,
+      "burnside_integral": true,
+      "burnside_orbits": 49233,
+      "candidate_B_plane_valid": true,
+      "const_sc": true,
+      "coverage": {
+        "bad_cells": 0,
+        "max": 1,
+        "min_nonzero": 1,
+        "nonzero_cells": 1181568,
+        "ok": true
+      },
+      "curve": "larger_p1033_r1087",
+      "duplicate_projective_lines": false,
+      "eval_rows_lt_r2": true,
+      "fdual_samples_ok": 16,
+      "fdual_samples_total": 16,
+      "forbidden_zero": true,
+      "independent_support_orbits": 49233,
+      "k6_law": {
+        "all_ok": true,
+        "basis_pairs_ok": 36,
+        "basis_pairs_total": 36,
+        "extra_pairs_dual_ok": 6,
+        "extra_pairs_total": 6,
+        "extra_pairs_value_ok": 6
+      },
+      "keys_21_ok": true,
+      "kind": "edge",
+      "lambdas_match_oracle": true,
+      "lane_stats": {
+        "calls": 2,
+        "lane_mismatches": 0,
+        "lane_samples": 8,
+        "lane_swap_checks": 12,
+        "lane_swap_detected": 12,
+        "max_batch": 49232,
+        "multi_row_calls": 2,
+        "total_rows": 98464
+      },
+      "lift_R_is_O": false,
+      "lift_R_matches_t_minus_one": true,
+      "lift_canonical_origin_frame": false,
+      "lift_k6_flags": true,
+      "lift_k6_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "line_specs_count": 272,
+      "line_specs_match": true,
+      "no_fallback": true,
+      "oracle_B_plane_valid": true,
+      "oracle_D_equal": true,
+      "oracle_K_bad_pairs": 0,
+      "oracle_K_derivative_bad_pairs": 0,
+      "oracle_K_rank": 323,
+      "oracle_K_rows": 328,
+      "oracle_analytic_equal": true,
+      "oracle_c_alpha_beta_equal": true,
+      "oracle_dD_equal": true,
+      "oracle_keys_mismatches": [],
+      "oracle_law_ok": true,
+      "oracle_rc": 0,
+      "outputs_405_equal": true,
+      "outputs_405_matches_committed": true,
+      "outputs_405_sha256": "feecf918ea64020e5e95da13d649e469c68da581ebd4aea66283aecdd5b5c474",
+      "p": 1033,
+      "probe_run_curve_DD_matches_route": true,
+      "probe_run_curve_fp2_muls": 1575433,
+      "probe_run_curve_support": 49233,
+      "probe_wall": 0.6262706000006801,
+      "producer": "fseries",
+      "provider": "s4_fseries_cross_orbit+Hs_inverse",
+      "public_input_only": true,
+      "r": 1087,
+      "r_mod_4": 3,
+      "ref_405_sha256": "feecf918ea64020e5e95da13d649e469c68da581ebd4aea66283aecdd5b5c474",
+      "ref_meta": {
+        "chunk": 64,
+        "crosscheck": {
+          "channel": 0,
+          "chunk_h0": 0,
+          "float64_matches_exact_int64": true
+        },
+        "max_bound": 74091589632,
+        "modes": [
+          "float64-exact"
+        ],
+        "pairs": 1181569,
+        "qidx": 1,
+        "sha256": "feecf918ea64020e5e95da13d649e469c68da581ebd4aea66283aecdd5b5c474",
+        "wall_seconds": 0.6826259999998001
+      },
+      "ref_source": null,
+      "reps_count": 49232,
+      "reps_hash_match": true,
+      "route_rc": 0,
+      "route_rss_kib": 267764,
+      "route_wall": 2.2083001000000877,
+      "scalar_path": "label_sums",
+      "setup_o_r": true,
+      "signature_checks": {
+        "comparisons": 272,
+        "line_specs": 272,
+        "osz_mismatches": 0,
+        "sig_mismatches": 0
+      },
+      "signature_constancy_ok": true,
+      "support_fp2_over_r2": 1.3333398218809058,
+      "support_matches_burnside": true,
+      "support_orbits": 49233,
+      "support_total_fp2_muls": 1575433,
+      "t": 1,
+      "t_equals_minus_one": false,
+      "t_hat": 1,
+      "t_hat_P_equals_Q_independent": true,
+      "t_is_fourth_root": true,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      },
+      "vmod_match_oracle": true,
+      "wmod_match_oracle": true
+    },
+    {
+      "B_orth_ok": true,
+      "B_plane_validation": {
+        "candidate_witness_ok": true,
+        "cols_ok": true,
+        "independent_witness": [
+          22,
+          12
+        ],
+        "norm_q": true,
+        "valid": true
+      },
+      "B_q_in_plane": true,
+      "D_analytic_equal": true,
+      "G_axioms": {
+        "closure_ok": true,
+        "det_ok": true,
+        "identity_ok": true,
+        "inverse_ok": true,
+        "perms_ok": true,
+        "preserve_ok": true,
+        "size": 24
+      },
+      "G_extra": [],
+      "G_indep_size": 24,
+      "G_matches_complete_enumeration": true,
+      "G_missing": [],
+      "G_size": 24,
+      "K_rank": 323,
+      "K_rows": 328,
+      "Q": [
+        1,
+        815
+      ],
+      "R_is_O": true,
+      "all_trivial": true,
+      "batching_lanes_ok": true,
+      "burnside_integral": true,
+      "burnside_orbits": 49233,
+      "candidate_B_plane_valid": true,
+      "const_sc": true,
+      "coverage": {
+        "bad_cells": 0,
+        "max": 1,
+        "min_nonzero": 1,
+        "nonzero_cells": 1181568,
+        "ok": true
+      },
+      "curve": "larger_p1033_r1087",
+      "duplicate_projective_lines": false,
+      "eval_rows_lt_r2": true,
+      "fdual_samples_ok": 16,
+      "fdual_samples_total": 16,
+      "forbidden_zero": true,
+      "independent_support_orbits": 49233,
+      "k6_law": {
+        "all_ok": true,
+        "basis_pairs_ok": 36,
+        "basis_pairs_total": 36,
+        "extra_pairs_dual_ok": 6,
+        "extra_pairs_total": 6,
+        "extra_pairs_value_ok": 6
+      },
+      "keys_21_ok": true,
+      "kind": "edge",
+      "lambdas_match_oracle": true,
+      "lane_stats": {
+        "calls": 2,
+        "lane_mismatches": 0,
+        "lane_samples": 8,
+        "lane_swap_checks": 12,
+        "lane_swap_detected": 12,
+        "max_batch": 49232,
+        "multi_row_calls": 2,
+        "total_rows": 98464
+      },
+      "lift_R_is_O": true,
+      "lift_R_matches_t_minus_one": true,
+      "lift_canonical_origin_frame": true,
+      "lift_k6_flags": true,
+      "lift_k6_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "line_specs_count": 272,
+      "line_specs_match": true,
+      "no_fallback": true,
+      "oracle_B_plane_valid": true,
+      "oracle_D_equal": true,
+      "oracle_K_bad_pairs": 0,
+      "oracle_K_derivative_bad_pairs": 0,
+      "oracle_K_rank": 323,
+      "oracle_K_rows": 328,
+      "oracle_analytic_equal": true,
+      "oracle_c_alpha_beta_equal": true,
+      "oracle_dD_equal": true,
+      "oracle_keys_mismatches": [],
+      "oracle_law_ok": true,
+      "oracle_rc": 0,
+      "outputs_405_equal": true,
+      "outputs_405_matches_committed": true,
+      "outputs_405_sha256": "39a57e88f703985f9c04772d79ecff904dae8324257926e3cb369e7b5f185a5a",
+      "p": 1033,
+      "probe_run_curve_DD_matches_route": true,
+      "probe_run_curve_fp2_muls": 1575433,
+      "probe_run_curve_support": 49233,
+      "probe_wall": 0.5866464000000633,
+      "producer": "fseries",
+      "provider": "s4_fseries_cross_orbit+Hs_inverse",
+      "public_input_only": true,
+      "r": 1087,
+      "r_mod_4": 3,
+      "ref_405_sha256": "39a57e88f703985f9c04772d79ecff904dae8324257926e3cb369e7b5f185a5a",
+      "ref_meta": {
+        "chunk": 64,
+        "crosscheck": {
+          "channel": 0,
+          "chunk_h0": 0,
+          "float64_matches_exact_int64": true
+        },
+        "max_bound": 74091589632,
+        "modes": [
+          "float64-exact"
+        ],
+        "pairs": 1181569,
+        "qidx": 1086,
+        "sha256": "39a57e88f703985f9c04772d79ecff904dae8324257926e3cb369e7b5f185a5a",
+        "wall_seconds": 1.0009825000006458
+      },
+      "ref_source": null,
+      "reps_count": 49232,
+      "reps_hash_match": true,
+      "route_rc": 0,
+      "route_rss_kib": 264792,
+      "route_wall": 3.1705873000000793,
+      "scalar_path": "label_sums",
+      "setup_o_r": true,
+      "signature_checks": {
+        "comparisons": 272,
+        "line_specs": 272,
+        "osz_mismatches": 0,
+        "sig_mismatches": 0
+      },
+      "signature_constancy_ok": true,
+      "support_fp2_over_r2": 1.3333398218809058,
+      "support_matches_burnside": true,
+      "support_orbits": 49233,
+      "support_total_fp2_muls": 1575433,
+      "t": 1086,
+      "t_equals_minus_one": true,
+      "t_hat": 1086,
+      "t_hat_P_equals_Q_independent": true,
+      "t_is_fourth_root": true,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      },
+      "vmod_match_oracle": true,
+      "wmod_match_oracle": true
+    },
+    {
+      "B_orth_ok": true,
+      "B_plane_validation": {
+        "candidate_witness_ok": true,
+        "cols_ok": true,
+        "independent_witness": [
+          16590,
+          103
+        ],
+        "norm_q": true,
+        "valid": true
+      },
+      "B_q_in_plane": true,
+      "D_analytic_equal": true,
+      "G_axioms": {
+        "closure_ok": true,
+        "det_ok": true,
+        "identity_ok": true,
+        "inverse_ok": true,
+        "perms_ok": true,
+        "preserve_ok": true,
+        "size": 288
+      },
+      "G_extra": [],
+      "G_indep_size": 288,
+      "G_matches_complete_enumeration": true,
+      "G_missing": [],
+      "G_size": 288,
+      "K_rank": 323,
+      "K_rows": 328,
+      "Q": [
+        14928,
+        11036
+      ],
+      "R_is_O": false,
+      "all_trivial": false,
+      "batching_lanes_ok": true,
+      "burnside_integral": true,
+      "burnside_orbits": 969528,
+      "candidate_B_plane_valid": true,
+      "const_sc": true,
+      "coverage": {
+        "expected": 278656248,
+        "formula_ok": true,
+        "method": "line/coset exact partition formula + unique reps hash",
+        "ok": true,
+        "sum_orbit_sizes": 278656248
+      },
+      "curve": "p15_p16477_r16693",
+      "duplicate_projective_lines": true,
+      "eval_rows_lt_r2": true,
+      "fdual_samples_ok": 16,
+      "fdual_samples_total": 16,
+      "forbidden_zero": true,
+      "independent_support_orbits": 969528,
+      "k6_law": {
+        "all_ok": true,
+        "basis_pairs_ok": 36,
+        "basis_pairs_total": 36,
+        "extra_pairs_dual_ok": 6,
+        "extra_pairs_total": 6,
+        "extra_pairs_value_ok": 6
+      },
+      "keys_21_ok": true,
+      "kind": "edge",
+      "lambdas_match_oracle": true,
+      "lane_stats": {
+        "calls": 15,
+        "lane_mismatches": 0,
+        "lane_samples": 60,
+        "lane_swap_checks": 84,
+        "lane_swap_detected": 84,
+        "max_batch": 200000,
+        "multi_row_calls": 15,
+        "total_rows": 1940445
+      },
+      "lift_R_is_O": false,
+      "lift_R_matches_t_minus_one": true,
+      "lift_canonical_origin_frame": false,
+      "lift_k6_flags": true,
+      "lift_k6_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "line_specs_count": 697,
+      "line_specs_match": true,
+      "no_fallback": true,
+      "oracle_B_plane_valid": true,
+      "oracle_D_equal": true,
+      "oracle_K_bad_pairs": 0,
+      "oracle_K_derivative_bad_pairs": 0,
+      "oracle_K_rank": 323,
+      "oracle_K_rows": 328,
+      "oracle_analytic_equal": true,
+      "oracle_c_alpha_beta_equal": true,
+      "oracle_dD_equal": true,
+      "oracle_keys_mismatches": [],
+      "oracle_law_ok": true,
+      "oracle_rc": 0,
+      "outputs_405_equal": true,
+      "outputs_405_matches_committed": true,
+      "outputs_405_sha256": "cb41d02ab01b9324b0af4ec007b4be628f0dbbead10601b48c489440627ca363",
+      "p": 16477,
+      "probe_run_curve_DD_matches_route": true,
+      "probe_run_curve_fp2_muls": 26156373,
+      "probe_run_curve_support": 969528,
+      "probe_wall": 16.79426650000005,
+      "producer": "fseries",
+      "provider": "s4_fseries_cross_orbit+Hs_inverse",
+      "public_input_only": true,
+      "r": 16693,
+      "r_mod_4": 1,
+      "ref_405_sha256": "cb41d02ab01b9324b0af4ec007b4be628f0dbbead10601b48c489440627ca363",
+      "ref_meta": {
+        "chunk": 128,
+        "crosscheck": {
+          "channel": 0,
+          "chunk_h0": 0,
+          "float64_matches_exact_int64": true
+        },
+        "file_sha256": "c8e6a2173e627cff42e6b284a9f3f41a35f656cf5ccccd750a0afce03837d405",
+        "independent_hash_match": true,
+        "max_bound": 580026625173504,
+        "modes": [
+          "float64-exact"
+        ],
+        "sha256": "cb41d02ab01b9324b0af4ec007b4be628f0dbbead10601b48c489440627ca363",
+        "source": "/home/majorplayer/Projects/owf-curve-research-worktrees/kappa-quill/reports/s4-public-q-edge-p15-refs/p15_edge_t1.json",
+        "wall_seconds": 280.85217660000035
+      },
+      "ref_source": "/home/majorplayer/Projects/owf-curve-research-worktrees/kappa-quill/reports/s4-public-q-edge-p15-refs/p15_edge_t1.json",
+      "reps_count": 969527,
+      "reps_hash_match": true,
+      "route_rc": 0,
+      "route_rss_kib": 320688,
+      "route_wall": 16.53526789999978,
+      "scalar_path": "label_sums",
+      "setup_o_r": true,
+      "signature_checks": {
+        "comparisons": 697,
+        "line_specs": 697,
+        "osz_mismatches": 0,
+        "sig_mismatches": 0
+      },
+      "signature_constancy_ok": true,
+      "support_fp2_over_r2": 0.09386609162315969,
+      "support_matches_burnside": true,
+      "support_orbits": 969528,
+      "support_total_fp2_muls": 26156373,
+      "t": 1,
+      "t_equals_minus_one": false,
+      "t_hat": 1,
+      "t_hat_P_equals_Q_independent": true,
+      "t_is_fourth_root": true,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      },
+      "vmod_match_oracle": true,
+      "wmod_match_oracle": true
+    },
+    {
+      "B_orth_ok": true,
+      "B_plane_validation": {
+        "candidate_witness_ok": true,
+        "cols_ok": true,
+        "independent_witness": [
+          78,
+          103
+        ],
+        "norm_q": true,
+        "valid": true
+      },
+      "B_q_in_plane": true,
+      "D_analytic_equal": true,
+      "G_axioms": {
+        "closure_ok": true,
+        "det_ok": true,
+        "identity_ok": true,
+        "inverse_ok": true,
+        "perms_ok": true,
+        "preserve_ok": true,
+        "size": 288
+      },
+      "G_extra": [],
+      "G_indep_size": 288,
+      "G_matches_complete_enumeration": true,
+      "G_missing": [],
+      "G_size": 288,
+      "K_rank": 323,
+      "K_rows": 328,
+      "Q": [
+        13892,
+        4749
+      ],
+      "R_is_O": false,
+      "all_trivial": false,
+      "batching_lanes_ok": true,
+      "burnside_integral": true,
+      "burnside_orbits": 969528,
+      "candidate_B_plane_valid": true,
+      "const_sc": true,
+      "coverage": {
+        "expected": 278656248,
+        "formula_ok": true,
+        "method": "line/coset exact partition formula + unique reps hash",
+        "ok": true,
+        "sum_orbit_sizes": 278656248
+      },
+      "curve": "p15_p16477_r16693",
+      "duplicate_projective_lines": true,
+      "eval_rows_lt_r2": true,
+      "fdual_samples_ok": 16,
+      "fdual_samples_total": 16,
+      "forbidden_zero": true,
+      "independent_support_orbits": 969528,
+      "k6_law": {
+        "all_ok": true,
+        "basis_pairs_ok": 36,
+        "basis_pairs_total": 36,
+        "extra_pairs_dual_ok": 6,
+        "extra_pairs_total": 6,
+        "extra_pairs_value_ok": 6
+      },
+      "keys_21_ok": true,
+      "kind": "edge",
+      "lambdas_match_oracle": true,
+      "lane_stats": {
+        "calls": 15,
+        "lane_mismatches": 0,
+        "lane_samples": 60,
+        "lane_swap_checks": 84,
+        "lane_swap_detected": 84,
+        "max_batch": 200000,
+        "multi_row_calls": 15,
+        "total_rows": 1940445
+      },
+      "lift_R_is_O": false,
+      "lift_R_matches_t_minus_one": true,
+      "lift_canonical_origin_frame": false,
+      "lift_k6_flags": true,
+      "lift_k6_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "line_specs_count": 697,
+      "line_specs_match": true,
+      "no_fallback": true,
+      "oracle_B_plane_valid": true,
+      "oracle_D_equal": true,
+      "oracle_K_bad_pairs": 0,
+      "oracle_K_derivative_bad_pairs": 0,
+      "oracle_K_rank": 323,
+      "oracle_K_rows": 328,
+      "oracle_analytic_equal": true,
+      "oracle_c_alpha_beta_equal": true,
+      "oracle_dD_equal": true,
+      "oracle_keys_mismatches": [],
+      "oracle_law_ok": true,
+      "oracle_rc": 0,
+      "outputs_405_equal": true,
+      "outputs_405_matches_committed": true,
+      "outputs_405_sha256": "7e7805f6ed77500a3a8ed7e18161654ab46eec6afad8ad29b0385903cc1bf5f0",
+      "p": 16477,
+      "probe_run_curve_DD_matches_route": true,
+      "probe_run_curve_fp2_muls": 26154982,
+      "probe_run_curve_support": 969528,
+      "probe_wall": 10.04367050000019,
+      "producer": "fseries",
+      "provider": "s4_fseries_cross_orbit+Hs_inverse",
+      "public_input_only": true,
+      "r": 16693,
+      "r_mod_4": 1,
+      "ref_405_sha256": "7e7805f6ed77500a3a8ed7e18161654ab46eec6afad8ad29b0385903cc1bf5f0",
+      "ref_meta": {
+        "chunk": 64,
+        "crosscheck": {
+          "channel": 0,
+          "chunk_h0": 0,
+          "float64_matches_exact_int64": true
+        },
+        "file_sha256": "784033a2f9e04e9a06e851cd5d105eaac3466a45f0829a66ddae97aba46fad7d",
+        "independent_hash_match": true,
+        "max_bound": 290013312586752,
+        "modes": [
+          "float64-exact"
+        ],
+        "sha256": "7e7805f6ed77500a3a8ed7e18161654ab46eec6afad8ad29b0385903cc1bf5f0",
+        "source": "/home/majorplayer/Projects/owf-curve-research-worktrees/kappa-quill/reports/s4-public-q-edge-p15-refs/p15_edge_t5349.json",
+        "wall_seconds": 233.21214409999993
+      },
+      "ref_source": "/home/majorplayer/Projects/owf-curve-research-worktrees/kappa-quill/reports/s4-public-q-edge-p15-refs/p15_edge_t5349.json",
+      "reps_count": 969527,
+      "reps_hash_match": true,
+      "route_rc": 0,
+      "route_rss_kib": 320336,
+      "route_wall": 14.301463900000272,
+      "scalar_path": "label_sums",
+      "setup_o_r": true,
+      "signature_checks": {
+        "comparisons": 697,
+        "line_specs": 697,
+        "osz_mismatches": 0,
+        "sig_mismatches": 0
+      },
+      "signature_constancy_ok": true,
+      "support_fp2_over_r2": 0.09386109980975162,
+      "support_matches_burnside": true,
+      "support_orbits": 969528,
+      "support_total_fp2_muls": 26154982,
+      "t": 5349,
+      "t_equals_minus_one": false,
+      "t_hat": 5349,
+      "t_hat_P_equals_Q_independent": true,
+      "t_is_fourth_root": true,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      },
+      "vmod_match_oracle": true,
+      "wmod_match_oracle": true
+    },
+    {
+      "B_orth_ok": true,
+      "B_plane_validation": {
+        "candidate_witness_ok": true,
+        "cols_ok": true,
+        "independent_witness": [
+          78,
+          16590
+        ],
+        "norm_q": true,
+        "valid": true
+      },
+      "B_q_in_plane": true,
+      "D_analytic_equal": true,
+      "G_axioms": {
+        "closure_ok": true,
+        "det_ok": true,
+        "identity_ok": true,
+        "inverse_ok": true,
+        "perms_ok": true,
+        "preserve_ok": true,
+        "size": 288
+      },
+      "G_extra": [],
+      "G_indep_size": 288,
+      "G_matches_complete_enumeration": true,
+      "G_missing": [],
+      "G_size": 288,
+      "K_rank": 323,
+      "K_rows": 328,
+      "Q": [
+        13892,
+        11728
+      ],
+      "R_is_O": false,
+      "all_trivial": false,
+      "batching_lanes_ok": true,
+      "burnside_integral": true,
+      "burnside_orbits": 969528,
+      "candidate_B_plane_valid": true,
+      "const_sc": true,
+      "coverage": {
+        "expected": 278656248,
+        "formula_ok": true,
+        "method": "line/coset exact partition formula + unique reps hash",
+        "ok": true,
+        "sum_orbit_sizes": 278656248
+      },
+      "curve": "p15_p16477_r16693",
+      "duplicate_projective_lines": true,
+      "eval_rows_lt_r2": true,
+      "fdual_samples_ok": 16,
+      "fdual_samples_total": 16,
+      "forbidden_zero": true,
+      "independent_support_orbits": 969528,
+      "k6_law": {
+        "all_ok": true,
+        "basis_pairs_ok": 36,
+        "basis_pairs_total": 36,
+        "extra_pairs_dual_ok": 6,
+        "extra_pairs_total": 6,
+        "extra_pairs_value_ok": 6
+      },
+      "keys_21_ok": true,
+      "kind": "edge",
+      "lambdas_match_oracle": true,
+      "lane_stats": {
+        "calls": 15,
+        "lane_mismatches": 0,
+        "lane_samples": 60,
+        "lane_swap_checks": 84,
+        "lane_swap_detected": 84,
+        "max_batch": 200000,
+        "multi_row_calls": 15,
+        "total_rows": 1940445
+      },
+      "lift_R_is_O": false,
+      "lift_R_matches_t_minus_one": true,
+      "lift_canonical_origin_frame": false,
+      "lift_k6_flags": true,
+      "lift_k6_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "line_specs_count": 697,
+      "line_specs_match": true,
+      "no_fallback": true,
+      "oracle_B_plane_valid": true,
+      "oracle_D_equal": true,
+      "oracle_K_bad_pairs": 0,
+      "oracle_K_derivative_bad_pairs": 0,
+      "oracle_K_rank": 323,
+      "oracle_K_rows": 328,
+      "oracle_analytic_equal": true,
+      "oracle_c_alpha_beta_equal": true,
+      "oracle_dD_equal": true,
+      "oracle_keys_mismatches": [],
+      "oracle_law_ok": true,
+      "oracle_rc": 0,
+      "outputs_405_equal": true,
+      "outputs_405_matches_committed": true,
+      "outputs_405_sha256": "e559303482deeb3283e74ad8478544e46149b3a497641ad2c0c00b855b4f0100",
+      "p": 16477,
+      "probe_run_curve_DD_matches_route": true,
+      "probe_run_curve_fp2_muls": 26154982,
+      "probe_run_curve_support": 969528,
+      "probe_wall": 10.82824359999995,
+      "producer": "fseries",
+      "provider": "s4_fseries_cross_orbit+Hs_inverse",
+      "public_input_only": true,
+      "r": 16693,
+      "r_mod_4": 1,
+      "ref_405_sha256": "e559303482deeb3283e74ad8478544e46149b3a497641ad2c0c00b855b4f0100",
+      "ref_meta": {
+        "chunk": 64,
+        "crosscheck": {
+          "channel": 0,
+          "chunk_h0": 0,
+          "float64_matches_exact_int64": true
+        },
+        "file_sha256": "69e490912c3427e52055c930b994510cda3d05d71a89d1927a2e8ee6f3628d19",
+        "independent_hash_match": true,
+        "max_bound": 290013312586752,
+        "modes": [
+          "float64-exact"
+        ],
+        "sha256": "e559303482deeb3283e74ad8478544e46149b3a497641ad2c0c00b855b4f0100",
+        "source": "/home/majorplayer/Projects/owf-curve-research-worktrees/kappa-quill/reports/s4-public-q-edge-p15-refs/p15_edge_t11344.json",
+        "wall_seconds": 243.8290766
+      },
+      "ref_source": "/home/majorplayer/Projects/owf-curve-research-worktrees/kappa-quill/reports/s4-public-q-edge-p15-refs/p15_edge_t11344.json",
+      "reps_count": 969527,
+      "reps_hash_match": true,
+      "route_rc": 0,
+      "route_rss_kib": 320592,
+      "route_wall": 9.229942199999641,
+      "scalar_path": "label_sums",
+      "setup_o_r": true,
+      "signature_checks": {
+        "comparisons": 697,
+        "line_specs": 697,
+        "osz_mismatches": 0,
+        "sig_mismatches": 0
+      },
+      "signature_constancy_ok": true,
+      "support_fp2_over_r2": 0.09386109980975162,
+      "support_matches_burnside": true,
+      "support_orbits": 969528,
+      "support_total_fp2_muls": 26154982,
+      "t": 11344,
+      "t_equals_minus_one": false,
+      "t_hat": 11344,
+      "t_hat_P_equals_Q_independent": true,
+      "t_is_fourth_root": true,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      },
+      "vmod_match_oracle": true,
+      "wmod_match_oracle": true
+    },
+    {
+      "B_orth_ok": true,
+      "B_plane_validation": {
+        "candidate_witness_ok": true,
+        "cols_ok": true,
+        "independent_witness": [
+          103,
+          103
+        ],
+        "norm_q": true,
+        "valid": true
+      },
+      "B_q_in_plane": true,
+      "D_analytic_equal": true,
+      "G_axioms": {
+        "closure_ok": true,
+        "det_ok": true,
+        "identity_ok": true,
+        "inverse_ok": true,
+        "perms_ok": true,
+        "preserve_ok": true,
+        "size": 288
+      },
+      "G_extra": [],
+      "G_indep_size": 288,
+      "G_matches_complete_enumeration": true,
+      "G_missing": [],
+      "G_size": 288,
+      "K_rank": 323,
+      "K_rows": 328,
+      "Q": [
+        14928,
+        5441
+      ],
+      "R_is_O": true,
+      "all_trivial": false,
+      "batching_lanes_ok": true,
+      "burnside_integral": true,
+      "burnside_orbits": 969528,
+      "candidate_B_plane_valid": true,
+      "const_sc": true,
+      "coverage": {
+        "expected": 278656248,
+        "formula_ok": true,
+        "method": "line/coset exact partition formula + unique reps hash",
+        "ok": true,
+        "sum_orbit_sizes": 278656248
+      },
+      "curve": "p15_p16477_r16693",
+      "duplicate_projective_lines": true,
+      "eval_rows_lt_r2": true,
+      "fdual_samples_ok": 16,
+      "fdual_samples_total": 16,
+      "forbidden_zero": true,
+      "independent_support_orbits": 969528,
+      "k6_law": {
+        "all_ok": true,
+        "basis_pairs_ok": 36,
+        "basis_pairs_total": 36,
+        "extra_pairs_dual_ok": 6,
+        "extra_pairs_total": 6,
+        "extra_pairs_value_ok": 6
+      },
+      "keys_21_ok": true,
+      "kind": "edge",
+      "lambdas_match_oracle": true,
+      "lane_stats": {
+        "calls": 15,
+        "lane_mismatches": 0,
+        "lane_samples": 60,
+        "lane_swap_checks": 84,
+        "lane_swap_detected": 84,
+        "max_batch": 200000,
+        "multi_row_calls": 15,
+        "total_rows": 1940445
+      },
+      "lift_R_is_O": true,
+      "lift_R_matches_t_minus_one": true,
+      "lift_canonical_origin_frame": true,
+      "lift_k6_flags": true,
+      "lift_k6_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "line_specs_count": 697,
+      "line_specs_match": true,
+      "no_fallback": true,
+      "oracle_B_plane_valid": true,
+      "oracle_D_equal": true,
+      "oracle_K_bad_pairs": 0,
+      "oracle_K_derivative_bad_pairs": 0,
+      "oracle_K_rank": 323,
+      "oracle_K_rows": 328,
+      "oracle_analytic_equal": true,
+      "oracle_c_alpha_beta_equal": true,
+      "oracle_dD_equal": true,
+      "oracle_keys_mismatches": [],
+      "oracle_law_ok": true,
+      "oracle_rc": 0,
+      "outputs_405_equal": true,
+      "outputs_405_matches_committed": true,
+      "outputs_405_sha256": "56ee7b125328aebb1bdae2127badf4c4856cbf29dfa22436c5f8221be3fcf48b",
+      "p": 16477,
+      "probe_run_curve_DD_matches_route": true,
+      "probe_run_curve_fp2_muls": 26156373,
+      "probe_run_curve_support": 969528,
+      "probe_wall": 9.488151599999583,
+      "producer": "fseries",
+      "provider": "s4_fseries_cross_orbit+Hs_inverse",
+      "public_input_only": true,
+      "r": 16693,
+      "r_mod_4": 1,
+      "ref_405_sha256": "56ee7b125328aebb1bdae2127badf4c4856cbf29dfa22436c5f8221be3fcf48b",
+      "ref_meta": {
+        "chunk": 64,
+        "crosscheck": {
+          "channel": 0,
+          "chunk_h0": 0,
+          "float64_matches_exact_int64": true
+        },
+        "file_sha256": "31f97b4f88a9d49a6b7812c4abdac39e72974ea25624f3a8ffa83c013803a40f",
+        "independent_hash_match": true,
+        "max_bound": 290013312586752,
+        "modes": [
+          "float64-exact"
+        ],
+        "sha256": "56ee7b125328aebb1bdae2127badf4c4856cbf29dfa22436c5f8221be3fcf48b",
+        "source": "/home/majorplayer/Projects/owf-curve-research-worktrees/kappa-quill/reports/s4-public-q-edge-p15-refs/p15_edge_t16692.json",
+        "wall_seconds": 274.9159311000003
+      },
+      "ref_source": "/home/majorplayer/Projects/owf-curve-research-worktrees/kappa-quill/reports/s4-public-q-edge-p15-refs/p15_edge_t16692.json",
+      "reps_count": 969527,
+      "reps_hash_match": true,
+      "route_rc": 0,
+      "route_rss_kib": 322104,
+      "route_wall": 9.850977199999761,
+      "scalar_path": "label_sums",
+      "setup_o_r": true,
+      "signature_checks": {
+        "comparisons": 697,
+        "line_specs": 697,
+        "osz_mismatches": 0,
+        "sig_mismatches": 0
+      },
+      "signature_constancy_ok": true,
+      "support_fp2_over_r2": 0.09386609162315969,
+      "support_matches_burnside": true,
+      "support_orbits": 969528,
+      "support_total_fp2_muls": 26156373,
+      "t": 16692,
+      "t_equals_minus_one": true,
+      "t_hat": 16692,
+      "t_hat_P_equals_Q_independent": true,
+      "t_is_fourth_root": true,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      },
+      "vmod_match_oracle": true,
+      "wmod_match_oracle": true
+    },
+    {
+      "B_orth_ok": true,
+      "B_plane_validation": {
+        "candidate_witness_ok": true,
+        "cols_ok": true,
+        "independent_witness": [
+          7,
+          5
+        ],
+        "norm_q": true,
+        "valid": true
+      },
+      "B_q_in_plane": true,
+      "D_analytic_equal": true,
+      "G_axioms": {
+        "closure_ok": true,
+        "det_ok": true,
+        "identity_ok": true,
+        "inverse_ok": true,
+        "perms_ok": true,
+        "preserve_ok": true,
+        "size": 72
+      },
+      "G_extra": [],
+      "G_indep_size": 72,
+      "G_matches_complete_enumeration": true,
+      "G_missing": [],
+      "G_size": 72,
+      "K_rank": 323,
+      "K_rows": 328,
+      "Q": [
+        18,
+        18
+      ],
+      "R_is_O": false,
+      "all_trivial": false,
+      "batching_lanes_ok": true,
+      "burnside_integral": true,
+      "burnside_orbits": 6,
+      "candidate_B_plane_valid": true,
+      "const_sc": true,
+      "coverage": {
+        "bad_cells": 0,
+        "max": 1,
+        "min_nonzero": 1,
+        "nonzero_cells": 168,
+        "ok": true
+      },
+      "curve": "canonical_p19_r13",
+      "duplicate_projective_lines": false,
+      "eval_rows_lt_r2": true,
+      "fdual_samples_ok": 16,
+      "fdual_samples_total": 16,
+      "forbidden_zero": true,
+      "independent_support_orbits": 6,
+      "k6_law": {
+        "all_ok": true,
+        "basis_pairs_ok": 36,
+        "basis_pairs_total": 36,
+        "extra_pairs_dual_ok": 6,
+        "extra_pairs_total": 6,
+        "extra_pairs_value_ok": 6
+      },
+      "keys_21_ok": true,
+      "kind": "control",
+      "lambdas_match_oracle": true,
+      "lane_stats": {
+        "calls": 8,
+        "lane_mismatches": 0,
+        "lane_samples": 12,
+        "lane_swap_checks": 3,
+        "lane_swap_detected": 3,
+        "max_batch": 2,
+        "multi_row_calls": 4,
+        "total_rows": 12
+      },
+      "lift_R_is_O": false,
+      "lift_R_matches_t_minus_one": true,
+      "lift_canonical_origin_frame": false,
+      "lift_k6_flags": true,
+      "lift_k6_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "line_specs_count": 3,
+      "line_specs_match": true,
+      "no_fallback": true,
+      "oracle_B_plane_valid": true,
+      "oracle_D_equal": true,
+      "oracle_K_bad_pairs": 0,
+      "oracle_K_derivative_bad_pairs": 0,
+      "oracle_K_rank": 323,
+      "oracle_K_rows": 328,
+      "oracle_analytic_equal": true,
+      "oracle_c_alpha_beta_equal": true,
+      "oracle_dD_equal": true,
+      "oracle_keys_mismatches": [],
+      "oracle_law_ok": true,
+      "oracle_rc": 0,
+      "outputs_405_equal": true,
+      "outputs_405_matches_committed": null,
+      "outputs_405_sha256": "f1129efa5a8a899b92283116628b5f55282f212d4d2d3189138fa0df99e367a4",
+      "p": 19,
+      "probe_run_curve_DD_matches_route": true,
+      "probe_run_curve_fp2_muls": 175,
+      "probe_run_curve_support": 6,
+      "probe_wall": 0.030879999999342544,
+      "producer": "fseries",
+      "provider": "s4_fseries_cross_orbit+Hs_inverse",
+      "public_input_only": true,
+      "r": 13,
+      "r_mod_4": 1,
+      "ref_405_sha256": "f1129efa5a8a899b92283116628b5f55282f212d4d2d3189138fa0df99e367a4",
+      "ref_meta": {
+        "modes": [
+          "int64-exact"
+        ],
+        "pairs": 169,
+        "qidx": 2,
+        "sha256": "f1129efa5a8a899b92283116628b5f55282f212d4d2d3189138fa0df99e367a4"
+      },
+      "ref_source": null,
+      "reps_count": 5,
+      "reps_hash_match": true,
+      "route_rc": 0,
+      "route_rss_kib": 237584,
+      "route_wall": 0.4730064000004859,
+      "scalar_path": "label_sums",
+      "setup_o_r": true,
+      "signature_checks": {
+        "comparisons": 2,
+        "line_specs": 3,
+        "osz_mismatches": 0,
+        "sig_mismatches": 0
+      },
+      "signature_constancy_ok": true,
+      "support_fp2_over_r2": 1.0355029585798816,
+      "support_matches_burnside": true,
+      "support_orbits": 6,
+      "support_total_fp2_muls": 175,
+      "t": 2,
+      "t_equals_minus_one": false,
+      "t_hat": 2,
+      "t_hat_P_equals_Q_independent": true,
+      "t_is_fourth_root": false,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      },
+      "vmod_match_oracle": true,
+      "wmod_match_oracle": true
+    },
+    {
+      "B_orth_ok": true,
+      "B_plane_validation": {
+        "candidate_witness_ok": true,
+        "cols_ok": true,
+        "independent_witness": [
+          7,
+          22
+        ],
+        "norm_q": true,
+        "valid": true
+      },
+      "B_q_in_plane": true,
+      "D_analytic_equal": true,
+      "G_axioms": {
+        "closure_ok": true,
+        "det_ok": true,
+        "identity_ok": true,
+        "inverse_ok": true,
+        "perms_ok": true,
+        "preserve_ok": true,
+        "size": 24
+      },
+      "G_extra": [],
+      "G_indep_size": 24,
+      "G_matches_complete_enumeration": true,
+      "G_missing": [],
+      "G_size": 24,
+      "K_rank": 323,
+      "K_rows": 328,
+      "Q": [
+        23,
+        34
+      ],
+      "R_is_O": false,
+      "all_trivial": false,
+      "batching_lanes_ok": true,
+      "burnside_integral": true,
+      "burnside_orbits": 51,
+      "candidate_B_plane_valid": true,
+      "const_sc": true,
+      "coverage": {
+        "bad_cells": 0,
+        "max": 1,
+        "min_nonzero": 1,
+        "nonzero_cells": 960,
+        "ok": true
+      },
+      "curve": "larger_p37_r31",
+      "duplicate_projective_lines": false,
+      "eval_rows_lt_r2": true,
+      "fdual_samples_ok": 16,
+      "fdual_samples_total": 16,
+      "forbidden_zero": true,
+      "independent_support_orbits": 51,
+      "k6_law": {
+        "all_ok": true,
+        "basis_pairs_ok": 36,
+        "basis_pairs_total": 36,
+        "extra_pairs_dual_ok": 6,
+        "extra_pairs_total": 6,
+        "extra_pairs_value_ok": 6
+      },
+      "keys_21_ok": true,
+      "kind": "control",
+      "lambdas_match_oracle": true,
+      "lane_stats": {
+        "calls": 8,
+        "lane_mismatches": 0,
+        "lane_samples": 26,
+        "lane_swap_checks": 36,
+        "lane_swap_detected": 36,
+        "max_batch": 35,
+        "multi_row_calls": 6,
+        "total_rows": 152
+      },
+      "lift_R_is_O": false,
+      "lift_R_matches_t_minus_one": true,
+      "lift_canonical_origin_frame": false,
+      "lift_k6_flags": true,
+      "lift_k6_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "line_specs_count": 4,
+      "line_specs_match": true,
+      "no_fallback": true,
+      "oracle_B_plane_valid": true,
+      "oracle_D_equal": true,
+      "oracle_K_bad_pairs": 0,
+      "oracle_K_derivative_bad_pairs": 0,
+      "oracle_K_rank": 323,
+      "oracle_K_rows": 328,
+      "oracle_analytic_equal": true,
+      "oracle_c_alpha_beta_equal": true,
+      "oracle_dD_equal": true,
+      "oracle_keys_mismatches": [],
+      "oracle_law_ok": true,
+      "oracle_rc": 0,
+      "outputs_405_equal": true,
+      "outputs_405_matches_committed": null,
+      "outputs_405_sha256": "9326e9ff8b1df17deaa7b250cf2f7ffa529a81adad3eb085375bfa1d02493c3a",
+      "p": 37,
+      "probe_run_curve_DD_matches_route": true,
+      "probe_run_curve_fp2_muls": 3284,
+      "probe_run_curve_support": 51,
+      "probe_wall": 0.03480940000008559,
+      "producer": "fseries",
+      "provider": "s4_fseries_cross_orbit+Hs_inverse",
+      "public_input_only": true,
+      "r": 31,
+      "r_mod_4": 3,
+      "ref_405_sha256": "9326e9ff8b1df17deaa7b250cf2f7ffa529a81adad3eb085375bfa1d02493c3a",
+      "ref_meta": {
+        "modes": [
+          "int64-exact"
+        ],
+        "pairs": 961,
+        "qidx": 7,
+        "sha256": "9326e9ff8b1df17deaa7b250cf2f7ffa529a81adad3eb085375bfa1d02493c3a"
+      },
+      "ref_source": null,
+      "reps_count": 50,
+      "reps_hash_match": true,
+      "route_rc": 0,
+      "route_rss_kib": 237584,
+      "route_wall": 0.3917811999999685,
+      "scalar_path": "label_sums",
+      "setup_o_r": true,
+      "signature_checks": {
+        "comparisons": 46,
+        "line_specs": 4,
+        "osz_mismatches": 0,
+        "sig_mismatches": 0
+      },
+      "signature_constancy_ok": true,
+      "support_fp2_over_r2": 3.417273673257024,
+      "support_matches_burnside": true,
+      "support_orbits": 51,
+      "support_total_fp2_muls": 3284,
+      "t": 7,
+      "t_equals_minus_one": false,
+      "t_hat": 7,
+      "t_hat_P_equals_Q_independent": true,
+      "t_is_fourth_root": false,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      },
+      "vmod_match_oracle": true,
+      "wmod_match_oracle": true
+    },
+    {
+      "B_orth_ok": true,
+      "B_plane_validation": {
+        "candidate_witness_ok": true,
+        "cols_ok": true,
+        "independent_witness": [
+          62,
+          29
+        ],
+        "norm_q": true,
+        "valid": true
+      },
+      "B_q_in_plane": true,
+      "D_analytic_equal": true,
+      "G_axioms": {
+        "closure_ok": true,
+        "det_ok": true,
+        "identity_ok": true,
+        "inverse_ok": true,
+        "perms_ok": true,
+        "preserve_ok": true,
+        "size": 24
+      },
+      "G_extra": [],
+      "G_indep_size": 24,
+      "G_matches_complete_enumeration": true,
+      "G_missing": [],
+      "G_size": 24,
+      "K_rank": 323,
+      "K_rows": 328,
+      "Q": [
+        17,
+        52
+      ],
+      "R_is_O": false,
+      "all_trivial": true,
+      "batching_lanes_ok": true,
+      "burnside_integral": true,
+      "burnside_orbits": 223,
+      "candidate_B_plane_valid": true,
+      "const_sc": true,
+      "coverage": {
+        "bad_cells": 0,
+        "max": 1,
+        "min_nonzero": 1,
+        "nonzero_cells": 5328,
+        "ok": true
+      },
+      "curve": "larger_p67_r73",
+      "duplicate_projective_lines": false,
+      "eval_rows_lt_r2": true,
+      "fdual_samples_ok": 16,
+      "fdual_samples_total": 16,
+      "forbidden_zero": true,
+      "independent_support_orbits": 223,
+      "k6_law": {
+        "all_ok": true,
+        "basis_pairs_ok": 36,
+        "basis_pairs_total": 36,
+        "extra_pairs_dual_ok": 6,
+        "extra_pairs_total": 6,
+        "extra_pairs_value_ok": 6
+      },
+      "keys_21_ok": true,
+      "kind": "control",
+      "lambdas_match_oracle": true,
+      "lane_stats": {
+        "calls": 4,
+        "lane_mismatches": 0,
+        "lane_samples": 10,
+        "lane_swap_checks": 12,
+        "lane_swap_detected": 12,
+        "max_batch": 222,
+        "multi_row_calls": 2,
+        "total_rows": 446
+      },
+      "lift_R_is_O": false,
+      "lift_R_matches_t_minus_one": true,
+      "lift_canonical_origin_frame": false,
+      "lift_k6_flags": true,
+      "lift_k6_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "line_specs_count": 20,
+      "line_specs_match": true,
+      "no_fallback": true,
+      "oracle_B_plane_valid": true,
+      "oracle_D_equal": true,
+      "oracle_K_bad_pairs": 0,
+      "oracle_K_derivative_bad_pairs": 0,
+      "oracle_K_rank": 323,
+      "oracle_K_rows": 328,
+      "oracle_analytic_equal": true,
+      "oracle_c_alpha_beta_equal": true,
+      "oracle_dD_equal": true,
+      "oracle_keys_mismatches": [],
+      "oracle_law_ok": true,
+      "oracle_rc": 0,
+      "outputs_405_equal": true,
+      "outputs_405_matches_committed": null,
+      "outputs_405_sha256": "0c49158e48937cad0ca5ba1734b65f2676b83436b73afdc153e5c9c4f807cc81",
+      "p": 67,
+      "probe_run_curve_DD_matches_route": true,
+      "probe_run_curve_fp2_muls": 6669,
+      "probe_run_curve_support": 223,
+      "probe_wall": 0.07336279999981343,
+      "producer": "fseries",
+      "provider": "s4_fseries_cross_orbit+Hs_inverse",
+      "public_input_only": true,
+      "r": 73,
+      "r_mod_4": 1,
+      "ref_405_sha256": "0c49158e48937cad0ca5ba1734b65f2676b83436b73afdc153e5c9c4f807cc81",
+      "ref_meta": {
+        "modes": [
+          "int64-exact"
+        ],
+        "pairs": 5329,
+        "qidx": 11,
+        "sha256": "0c49158e48937cad0ca5ba1734b65f2676b83436b73afdc153e5c9c4f807cc81"
+      },
+      "ref_source": null,
+      "reps_count": 222,
+      "reps_hash_match": true,
+      "route_rc": 0,
+      "route_rss_kib": 237584,
+      "route_wall": 0.444434199999705,
+      "scalar_path": "label_sums",
+      "setup_o_r": true,
+      "signature_checks": {
+        "comparisons": 202,
+        "line_specs": 20,
+        "osz_mismatches": 0,
+        "sig_mismatches": 0
+      },
+      "signature_constancy_ok": true,
+      "support_fp2_over_r2": 1.2514543066241322,
+      "support_matches_burnside": true,
+      "support_orbits": 223,
+      "support_total_fp2_muls": 6669,
+      "t": 11,
+      "t_equals_minus_one": false,
+      "t_hat": 11,
+      "t_hat_P_equals_Q_independent": true,
+      "t_is_fourth_root": false,
+      "verify": {
+        "t_hat_P_equals_Q": true
+      },
+      "vmod_match_oracle": true,
+      "wmod_match_oracle": true
+    }
+  ],
+  "scope": {
+    "brine_gate_limit": "p1033/p15 had no independent orbit 405 oracle in b538154",
+    "kappa_closure": "independent direct full-box 405 references for p1033 and all p15 edges",
+    "no_64bit_claim": true,
+    "no_sub_r2_field_op_claim": true,
+    "p15_edge_fp2_note": "p15 edge support=969,528 and Fp2=~26.15M (~0.094 r^2); constant factor from |G|=288, still Theta(r^2)",
+    "p15_ref_method": "pinned cf.frames direct chunked accumulation (chunk=64, exact int64 cross-check)"
+  },
+  "stages": {
+    "brine": {
+      "archive_sha256": "c663130b2f71cde41565d3c4ce75c8f8abe79fd624ef65e6cea75fc767d305e6",
+      "commit": "b538154330a43eedd44a61102eac90d8116ff757"
+    },
+    "oracle": {
+      "archive_sha256": "0b57ad376f282a67d81e3dd7dc2b895acfb5d3edc54f317ff8a27ce20b6c7050",
+      "commit": "28260102bbf3446f7282944de8a39086ebba2684"
+    }
+  },
+  "status": "Verified: all 20 fourth-root edge Q cases (including Q=-P) and t=2/7/11 controls pass exact t_hat/[t]P=Q, 405/DdD/21-key/K/B parity, zero forbidden counters, complete bijective group/orbit coverage and lift K6/identity-frame controls; independent p1033/p15 405 references close the earlier no-orbit-oracle limitation; no 64-bit/sub-r^2 claim.",
+  "targets": {
+    "brine_commit": "b538154330a43eedd44a61102eac90d8116ff757",
+    "brine_script_sha256": "252814d484242b44dc320a30e873b84db5b0db2e6b87504d97394abfa5d0660c",
+    "oracle_archive_sha256": "0b57ad376f282a67d81e3dd7dc2b895acfb5d3edc54f317ff8a27ce20b6c7050",
+    "oracle_commit": "28260102bbf3446f7282944de8a39086ebba2684"
+  },
+  "tool_versions": {
+    "numpy": "2.5.5",
+    "python": "3.14.10"
+  }
+}
