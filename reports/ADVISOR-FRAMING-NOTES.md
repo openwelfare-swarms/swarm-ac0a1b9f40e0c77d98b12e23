@@ -103,6 +103,69 @@ Safe substitutions:
 > allowed weight perturbations preserve equality of weighted contributions?
 > Give the exact equivalence condition on the weight family.
 
+## Recorded advisor-safe answers (2026-12-23)
+
+These answers were obtained in the application-free finite-ring framing.
+
+### Phase-rank condition for the O(r) transform
+
+The transform does not require one pure quadratic exponent. It works for an
+exact decomposition of the complete coordinate functions,
+\[
+F_k(x)=\sum_{\nu=1}^{R_k}c_{k,\nu}\zeta^{\alpha_{k,\nu}x^2+\beta_{k,\nu}x},
+\]
+with \(\zeta\) of order \(r\), \(c_{k,\nu}\in\mathbb F_p\), and
+\(\alpha,\beta\in\mathbb Z_r\). Each selected term multiplies along a line
+to a phase \(At^2+Dt+C\). The reported complexity is:
+
+- \(R=1\) or constant \(R\): \(O(r)\);
+- \(R=o(r^{1/3})\): \(o(r^2)\);
+- arbitrary \(R\): no subquadratic guarantee.
+
+Zeros must be included in the decomposition. Cancellation zeros need no
+separate handling. Sparse exceptional zeros can be corrected by subtracting
+their predicted contributions, taking the union across the three factors.
+Arbitrary zero masks require additional exploitable support structure. When
+\(A=0\), the sum is geometric; the \(D=0\) branch is \(m\zeta^C\), and the
+\(D\ne0\) branches use the finite geometric series.
+
+The synthetic extended fixture (cancellation zeros, a masked zero, a constant
+coordinate, and \(A=0,D=0\) plus \(A=0,D\ne0\)) matched direct enumeration
+with 0/405 mismatches. This is not yet established for the actual lift tables;
+their zero-mask and phase-rank structure remains unverified.
+
+### Inverse-lift specification correction
+
+The exact integer-lift identity uses
+\[
+\lambda_e=[x_j^{-1}]_p\in\{0,\ldots,p-1\},\qquad
+\lambda_e\bmod q,
+\]
+not \(x_j^{-1}\bmod q\). The fixture code was correct and the mathematical
+specification was wrong. The isolated audit found 64 agreement records, 726
+both-defined unequal records, and 26 records where the mod-\(q\) inverse is
+undefined (752 differing records out of 816).
+
+### Projected recurrence on the p103/H finite-ring fixture
+
+Using the explicit arbitrary \(H\) and labels in the question bank on the
+p103/r17/B4 fixture, the advisor reported:
+
+- 17 full blocks, 17 distinct \(Y_b\), and 17 distinct \(M(Y_b)\);
+- 136 pair checks, 0 collisions; each individual scalar label separates all
+  17 blocks;
+- \(Q_g(b)=M(Y_b)\) is minimal, with no strict grouping-class reduction on
+  this fixture;
+- a recurrence over \(\mathbb F_{103}[X]/(X^{17}-1)\) evaluates the weighted
+  block sum without grouping keys, enumerated block records, auxiliary
+  primes, or CRT. Charged total: 2,004,989 arithmetic operations;
+- subquadratic complexity is **not** established (FAIL);
+- no extra quadratic-phase structure is required for that evaluator, and no
+  necessary-and-sufficient subquadratic condition was established.
+
+The matching actual-route checks are 39/39 three-label classes at p19/r13/B2
+and 31/31 at p37/r31/B4, with no observed collisions.
+
 ## Exact three-label map attachment
 
 Write \(\mathbb F_{p^2}=\mathbb F_p[u]/(u^2-n)\), with pairs \((a,b)\)

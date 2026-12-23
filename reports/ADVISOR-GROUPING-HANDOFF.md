@@ -131,10 +131,14 @@ For an auxiliary prime \(q\), the reduced seed record at a free-factor corner
 is
 
 \[
-\mathrm{ss}=(j,x_0\bmod q,x_1\bmod q,x_2\bmod q,x_j^{-1}\bmod q),
+\mathrm{ss}=
+\bigl(j,x_0\bmod q,x_1\bmod q,x_2\bmod q,([x_j^{-1}]_p)\bmod q\bigr),
 \]
 
 where \(x=F_i(u)\) is that corner's 3-vector and \(j\) is its pivot.
+Here \([x_j^{-1}]_p\) is the canonical representative modulo \(p\); it is not
+\(x_j^{-1}\bmod q\). This is the exact integer-lift convention used by the
+runnable fixture below.
 The grouping key is the **three free factors x four corners** tuple of these
 records; the slot factor is the separate weight vector.
 

@@ -136,7 +136,21 @@ K_{:,j}\!\bigl(V(G_s)\otimes V(F(a d))\bigr)
 where \(j\) is the pivot index of the corner seed selected by `e_idx`, and
 `G_e[j]` is a nonzero corner coordinate (`lines 200–226`). In the script
 `setup(K,F,d*s,p)` precontracts \(K\) with \(V(F(ds))\); the division is
-multiplication by the stored inverse modulo the auxiliary prime \(q\).
+multiplication by the lifted pivot coefficient
+\[
+\lambda_e=[x_j^{-1}]_p\in\{0,\ldots,p-1\},
+\]
+reduced modulo the auxiliary prime \(q\). There is no pivot division in
+\(\mathbb F_q\): the auxiliary recurrence is
+\[
+G_t^{(q)}
+=(\lambda_e\bmod q)\,(H_{d,j}\bmod q)\,V(G_{t-d}^{(q)})\pmod q.
+\]
+This is the exact integer-lift identity. The fixture implementation was
+correct; the earlier prose that wrote \(x_j^{-1}\bmod q\) was not. The
+advisor audit on the p103 fixture recorded 64 records where both rules
+agree, 726 where both are defined but unequal, and 26 where the mod-q
+inverse is undefined, for 752 distinct records differing out of 816.
 
 The recurrence is computed independently for the three free factors, then
 the block result is
@@ -195,7 +209,7 @@ the four corner indices for that factor. For each auxiliary prime \(q\),
 
 \[
 \bigl(j_i,\ F_i[0]\bmod q,\ F_i[1]\bmod q,\ F_i[2]\bmod q,\
-  F_i[j_i]^{-1}\bmod q\bigr)
+  ([F_i[j_i]^{-1}]_p)\bmod q\bigr)
 \]
 
 (`lines 120–124`, `175–178`). The grouping key is
