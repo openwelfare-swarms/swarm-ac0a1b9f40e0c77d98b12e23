@@ -494,4 +494,5 @@ present):
 - `reports/chair-advisor-grouping-layer.md`
 - `reports/LOCAL-KLAW-SPEC.md`
 - `reports/ADVISOR-GROUPING-HANDOFF.md`
+- `reports/ADVISOR-FRAMING-NOTES.md`
 - `reports/BREAKTHROUGH-LEDGER*.md`
