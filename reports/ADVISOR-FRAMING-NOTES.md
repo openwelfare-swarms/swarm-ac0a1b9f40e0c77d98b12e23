@@ -838,6 +838,40 @@ splitting, but \(4>\sqrt6\), so it still does **not** cross the
 square-root threshold. At r31 its 529,823 charged operations are far above
 the direct oracle's 1,984.
 
+### One-channel \(2\times3\) weight grids (chair replay)
+
+The advisor's `one-channel-7TKLDjIN/one-channel.zip` was fetched and replayed.
+An isolated run containing only the evaluator, `core.py`, `radix13.txt`, and
+`radix31.txt` reproduced the full-oracle stored states exactly:
+
+- p19: rows `[1..6]` read, 12/12 coordinates, total `38,848`
+  (`26,474 M` + `12,374 A`);
+- p37: rows `[1..10]` read, 33/33 coordinates, total `259,724`
+  (`174,721 M` + `85,003 A`);
+- the p19 and p37 totals are about 51% below the prior radix-six counts
+  (`79,495` and `529,823`);
+- `verify.py` confirms every \(2\times3\) weight matrix in the displayed
+  grids has identical rows, hence exact rank one, and covers each nonzero
+  reflection orbit exactly once;
+- dilation \(d\mapsto2d\) produces the p37 first \(T\)-weight matrix
+  `[[32,31,34],[34,31,32]]`, whose first \(2\times2\) minor is `12 != 0`
+  mod 37, so the rank-one property is fixture-specific, not a consequence of
+  the all-pairs identity alone.
+
+The reduction replaces four polynomial-evaluation channels by one product per
+feature pair per displayed \(2\times3\) grid. It is a local tiling, not a
+recursive digit tensor: the displayed grids cover six signed positions per
+product, while the recursive radix-six block still has four channels per digit.
+Thus no \(R=1\) recursion, no depth-2 rank certificate, and no
+\(R<\sqrt B\) exponent is established by this bundle.
+
+An additional executed check on the p37 table: for the \(T\)-weight
+sequence \(w_T(d)=[F_2(d)^3F_2(\lambda d)]^{-1}\), the row equality
+\(w_T(8k)=w_T(14k)\) holds for every
+\(k\in\langle6\rangle=\{1,5,6,25,26,30\}\pmod{31}\), but fails at
+\(k=2\). This subgroup invariance is only a lead; it has not been shown to
+extend to a recursive tensor factorization.
+
 ## Exact three-label map attachment
 
 Write \(\mathbb F_{p^2}=\mathbb F_p[u]/(u^2-n)\), with pairs \((a,b)\)
