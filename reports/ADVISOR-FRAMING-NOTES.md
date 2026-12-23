@@ -702,6 +702,63 @@ not a practical speedup at p19/p37. The fixed output dimension is essential:
 writing all \(A(s)\) remains an \(r\)-term output and is not covered by this
 sublinear claim.
 
+### Six-product trace quotient and cubic bank reduction
+
+The advisor's `trace-quotient-NV7cjdS6` bundle was fetched and replayed:
+
+- `quotient.py`: 240 randomized cases pass for \(p=2,19,37,103\);
+- `check_features.py`: all displayed monomial checks pass for both fixtures;
+- `reduced.py`: 62,208 X entries and 47,775,744 Z entries verify exactly
+  for both fixtures, with zero mismatches.
+
+For arbitrary arrays \(X,Y,Z\), the one-bit identity
+\[
+x_0y_0z_0+2x_1y_1z_1+x_2(y_0+y_1)(z_0+z_1)
+\]
+is represented by
+\[
+L(x_0,x_1,x_2)=(x_0-x_1,x_2-x_1,x_1),\qquad
+D(y_0,y_1)=(y_0,y_1,y_0+y_1).
+\]
+Tensorization over \(m\) base-8 digits uses
+\[
+M_m=6^m+3^m,\qquad
+A_m=3\cdot6^m-2\cdot4^m+2m3^{m-1}-1
+\]
+for a block, and the complete decomposition gives
+\[
+U_6=\sum c_m6^m,\ V=\sum c_m4^m,\ W=\sum c_m3^m,\
+P=\sum_{m\ge1}2m c_m3^{m-1},
+\]
+\[
+M=U_6+W,\qquad A=3U_6-2V+P-1.
+\]
+The exponent is reduced from \(\log_8 7\approx0.935785\) to
+\(\log_8 6\approx0.861654\). At \(m=1\), tensor rank is exactly 6; for
+\(m>1\) the proved bound is \(\tfrac32 4^m\le R_m\le6^m\), so optimality of
+\(6^m\) under arbitrary higher-arity decompositions remains open.
+
+For the two supplied structured tables, the all-pairs K identity and
+reflection yield the homogeneous cubic relations
+\[
+p=19:\ 7x^3+6xz^2+13y^3=0,\qquad
+p=37:\ 16x^3+14x^2y+12xz^2+25y^3=0.
+\]
+They reduce degree-\(d\) homogeneous features to a spanning set of size
+\(3d\): degree 8 \(45\to24\), degree 16 \(153\to48\), degree 48
+\(1225\to144\), total \(N:187{,}965\to7{,}200\), and
+\(H:35{,}128{,}349{,}325\to47{,}837{,}952\) (734.32x). These cubic
+relations are fixture-specific; deriving them for a new table is separate.
+
+Reduced feature generation is \(332{,}856/50{,}506\) (p19) and
+\(702{,}470/151{,}422\) (p37), including features and excluding dense
+materialization/downstream contraction. Full reduced trace counts including
+features are \(383{,}036{,}472/334{,}916{,}170\) and
+\(766{,}109{,}702/717{,}720{,}702\), still much larger than the direct
+p19/p37 evaluators. The asymptotic exponent is improved, but the dense
+contraction and table-specific quotient are not a practical speedup at the
+current rungs.
+
 ## Exact three-label map attachment
 
 Write \(\mathbb F_{p^2}=\mathbb F_p[u]/(u^2-n)\), with pairs \((a,b)\)
