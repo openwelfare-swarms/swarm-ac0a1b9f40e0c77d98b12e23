@@ -187,11 +187,13 @@ The splitting degree is \(d=\operatorname{ord}_{13}(19)=12\), with
 - **Arbitrary extension-field amplitudes:** verified ranks or certified
   intervals are
   \[
-  F_0\in[8,10],\quad F_1\in[8,12],\quad F_2=7,\quad
-  dF_0=6,\quad dF_1=7,\quad dF_2\in[8,12].
+  F_0\in[9,10],\quad F_1\in[9,12],\quad F_2=7,\quad
+  dF_0=6,\quad dF_1=7,\quad dF_2\in[9,12].
   \]
-  The three interval-valued minima remain unresolved; upper-bound witnesses
-  pass exact reconstruction.
+  The rank-8 exclusion search visited 3,396,622,624 supports and found 0
+  valid rank-eight representations; upper witnesses had 0/78 reconstruction
+  mismatches. Under opposite-phase pairing the three unresolved minima are
+  10, 12, and 12. The unrestricted odd-coordinate minima remain unresolved.
 - **Costs:** with prime-field witnesses, \(P=258^3=17,173,512\) and the
   reported companion-shift schedule costs 257,605,749 multiplications and
   446,515,860 additions for 12 positions; the root-free histogram is
@@ -208,6 +210,43 @@ required low-rank condition fails under the original prime-field-amplitude
 convention. Allowing extension-field amplitudes lowers the rank on the
 tested coordinates, but pays extension-field arithmetic and leaves three
 ranks unresolved. No sub-\(r^2\) claim follows.
+
+### \(p=37,r=31\) scaling and root-free closure
+
+- The splitting degree is \(d=6\), with
+  \(\mathbb F_{37^6}=\mathbb F_{37}[T]/(T^6-2)\) and
+  \(\zeta=(9,0,20,6,11,22)\).
+- Certified extension-amplitude intervals are
+  \[
+  F_0\in[7,28],\quad F_1\in[7,28],\quad F_2\in[7,16],
+  \]
+  \[
+  dF_0\in[7,15],\quad dF_1\in[7,16],\quad dF_2\in[7,28].
+  \]
+  No valid representation of rank at most 6 was found; all 186 entries
+  reconstructed with 0 mismatches.
+- For arbitrary prime-field input vectors, the number representable with at
+  most \(k\) extension-amplitude phases is at most
+  \[
+  \sum_{j=0}^{k}\binom{r^2}{j}p^j.
+  \]
+  Consequently, for \(p\ge r\), the worst-case rank satisfies
+  \[
+  (1/2-o(1))r\le R_{\max}\le r,
+  \]
+  so worst-case scaling is \(\Theta(r)\). The supplied table family scaling
+  remains unresolved from two instances.
+- Discovery cost is unresolved: no \(o(r^2)\) worst-case algorithm was
+  established and no \(\Omega(r^2)\) universal arithmetic lower bound was
+  established. The explicit dense phase dictionary has \(r^3\) field
+  entries, but materializing it is not proved necessary.
+- For the root-free paired-input flattening, the rank is \(rm\) for line
+  length \(m\), while one fixed length-\(r\) cyclic-convolution channel has
+  rank at most \(r\). Thus the tested pairing needs \(m\) channels
+  (12/13 at r=13, 16/28/31 at r=31). A single fixed-pair convolution
+  shortcut is ruled out for arbitrary independent factors; a subquadratic
+  unrestricted evaluator and a universal quadratic lower bound for the
+  structured tables both remain open.
 
 ## Exact three-label map attachment
 
