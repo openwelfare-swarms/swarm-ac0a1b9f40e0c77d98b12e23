@@ -479,6 +479,8 @@ The following room-audited report paths are the authoritative receipts behind
 the formal, scaling, and no-go rows above (both Markdown and JSON where
 present):
 
+- `artifacts/advisor-bundles/MANIFEST.md` — original advisor zip bundles and
+  SHA-256 hashes, copied locally for independent replay.
 - `reports/s4_k4_total_work_ledger.md`, `reports/s4-k4-total-work-ledger.json`
 - `reports/s4_formal_lp_explicit_81.md`, `reports/s4-formal-lp-explicit-81.json`
 - `reports/s4_formal_lp_scaling_gate.md`, `reports/s4-formal-lp-scaling-gate.json`

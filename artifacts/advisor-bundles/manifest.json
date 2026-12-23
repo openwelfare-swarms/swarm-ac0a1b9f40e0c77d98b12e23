@@ -1,0 +1,132 @@
+{
+  "captured": "2026-12-23",
+  "source": "WSL projects-http server, advisor bundle directories",
+  "archives": [
+    {
+      "bundle": "all-pairs-witness-jLqdmISQ",
+      "archive": "all-pairs.zip",
+      "path": "artifacts/advisor-bundles/all-pairs-witness-jLqdmISQ/all-pairs.zip",
+      "bytes": 5849,
+      "sha256": "da07c77270756aafa3abd168669b0329639000cd82a4056cdc612b500063e8fa"
+    },
+    {
+      "bundle": "box37-rdUczPO8",
+      "archive": "padded-check.zip",
+      "path": "artifacts/advisor-bundles/box37-rdUczPO8/padded-check.zip",
+      "bytes": 11332,
+      "sha256": "5cc1aeffae758c4c03d203e4bd44bdd781c1cdb41df3547af08321f93541883e"
+    },
+    {
+      "bundle": "bt-recurrence-DE8QCnJ2",
+      "archive": "short-state.zip",
+      "path": "artifacts/advisor-bundles/bt-recurrence-DE8QCnJ2/short-state.zip",
+      "bytes": 14548,
+      "sha256": "c52a56c401766380ca8b68d2883b74eb10af0ff02d4f1e4d92a171bd17ae4299"
+    },
+    {
+      "bundle": "direct-bt-usBR5gpg",
+      "archive": "direct-bt.zip",
+      "path": "artifacts/advisor-bundles/direct-bt-usBR5gpg/direct-bt.zip",
+      "bytes": 5257,
+      "sha256": "24404f2ef0098ef033bc39fda4b0af0f3fe5540daa28946678bd362bf9508913"
+    },
+    {
+      "bundle": "fibre-check-EsNEuwbP",
+      "archive": "fibres.zip",
+      "path": "artifacts/advisor-bundles/fibre-check-EsNEuwbP/fibres.zip",
+      "bytes": 10575,
+      "sha256": "601668faae2d2dbd40988093783ad77fa067d19892367462f84d3deddbb885ab"
+    },
+    {
+      "bundle": "fibre-n2-DsXYUy5s",
+      "archive": "corrected-fibres.zip",
+      "path": "artifacts/advisor-bundles/fibre-n2-DsXYUy5s/corrected-fibres.zip",
+      "bytes": 10708,
+      "sha256": "66d7b05bd19a07c36c4b9a6a44c00d6c2eac133891d65736e1a8b7d07bae5a0d"
+    },
+    {
+      "bundle": "fibre-orbits-HmOP8jQT",
+      "archive": "fibre-orbits.zip",
+      "path": "artifacts/advisor-bundles/fibre-orbits-HmOP8jQT/fibre-orbits.zip",
+      "bytes": 14524,
+      "sha256": "3531cd8013d110442521eb01ccb46de5cb170bc7069123b8a15398ee70bdf2b3"
+    },
+    {
+      "bundle": "fibre-reflection-YhgcF3XC",
+      "archive": "orbit-check.zip",
+      "path": "artifacts/advisor-bundles/fibre-reflection-YhgcF3XC/orbit-check.zip",
+      "bytes": 12140,
+      "sha256": "7a98baa7159bd64c4cfebcd074ccc5b256a94126a6227c024d7edef3e00be427"
+    },
+    {
+      "bundle": "grid-depth2-HHbqHZwG",
+      "archive": "depth2.zip",
+      "path": "artifacts/advisor-bundles/grid-depth2-HHbqHZwG/depth2.zip",
+      "bytes": 23853,
+      "sha256": "e866174797cf92c88814af7d7eae57dc94a84e5733178aef224180dd4fe1b1b1"
+    },
+    {
+      "bundle": "moment-compression-FSfwjRD8",
+      "archive": "moment-checks.zip",
+      "path": "artifacts/advisor-bundles/moment-compression-FSfwjRD8/moment-checks.zip",
+      "bytes": 14310,
+      "sha256": "e00a371a899f3a4952c30ddc2e2a67f25ef9d6ffaccdf26ebf43694dc7fc1c08"
+    },
+    {
+      "bundle": "one-channel-7TKLDjIN",
+      "archive": "one-channel.zip",
+      "path": "artifacts/advisor-bundles/one-channel-7TKLDjIN/one-channel.zip",
+      "bytes": 12952,
+      "sha256": "d5a50d6644fe93ff239bf1847a45543b095f6a8fe44135650137950d052eadb0"
+    },
+    {
+      "bundle": "phase-rank-check-GCfVMliL",
+      "archive": "phase-rank-check.zip",
+      "path": "artifacts/advisor-bundles/phase-rank-check-GCfVMliL/phase-rank-check.zip",
+      "bytes": 20024,
+      "sha256": "e5d7c5428619c6c48938dcf0fd6c55de25c216b25c863f205d104ed089a50a71"
+    },
+    {
+      "bundle": "phase-rank-followup-HOpJwWEV",
+      "archive": "certificates.zip",
+      "path": "artifacts/advisor-bundles/phase-rank-followup-HOpJwWEV/certificates.zip",
+      "bytes": 25951,
+      "sha256": "5bee45743f7d922ed2e5c9b6b11b4c990b6964afa30679a3aea80c4aa20c7d7b"
+    },
+    {
+      "bundle": "reachable-state-x4TZNbFF",
+      "archive": "reachable.zip",
+      "path": "artifacts/advisor-bundles/reachable-state-x4TZNbFF/reachable.zip",
+      "bytes": 21014,
+      "sha256": "db90c3b12dec2002ad6de9da1d7e654eca5ef814839789e42b3ff1118bbe9924"
+    },
+    {
+      "bundle": "shared-rank-ZMzlUYGG",
+      "archive": "shared-ranks.zip",
+      "path": "artifacts/advisor-bundles/shared-rank-ZMzlUYGG/shared-ranks.zip",
+      "bytes": 11594,
+      "sha256": "acf219217d528137f989e0d1d097db9fb8e1555200dfcc06332f0a3026e5befa"
+    },
+    {
+      "bundle": "slope-check-ZTQakkFO",
+      "archive": "checks.zip",
+      "path": "artifacts/advisor-bundles/slope-check-ZTQakkFO/checks.zip",
+      "bytes": 11769,
+      "sha256": "5a2bd066603181d0483aeb0d3b915a3e1b1df0e7f88c96ee7c58c34af3c909f8"
+    },
+    {
+      "bundle": "trace-obstruction-7o9ISv9m",
+      "archive": "witness.zip",
+      "path": "artifacts/advisor-bundles/trace-obstruction-7o9ISv9m/witness.zip",
+      "bytes": 4311,
+      "sha256": "2829fd59ef2de85f664e07d61dfbb3e6ce0af0a50cf7693be274d20f911f5728"
+    },
+    {
+      "bundle": "trace-quotient-NV7cjdS6",
+      "archive": "trace-quotient.zip",
+      "path": "artifacts/advisor-bundles/trace-quotient-NV7cjdS6/trace-quotient.zip",
+      "bytes": 107781,
+      "sha256": "83b247eb8727e5c4775370fa1fe4a0be48c5e205516c023b6d7cebad9bfa5210"
+    }
+  ]
+}
