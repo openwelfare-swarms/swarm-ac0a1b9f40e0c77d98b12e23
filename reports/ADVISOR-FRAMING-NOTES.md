@@ -787,6 +787,27 @@ practical upper bound at these rungs; the trace is the asymptotic scaffold.
 The rank-six certificate is established for both supplied K tensors, but not
 proved for every admissible \(K_r\).
 
+### Direct \(b,T\) circuit (chair replay)
+
+The advisor's `direct-bt-usBR5gpg/direct-bt.zip` was fetched and replayed.
+`check.py` passed both fixtures and symbolic/reindexing checks:
+
+- direct circuit for the stored 12/33 state uses no base-8 address split,
+  no same-index raw quadratic gate, no division, and zero coefficient setup;
+- p19: stored 12 / expanded 33, 80 multiplications + 21 additions (101 total);
+- p37: stored 33 / expanded 33, 1,456 multiplications + 528 additions
+  (1,984 total);
+- 0/12 and 0/33 stored-state mismatches; 0/33 expanded-state mismatches;
+- 12 and 30 nonzero reindexings checked, zero mismatches;
+- same-index quadratic gates: 0; raw-raw gates: 20 and 525 (distinct
+  addresses); address splitting: 0.
+
+This bypasses the previously identified feature-stage obstruction for direct
+\( (b,T)\) circuits and is \(\Theta(r)\), but it is still linear in \(r\), not
+below \(1/2\); no \(R<\sqrt B\) recurrence or unrestricted \(\Omega(\sqrt r)\)
+lower bound is established. The cost covers stored/expanded state generation,
+not the full 405 decoder/downstream recovery.
+
 ## Exact three-label map attachment
 
 Write \(\mathbb F_{p^2}=\mathbb F_p[u]/(u^2-n)\), with pairs \((a,b)\)
