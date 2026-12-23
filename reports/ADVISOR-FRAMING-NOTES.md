@@ -658,6 +658,49 @@ p31 residual is \((s,t,2s+4t,4s+24t)\), which fails every tested centring,
 single-pair, double-pair and complete-layer reduction. It has the general
 \(O(r^2)\) upper bound but no unrestricted quadratic lower bound.
 
+### Verified sublinear moment compression
+
+The advisor's `moment-compression-FSfwjRD8` bundle was fetched and replayed
+independently in `/tmp/moment-checks`:
+
+- `trace.py`: exact base-8 address bijection and Strassen trace parity at
+  \(r=13,31,64,513\), with counts
+  \(M=U+V,\ A=6U-5V-1\), \(U=\sum c_m7^m,\ V=\sum c_m4^m\);
+- `verify.py`: 405/405 output parity on p19/r13 and p37/r31, with all
+  pivot minima nonzero;
+- `bank.py`: complete X bank \(218{,}700\) and deterministic Z slice \(4{,}096\)
+  exact on both fixtures;
+- `counts.py`: exact derived dense-bank counts.
+
+For the fixed 405-coordinate output, the centred slope families admit
+\[
+O\!\left(r^{\log_8 7}+\log p\right)
+=O\!\left(r^{0.935785\ldots}+\log p\right)
+\]
+arithmetic operations with batch reciprocals, subject to the supplied
+all-pairs K, separate-argument variations, reflection, and nonzero pivot
+condition. It does not materialize all \(A(s)\).
+
+The dense construction is huge: \(H=35{,}128{,}349{,}325\) trace outputs.
+Derived generation counts are
+\[
+p=19,r=13:\quad 316{,}161{,}867{,}735\ \text{mul},\quad
+281{,}030{,}178{,}078\ \text{add},
+\]
+\[
+p=37,r=31:\quad 667{,}453{,}333{,}353\ \text{mul},\quad
+632{,}320{,}438{,}188\ \text{add},
+\]
+excluding the fixed-dimensional coefficient contraction. The entire dense
+expansion was not executed; the identities were checked on small banks,
+slices, and direct 405 outputs.
+
+Scope: this is sublinear in \(r\) for the centred families (and not yet
+below \(\sqrt r\)), but its constants are enormous at current rungs; it is
+not a practical speedup at p19/p37. The fixed output dimension is essential:
+writing all \(A(s)\) remains an \(r\)-term output and is not covered by this
+sublinear claim.
+
 ## Exact three-label map attachment
 
 Write \(\mathbb F_{p^2}=\mathbb F_p[u]/(u^2-n)\), with pairs \((a,b)\)
