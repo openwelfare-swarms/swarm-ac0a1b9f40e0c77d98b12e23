@@ -759,6 +759,34 @@ p19/p37 evaluators. The asymptotic exponent is improved, but the dense
 contraction and table-specific quotient are not a practical speedup at the
 current rungs.
 
+### Reachable-state six-probe reduction (chair replay)
+
+The advisor's `reachable-state-x4TZNbFF/reachable.zip` was fetched and
+replayed. `verify.py` passed all checks:
+
+- cubic quotient over all 169/961 zero-sum shift triples; rank 6;
+- exact decoder identity, input-only reconstruction, and both scan/trace
+  variants matched all 405 outputs on p19/p37;
+- final accumulated state is **12** scalars at p19 and **33** at p37;
+- the redesigned trace path uses only 2,332/6,928 distinct scalar trace
+  pairs, respectively, and no old 47.8M trace bank.
+
+The two new circuits have exact charged counts:
+
+| Route | p19 total | p37 total |
+|---|---:|---:|
+| New scan, fixed decoder | 475 | 2,315 |
+| New scan, input-only setup | 13,966 | 15,662 |
+| New sublinear trace, fixed coefficients | 133,649 | 828,165 |
+| New sublinear trace, input-only setup | 151,718 | 846,126 |
+
+The sublinear trace still has exponent
+\(\log_8 6=0.861654\); the state reduction removes the huge intermediate bank
+but does not by itself reach the square-root threshold. The scan is the
+practical upper bound at these rungs; the trace is the asymptotic scaffold.
+The rank-six certificate is established for both supplied K tensors, but not
+proved for every admissible \(K_r\).
+
 ## Exact three-label map attachment
 
 Write \(\mathbb F_{p^2}=\mathbb F_p[u]/(u^2-n)\), with pairs \((a,b)\)
