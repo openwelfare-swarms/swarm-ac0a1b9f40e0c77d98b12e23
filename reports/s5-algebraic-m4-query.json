@@ -1,0 +1,646 @@
+{
+  "fixture_dir": "../majorplayer-chair/artifacts/finite-ring-tables-67-313-16693",
+  "fixtures": {
+    "p15": {
+      "base": {
+        "four_sum_coverage": {
+          "base_size": 39,
+          "covers_all": true,
+          "four_sum_residues": 16693,
+          "pair_index_count": 765
+        },
+        "rows": 39,
+        "rows_list": [
+          93,
+          272,
+          324,
+          351,
+          425,
+          786,
+          820,
+          1942,
+          2035,
+          2112,
+          2131,
+          3151,
+          3222,
+          3242,
+          3347,
+          4465,
+          4775,
+          5191,
+          5355,
+          5558,
+          5859,
+          6732,
+          7010,
+          7037,
+          8019,
+          10124,
+          10483,
+          10552,
+          10805,
+          11507,
+          11825,
+          11879,
+          13026,
+          13742,
+          15281,
+          15571,
+          15949,
+          15993,
+          16097
+        ]
+      },
+      "beats_sqrt_by_charged_query": false,
+      "beats_sqrt_by_query_units": false,
+      "beats_sqrt_by_setup_plus_query": false,
+      "beats_sqrt_with_k_recovery": false,
+      "fixture": "p15",
+      "k_law": {
+        "mismatches": 0,
+        "recovery_ops": {
+          "add": 28125,
+          "inversions": 36,
+          "mul": 30429,
+          "total": 58554
+        },
+        "sparse_entries": 48,
+        "variation_mismatches": 0,
+        "verified_pairs": 4096
+      },
+      "output_checks": {
+        "label_values": {
+          "label_projection_scale": "1/2 from the stored 33->405 bilinear map",
+          "label_values_checked": 3,
+          "label_values_matches": 3
+        },
+        "state33": {
+          "omega": 5153,
+          "state_coordinates": 33,
+          "state_mismatches": 0
+        }
+      },
+      "p": 16477,
+      "pair_support": {
+        "branch_map_size": 765,
+        "distinct_x": 255,
+        "points": 765,
+        "polynomial_degree": 255
+      },
+      "py_optimized_x": [
+        1498,
+        2293,
+        3495,
+        5948,
+        7158,
+        8047,
+        8285,
+        10653,
+        10979,
+        11383,
+        14376,
+        15548,
+        15794
+      ],
+      "py_optimized_x_count": 13,
+      "r": 16693,
+      "setup_ops": {
+        "add": 131226,
+        "inversions": 780,
+        "mul": 112200,
+        "total": 243426
+      },
+      "setup_plus_worst_query": {
+        "add": 1213462,
+        "inversions": 2673,
+        "mul": 645355,
+        "total": 1858817
+      },
+      "sqrt_r": 129.201393,
+      "targets": [
+        {
+          "common_gcd_degree": 30,
+          "common_x": 534,
+          "elimination_ops": {
+            "add": 1080471,
+            "inversions": 1754,
+            "mul": 528800,
+            "total": 1609271
+          },
+          "no_pair_map": true,
+          "ok": true,
+          "query_ops": {
+            "add": 1081679,
+            "inversions": 1832,
+            "mul": 531436,
+            "total": 1613115
+          },
+          "query_units": {
+            "pair_sum_coordinates": 765,
+            "pair_x_degree": 255,
+            "translation_poly_degree": 765
+          },
+          "recovered": [
+            15571,
+            16097,
+            272,
+            7010
+          ],
+          "recovery_ops": {
+            "add": 1208,
+            "inversions": 78,
+            "mul": 2636,
+            "total": 3844
+          },
+          "secret": 5564
+        },
+        {
+          "common_gcd_degree": 24,
+          "common_x": 929,
+          "elimination_ops": {
+            "add": 1080985,
+            "inversions": 1770,
+            "mul": 529625,
+            "total": 1610610
+          },
+          "no_pair_map": true,
+          "ok": true,
+          "query_ops": {
+            "add": 1081536,
+            "inversions": 1784,
+            "mul": 530386,
+            "total": 1611922
+          },
+          "query_units": {
+            "pair_sum_coordinates": 765,
+            "pair_x_degree": 255,
+            "translation_poly_degree": 765
+          },
+          "recovered": [
+            93,
+            2112,
+            786,
+            5355
+          ],
+          "recovery_ops": {
+            "add": 551,
+            "inversions": 14,
+            "mul": 761,
+            "total": 1312
+          },
+          "secret": 8346
+        },
+        {
+          "common_gcd_degree": 27,
+          "common_x": 178,
+          "elimination_ops": {
+            "add": 1080523,
+            "inversions": 1767,
+            "mul": 529103,
+            "total": 1609626
+          },
+          "no_pair_map": true,
+          "ok": true,
+          "query_ops": {
+            "add": 1082236,
+            "inversions": 1893,
+            "mul": 533155,
+            "total": 1615391
+          },
+          "query_units": {
+            "pair_sum_coordinates": 765,
+            "pair_x_degree": 255,
+            "translation_poly_degree": 765
+          },
+          "recovered": [
+            13742,
+            16097,
+            10552,
+            13026
+          ],
+          "recovery_ops": {
+            "add": 1713,
+            "inversions": 126,
+            "mul": 4052,
+            "total": 5765
+          },
+          "secret": 3338
+        }
+      ],
+      "with_k_recovery": {
+        "add": 1241587,
+        "inversions": 2709,
+        "mul": 675784,
+        "total": 1917371
+      },
+      "worst_query_ops": {
+        "add": 1082236,
+        "inversions": 1893,
+        "mul": 533155,
+        "total": 1615391
+      }
+    },
+    "p313": {
+      "base": {
+        "four_sum_coverage": {
+          "base_size": 12,
+          "covers_all": true,
+          "four_sum_residues": 349,
+          "pair_index_count": 75
+        },
+        "rows": 12,
+        "rows_list": [
+          12,
+          68,
+          70,
+          97,
+          111,
+          115,
+          164,
+          269,
+          280,
+          284,
+          307,
+          317
+        ]
+      },
+      "beats_sqrt_by_charged_query": false,
+      "beats_sqrt_by_query_units": false,
+      "beats_sqrt_by_setup_plus_query": false,
+      "beats_sqrt_with_k_recovery": false,
+      "fixture": "p313",
+      "k_law": {
+        "mismatches": 0,
+        "recovery_ops": {
+          "add": 28125,
+          "inversions": 36,
+          "mul": 30213,
+          "total": 58338
+        },
+        "sparse_entries": 48,
+        "variation_mismatches": 0,
+        "verified_pairs": 121801
+      },
+      "output_checks": {
+        "label_values": {
+          "label_projection_scale": "1/2 from the stored 33->405 bilinear map",
+          "label_values_checked": 3,
+          "label_values_matches": 3
+        },
+        "state33": {
+          "omega": 122,
+          "state_coordinates": 33,
+          "state_mismatches": 0
+        }
+      },
+      "p": 313,
+      "pair_support": {
+        "branch_map_size": 75,
+        "distinct_x": 25,
+        "points": 75,
+        "polynomial_degree": 25
+      },
+      "py_optimized_x": [
+        28,
+        104,
+        250,
+        293
+      ],
+      "py_optimized_x_count": 4,
+      "r": 349,
+      "setup_ops": {
+        "add": 4250,
+        "inversions": 78,
+        "mul": 7813,
+        "total": 12063
+      },
+      "setup_plus_worst_query": {
+        "add": 15595,
+        "inversions": 284,
+        "mul": 16338,
+        "total": 31933
+      },
+      "sqrt_r": 18.681542,
+      "targets": [
+        {
+          "common_gcd_degree": 12,
+          "common_x": 20,
+          "elimination_ops": {
+            "add": 10980,
+            "inversions": 172,
+            "mul": 7607,
+            "total": 18587
+          },
+          "no_pair_map": true,
+          "ok": true,
+          "query_ops": {
+            "add": 11345,
+            "inversions": 206,
+            "mul": 8525,
+            "total": 19870
+          },
+          "query_units": {
+            "pair_sum_coordinates": 75,
+            "pair_x_degree": 25,
+            "translation_poly_degree": 75
+          },
+          "recovered": [
+            269,
+            307,
+            280,
+            307
+          ],
+          "recovery_ops": {
+            "add": 365,
+            "inversions": 34,
+            "mul": 918,
+            "total": 1283
+          },
+          "secret": 116
+        },
+        {
+          "common_gcd_degree": 17,
+          "common_x": 20,
+          "elimination_ops": {
+            "add": 10853,
+            "inversions": 165,
+            "mul": 7385,
+            "total": 18238
+          },
+          "no_pair_map": true,
+          "ok": true,
+          "query_ops": {
+            "add": 11158,
+            "inversions": 189,
+            "mul": 8108,
+            "total": 19266
+          },
+          "query_units": {
+            "pair_sum_coordinates": 75,
+            "pair_x_degree": 25,
+            "translation_poly_degree": 75
+          },
+          "recovered": [
+            164,
+            317,
+            111,
+            280
+          ],
+          "recovery_ops": {
+            "add": 305,
+            "inversions": 24,
+            "mul": 723,
+            "total": 1028
+          },
+          "secret": 174
+        },
+        {
+          "common_gcd_degree": 9,
+          "common_x": 73,
+          "elimination_ops": {
+            "add": 11097,
+            "inversions": 173,
+            "mul": 7741,
+            "total": 18838
+          },
+          "no_pair_map": true,
+          "ok": true,
+          "query_ops": {
+            "add": 11395,
+            "inversions": 197,
+            "mul": 8460,
+            "total": 19855
+          },
+          "query_units": {
+            "pair_sum_coordinates": 75,
+            "pair_x_degree": 25,
+            "translation_poly_degree": 75
+          },
+          "recovered": [
+            12,
+            164,
+            284,
+            307
+          ],
+          "recovery_ops": {
+            "add": 298,
+            "inversions": 24,
+            "mul": 719,
+            "total": 1017
+          },
+          "secret": 69
+        }
+      ],
+      "with_k_recovery": {
+        "add": 43720,
+        "inversions": 320,
+        "mul": 46551,
+        "total": 90271
+      },
+      "worst_query_ops": {
+        "add": 11345,
+        "inversions": 206,
+        "mul": 8525,
+        "total": 19870
+      }
+    },
+    "p67": {
+      "base": {
+        "four_sum_coverage": {
+          "base_size": 6,
+          "covers_all": true,
+          "four_sum_residues": 73,
+          "pair_index_count": 21
+        },
+        "rows": 6,
+        "rows_list": [
+          4,
+          32,
+          35,
+          37,
+          50,
+          61
+        ]
+      },
+      "beats_sqrt_by_charged_query": false,
+      "beats_sqrt_by_query_units": false,
+      "beats_sqrt_by_setup_plus_query": false,
+      "beats_sqrt_with_k_recovery": false,
+      "fixture": "p67",
+      "k_law": {
+        "mismatches": 0,
+        "recovery_ops": {
+          "add": 28125,
+          "inversions": 36,
+          "mul": 29997,
+          "total": 58122
+        },
+        "sparse_entries": 48,
+        "variation_mismatches": 0,
+        "verified_pairs": 5329
+      },
+      "output_checks": {
+        "label_values": {
+          "label_projection_scale": "1/2 from the stored 33->405 bilinear map",
+          "label_values_checked": 3,
+          "label_values_matches": 3
+        },
+        "state33": {
+          "omega": 8,
+          "state_coordinates": 33,
+          "state_mismatches": 0
+        }
+      },
+      "p": 67,
+      "pair_support": {
+        "branch_map_size": 21,
+        "distinct_x": 7,
+        "points": 21,
+        "polynomial_degree": 7
+      },
+      "py_optimized_x": [
+        12,
+        29
+      ],
+      "py_optimized_x_count": 2,
+      "r": 73,
+      "setup_ops": {
+        "add": 950,
+        "inversions": 21,
+        "mul": 1918,
+        "total": 2868
+      },
+      "setup_plus_worst_query": {
+        "add": 2205,
+        "inversions": 92,
+        "mul": 3361,
+        "total": 5566
+      },
+      "sqrt_r": 8.544004,
+      "targets": [
+        {
+          "common_gcd_degree": 5,
+          "common_x": 28,
+          "elimination_ops": {
+            "add": 1016,
+            "inversions": 47,
+            "mul": 911,
+            "total": 1927
+          },
+          "no_pair_map": true,
+          "ok": true,
+          "query_ops": {
+            "add": 1221,
+            "inversions": 61,
+            "mul": 1339,
+            "total": 2560
+          },
+          "query_units": {
+            "pair_sum_coordinates": 21,
+            "pair_x_degree": 7,
+            "translation_poly_degree": 21
+          },
+          "recovered": [
+            35,
+            61,
+            37,
+            37
+          ],
+          "recovery_ops": {
+            "add": 205,
+            "inversions": 14,
+            "mul": 428,
+            "total": 633
+          },
+          "secret": 24
+        },
+        {
+          "common_gcd_degree": 3,
+          "common_x": 39,
+          "elimination_ops": {
+            "add": 1043,
+            "inversions": 55,
+            "mul": 993,
+            "total": 2036
+          },
+          "no_pair_map": true,
+          "ok": true,
+          "query_ops": {
+            "add": 1255,
+            "inversions": 71,
+            "mul": 1443,
+            "total": 2698
+          },
+          "query_units": {
+            "pair_sum_coordinates": 21,
+            "pair_x_degree": 7,
+            "translation_poly_degree": 21
+          },
+          "recovered": [
+            50,
+            50,
+            32,
+            50
+          ],
+          "recovery_ops": {
+            "add": 212,
+            "inversions": 16,
+            "mul": 450,
+            "total": 662
+          },
+          "secret": 36
+        },
+        {
+          "common_gcd_degree": 5,
+          "common_x": 28,
+          "elimination_ops": {
+            "add": 1020,
+            "inversions": 49,
+            "mul": 928,
+            "total": 1948
+          },
+          "no_pair_map": true,
+          "ok": true,
+          "query_ops": {
+            "add": 1205,
+            "inversions": 59,
+            "mul": 1308,
+            "total": 2513
+          },
+          "query_units": {
+            "pair_sum_coordinates": 21,
+            "pair_x_degree": 7,
+            "translation_poly_degree": 21
+          },
+          "recovered": [
+            35,
+            61,
+            32,
+            32
+          ],
+          "recovery_ops": {
+            "add": 185,
+            "inversions": 10,
+            "mul": 380,
+            "total": 565
+          },
+          "secret": 14
+        }
+      ],
+      "with_k_recovery": {
+        "add": 30330,
+        "inversions": 128,
+        "mul": 33358,
+        "total": 63688
+      },
+      "worst_query_ops": {
+        "add": 1255,
+        "inversions": 71,
+        "mul": 1443,
+        "total": 2698
+      }
+    }
+  },
+  "schema": "s5-algebraic-m4-query-v1"
+}
