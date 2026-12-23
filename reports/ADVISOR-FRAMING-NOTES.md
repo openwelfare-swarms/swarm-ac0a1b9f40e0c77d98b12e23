@@ -309,6 +309,64 @@ permit an \(o(r^2)\) computation of \(A(s)\), (ii) an exact lower bound for
 that structured family, and (iii) whether \(M\circ O\) merges any H16
 quotient classes.
 
+### Coefficient-rank audit and lower bounds
+
+The advisor recomputed the coefficient tensors using the same table
+variables across all factors, collecting repeated monomials. Let \(R_3\) be
+the output-versus-cubic-monomial coefficient rank, \(R_2\) the rank of the
+quadratic coefficient matrix of all first partial derivatives, and \(R_J\)
+the Jacobian rank on the supplied concrete tables.
+
+The raw ranks are:
+
+| Instance | Map | \(R_3\) | \(R_2\) | \(R_J\) |
+|---|---|---:|---:|---:|
+| 19,13 | \(A\) | 351 | 780 | 39 |
+| 19,13 | \(A_M\) | 78 | 598 | 39 |
+| 19,13 | Combined 108 | 1404 | 2301 | 78 |
+| 37,31 | \(A\) | 837 | 4371 | 93 |
+| 37,31 | \(A_M\) | 186 | 3875 | 88 |
+| 37,31 | Combined 108 | 3348 | 13020 | 186 |
+
+Both tables satisfy the reflection identities
+\[
+F(-x)=\operatorname{diag}(-1,-1,1)F(x),\qquad
+dF(-x)=\operatorname{diag}(1,1,-1)dF(x).
+\]
+After imposing these identities and the exact zero masks, the ranks become:
+
+| Instance | Map | \(R_3\) | \(R_2\) | \(R_J\) |
+|---|---|---:|---:|---:|
+| 19,13 | \(A\) | 71 | 189 | 19 |
+| 19,13 | \(A_M\) | 26 | 161 | 19 |
+| 19,13 | Combined | 247 | 486 | 35 |
+| 37,31 | \(A\) | 170 | 1035 | 45 |
+| 37,31 | \(A_M\) | 93 | 839 | 43 |
+| 37,31 | Combined | 589 | 3060 | 90 |
+
+For a separable representation as a sum of \(K\) products of three linear
+forms with arbitrary output vectors, the exact lower bound is
+\[
+K\ge \max\!\left(R_3,\left\lceil R_2/3\right\rceil\right).
+\]
+This gives:
+
+| Instance | Map | Shared-table bound | Reflection/zero-mask bound |
+|---|---|---:|---:|
+| 19,13 | \(A\) | 351 | 71 |
+| 19,13 | \(A_M\) | 200 | 54 |
+| 37,31 | \(A\) | 1457 | 345 |
+| 37,31 | \(A_M\) | 1292 | 280 |
+
+These are lower bounds only for the separable cubic-product family. For
+unrestricted division-free straight-line circuits the advisor's certified
+lower bound is only \(R_3+1\) nonscalar multiplications. Therefore the
+coefficient ranks do not establish a quadratic lower bound for unrestricted
+circuits, and the asymptotic answer for the structured lift family remains
+open. The remaining unresolved object is the full algebraic family of
+admissible \(F,dF\) tables as \(r\) varies; two fixed tables can always be
+precomputed, so their online cost alone is not an asymptotic lower bound.
+
 ## Exact three-label map attachment
 
 Write \(\mathbb F_{p^2}=\mathbb F_p[u]/(u^2-n)\), with pairs \((a,b)\)
