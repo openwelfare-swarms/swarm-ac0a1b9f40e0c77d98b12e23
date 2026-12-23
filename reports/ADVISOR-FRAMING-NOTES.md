@@ -147,7 +147,9 @@ Safe substitutions:
 > \(V(x_0,x_1,x_2)=(x_0^2,x_0x_1,x_0x_2,x_1^2,x_1x_2,x_2^2)\), and let
 > \(K_r\) be a \(3\times3\times6\times6\) tensor satisfying
 > \(K_r(V(F_r(a)),V(F_r(b)))=F_r(a+b)\otimes F_r(a-b)\) for all \(a,b\in
-> \mathbb Z_r\), with the first-variation identity. Let \(L_0,\ldots,L_3\) be
+> \mathbb Z_r\), with the two separate first-variation identities obtained
+> by varying one argument at a time (not simultaneous variation of every
+> table occurrence). Let \(L_0,\ldots,L_3\) be
 > four fixed linear forms with nonzero pairwise determinants, and put
 > \(s=L_0,t=L_1\). Define
 > \[
@@ -505,6 +507,72 @@ identity. The actual p19/p37 slope classes remain outside the proved
 subquadratic subclasses; the next question is the classification of the
 actual slope orbits and whether the lower bound or a faster circuit exists
 for the projected output \(S\) or \(A_M\), not only for the full \(A\).
+
+### p19 dilation circuit, p37 obstruction, and lower-bound scope
+
+Both four-form configurations are equianharmonic (cross ratios \(4\) and
+\(6\), satisfying \(\lambda^2-\lambda+1=0\)), and both satisfy the
+index-field identity \(L_0^2+L_1^2+L_2^2+L_3^2=0\). Direct aligned and
+two-slope reductions fail for both. The distinction is the table's
+additional dilation symmetry:
+
+- \(p=19\): dilation group
+  \(G_{19}=\{1,3,4,9,10,12\}\), with
+  \[
+  F(4x)=\operatorname{diag}(-1,-7,1)F(x),\qquad
+  F(-3x)=\operatorname{diag}(-1,-11,1)F(x).
+  \]
+  With \(x=9s+t\), \(y=3s-t\), \(L_2=4x\), \(L_3=-3y\), the half-sum and
+  half-difference are \(6s\) and \(3s+t\). Defining the 18 cyclic
+  convolutions
+  \[
+  C_{in}(z)=\sum_t F_i(t)V_n(F(t+z)),
+  \]
+  gives the exact linear-size contraction formula
+  \[
+  A_{ijk}(s)=D_{4,jj}D_{-3,kk}\sum_{m,n}
+  K_{jk,mn}V_m(F(6s))C_{in}(3s).
+  \]
+  Executed counts (K supplied): A \(8{,}205\) mul/\(11{,}961\) add
+  (0/351 mismatches), S \(9{,}258/12{,}933\) (0/81), and \(A_M\)
+  \(10{,}311/13{,}989\) (0/78). This is a verified
+  \(O(r^{\log_2 3})\) circuit for p19.
+- \(p=37\): dilation group \(G_{37}=\{1,30\}\) (sign only). All 42 tested
+  complete-layer/final-pair configurations retain four distinct directions;
+  the minimum scalar pair-matrix rank over index shears was 21 (versus 2 at
+  p19). This excludes the tested reductions, not every possible arithmetic
+  circuit; p37 remains unresolved.
+
+The slope-orbit classification is: two resulting distinct directions give
+\(O(r)\), three give \(O(r^{\log_2 3})\), and four have no certified
+reduction. For a single replacement, convolution eligibility is
+\(\det(L_k,L_i)=\pm\det(L_k,L_j)\) for an untouched row \(k\); linear
+eligibility requires both replacement directions to coincide with the two
+untouched directions. For two disjoint replacements, set intersection gives
+convolution eligibility and equality gives linear eligibility. An exhaustive
+classification of all arithmetic circuits remains open.
+
+The \((r-1)/2\) lower bound is narrower than it first appeared. For the
+scalar-phase witness, the slope identities give
+\(A_{222}(s)=r z^{-s^2}\) and \(S_{2222}=r^2\). It therefore applies to the
+full A under the witness's field/frequency conditions, but not to S, not to
+the p19 projection (all three labels annihilate the active coordinate), and
+only conditionally to the p37 projection. The original base-field witness
+requires \(r\mid(p-1)\), which neither concrete fixture satisfies. Compatible
+prime checks were \(r=13,p=53\): input/A/A+S ranks \(7/7/7\), increment 0;
+\(r=31,p=311\): ranks \(16/31/31\), increment 15.
+
+Variation convention: both fixtures satisfy the two separate argument
+first-variation identities (rank 36 equals augmented rank 36). Varying every
+table occurrence simultaneously gives rank 36 versus augmented rank 45 and is
+inconsistent with both tables. The separate-argument convention is the valid
+one.
+
+Finite-size caveat: the p19 convolution is asymptotically better than the
+quadratic evaluator, but at \(r=13\) its S count is \(9{,}258+12{,}933=
+22{,}191\) operations versus the earlier projected count \(48r^2+99r=9{,}399\).
+So p19 is a verified asymptotic \(O(r^{\log_2 3})\) construction, not a
+finite-size speedup at the smallest rung.
 
 ## Exact three-label map attachment
 
