@@ -1,0 +1,81 @@
+# s4-direct-state-gates advisor preflight
+
+Official Astra clean-scratch preflight: provider openai, model gpt-6.3-astra, CODEX_HOME=/home/majorplayer/.codex, scratch git repo /tmp/astra-direct-state-scratch-1 (commit 6312069, PROBLEM.md sha256 abe429ac...).
+Session: 01a2a274-3b57-76a2-85a0-1b4090d39b81; answer sha256 4e7c3f98b85ba2a9b39a89e065decbe06dd2cde466de21eb90f4f4121e24a7ef.
+
+### 1. Is equianharmonicity an invariant obstruction?
+
+**Yes.** Write \([ij]=\det(L_i,L_j)\). The prescribed cross-ratio is
+
+\[
+\lambda=\frac{[03][12]}{[01][32]}
+=\frac{ad}{ad-bc}.
+\]
+
+Under \(L_i\mapsto u_iL_iG\), with \(G\in GL_2(\mathbb Z_r)\) and \(u_i\ne0\),
+
+\[
+[ij]\mapsto u_i u_j\det(G)[ij],
+\]
+
+so all scaling factors cancel.
+
+For the canonical rows \(x,x+z,x+wz,x+w^2z\),
+
+\[
+\lambda=\frac{w^2(w-1)}{w-w^2}=-w,
+\]
+
+hence
+
+\[
+\lambda^2-\lambda+1=w^2+w+1=0.
+\]
+
+Moreover, writing \(Q(X)=X^2-X+1\),
+
+\[
+Q(1-\lambda)=Q(\lambda),\qquad
+Q(1/\lambda)=\frac{Q(\lambda)}{\lambda^2}.
+\]
+
+These transformations generate the cross-ratio \(S_3\) orbit, so vanishing is permutation-invariant.
+
+### 2. Exact invariant calculation
+
+\[
+Q(\lambda)
+=\frac{(ad)^2-(ad)(bc)+(bc)^2}{(ad-bc)^2}.
+\]
+
+All entries below are reduced modulo \(r\).
+
+| Instance | \(r\) | \(ad\) | \(bc\) | \(ad-bc\) | \(\lambda\) | \(Q(\lambda)\) |
+|---|---:|---:|---:|---:|---:|---:|
+| p67 | 73 | 24 | 23 | 1 | 24 | **42** |
+| p313 | 349 | 207 | 206 | 1 | 207 | **65** |
+| p15 | 16693 | 4488 | 4487 | 1 | 4488 | **5899** |
+
+Explicitly,
+
+\[
+\begin{aligned}
+24^2-24+1&\equiv42\pmod{73},\\
+207^2-207+1&\equiv65\pmod{349},\\
+4488^2-4488+1&\equiv5899\pmod{16693}.
+\end{aligned}
+\]
+
+**None of the three orbits contains a root.** Direct enumeration of all 24 row permutations independently confirms this for each instance.
+
+### 3. Can another 33-entry contraction exist?
+
+**Not ruled out.** The obstruction excludes reduction to the canonical direct-bt family by the stated transformations. It does not establish a lower bound on state dimension or exclude an unrelated algebraic factorization.
+
+A different construction or identity would therefore be required to justify such a contraction.
+
+### 4. Exact verdict and caveat
+
+**Verdict:** p67, p313 and p15 are not projectively equivalent to the canonical equianharmonic four-row configuration, even allowing arbitrary invertible row scalings.
+
+**Caveat:** This is a geometric non-equivalence proof, not a tensor-representation impossibility proof. It assumes four distinct projective points and the canonical fourth row \(x\) (using \(z\) instead gives the same equianharmonic orbit). The three-offset family alone, without specifying the fourth row, does not determine a cross-ratio.

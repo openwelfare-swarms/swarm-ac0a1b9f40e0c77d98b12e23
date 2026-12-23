@@ -1,0 +1,1435 @@
+{
+  "advisor": {
+    "decision": "Equianharmonic obstruction confirmed: Q(lambda)=42,65,5899 for p67,p313,p15; canonical direct-bt family is not projectively equivalent.",
+    "path": "reports/s4-direct-state-gates-advisor.txt",
+    "session": "01a2a274-3b57-76a2-85a0-1b4090d39b81",
+    "sha256": "b851b86d40dad83490a83cfce421c9af05487be37e9b459c7f07d870bdd04ee5"
+  },
+  "baseline": {
+    "p19": {
+      "F_dF_sha256": "ae4c17e72ce46298696b206fabe0b3dc1d319108ff177aa3d87f511820967e0b",
+      "L_normalized": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          10,
+          4
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "L_raw": [
+        [
+          7,
+          10
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          11,
+          9
+        ]
+      ],
+      "baseline": {
+        "accepted_hash_match": true,
+        "audit": {
+          "address_splits": 0,
+          "divisions": 0,
+          "max_degree": 4,
+          "raw_raw_mul_gates": 20,
+          "same_index_feature_gates": 0
+        },
+        "decoder": {
+          "E_rank": 6,
+          "M_nnz": 161,
+          "M_probe_exact": true,
+          "M_shape": [
+            27,
+            9,
+            6
+          ],
+          "pivot_cols": [
+            0,
+            2,
+            4,
+            7,
+            11,
+            15
+          ],
+          "raw_C_rank": 27
+        },
+        "decoder_apply_counts": {
+          "A": 164,
+          "M": 215
+        },
+        "decoder_apply_ops": 379,
+        "direct_bt_counts": {
+          "A": 21,
+          "M": 80
+        },
+        "expanded_state": 33,
+        "expansion_muls": 1,
+        "full_405_exact": true,
+        "output_sha256": "7d550556b5aaccd536b2e9a98f05565adcaed3f36fc977efdebbcda18391593a",
+        "stored_state": 12,
+        "total_ops": 101
+      },
+      "blind": {
+        "B_zero_ok": true,
+        "D_dD_sha256": "83c9eb8ec8de33d60e17199fb331300a65f5f66b2bf918bf849f95358bc6795e",
+        "multi": 33,
+        "negative_control": {
+          "corrupted_eq_ok": false,
+          "corrupted_t_hat": null,
+          "index": 0,
+          "rejected": true
+        },
+        "norm_ok": true,
+        "q": [
+          1,
+          -2,
+          2,
+          -2
+        ],
+        "ratio_cols": 4,
+        "ratio_groups": 4,
+        "simple": 32,
+        "t_hat": 7,
+        "verify": {
+          "t_hat_P_equals_Q": true
+        },
+        "zeros": 65
+      },
+      "cross_ratio": {
+        "equianharmonic": true,
+        "lambda": 4,
+        "lambda_sq_minus_lambda_plus_one": {
+          "10": 0,
+          "4": 0
+        },
+        "six_cross_ratio_values": [
+          4,
+          10
+        ],
+        "u": 3,
+        "v": 4
+      },
+      "input": {
+        "A": 0,
+        "B": 2,
+        "P": [
+          4,
+          3
+        ],
+        "name": "canonical_p19_r13",
+        "p": 19,
+        "public_fixture_t": 7,
+        "r": 13
+      }
+    },
+    "p37": {
+      "F_dF_sha256": "1076210180fbb101e31f66ce8431142e9ca344f24d1ef05b2aaf2dedf8b84a22",
+      "L_normalized": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          26
+        ]
+      ],
+      "L_raw": [
+        [
+          16,
+          6
+        ],
+        [
+          25,
+          16
+        ],
+        [
+          13,
+          2
+        ],
+        [
+          2,
+          18
+        ]
+      ],
+      "baseline": {
+        "accepted_hash_match": true,
+        "audit": {
+          "address_splits": 0,
+          "divisions": 0,
+          "max_degree": 4,
+          "raw_raw_mul_gates": 525,
+          "same_index_feature_gates": 0
+        },
+        "decoder": {
+          "E_rank": 6,
+          "M_nnz": 367,
+          "M_probe_exact": true,
+          "M_shape": [
+            27,
+            9,
+            6
+          ],
+          "pivot_cols": [
+            0,
+            2,
+            4,
+            5,
+            7,
+            9
+          ],
+          "raw_C_rank": 27
+        },
+        "decoder_apply_counts": {
+          "A": 238,
+          "M": 303
+        },
+        "decoder_apply_ops": 541,
+        "direct_bt_counts": {
+          "A": 528,
+          "M": 1456
+        },
+        "expanded_state": 33,
+        "expansion_muls": 0,
+        "full_405_exact": true,
+        "output_sha256": "04dc8584a4f96e0f24e6eed91013a56a60d20824c6303392cc4951272301ad6c",
+        "stored_state": 33,
+        "total_ops": 1984
+      },
+      "blind": {
+        "B_zero_ok": true,
+        "D_dD_sha256": "c7434a4ba78bf2ec3b1b9288b9a20975b7e4e4979de1ea068049a31fd98bb5ab",
+        "multi": 33,
+        "negative_control": {
+          "corrupted_eq_ok": false,
+          "corrupted_t_hat": null,
+          "index": 0,
+          "rejected": true
+        },
+        "norm_ok": true,
+        "q": [
+          3,
+          -2,
+          3,
+          -3
+        ],
+        "ratio_cols": 4,
+        "ratio_groups": 4,
+        "simple": 32,
+        "t_hat": 12,
+        "verify": {
+          "t_hat_P_equals_Q": true
+        },
+        "zeros": 65
+      },
+      "cross_ratio": {
+        "equianharmonic": true,
+        "lambda": 6,
+        "lambda_sq_minus_lambda_plus_one": {
+          "26": 0,
+          "6": 0
+        },
+        "six_cross_ratio_values": [
+          6,
+          26
+        ],
+        "u": 26,
+        "v": 25
+      },
+      "input": {
+        "A": 5,
+        "B": 11,
+        "P": [
+          0,
+          14
+        ],
+        "name": "larger_p37_r31",
+        "p": 37,
+        "public_fixture_t": 12,
+        "r": 31
+      }
+    }
+  },
+  "formal_results_sha256": "0eb51e23e50c25f1a9d8641404046b1a5d8fea81b66a65f31c64e49bb3d6eecc",
+  "gate": "s4-direct-state-gates",
+  "quick": false,
+  "receipt": {
+    "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=$PWD /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python scripts/s4_direct_state_gates.py --compute-p15",
+    "numpy": "2.5.5",
+    "python": "3.14.10",
+    "script_sha256": "2dc1f12cae02ceb4ee2a0406454bbf7a9760c54fa79813438bdc5d59be67b1cb"
+  },
+  "targets": {
+    "p15": {
+      "F_dF_sha256": "5d3b3d1683d1ad4a955b4b9e5c42e78d53bb54d2f1e7423b2b4e585e9ce31fcb",
+      "L_normalized": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          461,
+          830
+        ],
+        [
+          830,
+          16232
+        ]
+      ],
+      "L_raw": [
+        [
+          8347,
+          8350
+        ],
+        [
+          8343,
+          8347
+        ],
+        [
+          5672,
+          10375
+        ],
+        [
+          10375,
+          11021
+        ]
+      ],
+      "blind": {
+        "B_zero_ok": true,
+        "D_dD_sha256": "5d43f2326011586d08e43bb31b81f0ebb6dca47b2f86de1366ed094735cf6592",
+        "multi": 33,
+        "negative_control": {
+          "corrupted_eq_ok": false,
+          "corrupted_t_hat": null,
+          "index": 1,
+          "rejected": true
+        },
+        "norm_ok": true,
+        "q": [
+          12,
+          94,
+          87,
+          12
+        ],
+        "ratio_cols": 4,
+        "ratio_groups": 4,
+        "simple": 32,
+        "t_hat": 7,
+        "verify": {
+          "t_hat_P_equals_Q": true
+        },
+        "zeros": 65
+      },
+      "blocker": {
+        "detail": "The direct-bt 12/33 canonical family requires the four L lines to be equianharmonic (some cross-ratio satisfying lambda^2-lambda+1=0). Cross-ratio is preserved by GL2 coordinate changes and allowed row scalings; this target's cross-ratio orbit has no such value. Thus no h,w parameterization of the 12/33 direct-bt state can represent its 405 output.",
+        "kind": "non_equianharmonic_L_cross_ratio"
+      },
+      "candidate": {
+        "cube_roots": [
+          5153,
+          11539
+        ],
+        "h_natural": 1727,
+        "roots": [
+          {
+            "address_splits": 0,
+            "decoder_apply_counts": {
+              "A": 326,
+              "M": 527
+            },
+            "decoder_apply_ops": 853,
+            "divisions": 0,
+            "readout": {
+              "derivative_channels": [
+                {
+                  "choice": [
+                    [
+                      0,
+                      1,
+                      2,
+                      3
+                    ],
+                    [
+                      1,
+                      1,
+                      1
+                    ]
+                  ],
+                  "matches": 65,
+                  "sign_flips": 0
+                },
+                {
+                  "choice": [
+                    [
+                      1,
+                      0,
+                      2,
+                      3
+                    ],
+                    [
+                      1,
+                      1,
+                      1
+                    ]
+                  ],
+                  "matches": 65,
+                  "sign_flips": 0
+                },
+                {
+                  "choice": [
+                    [
+                      2,
+                      0,
+                      1,
+                      3
+                    ],
+                    [
+                      1,
+                      1,
+                      1
+                    ]
+                  ],
+                  "matches": 65,
+                  "sign_flips": 0
+                },
+                {
+                  "choice": [
+                    [
+                      3,
+                      0,
+                      1,
+                      2
+                    ],
+                    [
+                      1,
+                      1,
+                      1
+                    ]
+                  ],
+                  "matches": 65,
+                  "sign_flips": 0
+                }
+              ],
+              "full_405_exact": false,
+              "total_matches": 333,
+              "total_sign_flips": 0,
+              "value_choice": {
+                "P0": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "sig0": [
+                  1,
+                  1,
+                  1
+                ],
+                "signs": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "value_exact_hits": 0,
+              "value_matches": 73,
+              "value_sign_flips": 0
+            },
+            "same_index_feature_gates": 0,
+            "state_nonzero": 9,
+            "state_scan_counts": {
+              "A": 292113,
+              "M": 692719
+            },
+            "state_scan_ops": 984832,
+            "stored_state": 33,
+            "w": 5153
+          },
+          {
+            "address_splits": 0,
+            "decoder_apply_counts": {
+              "A": 326,
+              "M": 527
+            },
+            "decoder_apply_ops": 853,
+            "divisions": 0,
+            "readout": {
+              "derivative_channels": [
+                {
+                  "choice": [
+                    [
+                      0,
+                      1,
+                      2,
+                      3
+                    ],
+                    [
+                      1,
+                      1,
+                      1
+                    ]
+                  ],
+                  "matches": 65,
+                  "sign_flips": 0
+                },
+                {
+                  "choice": [
+                    [
+                      1,
+                      0,
+                      2,
+                      3
+                    ],
+                    [
+                      1,
+                      1,
+                      1
+                    ]
+                  ],
+                  "matches": 65,
+                  "sign_flips": 0
+                },
+                {
+                  "choice": [
+                    [
+                      2,
+                      0,
+                      1,
+                      3
+                    ],
+                    [
+                      1,
+                      1,
+                      1
+                    ]
+                  ],
+                  "matches": 65,
+                  "sign_flips": 0
+                },
+                {
+                  "choice": [
+                    [
+                      3,
+                      0,
+                      1,
+                      2
+                    ],
+                    [
+                      1,
+                      1,
+                      1
+                    ]
+                  ],
+                  "matches": 65,
+                  "sign_flips": 0
+                }
+              ],
+              "full_405_exact": false,
+              "total_matches": 333,
+              "total_sign_flips": 0,
+              "value_choice": {
+                "P0": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "sig0": [
+                  1,
+                  1,
+                  1
+                ],
+                "signs": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "value_exact_hits": 0,
+              "value_matches": 73,
+              "value_sign_flips": 0
+            },
+            "same_index_feature_gates": 0,
+            "state_nonzero": 9,
+            "state_scan_counts": {
+              "A": 292113,
+              "M": 692719
+            },
+            "state_scan_ops": 984832,
+            "stored_state": 33,
+            "w": 11539
+          }
+        ]
+      },
+      "cross_ratio": {
+        "equianharmonic": false,
+        "lambda": 4488,
+        "lambda_sq_minus_lambda_plus_one": {
+          "10753": 539,
+          "12206": 5899,
+          "12277": 8049,
+          "4417": 8049,
+          "4488": 5899,
+          "5941": 539
+        },
+        "six_cross_ratio_values": [
+          4417,
+          4488,
+          5941,
+          10753,
+          12206,
+          12277
+        ],
+        "u": 3478,
+        "v": 4766
+      },
+      "decoder": {
+        "E_rank": 6,
+        "M_nnz": 161,
+        "M_probe_exact": true,
+        "M_shape": [
+          27,
+          9,
+          6
+        ],
+        "pivot_cols": [
+          0,
+          2,
+          4,
+          7,
+          11,
+          15
+        ],
+        "raw_C_rank": 27
+      },
+      "exact_405": {
+        "accepted_hash": "9d621802f4214ef6216e09340435888a65b69a40ef408b4d33f0faa9204d5a47",
+        "accepted_hash_match": true,
+        "nonzero": 17,
+        "sha256": "9d621802f4214ef6216e09340435888a65b69a40ef408b4d33f0faa9204d5a47",
+        "source": {
+          "beta": 7,
+          "counters": {
+            "chunk_size": 128,
+            "chunks": 131,
+            "float_exact_limit_2pow53": 9007199254740992,
+            "frame_table_entries": 16693,
+            "matmul_models": [
+              "float64-exact"
+            ],
+            "max_exact_sum_bound": 580026625173504,
+            "scan_pairs": 278656249,
+            "wall_seconds": 184.204
+          },
+          "source": "fast_fullbox_lift"
+        }
+      },
+      "input": {
+        "A": 0,
+        "B": 2,
+        "P": [
+          14928,
+          11036
+        ],
+        "name": "p15_p16477_r16693",
+        "p": 16477,
+        "public_fixture_t": 7,
+        "r": 16693
+      }
+    },
+    "p313": {
+      "F_dF_sha256": "aab0605f403d37ac2345abb1fb9c1a40f870485268dbfb2e66a49165bbd7dba7",
+      "L_normalized": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          253,
+          105
+        ],
+        [
+          105,
+          96
+        ]
+      ],
+      "L_raw": [
+        [
+          175,
+          183
+        ],
+        [
+          166,
+          175
+        ],
+        [
+          281,
+          109
+        ],
+        [
+          109,
+          68
+        ]
+      ],
+      "blind": {
+        "B_zero_ok": true,
+        "D_dD_sha256": "70d4fdd89ceff9c9edb72e04f788408c358c02b14d261fcf1813b1b7879d913e",
+        "multi": 33,
+        "negative_control": {
+          "corrupted_eq_ok": false,
+          "corrupted_t_hat": null,
+          "index": 0,
+          "rejected": true
+        },
+        "norm_ok": true,
+        "q": [
+          8,
+          -16,
+          -5,
+          2
+        ],
+        "ratio_cols": 4,
+        "ratio_groups": 4,
+        "simple": 32,
+        "t_hat": 17,
+        "verify": {
+          "t_hat_P_equals_Q": true
+        },
+        "zeros": 65
+      },
+      "blocker": {
+        "detail": "The direct-bt 12/33 canonical family requires the four L lines to be equianharmonic (some cross-ratio satisfying lambda^2-lambda+1=0). Cross-ratio is preserved by GL2 coordinate changes and allowed row scalings; this target's cross-ratio orbit has no such value. Thus no h,w parameterization of the 12/33 direct-bt state can represent its 405 output.",
+        "kind": "non_equianharmonic_L_cross_ratio"
+      },
+      "candidate": {
+        "cube_roots": [
+          122,
+          226
+        ],
+        "h_natural": 47,
+        "roots": [
+          {
+            "address_splits": 0,
+            "decoder_apply_counts": {
+              "A": 326,
+              "M": 527
+            },
+            "decoder_apply_ops": 853,
+            "divisions": 0,
+            "readout": {
+              "derivative_channels": [
+                {
+                  "choice": [
+                    [
+                      0,
+                      1,
+                      2,
+                      3
+                    ],
+                    [
+                      1,
+                      1,
+                      1
+                    ]
+                  ],
+                  "matches": 65,
+                  "sign_flips": 26
+                },
+                {
+                  "choice": [
+                    [
+                      1,
+                      0,
+                      2,
+                      3
+                    ],
+                    [
+                      1,
+                      1,
+                      1
+                    ]
+                  ],
+                  "matches": 65,
+                  "sign_flips": 26
+                },
+                {
+                  "choice": [
+                    [
+                      2,
+                      0,
+                      1,
+                      3
+                    ],
+                    [
+                      1,
+                      1,
+                      1
+                    ]
+                  ],
+                  "matches": 65,
+                  "sign_flips": 26
+                },
+                {
+                  "choice": [
+                    [
+                      3,
+                      0,
+                      1,
+                      2
+                    ],
+                    [
+                      1,
+                      1,
+                      1
+                    ]
+                  ],
+                  "matches": 65,
+                  "sign_flips": 26
+                }
+              ],
+              "full_405_exact": false,
+              "total_matches": 330,
+              "total_sign_flips": 132,
+              "value_choice": {
+                "P0": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "sig0": [
+                  1,
+                  1,
+                  1
+                ],
+                "signs": [
+                  1,
+                  1,
+                  -1
+                ]
+              },
+              "value_exact_hits": 0,
+              "value_matches": 70,
+              "value_sign_flips": 28
+            },
+            "same_index_feature_gates": 0,
+            "state_nonzero": 11,
+            "state_scan_counts": {
+              "A": 6093,
+              "M": 14443
+            },
+            "state_scan_ops": 20536,
+            "stored_state": 33,
+            "w": 122
+          },
+          {
+            "address_splits": 0,
+            "decoder_apply_counts": {
+              "A": 326,
+              "M": 527
+            },
+            "decoder_apply_ops": 853,
+            "divisions": 0,
+            "readout": {
+              "derivative_channels": [
+                {
+                  "choice": [
+                    [
+                      0,
+                      1,
+                      2,
+                      3
+                    ],
+                    [
+                      1,
+                      1,
+                      1
+                    ]
+                  ],
+                  "matches": 65,
+                  "sign_flips": 26
+                },
+                {
+                  "choice": [
+                    [
+                      1,
+                      0,
+                      2,
+                      3
+                    ],
+                    [
+                      1,
+                      1,
+                      1
+                    ]
+                  ],
+                  "matches": 65,
+                  "sign_flips": 26
+                },
+                {
+                  "choice": [
+                    [
+                      2,
+                      0,
+                      1,
+                      3
+                    ],
+                    [
+                      1,
+                      1,
+                      1
+                    ]
+                  ],
+                  "matches": 65,
+                  "sign_flips": 26
+                },
+                {
+                  "choice": [
+                    [
+                      3,
+                      0,
+                      1,
+                      2
+                    ],
+                    [
+                      1,
+                      1,
+                      1
+                    ]
+                  ],
+                  "matches": 65,
+                  "sign_flips": 26
+                }
+              ],
+              "full_405_exact": false,
+              "total_matches": 330,
+              "total_sign_flips": 132,
+              "value_choice": {
+                "P0": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "sig0": [
+                  1,
+                  1,
+                  1
+                ],
+                "signs": [
+                  1,
+                  1,
+                  -1
+                ]
+              },
+              "value_exact_hits": 0,
+              "value_matches": 70,
+              "value_sign_flips": 28
+            },
+            "same_index_feature_gates": 0,
+            "state_nonzero": 11,
+            "state_scan_counts": {
+              "A": 6093,
+              "M": 14443
+            },
+            "state_scan_ops": 20536,
+            "stored_state": 33,
+            "w": 226
+          }
+        ]
+      },
+      "cross_ratio": {
+        "equianharmonic": false,
+        "lambda": 207,
+        "lambda_sq_minus_lambda_plus_one": {
+          "143": 65,
+          "144": 2,
+          "145": 290,
+          "205": 290,
+          "206": 2,
+          "207": 65
+        },
+        "six_cross_ratio_values": [
+          143,
+          144,
+          145,
+          205,
+          206,
+          207
+        ],
+        "u": 337,
+        "v": 320
+      },
+      "decoder": {
+        "E_rank": 6,
+        "M_nnz": 161,
+        "M_probe_exact": true,
+        "M_shape": [
+          27,
+          9,
+          6
+        ],
+        "pivot_cols": [
+          0,
+          2,
+          4,
+          7,
+          11,
+          15
+        ],
+        "raw_C_rank": 27
+      },
+      "exact_405": {
+        "accepted_hash": "10babe2c52e02837736cfa33e6fa78d2e6685c981e50f2e6df3b1196eebf281f",
+        "accepted_hash_match": true,
+        "nonzero": 70,
+        "sha256": "10babe2c52e02837736cfa33e6fa78d2e6685c981e50f2e6df3b1196eebf281f",
+        "source": {
+          "beta": 17,
+          "counters": {
+            "chunk_size": 128,
+            "chunks": 3,
+            "float_exact_limit_2pow53": 9007199254740992,
+            "frame_table_entries": 349,
+            "matmul_models": [
+              "float64-exact"
+            ],
+            "max_exact_sum_bound": 4348551168,
+            "scan_pairs": 121801,
+            "wall_seconds": 0.083
+          },
+          "source": "fast_fullbox_lift"
+        }
+      },
+      "input": {
+        "A": 0,
+        "B": 10,
+        "P": [
+          1,
+          18
+        ],
+        "name": "larger_p313_r349",
+        "p": 313,
+        "public_fixture_t": 17,
+        "r": 349
+      }
+    },
+    "p67": {
+      "F_dF_sha256": "f78001d92d4463c6d95321b41d8c3f896c45e0a1e753c7dcb77dddf39d342aa4",
+      "L_normalized": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          7,
+          60
+        ],
+        [
+          60,
+          66
+        ]
+      ],
+      "L_raw": [
+        [
+          37,
+          38
+        ],
+        [
+          35,
+          37
+        ],
+        [
+          23,
+          4
+        ],
+        [
+          4,
+          50
+        ]
+      ],
+      "blind": {
+        "B_zero_ok": true,
+        "D_dD_sha256": "ab8fa9fa4232aa2b361aa5b879df89c14da85f9327978f0dd64ee73191594f68",
+        "multi": 33,
+        "negative_control": {
+          "corrupted_eq_ok": false,
+          "corrupted_t_hat": null,
+          "index": 0,
+          "rejected": true
+        },
+        "norm_ok": true,
+        "q": [
+          2,
+          -4,
+          -7,
+          2
+        ],
+        "ratio_cols": 4,
+        "ratio_groups": 4,
+        "simple": 32,
+        "t_hat": 3,
+        "verify": {
+          "t_hat_P_equals_Q": true
+        },
+        "zeros": 65
+      },
+      "blocker": {
+        "detail": "The direct-bt 12/33 canonical family requires the four L lines to be equianharmonic (some cross-ratio satisfying lambda^2-lambda+1=0). Cross-ratio is preserved by GL2 coordinate changes and allowed row scalings; this target's cross-ratio orbit has no such value. Thus no h,w parameterization of the 12/33 direct-bt state can represent its 405 output.",
+        "kind": "non_equianharmonic_L_cross_ratio"
+      },
+      "candidate": {
+        "cube_roots": [
+          8,
+          64
+        ],
+        "h_natural": 31,
+        "roots": [
+          {
+            "address_splits": 0,
+            "decoder_apply_counts": {
+              "A": 326,
+              "M": 527
+            },
+            "decoder_apply_ops": 853,
+            "divisions": 0,
+            "readout": {
+              "derivative_channels": [
+                {
+                  "choice": [
+                    [
+                      0,
+                      1,
+                      2,
+                      3
+                    ],
+                    [
+                      1,
+                      1,
+                      1
+                    ]
+                  ],
+                  "matches": 65,
+                  "sign_flips": 26
+                },
+                {
+                  "choice": [
+                    [
+                      1,
+                      0,
+                      2,
+                      3
+                    ],
+                    [
+                      1,
+                      1,
+                      1
+                    ]
+                  ],
+                  "matches": 65,
+                  "sign_flips": 26
+                },
+                {
+                  "choice": [
+                    [
+                      2,
+                      0,
+                      1,
+                      3
+                    ],
+                    [
+                      1,
+                      1,
+                      1
+                    ]
+                  ],
+                  "matches": 65,
+                  "sign_flips": 26
+                },
+                {
+                  "choice": [
+                    [
+                      3,
+                      0,
+                      1,
+                      2
+                    ],
+                    [
+                      1,
+                      1,
+                      1
+                    ]
+                  ],
+                  "matches": 65,
+                  "sign_flips": 26
+                }
+              ],
+              "full_405_exact": false,
+              "total_matches": 341,
+              "total_sign_flips": 132,
+              "value_choice": {
+                "P0": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "sig0": [
+                  1,
+                  1,
+                  1
+                ],
+                "signs": [
+                  1,
+                  1,
+                  -1
+                ]
+              },
+              "value_exact_hits": 2,
+              "value_matches": 81,
+              "value_sign_flips": 28
+            },
+            "same_index_feature_gates": 0,
+            "state_nonzero": 9,
+            "state_scan_counts": {
+              "A": 1263,
+              "M": 2989
+            },
+            "state_scan_ops": 4252,
+            "stored_state": 33,
+            "w": 8
+          },
+          {
+            "address_splits": 0,
+            "decoder_apply_counts": {
+              "A": 326,
+              "M": 527
+            },
+            "decoder_apply_ops": 853,
+            "divisions": 0,
+            "readout": {
+              "derivative_channels": [
+                {
+                  "choice": [
+                    [
+                      0,
+                      1,
+                      2,
+                      3
+                    ],
+                    [
+                      1,
+                      1,
+                      1
+                    ]
+                  ],
+                  "matches": 65,
+                  "sign_flips": 26
+                },
+                {
+                  "choice": [
+                    [
+                      1,
+                      0,
+                      2,
+                      3
+                    ],
+                    [
+                      1,
+                      1,
+                      1
+                    ]
+                  ],
+                  "matches": 65,
+                  "sign_flips": 26
+                },
+                {
+                  "choice": [
+                    [
+                      2,
+                      0,
+                      1,
+                      3
+                    ],
+                    [
+                      1,
+                      1,
+                      1
+                    ]
+                  ],
+                  "matches": 65,
+                  "sign_flips": 26
+                },
+                {
+                  "choice": [
+                    [
+                      3,
+                      0,
+                      1,
+                      2
+                    ],
+                    [
+                      1,
+                      1,
+                      1
+                    ]
+                  ],
+                  "matches": 65,
+                  "sign_flips": 26
+                }
+              ],
+              "full_405_exact": false,
+              "total_matches": 341,
+              "total_sign_flips": 132,
+              "value_choice": {
+                "P0": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "sig0": [
+                  1,
+                  1,
+                  1
+                ],
+                "signs": [
+                  1,
+                  1,
+                  -1
+                ]
+              },
+              "value_exact_hits": 2,
+              "value_matches": 81,
+              "value_sign_flips": 28
+            },
+            "same_index_feature_gates": 0,
+            "state_nonzero": 9,
+            "state_scan_counts": {
+              "A": 1263,
+              "M": 2989
+            },
+            "state_scan_ops": 4252,
+            "stored_state": 33,
+            "w": 64
+          }
+        ]
+      },
+      "cross_ratio": {
+        "equianharmonic": false,
+        "lambda": 24,
+        "lambda_sq_minus_lambda_plus_one": {
+          "19": 51,
+          "24": 42,
+          "4": 13,
+          "50": 42,
+          "55": 51,
+          "70": 13
+        },
+        "six_cross_ratio_values": [
+          4,
+          19,
+          24,
+          50,
+          55,
+          70
+        ],
+        "u": 19,
+        "v": 23
+      },
+      "decoder": {
+        "E_rank": 6,
+        "M_nnz": 161,
+        "M_probe_exact": true,
+        "M_shape": [
+          27,
+          9,
+          6
+        ],
+        "pivot_cols": [
+          0,
+          2,
+          4,
+          7,
+          11,
+          15
+        ],
+        "raw_C_rank": 27
+      },
+      "exact_405": {
+        "accepted_hash": "d81f771e93d1688731fd96c154f89d3bb1450ea2dc12a988f10922d9fabb9869",
+        "accepted_hash_match": true,
+        "nonzero": 70,
+        "sha256": "d81f771e93d1688731fd96c154f89d3bb1450ea2dc12a988f10922d9fabb9869",
+        "source": {
+          "beta": 3,
+          "counters": {
+            "chunk_size": 128,
+            "chunks": 1,
+            "float_exact_limit_2pow53": 9007199254740992,
+            "frame_table_entries": 73,
+            "matmul_models": [
+              "float64-exact"
+            ],
+            "max_exact_sum_bound": 23213124,
+            "scan_pairs": 5329,
+            "wall_seconds": 0.006
+          },
+          "source": "fast_fullbox_lift"
+        }
+      },
+      "input": {
+        "A": 0,
+        "B": 2,
+        "P": [
+          2,
+          12
+        ],
+        "name": "larger_p67_r73",
+        "p": 67,
+        "public_fixture_t": 3,
+        "r": 73
+      }
+    }
+  },
+  "wall_seconds": 186.131166
+}
