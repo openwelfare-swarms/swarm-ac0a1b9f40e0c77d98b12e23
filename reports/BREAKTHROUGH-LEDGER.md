@@ -493,4 +493,5 @@ present):
 - `reports/chair-advisor-subr2-bridge.md`
 - `reports/chair-advisor-grouping-layer.md`
 - `reports/LOCAL-KLAW-SPEC.md`
+- `reports/ADVISOR-GROUPING-HANDOFF.md`
 - `reports/BREAKTHROUGH-LEDGER*.md`
