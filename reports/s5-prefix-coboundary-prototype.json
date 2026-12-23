@@ -1,0 +1,313 @@
+{
+  "charges": {
+    "coefficient_construction": {
+      "H0_nonzero": 0,
+      "H1_nonzero": 0,
+      "M0_nonzero": 2,
+      "M1_nonzero": 4,
+      "add": 0,
+      "inversions": 0,
+      "mul": 0,
+      "note": "M_j entries are structural 0/1 constants; H_j=0"
+    },
+    "degree_growth": "expanded raw-F degree quadruples per level: slot3 12->48, slot19 16->64",
+    "endpoint_evaluation": {
+      "H_endpoint_evaluations": 0,
+      "odd_tail_q_evaluations": 5,
+      "slot19_row_reads": 74,
+      "slot3_row_reads": 111,
+      "terminal_q_evaluations": 32,
+      "total_q_evaluations": 37
+    },
+    "memory_words": {
+      "K_matrix_coefficients": 324,
+      "K_recovery_augmented_workspace": 1620,
+      "full_extension_dense_matrices": 682,
+      "full_extension_max_active_vector": 64,
+      "full_extension_sparse_matrix_nonzeros": 62,
+      "level01_dense_matrices": 10,
+      "level01_vectors_d0_d1_d2": 7,
+      "supplied_k_input_block": 768
+    },
+    "query_work": {
+      "domain_verification_level01": {
+        "level0_points_per_case": 18,
+        "level1_points_per_case": 9,
+        "note": "verification cost is separate from the recurrence query"
+      },
+      "full_prefix_recurrence_slot19": {
+        "add": 38,
+        "direct_baseline_add": 37,
+        "direct_baseline_mul": 108,
+        "inversions": 0,
+        "mul": 111
+      },
+      "full_prefix_recurrence_slot3": {
+        "add": 38,
+        "direct_baseline_add": 37,
+        "direct_baseline_mul": 72,
+        "inversions": 0,
+        "mul": 74
+      },
+      "k_lift_level01_per_x_per_stride": {
+        "add": 51,
+        "col2_row_nonzeros": [
+          6,
+          6,
+          4
+        ],
+        "inversion_mul_charged_per_stride": 7,
+        "k_cells": 13,
+        "mul": 574,
+        "q_formations": 5,
+        "slot19_one_x_add": 102,
+        "slot19_one_x_mul": 1148,
+        "slot3_one_x_add": 153,
+        "slot3_one_x_mul": 1722
+      }
+    },
+    "recovered_k_setup": {
+      "gauss_add": 28125,
+      "gauss_mul": 29997,
+      "inversions": 36,
+      "matrix_build_mul": 1620,
+      "total_add": 28125,
+      "total_gates": 59742,
+      "total_mul": 31617
+    },
+    "sqrt_r": 8.54400374531753,
+    "sub_sqrt_established": false,
+    "supplied_k_setup": {
+      "add": 0,
+      "input_words": 768,
+      "inversions": 0,
+      "mul": 0,
+      "note": "K-law and W table supplied as the static input block"
+    },
+    "width_growth": "d_j=2^j through the explicit extension (1,2,4,8,16,32)"
+  },
+  "direct_t1_parity": {
+    "root_64_lambda_33": true,
+    "root_8_lambda_33": true,
+    "slot19_lambda_0": true,
+    "slot19_lambda_1": true,
+    "slot19_lambda_33": true
+  },
+  "fixture": "t1-evaluator.zip/fixtures.json p67/r73",
+  "fixture_sha256": "2c7bbb69fd5b557177fc65036afeb12add442116932b9187e645806bdd1a7077",
+  "lam": 33,
+  "level_01_identity": {
+    "H_zero": true,
+    "checked_identities": 108,
+    "finite_value_mismatches": 0,
+    "finite_variation_mismatches": 0,
+    "k_law_full_value_mismatches": 0,
+    "k_law_full_variation_mismatches": 0,
+    "level0_all": true,
+    "level1_all": true
+  },
+  "narrow_control": [
+    {
+      "augmented_rank": 4,
+      "coefficient_rank": 3,
+      "consistent": false,
+      "det13": 13,
+      "root": 8,
+      "rows": [
+        [
+          1,
+          1,
+          66,
+          0
+        ],
+        [
+          1,
+          66,
+          25,
+          40
+        ],
+        [
+          1,
+          25,
+          15,
+          47
+        ],
+        [
+          1,
+          15,
+          22,
+          18
+        ]
+      ]
+    },
+    {
+      "augmented_rank": 4,
+      "coefficient_rank": 3,
+      "consistent": false,
+      "det13": 13,
+      "root": 64,
+      "rows": [
+        [
+          1,
+          1,
+          66,
+          0
+        ],
+        [
+          1,
+          66,
+          25,
+          40
+        ],
+        [
+          1,
+          25,
+          15,
+          47
+        ],
+        [
+          1,
+          15,
+          22,
+          18
+        ]
+      ]
+    }
+  ],
+  "p": 67,
+  "python": "3.14.10",
+  "r": 73,
+  "reflection_mismatches": 0,
+  "roots": [
+    8,
+    64
+  ],
+  "status": {
+    "exact_level01_identity": "Verified",
+    "full_t1_extension_parity": "Verified",
+    "narrow_scalar_candidate": "Refuted",
+    "sub_sqrt_for_explicit_prototype": "Refuted"
+  },
+  "sub_sqrt_established": false,
+  "symbolic_levels": {
+    "slot19": {
+      "H0": [
+        0
+      ],
+      "H0_zero": true,
+      "H1": [
+        0,
+        0
+      ],
+      "H1_zero": true,
+      "M0": [
+        [
+          1,
+          1
+        ]
+      ],
+      "M1": [
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ]
+      ],
+      "d0": 1,
+      "d1": 2,
+      "d2": 4,
+      "expanded_raw_degree": {
+        "level0": 16,
+        "level1": 64
+      },
+      "k_feature_degree": 4,
+      "symbolic_level0": true,
+      "symbolic_level1": true,
+      "z1_monomials": 2,
+      "z2_single_monomials": 4
+    },
+    "slot3": {
+      "H0": [
+        0
+      ],
+      "H0_zero": true,
+      "H1": [
+        0,
+        0
+      ],
+      "H1_zero": true,
+      "M0": [
+        [
+          1,
+          1
+        ]
+      ],
+      "M1": [
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ]
+      ],
+      "d0": 1,
+      "d1": 2,
+      "d2": 4,
+      "expanded_raw_degree": {
+        "level0": 12,
+        "level1": 48
+      },
+      "k_feature_degree": 3,
+      "symbolic_level0": true,
+      "symbolic_level1": true,
+      "z1_monomials": 2,
+      "z2_single_monomials": 4
+    }
+  },
+  "t1_parity_details": {
+    "slot19_root_64_lambda_33": {
+      "direct": 34,
+      "equal": true,
+      "recurrence": 34
+    },
+    "slot19_root_8_lambda_0": {
+      "direct": 66,
+      "equal": true,
+      "recurrence": 66
+    },
+    "slot19_root_8_lambda_1": {
+      "direct": 19,
+      "equal": true,
+      "recurrence": 19
+    },
+    "slot19_root_8_lambda_33": {
+      "direct": 34,
+      "equal": true,
+      "recurrence": 34
+    },
+    "slot3_root_64_lambda_33": {
+      "direct": 66,
+      "equal": true,
+      "recurrence": 66
+    },
+    "slot3_root_8_lambda_33": {
+      "direct": 66,
+      "equal": true,
+      "recurrence": 66
+    }
+  },
+  "task": "s5-prefix-coboundary-prototype"
+}
