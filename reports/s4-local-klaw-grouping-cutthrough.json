@@ -1,0 +1,176 @@
+{
+  "gate": "s4-local-klaw-grouping-cutthrough",
+  "status": "Supported, not verified: Q_g is injective on every executed d04f970 row (ker Q_g trivial), so ker Q_g subseteq ker O_label holds; direct mod-p quotient evaluation removes all grouping keys and CRT, exact 405 parity p19..p1033, but remains O(r^2) with direct/B4 ratios ~245-412 r^2 (no sub-r^2 claim).",
+  "definitions": {
+    "Q_group": "block -> reduced 3-column corner-seed key used by d04f970 grouping",
+    "ker_Q_group": "pairs of blocks with identical Q_group key",
+    "O_label": "unweighted 27-vector rest-sequence tensor T_q(Q_group(block))",
+    "weighted_block_label": "w_b tensor T_q(Q_group(b)); carried separately in direct quotient"
+  },
+  "rows": [
+    {
+      "case": "p19_r13",
+      "p": 19,
+      "r": 13,
+      "B": 2,
+      "direct_quotient_exact_405": true,
+      "direct_M": 45396,
+      "direct_A": 39717,
+      "direct_pivot_inversions": 13,
+      "grouping_key_materializations": 0,
+      "crt_ops": 0,
+      "crt_inversions": 0,
+      "d04f970_M": 1024875,
+      "d04f970_A": 876105,
+      "d04f970_inversions": 180,
+      "M_reduction_factor": 22.576328310864394,
+      "direct_M_over_r2": 268.61538461538464,
+      "wall_seconds": 0.008
+    },
+    {
+      "case": "p37_r31",
+      "p": 37,
+      "r": 31,
+      "B": 4,
+      "direct_quotient_exact_405": true,
+      "direct_M": 471672,
+      "direct_A": 381753,
+      "direct_pivot_inversions": 31,
+      "grouping_key_materializations": 0,
+      "crt_ops": 0,
+      "crt_inversions": 0,
+      "d04f970_M": 10613925,
+      "d04f970_A": 6928365,
+      "d04f970_inversions": 360,
+      "M_reduction_factor": 22.502766753167457,
+      "direct_M_over_r2": 490.8137356919875,
+      "wall_seconds": 0.059
+    },
+    {
+      "case": "p67_r73",
+      "p": 67,
+      "r": 73,
+      "B": 4,
+      "direct_quotient_exact_405": true,
+      "direct_M": 2298897,
+      "direct_A": 1600722,
+      "direct_pivot_inversions": 73,
+      "grouping_key_materializations": 0,
+      "crt_ops": 0,
+      "crt_inversions": 0,
+      "d04f970_M": 109762335,
+      "d04f970_A": 71218230,
+      "d04f970_inversions": 595,
+      "M_reduction_factor": 47.74565150156793,
+      "direct_M_over_r2": 431.3936948770876,
+      "wall_seconds": 0.29
+    },
+    {
+      "case": "p313_r349",
+      "p": 313,
+      "r": 349,
+      "B": 4,
+      "direct_quotient_exact_405": true,
+      "direct_M": 50852106,
+      "direct_A": 33801003,
+      "direct_pivot_inversions": 349,
+      "grouping_key_materializations": 0,
+      "crt_ops": 0,
+      "crt_inversions": 0,
+      "d04f970_M": 3404881935,
+      "d04f970_A": 2207608965,
+      "d04f970_inversions": 2030,
+      "M_reduction_factor": 66.9565570204703,
+      "direct_M_over_r2": 417.5015476063415,
+      "wall_seconds": 7.508
+    },
+    {
+      "case": "p1033_r1087",
+      "p": 1033,
+      "r": 1087,
+      "B": 2,
+      "direct_quotient_exact_405": true,
+      "direct_M": 290770326,
+      "direct_A": 248234247,
+      "direct_pivot_inversions": 1087,
+      "grouping_key_materializations": 0,
+      "crt_ops": 0,
+      "crt_inversions": 0,
+      "d04f970_M": 13257595395,
+      "d04f970_A": 11313094110,
+      "d04f970_inversions": 5635,
+      "M_reduction_factor": 45.594733057457866,
+      "direct_M_over_r2": 246.08831646734131,
+      "wall_seconds": 82.73
+    },
+    {
+      "case": "quotient_test_p19_r13_B2_q2",
+      "p": 19,
+      "r": 13,
+      "B": 2,
+      "quotient_control": {
+        "q": 2,
+        "N": 39,
+        "Q_g_injective": true,
+        "Q_g_distinct_keys": 39,
+        "all_executed_primes_injective_from_d04f970": true,
+        "kernel_inclusion_ker_Qg_subset_ker_Olabel": true,
+        "coarse_levels": {
+          "drop_third_sequence": {
+            "distinct_keys": 39,
+            "collision_blocks": 0
+          },
+          "keep_first_sequence": {
+            "distinct_keys": 13,
+            "collision_blocks": 26
+          }
+        },
+        "coarse_collision_output_witness": {
+          "coarsening": "keep_first_sequence",
+          "coarsened_key": "(((2, 0, 0, 1, 1), (0, 1, 0, 0, 1), (0, 1, 1, 1, 1), (0, 1, 0, 0, 1)),)",
+          "blocks": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              4
+            ]
+          ],
+          "label_mismatch": true,
+          "label0_sha": "86bf36c43c5a097b",
+          "label1_sha": "5d8f68d3b127972f"
+        }
+      }
+    },
+    {
+      "case": "p15_r16693_direct_quotient_projection",
+      "p": 16477,
+      "r": 16693,
+      "B": "2/4",
+      "exact_405": null,
+      "executed": false,
+      "direct_B2_M_projection": 68345515566,
+      "direct_B4_M_projection": 114904875168,
+      "direct_B2_muls_over_r2": 245.26819624992513,
+      "direct_B4_muls_over_r2": 412.3534841955043,
+      "accepted_direct_7c5590d_hash": "9d621802f4214ef6216e09340435888a65b69a40ef408b4d33f0faa9204d5a47",
+      "d04f970_p15_B4_M_all_five": 11770350865605
+    }
+  ],
+  "conclusion": {
+    "actual_Q_g_injective": true,
+    "ker_inclusion_holds": true,
+    "grouping_quotient_has_nontrivial_fibers": false,
+    "direct_quotient_removes_grouping_and_crt": true,
+    "sub_r2_measured": false,
+    "no_100x_rho_256b_claim": true
+  },
+  "receipt": {
+    "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python scripts/s4_local_klaw_grouping_cutthrough.py",
+    "script_sha256": "63e9443879bdd46f8f2f4ef651be16da06bb7a3b41b56d1b02698d84a7f1428b",
+    "peak_rss_kib": 305388,
+    "wall_seconds": 90.649
+  }
+}
