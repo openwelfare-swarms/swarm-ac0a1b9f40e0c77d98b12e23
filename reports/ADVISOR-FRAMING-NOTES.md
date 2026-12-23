@@ -872,6 +872,43 @@ sequence \(w_T(d)=[F_2(d)^3F_2(\lambda d)]^{-1}\), the row equality
 \(k=2\). This subgroup invariance is only a lead; it has not been shown to
 extend to a recursive tensor factorization.
 
+### Depth-two matrices and local rank witnesses (chair replay)
+
+The advisor's `grid-depth2-HHbqHZwG/depth2.zip` was fetched and replayed.
+`circuit.py`, `charges.py`, and `verify.py` all pass:
+
+- the stride-1 and stride-6 \(2\times3\) matrices each have rank one, but the
+  two-digit \(4\times9\) matrices have exact rank four for both weights
+  (`W_b` and `W_T`), stacked rank eight, first-four-column minors `23` and
+  `3`, and Kronecker-product mismatches `36/36` and `32/36`;
+- all 32 ways to delete one occurrence of each of the five repeated sums
+  \(\{2,21,24,27,30\}\) preserve rank four for both matrices;
+- the selected correction `01100` deletes cells
+  \((2,3),(1,5),(1,8),(0,6),(2,0)\) and reproduces all 33 stored coordinates
+  with 0 mismatches; the uncorrected state has 32/33 mismatches;
+- corrected depth-two charged cost is `232,520 M + 194,872 A = 427,392`
+  (the uncorrected schedule is `466,957`);
+- local simultaneous rank witnesses were verified for \(B=6,8,9,12,16\):
+  \(R=2,2,2,3,3\), giving exponents
+  `0.386853, 0.333333, 0.315465, 0.442114, 0.396241`, all locally below
+  \(1/2\); the \(B=9\) witness has exact shared rank-2 decomposition.
+
+The local witnesses do not establish recursive closure. Their sum sets are
+not complete residue systems for their nominal block sizes, and the two-digit
+kernel is not a Kronecker product of the rank-one local matrices. A further
+chair-executed search found complete-mod-6 and complete-mod-8 rank-two grids:
+
+- \(B=6\): \(A=(0,1)\), \(B=(1,9,23)\), sums mod 31
+  \(\{1,2,9,10,23,24\}\), residues mod 6 complete, joint rank 2;
+- \(B=8\): \(A=(0,4)\), \(B=(8,17,22,23)\), sums mod 31
+  \(\{8,12,17,21,22,23,26,27\}\), residues mod 8 complete, joint rank 2.
+
+Their depth-two kernels, however, still have full row rank four and are not
+Kronecker products of their local matrices. The unresolved requirement is a
+recursive tensor network that forms the child arrays, linear forms, and
+coefficients below the square-root arithmetic threshold, not merely local
+coefficient rank.
+
 ## Exact three-label map attachment
 
 Write \(\mathbb F_{p^2}=\mathbb F_p[u]/(u^2-n)\), with pairs \((a,b)\)
