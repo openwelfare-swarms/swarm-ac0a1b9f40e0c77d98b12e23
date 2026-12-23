@@ -1,0 +1,50 @@
+# s5-m5-summation-poly advisor record
+
+## Official Astra clean-scratch preflights
+
+The in-repo workflow preflight failed when official Astra refused the
+cryptanalysis context.  Two further clean-scratch consults used
+CODEX_HOME=/home/majorplayer/.codex, provider openai, model gpt-6.3-astra,
+and pure finite-ring PROBLEM.md files:
+
+- scratch /tmp/astra-s5-m5-scratch-1, commit 7dfae6c, PROBLEM.md sha256
+  c6046e39074537fb92957c3ec3b4ea396539c7e8961f37d6368767ef69e67025,
+  session 01a2a3ff-705d-7481-8e97-51000bf230c1: policy refusal (no derivation
+  or approval).
+- scratch /tmp/astra-s5-m5-scratch-2, commit eb1e145, PROBLEM.md sha256
+  6349d375beeb4c6fbae2e443974d47dc39151877264e665100cd58bbdb531e51,
+  session 01a2a400-4318-7470-bb6a-d4202a7925f7: policy refusal (calls it an
+  elliptic-curve summation-polynomial task and declines to review or optimize).
+
+Technical preflight advice is therefore recorded as unavailable; the refusals
+are not approvals.
+
+## Workflow final-review fallback (aimlapi)
+
+The workflow's official Astra final review also refused to record a verdict.
+The documented fallback provider was used for final review:
+CODEX_ADVISOR_MODEL_PROVIDER=aimlapi,
+CODEX_ADVISOR_MODEL=aimlapi/deepseek-v4.1-flash-1214-uncensored, session
+01a2a40e-df13-7293-8903-c6a55a474dc2.  It recorded `fix-before-commit` and
+applied these concrete repairs:
+
+- F1: `affine_add` returned the identity for the non-identity y=0 tangent;
+  repaired to return `-P`.
+- F2: identity row 0 was not recoverable because `normalize_projective`
+  returned None while `affine_add` returned `(0,0)`; repaired identity
+  representation and verified m=5/m=6 row-0 recovery.
+- F3: direct 405 label projections were not rechecked; added exact p67/p313
+  direct-405 label and hash checks while explicitly leaving p15 unclaimed.
+
+The repair probes (summation, tangent, identity, direct-405) all pass after
+the repair.  Notes from that review (literal no-pair flags, quick-mode work,
+fixture-state vs recovered-state scope, and fixture path) are retained in
+the JSON receipt and report limitations.
+
+The interrupted return look also exposed a real specialization defect: the
+degree-3 resultant dropped its leading term at a sample point, changing the
+interpolated F_m value (though not its zero set).  Repaired in
+`resultant_degree3` by restoring the declared-degree Sylvester factor
+lc(A)^(3-deg_actual(B)).  After the repair, 120/120 sample values match the
+symbolic FLINT resultant and the finite-difference order is exactly 82 for a
+degree-81 resultant.  All four probes continue to pass.

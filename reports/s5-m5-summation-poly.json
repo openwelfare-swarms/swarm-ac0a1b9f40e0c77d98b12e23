@@ -1,0 +1,3486 @@
+{
+  "all_exact": true,
+  "all_negative_controls_pass": true,
+  "all_no_pair_map": true,
+  "all_no_pair_x_scan": true,
+  "axis": "s5-m5-summation-poly",
+  "fixture_dir": "/home/majorplayer/Projects/owf-curve-research-worktrees/majorplayer-chair/artifacts/finite-ring-tables-67-313-16693",
+  "fixture_sums": {
+    "files": 12,
+    "mismatches": [],
+    "sha256sums_sha256": "245e8d1b2a0d565a15933f58ce668ee25fac07ed413023135accaf9286cbb022",
+    "verified": true
+  },
+  "fixtures": {
+    "p15": {
+      "5": {
+        "all_blind_targets_exact": true,
+        "base": {
+          "base_field_setup_ops": {
+            "A": 0,
+            "I": 0,
+            "M": 0,
+            "M+A": 0
+          },
+          "combinatorial_lower_bound": 6,
+          "coverage_count": 16693,
+          "coverage_verified": true,
+          "fiber_count": 8,
+          "minimality": "selected at first covering size; smaller size not proved impossible",
+          "rows": [
+            362,
+            432,
+            2478,
+            3503,
+            3868,
+            4922,
+            5128,
+            5372,
+            5826,
+            5927,
+            6399,
+            7364,
+            7768,
+            9047,
+            10235,
+            10334,
+            12000,
+            12004,
+            12335,
+            12463,
+            15226,
+            15383,
+            15682,
+            16258
+          ],
+          "rows_count": 24,
+          "search_tries": 4625,
+          "selection_work": "integer index bitset; no pair map stored",
+          "x_values": [
+            789,
+            1054,
+            2464,
+            3105,
+            10219,
+            13622,
+            15639,
+            16280
+          ]
+        },
+        "fixture": "p15",
+        "kernel": {
+          "f2_f3_direct_root_validation": {
+            "ops": {
+              "A": 297302,
+              "I": 40,
+              "M": 298256,
+              "M+A": 595558
+            },
+            "pair_direct": [
+              2520,
+              2620,
+              3583
+            ],
+            "pair_exact": true,
+            "pair_roots": [
+              2520,
+              2620,
+              3583
+            ],
+            "pair_tuple": [
+              789,
+              1054
+            ],
+            "pass": true,
+            "tangent_direct": [
+              9950,
+              15688
+            ],
+            "tangent_exact": true,
+            "tangent_roots": [
+              9950,
+              15688
+            ],
+            "tangent_tuple": [
+              789,
+              789
+            ],
+            "triple_direct": [
+              1097,
+              3846,
+              4965,
+              9309,
+              14910,
+              15152
+            ],
+            "triple_exact": true,
+            "triple_roots": [
+              1097,
+              3846,
+              4965,
+              9309,
+              14910,
+              15152
+            ],
+            "triple_tuple": [
+              789,
+              789,
+              1054
+            ]
+          },
+          "flint_scale": 3509,
+          "formula_matches_flint_up_to_scalar": true,
+          "formula_ops": {
+            "A": 0,
+            "I": 0,
+            "M": 3,
+            "M+A": 3
+          },
+          "formula_terms": 22
+        },
+        "levels": [
+          {
+            "level": 2,
+            "representation": "exact interpolation at 0..degree",
+            "stored_degree_max": 3,
+            "symbolic_degree": 3,
+            "tuples": 36
+          },
+          {
+            "level": 3,
+            "representation": "exact interpolation at 0..degree",
+            "stored_degree_max": 9,
+            "symbolic_degree": 9,
+            "tuples": 120
+          },
+          {
+            "level": 4,
+            "representation": "exact interpolation at 0..degree",
+            "stored_degree_max": 27,
+            "symbolic_degree": 27,
+            "tuples": 330
+          }
+        ],
+        "m": 5,
+        "negative_controls": [
+          {
+            "branch_omission_detected": true,
+            "branch_omission_target_lost": true,
+            "kernel_mutation_detected": true,
+            "kernel_mutation_key": [
+              0,
+              0,
+              3
+            ],
+            "pass": true,
+            "tangent_double_kernel_exact": true,
+            "wrong_target_rejected": true,
+            "wrong_target_x": 15944
+          },
+          {
+            "branch_omission_detected": true,
+            "branch_omission_target_lost": true,
+            "kernel_mutation_detected": true,
+            "kernel_mutation_key": [
+              0,
+              0,
+              3
+            ],
+            "pass": true,
+            "tangent_double_kernel_exact": true,
+            "wrong_target_rejected": true,
+            "wrong_target_x": 7663
+          },
+          {
+            "branch_omission_detected": true,
+            "branch_omission_target_lost": true,
+            "kernel_mutation_detected": true,
+            "kernel_mutation_key": [
+              0,
+              0,
+              3
+            ],
+            "pass": true,
+            "tangent_double_kernel_exact": true,
+            "wrong_target_rejected": true,
+            "wrong_target_x": 1411
+          }
+        ],
+        "negative_controls_pass": true,
+        "no_pair_map": true,
+        "no_pair_x_scan": true,
+        "p": 16477,
+        "r": 16693,
+        "solver_path": "x-multiset resultant evaluation of F_m; target coordinates only until post-recovery row/K checks",
+        "solver_setup_ops": {
+          "A": 925524,
+          "I": 31352,
+          "M": 1524860,
+          "M+A": 2450384
+        },
+        "solver_total_below_sqrt": false,
+        "solver_total_ops": {
+          "A": 1070021,
+          "I": 34630,
+          "M": 1734756,
+          "M+A": 2804777
+        },
+        "sqrt_r": 129.20139318134306,
+        "summation_degree": 81,
+        "summation_degree_below_sqrt": true,
+        "summation_degree_formula": "3^(4)",
+        "summation_degree_note": "summation_degree is the per-variable symbolic degree; total_degree upper bound is (m+1)*3^(m-1); total_degree_audit reports the generic scaling observation. For p <= degree, F_p root-reduced polynomials are used for intermediate levels",
+        "summation_polynomial_definition": "F_m(x_T|x1..xm)=Res_U(F_{m-1}(U|...),F_2(x_T|U,xm)); equivalent to S_{m+1}(x1..xm,-x_T)",
+        "targets": [
+          {
+            "branch_recovery_ops": {
+              "A": 1410,
+              "I": 342,
+              "M": 8001,
+              "M+A": 9411
+            },
+            "k_law_chain": {
+              "first_variation_mismatches": 0,
+              "second_variation_mismatches": 0,
+              "steps": [
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    7768,
+                    10235
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 1310,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    1310,
+                    16258
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 875,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    875,
+                    9047
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 9922,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    9922,
+                    12335
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 5564,
+                  "value_mismatches": 0
+                }
+              ],
+              "value_mismatches": 0
+            },
+            "k_step_verify_ops": {
+              "A": 563,
+              "I": 0,
+              "M": 1200,
+              "M+A": 1763
+            },
+            "ok": true,
+            "query_ops": {
+              "A": 142135,
+              "I": 2717,
+              "M": 196866,
+              "M+A": 339001
+            },
+            "recovered_rows": [
+              7768,
+              10235,
+              16258,
+              9047,
+              12335
+            ],
+            "row_sum_mod_r": 5564,
+            "scan_ops": {
+              "A": 140162,
+              "I": 2374,
+              "M": 187644,
+              "M+A": 327806
+            },
+            "target_row": 5564,
+            "target_x": 15943,
+            "witness_x_tuple": [
+              789,
+              789,
+              3105,
+              13622,
+              13622
+            ],
+            "x_multisets_tested": 792,
+            "x_tuple_hits": 6
+          },
+          {
+            "branch_recovery_ops": {
+              "A": 3770,
+              "I": 902,
+              "M": 21006,
+              "M+A": 24776
+            },
+            "k_law_chain": {
+              "first_variation_mismatches": 0,
+              "second_variation_mismatches": 0,
+              "steps": [
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    10235,
+                    10235
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 3777,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    3777,
+                    15682
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 2766,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    2766,
+                    15682
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 1755,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    1755,
+                    4922
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 6677,
+                  "value_mismatches": 0
+                }
+              ],
+              "value_mismatches": 0
+            },
+            "k_step_verify_ops": {
+              "A": 559,
+              "I": 0,
+              "M": 1200,
+              "M+A": 1759
+            },
+            "ok": true,
+            "query_ops": {
+              "A": 144497,
+              "I": 3278,
+              "M": 209896,
+              "M+A": 354393
+            },
+            "recovered_rows": [
+              10235,
+              10235,
+              15682,
+              15682,
+              4922
+            ],
+            "row_sum_mod_r": 6677,
+            "scan_ops": {
+              "A": 140168,
+              "I": 2375,
+              "M": 187669,
+              "M+A": 327837
+            },
+            "target_row": 6677,
+            "target_x": 7662,
+            "witness_x_tuple": [
+              789,
+              789,
+              1054,
+              1054,
+              15639
+            ],
+            "x_multisets_tested": 792,
+            "x_tuple_hits": 8
+          },
+          {
+            "branch_recovery_ops": {
+              "A": 1332,
+              "I": 324,
+              "M": 7587,
+              "M+A": 8919
+            },
+            "k_law_chain": {
+              "first_variation_mismatches": 0,
+              "second_variation_mismatches": 0,
+              "steps": [
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    2478,
+                    15226
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 1011,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    1011,
+                    12000
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 13011,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    13011,
+                    16258
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 12576,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    12576,
+                    12463
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 8346,
+                  "value_mismatches": 0
+                }
+              ],
+              "value_mismatches": 0
+            },
+            "k_step_verify_ops": {
+              "A": 563,
+              "I": 0,
+              "M": 1200,
+              "M+A": 1763
+            },
+            "ok": true,
+            "query_ops": {
+              "A": 142069,
+              "I": 2701,
+              "M": 196502,
+              "M+A": 338571
+            },
+            "recovered_rows": [
+              2478,
+              15226,
+              12000,
+              16258,
+              12463
+            ],
+            "row_sum_mod_r": 8346,
+            "scan_ops": {
+              "A": 140174,
+              "I": 2376,
+              "M": 187694,
+              "M+A": 327868
+            },
+            "target_row": 8346,
+            "target_x": 1410,
+            "witness_x_tuple": [
+              1054,
+              1054,
+              3105,
+              3105,
+              10219
+            ],
+            "x_multisets_tested": 792,
+            "x_tuple_hits": 3
+          }
+        ],
+        "total_degree_below_sqrt": false,
+        "total_degree_formula": "(5+1)*3^(4)",
+        "total_degree_upper_bound": 486,
+        "with_full_k_audit": {
+          "A": 1674717,
+          "I": 34666,
+          "M": 2995311,
+          "M+A": 4670028
+        },
+        "with_k2_recovery": {
+          "A": 1070023,
+          "I": 34630,
+          "M": 1734786,
+          "M+A": 2804809
+        },
+        "worst_query_ops": {
+          "A": 144497,
+          "I": 3278,
+          "M": 209896,
+          "M+A": 354393
+        }
+      },
+      "6": {
+        "all_blind_targets_exact": true,
+        "base": {
+          "base_field_setup_ops": {
+            "A": 0,
+            "I": 0,
+            "M": 0,
+            "M+A": 0
+          },
+          "combinatorial_lower_bound": 5,
+          "coverage_count": 16693,
+          "coverage_verified": true,
+          "fiber_count": 6,
+          "minimality": "selected at first covering size; smaller size not proved impossible",
+          "rows": [
+            1084,
+            5030,
+            5219,
+            8295,
+            8532,
+            9206,
+            9727,
+            10055,
+            10390,
+            10475,
+            10845,
+            12054,
+            12127,
+            12727,
+            12814,
+            13705,
+            15036,
+            16302
+          ],
+          "rows_count": 18,
+          "search_tries": 2028,
+          "selection_work": "integer index bitset; no pair map stored",
+          "x_values": [
+            3094,
+            3972,
+            5293,
+            8501,
+            8789,
+            10094
+          ]
+        },
+        "fixture": "p15",
+        "kernel": {
+          "f2_f3_direct_root_validation": {
+            "ops": {
+              "A": 297302,
+              "I": 40,
+              "M": 298256,
+              "M+A": 595558
+            },
+            "pair_direct": [
+              2589,
+              6709,
+              13037
+            ],
+            "pair_exact": true,
+            "pair_roots": [
+              2589,
+              6709,
+              13037
+            ],
+            "pair_tuple": [
+              3094,
+              3972
+            ],
+            "pass": true,
+            "tangent_direct": [
+              1979,
+              13383
+            ],
+            "tangent_exact": true,
+            "tangent_roots": [
+              1979,
+              13383
+            ],
+            "tangent_tuple": [
+              3094,
+              3094
+            ],
+            "triple_direct": [
+              4745,
+              5199,
+              6711,
+              7232,
+              8874,
+              10885
+            ],
+            "triple_exact": true,
+            "triple_roots": [
+              4745,
+              5199,
+              6711,
+              7232,
+              8874,
+              10885
+            ],
+            "triple_tuple": [
+              3094,
+              3094,
+              3972
+            ]
+          },
+          "flint_scale": 3509,
+          "formula_matches_flint_up_to_scalar": true,
+          "formula_ops": {
+            "A": 0,
+            "I": 0,
+            "M": 3,
+            "M+A": 3
+          },
+          "formula_terms": 22
+        },
+        "levels": [
+          {
+            "level": 2,
+            "representation": "exact interpolation at 0..degree",
+            "stored_degree_max": 3,
+            "symbolic_degree": 3,
+            "tuples": 21
+          },
+          {
+            "level": 3,
+            "representation": "exact interpolation at 0..degree",
+            "stored_degree_max": 9,
+            "symbolic_degree": 9,
+            "tuples": 56
+          },
+          {
+            "level": 4,
+            "representation": "exact interpolation at 0..degree",
+            "stored_degree_max": 27,
+            "symbolic_degree": 27,
+            "tuples": 126
+          },
+          {
+            "level": 5,
+            "representation": "exact interpolation at 0..degree",
+            "stored_degree_max": 81,
+            "symbolic_degree": 81,
+            "tuples": 252
+          }
+        ],
+        "m": 6,
+        "negative_controls": [
+          {
+            "branch_omission_detected": true,
+            "branch_omission_target_lost": true,
+            "kernel_mutation_detected": true,
+            "kernel_mutation_key": [
+              0,
+              0,
+              3
+            ],
+            "pass": true,
+            "tangent_double_kernel_exact": true,
+            "wrong_target_rejected": true,
+            "wrong_target_x": 15944
+          },
+          {
+            "branch_omission_detected": true,
+            "branch_omission_target_lost": true,
+            "kernel_mutation_detected": true,
+            "kernel_mutation_key": [
+              0,
+              0,
+              3
+            ],
+            "pass": true,
+            "tangent_double_kernel_exact": true,
+            "wrong_target_rejected": true,
+            "wrong_target_x": 7663
+          },
+          {
+            "branch_omission_detected": true,
+            "branch_omission_target_lost": true,
+            "kernel_mutation_detected": true,
+            "kernel_mutation_key": [
+              0,
+              0,
+              3
+            ],
+            "pass": true,
+            "tangent_double_kernel_exact": true,
+            "wrong_target_rejected": true,
+            "wrong_target_x": 1411
+          }
+        ],
+        "negative_controls_pass": true,
+        "no_pair_map": true,
+        "no_pair_x_scan": true,
+        "p": 16477,
+        "r": 16693,
+        "solver_path": "x-multiset resultant evaluation of F_m; target coordinates only until post-recovery row/K checks",
+        "solver_setup_ops": {
+          "A": 5271454,
+          "I": 74363,
+          "M": 6697494,
+          "M+A": 11968948
+        },
+        "solver_total_below_sqrt": false,
+        "solver_total_ops": {
+          "A": 5491117,
+          "I": 78742,
+          "M": 7002665,
+          "M+A": 12493782
+        },
+        "sqrt_r": 129.20139318134306,
+        "summation_degree": 243,
+        "summation_degree_below_sqrt": false,
+        "summation_degree_formula": "3^(5)",
+        "summation_degree_note": "summation_degree is the per-variable symbolic degree; total_degree upper bound is (m+1)*3^(m-1); total_degree_audit reports the generic scaling observation. For p <= degree, F_p root-reduced polynomials are used for intermediate levels",
+        "summation_polynomial_definition": "F_m(x_T|x1..xm)=Res_U(F_{m-1}(U|...),F_2(x_T|U,xm)); equivalent to S_{m+1}(x1..xm,-x_T)",
+        "targets": [
+          {
+            "branch_recovery_ops": {
+              "A": 2120,
+              "I": 530,
+              "M": 12455,
+              "M+A": 14575
+            },
+            "k_law_chain": {
+              "first_variation_mismatches": 0,
+              "second_variation_mismatches": 0,
+              "steps": [
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    9206,
+                    9206
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 1719,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    1719,
+                    10475
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 12194,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    12194,
+                    16302
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 11803,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    11803,
+                    16302
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 11412,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    11412,
+                    10845
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 5564,
+                  "value_mismatches": 0
+                }
+              ],
+              "value_mismatches": 0
+            },
+            "k_step_verify_ops": {
+              "A": 700,
+              "I": 0,
+              "M": 1500,
+              "M+A": 2200
+            },
+            "ok": true,
+            "query_ops": {
+              "A": 209295,
+              "I": 1913,
+              "M": 248095,
+              "M+A": 457390
+            },
+            "recovered_rows": [
+              9206,
+              9206,
+              10475,
+              16302,
+              16302,
+              10845
+            ],
+            "row_sum_mod_r": 5564,
+            "scan_ops": {
+              "A": 206475,
+              "I": 1382,
+              "M": 234119,
+              "M+A": 440594
+            },
+            "target_row": 5564,
+            "target_x": 15943,
+            "witness_x_tuple": [
+              3094,
+              3094,
+              3094,
+              5293,
+              5293,
+              8789
+            ],
+            "x_multisets_tested": 462,
+            "x_tuple_hits": 5
+          },
+          {
+            "branch_recovery_ops": {
+              "A": 200,
+              "I": 50,
+              "M": 1175,
+              "M+A": 1375
+            },
+            "k_law_chain": {
+              "first_variation_mismatches": 0,
+              "second_variation_mismatches": 0,
+              "steps": [
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    9206,
+                    9206
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 1719,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    1719,
+                    9206
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 10925,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    10925,
+                    5030
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 15955,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    15955,
+                    12054
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 11316,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    11316,
+                    12054
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 6677,
+                  "value_mismatches": 0
+                }
+              ],
+              "value_mismatches": 0
+            },
+            "k_step_verify_ops": {
+              "A": 700,
+              "I": 0,
+              "M": 1500,
+              "M+A": 2200
+            },
+            "ok": true,
+            "query_ops": {
+              "A": 207388,
+              "I": 1434,
+              "M": 236847,
+              "M+A": 444235
+            },
+            "recovered_rows": [
+              9206,
+              9206,
+              9206,
+              5030,
+              12054,
+              12054
+            ],
+            "row_sum_mod_r": 6677,
+            "scan_ops": {
+              "A": 206488,
+              "I": 1383,
+              "M": 234151,
+              "M+A": 440639
+            },
+            "target_row": 6677,
+            "target_x": 7662,
+            "witness_x_tuple": [
+              3094,
+              3094,
+              3094,
+              5293,
+              5293,
+              5293
+            ],
+            "x_multisets_tested": 462,
+            "x_tuple_hits": 8
+          },
+          {
+            "branch_recovery_ops": {
+              "A": 12454,
+              "I": 2992,
+              "M": 69421,
+              "M+A": 81875
+            },
+            "k_law_chain": {
+              "first_variation_mismatches": 0,
+              "second_variation_mismatches": 0,
+              "steps": [
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    10475,
+                    10475
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 4257,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    4257,
+                    10475
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 14732,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    14732,
+                    5219
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 3258,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    3258,
+                    12054
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 15312,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    15312,
+                    9727
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 8346,
+                  "value_mismatches": 0
+                }
+              ],
+              "value_mismatches": 0
+            },
+            "k_step_verify_ops": {
+              "A": 700,
+              "I": 0,
+              "M": 1500,
+              "M+A": 2200
+            },
+            "ok": true,
+            "query_ops": {
+              "A": 219663,
+              "I": 4379,
+              "M": 305171,
+              "M+A": 524834
+            },
+            "recovered_rows": [
+              10475,
+              10475,
+              10475,
+              5219,
+              12054,
+              9727
+            ],
+            "row_sum_mod_r": 8346,
+            "scan_ops": {
+              "A": 206509,
+              "I": 1386,
+              "M": 234229,
+              "M+A": 440738
+            },
+            "target_row": 8346,
+            "target_x": 1410,
+            "witness_x_tuple": [
+              3094,
+              3094,
+              3094,
+              3972,
+              5293,
+              8789
+            ],
+            "x_multisets_tested": 462,
+            "x_tuple_hits": 7
+          }
+        ],
+        "total_degree_below_sqrt": false,
+        "total_degree_formula": "(6+1)*3^(5)",
+        "total_degree_upper_bound": 1701,
+        "with_full_k_audit": {
+          "A": 6095813,
+          "I": 78778,
+          "M": 8263220,
+          "M+A": 14359033
+        },
+        "with_k2_recovery": {
+          "A": 5491119,
+          "I": 78742,
+          "M": 7002695,
+          "M+A": 12493814
+        },
+        "worst_query_ops": {
+          "A": 219663,
+          "I": 4379,
+          "M": 305171,
+          "M+A": 524834
+        }
+      },
+      "fixture_sums": {
+        "files": 12,
+        "mismatches": [],
+        "sha256sums_sha256": "245e8d1b2a0d565a15933f58ce668ee25fac07ed413023135accaf9286cbb022",
+        "verified": true
+      },
+      "full_405": {
+        "computed": false,
+        "reason": "p15 O(r^2) direct 405 not computed; no p15 full-405 claim"
+      },
+      "k2_setup": {
+        "A": 2,
+        "M": 30,
+        "cache_hits": 0,
+        "interval_hits": 0,
+        "k_law_adds": 0,
+        "total": 32
+      },
+      "k_law_global_audit": {
+        "exhaustive": false,
+        "first_variation_mismatches": 0,
+        "ops": {
+          "A": 604694,
+          "I": 36,
+          "M": 1260525,
+          "M+A": 1865219
+        },
+        "pairs_checked": 4096,
+        "second_variation_mismatches": 0,
+        "sparse_entries": 48,
+        "value_mismatches": 0
+      },
+      "p": 16477,
+      "r": 16693,
+      "sqrt_r": 129.20139318134306,
+      "state_and_labels": {
+        "fixture": "p15",
+        "label_projection_checked": 3,
+        "label_projection_matches": 3,
+        "state33": {
+          "lambda": 12527,
+          "matches_stored_state": true,
+          "mismatch_count": 0,
+          "omega": 5153,
+          "omega_sq": 11539
+        }
+      }
+    },
+    "p313": {
+      "5": {
+        "all_blind_targets_exact": true,
+        "base": {
+          "base_field_setup_ops": {
+            "A": 0,
+            "I": 0,
+            "M": 0,
+            "M+A": 0
+          },
+          "combinatorial_lower_bound": 3,
+          "coverage_count": 349,
+          "coverage_verified": true,
+          "fiber_count": 3,
+          "minimality": "proved by unordered-tuple bound",
+          "rows": [
+            47,
+            70,
+            115,
+            150,
+            152,
+            164,
+            225,
+            228,
+            245
+          ],
+          "rows_count": 9,
+          "search_tries": 2,
+          "selection_work": "integer index bitset; no pair map stored",
+          "x_values": [
+            14,
+            28,
+            304
+          ]
+        },
+        "fixture": "p313",
+        "kernel": {
+          "f2_f3_direct_root_validation": {
+            "ops": {
+              "A": 6340,
+              "I": 40,
+              "M": 7054,
+              "M+A": 13394
+            },
+            "pair_direct": [
+              26,
+              157,
+              253
+            ],
+            "pair_exact": true,
+            "pair_roots": [
+              26,
+              157,
+              253
+            ],
+            "pair_tuple": [
+              14,
+              28
+            ],
+            "pass": true,
+            "tangent_direct": [
+              51,
+              299
+            ],
+            "tangent_exact": true,
+            "tangent_roots": [
+              51,
+              299
+            ],
+            "tangent_tuple": [
+              14,
+              14
+            ],
+            "triple_direct": [
+              5,
+              26,
+              28,
+              128,
+              190,
+              250
+            ],
+            "triple_exact": true,
+            "triple_roots": [
+              5,
+              26,
+              28,
+              128,
+              190,
+              250
+            ],
+            "triple_tuple": [
+              14,
+              14,
+              28
+            ]
+          },
+          "flint_scale": 107,
+          "formula_matches_flint_up_to_scalar": true,
+          "formula_ops": {
+            "A": 0,
+            "I": 0,
+            "M": 3,
+            "M+A": 3
+          },
+          "formula_terms": 22
+        },
+        "levels": [
+          {
+            "level": 2,
+            "representation": "exact interpolation at 0..degree",
+            "stored_degree_max": 3,
+            "symbolic_degree": 3,
+            "tuples": 6
+          },
+          {
+            "level": 3,
+            "representation": "exact interpolation at 0..degree",
+            "stored_degree_max": 9,
+            "symbolic_degree": 9,
+            "tuples": 10
+          },
+          {
+            "level": 4,
+            "representation": "exact interpolation at 0..degree",
+            "stored_degree_max": 27,
+            "symbolic_degree": 27,
+            "tuples": 15
+          }
+        ],
+        "m": 5,
+        "negative_controls": [
+          {
+            "branch_omission_detected": true,
+            "branch_omission_target_lost": true,
+            "kernel_mutation_detected": true,
+            "kernel_mutation_key": [
+              0,
+              0,
+              3
+            ],
+            "pass": true,
+            "tangent_double_kernel_exact": true,
+            "wrong_target_rejected": true,
+            "wrong_target_x": 128
+          },
+          {
+            "branch_omission_detected": true,
+            "branch_omission_target_lost": true,
+            "kernel_mutation_detected": true,
+            "kernel_mutation_key": [
+              0,
+              0,
+              3
+            ],
+            "pass": true,
+            "tangent_double_kernel_exact": true,
+            "wrong_target_rejected": true,
+            "wrong_target_x": 36
+          },
+          {
+            "branch_omission_detected": true,
+            "branch_omission_target_lost": true,
+            "kernel_mutation_detected": true,
+            "kernel_mutation_key": [
+              0,
+              0,
+              3
+            ],
+            "pass": true,
+            "tangent_double_kernel_exact": true,
+            "wrong_target_rejected": true,
+            "wrong_target_x": 218
+          }
+        ],
+        "negative_controls_pass": true,
+        "no_pair_map": true,
+        "no_pair_x_scan": true,
+        "p": 313,
+        "r": 349,
+        "solver_path": "x-multiset resultant evaluation of F_m; target coordinates only until post-recovery row/K checks",
+        "solver_setup_ops": {
+          "A": 45634,
+          "I": 1587,
+          "M": 67798,
+          "M+A": 113432
+        },
+        "solver_total_below_sqrt": false,
+        "solver_total_ops": {
+          "A": 54077,
+          "I": 2640,
+          "M": 90693,
+          "M+A": 144770
+        },
+        "sqrt_r": 18.681541692269406,
+        "summation_degree": 81,
+        "summation_degree_below_sqrt": false,
+        "summation_degree_formula": "3^(4)",
+        "summation_degree_note": "summation_degree is the per-variable symbolic degree; total_degree upper bound is (m+1)*3^(m-1); total_degree_audit reports the generic scaling observation. For p <= degree, F_p root-reduced polynomials are used for intermediate levels",
+        "summation_polynomial_definition": "F_m(x_T|x1..xm)=Res_U(F_{m-1}(U|...),F_2(x_T|U,xm)); equivalent to S_{m+1}(x1..xm,-x_T)",
+        "targets": [
+          {
+            "branch_recovery_ops": {
+              "A": 4170,
+              "I": 990,
+              "M": 17100,
+              "M+A": 21270
+            },
+            "k_law_chain": {
+              "first_variation_mismatches": 0,
+              "second_variation_mismatches": 0,
+              "steps": [
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    150,
+                    152
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 302,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    302,
+                    152
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 105,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    105,
+                    115
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 220,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    220,
+                    245
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 116,
+                  "value_mismatches": 0
+                }
+              ],
+              "value_mismatches": 0
+            },
+            "k_step_verify_ops": {
+              "A": 562,
+              "I": 0,
+              "M": 1200,
+              "M+A": 1762
+            },
+            "ok": true,
+            "query_ops": {
+              "A": 8443,
+              "I": 1053,
+              "M": 22895,
+              "M+A": 31338
+            },
+            "recovered_rows": [
+              150,
+              152,
+              152,
+              115,
+              245
+            ],
+            "row_sum_mod_r": 116,
+            "scan_ops": {
+              "A": 3711,
+              "I": 62,
+              "M": 4580,
+              "M+A": 8291
+            },
+            "target_row": 116,
+            "target_x": 127,
+            "witness_x_tuple": [
+              14,
+              14,
+              14,
+              28,
+              304
+            ],
+            "x_multisets_tested": 21,
+            "x_tuple_hits": 2
+          },
+          {
+            "branch_recovery_ops": {
+              "A": 1332,
+              "I": 324,
+              "M": 5643,
+              "M+A": 6975
+            },
+            "k_law_chain": {
+              "first_variation_mismatches": 0,
+              "second_variation_mismatches": 0,
+              "steps": [
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    47,
+                    150
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 197,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    197,
+                    150
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 347,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    347,
+                    245
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 243,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    243,
+                    245
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 139,
+                  "value_mismatches": 0
+                }
+              ],
+              "value_mismatches": 0
+            },
+            "k_step_verify_ops": {
+              "A": 562,
+              "I": 0,
+              "M": 1200,
+              "M+A": 1762
+            },
+            "ok": true,
+            "query_ops": {
+              "A": 5584,
+              "I": 386,
+              "M": 11404,
+              "M+A": 16988
+            },
+            "recovered_rows": [
+              47,
+              150,
+              150,
+              245,
+              245
+            ],
+            "row_sum_mod_r": 139,
+            "scan_ops": {
+              "A": 3690,
+              "I": 61,
+              "M": 4546,
+              "M+A": 8236
+            },
+            "target_row": 139,
+            "target_x": 35,
+            "witness_x_tuple": [
+              14,
+              14,
+              14,
+              304,
+              304
+            ],
+            "x_multisets_tested": 21,
+            "x_tuple_hits": 4
+          },
+          {
+            "branch_recovery_ops": {
+              "A": 480,
+              "I": 120,
+              "M": 2115,
+              "M+A": 2595
+            },
+            "k_law_chain": {
+              "first_variation_mismatches": 0,
+              "second_variation_mismatches": 0,
+              "steps": [
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    47,
+                    47
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 94,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    94,
+                    150
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 244,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    244,
+                    115
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 10,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    10,
+                    164
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 174,
+                  "value_mismatches": 0
+                }
+              ],
+              "value_mismatches": 0
+            },
+            "k_step_verify_ops": {
+              "A": 558,
+              "I": 0,
+              "M": 1200,
+              "M+A": 1758
+            },
+            "ok": true,
+            "query_ops": {
+              "A": 4732,
+              "I": 181,
+              "M": 7867,
+              "M+A": 12599
+            },
+            "recovered_rows": [
+              47,
+              47,
+              150,
+              115,
+              164
+            ],
+            "row_sum_mod_r": 174,
+            "scan_ops": {
+              "A": 3694,
+              "I": 60,
+              "M": 4537,
+              "M+A": 8231
+            },
+            "target_row": 174,
+            "target_x": 217,
+            "witness_x_tuple": [
+              14,
+              14,
+              14,
+              28,
+              28
+            ],
+            "x_multisets_tested": 21,
+            "x_tuple_hits": 5
+          }
+        ],
+        "total_degree_below_sqrt": false,
+        "total_degree_formula": "(5+1)*3^(4)",
+        "total_degree_upper_bound": 486,
+        "with_full_k_audit": {
+          "A": 17157570,
+          "I": 2676,
+          "M": 36662526,
+          "M+A": 53820096
+        },
+        "with_k2_recovery": {
+          "A": 54079,
+          "I": 2640,
+          "M": 90717,
+          "M+A": 144796
+        },
+        "worst_query_ops": {
+          "A": 8443,
+          "I": 1053,
+          "M": 22895,
+          "M+A": 31338
+        }
+      },
+      "6": {
+        "all_blind_targets_exact": true,
+        "base": {
+          "base_field_setup_ops": {
+            "A": 0,
+            "I": 0,
+            "M": 0,
+            "M+A": 0
+          },
+          "combinatorial_lower_bound": 2,
+          "coverage_count": 349,
+          "coverage_verified": true,
+          "fiber_count": 3,
+          "minimality": "selected at first covering size; smaller size not proved impossible",
+          "rows": [
+            24,
+            87,
+            94,
+            118,
+            136,
+            144,
+            189,
+            300,
+            304
+          ],
+          "rows_count": 9,
+          "search_tries": 2001,
+          "selection_work": "integer index bitset; no pair map stored",
+          "x_values": [
+            31,
+            51,
+            201
+          ]
+        },
+        "fixture": "p313",
+        "kernel": {
+          "f2_f3_direct_root_validation": {
+            "ops": {
+              "A": 6345,
+              "I": 39,
+              "M": 7046,
+              "M+A": 13391
+            },
+            "pair_direct": [
+              20,
+              78,
+              256
+            ],
+            "pair_exact": true,
+            "pair_roots": [
+              20,
+              78,
+              256
+            ],
+            "pair_tuple": [
+              31,
+              51
+            ],
+            "pass": true,
+            "tangent_direct": [
+              217,
+              282
+            ],
+            "tangent_exact": true,
+            "tangent_roots": [
+              217,
+              282
+            ],
+            "tangent_tuple": [
+              31,
+              31
+            ],
+            "triple_direct": [
+              112,
+              115,
+              136,
+              139,
+              145,
+              156
+            ],
+            "triple_exact": true,
+            "triple_roots": [
+              112,
+              115,
+              136,
+              139,
+              145,
+              156
+            ],
+            "triple_tuple": [
+              31,
+              31,
+              51
+            ]
+          },
+          "flint_scale": 107,
+          "formula_matches_flint_up_to_scalar": true,
+          "formula_ops": {
+            "A": 0,
+            "I": 0,
+            "M": 3,
+            "M+A": 3
+          },
+          "formula_terms": 22
+        },
+        "levels": [
+          {
+            "level": 2,
+            "representation": "exact interpolation at 0..degree",
+            "stored_degree_max": 3,
+            "symbolic_degree": 3,
+            "tuples": 6
+          },
+          {
+            "level": 3,
+            "representation": "exact interpolation at 0..degree",
+            "stored_degree_max": 9,
+            "symbolic_degree": 9,
+            "tuples": 10
+          },
+          {
+            "level": 4,
+            "representation": "exact interpolation at 0..degree",
+            "stored_degree_max": 27,
+            "symbolic_degree": 27,
+            "tuples": 15
+          },
+          {
+            "level": 5,
+            "representation": "exact interpolation at 0..degree",
+            "stored_degree_max": 81,
+            "symbolic_degree": 81,
+            "tuples": 21
+          }
+        ],
+        "m": 6,
+        "negative_controls": [
+          {
+            "branch_omission_detected": true,
+            "branch_omission_target_lost": true,
+            "kernel_mutation_detected": true,
+            "kernel_mutation_key": [
+              0,
+              0,
+              3
+            ],
+            "pass": true,
+            "tangent_double_kernel_exact": true,
+            "wrong_target_rejected": true,
+            "wrong_target_x": 128
+          },
+          {
+            "branch_omission_detected": true,
+            "branch_omission_target_lost": true,
+            "kernel_mutation_detected": true,
+            "kernel_mutation_key": [
+              0,
+              0,
+              3
+            ],
+            "pass": true,
+            "tangent_double_kernel_exact": true,
+            "wrong_target_rejected": true,
+            "wrong_target_x": 36
+          },
+          {
+            "branch_omission_detected": true,
+            "branch_omission_target_lost": true,
+            "kernel_mutation_detected": true,
+            "kernel_mutation_key": [
+              0,
+              0,
+              3
+            ],
+            "pass": true,
+            "tangent_double_kernel_exact": true,
+            "wrong_target_rejected": true,
+            "wrong_target_x": 218
+          }
+        ],
+        "negative_controls_pass": true,
+        "no_pair_map": true,
+        "no_pair_x_scan": true,
+        "p": 313,
+        "r": 349,
+        "solver_path": "x-multiset resultant evaluation of F_m; target coordinates only until post-recovery row/K checks",
+        "solver_setup_ops": {
+          "A": 458665,
+          "I": 6774,
+          "M": 558286,
+          "M+A": 1016951
+        },
+        "solver_total_below_sqrt": false,
+        "solver_total_ops": {
+          "A": 495380,
+          "I": 12396,
+          "M": 669315,
+          "M+A": 1164695
+        },
+        "sqrt_r": 18.681541692269406,
+        "summation_degree": 243,
+        "summation_degree_below_sqrt": false,
+        "summation_degree_formula": "3^(5)",
+        "summation_degree_note": "summation_degree is the per-variable symbolic degree; total_degree upper bound is (m+1)*3^(m-1); total_degree_audit reports the generic scaling observation. For p <= degree, F_p root-reduced polynomials are used for intermediate levels",
+        "summation_polynomial_definition": "F_m(x_T|x1..xm)=Res_U(F_{m-1}(U|...),F_2(x_T|U,xm)); equivalent to S_{m+1}(x1..xm,-x_T)",
+        "targets": [
+          {
+            "branch_recovery_ops": {
+              "A": 23572,
+              "I": 5542,
+              "M": 95959,
+              "M+A": 119531
+            },
+            "k_law_chain": {
+              "first_variation_mismatches": 0,
+              "second_variation_mismatches": 0,
+              "steps": [
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    144,
+                    144
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 288,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    288,
+                    144
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 83,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    83,
+                    144
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 227,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    227,
+                    144
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 22,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    22,
+                    94
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 116,
+                  "value_mismatches": 0
+                }
+              ],
+              "value_mismatches": 0
+            },
+            "k_step_verify_ops": {
+              "A": 699,
+              "I": 0,
+              "M": 1500,
+              "M+A": 2199
+            },
+            "ok": true,
+            "query_ops": {
+              "A": 36715,
+              "I": 5622,
+              "M": 111029,
+              "M+A": 147744
+            },
+            "recovered_rows": [
+              144,
+              144,
+              144,
+              144,
+              144,
+              94
+            ],
+            "row_sum_mod_r": 116,
+            "scan_ops": {
+              "A": 12444,
+              "I": 79,
+              "M": 13555,
+              "M+A": 25999
+            },
+            "target_row": 116,
+            "target_x": 127,
+            "witness_x_tuple": [
+              31,
+              31,
+              31,
+              31,
+              31,
+              51
+            ],
+            "x_multisets_tested": 28,
+            "x_tuple_hits": 8
+          },
+          {
+            "branch_recovery_ops": {
+              "A": 240,
+              "I": 60,
+              "M": 1050,
+              "M+A": 1290
+            },
+            "k_law_chain": {
+              "first_variation_mismatches": 0,
+              "second_variation_mismatches": 0,
+              "steps": [
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    87,
+                    87
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 174,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    174,
+                    87
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 261,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    261,
+                    87
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 348,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    348,
+                    300
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 299,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    299,
+                    189
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 139,
+                  "value_mismatches": 0
+                }
+              ],
+              "value_mismatches": 0
+            },
+            "k_step_verify_ops": {
+              "A": 699,
+              "I": 0,
+              "M": 1500,
+              "M+A": 2199
+            },
+            "ok": true,
+            "query_ops": {
+              "A": 13358,
+              "I": 137,
+              "M": 16056,
+              "M+A": 29414
+            },
+            "recovered_rows": [
+              87,
+              87,
+              87,
+              87,
+              300,
+              189
+            ],
+            "row_sum_mod_r": 139,
+            "scan_ops": {
+              "A": 12419,
+              "I": 76,
+              "M": 13491,
+              "M+A": 25910
+            },
+            "target_row": 139,
+            "target_x": 35,
+            "witness_x_tuple": [
+              31,
+              31,
+              31,
+              31,
+              51,
+              201
+            ],
+            "x_multisets_tested": 28,
+            "x_tuple_hits": 9
+          },
+          {
+            "branch_recovery_ops": {
+              "A": 720,
+              "I": 180,
+              "M": 3150,
+              "M+A": 3870
+            },
+            "k_law_chain": {
+              "first_variation_mismatches": 0,
+              "second_variation_mismatches": 0,
+              "steps": [
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    87,
+                    87
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 174,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    174,
+                    87
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 261,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    261,
+                    118
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 30,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    30,
+                    304
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 334,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    334,
+                    189
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 174,
+                  "value_mismatches": 0
+                }
+              ],
+              "value_mismatches": 0
+            },
+            "k_step_verify_ops": {
+              "A": 700,
+              "I": 0,
+              "M": 1500,
+              "M+A": 2200
+            },
+            "ok": true,
+            "query_ops": {
+              "A": 13844,
+              "I": 257,
+              "M": 18161,
+              "M+A": 32005
+            },
+            "recovered_rows": [
+              87,
+              87,
+              87,
+              118,
+              304,
+              189
+            ],
+            "row_sum_mod_r": 174,
+            "scan_ops": {
+              "A": 12424,
+              "I": 76,
+              "M": 13496,
+              "M+A": 25920
+            },
+            "target_row": 174,
+            "target_x": 217,
+            "witness_x_tuple": [
+              31,
+              31,
+              31,
+              31,
+              51,
+              201
+            ],
+            "x_multisets_tested": 28,
+            "x_tuple_hits": 8
+          }
+        ],
+        "total_degree_below_sqrt": false,
+        "total_degree_formula": "(6+1)*3^(5)",
+        "total_degree_upper_bound": 1701,
+        "with_full_k_audit": {
+          "A": 17598873,
+          "I": 12432,
+          "M": 37241148,
+          "M+A": 54840021
+        },
+        "with_k2_recovery": {
+          "A": 495382,
+          "I": 12396,
+          "M": 669339,
+          "M+A": 1164721
+        },
+        "worst_query_ops": {
+          "A": 36715,
+          "I": 5622,
+          "M": 111029,
+          "M+A": 147744
+        }
+      },
+      "fixture_sums": {
+        "files": 12,
+        "mismatches": [],
+        "sha256sums_sha256": "245e8d1b2a0d565a15933f58ce668ee25fac07ed413023135accaf9286cbb022",
+        "verified": true
+      },
+      "full_405": {
+        "accepted_hash": "10babe2c52e02837736cfa33e6fa78d2e6685c981e50f2e6df3b1196eebf281f",
+        "computed": true,
+        "expected_labels": [
+          [
+            166,
+            0
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "hash_exact": true,
+        "labels": [
+          [
+            166,
+            0
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "labels_exact": true,
+        "output_sha256": "10babe2c52e02837736cfa33e6fa78d2e6685c981e50f2e6df3b1196eebf281f",
+        "pairs": 121801
+      },
+      "k2_setup": {
+        "A": 2,
+        "M": 24,
+        "cache_hits": 0,
+        "interval_hits": 0,
+        "k_law_adds": 0,
+        "total": 26
+      },
+      "k_law_global_audit": {
+        "exhaustive": true,
+        "first_variation_mismatches": 0,
+        "ops": {
+          "A": 17103491,
+          "I": 36,
+          "M": 36571809,
+          "M+A": 53675300
+        },
+        "pairs_checked": 121801,
+        "second_variation_mismatches": 0,
+        "sparse_entries": 48,
+        "value_mismatches": 0
+      },
+      "p": 313,
+      "r": 349,
+      "sqrt_r": 18.681541692269406,
+      "state_and_labels": {
+        "fixture": "p313",
+        "label_projection_checked": 3,
+        "label_projection_matches": 3,
+        "state33": {
+          "lambda": 52,
+          "matches_stored_state": true,
+          "mismatch_count": 0,
+          "omega": 122,
+          "omega_sq": 226
+        }
+      }
+    },
+    "p67": {
+      "5": {
+        "all_blind_targets_exact": true,
+        "base": {
+          "base_field_setup_ops": {
+            "A": 0,
+            "I": 0,
+            "M": 0,
+            "M+A": 0
+          },
+          "combinatorial_lower_bound": 2,
+          "coverage_count": 73,
+          "coverage_verified": true,
+          "fiber_count": 2,
+          "minimality": "proved by unordered-tuple bound",
+          "rows": [
+            21,
+            22,
+            30,
+            34,
+            53,
+            59
+          ],
+          "rows_count": 6,
+          "search_tries": 1,
+          "selection_work": "integer index bitset; no pair map stored",
+          "x_values": [
+            6,
+            25
+          ]
+        },
+        "fixture": "p67",
+        "kernel": {
+          "f2_f3_direct_root_validation": {
+            "ops": {
+              "A": 1908,
+              "I": 40,
+              "M": 2382,
+              "M+A": 4290
+            },
+            "pair_direct": [
+              21,
+              28,
+              65
+            ],
+            "pair_exact": true,
+            "pair_roots": [
+              21,
+              28,
+              65
+            ],
+            "pair_tuple": [
+              6,
+              25
+            ],
+            "pass": true,
+            "tangent_direct": [
+              61,
+              66
+            ],
+            "tangent_exact": true,
+            "tangent_roots": [
+              61,
+              66
+            ],
+            "tangent_tuple": [
+              6,
+              6
+            ],
+            "triple_direct": [
+              2,
+              21,
+              29,
+              35,
+              55,
+              60
+            ],
+            "triple_exact": true,
+            "triple_roots": [
+              2,
+              21,
+              29,
+              35,
+              55,
+              60
+            ],
+            "triple_tuple": [
+              6,
+              6,
+              25
+            ]
+          },
+          "flint_scale": 18,
+          "formula_matches_flint_up_to_scalar": true,
+          "formula_ops": {
+            "A": 0,
+            "I": 0,
+            "M": 3,
+            "M+A": 3
+          },
+          "formula_terms": 22
+        },
+        "levels": [
+          {
+            "level": 2,
+            "representation": "exact interpolation at 0..degree",
+            "stored_degree_max": 3,
+            "symbolic_degree": 3,
+            "tuples": 3
+          },
+          {
+            "level": 3,
+            "representation": "exact interpolation at 0..degree",
+            "stored_degree_max": 9,
+            "symbolic_degree": 9,
+            "tuples": 4
+          },
+          {
+            "level": 4,
+            "representation": "exact interpolation at 0..degree",
+            "stored_degree_max": 27,
+            "symbolic_degree": 27,
+            "tuples": 5
+          }
+        ],
+        "m": 5,
+        "negative_controls": [
+          {
+            "branch_omission_detected": true,
+            "branch_omission_target_lost": false,
+            "kernel_mutation_detected": true,
+            "kernel_mutation_key": [
+              0,
+              0,
+              3
+            ],
+            "pass": true,
+            "tangent_double_kernel_exact": true,
+            "wrong_target_rejected": true,
+            "wrong_target_x": 18
+          },
+          {
+            "branch_omission_detected": true,
+            "branch_omission_target_lost": true,
+            "kernel_mutation_detected": true,
+            "kernel_mutation_key": [
+              0,
+              0,
+              3
+            ],
+            "pass": true,
+            "tangent_double_kernel_exact": true,
+            "wrong_target_rejected": true,
+            "wrong_target_x": 33
+          },
+          {
+            "branch_omission_detected": true,
+            "branch_omission_target_lost": true,
+            "kernel_mutation_detected": true,
+            "kernel_mutation_key": [
+              0,
+              0,
+              3
+            ],
+            "pass": true,
+            "tangent_double_kernel_exact": true,
+            "wrong_target_rejected": true,
+            "wrong_target_x": 56
+          }
+        ],
+        "negative_controls_pass": true,
+        "no_pair_map": true,
+        "no_pair_x_scan": true,
+        "p": 67,
+        "r": 73,
+        "solver_path": "x-multiset resultant evaluation of F_m; target coordinates only until post-recovery row/K checks",
+        "solver_setup_ops": {
+          "A": 16153,
+          "I": 565,
+          "M": 21509,
+          "M+A": 37662
+        },
+        "solver_total_below_sqrt": false,
+        "solver_total_ops": {
+          "A": 21079,
+          "I": 1373,
+          "M": 32820,
+          "M+A": 53899
+        },
+        "sqrt_r": 8.54400374531753,
+        "summation_degree": 81,
+        "summation_degree_below_sqrt": false,
+        "summation_degree_formula": "3^(4)",
+        "summation_degree_note": "summation_degree is the per-variable symbolic degree; total_degree upper bound is (m+1)*3^(m-1); total_degree_audit reports the generic scaling observation. For p <= degree, F_p root-reduced polynomials are used for intermediate levels",
+        "summation_polynomial_definition": "F_m(x_T|x1..xm)=Res_U(F_{m-1}(U|...),F_2(x_T|U,xm)); equivalent to S_{m+1}(x1..xm,-x_T)",
+        "targets": [
+          {
+            "branch_recovery_ops": {
+              "A": 32,
+              "I": 8,
+              "M": 93,
+              "M+A": 125
+            },
+            "k_law_chain": {
+              "first_variation_mismatches": 0,
+              "second_variation_mismatches": 0,
+              "steps": [
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    34,
+                    34
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 68,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    68,
+                    34
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 29,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    29,
+                    34
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 63,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    63,
+                    34
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 24,
+                  "value_mismatches": 0
+                }
+              ],
+              "value_mismatches": 0
+            },
+            "k_step_verify_ops": {
+              "A": 554,
+              "I": 0,
+              "M": 1200,
+              "M+A": 1754
+            },
+            "ok": true,
+            "query_ops": {
+              "A": 1605,
+              "I": 24,
+              "M": 2444,
+              "M+A": 4049
+            },
+            "recovered_rows": [
+              34,
+              34,
+              34,
+              34,
+              34
+            ],
+            "row_sum_mod_r": 24,
+            "scan_ops": {
+              "A": 1019,
+              "I": 15,
+              "M": 1142,
+              "M+A": 2161
+            },
+            "target_row": 24,
+            "target_x": 17,
+            "witness_x_tuple": [
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "x_multisets_tested": 6,
+            "x_tuple_hits": 4
+          },
+          {
+            "branch_recovery_ops": {
+              "A": 3330,
+              "I": 792,
+              "M": 8937,
+              "M+A": 12267
+            },
+            "k_law_chain": {
+              "first_variation_mismatches": 0,
+              "second_variation_mismatches": 0,
+              "steps": [
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    53,
+                    53
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 33,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    33,
+                    53
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 13,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    13,
+                    59
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 72,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    72,
+                    30
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 29,
+                  "value_mismatches": 0
+                }
+              ],
+              "value_mismatches": 0
+            },
+            "k_step_verify_ops": {
+              "A": 554,
+              "I": 0,
+              "M": 1200,
+              "M+A": 1754
+            },
+            "ok": true,
+            "query_ops": {
+              "A": 4926,
+              "I": 808,
+              "M": 11311,
+              "M+A": 16237
+            },
+            "recovered_rows": [
+              53,
+              53,
+              53,
+              59,
+              30
+            ],
+            "row_sum_mod_r": 29,
+            "scan_ops": {
+              "A": 1042,
+              "I": 15,
+              "M": 1165,
+              "M+A": 2207
+            },
+            "target_row": 29,
+            "target_x": 32,
+            "witness_x_tuple": [
+              6,
+              6,
+              6,
+              6,
+              25
+            ],
+            "x_multisets_tested": 6,
+            "x_tuple_hits": 2
+          },
+          {
+            "branch_recovery_ops": {
+              "A": 224,
+              "I": 56,
+              "M": 651,
+              "M+A": 875
+            },
+            "k_law_chain": {
+              "first_variation_mismatches": 0,
+              "second_variation_mismatches": 0,
+              "steps": [
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    34,
+                    34
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 68,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    68,
+                    34
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 29,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    29,
+                    59
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 15,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    15,
+                    21
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 36,
+                  "value_mismatches": 0
+                }
+              ],
+              "value_mismatches": 0
+            },
+            "k_step_verify_ops": {
+              "A": 555,
+              "I": 0,
+              "M": 1200,
+              "M+A": 1755
+            },
+            "ok": true,
+            "query_ops": {
+              "A": 1809,
+              "I": 73,
+              "M": 3020,
+              "M+A": 4829
+            },
+            "recovered_rows": [
+              34,
+              34,
+              34,
+              59,
+              21
+            ],
+            "row_sum_mod_r": 36,
+            "scan_ops": {
+              "A": 1030,
+              "I": 16,
+              "M": 1160,
+              "M+A": 2190
+            },
+            "target_row": 36,
+            "target_x": 55,
+            "witness_x_tuple": [
+              6,
+              6,
+              6,
+              6,
+              25
+            ],
+            "x_multisets_tested": 6,
+            "x_tuple_hits": 4
+          }
+        ],
+        "total_degree_below_sqrt": false,
+        "total_degree_formula": "(5+1)*3^(4)",
+        "total_degree_upper_bound": 486,
+        "with_full_k_audit": {
+          "A": 779300,
+          "I": 1409,
+          "M": 1662831,
+          "M+A": 2442131
+        },
+        "with_k2_recovery": {
+          "A": 21081,
+          "I": 1373,
+          "M": 32838,
+          "M+A": 53919
+        },
+        "worst_query_ops": {
+          "A": 4926,
+          "I": 808,
+          "M": 11311,
+          "M+A": 16237
+        }
+      },
+      "6": {
+        "all_blind_targets_exact": true,
+        "base": {
+          "base_field_setup_ops": {
+            "A": 0,
+            "I": 0,
+            "M": 0,
+            "M+A": 0
+          },
+          "combinatorial_lower_bound": 2,
+          "coverage_count": 73,
+          "coverage_verified": true,
+          "fiber_count": 2,
+          "minimality": "proved by unordered-tuple bound",
+          "rows": [
+            9,
+            25,
+            54,
+            65,
+            67,
+            72
+          ],
+          "rows_count": 6,
+          "search_tries": 1,
+          "selection_work": "integer index bitset; no pair map stored",
+          "x_values": [
+            39,
+            60
+          ]
+        },
+        "fixture": "p67",
+        "kernel": {
+          "f2_f3_direct_root_validation": {
+            "ops": {
+              "A": 1912,
+              "I": 40,
+              "M": 2386,
+              "M+A": 4298
+            },
+            "pair_direct": [
+              2,
+              6,
+              17
+            ],
+            "pair_exact": true,
+            "pair_roots": [
+              2,
+              6,
+              17
+            ],
+            "pair_tuple": [
+              39,
+              60
+            ],
+            "pass": true,
+            "tangent_direct": [
+              28,
+              46
+            ],
+            "tangent_exact": true,
+            "tangent_roots": [
+              28,
+              46
+            ],
+            "tangent_tuple": [
+              39,
+              39
+            ],
+            "triple_direct": [
+              9,
+              21,
+              38,
+              39,
+              42,
+              66
+            ],
+            "triple_exact": true,
+            "triple_roots": [
+              9,
+              21,
+              38,
+              39,
+              42,
+              66
+            ],
+            "triple_tuple": [
+              39,
+              39,
+              60
+            ]
+          },
+          "flint_scale": 18,
+          "formula_matches_flint_up_to_scalar": true,
+          "formula_ops": {
+            "A": 0,
+            "I": 0,
+            "M": 3,
+            "M+A": 3
+          },
+          "formula_terms": 22
+        },
+        "levels": [
+          {
+            "level": 2,
+            "representation": "exact interpolation at 0..degree",
+            "stored_degree_max": 3,
+            "symbolic_degree": 3,
+            "tuples": 3
+          },
+          {
+            "level": 3,
+            "representation": "exact interpolation at 0..degree",
+            "stored_degree_max": 9,
+            "symbolic_degree": 9,
+            "tuples": 4
+          },
+          {
+            "level": 4,
+            "representation": "exact interpolation at 0..degree",
+            "stored_degree_max": 27,
+            "symbolic_degree": 27,
+            "tuples": 5
+          },
+          {
+            "level": 5,
+            "representation": "F_p root polynomial (all roots in F_p)",
+            "stored_degree_max": 19,
+            "symbolic_degree": 81,
+            "tuples": 6
+          }
+        ],
+        "m": 6,
+        "negative_controls": [
+          {
+            "branch_omission_detected": true,
+            "branch_omission_target_lost": false,
+            "kernel_mutation_detected": true,
+            "kernel_mutation_key": [
+              0,
+              0,
+              3
+            ],
+            "pass": true,
+            "tangent_double_kernel_exact": true,
+            "wrong_target_rejected": true,
+            "wrong_target_x": 18
+          },
+          {
+            "branch_omission_detected": true,
+            "branch_omission_target_lost": true,
+            "kernel_mutation_detected": true,
+            "kernel_mutation_key": [
+              0,
+              0,
+              3
+            ],
+            "pass": true,
+            "tangent_double_kernel_exact": true,
+            "wrong_target_rejected": true,
+            "wrong_target_x": 33
+          },
+          {
+            "branch_omission_detected": true,
+            "branch_omission_target_lost": true,
+            "kernel_mutation_detected": true,
+            "kernel_mutation_key": [
+              0,
+              0,
+              3
+            ],
+            "pass": true,
+            "tangent_double_kernel_exact": true,
+            "wrong_target_rejected": true,
+            "wrong_target_x": 56
+          }
+        ],
+        "negative_controls_pass": true,
+        "no_pair_map": true,
+        "no_pair_x_scan": true,
+        "p": 67,
+        "r": 73,
+        "solver_path": "x-multiset resultant evaluation of F_m; target coordinates only until post-recovery row/K checks",
+        "solver_setup_ops": {
+          "A": 87351,
+          "I": 1693,
+          "M": 101214,
+          "M+A": 188565
+        },
+        "solver_total_below_sqrt": false,
+        "solver_total_ops": {
+          "A": 89800,
+          "I": 1979,
+          "M": 106632,
+          "M+A": 196432
+        },
+        "sqrt_r": 8.54400374531753,
+        "summation_degree": 243,
+        "summation_degree_below_sqrt": false,
+        "summation_degree_formula": "3^(5)",
+        "summation_degree_note": "summation_degree is the per-variable symbolic degree; total_degree upper bound is (m+1)*3^(m-1); total_degree_audit reports the generic scaling observation. For p <= degree, F_p root-reduced polynomials are used for intermediate levels",
+        "summation_polynomial_definition": "F_m(x_T|x1..xm)=Res_U(F_{m-1}(U|...),F_2(x_T|U,xm)); equivalent to S_{m+1}(x1..xm,-x_T)",
+        "targets": [
+          {
+            "branch_recovery_ops": {
+              "A": 1080,
+              "I": 270,
+              "M": 3105,
+              "M+A": 4185
+            },
+            "k_law_chain": {
+              "first_variation_mismatches": 0,
+              "second_variation_mismatches": 0,
+              "steps": [
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    9,
+                    9
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 18,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    18,
+                    9
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 27,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    27,
+                    72
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 26,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    26,
+                    72
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 25,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    25,
+                    72
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 24,
+                  "value_mismatches": 0
+                }
+              ],
+              "value_mismatches": 0
+            },
+            "k_step_verify_ops": {
+              "A": 691,
+              "I": 0,
+              "M": 1500,
+              "M+A": 2191
+            },
+            "ok": true,
+            "query_ops": {
+              "A": 2449,
+              "I": 286,
+              "M": 5418,
+              "M+A": 7867
+            },
+            "recovered_rows": [
+              9,
+              9,
+              9,
+              72,
+              72,
+              72
+            ],
+            "row_sum_mod_r": 24,
+            "scan_ops": {
+              "A": 678,
+              "I": 15,
+              "M": 804,
+              "M+A": 1482
+            },
+            "target_row": 24,
+            "target_x": 17,
+            "witness_x_tuple": [
+              39,
+              39,
+              39,
+              39,
+              39,
+              39
+            ],
+            "x_multisets_tested": 7,
+            "x_tuple_hits": 6
+          },
+          {
+            "branch_recovery_ops": {
+              "A": 360,
+              "I": 90,
+              "M": 1035,
+              "M+A": 1395
+            },
+            "k_law_chain": {
+              "first_variation_mismatches": 0,
+              "second_variation_mismatches": 0,
+              "steps": [
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    9,
+                    9
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 18,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    18,
+                    9
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 27,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    27,
+                    9
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 36,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    36,
+                    72
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 35,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    35,
+                    67
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 29,
+                  "value_mismatches": 0
+                }
+              ],
+              "value_mismatches": 0
+            },
+            "k_step_verify_ops": {
+              "A": 692,
+              "I": 0,
+              "M": 1500,
+              "M+A": 2192
+            },
+            "ok": true,
+            "query_ops": {
+              "A": 1703,
+              "I": 105,
+              "M": 3314,
+              "M+A": 5017
+            },
+            "recovered_rows": [
+              9,
+              9,
+              9,
+              9,
+              72,
+              67
+            ],
+            "row_sum_mod_r": 29,
+            "scan_ops": {
+              "A": 651,
+              "I": 14,
+              "M": 770,
+              "M+A": 1421
+            },
+            "target_row": 29,
+            "target_x": 32,
+            "witness_x_tuple": [
+              39,
+              39,
+              39,
+              39,
+              39,
+              60
+            ],
+            "x_multisets_tested": 7,
+            "x_tuple_hits": 6
+          },
+          {
+            "branch_recovery_ops": {
+              "A": 520,
+              "I": 130,
+              "M": 1495,
+              "M+A": 2015
+            },
+            "k_law_chain": {
+              "first_variation_mismatches": 0,
+              "second_variation_mismatches": 0,
+              "steps": [
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    9,
+                    9
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 18,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    18,
+                    9
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 27,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    27,
+                    65
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 19,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    19,
+                    65
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 11,
+                  "value_mismatches": 0
+                },
+                {
+                  "first_variation_mismatches": 0,
+                  "inputs": [
+                    11,
+                    25
+                  ],
+                  "second_variation_mismatches": 0,
+                  "sum": 36,
+                  "value_mismatches": 0
+                }
+              ],
+              "value_mismatches": 0
+            },
+            "k_step_verify_ops": {
+              "A": 691,
+              "I": 0,
+              "M": 1500,
+              "M+A": 2191
+            },
+            "ok": true,
+            "query_ops": {
+              "A": 1889,
+              "I": 148,
+              "M": 3822,
+              "M+A": 5711
+            },
+            "recovered_rows": [
+              9,
+              9,
+              9,
+              65,
+              65,
+              25
+            ],
+            "row_sum_mod_r": 36,
+            "scan_ops": {
+              "A": 678,
+              "I": 17,
+              "M": 818,
+              "M+A": 1496
+            },
+            "target_row": 36,
+            "target_x": 55,
+            "witness_x_tuple": [
+              39,
+              39,
+              39,
+              39,
+              39,
+              60
+            ],
+            "x_multisets_tested": 7,
+            "x_tuple_hits": 5
+          }
+        ],
+        "total_degree_below_sqrt": false,
+        "total_degree_formula": "(6+1)*3^(5)",
+        "total_degree_upper_bound": 1701,
+        "with_full_k_audit": {
+          "A": 848021,
+          "I": 2015,
+          "M": 1736643,
+          "M+A": 2584664
+        },
+        "with_k2_recovery": {
+          "A": 89802,
+          "I": 1979,
+          "M": 106650,
+          "M+A": 196452
+        },
+        "worst_query_ops": {
+          "A": 2449,
+          "I": 286,
+          "M": 5418,
+          "M+A": 7867
+        }
+      },
+      "fixture_sums": {
+        "files": 12,
+        "mismatches": [],
+        "sha256sums_sha256": "245e8d1b2a0d565a15933f58ce668ee25fac07ed413023135accaf9286cbb022",
+        "verified": true
+      },
+      "full_405": {
+        "accepted_hash": "d81f771e93d1688731fd96c154f89d3bb1450ea2dc12a988f10922d9fabb9869",
+        "computed": true,
+        "expected_labels": [
+          [
+            25,
+            0
+          ],
+          [
+            0,
+            57
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "hash_exact": true,
+        "labels": [
+          [
+            25,
+            0
+          ],
+          [
+            0,
+            57
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "labels_exact": true,
+        "output_sha256": "d81f771e93d1688731fd96c154f89d3bb1450ea2dc12a988f10922d9fabb9869",
+        "pairs": 5329
+      },
+      "k2_setup": {
+        "A": 2,
+        "M": 18,
+        "cache_hits": 0,
+        "interval_hits": 0,
+        "k_law_adds": 0,
+        "total": 20
+      },
+      "k_law_global_audit": {
+        "exhaustive": true,
+        "first_variation_mismatches": 0,
+        "ops": {
+          "A": 758219,
+          "I": 36,
+          "M": 1629993,
+          "M+A": 2388212
+        },
+        "pairs_checked": 5329,
+        "second_variation_mismatches": 0,
+        "sparse_entries": 48,
+        "value_mismatches": 0
+      },
+      "p": 67,
+      "r": 73,
+      "sqrt_r": 8.54400374531753,
+      "state_and_labels": {
+        "fixture": "p67",
+        "label_projection_checked": 3,
+        "label_projection_matches": 3,
+        "state33": {
+          "lambda": 33,
+          "matches_stored_state": true,
+          "mismatch_count": 0,
+          "omega": 64,
+          "omega_sq": 8
+        }
+      }
+    }
+  },
+  "formal_results_sha256": "0eb51e23e50c25f1a9d8641404046b1a5d8fea81b66a65f31c64e49bb3d6eecc",
+  "formal_results_unchanged": true,
+  "quick": false,
+  "resource": {
+    "peak_rss_kib": 351384,
+    "wall_seconds": 18.774388
+  },
+  "total_degree_audit": {
+    "5": {
+      "exact_upper_bound_hit": false,
+      "observed_total_degree": 425,
+      "ops": {
+        "A": 2316363,
+        "I": 57457,
+        "M": 3781090,
+        "M+A": 6097453
+      },
+      "test_target_x": 1920,
+      "test_xs": [
+        1234,
+        5678,
+        9101,
+        1213,
+        1415
+      ],
+      "top_coefficient": 8207,
+      "upper_bound": 486
+    },
+    "6": {
+      "exact_upper_bound_hit": false,
+      "observed_total_degree": 1519,
+      "ops": {
+        "A": 47870838,
+        "I": 619474,
+        "M": 64051591,
+        "M+A": 111922429
+      },
+      "test_target_x": 1920,
+      "test_xs": [
+        1234,
+        5678,
+        9101,
+        1213,
+        1415,
+        1617
+      ],
+      "top_coefficient": 12749,
+      "upper_bound": 1701
+    }
+  },
+  "verdict": {
+    "complete_solver_work_below_sqrt": false,
+    "exact_summation_and_blind_solve": "Verified",
+    "per_variable_degree_below_sqrt": {
+      "p15": {
+        "5": true,
+        "6": false
+      },
+      "p313": {
+        "5": false,
+        "6": false
+      },
+      "p67": {
+        "5": false,
+        "6": false
+      }
+    },
+    "sub_sqrt_verdict": "Refuted for total degree and charged work on all fixtures (generic scaling observed 425/1519; upper bound 486/1701); only the m=5 per-variable degree 81 is below sqrt(16693)=129.201",
+    "symbolic_degree_m5_m6": [
+      81,
+      243
+    ],
+    "total_degree_below_sqrt": {
+      "p15": {
+        "5": false,
+        "6": false
+      },
+      "p313": {
+        "5": false,
+        "6": false
+      },
+      "p67": {
+        "5": false,
+        "6": false
+      }
+    },
+    "total_degree_observed_m5_m6": [
+      425,
+      1519
+    ],
+    "total_degree_upper_bound_m5_m6": [
+      486,
+      1701
+    ],
+    "work_note": "charged F_p M+A includes kernel, interpolation bases, all stored F_{m-1} resultants, scan, branch recovery and K-step verification; it is far above sqrt(r) on all cases"
+  },
+  "versions": {
+    "flint": "0.9.0",
+    "python": "3.14.10"
+  }
+}
