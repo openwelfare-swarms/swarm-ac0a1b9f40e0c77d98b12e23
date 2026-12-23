@@ -1,0 +1,665 @@
+{
+  "fixture_dir": "../majorplayer-chair/artifacts/finite-ring-tables-67-313-16693",
+  "fixtures": {
+    "p15": {
+      "H_degree": 24,
+      "base": {
+        "bitset_rotations_for_chosen": 120,
+        "covered": 16693,
+        "row_count": 24,
+        "rows": [
+          362,
+          432,
+          2478,
+          3503,
+          3868,
+          4922,
+          5128,
+          5372,
+          5826,
+          5927,
+          6399,
+          7364,
+          7768,
+          9047,
+          10235,
+          10334,
+          12000,
+          12004,
+          12335,
+          12463,
+          15226,
+          15383,
+          15682,
+          16258
+        ],
+        "selection_integer_work": {
+          "bitset_rotations": 465000,
+          "candidate_checks": 4625,
+          "combinatorial_lower_bound": 6,
+          "search_seed": 1239
+        },
+        "x_values": [
+          789,
+          1054,
+          2464,
+          3105,
+          10219,
+          13622,
+          15639,
+          16280
+        ]
+      },
+      "common_gcd_degrees": [
+        99,
+        58,
+        105
+      ],
+      "core_kernel_terms": 22,
+      "exact_direct_system_solve": true,
+      "forward_A2_degree": 4608,
+      "k_law": {
+        "recovery_charge": {
+          "add": 28125,
+          "inversions": 36,
+          "mul": 30429,
+          "total": 58554
+        },
+        "sparse_entries": 48,
+        "value_mismatches": 0,
+        "variation_mismatches": 0
+      },
+      "k_recovery_M_A_I": [
+        30429,
+        28125,
+        36
+      ],
+      "no_x_multiset_traversal": true,
+      "output_checks": {
+        "label_values": {
+          "label_projection_scale": "1/2 from the stored 33->405 bilinear map",
+          "label_values_checked": 3,
+          "label_values_matches": 3
+        },
+        "state33": {
+          "omega": 5153,
+          "state_coordinates": 33,
+          "state_mismatches": 0
+        }
+      },
+      "p": 16477,
+      "pair_poly_degree": 192,
+      "r": 16693,
+      "setup_charge_M_A_I": [
+        49871893,
+        57122545,
+        117688
+      ],
+      "setup_kernel_charge": [
+        5,
+        0,
+        0
+      ],
+      "setup_plus_query_below_sqrt": false,
+      "setup_plus_query_plus_k_recovery_M_A_I": [
+        56627570,
+        63634437,
+        132864
+      ],
+      "setup_plus_worst_query_M_A_I": [
+        56597141,
+        63606312,
+        132828
+      ],
+      "sqrt_r": 129.201393,
+      "targets": [
+        {
+          "B2_degree": 576,
+          "common_gcd_degree": 99,
+          "common_root_count": 49,
+          "intermediate_x": {
+            "u1": 2855,
+            "u2": 1423,
+            "u3": 3494,
+            "x": [
+              13622,
+              13622,
+              789,
+              3105,
+              789
+            ]
+          },
+          "k_chain": {
+            "first_variation_mismatches": 0,
+            "second_variation_mismatches": 0,
+            "value_mismatches": 0
+          },
+          "ok": true,
+          "query_charge": {
+            "add": 6194233,
+            "inv": 15175,
+            "mul": 6427180
+          },
+          "recovered_rows": [
+            9047,
+            12335,
+            10235,
+            16258,
+            7768
+          ],
+          "row_sum_mod_r": 5564,
+          "secret": 5564,
+          "target_x": 15943
+        },
+        {
+          "B2_degree": 576,
+          "common_gcd_degree": 58,
+          "common_root_count": 28,
+          "intermediate_x": {
+            "u1": 8124,
+            "u2": 254,
+            "u3": 444,
+            "x": [
+              3105,
+              16280,
+              15639,
+              3105,
+              13622
+            ]
+          },
+          "k_chain": {
+            "first_variation_mismatches": 0,
+            "second_variation_mismatches": 0,
+            "value_mismatches": 0
+          },
+          "ok": true,
+          "query_charge": {
+            "add": 4554229,
+            "inv": 15244,
+            "mul": 4740494
+          },
+          "recovered_rows": [
+            16258,
+            5927,
+            5372,
+            5128,
+            9047
+          ],
+          "row_sum_mod_r": 8346,
+          "secret": 8346,
+          "target_x": 1410
+        },
+        {
+          "B2_degree": 576,
+          "common_gcd_degree": 105,
+          "common_root_count": 54,
+          "intermediate_x": {
+            "u1": 1013,
+            "u2": 386,
+            "u3": 10667,
+            "x": [
+              16280,
+              16280,
+              13622,
+              3105,
+              3105
+            ]
+          },
+          "k_chain": {
+            "first_variation_mismatches": 0,
+            "second_variation_mismatches": 0,
+            "value_mismatches": 0
+          },
+          "ok": true,
+          "query_charge": {
+            "add": 6483767,
+            "inv": 15140,
+            "mul": 6725248
+          },
+          "recovered_rows": [
+            5927,
+            5927,
+            9047,
+            16258,
+            16258
+          ],
+          "row_sum_mod_r": 3338,
+          "secret": 3338,
+          "target_x": 801
+        }
+      ],
+      "total_with_k_below_sqrt": false,
+      "worst_query_charge": {
+        "add": 6483767,
+        "inv": 15140,
+        "mul": 6725248
+      }
+    },
+    "p313": {
+      "H_degree": 9,
+      "base": {
+        "bitset_rotations_for_chosen": 45,
+        "covered": 349,
+        "row_count": 9,
+        "rows": [
+          47,
+          70,
+          115,
+          150,
+          152,
+          164,
+          225,
+          228,
+          245
+        ],
+        "selection_integer_work": {
+          "bitset_rotations": 90,
+          "candidate_checks": 2,
+          "combinatorial_lower_bound": 3,
+          "search_seed": 1239
+        },
+        "x_values": [
+          14,
+          28,
+          304
+        ]
+      },
+      "common_gcd_degrees": [
+        33,
+        41,
+        43
+      ],
+      "core_kernel_terms": 22,
+      "exact_direct_system_solve": true,
+      "forward_A2_degree": 243,
+      "k_law": {
+        "recovery_charge": {
+          "add": 28125,
+          "inversions": 36,
+          "mul": 30213,
+          "total": 58338
+        },
+        "sparse_entries": 48,
+        "value_mismatches": 0,
+        "variation_mismatches": 0
+      },
+      "k_recovery_M_A_I": [
+        30213,
+        28125,
+        36
+      ],
+      "no_x_multiset_traversal": true,
+      "output_checks": {
+        "label_values": {
+          "label_projection_scale": "1/2 from the stored 33->405 bilinear map",
+          "label_values_checked": 3,
+          "label_values_matches": 3
+        },
+        "state33": {
+          "omega": 122,
+          "state_coordinates": 33,
+          "state_mismatches": 0
+        }
+      },
+      "p": 313,
+      "pair_poly_degree": 27,
+      "r": 349,
+      "setup_charge_M_A_I": [
+        206370,
+        187972,
+        2657
+      ],
+      "setup_kernel_charge": [
+        5,
+        0,
+        0
+      ],
+      "setup_plus_query_below_sqrt": false,
+      "setup_plus_query_plus_k_recovery_M_A_I": [
+        525882,
+        482951,
+        3701
+      ],
+      "setup_plus_worst_query_M_A_I": [
+        495669,
+        454826,
+        3665
+      ],
+      "sqrt_r": 18.681542,
+      "targets": [
+        {
+          "B2_degree": 81,
+          "common_gcd_degree": 33,
+          "common_root_count": 13,
+          "intermediate_x": {
+            "u1": 26,
+            "u2": 28,
+            "u3": 114,
+            "x": [
+              14,
+              28,
+              14,
+              304,
+              14
+            ]
+          },
+          "k_chain": {
+            "first_variation_mismatches": 0,
+            "second_variation_mismatches": 0,
+            "value_mismatches": 0
+          },
+          "ok": true,
+          "query_charge": {
+            "add": 176628,
+            "inv": 1060,
+            "mul": 195124
+          },
+          "recovered_rows": [
+            152,
+            115,
+            152,
+            245,
+            150
+          ],
+          "row_sum_mod_r": 116,
+          "secret": 116,
+          "target_x": 127
+        },
+        {
+          "B2_degree": 81,
+          "common_gcd_degree": 41,
+          "common_root_count": 22,
+          "intermediate_x": {
+            "u1": 51,
+            "u2": 5,
+            "u3": 201,
+            "x": [
+              14,
+              14,
+              28,
+              28,
+              14
+            ]
+          },
+          "k_chain": {
+            "first_variation_mismatches": 0,
+            "second_variation_mismatches": 0,
+            "value_mismatches": 0
+          },
+          "ok": true,
+          "query_charge": {
+            "add": 246840,
+            "inv": 991,
+            "mul": 268069
+          },
+          "recovered_rows": [
+            47,
+            47,
+            115,
+            164,
+            150
+          ],
+          "row_sum_mod_r": 174,
+          "secret": 174,
+          "target_x": 217
+        },
+        {
+          "B2_degree": 81,
+          "common_gcd_degree": 43,
+          "common_root_count": 21,
+          "intermediate_x": {
+            "u1": 51,
+            "u2": 5,
+            "u3": 239,
+            "x": [
+              14,
+              14,
+              28,
+              14,
+              304
+            ]
+          },
+          "k_chain": {
+            "first_variation_mismatches": 0,
+            "second_variation_mismatches": 0,
+            "value_mismatches": 0
+          },
+          "ok": true,
+          "query_charge": {
+            "add": 266854,
+            "inv": 1008,
+            "mul": 289299
+          },
+          "recovered_rows": [
+            150,
+            150,
+            70,
+            152,
+            245
+          ],
+          "row_sum_mod_r": 69,
+          "secret": 69,
+          "target_x": 20
+        }
+      ],
+      "total_with_k_below_sqrt": false,
+      "worst_query_charge": {
+        "add": 266854,
+        "inv": 1008,
+        "mul": 289299
+      }
+    },
+    "p67": {
+      "H_degree": 6,
+      "base": {
+        "bitset_rotations_for_chosen": 30,
+        "covered": 73,
+        "row_count": 6,
+        "rows": [
+          21,
+          22,
+          30,
+          34,
+          53,
+          59
+        ],
+        "selection_integer_work": {
+          "bitset_rotations": 30,
+          "candidate_checks": 1,
+          "combinatorial_lower_bound": 2,
+          "search_seed": 1239
+        },
+        "x_values": [
+          6,
+          25
+        ]
+      },
+      "common_gcd_degrees": [
+        24,
+        19,
+        27
+      ],
+      "core_kernel_terms": 22,
+      "exact_direct_system_solve": true,
+      "forward_A2_degree": 72,
+      "k_law": {
+        "recovery_charge": {
+          "add": 28125,
+          "inversions": 36,
+          "mul": 29997,
+          "total": 58122
+        },
+        "sparse_entries": 48,
+        "value_mismatches": 0,
+        "variation_mismatches": 0
+      },
+      "k_recovery_M_A_I": [
+        29997,
+        28125,
+        36
+      ],
+      "no_x_multiset_traversal": true,
+      "output_checks": {
+        "label_values": {
+          "label_projection_scale": "1/2 from the stored 33->405 bilinear map",
+          "label_values_checked": 3,
+          "label_values_matches": 3
+        },
+        "state33": {
+          "omega": 8,
+          "state_coordinates": 33,
+          "state_mismatches": 0
+        }
+      },
+      "p": 67,
+      "pair_poly_degree": 12,
+      "r": 73,
+      "setup_charge_M_A_I": [
+        24602,
+        20242,
+        595
+      ],
+      "setup_kernel_charge": [
+        5,
+        0,
+        0
+      ],
+      "setup_plus_query_below_sqrt": false,
+      "setup_plus_query_plus_k_recovery_M_A_I": [
+        113110,
+        100545,
+        980
+      ],
+      "setup_plus_worst_query_M_A_I": [
+        83113,
+        72420,
+        944
+      ],
+      "sqrt_r": 8.544004,
+      "targets": [
+        {
+          "B2_degree": 36,
+          "common_gcd_degree": 24,
+          "common_root_count": 11,
+          "intermediate_x": {
+            "u1": 35,
+            "u2": 2,
+            "u3": 17,
+            "x": [
+              25,
+              25,
+              25,
+              6,
+              25
+            ]
+          },
+          "k_chain": {
+            "first_variation_mismatches": 0,
+            "second_variation_mismatches": 0,
+            "value_mismatches": 0
+          },
+          "ok": true,
+          "query_charge": {
+            "add": 43241,
+            "inv": 396,
+            "mul": 49027
+          },
+          "recovered_rows": [
+            30,
+            30,
+            30,
+            59,
+            21
+          ],
+          "row_sum_mod_r": 24,
+          "secret": 24,
+          "target_x": 17
+        },
+        {
+          "B2_degree": 36,
+          "common_gcd_degree": 19,
+          "common_root_count": 11,
+          "intermediate_x": {
+            "u1": 35,
+            "u2": 1,
+            "u3": 29,
+            "x": [
+              25,
+              25,
+              6,
+              25,
+              6
+            ]
+          },
+          "k_chain": {
+            "first_variation_mismatches": 0,
+            "second_variation_mismatches": 0,
+            "value_mismatches": 0
+          },
+          "ok": true,
+          "query_charge": {
+            "add": 30237,
+            "inv": 358,
+            "mul": 34764
+          },
+          "recovered_rows": [
+            21,
+            21,
+            59,
+            22,
+            59
+          ],
+          "row_sum_mod_r": 36,
+          "secret": 36,
+          "target_x": 55
+        },
+        {
+          "B2_degree": 36,
+          "common_gcd_degree": 27,
+          "common_root_count": 9,
+          "intermediate_x": {
+            "u1": 42,
+            "u2": 0,
+            "u3": 6,
+            "x": [
+              25,
+              25,
+              25,
+              6,
+              6
+            ]
+          },
+          "k_chain": {
+            "first_variation_mismatches": 0,
+            "second_variation_mismatches": 0,
+            "value_mismatches": 0
+          },
+          "ok": true,
+          "query_charge": {
+            "add": 52178,
+            "inv": 349,
+            "mul": 58511
+          },
+          "recovered_rows": [
+            21,
+            22,
+            30,
+            34,
+            53
+          ],
+          "row_sum_mod_r": 14,
+          "secret": 14,
+          "target_x": 61
+        }
+      ],
+      "total_with_k_below_sqrt": false,
+      "worst_query_charge": {
+        "add": 52178,
+        "inv": 349,
+        "mul": 58511
+      }
+    }
+  },
+  "method": "direct resultant gcd of forward/backward m=5 summation system",
+  "schema": "s5-summation-system-solve-v1"
+}
