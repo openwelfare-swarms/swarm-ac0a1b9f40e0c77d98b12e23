@@ -248,6 +248,67 @@ ranks unresolved. No sub-\(r^2\) claim follows.
   unrestricted evaluator and a universal quadratic lower bound for the
   structured tables both remain open.
 
+### Exact fibre form and corrected projection validation
+
+Choose \(s=L_0(h,j)\) and \(t=L_1(h,j)\). The advisor derived the exact
+linear forms
+\[
+\begin{array}{c|cc}
+(p,r)&L_2(s,t)&L_3(s,t)\\ \hline
+(19,13)&10s+4t&4s+3t\\
+(37,31)&5s+6t&6s+26t
+\end{array}
+\]
+modulo \(r\), and
+\[
+A(s)=\sum_{t=0}^{r-1}F(t)\otimes F(L_2(s,t))\otimes F(L_3(s,t)),
+\qquad
+S=\sum_s F(s)\otimes A(s).
+\]
+The derivative channels use \(dF\) in the corresponding factor. Thus
+\(A(s)\) has dimension 27, the combined free-factor dimension is 108, and
+only the \(O(r)\) tables \(F,dF\) are input data; the remaining quadratic is
+the computation of \(A(s)\), not an independent \(r^2\) input table.
+
+For independent scalar factors the all-fibre paired-input coefficient
+matrix is a permutation matrix of rank \(r^2\), the full four-factor
+contraction has rank \(r^2\), and a fixed-pair cyclic-convolution
+decomposition needs \(r\) length-\(r\) channels. Arbitrary linear forms have
+flattening rank \(r^{\rho_{01}+\rho_{23}-\rho_{0123}}\). For the supplied
+structured tables these are obstructions to those families, not a universal
+lower bound.
+
+The unoptimized fibre evaluator costs \(144r^2+405r\) multiplies and
+\(108r^2+405r\) additions (r=13: 29,601/23,517; r=31: 150,939/116,343).
+The corrected three-label projection evaluator costs \(48r^2+99r\)
+base-field operations (9,399 and 49,197), but remains quadratic.
+
+With the corrected \(H\) over \(u^2=2\) and the p-specific labels, the raw
+outputs are
+\[
+p=19:\ ((6,0),(0,7),(0,0)),\qquad
+p=37:\ ((4,0),(0,6),(0,28)).
+\]
+The projection M has base-field rank 6 and extension-field rank 3; the
+projected inner weight has rank 4 at r=13 and 6 at r=31, and the three-label
+fibre output has rank 5 and 6. It reduces numerical rank but not the fibre
+class count: 13/13 and 31/31, with 0 joint-label collisions.
+
+The H16 quotient has \(57(33)+4(37)=2,029\) coordinates and satisfies
+\[
+\ker Q\subseteq\ker O_{405}\subseteq\ker(M\circ O_{405}),
+\]
+so it is sufficient for the projected output conditional on the recorded
+\(O_{405}=\widehat O\circ Q\) factorization. It is not established to be
+minimal for \(M\), and the 61 contributor buckets and \(r\) full-box fibres
+are different domains. \(\beta\) does not enter the H16 bucket identity;
+it enters the one-dimensional collapse and the linear-form rows.
+
+The open questions are now: (i) whether the actual structured \(F,dF\) tables
+permit an \(o(r^2)\) computation of \(A(s)\), (ii) an exact lower bound for
+that structured family, and (iii) whether \(M\circ O\) merges any H16
+quotient classes.
+
 ## Exact three-label map attachment
 
 Write \(\mathbb F_{p^2}=\mathbb F_p[u]/(u^2-n)\), with pairs \((a,b)\)
