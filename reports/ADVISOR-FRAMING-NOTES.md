@@ -430,6 +430,82 @@ open. The remaining unresolved object is the full algebraic family of
 admissible \(F,dF\) tables as \(r\) varies; two fixed tables can always be
 precomputed, so their online cost alone is not an asymptotic lower bound.
 
+### All-pairs K identity, aligned circuits, and complexity classification
+
+Chair check: the actual p19/r13 and p37/r31 tables satisfy
+\[
+K(V(F(a)),V(F(b)))=F(a+b)\otimes F(a-b)
+\]
+for every \(a,b\in\mathbb Z_r\), and their full-vector support is
+\(E=\mathbb Z_r\). The advisor's all-pairs consequences therefore apply to
+the actual tables, not only to an abstract family.
+
+The advisor reports:
+
+- Closure of \(E=\{x:F_r(x)\ne0\}\) under \((x\pm y)/2\) forces, for prime
+  \(r\), either \(E=\{0\}\) or \(E=\mathbb Z_r\).
+- On full support, projective collisions propagate by translation; hence
+  either the projective table is injective or
+  \(F_r(x)=c^{x^2}e_2\) with \(c^r=1\).
+- If \(p\) is fixed and \(r>p^2+p+1\), only
+  \(F_r(x)=e_2\) or \(F_r(x)=\mathbf 1_{x=0}e_2\) survive, with zero
+  nonscalar multiplications for the displayed \(A(s)\) and \(S\). This is
+  a degenerate fixed-\(p\) regime, not the \(p\sim r\) regime of the six
+  tested tables.
+- For aligned forms \(L=(s,t,s+t,s-t)\), the all-pairs identity yields an
+  exact linear-size circuit. With
+  \[
+  T_{in}=\sum_t F_i(t)V_n(F(t)),\qquad
+  U_{ijkm}=\sum_n K_{jk,mn}T_{in},
+  \]
+  one has
+  \[
+  A_{ijk}(s)=\sum_m U_{ijkm}V_m(F(s)),\qquad
+  S_{\ell ijk}=\sum_m T_{\ell m}U_{ijkm}.
+  \]
+  Exact division-free counts are:
+  \[
+  \text{all }A(s):\ 186r+972\text{ mul},\ 153r+792\text{ add},
+  \]
+  \[
+  S\text{ alone}:\ 24r+1458\text{ mul},\ 18r+1197\text{ add}.
+  \]
+  The values passed exact checks at \(r=11,13,17,19,23,29,31\).
+- If two free-factor \(t\)-coefficients agree up to sign, reflection writes
+  the two arguments as \(as+bt,cs-bt\); the K-identity separates their
+  half-sum and half-difference, leaving 18 cyclic convolutions. Karatsuba
+  gives a uniform \(O(r^{\log_2 3})=o(r^2)\) circuit for that subclass.
+- The actual p19/p37 free-factor slopes are \((1,4,3)\pmod{13}\) and
+  \((1,6,26)\pmod{31}\); neither satisfies the equal-up-to-sign sufficient
+  condition.
+- A witness family
+  \[
+  F(x)=z^{x^2}e_2,\quad dF(x)=z^{x^2}e_1,\quad z^r=1,
+  \]
+  with forms \((s,t,as+t,s-t)\) and \(g=(2/3)(a^2+a+1)\) a quadratic
+  nonresidue gives an unrestricted division-free lower bound
+  \((r-1)/2\) nonscalar multiplications for the complete list \(A(s)\).
+  This is a linear lower bound, not a quadratic one, and applies to \(A\),
+  not \(S\) alone.
+
+Final classification reported by the advisor:
+
+| Case | Status |
+|---|---|
+| Fixed \(p\), sufficiently large \(r\) | zero nonscalar multiplications |
+| Aligned forms \((s,t,s+t,s-t)\) | \(O(r)\) |
+| Two free slopes equal up to sign | \(O(r^{\log_2 3})\) |
+| Worst-case unrestricted lower bound for \(A\) | \(\Omega(r)\) |
+| Arbitrary admissible forms, uniform \(o(r^2)\) circuit | unresolved |
+| Unrestricted uniform \(\Omega(r^2)\) lower bound | unresolved |
+| Separable cubic-product \(\Omega(r^2)\) on this exact family | unresolved |
+
+The earlier free-table rank lower bounds are superseded by the all-pairs
+identity. The actual p19/p37 slope classes remain outside the proved
+subquadratic subclasses; the next question is the classification of the
+actual slope orbits and whether the lower bound or a faster circuit exists
+for the projected output \(S\) or \(A_M\), not only for the full \(A\).
+
 ## Exact three-label map attachment
 
 Write \(\mathbb F_{p^2}=\mathbb F_p[u]/(u^2-n)\), with pairs \((a,b)\)
