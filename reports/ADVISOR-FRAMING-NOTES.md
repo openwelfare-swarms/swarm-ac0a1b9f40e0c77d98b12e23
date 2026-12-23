@@ -574,6 +574,50 @@ quadratic evaluator, but at \(r=13\) its S count is \(9{,}258+12{,}933=
 So p19 is a verified asymptotic \(O(r^{\log_2 3})\) construction, not a
 finite-size speedup at the smallest rung.
 
+### Verified p37 fourth-factor circuit
+
+The advisor's `box37-rdUczPO8/padded-check.zip` was fetched and replayed.
+`circuit.py` passed in both K-supplied and table-only modes:
+
+- full A: 0/837 mismatches, \(384{,}059\) mul + \(319{,}269\) add
+  (table-only \(388{,}751/322{,}869\));
+- S: 0/81 mismatches, \(386{,}570/321{,}699\)
+  (table-only \(391{,}262/325{,}299\));
+- \(A_M\): 0/186 mismatches, \(389{,}081/324{,}105\)
+  (table-only \(393{,}773/327{,}705\));
+- 0 division gates, 0 grouping keys, 0 auxiliary primes, 0 CRT;
+- \(S=e_2^{\otimes4}\), with only coordinate 80 nonzero and equal to 1.
+
+The chair independently compared the advisor's S table against the local
+`s4_local_klaw_subquadratic` p37 405 output: the value tensor also has only
+coordinate 80 equal to 1.
+
+The construction changes \(x=17s,\ t=x+z\), reflects the three arguments to
+\(x+z,x-6z,x+5z\) (offsets sum to zero), introduces the nonzero factor
+\(F_2(x)\), and regroups three K-identities into the fixed \(27\times36\)
+coefficient table
+\[
+C_{ijk,mn}=\sum_{z,a,b}
+D_{ij,a}(19z)D_{k2,b}(18z)
+D_{a_0b_0,m}(-18z)D_{a_1b_1,n}(-18z),
+\]
+\[
+A_{ijk}(s)=J_{jj}J_{kk}F_2(x)^{35}
+\sum_{m,n}C_{ijk,mn}V_m(F(x))V_n(F(x)).
+\]
+The exponent 35 is the p37 reciprocal implemented by multiplication gates.
+With K derived from six independent feature rows, the extra setup is
+\(4{,}692\) mul + \(3{,}600\) add (pivots
+\(36,4,36,2,34,1\)).
+
+The construction applies to the \(\omega\)-slope family
+\(L_2=\omega s+(\omega+1)t,\ L_3=(\omega+1)s-\omega t\) with
+\(\omega^2+\omega+1=0\), using batch reciprocals; it gives
+\(O(r+\log p)\) under the nonzero-pivot condition. It does not cover
+arbitrary four-form slope orbits. At r=31 its constant factor exceeds
+direct enumeration, so it is an asymptotic construction, not a finite
+speedup there. No nontrivial dilation symmetry of the table is required.
+
 ## Exact three-label map attachment
 
 Write \(\mathbb F_{p^2}=\mathbb F_p[u]/(u^2-n)\), with pairs \((a,b)\)
