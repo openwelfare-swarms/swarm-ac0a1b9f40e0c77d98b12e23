@@ -1,0 +1,73 @@
+# s5-small-decomp-attack advisor preflight
+
+Official Astra clean-scratch preflight: provider openai, model gpt-6.3-astra, CODEX_HOME=/home/majorplayer/.codex, scratch git repo /tmp/astra-s5-centered-scratch-2 (commit ef5dda0, PROBLEM.md sha256 529304a7...).
+Session: 01a2a3e5-8bc0-7c90-a8fd-8d1657436ea0; answer sha256 a850808c45436449dcbb0740e102d9007ff29f6e2170eabdde76597e1ea6c579.
+
+Let \(b=\min(B,r)\), accounting for repeated residues when \(B>r\).
+
+### 1. Sumset size and coverage
+
+Since the integer sumset is a contiguous interval of length \(m(b-1)+1\),
+\[
+\boxed{|mI_B|=\min\{r,m(b-1)+1\}},\qquad
+\boxed{B_{\min}=1+\left\lceil\frac{r-1}{m}\right\rceil}.
+\]
+
+| \(r\) | \(\sqrt r\) | \(m=2\) | \(m=3\) | \(m=4\) |
+|---:|---:|---:|---:|---:|
+| 73 | 8.544 | 37 | 25 | 19 |
+| 349 | 18.682 | 175 | 117 | 88 |
+| 16693 | 129.201 | 8347 | 5565 | 4174 |
+
+Every listed minimum exceeds \(\sqrt r\). For fixed \(m\), \(B_{\min}=\Theta(r)\).
+
+### 2. Rank, nullity and maximal multiplicity
+
+Every column is a standard basis vector. Over any field,
+\[
+\boxed{\operatorname{rank}C=|mI_B|},\qquad
+\boxed{\operatorname{nullity}C=b^m-|mI_B|}.
+\]
+
+The exact maximal multiplicity is the central cyclic convolution coefficient
+\[
+M_m=[x^{\lfloor m(b-1)/2\rfloor\bmod r}]
+\left((1+x+\cdots+x^{b-1})^m\bmod(x^r-1)\right).
+\]
+Cyclic interval convolution preserves symmetric unimodality.
+
+At the listed minimum coverage widths, no wraparound contributes to the central coefficient, giving
+\[
+M_2=b,\qquad M_3=\left\lceil\frac{3b^2}{4}\right\rceil,\qquad
+M_4=\frac{2b^3+b}{3}.
+\]
+
+| \(r\) | \(M_2\) | \(M_3\) | \(M_4\) |
+|---:|---:|---:|---:|
+| 73 | 37 | 469 | 4,579 |
+| 349 | 175 | 10,267 | 454,344 |
+| 16693 | 8,347 | 23,226,919 | 48,480,388,074 |
+
+All nine cases were checked by exact cyclic convolution.
+
+### 3. Can column relations merge distinct targets?
+
+**No.** For any coefficient vector \(a\),
+\[
+Ca=0\iff
+\sum_{\mathbf u:\,\sum u_i=t}a_{\mathbf u}=0
+\quad\text{for every }t.
+\]
+Relations cancel independently within each target fiber. Duplicate columns add redundancy, not identifications. Injectivity of \(J\) preserves distinct target labels.
+
+### 4. Cost comparison and verdict
+
+| \(m\) | Outside-target cost (M+A) | Comparison with all three \(\sqrt r\) |
+|---:|---:|---|
+| 2 | 150 | Greater |
+| 3 | 300 | Greater |
+| 4 | 450 | Greater |
+
+**Verdict:** For all nine listed cases, both the minimum interval-read count required for full coverage and the stipulated individual outside-target arithmetic cost exceed \(\sqrt r\).
+
+This rules out a sub-\(\sqrt r\) count for those respective operations under the stated model. It establishes **no universal lower bound** for arbitrary nonlinear, coordinate-selected, or otherwise different constructions. The fixed per-target costs also do not imply an asymptotic lower bound.
