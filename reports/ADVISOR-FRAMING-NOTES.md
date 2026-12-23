@@ -618,6 +618,46 @@ arbitrary four-form slope orbits. At r=31 its constant factor exceeds
 direct enumeration, so it is an asymptotic construction, not a finite
 speedup there. No nontrivial dilation symmetry of the table is required.
 
+### Fourth-factor centring classification
+
+The necessary and sufficient condition for the fourth-factor construction
+is affine collinearity of the three signed free rows. For
+\[
+L_0=s,\quad L_1=t,\quad L_2=as+bt,\quad L_3=cs+dt,
+\]
+and reflection signs \(e,g\in\{\pm1\}\), the criterion is
+\[
+ad-bc+ec-ga=0\pmod r
+\quad\Longleftrightarrow\quad
+\Delta_{23}-e\Delta_{13}+g\Delta_{12}=0.
+\]
+For \(r>3\), choose
+\[
+x=\frac{L_1+eL_2+gL_3}{3},\qquad z=eL_2-L_1.
+\]
+Both actual p19 and p37 configurations satisfy this for every choice of
+outer row. Their witnesses are:
+
+- p19: \(x=-2s,\ t=x+z\), giving \(L_1,-L_2,L_3=x+z,x-4z,x+3z\).
+- p37: \(x=17s,\ t=x+z\), giving \(L_1,-L_2,-L_3=x+z,x-6z,x+5z\).
+
+If the outer row is \(L_0=\alpha x+\beta z\), the resulting circuit is:
+
+| Outer-row condition | Reduction | Bound |
+|---|---|---|
+| \(\beta=0\) | independent \(z\)-moment | \(O(r+\log p)\) |
+| \(\alpha=0\) | independent \(x\)-moment | \(O(r+\log p)\) |
+| \(\alpha\beta\ne0\) | cyclic convolution | \(O(r^{\log_2 3}+\log p)\) |
+| no admissible signs | centring unavailable | other tests |
+
+For the mixed case the separated sum uses at most 972 scalar cyclic
+convolutions. The classification leaves residual signed S-orbits:
+at r=31, 36 of 4,199 remain outside the combined reported reductions
+(4,163 covered); at r=41, 350 of 13,196 remain (12,846 covered). An explicit
+p31 residual is \((s,t,2s+4t,4s+24t)\), which fails every tested centring,
+single-pair, double-pair and complete-layer reduction. It has the general
+\(O(r^2)\) upper bound but no unrestricted quadratic lower bound.
+
 ## Exact three-label map attachment
 
 Write \(\mathbb F_{p^2}=\mathbb F_p[u]/(u^2-n)\), with pairs \((a,b)\)
