@@ -1,0 +1,134 @@
+Input rows 4
+Irred Mon:9
+red Mon:0
+rank:4
+Input rows 1
+Irred Mon:8
+red Mon:8
+rank:1
+Input rows 1
+Irred Mon:7
+red Mon:4
+rank:1
+Input rows 2
+Irred Mon:7
+red Mon:3
+rank:1
+Input rows 1
+Irred Mon:6
+red Mon:6
+rank:0
+Input rows 3
+Irred Mon:64
+red Mon:62
+rank:3
+Input rows 2
+Irred Mon:15
+red Mon:13
+rank:2
+Input rows 5
+Irred Mon:15
+red Mon:14
+rank:2
+Input rows 3
+Irred Mon:13
+red Mon:14
+rank:1
+Input rows 2
+Irred Mon:12
+red Mon:15
+rank:0
+Input rows 7
+Irred Mon:134
+red Mon:63
+rank:7
+Input rows 15
+Irred Mon:144
+red Mon:91
+rank:9
+Input rows 10
+Irred Mon:46
+red Mon:54
+rank:4
+Input rows 11
+Irred Mon:41
+red Mon:53
+rank:3
+Input rows 10
+Irred Mon:38
+red Mon:56
+rank:2
+Input rows 7
+Irred Mon:37
+red Mon:54
+rank:1
+Input rows 3
+Irred Mon:36
+red Mon:51
+rank:0
+Input rows 16
+Irred Mon:138
+red Mon:202
+rank:10
+Input rows 32
+Irred Mon:94
+red Mon:139
+rank:13
+Input rows 40
+Irred Mon:81
+red Mon:122
+rank:8
+Input rows 20
+Irred Mon:223
+red Mon:128
+rank:5
+Input rows 30
+Irred Mon:364
+red Mon:449
+rank:17
+Input rows 40
+Irred Mon:459
+red Mon:447
+rank:27
+Input rows 103
+Irred Mon:500
+red Mon:801
+rank:66
+Input rows 160
+Irred Mon:459
+red Mon:1056
+rank:93
+Input rows 579
+Irred Mon:353
+red Mon:990
+rank:241
+Input rows 104
+Irred Mon:112
+red Mon:291
+rank:16
+Input rows 128
+Irred Mon:96
+red Mon:261
+rank:0
+Input rows 569
+Irred Mon:96
+red Mon:692
+rank:0
+Input rows 27
+Irred Mon:96
+red Mon:627
+rank:0
+Input rows 1
+Irred Mon:96
+red Mon:1200
+rank:0
+
+NF:1936 product criterion:11443, ext_product criterion:0
+[65535:3]2(83)s(82)s(81)s(80)s(79)s3(78)s(77)s(76)s(75)s(74)s(73)s(72)s(71)s(70)s(69)s(68)s(67)s(66)s(65)s(64)s(63)s(62)s(61)s(60)s(59)s(58)s(57)s(56)s(55)s(54)s(53)s(52)s(51)s(50)s(49)s4(48)s(47)s(46)s(45)s(44)s(43)s(42)s(41)s(40)s(39)s(38)s(37)s(36)s(35)s(34)s(33)s(32)s(31)s(30)s(29)s(28)s(27)s(26)s(25)s(24)s(23)s(22)s(21)s(20)s(19)s(18)s(17)s(16)s(15)s(14)s(13)s(12)s(11)s(10)s(9)s(8)s(7)s(6)s(5)s(4)s(3)s(2)sss
+(S:83)-----------------------------------------------------------------------------------
+0
+METRIC 84 96 0 5763 4
+(6t12+2t11-201t10+824t9-1575t8+1644t7-882t6+120t5+96t4-30t3-5t2+1) / (1-t)^8
+(6t4+50t3+31t2+8t+1) / (1-t)^0
+// dimension (affine) = 0
+// degree (affine)  = 96

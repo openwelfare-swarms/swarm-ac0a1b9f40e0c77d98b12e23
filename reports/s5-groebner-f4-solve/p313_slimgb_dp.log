@@ -1,0 +1,251 @@
+Input rows 4
+Irred Mon:13
+red Mon:0
+rank:4
+Input rows 1
+Irred Mon:12
+red Mon:4
+rank:1
+Input rows 1
+Irred Mon:11
+red Mon:4
+rank:1
+Input rows 2
+Irred Mon:12
+red Mon:4
+rank:2
+Input rows 2
+Irred Mon:10
+red Mon:5
+rank:1
+Input rows 1
+Irred Mon:9
+red Mon:5
+rank:0
+Input rows 3
+Irred Mon:82
+red Mon:21
+rank:3
+Input rows 4
+Irred Mon:148
+red Mon:48
+rank:4
+Input rows 5
+Irred Mon:39
+red Mon:22
+rank:4
+Input rows 6
+Irred Mon:36
+red Mon:20
+rank:4
+Input rows 6
+Irred Mon:32
+red Mon:22
+rank:3
+Input rows 5
+Irred Mon:29
+red Mon:22
+rank:2
+Input rows 5
+Irred Mon:28
+red Mon:22
+rank:1
+Input rows 2
+Irred Mon:27
+red Mon:22
+rank:0
+Input rows 1
+Irred Mon:27
+red Mon:24
+rank:0
+Input rows 3
+Irred Mon:109
+red Mon:61
+rank:3
+Input rows 7
+Irred Mon:113
+red Mon:78
+rank:6
+Input rows 18
+Irred Mon:113
+red Mon:91
+rank:15
+Input rows 46
+Irred Mon:97
+red Mon:80
+rank:13
+Input rows 34
+Irred Mon:87
+red Mon:83
+rank:4
+Input rows 8
+Irred Mon:84
+red Mon:75
+rank:2
+Input rows 13
+Irred Mon:82
+red Mon:82
+rank:1
+Input rows 4
+Irred Mon:82
+red Mon:77
+rank:1
+Input rows 3
+Irred Mon:81
+red Mon:78
+rank:0
+Input rows 8
+Irred Mon:282
+red Mon:57
+rank:8
+Input rows 2
+Irred Mon:48
+red Mon:10
+rank:1
+Input rows 9
+Irred Mon:302
+red Mon:63
+rank:8
+Input rows 51
+Irred Mon:903
+red Mon:370
+rank:23
+Input rows 5
+Irred Mon:336
+red Mon:316
+rank:5
+Input rows 20
+Irred Mon:331
+red Mon:312
+rank:20
+Input rows 80
+Irred Mon:311
+red Mon:302
+rank:36
+Input rows 122
+Irred Mon:297
+red Mon:300
+rank:28
+Input rows 55
+Irred Mon:258
+red Mon:264
+rank:11
+Input rows 10
+Irred Mon:622
+red Mon:267
+rank:6
+Input rows 25
+Irred Mon:1366
+red Mon:498
+rank:12
+Input rows 25
+Irred Mon:1354
+red Mon:494
+rank:15
+Input rows 25
+Irred Mon:1339
+red Mon:504
+rank:15
+Input rows 25
+Irred Mon:1324
+red Mon:514
+rank:15
+Input rows 25
+Irred Mon:1309
+red Mon:516
+rank:15
+Input rows 25
+Irred Mon:1294
+red Mon:526
+rank:15
+Input rows 37
+Irred Mon:1651
+red Mon:691
+rank:27
+Input rows 37
+Irred Mon:1621
+red Mon:696
+rank:27
+Input rows 37
+Irred Mon:1591
+red Mon:704
+rank:27
+Input rows 37
+Irred Mon:1561
+red Mon:716
+rank:27
+Input rows 75
+Irred Mon:1902
+red Mon:1275
+rank:53
+Input rows 116
+Irred Mon:1841
+red Mon:1315
+rank:82
+Input rows 144
+Irred Mon:2407
+red Mon:1824
+rank:110
+Input rows 401
+Irred Mon:2180
+red Mon:1933
+rank:367
+Input rows 1158
+Irred Mon:1973
+red Mon:2629
+rank:861
+Input rows 149
+Irred Mon:600
+red Mon:607
+rank:149
+Input rows 986
+Irred Mon:381
+red Mon:752
+rank:148
+Input rows 14
+Irred Mon:97
+red Mon:29
+rank:1
+Input rows 190
+Irred Mon:186
+red Mon:288
+rank:11
+Input rows 378
+Irred Mon:178
+red Mon:950
+rank:15
+Input rows 96
+Irred Mon:163
+red Mon:892
+rank:1
+Input rows 8
+Irred Mon:162
+red Mon:658
+rank:0
+Input rows 781
+Irred Mon:162
+red Mon:2432
+rank:0
+Input rows 226
+Irred Mon:162
+red Mon:4502
+rank:0
+Input rows 4
+Irred Mon:162
+red Mon:4735
+rank:0
+Input rows 6
+Irred Mon:162
+red Mon:7341
+rank:0
+
+NF:5576 product criterion:137889, ext_product criterion:3
+[65535:3]2(131)s(130)s3(129)s(128)s(127)s(126)s(125)s(124)s(123)s(122)s(121)s(120)s(119)s(118)s(117)s(116)s(115)s(114)s(113)s(112)s(111)s(110)s(109)s(108)s(107)s(106)s4(105)s(104)s(103)s(102)s(101)s(100)s(99)s(98)s(97)s(96)s(95)s(94)s(93)s(92)s(91)s(90)s(89)s(88)s(87)s(86)s(85)s(84)s(83)s(82)s(81)s(80)s(79)s(78)s(77)s(76)s(75)s(74)s(73)s(72)s(71)s(70)s(69)s(68)s(67)s(66)s(65)s(64)s(63)s(62)s(61)s(60)s(59)s(58)s(57)s(56)s(55)s(54)s(53)s(52)s(51)s(50)s(49)s(48)s(47)s(46)s(45)s(44)s(43)s(42)s(41)s(40)s(39)s(38)s(37)s(36)s(35)s(34)s(33)s(32)s(31)s(30)s(29)s(28)s(27)s(26)s(25)s(24)s(23)s(22)s(21)s(20)s(19)s(18)s(17)s(16)s(15)s(14)s(13)s(12)s(11)s(10)s(9)s(8)s(7)s(6)s(5)s(4)s5(3)s(2)sss
+(S:131)-----------------------------------------------------------------------------------------------------------------------------------
+//used time: 4.37 sec
+4
+METRIC 132 162 0 11978 5
+(38t12-223t11+450t10-124t9-987t8+1854t7-1512t6+564t5-36t4-23t3-2t2+1) / (1-t)^8
+(38t4+81t3+34t2+8t+1) / (1-t)^0
+// dimension (affine) = 0
+// degree (affine)  = 162
