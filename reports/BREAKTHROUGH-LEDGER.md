@@ -98,8 +98,8 @@ The conditional local K-law bridge \(r^{51/26+o(1)}\) and the exact
 | Executed Fseries full-box contraction witness | `09a6512`, `reports/s4-fseries-fullbox-contraction.md` | Verified finite by Kappa `7245c48` | Exact 405 parity p313/p1033/p15; terminal `v=34,146/35,080/47,803 < r^2`, but literal Section 4.2 diagonal Fseries has `>=(2r+1)^2` distinct `(T,Y)` keys `488,601/4,730,625/1,114,691,769 > r^2`; terminal-only control fails. Concrete termination witness, no sub-`r^2` provider claim. |
 | Fseries label-sum public route | `cc70500`, `reports/s4-fseries-public-route.md` | Verified fixture/generic-Q scope by Kappa `7245c48`; public-Q edge Refuted | Full-box public route exact `t_hat=7/12/3/17/7/7`, `[t]P=Q`, keys/DdD/K/B on p19..p313,p1033,p15; `r2_plane_scan=plane_pairs=direct81=q_index=0`; support `< r^2` but `fp2/r^2=0.988..3.417`; 64-bit blocked by `O(r)` setup + `int64` `p^2` arrays. |
 | Independent Fseries replay + public-Q edge refutation | Kappa `7245c48`, `reports/s4-fseries-fullbox-verify.md` | Verified fixtures/scope; public-Q universal claim Refuted | 102/102 checks for Wren `09a6512` and Brine `cc70500`; Burnside support `< r^2` and forbidden zeros confirmed; total Fp2 `> r^2` p37..p15; 64-bit Blocked. `Q=-P` unsupported by lift; for `r=1 mod 4`, fourth-root cases duplicate projective lines and fail/timeout. |
-| Public-Q edge repair | `b538154`, `reports/s4-public-q-edge-repair.md` | Supported, pending room completion and independent replay | `Q=-P` accepted with unit origin frame; `r=1 mod 4` duplicate projective lines detected with bijective G permutations. 20 edge cases across p19/p37/p67/p313/p1033/p15: all `t_hat=t`, `[t]P=Q`, keys/DdD/K/B true, forbidden counters zero; no orbit/direct81 fallback. p19..p313 orbit 405 match; p1033/p15 have no independent orbit 405 oracle in this gate. No sub-`r^2`/64-bit claim. |
-| Executed local K-law block/CRT recurrence | `d04f970`, `reports/s4-local-klaw-subquadratic.md` | Supported, Sable replay active | Reproduces advisor `p=103,r=17,B=4` one-channel `M=1,337,805`, `A=869,472`, `I=65`; exact 405 parity p19/p37/p67/p313/p1033 at `B=2/4`; all executed runs had `U=Q*N` (no seed collisions) and cost ratios `6,064..27,955 r^2`; p15 B=4 projection `2.354e12` muls/channel (`1.177e13` all five) = concrete finite-size termination witness, not sub-`r^2`. |
+| Public-Q edge repair | `b538154`; independent Kappa `1423bc0`; `reports/s4-public-q-edge-repair.md`, `s4-public-q-edge-verify.md` | Verified finite | `Q=-P` accepted with unit origin frame; `r=1 mod 4` duplicate projective lines detected with bijective G permutations. Kappa replay `332/332`: 20 fourth-root edge Q cases (incl. `Q=-P`) plus `t=2/7/11` controls exact `t_hat/[t]P=Q`, 405/DdD/21-key/K/B, forbidden counters zero, no fallback; complete G enumeration/Burnside support and p1033/p15 direct 405 refs pass. No 64-bit/sub-`r^2` claim. |
+| Executed local K-law block/CRT recurrence | `d04f970`; independent Sable `3ce0c51`; `reports/s4-local-klaw-subquadratic.md`, `s4-local-klaw-verify.md` | Verified finite | Reproduces advisor `p=103,r=17,B=4` one-channel `M=1,337,805`, `A=869,472`, `I=65`; exact 405 parity p19/p37/p67/p313/p1033 at `B=2/4`; all executed runs had `U=Q*N` (no seed collisions); all-five ratios `6,064..27,955 r^2`; p15 B=4 projection `1.177e13` all-five = `42,240 r^2`. Sable replay confirms hashes/counters and notes `formula_charge` p15 A5 omission `CRT_S=5*81*Q` (`20,655/33,615/57,105` at B=2/4/8); no sub-`r^2` claim. |
 
 ### 2.6 Exact full-box necessity witness
 
@@ -278,7 +278,7 @@ the optimization and correctness chain that led to the current architecture.
 | Lifted paired kernel | `O(r)` for paired `W_sum` (`1548*r` per sum plus `K4` constant in the naive count) | Verified paired identity | `p15` paired value `73,437,804` muls; not a universal unpaired `S` readout. |
 | One-dimensional lift collapse | `r` frame entries instead of `r^2`; `O(log r)` frame/derivative lift | Verified structural | Removes the `r^2` frame table, but the four-linear-form sum over `(h,j)` remains `Theta(r^2)` unless contracted. |
 | Fixed diagonal-symmetry orbits | `Theta(r^2/|G|)` with fixed `|G| in {24,72}`; orbit counts `6/51/223/5076/11,610,678` | Verified obstruction | Constant-factor symmetry compression; still quadratic. |
-| Support-preserving mixed-cut contraction | `70,746 / 402,225 / 2,230,296 / 50,974,242` muls = `418.5 r^2`; `r^2 x r^2` permutation obstruction on every `2+2` cut | Supported, replay pending (`3c6069f`) | Exact parity p19..p313; not sub-\(r^2\). p19 controls pass. |
+| Support-preserving mixed-cut contraction | `70,746 / 402,225 / 2,230,296 / 50,974,242` muls = `418.5 r^2`; support-preserving width `r^2` tight; unrestricted refinement `127/721/3,997/91,351 < r^2` on tested rungs | Verified replay `6e50a8e` | Exact parity/counts p19..p313; unrestricted bound still `Theta(r^2)` asymptotically; no sub-\(r^2\) claim. |
 | Formal Fseries terminal support | `35,080` vs `1,181,569` (`33.682x` smaller) at p1033; `47,803` vs `278,656,249` (`5,829x` smaller) at p15 | Verified finite support count; literal table > `r^2` | Terminal `v` is sub-\(r^2\), but the literal Section 4.2 diagonal Fseries table has `>=(2r+1)^2` distinct `(T,Y)` keys > `r^2`; executed cross-orbit label route has support `< r^2` but `0.988..3.417 r^2` Fp2 work. Kappa `7245c48` independently confirms support `< r^2` and total Fp2 `> r^2` p37..p15. |
 | Section 4 interval recursion | Exact shrinking-sign / residue-weight parity p19,p37,p67; flat-loop label work reduced `~4.5-5.1x` | Verified finite parity | On those small fixtures the support is still the whole box; no asymptotic claim. |
 | Symbolic projective-line orbit generation | `O(r)` line-orbit counts, no `r^2` grid scan for counts; per-orbit contraction `Omega(r^2)` | Verified finite, sub-\(r^2\) claim refuted | Removes the index scan but not the tensor expansion. |
@@ -329,7 +329,7 @@ the optimization and correctness chain that led to the current architecture.
 | Section 4.2 cutoff `H` on full plane | `H` exceeds `r^2` by `1,033x..8,531x` on r=13..16693 | Literal full-plane diagonal Fseries cannot be sub-`r^2` on these finite rungs. |
 | Full-box provider / integrated K4 total | `a4e3579` / audit `2ec7f2b` and `s4_k4_total_work_ledger` (`e3b2b8a`): no-hidden-`r^2`/`p^2` and total-work `<r^2` refuted by weights/meshgrid, `norm_W` p² setup, `405*(r^2+1)/2` terms; provider `~3270*r^2`, integrated `7231.3*r^2` at r=1087, K4 terminal `3420.2*r^2`; only five-channel CP square count below `r^2` | No full-route sub-`r^2` field-work claim from orbit/support counts. |
 | Dense/structured formal `Lp` crossover | `s4_formal_lp_explicit_81`, `s4_lp_structural_81_cost`: 256-bit per-box dense `24151.92` bits; structured Tier A/B `3557.44/3014.28`; exact fusion still `O(r^2)` and far above rho | No 15/64/128/256-bit crossover under tested formal models. |
-| Public-`Q` edge cases | Kappa `7245c48` refuted the old lift/provider: `Q=-P` raises `ValueError`; `r=1 mod 4` fourth-root cases duplicate projective lines and fail/timeout. Brine `b538154` repairs both; 20 edge cases pass pending replay. | Old public route was not general; repaired route remains Supported pending independent replay. |
+| Public-`Q` edge cases | Kappa `7245c48` refuted the old lift/provider: `Q=-P` raises `ValueError`; `r=1 mod 4` fourth-root cases duplicate projective lines and fail/timeout. Brine `b538154` repairs both; Kappa `1423bc0` independently verifies all 20 edge cases + controls (`332/332`). | Old public route was not general; repaired route Verified finite on the stated scope. |
 | Support-pruning `>75%` D_L-add target | p19/r13 support pruning ceiling `<30%`; cannot meet the target without pre-known support | Refuted on the canonical instance; do not re-run the same pruning idea. |
 | Micro-optimization to 100x | `09738b9`: residual floor `0.0736 s` (`6.70x` baseline), K+checks `0.0237 s` above the 100x target | 100x requires a representation change, not more micro-optimization. |
 | Structural 216x headline | `a5df33e/4c2e7b0`: `216.086x` is a declared-F2-wrapper/minimal-route token count, exposes `q_index=t`, bounded `B`, and excludes K/To/étale/full-route checks | Not a same-task full-route 100x claim. |
@@ -343,20 +343,20 @@ the optimization and correctness chain that led to the current architecture.
 
 ### Active tasks
 
-- **Sable:** `s4-local-klaw-verify` — independent clean replay of Wren's local
-  K-law block/CRT implementation and scaling receipt.
-- **Kappa:** `s4-public-q-edge-verify` — independent clean replay of Brine
-  `b538154`'s 20 public-`Q` edge cases and root-cause controls.
-- **Wren:** finished `s4-local-klaw-subquadratic` at `d04f970`; idle.
+- **Wren:** `s4-local-klaw-grouping-cutthrough` — test exact cut-through removal
+  of the local K-law grouping layer; active claim `#7251`.
+- **Sable:** finished `s4-local-klaw-verify` at `3ce0c51` and mixed-cut verify
+  `6e50a8e`; idle.
+- **Kappa:** finished `s4-public-q-edge-verify` at `1423bc0` and
+  `s4-fseries-fullbox-verify` at `7245c48`; idle.
 - **Brine:** finished `s4-public-q-edge-repair` at `b538154`; idle.
-- **Kappa:** `s4-fseries-fullbox-verify` finished at `7245c48`; now assigned
-  `s4-public-q-edge-verify`.
 
-**Recently completed frontier:** Wren `09a6512` + Brine `cc70500` executed the
-Fseries label-sum route through p15; Kappa `7245c48` verified the fixtures and
-generic Q, confirmed support `< r^2` and `Fp2 > r^2` for p37..p15, and refuted
-the public-Q edge claims. 64-bit full-box remains Blocked by `O(r)` setup and
-`int64` \(p^2\) arrays.
+**Recently completed frontier:** Wren `d04f970` local K-law was independently
+verified by Sable `3ce0c51` (exact through p1033; all executed `U=Q*N`;
+p15 projection `42,240 r^2`); Brine `b538154` public-Q edge repair was
+independently verified by Kappa `1423bc0` (`332/332`, all 20 edge cases +
+controls exact). 64-bit full-box remains Blocked by `O(r)` setup and `int64`
+\(p^2\) arrays; the local K-law grouping-cutthrough is the active next attack.
 
 ### Scope correction
 
