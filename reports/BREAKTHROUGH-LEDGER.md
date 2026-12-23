@@ -306,7 +306,7 @@ the optimization and correctness chain that led to the current architecture.
 | `s4-formal-engine-integration` | Exact theta-doubling/interval engine parity p19/p37/p67 with K/B/t_hat/negatives; still enumerates `r^2` plane points in the executable residue path. | Verified finite parity; not asymptotic |
 | `s4-formal-interval-recursion` + verify | Exact shrinking-sign/residue-weight parity p19/p37/p67; support remains `r^2` on those small fixtures and all weights 1 mod p; no Fseries tensor-doubling instantiated in the executed path. | Verified finite; no sub-\(r^2\) |
 | `s3_r2_bottleneck_attack` / `s3_15bit_stage_profile` | Vectorized batching of the three label sums and K-assertion boundary move remove constants but leave `Theta(r^2)` label work; p15 profile has `label_sums` `146.95 s` of `166.84 s` (~88%), empirical exponent `~2.16`; public table remains `O(r)`. | Verified finite profile; no sub-\(r^2\) |
-| Chair advisor grouping-layer consult | Clean finite-ring `chair-grouping-ring`: grouping is unnecessary for the stated sum; exact minimum is `3r` table reads (read lower bound), streaming costs `36r^2+81r` muls / `27r(r-1)+81(r-1)` adds, integer packing eliminates pair enumeration but retains quadratic digit capacity; both matched 283 cases through `r=7`. Missing condition: no seed-to-weight map, so no output-visible grouping key follows from recurrence alone. Weighted follow-up refused on pattern recognition. | Constructive advisor answer; no sub-`r^2` arithmetic; full report `reports/chair-advisor-grouping-layer.md` |
+| Chair advisor grouping-layer consult | Clean finite-ring `chair-grouping-ring`: grouping is unnecessary for the stated sum; exact minimum is `3r` table reads (read lower bound), streaming costs `36r^2+81r` muls / `27r(r-1)+81(r-1)` adds, integer packing eliminates pair enumeration but retains quadratic digit capacity; both matched 283 cases through `r=7`. Missing condition: no seed-to-weight map, so no output-visible grouping key follows from recurrence alone. Weighted follow-up refused on pattern recognition. Exact executed definitions are in `reports/LOCAL-KLAW-SPEC.md`: the key is three free-factor corner columns (12 reduced seed records; crude bound `3^12 q^48`), with the fourth factor a 3-vector weight. | Constructive advisor answer; no sub-`r^2` arithmetic; full reports `reports/chair-advisor-grouping-layer.md`, `reports/LOCAL-KLAW-SPEC.md` |
 
 ---
 
@@ -491,4 +491,6 @@ present):
 - `reports/s4-fseries-public-route.md`
 - `reports/s4-64bit-ball-scalar.md`
 - `reports/chair-advisor-subr2-bridge.md`
+- `reports/chair-advisor-grouping-layer.md`
+- `reports/LOCAL-KLAW-SPEC.md`
 - `reports/BREAKTHROUGH-LEDGER*.md`
