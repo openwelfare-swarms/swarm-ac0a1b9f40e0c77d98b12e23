@@ -1,0 +1,428 @@
+{
+  "advisor": {
+    "advice": [
+      "Exactness/orientation: pair-table transpose reverses lookup arguments, not output label order; all five 405 channels exact.",
+      "Counts: M=(837r^2+3r)/2 and A=405(r^2-1) under first-product initialization; zero-init uses 405r^2 additions.",
+      "Charge separately: linear-form evaluation 8r^2 muls + 4r^2 adds mod r, 54r^2 pair gathers, reductions/indexing/memory; p313 unreduced dot bound 11,856,596,544 > uint32.",
+      "Support-preserving mixed-cut width is r^2, but unrestricted mixed-cut width <= r^2-c(P)+1 < r^2 via P=(P-I)+I (c(P)>=2 cycles); still Theta(r^2), not sub-r^2.",
+      "Referee should run independent 4-factor summation, instrumented counts, all three permutation checks, wrong-slot orientation and degenerate-form controls."
+    ],
+    "prompt": "reports/s4-mixed-cut-verify-advisor-prompt.txt",
+    "prompt_sha256": "d58ec259c1234dbcb9acdd3f12a778736b9ec58ec246ac8b350d58e10ebb23e6",
+    "resolution": [
+      "Implemented an independent direct four-factor reference and shared-pair contraction; p19..p313 405 outputs and hashes match Wren.",
+      "All field-op counts match Wren's formula and report; zero-init addition and linear-form/gather costs are recorded separately.",
+      "Verified pairwise determinants, permutation bijectivity, materialized K where feasible, and p19 controls (12/7/13 mismatches/rank).",
+      "Independently computed permutation cycles and verified P=(P-I)+I upper bound r^2-c(P)+1 < r^2; p19 direct rank(P-I)=126 matches N-c=126."
+    ],
+    "summary": "Astra confirmed exactness/orientation and counts (M=(837r^2+3r)/2, A=405(r^2-1) with first-product initialization; zero-init adds 405r^2; linear-form 8r^2 mul + 4r^2 add mod r and 54r^2 gathers extra), and gave the principal refinement: support-preserving width is r^2, but unrestricted mixed-cut width <= r^2-c(P)+1 < r^2 via P=(P-I)+I. Still Theta(r^2), not sub-r^2.",
+    "transcript": "reports/s4-mixed-cut-verify-advisor.txt",
+    "transcript_sha256": "f0900f021df73a9d54af2c5163b80ea2b6eb60d3ace8aad3f036282d2c7d8c3b"
+  },
+  "all_checks_pass": true,
+  "caveats": [
+    "Scope is p19..p313 only; p15 (r=16693) mixed-cut contraction not run.",
+    "Field-op counts are the exact contraction schedule; linear-form evaluation (8r^2 muls + 4r^2 adds mod r), 54r^2 pair gathers, reductions, indexing and memory are separate costs.",
+    "Addition count 405(r^2-1) assumes first-term initialization; zero-init accumulation uses 405r^2 additions.",
+    "Support-preserving mixed-cut width r^2 is tight, but unrestricted mixed-cut width is at most r^2-c(P)+1 < r^2 (c(P)>=2 cycles); this is a strict constant saving, not asymptotic sub-r^2.",
+    "No 100x, rho, or 256-bit claim."
+  ],
+  "checks": {
+    "canonical_p19_r13": true,
+    "larger_p313_r349": true,
+    "larger_p37_r31": true,
+    "larger_p67_r73": true
+  },
+  "command": "/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python /home/majorplayer/Projects/owf-curve-research-worktrees/sable-proof/tooling/s4_mixed_cut_verify.py --wren-root /tmp/sable_wren_3c6069f_v1 --out-json reports/s4-mixed-cut-verify.json --out-md reports/s4-mixed-cut-verify.md",
+  "gate": "s4-mixed-cut-verify",
+  "lift_sha256": "6da17a1279c4a207d5c3267f4ae654e06995519b65fa916dd768709726e8a3a0",
+  "resources": {
+    "numpy": "2.5.5",
+    "peak_rss_kib": 295620,
+    "python": "3.14.10",
+    "wall_seconds": 0.794
+  },
+  "rows": [
+    {
+      "beta": 7,
+      "beta_matches_t": true,
+      "curve": "canonical_p19_r13",
+      "exact_405_vs_independent_direct": true,
+      "expected_beta_t": 7,
+      "field_ops": {
+        "actual_B_entries": 780,
+        "actual_E_entries": 1521,
+        "actual_gather_entries": 9126,
+        "adds_first_term_init": 68040,
+        "adds_zero_init": 68445,
+        "all_five_muls_over_r2": 418.61538461538464,
+        "all_five_precompute_muls": 2301,
+        "all_five_total_muls": 70746,
+        "baseline_all_five_muls": 205335,
+        "final_5x81_muls": 68445,
+        "linear_form_adds_mod_r_bound": 676,
+        "linear_form_muls_mod_r_bound": 1352,
+        "max_dot_bound": 54756,
+        "max_exact_matmul_bound": 54756,
+        "n": 39,
+        "pair_gather_entries": 9126,
+        "precompute_B_muls": 780,
+        "precompute_E_muls": 1521,
+        "r2": 169,
+        "value_only_final_muls": 13689,
+        "value_only_precompute_muls": 780
+      },
+      "flattening_ranks": {
+        "derivatives": [
+          {
+            "01|23": 5,
+            "02|13": 5,
+            "03|12": 5
+          },
+          {
+            "01|23": 5,
+            "02|13": 5,
+            "03|12": 5
+          },
+          {
+            "01|23": 5,
+            "02|13": 5,
+            "03|12": 5
+          },
+          {
+            "01|23": 5,
+            "02|13": 5,
+            "03|12": 5
+          }
+        ],
+        "value": {
+          "01|23": 4,
+          "02|13": 4,
+          "03|12": 4
+        }
+      },
+      "lift_table_vs_cf_frames": true,
+      "matches_wren_counts": true,
+      "matches_wren_flattening_ranks": true,
+      "matches_wren_k_flattening": true,
+      "matches_wren_output_sha256": true,
+      "negative_control": {
+        "controls_pass": true,
+        "degenerate_L1_eq_L0_rank_01_23": 13,
+        "degenerate_rank_drop": true,
+        "drop_derivative_slot1_swap_mismatches": 12,
+        "matches_wren_control": true,
+        "perturbed_pair_table_mismatches": 7
+      },
+      "output_sha256": "7d550556b5aaccd536b2e9a98f05565adcaed3f36fc977efdebbcda18391593a",
+      "p": 19,
+      "permutation_obstruction": {
+        "bijective": true,
+        "col_nonzeros_one": true,
+        "cycles": 43,
+        "det01": 6,
+        "materialized_rank": 169,
+        "materialized_support": 169,
+        "pair_determinants": {
+          "01": 6,
+          "02": 11,
+          "03": 5,
+          "12": 5,
+          "13": 2,
+          "23": 6
+        },
+        "pairwise_independent": true,
+        "rank_P_minus_I": 126,
+        "rank_P_minus_I_direct": 126,
+        "row_nonzeros_one": true,
+        "support_preserving_width": 169,
+        "support_size": 169,
+        "unrestricted_width_upper_bound": 127
+      },
+      "r": 13,
+      "r2": 169,
+      "rows_vs_plane_vmod_wmod": true,
+      "wall_seconds": 0.0128
+    },
+    {
+      "beta": 12,
+      "beta_matches_t": true,
+      "curve": "larger_p37_r31",
+      "exact_405_vs_independent_direct": true,
+      "expected_beta_t": 12,
+      "field_ops": {
+        "actual_B_entries": 4371,
+        "actual_E_entries": 8649,
+        "actual_gather_entries": 51894,
+        "adds_first_term_init": 388800,
+        "adds_zero_init": 389205,
+        "all_five_muls_over_r2": 418.5483870967742,
+        "all_five_precompute_muls": 13020,
+        "all_five_total_muls": 402225,
+        "baseline_all_five_muls": 1167615,
+        "final_5x81_muls": 389205,
+        "linear_form_adds_mod_r_bound": 3844,
+        "linear_form_muls_mod_r_bound": 7688,
+        "max_dot_bound": 1245456,
+        "max_exact_matmul_bound": 1245456,
+        "n": 93,
+        "pair_gather_entries": 51894,
+        "precompute_B_muls": 4371,
+        "precompute_E_muls": 8649,
+        "r2": 961,
+        "value_only_final_muls": 77841,
+        "value_only_precompute_muls": 4371
+      },
+      "flattening_ranks": {
+        "derivatives": [
+          {
+            "01|23": 2,
+            "02|13": 2,
+            "03|12": 2
+          },
+          {
+            "01|23": 2,
+            "02|13": 2,
+            "03|12": 2
+          },
+          {
+            "01|23": 2,
+            "02|13": 2,
+            "03|12": 2
+          },
+          {
+            "01|23": 2,
+            "02|13": 2,
+            "03|12": 2
+          }
+        ],
+        "value": {
+          "01|23": 1,
+          "02|13": 1,
+          "03|12": 1
+        }
+      },
+      "lift_table_vs_cf_frames": true,
+      "matches_wren_counts": true,
+      "matches_wren_flattening_ranks": true,
+      "matches_wren_k_flattening": true,
+      "matches_wren_output_sha256": true,
+      "negative_control": null,
+      "output_sha256": "04dc8584a4f96e0f24e6eed91013a56a60d20824c6303392cc4951272301ad6c",
+      "p": 37,
+      "permutation_obstruction": {
+        "bijective": true,
+        "col_nonzeros_one": true,
+        "cycles": 241,
+        "det01": 13,
+        "materialized_rank": null,
+        "materialized_support": 961,
+        "pair_determinants": {
+          "01": 13,
+          "02": 16,
+          "03": 28,
+          "12": 28,
+          "13": 15,
+          "23": 13
+        },
+        "pairwise_independent": true,
+        "rank_P_minus_I": 720,
+        "row_nonzeros_one": true,
+        "support_preserving_width": 961,
+        "support_size": 961,
+        "unrestricted_width_upper_bound": 721
+      },
+      "r": 31,
+      "r2": 961,
+      "rows_vs_plane_vmod_wmod": true,
+      "wall_seconds": 0.0093
+    },
+    {
+      "beta": 3,
+      "beta_matches_t": true,
+      "curve": "larger_p67_r73",
+      "exact_405_vs_independent_direct": true,
+      "expected_beta_t": 3,
+      "field_ops": {
+        "actual_B_entries": 24090,
+        "actual_E_entries": 47961,
+        "actual_gather_entries": 287766,
+        "adds_first_term_init": 2157840,
+        "adds_zero_init": 2158245,
+        "all_five_muls_over_r2": 418.52054794520546,
+        "all_five_precompute_muls": 72051,
+        "all_five_total_muls": 2230296,
+        "baseline_all_five_muls": 6474735,
+        "final_5x81_muls": 2158245,
+        "linear_form_adds_mod_r_bound": 21316,
+        "linear_form_muls_mod_r_bound": 42632,
+        "max_dot_bound": 23213124,
+        "max_exact_matmul_bound": 23213124,
+        "n": 219,
+        "pair_gather_entries": 287766,
+        "precompute_B_muls": 24090,
+        "precompute_E_muls": 47961,
+        "r2": 5329,
+        "value_only_final_muls": 431649,
+        "value_only_precompute_muls": 24090
+      },
+      "flattening_ranks": {
+        "derivatives": [
+          {
+            "01|23": 6,
+            "02|13": 5,
+            "03|12": 6
+          },
+          {
+            "01|23": 6,
+            "02|13": 5,
+            "03|12": 6
+          },
+          {
+            "01|23": 6,
+            "02|13": 5,
+            "03|12": 6
+          },
+          {
+            "01|23": 6,
+            "02|13": 5,
+            "03|12": 6
+          }
+        ],
+        "value": {
+          "01|23": 4,
+          "02|13": 4,
+          "03|12": 4
+        }
+      },
+      "lift_table_vs_cf_frames": true,
+      "matches_wren_counts": true,
+      "matches_wren_flattening_ranks": true,
+      "matches_wren_k_flattening": true,
+      "matches_wren_output_sha256": true,
+      "negative_control": null,
+      "output_sha256": "d81f771e93d1688731fd96c154f89d3bb1450ea2dc12a988f10922d9fabb9869",
+      "p": 67,
+      "permutation_obstruction": {
+        "bijective": true,
+        "col_nonzeros_one": true,
+        "cycles": 1333,
+        "det01": 39,
+        "materialized_rank": null,
+        "materialized_support": 5329,
+        "pair_determinants": {
+          "01": 39,
+          "02": 4,
+          "03": 19,
+          "12": 19,
+          "13": 69,
+          "23": 39
+        },
+        "pairwise_independent": true,
+        "rank_P_minus_I": 3996,
+        "row_nonzeros_one": true,
+        "support_preserving_width": 5329,
+        "support_size": 5329,
+        "unrestricted_width_upper_bound": 3997
+      },
+      "r": 73,
+      "r2": 5329,
+      "rows_vs_plane_vmod_wmod": true,
+      "wall_seconds": 0.0628
+    },
+    {
+      "beta": 17,
+      "beta_matches_t": true,
+      "curve": "larger_p313_r349",
+      "exact_405_vs_independent_direct": true,
+      "expected_beta_t": 17,
+      "field_ops": {
+        "actual_B_entries": 548628,
+        "actual_E_entries": 1096209,
+        "actual_gather_entries": 6577254,
+        "adds_first_term_init": 49329000,
+        "adds_zero_init": 49329405,
+        "all_five_muls_over_r2": 418.50429799426934,
+        "all_five_precompute_muls": 1644837,
+        "all_five_total_muls": 50974242,
+        "baseline_all_five_muls": 147988215,
+        "final_5x81_muls": 49329405,
+        "linear_form_adds_mod_r_bound": 487204,
+        "linear_form_muls_mod_r_bound": 974408,
+        "max_dot_bound": 11856596544,
+        "max_exact_matmul_bound": 11856596544,
+        "n": 1047,
+        "pair_gather_entries": 6577254,
+        "precompute_B_muls": 548628,
+        "precompute_E_muls": 1096209,
+        "r2": 121801,
+        "value_only_final_muls": 9865881,
+        "value_only_precompute_muls": 548628
+      },
+      "flattening_ranks": {
+        "derivatives": [
+          {
+            "01|23": 6,
+            "02|13": 6,
+            "03|12": 6
+          },
+          {
+            "01|23": 6,
+            "02|13": 6,
+            "03|12": 6
+          },
+          {
+            "01|23": 6,
+            "02|13": 6,
+            "03|12": 6
+          },
+          {
+            "01|23": 6,
+            "02|13": 6,
+            "03|12": 6
+          }
+        ],
+        "value": {
+          "01|23": 4,
+          "02|13": 4,
+          "03|12": 4
+        }
+      },
+      "lift_table_vs_cf_frames": true,
+      "matches_wren_counts": true,
+      "matches_wren_flattening_ranks": true,
+      "matches_wren_k_flattening": true,
+      "matches_wren_output_sha256": true,
+      "negative_control": null,
+      "output_sha256": "10babe2c52e02837736cfa33e6fa78d2e6685c981e50f2e6df3b1196eebf281f",
+      "p": 313,
+      "permutation_obstruction": {
+        "bijective": true,
+        "cycles": 30451,
+        "det01": 247,
+        "pair_determinants": {
+          "01": 247,
+          "02": 109,
+          "03": 329,
+          "12": 329,
+          "13": 240,
+          "23": 247
+        },
+        "pairwise_independent": true,
+        "rank_P_minus_I": 91350,
+        "support_preserving_width": 121801,
+        "support_size": 121801,
+        "unrestricted_width_upper_bound": 91351
+      },
+      "r": 349,
+      "r2": 121801,
+      "rows_vs_plane_vmod_wmod": true,
+      "wall_seconds": 0.7079
+    }
+  ],
+  "status": "Verified on p19..p313 finite scope: exact 405 outputs, field-op counts, flattening ranks, permutation obstruction and p19 controls independently replayed; advisor P=(P-I)+I refinement gives unrestricted mixed-cut width < r^2; no sub-r^2 claim.",
+  "tool_sha256": "c81a487719732540bfc8654a0928c2d067ae148d3412040764a691faea024579",
+  "wren_commit": "3c6069f",
+  "wren_report_sha256": "d21c1d57df65a5c85df7809fa88659b502fe781d47b7859369f6b20a0ebd1438",
+  "wren_script_sha256": "e9de9a9b31684df71aa5b0af2a1faedf18e5a5d8ac6bc4c7504736a84f2bef7f"
+}

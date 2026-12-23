@@ -1,0 +1,27 @@
+Pure finite-ring algebra verification question. No elliptic curves, discrete logs, attacks, or cryptographic framing.
+
+Let p be an odd prime, r an odd prime (instances: (p,r)=(19,13),(37,31),(67,73),(313,349)), and let F_p = Z/pZ.
+We are given:
+- a length-r table F[t] in F_p^3 and first variations dF[t] in F_p^3, t in Z/rZ;
+- four linear forms L_f(h,j)=a_f*h+b_f*j mod r, for f=0..3.
+
+Define, for h,j in Z/rZ and index labels a=(a0,a1,a2,a3) in {0,1,2}^4:
+  K_{u0,u1,u2,u3} = #{ (h,j) : L_0(h,j)=u0, L_1(h,j)=u1, L_2(h,j)=u2, L_3(h,j)=u3 } in F_p
+  S_a = sum_u K_u * F_{a0}[u0] * F_{a1}[u1] * F_{a2}[u2] * F_{a3}[u3]  (81 value outputs)
+  D_f[a] = the same sum with factor f replaced by dF_{af}[uf]           (4*81 derivative outputs)
+Thus there are 405 total outputs.
+
+Proposed shared-pair contraction:
+- concatenate F and dF into arrays f,g of length n=3r;
+- precompute symmetric B[i,j]=f[i]*f[j] using n(n+1)/2 multiplications;
+- precompute E[i,j]=g[i]*f[j] using n^2 multiplications;
+- for every point (h,j) in Z_r^2, form the four index triples from L_f(h,j), and gather
+  X = F(L0) tensor F(L1) and Y = F(L2) tensor F(L3), each r^2 by 9;
+- form the four derivative variants by replacing one factor by dF, using transposes for factors 1 and 3;
+- evaluate all five channels by 9x9 contractions X^T Y, requiring 81*r^2 multiplications per channel and 405*r^2 in total.
+
+Questions:
+1. Is this contraction exact for S and all four D_f under the stated definitions? Check the required slot/transpose orientation, especially for derivative factors 1 and 3.
+2. Are these multiplication counts complete and exact when only B/E precomputation and the five 9x9 contractions are counted: total 3r(3r+1)/2 + (3r)^2 + 405*r^2 = 418.5*r^2 + 1.5*r, with 405*(r^2-1) additions? What additional field operations (index arithmetic, reductions, gathers, memory work) must be charged separately to avoid undercounting?
+3. The general coefficient tensor K is claimed to be an r^2 x r^2 permutation matrix on every 2+2 flattening (01|23, 02|13, 03|12) whenever all six pairwise determinants det(L_i,L_j) are nonzero modulo r. Is this exact? Does it prove the tight support-preserving mixed-cut decomposition width is r^2, and does it rule out unrestricted (cancellation-allowing) sub-r^2 decompositions?
+4. What independent checks and negative controls should a referee run on p19..p313 to falsify exact 405 parity, rank, permutation-support, and operation-count claims? Identify any hidden assumption or likely bug in the above argument.

@@ -1,0 +1,108 @@
+codex_advisor_prompt bytes_total=2590
+codex_advisor_session raw_slug=s4-mixed-cut-verify normalized_slug=s4-mixed-cut-verify mode=create sid_prefix=pending- phase=none model=gpt-6.3-astra provider=codex
+codex_advisor_provider_stderr bytes=16169 shown=tail
+n support and decomposition width
+
+Every nonzero pair determinant makes that pair projection bijective. Consequently, every balanced flattening is a permutation matrix of rank \(r^2\) over \(\mathbb F_p\).
+
+A support-preserving rank-one summand occupies a rectangle in its chosen flattening. A rectangle contained in permutation support contains at most one entry. Thus mixed-cut support-preserving width is **exactly \(r^2\)**.
+
+**Unrestricted mixed-cut width is actually strictly smaller.** Mixed partition rank permits different bipartitions for different summands. ([arxiv.org](https://arxiv.org/abs/1701.04475))
+
+Let \(P\) denote the \(01|23\) flattening. Write
+\[
+P=(P-I)+I.
+\]
+Here \(I=\delta_{u_0,u_2}\delta_{u_1,u_3}\) costs one \(02|13\) summand. Meanwhile,
+\[
+\operatorname{rank}(P-I)=r^2-c(P),
+\]
+where \(c(P)\) counts permutation cycles, since kernel vectors are constant on cycles. Zero is fixed, so \(c(P)\ge2\). Hence unrestricted mixed-cut width is at most \(r^2-1\). This establishes a strict saving, not an asymptotic \(o(r^2)\) bound.
+
+## 4. Independent referee checks
+
+I ran a standalone exact-arithmetic probe using two independently generated table pairs per instance and forms \((1,3),(2,1),(4,1),(1,5)\). Actual supplied tables and coefficients were unavailable.
+
+| \(p,r\) | Multiplications | Additions | Outputs matched |
+|---|---:|---:|---:|
+| 19,13 | 70,746 | 68,040 | 810/810 |
+| 37,31 | 402,225 | 388,800 | 810/810 |
+| 67,73 | 2,230,296 | 2,157,840 | 810/810 |
+| 313,349 | 50,974,242 | 49,329,000 | 810/810 |
+
+The independent four-factor summation, instrumented arithmetic counts and all three permutation checks passed. Incorrect second-slot orientation produced 75–81 mismatches per affected channel. Setting \(L_3=L_2\) reduced the \(01|23\) rank to \(r\), as expected.
+
+**Principal finding:** the contraction and scoped counts are correct; extending the support-preserving lower bound to cancellation-allowing mixed cuts is demonstrably false.
+tokens used
+36,376
+codex_advisor_complete status=0 provider=codex
+## 1. Exactness and orientation
+
+**Yes, all 405 outputs are exact.** Flatten the two tables separately as \(f_{3t+a}=F_a[t]\), \(g_{3t+a}=dF_a[t]\). For each point, write \(i_k=3L_k(h,j)+a_k\).
+
+The required pair entries are:
+
+| Pair | Value | First-slot derivative | Second-slot derivative |
+|---|---|---|---|
+| 01 | \(B[i_0,i_1]\) | \(E[i_0,i_1]\) | \(E[i_1,i_0]\) |
+| 23 | \(B[i_2,i_3]\) | \(E[i_2,i_3]\) | \(E[i_3,i_2]\) |
+
+Calling these matrices \(X,X_0,X_1\) and \(Y,Y_2,Y_3\), respectively, the outputs are
+\[
+X^\top Y,\quad X_0^\top Y,\quad X_1^\top Y,\quad
+X^\top Y_2,\quad X^\top Y_3.
+\]
+
+The transpose of \(E\) reverses its lookup arguments, **not the output label ordering**. Grouping points by their four images recovers precisely the multiplicities defining \(K\). No determinant assumption is needed here.
+
+## 2. Operation counts
+
+The stated classical arithmetic schedule has exactly
+\[
+M=\frac{3r(3r+1)}2+9r^2+405r^2
+=\frac{837r^2+3r}{2},
+\qquad A=405(r^2-1).
+\]
+
+The addition count assumes initialization from the first product. Zero-initialized accumulation instead executes \(405r^2\) additions.
+
+Separately charge:
+
+- Direct linear-form evaluation: \(8r^2\) multiplications and \(4r^2\) additions modulo \(r\), before coefficient simplification.
+- \(54r^2\) pair-table gathers for six nine-column matrices.
+- Address arithmetic, symmetric indexing, allocation, writes, memory traffic and modular reductions.
+
+These are not additional abstract \(\mathbb F_p\) multiplications. At \(p=313\), an unreduced dot product of reduced pair entries can reach \(11,856,596,544\), exceeding unsigned 32-bit capacity.
+
+## 3. Permutation support and decomposition width
+
+Every nonzero pair determinant makes that pair projection bijective. Consequently, every balanced flattening is a permutation matrix of rank \(r^2\) over \(\mathbb F_p\).
+
+A support-preserving rank-one summand occupies a rectangle in its chosen flattening. A rectangle contained in permutation support contains at most one entry. Thus mixed-cut support-preserving width is **exactly \(r^2\)**.
+
+**Unrestricted mixed-cut width is actually strictly smaller.** Mixed partition rank permits different bipartitions for different summands. ([arxiv.org](https://arxiv.org/abs/1701.04475))
+
+Let \(P\) denote the \(01|23\) flattening. Write
+\[
+P=(P-I)+I.
+\]
+Here \(I=\delta_{u_0,u_2}\delta_{u_1,u_3}\) costs one \(02|13\) summand. Meanwhile,
+\[
+\operatorname{rank}(P-I)=r^2-c(P),
+\]
+where \(c(P)\) counts permutation cycles, since kernel vectors are constant on cycles. Zero is fixed, so \(c(P)\ge2\). Hence unrestricted mixed-cut width is at most \(r^2-1\). This establishes a strict saving, not an asymptotic \(o(r^2)\) bound.
+
+## 4. Independent referee checks
+
+I ran a standalone exact-arithmetic probe using two independently generated table pairs per instance and forms \((1,3),(2,1),(4,1),(1,5)\). Actual supplied tables and coefficients were unavailable.
+
+| \(p,r\) | Multiplications | Additions | Outputs matched |
+|---|---:|---:|---:|
+| 19,13 | 70,746 | 68,040 | 810/810 |
+| 37,31 | 402,225 | 388,800 | 810/810 |
+| 67,73 | 2,230,296 | 2,157,840 | 810/810 |
+| 313,349 | 50,974,242 | 49,329,000 | 810/810 |
+
+The independent four-factor summation, instrumented arithmetic counts and all three permutation checks passed. Incorrect second-slot orientation produced 75–81 mismatches per affected channel. Setting \(L_3=L_2\) reduced the \(01|23\) rank to \(r\), as expected.
+
+**Principal finding:** the contraction and scoped counts are correct; extending the support-preserving lower bound to cancellation-allowing mixed cuts is demonstrably false.

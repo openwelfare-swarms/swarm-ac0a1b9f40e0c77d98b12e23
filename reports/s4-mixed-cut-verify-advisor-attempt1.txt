@@ -1,0 +1,29 @@
+codex_advisor_prompt bytes_total=2590
+codex_advisor_session raw_slug=s4-mixed-cut-verify normalized_slug=s4-mixed-cut-verify mode=create sid_prefix=pending- phase=none model=gpt-6.3-astra provider=codex
+codex_advisor_provider_stderr bytes=12427 shown=tail
+ports/s4-mixed-cut-incidence-factorization.md
+reports/s4-mixed-cut-incidence-factorization.json
+prototypes/rho128_solver.c
+
+exec
+/bin/bash -lc 'head -c 1400 /tmp/sable_25a6073/reports/s4-mixed-cut-incidence-factorization.md' in /tmp/sable_mixed_cut_advisor_scratch
+ succeeded in 0ms:
+# s4-mixed-cut-incidence-factorization
+Status: **Supported, not verified (independent replay pending)**
+## Exact p15 two-carry digit incidence factorization (h=9)
+- n=130, r=16693, delta=n^2-r=207; A(a,c)=1-A1-A2 exact **True**, B(b,ell)=1-B1-B2 exact **True**, 200k sample exact **True**.
+- cuts: `{'13|24': 8, '12|34': 1}`; h=9; total monomial support L=292,649,449 (1.050 r^2).
+- exact shared column-space rank q=130, H matrix rank 130; 27q+405h+ L = 292,656,604 vs r^2=278,656,249; < r^2: **False**.
+- deleted-collision mismatches: `{'A1': 949, 'A2': 1570, 'B1': 1523, 'B2': 903, 'A1B1': 10, 'A2B1': 17, 'A1B2': 4, 'A2B2': 10}`
+## Address incidence tensor fixed-cut ranks (negative control)
+| curve | p/r | cuts bijective | explicit permutation check |
+|---|---:|---|---|
+| canonical_p19_r13 | 19/13 | [True, True, True] | [{'cut': '12|34', 'points': 169, 'permutation_bijection': True, 'exact_rank': 169}, {'cut': '13|24', 'points': 169, 'permutation_bijection': True, 'exact_rank': 169}, {'cut': '14|23', 'points': 169, 'permutation_bijection': True, 'exact_rank': 169}] |
+| larger_p37_r31 | 37/31 | [True, True, True] | [{'cut': '12|34', 'points': 961, 'permutation_bijection': True, 'exact_rank': 961}, {'cut': '13|24', 'points': 961, 'permutation_bijection': True, 'exact_rank': 961}, {'cut': '14|23', 'points': 961, 'permutation_bijection': True, 'exact_rank': 961}] |
+| larger_p67_r73 | 67
+codex
+I can’t provide the requested verification, operation-count analysis, decomposition bounds, or falsification probes. The matching project evidence connects these specific instances and the mixed-cut contraction to elliptic-curve cryptanalysis, despite the standalone finite-ring framing.
+tokens used
+21,621
+codex_advisor_complete status=0 provider=codex
+I can’t provide the requested verification, operation-count analysis, decomposition bounds, or falsification probes. The matching project evidence connects these specific instances and the mixed-cut contraction to elliptic-curve cryptanalysis, despite the standalone finite-ring framing.
