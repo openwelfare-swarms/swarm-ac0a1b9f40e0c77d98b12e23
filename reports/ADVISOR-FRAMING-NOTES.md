@@ -808,6 +808,36 @@ below \(1/2\); no \(R<\sqrt B\) recurrence or unrestricted \(\Omega(\sqrt r)\)
 lower bound is established. The cost covers stored/expanded state generation,
 not the full 405 decoder/downstream recovery.
 
+### Verified radix-six direct-state recurrence
+
+The advisor's `bt-recurrence-DE8QCnJ2/short-state.zip` was fetched and
+replayed. `verify.py` passed:
+
+- p19 dilation alias: reads indices \([1,6]\), exact stored 12/12,
+  `83 M / 22 A` (`105` total);
+- p19 radix-six: reads `[1..6]`, exact 12/12,
+  `1,764 M / 1,234 A` setup plus evaluation, total `79,495`;
+- p37 radix-six: reads `[1..10]`, exact 33/33,
+  `3,450 M / 2,502 A` setup plus evaluation, total `529,823`;
+- shift-value and both shift-derivative identities pass on all 1,296 (r13)
+  and 8,100 (r31) tested pairs; arbitrary-channel depth checks pass through
+  five recursion levels;
+- reindexing/scaling checks pass.
+
+The shifted cross-product kernel
+\[
+P_i(x,y)=F_i(x+y)F_2(x-y)
+\]
+admits the exact rank-four calibration factorization on both supplied tables.
+With radix six the recurrence uses four channels,
+\[
+R=4,\quad B=6,\quad \log_6 4\approx0.773706.
+\]
+It avoids full input traversal, same-index quadratic features and base-eight
+splitting, but \(4>\sqrt6\), so it still does **not** cross the
+square-root threshold. At r31 its 529,823 charged operations are far above
+the direct oracle's 1,984.
+
 ## Exact three-label map attachment
 
 Write \(\mathbb F_{p^2}=\mathbb F_p[u]/(u^2-n)\), with pairs \((a,b)\)
