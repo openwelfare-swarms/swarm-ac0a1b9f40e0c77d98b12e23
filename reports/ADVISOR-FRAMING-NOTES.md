@@ -131,8 +131,9 @@ Arbitrary zero masks require additional exploitable support structure. When
 
 The synthetic extended fixture (cancellation zeros, a masked zero, a constant
 coordinate, and \(A=0,D=0\) plus \(A=0,D\ne0\)) matched direct enumeration
-with 0/405 mismatches. This is not yet established for the actual lift tables;
-their zero-mask and phase-rank structure remains unverified.
+with 0/405 mismatches. The later p19/r13 table has exact decompositions for
+all six coordinate functions, including their zeros; other rungs remain
+unverified.
 
 ### Inverse-lift specification correction
 
@@ -165,6 +166,48 @@ p103/r17/B4 fixture, the advisor reported:
 
 The matching actual-route checks are 39/39 three-label classes at p19/r13/B2
 and 31/31 at p37/r31/B4, with no observed collisions.
+
+### Final phase-rank verdict on the \(p=19,r=13\) table
+
+The splitting degree is \(d=\operatorname{ord}_{13}(19)=12\), with
+\(\Phi_{13}(X)=1+X+\cdots+X^{12}\), so
+\(\mathbb F_{19}[X]/(\Phi_{13}(X))\cong\mathbb F_{19^{12}}\).
+
+- **Full group algebra with scalar embedding: FAIL.** Evaluation at \(X=1\)
+  forces a constant function; every supplied coordinate violates that
+  condition. The cyclotomic quotient succeeds.
+- **Prime-field amplitudes** (\(c_{k,\nu}\in\mathbb F_{19}\), phases in the
+  splitting field): exact exhaustive minima are
+  \[
+  F_0=87,\quad F_1=122,\quad F_2=49,\quad
+  dF_0=103,\quad dF_1=49,\quad dF_2=72.
+  \]
+  All 78 scalar table entries reconstructed exactly, including the zeros;
+  no separate zero-mask corrections were used.
+- **Arbitrary extension-field amplitudes:** verified ranks or certified
+  intervals are
+  \[
+  F_0\in[8,10],\quad F_1\in[8,12],\quad F_2=7,\quad
+  dF_0=6,\quad dF_1=7,\quad dF_2\in[8,12].
+  \]
+  The three interval-valued minima remain unresolved; upper-bound witnesses
+  pass exact reconstruction.
+- **Costs:** with prime-field witnesses, \(P=258^3=17,173,512\) and the
+  reported companion-shift schedule costs 257,605,749 multiplications and
+  446,515,860 additions for 12 positions; the root-free histogram is
+  257,603,733 multiplications and 446,512,704 additions. These counts
+  exclude decomposition discovery.
+- **Asymptotic obstruction:** when \(d=r-1\), every nonconstant coordinate
+  with prime-field amplitudes satisfies \(R_k\ge r-1\), from the unique
+  all-ones linear relation among the \(r\) powers of a primitive root.
+  Hence it satisfies neither \(O(1)\) nor \(o(r^{1/3})\) along such a
+  family.
+
+Verdict: an exact decomposition exists in the cyclotomic quotient, but the
+required low-rank condition fails under the original prime-field-amplitude
+convention. Allowing extension-field amplitudes lowers the rank on the
+tested coordinates, but pays extension-field arithmetic and leaves three
+ranks unresolved. No sub-\(r^2\) claim follows.
 
 ## Exact three-label map attachment
 
