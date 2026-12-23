@@ -1,0 +1,12 @@
+{
+  "returncode": 124,
+  "wall_seconds": 300.1416058540344,
+  "peak_rss_kb": 3568168,
+  "metric": null,
+  "hilbert_tail_degree": null,
+  "f4_protocol_matrices": 80,
+  "f4_dense_upper_M": 48241038019,
+  "f4_dense_upper_A": 48241038019,
+  "f4_upper_I": 1273,
+  "log": "reports/s5-groebner-f4-solve/p15_slimgb_x_u_dp_300s.log"
+}

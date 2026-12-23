@@ -26,6 +26,7 @@ BASE_X = {
 }
 TARGETS = {"p67": 24, "p313": 116, "p15": 5564}
 STEMS = {"p67": "67_73", "p313": "313_349", "p15": "16477_16693"}
+TIMEOUT_SECONDS = int(os.environ.get("S5_GB_TIMEOUT", "60"))
 
 
 def core_table(p: int, eta: int) -> dict[tuple[int, int, int], int]:
@@ -168,7 +169,7 @@ def run_case(name: str, fixture_key: str, order: str, method: str) -> dict:
     log_path = OUT / f"{name}.log"
     script_path.write_text(script_text)
 
-    cmd = ["timeout", "60", "Singular", "-q", str(script_path)]
+    cmd = ["timeout", str(TIMEOUT_SECONDS), "Singular", "-q", str(script_path)]
     proc = subprocess.Popen(
         cmd,
         cwd=ROOT,
@@ -301,7 +302,7 @@ def main() -> None:
                 ["Singular", "--version"], text=True, capture_output=True
             ).stdout.splitlines()[0]
         },
-        "timebox_seconds": 60,
+        "timebox_seconds": TIMEOUT_SECONDS,
         "cases": results,
     }
     (OUT / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")

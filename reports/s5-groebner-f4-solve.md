@@ -62,6 +62,20 @@ bases.  The p15 ideal is structurally zero-dimensional because each
 of the four orderings within 60 seconds; no p15 `vdim` or final degree of
 regularity is reported.
 
+## Five-minute extension (x-first ordering)
+
+The cleanest partial ordering (`x1,x2,x3,x4,x5,u1,u2,u3`, the least partial
+protocol work) was rerun with a 300-second cap and saved as
+`p15_slimgb_x_u_dp_300s.log` / `p15_x_u_300s_summary.json`.  It **still
+timed out**: `returncode=124`, wall `300.14 s`, peak RSS `3,568,168 KiB`,
+80 completed F4 protocol matrices, and a partial dense F4 upper bound of
+`48,241,038,019` M and `48,241,038,019` A (`1,273` pivot inversions).
+No `METRIC`, `vdim`, or final Hilbert/regularity was reached.
+
+Thus a five-minute cap does not rescue this p15 `slimgb`/dp formulation;
+the basis continues to grow in both degree/column count and memory rather
+than closing.
+
 ## Verdict
 
 - **p67/p313 sparse Groebner-FGLM experiment:** Verified; exact ideal
