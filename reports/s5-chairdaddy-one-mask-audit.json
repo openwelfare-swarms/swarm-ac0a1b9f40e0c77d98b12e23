@@ -1,0 +1,207 @@
+{
+  "auditor": "ChairDaddy",
+  "bundle_sha256": "95a56d5109495698489b8089b84cce609b842305a9e2762f768edfd9d173dcbe",
+  "first_unresolved_boundary": "47-key Laurent aggregation scaling: distinct quadratic T-keys q(x)=(x^2+(lambda*x mod r)^2)/r are sums of two squares < 2r scaling as Theta(r / sqrt(log r)) (with max_q ~ 2r degree span) across r=13..65521, NOT a constant 47. Even under conservative K(r)=r/sqrt(ln r), 256-bit one-mask RHS and 105-level sqrt costs exceed 2^128 at r=2^67 (153.8 / 153.0 bits) and >341 bits at r=2^256, before charging Laurent polynomial convolution, higher-D (D>1) Lyapunov dimension growth, or realistic 256-bit modular multiplication.",
+  "formula_recomputation": {
+    "bits_256_four_factor": {
+      "adds": "370414753070760307388835423",
+      "log2_bit_charge_linear": 97.59288493080133,
+      "log2_bit_charge_linear_x47": 103.14747378247897,
+      "log2_ops": 89.59288493080133,
+      "log2_ops_x47": 95.14747378247897,
+      "log2_peak_word_bits": 85.33985000288463,
+      "mults": "562961572564235427803830689",
+      "peak_words": "191255842556220633260769",
+      "shifts": "191255842556220631159953",
+      "total_field_ops": "933567581477551955823826065"
+    },
+    "p67_four_factor": {
+      "adds": "80040289887",
+      "log2_bit_charge_linear": 40.38478839733876,
+      "log2_bit_charge_linear_x47": 45.939377249016395,
+      "log2_ops": 37.577433475281154,
+      "log2_ops_x47": 43.1320223269588,
+      "log2_peak_word_bits": 28.21703488958718,
+      "mults": "125002586529",
+      "peak_words": "44573409",
+      "shifts": "42472593",
+      "total_field_ops": "205085349009"
+    },
+    "sqrt_256_D1": {
+      "add_per_solve": 19845,
+      "bit_charge_linear_47_keys_105_levels": "6207114583963790792971455037440",
+      "log2_47_keys_105_levels": 94.29176562508232,
+      "log2_bit_charge_linear_47_keys_105_levels": 102.29176562508232,
+      "log2_one_solve_per_mask_key": 82.02293125573856,
+      "mult_per_solve": 13448,
+      "ops_47_keys_105_levels": "24246541343608557785044746240",
+      "ops_one_solve_per_mask_key": "4913179603568096815611904",
+      "ops_per_solve": 33293
+    },
+    "theta_r_sensitivity": {
+      "r_eq_2_128": {
+        "assumed_log2_r": 128,
+        "exceeds_2_128": true,
+        "log2_K_conservative_r_div_sqrt_ln_r": 124.7644,
+        "log2_degree_span_max_q_2r": 129.0,
+        "peak_word_bits_log2_linear_K": 210.1042,
+        "rhs_log2_bit_ops_karatsuba_linear_K": 227.6573,
+        "rhs_log2_field_ops_KlogK_conv": 221.3203,
+        "rhs_log2_field_ops_linear_K": 214.3573,
+        "sqrt_D1_105_levels_log2_field_ops_linear_K": 213.5016
+      },
+      "r_eq_2_256": {
+        "assumed_log2_r": 256,
+        "exceeds_2_128": true,
+        "log2_K_conservative_r_div_sqrt_ln_r": 252.2644,
+        "log2_degree_span_max_q_2r": 257.0,
+        "peak_word_bits_log2_linear_K": 337.6042,
+        "rhs_log2_bit_ops_karatsuba_linear_K": 355.1573,
+        "rhs_log2_field_ops_KlogK_conv": 349.8361,
+        "rhs_log2_field_ops_linear_K": 341.8573,
+        "sqrt_D1_105_levels_log2_field_ops_linear_K": 341.0016
+      },
+      "r_eq_2_67": {
+        "assumed_log2_r": 67,
+        "exceeds_2_128": true,
+        "log2_K_conservative_r_div_sqrt_ln_r": 64.2313,
+        "log2_degree_span_max_q_2r": 68.0,
+        "peak_word_bits_log2_linear_K": 149.5712,
+        "rhs_log2_bit_ops_karatsuba_linear_K": 167.1242,
+        "rhs_log2_field_ops_KlogK_conv": 159.8294,
+        "rhs_log2_field_ops_linear_K": 153.8242,
+        "sqrt_D1_105_levels_log2_field_ops_linear_K": 152.9685
+      }
+    }
+  },
+  "q_key_scaling_theta_r": [
+    {
+      "distinct_q_keys": 11,
+      "lambda": 5,
+      "max_q": 17,
+      "r": 13,
+      "ratio_distinct_over_r": 0.846154,
+      "ratio_distinct_over_r_div_sqrt_ln_r": 1.355154,
+      "ratio_max_q_over_r": 1.307692
+    },
+    {
+      "distinct_q_keys": 47,
+      "lambda": 27,
+      "max_q": 125,
+      "r": 73,
+      "ratio_distinct_over_r": 0.643836,
+      "ratio_distinct_over_r_div_sqrt_ln_r": 1.333604,
+      "ratio_max_q_over_r": 1.712329
+    },
+    {
+      "distinct_q_keys": 187,
+      "lambda": 136,
+      "max_q": 653,
+      "r": 349,
+      "ratio_distinct_over_r": 0.535817,
+      "ratio_distinct_over_r_div_sqrt_ln_r": 1.296529,
+      "ratio_max_q_over_r": 1.87106
+    },
+    {
+      "distinct_q_keys": 492,
+      "lambda": 469,
+      "max_q": 1933,
+      "r": 1009,
+      "ratio_distinct_over_r": 0.487611,
+      "ratio_distinct_over_r_div_sqrt_ln_r": 1.282401,
+      "ratio_max_q_over_r": 1.915758
+    },
+    {
+      "distinct_q_keys": 1803,
+      "lambda": 1059,
+      "max_q": 8017,
+      "r": 4093,
+      "ratio_distinct_over_r": 0.440508,
+      "ratio_distinct_over_r_div_sqrt_ln_r": 1.270393,
+      "ratio_max_q_over_r": 1.95871
+    },
+    {
+      "distinct_q_keys": 5916,
+      "lambda": 181,
+      "max_q": 32401,
+      "r": 16381,
+      "ratio_distinct_over_r": 0.36115,
+      "ratio_distinct_over_r_div_sqrt_ln_r": 1.12502,
+      "ratio_max_q_over_r": 1.977962
+    },
+    {
+      "distinct_q_keys": 24782,
+      "lambda": 24297,
+      "max_q": 130385,
+      "r": 65521,
+      "ratio_distinct_over_r": 0.37823,
+      "ratio_distinct_over_r_div_sqrt_ln_r": 1.259575,
+      "ratio_max_q_over_r": 1.989973
+    }
+  ],
+  "replays": {
+    "995e206": {
+      "byte_identical": true,
+      "commit": "995e206f636ea4881dd741aeaeef3745706fd3ca",
+      "committed_json_sha256": "24cf48958401fe5f610b6155fe24df6961944b9d1478d9da55d827fc286b194b",
+      "cost_256_4f_log2": 89.59288493080133,
+      "cost_256_4f_x47_log2": 95.14747378247897,
+      "cost_p67_4f_log2": 37.577433475281154,
+      "exit_code": 0,
+      "one_mask_all_mismatches": 0,
+      "one_mask_mismatches": 0,
+      "p67_distinct_T_keys": 47,
+      "public_81_D_exact": true,
+      "public_81_dD_exact": true,
+      "public_81_dD_slots": 324,
+      "public_81_t_hat": 3,
+      "public_81_t_hat_ok": true,
+      "replayed_json_sha256": "24cf48958401fe5f610b6155fe24df6961944b9d1478d9da55d827fc286b194b",
+      "sqrt_256_1_log2": 82.02293125573856,
+      "sqrt_256_47_105_bits_log2": 102.29176562508232,
+      "sqrt_256_47_105_log2": 94.29176562508232,
+      "sqrt_executed": true,
+      "sqrt_max_D": 8,
+      "sqrt_total_calls": 28,
+      "sqrt_total_vectors": 330,
+      "standalone_error_tail": [
+        "ModuleNotFoundError: No module named 'geom_e2e_full'"
+      ],
+      "standalone_without_wren_keel_exit": 1,
+      "tree": "b9bc023fee6afa71d16d616cfbbdf59e129e466b"
+    },
+    "b6a12ee": {
+      "byte_identical": true,
+      "commit": "b6a12eebbc1487b15a4ecb6cd8e1556a0381e49e",
+      "committed_json_sha256": "f99219b5e699379fa5e55f0aa1d1457962b93d6c7b355541c2b91397b1805d7f",
+      "cost_256_4f_log2": 89.59288493080133,
+      "cost_256_4f_x47_log2": 95.14747378247897,
+      "cost_p67_4f_log2": 37.577433475281154,
+      "exit_code": 0,
+      "one_mask_all_mismatches": 0,
+      "one_mask_mismatches": 0,
+      "p67_distinct_T_keys": 47,
+      "public_81_D_exact": true,
+      "public_81_dD_exact": true,
+      "public_81_dD_slots": 324,
+      "public_81_t_hat": 3,
+      "public_81_t_hat_ok": true,
+      "replayed_json_sha256": "f99219b5e699379fa5e55f0aa1d1457962b93d6c7b355541c2b91397b1805d7f",
+      "sqrt_256_1_log2": null,
+      "sqrt_256_47_105_bits_log2": null,
+      "sqrt_256_47_105_log2": null,
+      "sqrt_executed": false,
+      "sqrt_max_D": null,
+      "sqrt_total_calls": null,
+      "sqrt_total_vectors": null,
+      "standalone_error_tail": [
+        "ModuleNotFoundError: No module named 'geom_e2e_full'"
+      ],
+      "standalone_without_wren_keel_exit": 1,
+      "tree": "7d4fca9c286d8dc9182d6b3346658b924fba7102"
+    }
+  },
+  "reproducibility_defect": "scripts/s5_label_factorization.py:20-32 hardcodes sibling ROOT.parent/'wren-keel' and /home/majorplayer/Projects/owf-curve-setup/.venv/lib/python3.14/site-packages; standalone work/45 exits 1 (ModuleNotFoundError: geom_e2e_full).",
+  "task": "chairdaddy-one-mask-audit",
+  "verdict": "Supported (p67 algebraic replay & formula arithmetic exact, 0 mismatches); Refuted as a 256-bit <2^128 proof (both b6a12ee 95.15 and 995e206 94.29/102.29 extrapolate p67's r=73 constant 47 keys to 256-bit, whereas distinct q(x) keys scale as Theta(r / sqrt(log r)) with max_q ~ 2r degree span; 995e206 also charges only D=1 b=81 across 105 levels and leaves Laurent aggregation + literal 4-factor 15-var formal table unexecuted)."
+}
