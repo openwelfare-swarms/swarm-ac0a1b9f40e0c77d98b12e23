@@ -1,0 +1,172 @@
+# Selected clean finite-ring advisor consult
+
+## Prompt
+
+Let R = F_p[T,T^{-1}] for an odd prime p, let m >= 1, and let w_1,...,w_m be positive integers. For delta in {0,1}^m put mu_delta = sum_i w_i delta_i. Suppose the finite-ring tensor identity
+U_{D,delta} tensor U_{D,delta} =
+K_D( sum_{gamma in {0,1}^m} T^{e(delta,gamma)} (U_{2D,delta xor gamma} tensor U_{2D,gamma}) ),
+e(delta,gamma) = 2(mu_{delta xor gamma} + mu_gamma - mu_delta),
+holds for all delta, where K_D is R-linear and the substituted next-level terms are fixed as in the standard duplication identity.
+
+Consider the finite extra-ring algebra
+A = R[z_1,...,z_m] / (z_1^2 - T^{4w_1}, ..., z_m^2 - T^{4w_m})
+and U_D = sum_delta U_{D,delta} z^delta.
+
+Questions:
+1. Is the coefficient of z^delta in U_{2D} tensor_A U_{2D} exactly the argument of K_D above, including every T-shift and tensor ordering?
+2. If so, can evaluation at z_i = +/- T^{2w_i} (a weighted Walsh-Hadamard transform) compute all 2^m mask-pair sums in O(m 2^m) ring additions, 2^m pointwise tensor products, 2^m applications of K_D, and one inverse transform dividing by 2^m, with every T-shift and tensor entry charged?
+3. Test the identity explicitly for m=2,3,4 against the direct 4^m-term expansion. Preserve and report any failed coefficient or ordering witness.
+4. Instantiate m=67, H = 31849721330734263712604668035072 and report exact counts for direct pair terms, transform additions, pointwise tensor products, K_D applications, memory words, and inverse-transform words. State whether the mask-pair schedule is strictly below 2^128 operations. If the identity fails or K_D cannot be commuted outside the mask sum, give the exact obstruction.
+
+Report exact pass/fail, counts, and witnesses. No application objective is in scope.
+
+## Answer
+
+**Verdict: PASS on the coefficient identity, PASS on the weighted transform, and PASS on all three explicit expansion tests.** The mask-level schedule is strictly below \(2^{128}\) operations. The fully entry-charged schedule requires a distinction between mask counts and tensor-storage dimensions.
+
+## 1. Coefficient identity — PASS
+
+Write \(N=2^m\) and \(V_a=U_{2D,a}\). The defining relations of \(A\) give
+
+\[
+z^az^b=T^{4\sum_i w_i a_i b_i}z^{a\oplus b}.
+\]
+
+The squarefree monomials form an \(R\)-basis of \(A\), so coefficient extraction is unambiguous. Consequently,
+
+\[
+[z^\delta](U_{2D}\otimes_A U_{2D})
+=\sum_\gamma
+T^{4\sum_i w_i(\delta_i\oplus\gamma_i)\gamma_i}
+(V_{\delta\oplus\gamma}\otimes_R V_\gamma).
+\]
+
+For binary \(a_i,b_i\),
+
+\[
+a_i+b_i-(a_i\oplus b_i)=2a_ib_i.
+\]
+
+Taking \(a=\delta\oplus\gamma,\ b=\gamma\) proves
+
+\[
+4\sum_i w_i a_ib_i
+=2(\mu_{\delta\oplus\gamma}+\mu_\gamma-\mu_\delta).
+\]
+
+This is exactly the specified exponent, with exactly the specified ordered tensor factors. No symmetrization is required.
+
+## 2. Weighted transform — PASS
+
+Define \(s_a=T^{2\mu_a}\) and the Walsh matrix \(W_{x,a}=(-1)^{x\cdot a}\). Evaluation gives
+
+\[
+F_x=\sum_a W_{x,a}s_aV_a.
+\]
+
+Compute \(P_x=F_x\otimes_R F_x\). Since \(W^2=NI\), the required coefficients are
+
+\[
+\boxed{C_\delta=s_\delta^{-1}N^{-1}
+\sum_xW_{\delta,x}P_x.}
+\]
+
+Both inverses exist: \(T\) is a unit and \(p\) is odd. This is the dyadic-convolution transform with diagonal weighting. The unweighted Walsh method for XOR-indexed duplication sums also appears in the literature. ([hlabrande.fr](https://hlabrande.fr/maths/pubs/manuscrit.pdf#page=146))
+
+The common \(R\)-linear map \(K_D\) satisfies
+
+\[
+K_D(C_\delta)=s_\delta^{-1}N^{-1}
+\sum_xW_{\delta,x}K_D(P_x).
+\]
+
+**No commutation obstruction exists under the stated assumptions.** The transform can therefore precede or follow \(K_D\) on the tensor-valued side.
+
+## 3. Explicit expansion tests
+
+I executed an exact symbolic probe using independent Laurent variables \(t_i=T^{w_i}\), ordered basis labels, integer coefficients and exact inverse normalization. It compared quotient-ring multiplication, the proposed exponent formula and the weighted transform.
+
+| \(m\) | Masks | Direct ordered terms | Forward additions | Inverse additions | Failed witnesses |
+|---:|---:|---:|---:|---:|---:|
+| 2 | 4 | 16 | 8 | 8 | 0 |
+| 3 | 8 | 64 | 24 | 24 | 0 |
+| 4 | 16 | 256 | 64 | 64 | 0 |
+
+All 336 ordered terms passed. An additional 28 isolated-right-mask tests checked ordering independently, because a global factor reversal could otherwise be invisible on an aggregate tensor square.
+
+Example verified in all three dimensions, numbering bits from the least significant bit:
+
+\[
+\delta=2,\quad\gamma=1,\quad
+T^{4w_1}(V_3\otimes V_1).
+\]
+
+**Failed coefficient witnesses: none. Failed ordering witnesses: none.**
+
+Probe files are retained in `/tmp/tmpfwklzcfy/.workflow-probes/`. The checkout was unchanged.
+
+## 4. Exact counts for \(m=67\)
+
+Here \(N=147573952589676412928\). The identical tensor operands permit reuse of one forward transform.
+
+| Operation | Exact count |
+|---|---:|
+| Direct ordered pair terms \(N^2\) | 21778071482940061661655974875633165533184 |
+| Forward additions/subtractions \(67N\) | 9887454823508319666176 |
+| Inverse additions/subtractions \(67N\) | 9887454823508319666176 |
+| Combined transform additions \(134N\) | 19774909647016639332352 |
+| Pointwise tensor products | 147573952589676412928 |
+| \(K_D\) applications | 147573952589676412928 |
+| Nonidentity forward \(T\)-shifts | 147573952589676412927 |
+| Nonidentity inverse \(T\)-shifts | 147573952589676412927 |
+| Inverse normalizations | 147573952589676412928 |
+
+Charging each listed mask operation once gives
+
+\[
+139N-2=20512779409965021396990<2^{128}.
+\]
+
+**Mask-level threshold: PASS.** Direct expansion is \(2^{134}=64\cdot2^{128}\).
+
+### Entry-charged memory and work
+
+The question supplies
+
+\[
+H=31849721330734263712604668035072
+=201\cdot2^{97},
+\]
+
+but does not define what \(H\) counts. That distinction determines the fully charged result.
+
+For dense rank-\(r\) inputs and explicit ordered rank-\(r^2\) tensors, performing \(K_D\) after inversion gives these exact schedule counts:
+
+| Resource | Count |
+|---|---:|
+| Forward table words | \(Nr\) |
+| Tensor/inverse table words | \(Nr^2\) |
+| Combined additions | \(67N(r+r^2)\) |
+| Nonidentity entry shifts | \((N-1)(r+r^2)\) |
+| Pointwise tensor entries | \(Nr^2\) |
+| Inverse normalization entries | \(Nr^2\) |
+| Inverse butterfly word reads plus writes | \(134Nr^2\) |
+
+Conditional exact instantiations, counting one word per stored entry:
+
+| Meaning of \(H\) | Inverse table words \(B\) | Inverse additions \(67B\) |
+|---|---:|---:|
+| Total inverse table words | \(201\cdot2^{97}\) | \(13467\cdot2^{97}\) |
+| Words per inverse mask | \(201\cdot2^{164}\) | \(13467\cdot2^{164}\) |
+| Total dense input words | \(40401\cdot2^{127}\) | \(2706867\cdot2^{127}\) |
+| Dense input rank per mask | \(40401\cdot2^{261}\) | \(2706867\cdot2^{261}\) |
+
+In particular, if \(H\) denotes total dense input words, then \(r=H/N=215822106624\), and the ordered tensor table alone requires
+
+\[
+6873873952986417431191898757425433755516928
+\]
+
+entries, already exceeding \(2^{128}\).
+
+**Fully entry-charged threshold: not established unconditionally; FAIL under the latter three storage interpretations.** The remaining obstruction is cost specification, not algebra: \(H\)'s meaning, Laurent-coefficient representation, tensor dimensions and internal \(K_D\) costs are unspecified. The transform removes the quadratic mask enumeration; it does not automatically remove tensor-entry work.

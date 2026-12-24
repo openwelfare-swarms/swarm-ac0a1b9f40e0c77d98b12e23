@@ -54,7 +54,10 @@
     "pair_evaluations_log2": 140.71424551766611,
     "pair_evaluations_over_rho_log2": 12.714245517666114,
     "rho_log2_steps": 128.0,
-    "scope": "the 2^140.71 pair count is the paper's own 4^m times nonterminal-level schedule before any table-entry, V, a=81 K_D, or linear-algebra cost"
+    "scope": "2^140.71 is the direct 4^m times nonterminal-level count; weighted mask work is 139*2^67-2, but dense tensor-entry, V, a=81 K_D, and linear-algebra costs remain separate",
+    "weighted_mask_removes_pair_gate": true,
+    "weighted_mask_schedule_below_rho": true,
+    "weighted_mask_total_log2": 74.1189410727235
   },
   "formal_results": {
     "check_formal_sha256": "39043baa746db8a3e0921603735b1e6fe252eb78a9cf14ccff4b992d1ebf1cd7",
@@ -217,14 +220,69 @@
   "limits": [
     "the 81-coordinate Fseries bridge still traverses r^2 points",
     "p15 full 81-coordinate Fseries and the 2^67-mask high-dimensional formal table were not executed",
-    "4^67*105 is an upper-bound schedule count, not a benchmark",
-    "the asymptotic Lp[1/2,O(1)] claim is not refuted; its draft constants do not close the 256-bit rho gate"
+    "4^67*105 is the direct mask-pair schedule, not the weighted transform count or a benchmark",
+    "the asymptotic Lp[1/2,O(1)] claim is not refuted; the weighted mask stage passes 2^128 while the full dense charge remains open",
+    "weighted transform makes mask-level work 139*2^67-2, but dense tensor-entry/K_D cost remains to be charged"
   ],
-  "method": "exact formal.tex Sections 1--4 parameter schedule; pinned check_formal replay; full [0,r)^2 Fseries 81-coordinate value/four-derivative bridge on p67/p313; 256-bit rho gate",
+  "method": "exact formal.tex Sections 1--4 parameter schedule; pinned check_formal replay; full [0,r)^2 Fseries 81-coordinate value/four-derivative bridge on p67/p313; exact weighted Walsh-Hadamard mask-algebra checks; 256-bit rho gate",
   "p15": {
     "full_formal_81_executed": false,
     "note": "accepted p15 public route is already recorded by the existing 0fa546e/a25ebb5 receipt; this run audits the exact formal schedule and executes the 81 Fseries bridge through p313",
     "schedule": "exact in formal_schedule.p15"
   },
-  "task": "s6-burkett-formal-route"
+  "task": "s6-burkett-formal-route",
+  "weighted_mask_transform": {
+    "identity_basis": "R[z_i]/(z_i^2-T^{4w_i}); evaluation z_i=+/-T^{2w_i}",
+    "m67_counts": {
+      "below_2_128": true,
+      "direct_ordered_terms": 21778071482940061661655974875633165533184,
+      "forward_additions": 9887454823508319666176,
+      "inverse_additions": 9887454823508319666176,
+      "inverse_normalizations": 147573952589676412928,
+      "kd_applications": 147573952589676412928,
+      "m": 67,
+      "masks": 147573952589676412928,
+      "nonidentity_forward_shifts": 147573952589676412927,
+      "nonidentity_inverse_shifts": 147573952589676412927,
+      "pointwise_tensor_products": 147573952589676412928,
+      "total_mask_operations": 20512779409965021396990,
+      "total_mask_operations_formula": "139*N-2",
+      "total_mask_operations_log2": 74.1189410727235
+    },
+    "small_exact_checks": [
+      {
+        "direct_ordered_terms": 16,
+        "forward_additions": 8,
+        "inverse_additions": 8,
+        "m": 2,
+        "masks": 4,
+        "ordering_checks": 4,
+        "ordering_disagreements": 0,
+        "tensor_disagreements": 0
+      },
+      {
+        "direct_ordered_terms": 64,
+        "forward_additions": 24,
+        "inverse_additions": 24,
+        "m": 3,
+        "masks": 8,
+        "ordering_checks": 8,
+        "ordering_disagreements": 0,
+        "tensor_disagreements": 0
+      },
+      {
+        "direct_ordered_terms": 256,
+        "forward_additions": 64,
+        "inverse_additions": 64,
+        "m": 4,
+        "masks": 16,
+        "ordering_checks": 16,
+        "ordering_disagreements": 0,
+        "tensor_disagreements": 0
+      }
+    ],
+    "total_disagreements": 0,
+    "total_ordered_terms_checked": 336,
+    "total_ordering_checks": 28
+  }
 }

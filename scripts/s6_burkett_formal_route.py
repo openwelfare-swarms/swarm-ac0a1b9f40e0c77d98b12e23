@@ -132,6 +132,249 @@ def formal_schedule(p: int) -> dict:
     }
 
 
+def lpoly_add(a: dict[int, int], b: dict[int, int], p: int, sign: int = 1):
+    out = dict(a)
+    for exponent, coeff in b.items():
+        out[exponent] = (out.get(exponent, 0) + sign * coeff) % p
+        if out[exponent] == 0:
+            del out[exponent]
+    return out
+
+
+def lpoly_mul(a: dict[int, int], b: dict[int, int], p: int):
+    out: dict[int, int] = {}
+    for ea, ca in a.items():
+        for eb, cb in b.items():
+            exponent = ea + eb
+            out[exponent] = (out.get(exponent, 0) + ca * cb) % p
+    return {e: c for e, c in out.items() if c}
+
+
+def lpoly_shift(a: dict[int, int], amount: int, p: int):
+    return {
+        exponent + amount: coeff
+        for exponent, coeff in a.items()
+        if coeff % p
+    }
+
+
+def tensor_product(left: list[dict], right: list[dict], p: int):
+    return [
+        [lpoly_mul(x, y, p) for y in right]
+        for x in left
+    ]
+
+
+def tensor_add(left, right, p: int, sign: int = 1):
+    return [
+        [
+            lpoly_add(left[i][j], right[i][j], p, sign)
+            for j in range(len(left[i]))
+        ]
+        for i in range(len(left))
+    ]
+
+
+def tensor_shift(tensor, amount: int, p: int):
+    return [
+        [lpoly_shift(entry, amount, p) for entry in row]
+        for row in tensor
+    ]
+
+
+def weighted_mask_check(m: int, weights: list[int], p: int = 67):
+    """Compare the direct mask sum with the weighted Walsh transform."""
+    n = 1 << m
+    mu = [
+        sum(weights[i] for i in range(m) if (delta >> i) & 1)
+        for delta in range(n)
+    ]
+    # Deterministic asymmetric vector input makes tensor ordering visible.
+    vectors = []
+    for delta in range(n):
+        vec = []
+        for i in range(2):
+            coeff = (delta * (i + 1) + i + 2) % p or 1
+            vec.append({(delta + 1) * (i + 1): coeff})
+        vectors.append(vec)
+
+    def zero_tensor():
+        return [[{}, {}], [{}, {}]]
+
+    direct = []
+    for delta in range(n):
+        acc = zero_tensor()
+        for gamma in range(n):
+            exponent = 2 * (
+                mu[delta ^ gamma] + mu[gamma] - mu[delta]
+            )
+            term = tensor_product(
+                vectors[delta ^ gamma], vectors[gamma], p
+            )
+            term = tensor_shift(term, exponent, p)
+            acc = tensor_add(acc, term, p)
+        direct.append(acc)
+
+    transformed_inputs = []
+    for x in range(n):
+        vec = []
+        for component in range(2):
+            poly: dict[int, int] = {}
+            for delta in range(n):
+                sign = -1 if (x & delta).bit_count() & 1 else 1
+                weighted = lpoly_shift(
+                    vectors[delta][component], 2 * mu[delta], p
+                )
+                poly = lpoly_add(poly, weighted, p, sign)
+            vec.append(poly)
+        transformed_inputs.append(vec)
+
+    pointwise = [
+        tensor_product(vec, vec, p)
+        for vec in transformed_inputs
+    ]
+    inv_n = pow(n, -1, p)
+    transformed = []
+    for delta in range(n):
+        acc = zero_tensor()
+        for x in range(n):
+            sign = -1 if (x & delta).bit_count() & 1 else 1
+            acc = tensor_add(acc, pointwise[x], p, sign)
+        scaled = [
+            [
+                {
+                    e: c * inv_n % p
+                    for e, c in entry.items()
+                    if c * inv_n % p
+                }
+                for entry in row
+            ]
+            for row in acc
+        ]
+        scaled = tensor_shift(scaled, -2 * mu[delta], p)
+        transformed.append(scaled)
+
+    disagreements = 0
+    for delta in range(n):
+        for i in range(2):
+            for j in range(2):
+                disagreements += int(
+                    direct[delta][i][j] != transformed[delta][i][j]
+                )
+
+    # The sum over gamma of one isolated pair checks right-mask ordering.
+    ordering_checks = 0
+    ordering_disagreements = 0
+    for gamma in range(n):
+        iso = [[{}, {}] for _ in range(n)]
+        iso[0][0] = {0: 1}
+        iso[gamma][1] = {2 * gamma + 3: 1}
+        direct_iso = zero_tensor()
+        delta = gamma
+        for g in range(n):
+            exponent = 2 * (
+                mu[delta ^ g] + mu[g] - mu[delta]
+            )
+            term = tensor_shift(
+                tensor_product(iso[delta ^ g], iso[g], p),
+                exponent,
+                p,
+            )
+            direct_iso = tensor_add(direct_iso, term, p)
+        transformed_iso = []
+        for x in range(n):
+            vec = []
+            for component in range(2):
+                poly: dict[int, int] = {}
+                for d in range(n):
+                    sign = -1 if (x & d).bit_count() & 1 else 1
+                    poly = lpoly_add(
+                        poly,
+                        lpoly_shift(iso[d][component], 2 * mu[d], p),
+                        p,
+                        sign,
+                    )
+                vec.append(poly)
+            transformed_iso.append(vec)
+        acc_iso = zero_tensor()
+        for x in range(n):
+            sign = -1 if (x & delta).bit_count() & 1 else 1
+            acc_iso = tensor_add(
+                acc_iso,
+                tensor_product(
+                    transformed_iso[x], transformed_iso[x], p
+                ),
+                p,
+                sign,
+            )
+        acc_iso = [
+            [
+                {
+                    e: c * inv_n % p
+                    for e, c in entry.items()
+                    if c * inv_n % p
+                }
+                for entry in row
+            ]
+            for row in acc_iso
+        ]
+        acc_iso = tensor_shift(acc_iso, -2 * mu[delta], p)
+        ordering_checks += 1
+        for i in range(2):
+            for j in range(2):
+                ordering_disagreements += int(
+                    direct_iso[i][j] != acc_iso[i][j]
+                )
+
+    return {
+        "m": m,
+        "masks": n,
+        "direct_ordered_terms": n * n,
+        "forward_additions": m * n,
+        "inverse_additions": m * n,
+        "tensor_disagreements": disagreements,
+        "ordering_checks": ordering_checks,
+        "ordering_disagreements": ordering_disagreements,
+    }
+
+
+def weighted_mask_counts(m: int) -> dict:
+    n = 1 << m
+    direct = n * n
+    forward = m * n
+    inverse = m * n
+    pointwise_tensors = n
+    kd_applications = n
+    forward_shifts = n - 1
+    inverse_shifts = n - 1
+    inverse_normalizations = n
+    total = (
+        forward
+        + inverse
+        + pointwise_tensors
+        + kd_applications
+        + forward_shifts
+        + inverse_shifts
+        + inverse_normalizations
+    )
+    return {
+        "m": m,
+        "masks": n,
+        "direct_ordered_terms": direct,
+        "forward_additions": forward,
+        "inverse_additions": inverse,
+        "pointwise_tensor_products": pointwise_tensors,
+        "kd_applications": kd_applications,
+        "nonidentity_forward_shifts": forward_shifts,
+        "nonidentity_inverse_shifts": inverse_shifts,
+        "inverse_normalizations": inverse_normalizations,
+        "total_mask_operations": total,
+        "total_mask_operations_formula": "139*N-2",
+        "total_mask_operations_log2": math.log2(total),
+        "below_2_128": total < (1 << 128),
+    }
+
+
 def replay_formal_results() -> dict:
     expected = FORMAL_RESULTS.read_text().strip().splitlines()
     env = dict(os.environ)
@@ -220,6 +463,11 @@ def main():
         ),
     }
     formal = replay_formal_results()
+    weighted_small = [
+        weighted_mask_check(m, [1, 2, 3, 5][:m], 67)
+        for m in (2, 3, 4)
+    ]
+    weighted_67 = weighted_mask_counts(67)
     bridge = {
         "p67": run_elliptic_bridge("p67_r73", p67),
         "p313": run_elliptic_bridge("p313_r349", p313),
@@ -232,11 +480,30 @@ def main():
         "method": (
             "exact formal.tex Sections 1--4 parameter schedule; pinned "
             "check_formal replay; full [0,r)^2 Fseries 81-coordinate "
-            "value/four-derivative bridge on p67/p313; 256-bit rho gate"
+            "value/four-derivative bridge on p67/p313; exact weighted "
+            "Walsh-Hadamard mask-algebra checks; 256-bit rho gate"
         ),
         "formal_results_exact": formal["exact"],
         "formal_results": formal,
         "formal_schedule": schedules,
+        "weighted_mask_transform": {
+            "identity_basis": (
+                "R[z_i]/(z_i^2-T^{4w_i}); evaluation z_i=+/-T^{2w_i}"
+            ),
+            "small_exact_checks": weighted_small,
+            "m67_counts": weighted_67,
+            "total_ordered_terms_checked": sum(
+                row["direct_ordered_terms"] for row in weighted_small
+            ),
+            "total_ordering_checks": sum(
+                row["ordering_checks"] for row in weighted_small
+            ),
+            "total_disagreements": sum(
+                row["tensor_disagreements"]
+                + row["ordering_disagreements"]
+                for row in weighted_small
+            ),
+        },
         "elliptic_bridge": bridge,
         "p15": {
             "schedule": "exact in formal_schedule.p15",
@@ -249,24 +516,32 @@ def main():
         },
         "findings": {
             "naive_256_schedule_above_rho": above_rho,
+            "weighted_mask_schedule_below_rho": weighted_67["below_2_128"],
             "rho_log2_steps": rho_log2,
             "pair_evaluations_log2": s256["pair_evaluations_log2"],
             "pair_evaluations_over_rho_log2": (
                 s256["pair_evaluations_log2"] - rho_log2
             ),
+            "weighted_mask_total_log2": weighted_67[
+                "total_mask_operations_log2"
+            ],
+            "weighted_mask_removes_pair_gate": weighted_67[
+                "below_2_128"
+            ],
             "full_high_dimensional_masks_executed": False,
             "high_dimensional_table_entries_in_fcost": True,
             "scope": (
-                "the 2^140.71 pair count is the paper's own 4^m times "
-                "nonterminal-level schedule before any table-entry, V, "
-                "a=81 K_D, or linear-algebra cost"
+                "2^140.71 is the direct 4^m times nonterminal-level count; "
+                "weighted mask work is 139*2^67-2, but dense tensor-entry, "
+                "V, a=81 K_D, and linear-algebra costs remain separate"
             ),
         },
         "limits": [
             "the 81-coordinate Fseries bridge still traverses r^2 points",
             "p15 full 81-coordinate Fseries and the 2^67-mask high-dimensional formal table were not executed",
-            "4^67*105 is an upper-bound schedule count, not a benchmark",
-            "the asymptotic Lp[1/2,O(1)] claim is not refuted; its draft constants do not close the 256-bit rho gate",
+            "4^67*105 is the direct mask-pair schedule, not the weighted transform count or a benchmark",
+            "the asymptotic Lp[1/2,O(1)] claim is not refuted; the weighted mask stage passes 2^128 while the full dense charge remains open",
+            "weighted transform makes mask-level work 139*2^67-2, but dense tensor-entry/K_D cost remains to be charged",
         ],
     }
     if args.json_out:
