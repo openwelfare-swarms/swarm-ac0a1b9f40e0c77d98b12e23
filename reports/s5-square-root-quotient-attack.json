@@ -1,0 +1,265 @@
+{
+  "bundle": {
+    "path": "artifacts/advisor-bundles/quotient-sum-cI1i0ZA2/quotient-certificates.zip",
+    "quotient_exit": 0,
+    "quotient_lines": 11,
+    "replay_exit": 0,
+    "replay_pass_lines": 0,
+    "sha256": "f11d82efe751964cfcbe614d95051ff032183aa5ce1dc8f8b336e1a954d910ee"
+  },
+  "limits": [
+    "The p313/p15 full quotient replays are obstruction certificates, not an o(sqrt(r)) algorithm.",
+    "The observed S_all=p-1 identity is verified only on the supplied fixtures and is not proved for the growing family.",
+    "The p67 public 81-entry D/dD and t_hat=3 path is included as the required accepted-route replay."
+  ],
+  "o_sqrt_verdict": {
+    "exact_obstruction": true,
+    "frobenius": "explicit trace coordinates require 29 and 1391 words",
+    "p15": "Hankel rank 176 exceeds sqrt(16693)=129.20",
+    "p313": "29 positions / rank 28 exceeds sqrt(349)=18.68",
+    "recurrence": "no tested identifiable compact polynomial recurrence fits",
+    "verified_algorithm": false
+  },
+  "observed_shortcut": {
+    "S_all_p67_p313_p15": [
+      66,
+      312,
+      16476
+    ],
+    "S_star_p67_p313_p15": [
+      65,
+      311,
+      16475
+    ],
+    "fixtures_match_p_minus_one": true,
+    "note": "A direct full quotient replay on the three supplied fixtures gives S*=p-2 and S_all=p-1; this is a candidate family shortcut, not yet a theorem for arbitrary r.",
+    "proved_for_growing_family": false
+  },
+  "p15": {
+    "S_all": 16476,
+    "S_star": 16475,
+    "explicit_trace_words": 1391,
+    "frobenius_cycles": [
+      1391
+    ],
+    "hankel_rank": 176,
+    "linear_obstruction": true,
+    "p_quotient_shift": 553,
+    "quotient_size": 1391,
+    "r": 16693,
+    "sqrt_r": 129.20139318134306
+  },
+  "p313": {
+    "S_all": 312,
+    "S_star": 311,
+    "difference_rank": 28,
+    "explicit_trace_words": 29,
+    "frobenius_cycles": [
+      29
+    ],
+    "linear_obstruction": true,
+    "p_quotient_shift": 21,
+    "quotient_size": 29,
+    "r": 349,
+    "sqrt_r": 18.681541692269406
+  },
+  "p67": {
+    "S_all": 66,
+    "S_star": 65,
+    "c": 25,
+    "c_factors": [
+      62,
+      62
+    ],
+    "d": [
+      61,
+      15,
+      35,
+      32,
+      11,
+      58
+    ],
+    "opposite_sums": [
+      26,
+      26,
+      26
+    ],
+    "public_81": {
+      "B_invertible": true,
+      "D_entries": 81,
+      "D_exact_vs_direct": true,
+      "D_nonzero": 16,
+      "D_zero": 65,
+      "dD_entries": 81,
+      "dD_exact_vs_direct": true,
+      "dD_nonzero_slots": 128,
+      "dD_slots": 324,
+      "labels_match_route": true,
+      "lll_steps": 18,
+      "negative_c_perturb_detected": true,
+      "norm_candidates": 4,
+      "public_inputs": {
+        "A": 0,
+        "B": 2,
+        "P": [
+          2,
+          12
+        ],
+        "Q": [
+          25,
+          4
+        ],
+        "p": 67,
+        "r": 73,
+        "t": 3
+      },
+      "q_vector": [
+        -7,
+        2,
+        -2,
+        4
+      ],
+      "t_hat": 3,
+      "t_hat_ok": true
+    },
+    "quotient_size": 6,
+    "r": 73,
+    "shortcut_gate_charge": {
+      "A": 98,
+      "M": 209,
+      "gates": 307,
+      "source": "advisor quotient.txt p67 reduced-readout schedule",
+      "stored_words": 1249,
+      "unit_total": 4348
+    }
+  },
+  "recurrence_attack": {
+    "any_tested_fit": false,
+    "candidates": [
+      {
+        "degree": 2,
+        "equations": 1389,
+        "features": 6,
+        "fits": false,
+        "fixture": "p15",
+        "identifiable": true,
+        "order": 2,
+        "rank_augmented": 7,
+        "rank_features": 6
+      },
+      {
+        "degree": 2,
+        "equations": 1386,
+        "features": 21,
+        "fits": false,
+        "fixture": "p15",
+        "identifiable": true,
+        "order": 5,
+        "rank_augmented": 22,
+        "rank_features": 21
+      },
+      {
+        "degree": 2,
+        "equations": 1381,
+        "features": 66,
+        "fits": false,
+        "fixture": "p15",
+        "identifiable": true,
+        "order": 10,
+        "rank_augmented": 67,
+        "rank_features": 66
+      },
+      {
+        "degree": 2,
+        "equations": 1371,
+        "features": 231,
+        "fits": false,
+        "fixture": "p15",
+        "identifiable": true,
+        "order": 20,
+        "rank_augmented": 232,
+        "rank_features": 231
+      },
+      {
+        "degree": 3,
+        "equations": 1386,
+        "features": 56,
+        "fits": false,
+        "fixture": "p15",
+        "identifiable": true,
+        "order": 5,
+        "rank_augmented": 57,
+        "rank_features": 56
+      },
+      {
+        "degree": 3,
+        "equations": 1381,
+        "features": 286,
+        "fits": false,
+        "fixture": "p15",
+        "identifiable": true,
+        "order": 10,
+        "rank_augmented": 287,
+        "rank_features": 286
+      },
+      {
+        "degree": 2,
+        "equations": 27,
+        "features": 6,
+        "fits": false,
+        "fixture": "p313",
+        "identifiable": true,
+        "order": 2,
+        "rank_augmented": 7,
+        "rank_features": 6
+      },
+      {
+        "degree": 3,
+        "equations": 27,
+        "features": 10,
+        "fits": false,
+        "fixture": "p313",
+        "identifiable": true,
+        "order": 2,
+        "rank_augmented": 11,
+        "rank_features": 10
+      },
+      {
+        "degree": 4,
+        "equations": 27,
+        "features": 15,
+        "fits": false,
+        "fixture": "p313",
+        "identifiable": true,
+        "order": 2,
+        "rank_augmented": 16,
+        "rank_features": 15
+      },
+      {
+        "degree": 2,
+        "equations": 26,
+        "features": 10,
+        "fits": false,
+        "fixture": "p313",
+        "identifiable": true,
+        "order": 3,
+        "rank_augmented": 11,
+        "rank_features": 10
+      },
+      {
+        "degree": 2,
+        "equations": 25,
+        "features": 15,
+        "fits": false,
+        "fixture": "p313",
+        "identifiable": true,
+        "order": 4,
+        "rank_augmented": 16,
+        "rank_features": 15
+      }
+    ],
+    "class": "autonomous polynomial recurrence d_{j+k}=P(d_j,...,d_{j+k-1}) in one scalar observable",
+    "identifiable_cases": 11
+  },
+  "task": "s5-square-root-quotient-attack"
+}
