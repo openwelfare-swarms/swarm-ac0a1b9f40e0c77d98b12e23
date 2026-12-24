@@ -3,8 +3,9 @@
 **Status: Supported, not verified — the p67-norm six-orbit closure,
 one-nontrivial-mask structured-`K₁` composition, the p67 recursive
 square-root extraction through `D=8`, and public-input 81-entry
-value/derivative plus `t_hat` parity are exact; the literal 15-variable
-81-coordinate formal Fseries table is not yet executed.**
+value/derivative plus `t_hat` parity are exact. The 256-bit `<2^128` route
+claim is **Refuted** by the growing Laurent-key boundary; the literal
+15-variable 81-coordinate formal Fseries table is not executed.**
 
 ## Result in one line
 
@@ -12,8 +13,9 @@ The p67-norm bundle’s `K` is the public `9 × 36` factor map
 `V₂ ⊗ V₂ → V₁ ⊗ V₁`. On the symmetric tensor square produced by the weighted
 mask transform it reduces to a `9 × 21` map with only **9 nonzero entries and
 3 active output rows**. One nonzero mask verified against direct expansion
-with zero mismatches, and the structured one-mask cost remains below `2¹²⁸`
-at both the p67 and 256-bit schedules.
+with zero mismatches. The mask/`K_D` RHS is exact, but the fixed p67 47-key
+cost is only a local slice: Laurent-key scaling makes the 256-bit route
+exceed `2^128` by a wide margin.
 
 ## Reused pieces and exact verification
 
@@ -132,43 +134,79 @@ The centered entries are exact field-operation counts; `bits` is the
 field-width charge `field_ops * p_bits` (not a claim about schoolbook
 multiplication constants).
 
-| Case | Field operations | log2 ops | Words | log2 word bits | `< 2^128` |
+| Case | Field operations | log2 ops | Words | log2 word bits | one-key slice `< 2^128` |
 |---|---:|---:|---:|---:|---|
 | p67, one factor, `m=15` | `4,423,677` | `22.08` | `196,632` | `20.39` | PASS |
 | p67, four-factor 81-coordinate K_D, `m=15` | `205,085,349,009` | `37.58` | `44,573,409` | `28.22` | PASS |
 | 256-bit, one factor, `m=67` | `65,965,556,807,585,356,578,813` | `75.80` | `885,443,715,538,058,477,592` | `77.58` | PASS |
 | 256-bit, four-factor 81-coordinate K_D, `m=67` | `933,567,581,477,551,955,823,826,065` | `89.59` | `191,255,842,556,220,633,260,769` | `85.34` | PASS |
 
-The exact JSON receipt carries the full integers. With the p67 observed
-47-key Laurent factor applied, the 256-bit four-factor layer is still
-`log2 = 95.15` field operations and `103.15` in the field-width bit charge,
-below `2^128` by more than 24 bits (`below_2_128 = true` in the receipt).
+The exact JSON receipt carries the full integers. The row marked PASS is
+the **one-coefficient layer only**. With the p67 observed 47-key Laurent
+factor applied, the 256-bit four-factor slice is `log2 = 95.15` field
+operations and `103.15` in the field-width bit charge. Those numbers are
+the p67 fixed-47-key view; they are not a 256-bit route threshold claim.
 
 The D=1 dense Lyapunov square-root solve for an 81-vector uses
 `13,448` multiplications and `19,845` additions per solve. One solve per
 mask/key is `log2 = 82.02` field operations at 256 bits; with 47 keys and
 105 levels it is `log2 = 94.29` field operations and `102.29` in the
-field-width charge, still below `2^128`. This is the D=1 solve baseline;
-higher-dimensional product-frame compression is not hidden in that number.
+field-width charge. These are again the p67 fixed-47-key slice, not a
+general 256-bit route claim. This is the D=1 solve baseline; higher-dimensional
+product-frame compression is not hidden in that number.
+
+## Laurent-key growth: the 256-bit refutation
+
+For the one-dimensional factor model, the quadratic `T` exponent is
+
+```text
+q(x) = (x^2 + (lambda*x mod r)^2) / r,   x in Z_r.
+```
+
+The distinct-key count is not the p67 value `47` in general. Direct
+enumeration on `r = 1 mod 4` fixtures gives:
+
+| `r` | `lambda` | distinct `q` keys | `max q` |
+|---:|---:|---:|---:|
+| 13 | 5 | 11 | 17 |
+| 73 (`p67`) | 27 | 47 | 125 |
+| 349 | 136 | 187 | 653 |
+| 1,009 | 469 | 492 | 1,933 |
+| 4,093 | 1,059 | 1,803 | 8,017 |
+| 16,381 | 181 | 5,916 | 32,401 |
+| 65,521 | 24,297 | 24,782 | 130,385 |
+
+These counts track the conservative
+`K(r) = r / sqrt(ln r)` scale (`max q ~ 2r`), not a fixed 47. Substituting
+`K(r)` into the one-mask RHS and the 105-level D=1 solve baseline gives:
+
+| Assumed `r` | log2 `K(r)` | RHS field ops (linear `K`) | RHS field ops (`K log K` convolution) | D=1 solve field ops (linear `K`) |
+|---:|---:|---:|---:|---:|
+| `2^67` | 64.23 | 153.82 | 159.83 | 152.97 |
+| `2^128` | 124.76 | 214.36 | 221.32 | 213.50 |
+| `2^256` | 252.26 | **341.86** | **349.84** | **341.00** |
+
+The `r = 2^67` row is a mixed sensitivity: it holds the `m=67` one-mask
+cost while varying the Laurent scale to `r=2^67`; it is not the exact
+67-bit formal schedule. The actual 256-bit Laurent row is `r=2^256`, and
+the one-mask RHS is already `>2^341` field operations before polynomial
+convolution, higher-`D` product-frame growth, or realistic multiplication
+bit charges. Even the p67 `47`-key calculation was therefore not a proof
+of a 256-bit `<2^128` route.
 
 ## First remaining boundary
 
 The six-orbit closure is exact for the **unweighted** scalar sum
 `S = sum_x C_x C_{lambda x}`. Retaining the quadratic `T` exponent creates
-`47` distinct keys on p67/r73:
-
-```text
-q(x) = (x^2 + (lambda*x mod r)^2) / r
-distinct q keys = 47  (versus six orbit states)
-```
-
-The one-mask K1/tensor-entry layer is therefore not the blocker. A literal
-full 81-entry formal table still has to accumulate one coefficient per
-Laurent key per mask and perform the square-root extraction. The current
-script does not execute that 15-variable p67 table or produce a final
-`t_hat` from that table; the p67 factor square-root extraction and the
-replayable 47-versus-6 witness are executed. No `L_p[1/2,O(1)]`, 100x, or
-full ECDLP claim is made.
+`47` distinct keys on p67/r73, and `K(r)` distinct keys in general. The
+one-mask K1/tensor-entry layer is therefore not the blocker; Laurent-key
+aggregation and the square-root extraction across those keys are the
+remaining 256-bit blocker. A literal full 81-entry formal table still has
+to accumulate one coefficient per Laurent key per mask. The current script
+does not execute that 15-variable p67 table or produce a final `t_hat` from
+that table; the p67 factor square-root extraction and the replayable
+47-versus-6 witness are executed. No `L_p[1/2,O(1)]`, 100x, or full ECDLP
+claim is made.
 
 ## Verification record
 
@@ -176,7 +214,10 @@ The focused workflow probe (`probe_s5_formal_one_index_p67.py`) passes. The
 advisor consult recorded the review as **advisor-declined** under the
 cryptanalysis framing; no technical approval or endorsement is claimed.
 The executable bundle replay, public K1 law, six-orbit values, c factors,
-and exact one-mask cost are the evidence supported by this commit.
+and exact one-mask cost are the evidence supported by this commit. The
+independent audit at `5d102f4b` reproduced the p67 arithmetic and supplied
+the Laurent scaling correction; its refutation of the 256-bit `<2^128`
+claim is incorporated here.
 
 ## Reproduction
 

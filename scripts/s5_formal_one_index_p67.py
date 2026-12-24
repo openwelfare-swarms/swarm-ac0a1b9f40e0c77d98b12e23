@@ -551,10 +551,82 @@ def square_root_256_cost() -> dict:
         "one_solve_per_mask_key": case(1, 1),
         "with_47_keys": case(47, 1),
         "with_47_keys_105_levels": case(47, 105),
+        "p67_fixed_47_key_slice": True,
+        "general_256_below_2_128": False,
         "scope": (
             "D=1 dense Lyapunov baseline for one square-root solve per "
             "mask/key/level; higher-D product-frame dimension is charged "
             "separately by the structured K1 path"
+        ),
+    }
+
+
+def laurent_key_scaling(
+    rhs_log2: float,
+    sqrt_per_key_log2: float,
+    peak_word_bits_log2: float,
+) -> dict:
+    """Measure the growing distinct quadratic-T key count and scale to 2^N."""
+    key_rows = []
+    for r_value in (13, 73, 349, 1009, 4093, 16381, 65521):
+        lam = next(
+            value
+            for value in range(1, r_value)
+            if value * value % r_value == r_value - 1
+        )
+        qs = [
+            (
+                x * x
+                + (lam * x % r_value) ** 2
+            )
+            // r_value
+            for x in range(r_value)
+        ]
+        distinct = len(set(qs))
+        scale = r_value / math.sqrt(math.log(r_value))
+        key_rows.append(
+            {
+                "r": r_value,
+                "lambda": lam,
+                "distinct_keys": distinct,
+                "distinct_over_r": distinct / r_value,
+                "distinct_over_r_div_sqrt_ln_r": distinct / scale,
+                "max_q": max(qs),
+                "max_q_over_r": max(qs) / r_value,
+            }
+        )
+    sensitivity = {}
+    for label, r_log2 in (
+        ("r_eq_2_67", 67),
+        ("r_eq_2_128", 128),
+        ("r_eq_2_256", 256),
+    ):
+        ln_r = r_log2 * math.log(2.0)
+        k_log2 = r_log2 - 0.5 * math.log2(ln_r)
+        rhs_linear = rhs_log2 + k_log2
+        rhs_conv = rhs_linear + math.log2(k_log2)
+        sqrt_linear = sqrt_per_key_log2 + k_log2
+        peak_bits = peak_word_bits_log2 + k_log2
+        sensitivity[label] = {
+            "assumed_log2_r": r_log2,
+            "log2_K_r_div_sqrt_ln_r": k_log2,
+            "log2_degree_span_max_q_2r": r_log2 + 1.0,
+            "rhs_log2_field_ops_linear_K": rhs_linear,
+            "rhs_log2_field_ops_KlogK_convolution": rhs_conv,
+            "sqrt_D1_105_levels_log2_field_ops_linear_K": sqrt_linear,
+            "peak_word_bits_log2_linear_K": peak_bits,
+            "exceeds_2_128": (
+                rhs_linear >= 128.0 and sqrt_linear >= 128.0
+            ),
+        }
+    return {
+        "key_rows": key_rows,
+        "distinct_key_counts": [row["distinct_keys"] for row in key_rows],
+        "sensitivity": sensitivity,
+        "claim_256_below_2_128": False,
+        "scope": (
+            "K(r)=r/sqrt(ln r) conservative scalar scaling of the measured "
+            "q(x) counts; it excludes Laurent convolution and higher-D solves"
         ),
     }
 
@@ -938,6 +1010,20 @@ def main() -> None:
         "bits_256_four_factor": four_factor_cost(67, 256),
     }
     root_256 = square_root_256_cost()
+    sqrt_per_key_log2 = log2_exactish(
+        (1 << 67) * 105 * root_256["operations_per_solve"]
+    )
+    scaling = laurent_key_scaling(
+        costs["bits_256_four_factor"]["log2_total_field_operations"],
+        sqrt_per_key_log2,
+        costs["bits_256_four_factor"]["log2_word_bit_charge"],
+    )
+    costs["bits_256_four_factor"]["p67_fixed_47_key_slice"] = True
+    costs["bits_256_four_factor"]["general_256_below_2_128"] = False
+    costs["bits_256_four_factor"]["scope"] = (
+        "below_2_128 is for the p67 fixed-47-key slice only; Laurent key "
+        "scaling refutes the 256-bit route claim"
+    )
     q_values = norm.pop("cue_values")
     norm["distinct_T_keys"] = len(set(q_values))
     norm["T_keys"] = sorted(set(q_values))
@@ -961,9 +1047,10 @@ def main() -> None:
             "Supported, not verified: p67 norm six-orbit closure and one "
             "nontrivial-mask K1 composition exact; p67 recursive square-root "
             "extraction exact through D=8; public-input 81-entry value/"
-            "derivative and t_hat parity exact; structured one-mask and D=1 "
-            "solve costs below 2^128 at 256-bit; literal 15-variable formal "
-            "table not executed."
+            "derivative and t_hat parity exact; p67 fixed 47-key slice is "
+            "below 2^128, but the 256-bit <2^128 claim is REFUTED by the "
+            "Theta(r/sqrt(log r)) Laurent-key scaling; literal 15-variable "
+            "formal table not executed."
         ),
         "method": (
             "p67 norm bundle KD/F series K1 factor map; weighted mask "
@@ -983,6 +1070,7 @@ def main() -> None:
         "one_mask_chain": chain,
         "square_root_extraction": square_root,
         "square_root_256_cost": root_256,
+        "laurent_key_scaling": scaling,
         "cost_gate": costs,
         "seam": seam,
         "limits": [
@@ -997,6 +1085,9 @@ def main() -> None:
             "No asymptotic Lp or full t_hat claim is made in this pass.",
             "The square-root run is the p67 a=3 factor prototype (m=2, D<=8); "
             "the literal 81-coordinate 15-variable formal table is still open.",
+            "The 47-key Laurent count is fixed at p67/r73 only. Distinct "
+            "q(x) keys grow as Theta(r/sqrt(log r)); at r=2^67 the one-mask "
+            "RHS is already >2^128, and at r=2^256 it is >2^341.",
         ],
     }
     if args.json_out:
