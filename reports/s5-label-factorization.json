@@ -1,0 +1,209 @@
+{
+  "factorization_identity": true,
+  "fixture_checks": {
+    "p19": {
+      "cols_ok": true,
+      "factor_group_cyclic_ranks": null,
+      "groups": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "labels": {
+        "alpha": [
+          0,
+          6
+        ],
+        "beta": [
+          0,
+          0
+        ],
+        "c": [
+          6,
+          0
+        ]
+      },
+      "p": 19,
+      "pair_multipliers": [
+        5,
+        5
+      ],
+      "q": [
+        -3,
+        0,
+        0,
+        -2
+      ],
+      "r": 13,
+      "route_match": true,
+      "target_independence": {
+        "checked": 12,
+        "mismatches": 0
+      },
+      "target_t_used_for_route": 5
+    },
+    "p313": {
+      "cols_ok": true,
+      "factor_group_cyclic_ranks": null,
+      "groups": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "labels": {
+        "alpha": [
+          0,
+          79
+        ],
+        "beta": [
+          0,
+          0
+        ],
+        "c": [
+          166,
+          0
+        ]
+      },
+      "p": 313,
+      "pair_multipliers": [
+        136,
+        136
+      ],
+      "q": [
+        -18,
+        0,
+        0,
+        -5
+      ],
+      "r": 349,
+      "route_match": true,
+      "target_independence": {
+        "checked": 5,
+        "mismatches": 0
+      },
+      "target_t_used_for_route": 17
+    },
+    "p67": {
+      "cols_ok": true,
+      "factor_group_cyclic_ranks": {
+        "c": [
+          73,
+          73
+        ],
+        "g1": [
+          72,
+          73
+        ],
+        "gcomp": [
+          73,
+          73
+        ]
+      },
+      "groups": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "labels": {
+        "alpha": [
+          0,
+          62
+        ],
+        "beta": [
+          0,
+          0
+        ],
+        "c": [
+          25,
+          0
+        ]
+      },
+      "p": 67,
+      "pair_multipliers": [
+        27,
+        27
+      ],
+      "q": [
+        -8,
+        0,
+        0,
+        3
+      ],
+      "r": 73,
+      "route_match": true,
+      "target_independence": {
+        "checked": 72,
+        "mismatches": 0
+      },
+      "target_t_used_for_route": 3
+    }
+  },
+  "limit": "the factorized lookup is O(r) rather than O(r^2), and each length-r group sequence still has full cyclic shift rank on p67; sub-square-root still requires a nonlinear/cohomological evaluation of those two full-rank length-r sums",
+  "method": "Q=P branch; for r=1 mod 4 the quaternion plane splits into two proportional pairs, so each label 2D sum factors into two length-r sums; labels are Q-independent",
+  "p15": {
+    "r_mod_4": 1,
+    "status": "skipped in this run: the reference norm_W p^2 allocation exceeded the 7.7 GiB host limit before the factorized sum"
+  },
+  "p67_fixed_label_query": {
+    "checked": 72,
+    "recovered": 72
+  },
+  "p67_fixed_label_query_details": {
+    "checked": 72,
+    "recovered": 72,
+    "table_ec_adds": 72
+  },
+  "p67_target_independence": {
+    "checked": 72,
+    "mismatches": 0
+  },
+  "representative_query_ops_t17": {
+    "ec_adds": 78,
+    "ec_mul_calls": 17,
+    "lll_steps": 16,
+    "norm_candidates": 4,
+    "recovered": 17,
+    "target_t": 17
+  },
+  "scaling": {
+    "p19": {
+      "direct_terms_three_labels": 507,
+      "factor_terms_three_labels": 78,
+      "factor_terms_vs_sqrt": 21.633307652783937,
+      "sqrt_r": 3.605551275463989,
+      "term_reduction_ratio": 6.5
+    },
+    "p313": {
+      "direct_terms_three_labels": 365403,
+      "factor_terms_three_labels": 2094,
+      "factor_terms_vs_sqrt": 112.08925015361642,
+      "sqrt_r": 18.681541692269406,
+      "term_reduction_ratio": 174.5
+    },
+    "p67": {
+      "direct_terms_three_labels": 15987,
+      "factor_terms_three_labels": 438,
+      "factor_terms_vs_sqrt": 51.26402247190519,
+      "sqrt_r": 8.54400374531753,
+      "term_reduction_ratio": 36.5
+    }
+  },
+  "sub_r2_established": true,
+  "sub_sqrt_established": false,
+  "task": "s5-label-factorization"
+}
