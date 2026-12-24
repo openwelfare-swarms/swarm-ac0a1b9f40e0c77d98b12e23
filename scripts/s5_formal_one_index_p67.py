@@ -10,9 +10,12 @@ the structured factor map K1: V2 tensor V2 -> V1 tensor V1.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import hashlib
+import io
 import json
 import math
+import re
 import sys
 import tempfile
 import zipfile
@@ -457,6 +460,105 @@ def verify_public_81(
     }
 
 
+def run_p67_square_root() -> dict:
+    """Execute the exact recursive mask square-root solve on p67."""
+    configs = [
+        {"weights": [1, 1], "cutoff": 48},
+        {"weights": [2, 1], "cutoff": 16},
+    ]
+    rows = []
+    for config in configs:
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            cf.check(
+                (P, 0, 2, (2, 12), R),
+                tuple(config["weights"]),
+                2,
+                (1, 1),
+                (1, 0),
+                config["cutoff"],
+            )
+        line = out.getvalue().strip()
+        match = re.fullmatch(
+            r"p=67 r=73 dimension=2 levels through D=(\d+) "
+            r"coefficient vectors=(\d+) vanishing unmarked minima=(\d+)",
+            line,
+        )
+        if match is None:
+            raise AssertionError(f"unexpected square-root output: {line}")
+        max_d, vectors, minima = map(int, match.groups())
+        levels = 0
+        limit = config["cutoff"]
+        while limit >= 4:
+            levels += 1
+            limit //= 2
+        rows.append(
+            {
+                **config,
+                "masks": 4,
+                "recursive_solve_levels": levels,
+                "square_root_calls": 4 * levels,
+                "max_D": max_d,
+                "coefficient_vectors": vectors,
+                "vanishing_unmarked_minima": minima,
+                "direct_parity_enforced": True,
+                "receipt": line,
+            }
+        )
+    return {
+        "executed": True,
+        "method": "check_formal.py recursive build() + exact square_root() + direct parity asserts",
+        "runs": rows,
+        "total_square_root_calls": sum(row["square_root_calls"] for row in rows),
+        "total_coefficient_vectors": sum(
+            row["coefficient_vectors"] for row in rows
+        ),
+        "max_D": max(row["max_D"] for row in rows),
+    }
+
+
+def square_root_256_cost() -> dict:
+    """Dense D=1 Lyapunov-solve cost for the 81-coordinate product frame."""
+    b = 81
+    n = 1 << 67
+    mult_per_solve = 2 * b * b + 4 * b + 2
+    add_per_solve = 3 * b * b + 2 * b
+    ops_per_solve = mult_per_solve + add_per_solve
+
+    def case(keys: int, levels: int) -> dict:
+        solves = n * keys * levels
+        ops = solves * ops_per_solve
+        bit_charge = ops * 256
+        return {
+            "masks": str(n),
+            "laurent_keys": keys,
+            "levels": levels,
+            "lyapunov_solves": str(solves),
+            "field_multiplications": str(solves * mult_per_solve),
+            "field_additions": str(solves * add_per_solve),
+            "field_operations": str(ops),
+            "log2_field_operations": log2_exactish(ops),
+            "operation_bit_charge": str(bit_charge),
+            "log2_operation_bit_charge": log2_exactish(bit_charge),
+            "below_2_128": ops < (1 << 128) and bit_charge < (1 << 128),
+        }
+
+    return {
+        "vector_dimension_D1": b,
+        "multiplications_per_solve": mult_per_solve,
+        "additions_per_solve": add_per_solve,
+        "operations_per_solve": ops_per_solve,
+        "one_solve_per_mask_key": case(1, 1),
+        "with_47_keys": case(47, 1),
+        "with_47_keys_105_levels": case(47, 105),
+        "scope": (
+            "D=1 dense Lyapunov baseline for one square-root solve per "
+            "mask/key/level; higher-D product-frame dimension is charged "
+            "separately by the structured K1 path"
+        ),
+    }
+
+
 def one_mask_chain(
     v2: list[list[int]],
     k1: list[list[int]],
@@ -828,12 +930,14 @@ def main() -> None:
         tuple(norm["beta"]),
     )
     chain = one_mask_chain(v2, k1, k1_sym)
+    square_root = run_p67_square_root()
     costs = {
         "p67_one_factor": one_factor_cost(15, 7),
         "bits_256_one_factor": one_factor_cost(67, 256),
         "p67_four_factor": four_factor_cost(15, 7),
         "bits_256_four_factor": four_factor_cost(67, 256),
     }
+    root_256 = square_root_256_cost()
     q_values = norm.pop("cue_values")
     norm["distinct_T_keys"] = len(set(q_values))
     norm["T_keys"] = sorted(set(q_values))
@@ -855,11 +959,11 @@ def main() -> None:
         "task": "s5-formal-one-index-p67",
         "status": (
             "Supported, not verified: p67 norm six-orbit closure and one "
-            "nontrivial-mask K1 composition exact; public-input 81-entry "
-            "value/derivative and t_hat parity exact; structured one-mask "
-            "cost below 2^128 at p67 and 256-bit schedules; literal "
-            "15-variable formal table not executed because Laurent-key "
-            "aggregation remains."
+            "nontrivial-mask K1 composition exact; p67 recursive square-root "
+            "extraction exact through D=8; public-input 81-entry value/"
+            "derivative and t_hat parity exact; structured one-mask and D=1 "
+            "solve costs below 2^128 at 256-bit; literal 15-variable formal "
+            "table not executed."
         ),
         "method": (
             "p67 norm bundle KD/F series K1 factor map; weighted mask "
@@ -877,17 +981,22 @@ def main() -> None:
             "c": norm["c"],
         },
         "one_mask_chain": chain,
+        "square_root_extraction": square_root,
+        "square_root_256_cost": root_256,
         "cost_gate": costs,
         "seam": seam,
         "limits": [
             "The one-mask cost is one Laurent-coefficient layer; multiply by "
             "the number of distinct coefficients per mask.",
             "The public 81-entry value/derivative path is the accepted "
-            "analytic path; the literal p67 15-variable formal Fseries table "
-            "and its square-root extraction were not executed.",
+            "analytic path; the executed square-root runs are the p67 a=3 "
+            "factor prototype, while the literal 15-variable 81-coordinate "
+            "formal Fseries table was not executed.",
             "The p67 six-orbit closure is for the unweighted scalar S; "
             "T-graded tables retain 47 distinct quadratic keys on p67/r73.",
             "No asymptotic Lp or full t_hat claim is made in this pass.",
+            "The square-root run is the p67 a=3 factor prototype (m=2, D<=8); "
+            "the literal 81-coordinate 15-variable formal table is still open.",
         ],
     }
     if args.json_out:

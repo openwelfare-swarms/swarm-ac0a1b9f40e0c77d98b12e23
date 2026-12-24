@@ -155,9 +155,10 @@
   },
   "limits": [
     "The one-mask cost is one Laurent-coefficient layer; multiply by the number of distinct coefficients per mask.",
-    "The public 81-entry value/derivative path is the accepted analytic path; the literal p67 15-variable formal Fseries table and its square-root extraction were not executed.",
+    "The public 81-entry value/derivative path is the accepted analytic path; the executed square-root runs are the p67 a=3 factor prototype, while the literal 15-variable 81-coordinate formal Fseries table was not executed.",
     "The p67 six-orbit closure is for the unweighted scalar S; T-graded tables retain 47 distinct quadratic keys on p67/r73.",
-    "No asymptotic Lp or full t_hat claim is made in this pass."
+    "No asymptotic Lp or full t_hat claim is made in this pass.",
+    "The square-root run is the p67 a=3 factor prototype (m=2, D<=8); the literal 81-coordinate 15-variable formal table is still open."
   ],
   "method": "p67 norm bundle KD/F series K1 factor map; weighted mask transform; exact symmetric tensor compression; s5 label factorization; exact one-mask operation and word ledger",
   "one_mask_chain": {
@@ -365,6 +366,91 @@
     "six_orbit_states": 6,
     "unweighted_sum_closes": true
   },
-  "status": "Supported, not verified: p67 norm six-orbit closure and one nontrivial-mask K1 composition exact; public-input 81-entry value/derivative and t_hat parity exact; structured one-mask cost below 2^128 at p67 and 256-bit schedules; literal 15-variable formal table not executed because Laurent-key aggregation remains.",
+  "square_root_256_cost": {
+    "additions_per_solve": 19845,
+    "multiplications_per_solve": 13448,
+    "one_solve_per_mask_key": {
+      "below_2_128": true,
+      "field_additions": "2928605089142128414556160",
+      "field_multiplications": "1984574514425968401055744",
+      "field_operations": "4913179603568096815611904",
+      "laurent_keys": 1,
+      "levels": 1,
+      "log2_field_operations": 82.02293125573856,
+      "log2_operation_bit_charge": 90.02293125573856,
+      "lyapunov_solves": "147573952589676412928",
+      "masks": "147573952589676412928",
+      "operation_bit_charge": "1257773978513432784796647424"
+    },
+    "operations_per_solve": 33293,
+    "scope": "D=1 dense Lyapunov baseline for one square-root solve per mask/key/level; higher-D product-frame dimension is charged separately by the structured K1 path",
+    "vector_dimension_D1": 81,
+    "with_47_keys": {
+      "below_2_128": true,
+      "field_additions": "137644439189680035484139520",
+      "field_multiplications": "93275002178020514849619968",
+      "field_operations": "230919441367700550333759488",
+      "laurent_keys": 47,
+      "levels": 1,
+      "log2_field_operations": 87.57752010741619,
+      "log2_operation_bit_charge": 95.57752010741619,
+      "lyapunov_solves": "6935975771714791407616",
+      "masks": "147573952589676412928",
+      "operation_bit_charge": "59115376990131340885442428928"
+    },
+    "with_47_keys_105_levels": {
+      "below_2_128": true,
+      "field_additions": "14452666114916403725834649600",
+      "field_multiplications": "9793875228692154059210096640",
+      "field_operations": "24246541343608557785044746240",
+      "laurent_keys": 47,
+      "levels": 105,
+      "log2_field_operations": 94.29176562508232,
+      "log2_operation_bit_charge": 102.29176562508232,
+      "lyapunov_solves": "728277456030053097799680",
+      "masks": "147573952589676412928",
+      "operation_bit_charge": "6207114583963790792971455037440"
+    }
+  },
+  "square_root_extraction": {
+    "executed": true,
+    "max_D": 8,
+    "method": "check_formal.py recursive build() + exact square_root() + direct parity asserts",
+    "runs": [
+      {
+        "coefficient_vectors": 251,
+        "cutoff": 48,
+        "direct_parity_enforced": true,
+        "masks": 4,
+        "max_D": 8,
+        "receipt": "p=67 r=73 dimension=2 levels through D=8 coefficient vectors=251 vanishing unmarked minima=0",
+        "recursive_solve_levels": 4,
+        "square_root_calls": 16,
+        "vanishing_unmarked_minima": 0,
+        "weights": [
+          1,
+          1
+        ]
+      },
+      {
+        "coefficient_vectors": 79,
+        "cutoff": 16,
+        "direct_parity_enforced": true,
+        "masks": 4,
+        "max_D": 4,
+        "receipt": "p=67 r=73 dimension=2 levels through D=4 coefficient vectors=79 vanishing unmarked minima=0",
+        "recursive_solve_levels": 3,
+        "square_root_calls": 12,
+        "vanishing_unmarked_minima": 0,
+        "weights": [
+          2,
+          1
+        ]
+      }
+    ],
+    "total_coefficient_vectors": 330,
+    "total_square_root_calls": 28
+  },
+  "status": "Supported, not verified: p67 norm six-orbit closure and one nontrivial-mask K1 composition exact; p67 recursive square-root extraction exact through D=8; public-input 81-entry value/derivative and t_hat parity exact; structured one-mask and D=1 solve costs below 2^128 at 256-bit; literal 15-variable formal table not executed.",
   "task": "s5-formal-one-index-p67"
 }

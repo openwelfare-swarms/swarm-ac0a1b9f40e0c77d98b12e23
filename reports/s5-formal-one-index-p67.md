@@ -1,10 +1,10 @@
 # s5-formal-one-index-p67
 
 **Status: Supported, not verified — the p67-norm six-orbit closure,
-one-nontrivial-mask structured-`K₁` composition, and public-input 81-entry
+one-nontrivial-mask structured-`K₁` composition, the p67 recursive
+square-root extraction through `D=8`, and public-input 81-entry
 value/derivative plus `t_hat` parity are exact; the literal 15-variable
-formal Fseries table is not yet executed because Laurent-coefficient
-aggregation is still open.**
+81-coordinate formal Fseries table is not yet executed.**
 
 ## Result in one line
 
@@ -34,6 +34,24 @@ was copied unchanged and replayed:
 The public K1 was built from the pinned `check_formal.frames` and
 `get_tensor` code; it is the same object used by the p67-norm certificate
 after its index reversal. No dense `K_D` table was constructed.
+
+## Recursive square-root extraction — executed
+
+The accepted exact recursion from `check_formal.py` (`build()` followed by
+exact division of `U_0 ⊗ U_j + U_j ⊗ U_0`) was executed on the actual p67
+`K` tables:
+
+| Run | Masks | Recursive levels | Max `D` | Coefficient vectors | Square-root calls | Unmarked minima | Direct parity |
+|---|---:|---:|---:|---:|---:|---:|---|
+| weights `[1,1]`, cutoff `48` | 4 | 4 | 8 | 251 | 16 | 0 | exact |
+| weights `[2,1]`, cutoff `16` | 4 | 3 | 4 | 79 | 12 | 0 | exact |
+
+The two runs total **330** coefficient vectors, **28** recursive square-root
+mask solves, and **0** vanishing unmarked minima. Each extracted table is
+asserted coefficient-by-coefficient against direct enumeration in the
+accepted solver. This is an actual p67 square-root execution, not only a
+cost forecast. It uses the `a=3` one-factor table (`m=2`, `D<=8`); the
+four-factor 81-coordinate 15-variable table is the remaining tensorization.
 
 The p67-norm and accepted `s5_label_factorization` checks were then executed
 from the public `p67/r73` fixture:
@@ -126,6 +144,13 @@ The exact JSON receipt carries the full integers. With the p67 observed
 `log2 = 95.15` field operations and `103.15` in the field-width bit charge,
 below `2^128` by more than 24 bits (`below_2_128 = true` in the receipt).
 
+The D=1 dense Lyapunov square-root solve for an 81-vector uses
+`13,448` multiplications and `19,845` additions per solve. One solve per
+mask/key is `log2 = 82.02` field operations at 256 bits; with 47 keys and
+105 levels it is `log2 = 94.29` field operations and `102.29` in the
+field-width charge, still below `2^128`. This is the D=1 solve baseline;
+higher-dimensional product-frame compression is not hidden in that number.
+
 ## First remaining boundary
 
 The six-orbit closure is exact for the **unweighted** scalar sum
@@ -141,8 +166,9 @@ The one-mask K1/tensor-entry layer is therefore not the blocker. A literal
 full 81-entry formal table still has to accumulate one coefficient per
 Laurent key per mask and perform the square-root extraction. The current
 script does not execute that 15-variable p67 table or produce a final
-`t_hat`; it records the exact boundary and the replayable 47-versus-6
-witness. No `L_p[1/2,O(1)]`, 100x, or full ECDLP claim is made.
+`t_hat` from that table; the p67 factor square-root extraction and the
+replayable 47-versus-6 witness are executed. No `L_p[1/2,O(1)]`, 100x, or
+full ECDLP claim is made.
 
 ## Verification record
 
