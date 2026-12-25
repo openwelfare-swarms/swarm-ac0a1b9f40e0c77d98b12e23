@@ -1,0 +1,332 @@
+{
+  "actual_frames": {
+    "p15": {
+      "F_first_coordinate_zero_rows": 1,
+      "F_rank_mod_p": 3,
+      "actual_K_nonzero": 48,
+      "actual_L_canonical_cross_ratio": 5765,
+      "actual_L_cross_ratio_orbit": [
+        4417,
+        4488,
+        5941,
+        10753,
+        12206,
+        12277
+      ],
+      "cross_ratio_intersection": [],
+      "direct_S1122": 0,
+      "direct_S1122_is_zero": true,
+      "direct_value_S_nonzero_count": null,
+      "direct_value_S_support": null,
+      "fixture": "p15",
+      "fixture_sha256": "80327a77a8a81b961428a92a0ce821428dca92fba1fd58fc57510ecaf6a7e0b2",
+      "k_law_checked_pairs": 4096,
+      "k_law_mismatches": 0,
+      "linear_form_equivalence": false,
+      "log2_p_pow_order": 77941.43546620013,
+      "order_of_p_mod_r": 5564,
+      "p": 16477,
+      "p_less_than_r": true,
+      "r": 16693,
+      "r_divides_p_minus_1": false,
+      "row1_A": 6947,
+      "row1_B": 14403,
+      "row1_U_pow_r": 14588,
+      "row1_V_pow_r": 15878,
+      "row1_candidate_U": 7339,
+      "row1_candidate_V": 15798,
+      "row1_is_order_r": false,
+      "variation_mismatches": 0,
+      "witness_K_nonzero": 4,
+      "witness_L_cross_ratio_orbit": [
+        5154,
+        11540
+      ],
+      "witness_first_coordinate_zero_rows": 16693
+    },
+    "p313": {
+      "F_first_coordinate_zero_rows": 1,
+      "F_rank_mod_p": 3,
+      "actual_K_nonzero": 48,
+      "actual_L_canonical_cross_ratio": 131,
+      "actual_L_cross_ratio_orbit": [
+        143,
+        144,
+        145,
+        205,
+        206,
+        207
+      ],
+      "cross_ratio_intersection": [],
+      "direct_S1122": 0,
+      "direct_S1122_is_zero": true,
+      "direct_value_S_nonzero_count": 6,
+      "direct_value_S_support": [
+        {
+          "index": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "value": 309
+        },
+        {
+          "index": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "value": 40
+        },
+        {
+          "index": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "value": 40
+        },
+        {
+          "index": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "value": 40
+        },
+        {
+          "index": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "value": 40
+        },
+        {
+          "index": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "value": 156
+        }
+      ],
+      "fixture": "p313",
+      "fixture_sha256": "9a44534d1b87992a2ce45cc63a8e6f965f90f7655f1b35f9513e63f5fd62fc86",
+      "k_law_checked_pairs": 121801,
+      "k_law_mismatches": 0,
+      "linear_form_equivalence": false,
+      "log2_p_pow_order": 240.41054656104592,
+      "order_of_p_mod_r": 29,
+      "p": 313,
+      "p_less_than_r": true,
+      "r": 349,
+      "r_divides_p_minus_1": false,
+      "row1_A": 265,
+      "row1_B": 75,
+      "row1_U_pow_r": 233,
+      "row1_V_pow_r": 120,
+      "row1_candidate_U": 77,
+      "row1_candidate_V": 204,
+      "row1_is_order_r": false,
+      "variation_mismatches": 0,
+      "witness_K_nonzero": 4,
+      "witness_L_cross_ratio_orbit": [
+        123,
+        227
+      ],
+      "witness_first_coordinate_zero_rows": 349
+    },
+    "p67": {
+      "F_first_coordinate_zero_rows": 1,
+      "F_rank_mod_p": 3,
+      "actual_K_nonzero": 48,
+      "actual_L_canonical_cross_ratio": 34,
+      "actual_L_cross_ratio_orbit": [
+        4,
+        19,
+        24,
+        50,
+        55,
+        70
+      ],
+      "cross_ratio_intersection": [],
+      "direct_S1122": 0,
+      "direct_S1122_is_zero": true,
+      "direct_value_S_nonzero_count": 6,
+      "direct_value_S_support": [
+        {
+          "index": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "value": 27
+        },
+        {
+          "index": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "value": 13
+        },
+        {
+          "index": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "value": 13
+        },
+        {
+          "index": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "value": 13
+        },
+        {
+          "index": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "value": 13
+        },
+        {
+          "index": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "value": 33
+        }
+      ],
+      "fixture": "p67",
+      "fixture_sha256": "bcdb95a53ae7d41b3086bd06ba1d7f05f6ed64af58068122455326e187cc0a93",
+      "k_law_checked_pairs": 5329,
+      "k_law_mismatches": 0,
+      "linear_form_equivalence": false,
+      "log2_p_pow_order": 218.3792108564798,
+      "order_of_p_mod_r": 36,
+      "p": 67,
+      "p_less_than_r": true,
+      "r": 73,
+      "r_divides_p_minus_1": false,
+      "row1_A": 51,
+      "row1_B": 38,
+      "row1_U_pow_r": 65,
+      "row1_V_pow_r": 56,
+      "row1_candidate_U": 54,
+      "row1_candidate_V": 33,
+      "row1_is_order_r": false,
+      "variation_mismatches": 0,
+      "witness_K_nonzero": 4,
+      "witness_L_cross_ratio_orbit": [
+        9,
+        65
+      ],
+      "witness_first_coordinate_zero_rows": 73
+    }
+  },
+  "charges_256": {
+    "actual_extension_field_bsgs": {
+      "p15": {
+        "bsgs_group_mul_log2": 7.013477816501439,
+        "bsgs_table_bits_log2": 23.263580698264764,
+        "extension_bits_log2": 77941.43546620013,
+        "extension_degree": 5564,
+        "order_of_p_mod_r": 5564
+      },
+      "p313": {
+        "bsgs_group_mul_log2": 4.2235416131048265,
+        "bsgs_table_bits_log2": 12.132897989850326,
+        "extension_bits_log2": 240.41054656104592,
+        "extension_degree": 29,
+        "order_of_p_mod_r": 29
+      },
+      "p67": {
+        "bsgs_group_mul_log2": 3.094912279440009,
+        "bsgs_table_bits_log2": 10.865603991123528,
+        "extension_bits_log2": 218.3792108564798,
+        "extension_degree": 36,
+        "order_of_p_mod_r": 36
+      }
+    },
+    "hypothetical_witness_256": {
+      "bsgs_one_log_group_mul_log2": 128.0,
+      "bsgs_table_bits_log2": 136.00562454919387,
+      "bsgs_table_words_log2": 128.0,
+      "bsgs_two_logs_group_mul_log2": 130.0,
+      "index_calculus_Fp_log2_bit_ops_heuristic": 84.29567409061352,
+      "index_calculus_model": "GNFS heuristic L_p[1/2,(64/9)^(1/3)]; bit-operation cost, not unit F_p gates",
+      "index_calculus_note": "The ~2^84 estimate is a heuristic bit-operation ceiling for a ~257-bit prime field, with large omitted constants; it is not an F_p-gate circuit bound and does not apply when p is a huge prime divisor of 2^r-1.",
+      "p_bits": 257,
+      "pollard_rho_one_log_group_mul_log2": 128.32574806473616,
+      "pollard_rho_state_words": 1,
+      "pollard_rho_two_logs_group_mul_log2": 129.32574806473616,
+      "r_log2": 256.0
+    }
+  },
+  "mismatches": 0,
+  "small_witness_checks": [
+    {
+      "G1": 14,
+      "direct_parameter_pairs": 49,
+      "nonzero_Y_values": 36,
+      "p": 29,
+      "r": 7,
+      "reciprocity_mismatches": 0,
+      "row1_mismatches": 0,
+      "zeta": 7
+    },
+    {
+      "G1": 38,
+      "direct_parameter_pairs": 169,
+      "nonzero_Y_values": 144,
+      "p": 53,
+      "r": 13,
+      "reciprocity_mismatches": 0,
+      "row1_mismatches": 0,
+      "zeta": 10
+    },
+    {
+      "G1": 73,
+      "direct_parameter_pairs": 361,
+      "nonzero_Y_values": 324,
+      "p": 191,
+      "r": 19,
+      "reciprocity_mismatches": 0,
+      "row1_mismatches": 0,
+      "zeta": 5
+    }
+  ],
+  "status": "Verified obstruction on actual frames; #7665 applies only to the witness family",
+  "task": "s5-gauss-reciprocity-actual-frames",
+  "verdict": {
+    "additional_obstructions": [
+      "Actual L_normalized cross-ratio orbit is not equianharmonic.",
+      "Actual F spans rank 3 while the witness F lies in the rank-2 first-coordinate-zero subspace.",
+      "Actual K has 48 nonzeros, not the 4-entry witness K.",
+      "Direct actual S_1122 is 0 on p67/p313/p15; the witness Y has nonzero parameter values.",
+      "The naive row-1 U,V extraction gives U^r,V^r != 1 on all actual frames."
+    ],
+    "applicable_to_actual_frames": false,
+    "first_exact_obstruction": "All three actual frames have p<r and r does not divide p-1, so F_p^* contains no primitive r-th root and the #7665 F_p Gauss reciprocity cannot be instantiated.",
+    "first_unresolved_seam": "A 256-bit route needs a witness-size F_p (p>2r with r|p-1) or an explicit extension-field phase model; the residual order-r discrete log costs ~2^130 F_p multiplications for two BSGS logs, or heuristic ~2^84 bit-ops for 257-bit F_p index calculus."
+  }
+}
