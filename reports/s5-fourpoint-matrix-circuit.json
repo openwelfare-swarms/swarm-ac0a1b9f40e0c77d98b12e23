@@ -1,0 +1,526 @@
+{
+  "advisor_bundle": {
+    "clean_replay": {
+      "A_coordinates": 27000,
+      "S_coordinates": 6480,
+      "fixtures": 16,
+      "mismatches": 0
+    },
+    "path": "majorplayer-chair/artifacts/advisor-bundles/finite-ring-circuit/finite-ring-circuit.zip",
+    "sha256": "5ca692cb0058edcbaf10ee59fa7173775680d807299fe95f4d1d77160b6f020f"
+  },
+  "composition": {
+    "composition": {
+      "composes_into_mask_laurent": false,
+      "first_unresolved_seam": "The p15 and 256-bit mask/Laurent route still needs the growing Laurent key table compressed; the four-point route removes that table only at O(r^1.871570) field ops and O(r^4/3) words.",
+      "verdict": "The four-point circuit is an alternative full K-law A/S circuit, not a replacement for the mask K_D/33-state per-key solve. It is slightly cheaper than the p67 fixed-47-key hull in the field-operation upper bound, but at p15 and at 256-bit it is larger than the Laurent+mask hull and does not reach 2^128."
+    },
+    "fourpoint_vs_mask_laurent": {
+      "bits256": {
+        "conservative_laurent_key_log2": 252.26438318647246,
+        "fourpoint_field_words_log2": 348.0,
+        "fourpoint_log2": 499.4337152872884,
+        "fourpoint_minus_mask_log2": 191.5764471700145,
+        "mask_hull_log2": 55.59288493080147,
+        "mask_laurent_total_log2": 307.8572681172739
+      },
+      "p15": {
+        "fourpoint_log2": 47.5772786266322,
+        "fourpoint_minus_mask_log2": 5.316183109498347,
+        "laurent_keys": 6579,
+        "mask_hull_log2": 29.577442919739106,
+        "mask_laurent_total_log2": 42.26109551713385
+      },
+      "p313": {
+        "fourpoint_log2": 37.81982381758728,
+        "laurent_keys": 187,
+        "mask_hull_projection": "not re-run for p313; see p67/p15/256"
+      },
+      "p67": {
+        "fourpoint_log2": 35.06824186583148,
+        "fourpoint_minus_mask_log2": -0.06378990558525999,
+        "laurent_keys": 47,
+        "mask_hull_log2": 29.577442919739106,
+        "mask_laurent_total_log2": 35.13203177141674
+      }
+    },
+    "lower_bound_scope": {
+      "S_degree_at_most_4": "Omega(sqrt(r)) arithmetic gates",
+      "S_unrestricted_degree": "sub-square-root complexity unresolved",
+      "explicit_A": "Omega(r) arithmetic gates"
+    }
+  },
+  "p15": {
+    "cost": {
+      "C_entries": 273375,
+      "C_nonzero": 23843,
+      "K_nonzero": 48,
+      "fourpoint_bounds": {
+        "asymptotic_exponent": 1.8715699480384027,
+        "coefficient_add": 9993132,
+        "coefficient_mul": 9993132,
+        "cube_side": 26,
+        "edge_add": 4663897056000,
+        "edge_mul": 13736287281600,
+        "field_words": 71782272,
+        "full_add": 168791953593182,
+        "full_field_ops": 209984857890938,
+        "full_inversions": 0,
+        "full_mul": 41192904297756,
+        "log2_field_words": 26.097124251217004,
+        "log2_full_add": 47.262239460028,
+        "log2_full_field_ops": 47.5772786266322,
+        "log2_full_mul": 45.227461080262835,
+        "matrix_side": 676,
+        "padded_side": 1024,
+        "q": 10,
+        "r": 16693,
+        "row_add": 4089785,
+        "row_mul": 6059559,
+        "strassen_add": 164128035693600,
+        "strassen_mul": 27456594202800
+      },
+      "row_dual_add_terms": 4089785,
+      "row_dual_terms": 6059559
+    },
+    "direct_405": {
+      "S_channels": 5,
+      "S_coordinates": 405,
+      "S_mismatches": 0,
+      "S_sha256": "60991cf932dc744714c16088846f1d6708a0d0979476bd065d011c2ee929df09",
+      "direct_schedule": "exact chunked float64 oracle; parallel s-partition",
+      "matrix_schedule_executed": false,
+      "matrix_schedule_status": "cost projection only; full p15 schedule has 16 matrix products of side 676",
+      "r": 16693,
+      "s_rows_covered": 16693,
+      "sample_A_check": {
+        "A_mismatches": 0,
+        "channels_checked": 4,
+        "rows_checked": 3
+      },
+      "workers": 8
+    },
+    "identity": {
+      "identity_mismatches": {
+        "M_mismatches": 0,
+        "coefficient_mismatches": 0,
+        "first_contraction_mismatches": 0,
+        "polynomial_mismatches": 0,
+        "second_contraction_mismatches": 0
+      },
+      "identity_samples": 64,
+      "total_identity_mismatches": 0
+    },
+    "laws": {
+      "K_nonzero": 48,
+      "K_shape": [
+        3,
+        3,
+        6,
+        6
+      ],
+      "fixture_key": "p15",
+      "fixture_sha256": "5d3b3d1683d1ad4a955b4b9e5c42e78d53bb54d2f1e7423b2b4e585e9ce31fcb",
+      "k_law_exhaustive": false,
+      "k_law_mismatches": 0,
+      "k_law_pairs_checked": 4096,
+      "normalization_mismatches": 0,
+      "p": 16477,
+      "r": 16693,
+      "reflection_derivative_mismatches": 0,
+      "reflection_value_mismatches": 0,
+      "variation_mismatches": 0
+    },
+    "mismatches": 0,
+    "row_dual": {
+      "doubling_mismatches": 0,
+      "row_dual_mismatches": 0,
+      "support_rows": 16693,
+      "zero_rows": 0
+    },
+    "scope": "actual p15 frame: K-law/variations, division-free dual, four-point identity, and all claimed executed channels",
+    "status": "Verified"
+  },
+  "p15_identity_only": {
+    "cost": {
+      "C_entries": 273375,
+      "C_nonzero": 23843,
+      "K_nonzero": 48,
+      "fourpoint_bounds": {
+        "asymptotic_exponent": 1.8715699480384027,
+        "coefficient_add": 9993132,
+        "coefficient_mul": 9993132,
+        "cube_side": 26,
+        "edge_add": 4663897056000,
+        "edge_mul": 13736287281600,
+        "field_words": 71782272,
+        "full_add": 168791953593182,
+        "full_field_ops": 209984857890938,
+        "full_inversions": 0,
+        "full_mul": 41192904297756,
+        "log2_field_words": 26.097124251217004,
+        "log2_full_add": 47.262239460028,
+        "log2_full_field_ops": 47.5772786266322,
+        "log2_full_mul": 45.227461080262835,
+        "matrix_side": 676,
+        "padded_side": 1024,
+        "q": 10,
+        "r": 16693,
+        "row_add": 4089785,
+        "row_mul": 6059559,
+        "strassen_add": 164128035693600,
+        "strassen_mul": 27456594202800
+      },
+      "row_dual_add_terms": 4089785,
+      "row_dual_terms": 6059559
+    },
+    "identity": {
+      "identity_mismatches": {
+        "M_mismatches": 0,
+        "coefficient_mismatches": 0,
+        "first_contraction_mismatches": 0,
+        "polynomial_mismatches": 0,
+        "second_contraction_mismatches": 0
+      },
+      "identity_samples": 64,
+      "total_identity_mismatches": 0
+    },
+    "laws": {
+      "K_nonzero": 48,
+      "K_shape": [
+        3,
+        3,
+        6,
+        6
+      ],
+      "fixture_key": "p15",
+      "fixture_sha256": "5d3b3d1683d1ad4a955b4b9e5c42e78d53bb54d2f1e7423b2b4e585e9ce31fcb",
+      "k_law_exhaustive": false,
+      "k_law_mismatches": 0,
+      "k_law_pairs_checked": 4096,
+      "normalization_mismatches": 0,
+      "p": 16477,
+      "r": 16693,
+      "reflection_derivative_mismatches": 0,
+      "reflection_value_mismatches": 0,
+      "variation_mismatches": 0
+    },
+    "mismatches": 0,
+    "row_dual": {
+      "doubling_mismatches": 0,
+      "row_dual_mismatches": 0,
+      "support_rows": 16693,
+      "zero_rows": 0
+    },
+    "scope": "actual p15 frame: K-law/variations, division-free dual, four-point identity, and all claimed executed channels",
+    "status": "Verified"
+  },
+  "p313": {
+    "cost": {
+      "C_entries": 273375,
+      "C_nonzero": 23843,
+      "K_nonzero": 48,
+      "fourpoint_bounds": {
+        "asymptotic_exponent": 1.8715699480384027,
+        "coefficient_add": 9993132,
+        "coefficient_mul": 9993132,
+        "cube_side": 8,
+        "edge_add": 41803776000,
+        "edge_mul": 123122073600,
+        "field_words": 751488,
+        "full_add": 108038105582,
+        "full_field_ops": 242605923146,
+        "full_inversions": 0,
+        "full_mul": 134567817564,
+        "log2_field_words": 19.51939054134796,
+        "log2_full_add": 36.652749291687776,
+        "log2_full_field_ops": 37.81982381758728,
+        "log2_full_mul": 36.96954246862547,
+        "matrix_side": 64,
+        "padded_side": 64,
+        "q": 6,
+        "r": 349,
+        "row_add": 85505,
+        "row_mul": 126687,
+        "strassen_add": 66224109600,
+        "strassen_mul": 11435482800
+      },
+      "row_dual_add_terms": 85505,
+      "row_dual_terms": 126687
+    },
+    "identity": {
+      "identity_mismatches": {
+        "M_mismatches": 0,
+        "coefficient_mismatches": 0,
+        "first_contraction_mismatches": 0,
+        "polynomial_mismatches": 0,
+        "second_contraction_mismatches": 0
+      },
+      "identity_samples": 256,
+      "total_identity_mismatches": 0
+    },
+    "laws": {
+      "K_nonzero": 48,
+      "K_shape": [
+        3,
+        3,
+        6,
+        6
+      ],
+      "fixture_key": "p313",
+      "fixture_sha256": "aab0605f403d37ac2345abb1fb9c1a40f870485268dbfb2e66a49165bbd7dba7",
+      "k_law_exhaustive": true,
+      "k_law_mismatches": 0,
+      "k_law_pairs_checked": 121801,
+      "normalization_mismatches": 0,
+      "p": 313,
+      "r": 349,
+      "reflection_derivative_mismatches": 0,
+      "reflection_value_mismatches": 0,
+      "variation_mismatches": 0
+    },
+    "matrix_circuit": {
+      "A_coordinates": 37692,
+      "A_mismatches_by_channel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "A_sha256": "665059d3c60d50eeee470779c9a1498c903e9ed761cfae90b70c220703ca6cdc",
+      "A_shape": [
+        4,
+        349,
+        3,
+        3,
+        3
+      ],
+      "A_total_mismatches": 0,
+      "S_coordinates": 405,
+      "S_mismatches_by_channel": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "S_sha256": "26326bb649ba2fc9062409ea310b40ece29b8433db5c40d9535229842e78b6c8",
+      "S_shape": [
+        5,
+        3,
+        3,
+        3,
+        3
+      ],
+      "S_total_mismatches": 0,
+      "coverage": [
+        {
+          "valid_triples": 111679,
+          "valid_xk": 2568,
+          "valid_yj": 2792,
+          "wrap": [
+            0,
+            0
+          ]
+        },
+        {
+          "valid_triples": 0,
+          "valid_xk": 2568,
+          "valid_yj": 0,
+          "wrap": [
+            0,
+            1
+          ]
+        },
+        {
+          "valid_triples": 10122,
+          "valid_xk": 224,
+          "valid_yj": 2792,
+          "wrap": [
+            1,
+            0
+          ]
+        },
+        {
+          "valid_triples": 0,
+          "valid_xk": 224,
+          "valid_yj": 0,
+          "wrap": [
+            1,
+            1
+          ]
+        }
+      ],
+      "coverage_mismatches": 0,
+      "cube_side": 8,
+      "matrix_schedule_executed": true,
+      "matrix_side": 64
+    },
+    "mismatches": 0,
+    "row_dual": {
+      "doubling_mismatches": 0,
+      "row_dual_mismatches": 0,
+      "support_rows": 349,
+      "zero_rows": 0
+    },
+    "scope": "actual p313 frame: K-law/variations, division-free dual, four-point identity, and all claimed executed channels",
+    "status": "Verified"
+  },
+  "p67": {
+    "cost": {
+      "C_entries": 273375,
+      "C_nonzero": 23843,
+      "K_nonzero": 48,
+      "fourpoint_bounds": {
+        "asymptotic_exponent": 1.8715699480384027,
+        "coefficient_add": 9993132,
+        "coefficient_mul": 9993132,
+        "cube_side": 5,
+        "edge_add": 6378750000,
+        "edge_mul": 18786937500,
+        "field_words": 484224,
+        "full_add": 15593436182,
+        "full_field_ops": 36024063278,
+        "full_inversions": 0,
+        "full_mul": 20430627096,
+        "log2_field_words": 18.885315061049376,
+        "log2_full_add": 33.860219825369015,
+        "log2_full_field_ops": 35.06824186583148,
+        "log2_full_mul": 34.25001443558816,
+        "matrix_side": 25,
+        "padded_side": 32,
+        "q": 5,
+        "r": 73,
+        "row_add": 17885,
+        "row_mul": 26499,
+        "strassen_add": 9204645600,
+        "strassen_mul": 1633640400
+      },
+      "row_dual_add_terms": 17885,
+      "row_dual_terms": 26499
+    },
+    "identity": {
+      "identity_mismatches": {
+        "M_mismatches": 0,
+        "coefficient_mismatches": 0,
+        "first_contraction_mismatches": 0,
+        "polynomial_mismatches": 0,
+        "second_contraction_mismatches": 0
+      },
+      "identity_samples": 256,
+      "total_identity_mismatches": 0
+    },
+    "laws": {
+      "K_nonzero": 48,
+      "K_shape": [
+        3,
+        3,
+        6,
+        6
+      ],
+      "fixture_key": "p67",
+      "fixture_sha256": "f78001d92d4463c6d95321b41d8c3f896c45e0a1e753c7dcb77dddf39d342aa4",
+      "k_law_exhaustive": true,
+      "k_law_mismatches": 0,
+      "k_law_pairs_checked": 5329,
+      "normalization_mismatches": 0,
+      "p": 67,
+      "r": 73,
+      "reflection_derivative_mismatches": 0,
+      "reflection_value_mismatches": 0,
+      "variation_mismatches": 0
+    },
+    "matrix_circuit": {
+      "A_coordinates": 7884,
+      "A_mismatches_by_channel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "A_sha256": "f11c40b47494816c7178f68b54b5d60dd38dcc6da897ae40ea05719434c9a014",
+      "A_shape": [
+        4,
+        73,
+        3,
+        3,
+        3
+      ],
+      "A_total_mismatches": 0,
+      "S_coordinates": 405,
+      "S_mismatches_by_channel": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "S_sha256": "0cf4df9dc8949921a55d22f0e664d3538511d8615b18eda6b06e0a5031dd5fb6",
+      "S_shape": [
+        5,
+        3,
+        3,
+        3,
+        3
+      ],
+      "S_total_mismatches": 0,
+      "coverage": [
+        {
+          "valid_triples": 4582,
+          "valid_xk": 315,
+          "valid_yj": 365,
+          "wrap": [
+            0,
+            0
+          ]
+        },
+        {
+          "valid_triples": 0,
+          "valid_xk": 315,
+          "valid_yj": 0,
+          "wrap": [
+            0,
+            1
+          ]
+        },
+        {
+          "valid_triples": 747,
+          "valid_xk": 50,
+          "valid_yj": 365,
+          "wrap": [
+            1,
+            0
+          ]
+        },
+        {
+          "valid_triples": 0,
+          "valid_xk": 50,
+          "valid_yj": 0,
+          "wrap": [
+            1,
+            1
+          ]
+        }
+      ],
+      "coverage_mismatches": 0,
+      "cube_side": 5,
+      "matrix_schedule_executed": true,
+      "matrix_side": 25
+    },
+    "mismatches": 0,
+    "row_dual": {
+      "doubling_mismatches": 0,
+      "row_dual_mismatches": 0,
+      "support_rows": 73,
+      "zero_rows": 0
+    },
+    "scope": "actual p67 frame: K-law/variations, division-free dual, four-point identity, and all claimed executed channels",
+    "status": "Verified"
+  },
+  "status": "Verified on p67/p313 full matrix schedule; p15 identity + direct 405 oracle exact; p15 matrix schedule cost-projected",
+  "task": "s5-fourpoint-matrix-circuit",
+  "workflow": {
+    "advisor": "declined technical review/commit approval; lead records non-approval",
+    "probes": "8 of 8 executable probes pass"
+  }
+}
