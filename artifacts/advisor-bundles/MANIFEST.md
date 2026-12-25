@@ -19,6 +19,7 @@
 | `one-channel-7TKLDjIN` | `one-channel.zip` | 12952 | `d5a50d6644fe93ff239bf1847a45543b095f6a8fe44135650137950d052eadb0` |
 | `phase-rank-check-GCfVMliL` | `phase-rank-check.zip` | 20024 | `e5d7c5428619c6c48938dcf0fd6c55de25c216b25c863f205d104ed089a50a71` |
 | `phase-rank-followup-HOpJwWEV` | `certificates.zip` | 25951 | `5bee45743f7d922ed2e5c9b6b11b4c990b6964afa30679a3aea80c4aa20c7d7b` |
+| `frame-Norm-Witness-CeizL3b3` | `frame-norm-proof.zip` | 10617 | `10a03fc9273cea7fa6e72f5b38ec4c949f2820f839b542783f9ea925c1dcd1eb` |
 | `p67-norm-TFpZuVbc` | `p67-pair-certificate.zip` | 20985 | `95a56d5109495698489b8089b84cce609b842305a9e2762f768edfd9d173dcbe` |
 | `quotient-sum-cI1i0ZA2` | `quotient-certificates.zip` | 23222 | `f11d82efe751964cfcbe614d95051ff032183aa5ce1dc8f8b336e1a954d910ee` |
 | `reachable-state-x4TZNbFF` | `reachable.zip` | 21014 | `db90c3b12dec2002ad6de9da1d7e654eca5ef814839789e42b3ff1118bbe9924` |
