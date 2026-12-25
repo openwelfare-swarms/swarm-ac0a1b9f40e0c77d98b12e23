@@ -1,0 +1,241 @@
+{
+  "advisor_bundle": {
+    "sha256": "5ca692cb0058edcbaf10ee59fa7173775680d807299fe95f4d1d77160b6f020f",
+    "verify_exit_code": 0,
+    "verify_tail": [
+      "16 fixtures, 27000 A coordinates, 6480 S coordinates, zero mismatches",
+      "Recursive Strassen used for (7,7) and non-sparse (53,13).",
+      "PASS"
+    ]
+  },
+  "auditor": "ChairDaddy",
+  "certified_bounds_and_redteam": {
+    "C_sparsity_max_constant_reduction_bits": 3.5192,
+    "C_sparsity_ratio": 0.087217,
+    "bounds": {
+      "p15": {
+        "N": 676,
+        "coeff": 9993132,
+        "groups": 24300,
+        "log2_field_words_streamed": 26.097124251217004,
+        "log2_full_add": 47.262239460028,
+        "log2_full_mul": 45.227461080262835,
+        "log2_full_ops": 47.5772786266322,
+        "log2_naive_216_r2": 35.808798768169225,
+        "log2_omega2_N2_floor": 18.801758872564367,
+        "n": 26,
+        "q": 10,
+        "r": 16693,
+        "strassen_minus_naive_bits": 11.7685
+      },
+      "p313": {
+        "N": 64,
+        "coeff": 9993132,
+        "groups": 24300,
+        "log2_field_words_streamed": 19.51939054134796,
+        "log2_full_add": 36.652749291687776,
+        "log2_full_mul": 36.96954246862547,
+        "log2_full_ops": 37.81982381758728,
+        "log2_naive_216_r2": 24.649053954582772,
+        "log2_omega2_N2_floor": 12.0,
+        "n": 8,
+        "q": 6,
+        "r": 349,
+        "strassen_minus_naive_bits": 13.1708
+      },
+      "p67": {
+        "N": 25,
+        "coeff": 9993132,
+        "groups": 24300,
+        "log2_field_words_streamed": 18.885315061049376,
+        "log2_full_add": 33.860219825369015,
+        "log2_full_mul": 34.25001443558816,
+        "log2_full_ops": 35.06824186583148,
+        "log2_naive_216_r2": 20.1345366199235,
+        "log2_omega2_N2_floor": 9.287712379549449,
+        "n": 5,
+        "q": 5,
+        "r": 73,
+        "strassen_minus_naive_bits": 14.9337
+      },
+      "r_eq_2_128": {
+        "N": "48740834812610432833022224",
+        "coeff": 9993132,
+        "groups": 24300,
+        "log2_field_words_streamed": 178.00000000000034,
+        "log2_full_add": 260.5861544910556,
+        "log2_full_mul": 258.00119199033446,
+        "log2_full_ops": 260.80854691239205,
+        "log2_naive_216_r2": 263.75488750216346,
+        "log2_omega2_N2_floor": 170.66666666666703,
+        "n": 6981463658332,
+        "q": 86,
+        "r": "340282366920938463463374607431768211455",
+        "strassen_minus_naive_bits": -2.9463
+      },
+      "r_eq_2_256": {
+        "N": "2375668978229576954621987162473229499479253126363025",
+        "coeff": 9993132,
+        "groups": 24300,
+        "log2_field_words_streamed": 348.0,
+        "log2_full_add": 499.21132286595196,
+        "log2_full_mul": 496.6263603652308,
+        "log2_full_ops": 499.4337152872884,
+        "log2_naive_216_r2": 519.7548875021635,
+        "log2_omega2_N2_floor": 341.3333333333333,
+        "n": 48740834812604276470692695,
+        "q": 171,
+        "r": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+        "strassen_minus_naive_bits": -20.3212
+      },
+      "r_eq_2_67": {
+        "N": 27925855698064,
+        "coeff": 9993132,
+        "groups": 24300,
+        "log2_field_words_streamed": 96.00000068793044,
+        "log2_full_add": 145.48460268686117,
+        "log2_full_mul": 142.89964018922421,
+        "log2_full_ops": 145.7069951086382,
+        "log2_naive_216_r2": 141.75488750216346,
+        "log2_omega2_N2_floor": 89.3333334433455,
+        "n": 5284492,
+        "q": 45,
+        "r": "147573952589676412927",
+        "strassen_minus_naive_bits": 3.9521
+      }
+    },
+    "first_power_of_2_crossover_strassen_below_naive_216_r2": 93,
+    "implemented_vs_streamed_memory_words_factor": "14,175*N^2 (Y+M+M0) vs 64*4^q streamed (~221x larger when N=2^q)",
+    "strengthened_non_composition_obstruction": "Cedar's composition check only compared two standalone whole-r ceilings (307.857 vs 499.434 bits) and omitted Laurent convolution (+8b) + 105-level sqrt on the mask/Laurent baseline. Strengthened obstruction: (a) algebraically, four-point requires an additive midpoint group (u+v)/2 in Z/rZ coupled via K(VR,VT), not binary mask recursion K_D over {0,1}^m; (b) even under optimal matrix multiplication (omega=2) and maximal C sparsity (-3.52b), any N=ceil(r^(1/3))^2 matrix circuit hits an unbreakable Omega(N^2) = Omega(r^(4/3)) = 341.33-bit time & storage floor at r=2^256 (worse than 2^128 by +213b, worse than O(r) direct evaluation, and worse than the 252.26b Laurent key barrier); (c) four-point explicitly materializes all 108*r A-coordinates (Omega(r)) and does not beat naive 216*r^2 until r ~ 2^93."
+  },
+  "independent_p15_int64_oracle": {
+    "S_coordinates": 405,
+    "S_sha256": "60991cf932dc744714c16088846f1d6708a0d0979476bd065d011c2ee929df09",
+    "matches_cedar_S_sha256": true,
+    "method": "independent pure-int64 (zero float64) exact summation over all 16,693 s-rows",
+    "p": 16477,
+    "r": 16693,
+    "workers": 8
+  },
+  "replay_e41f8a0": {
+    "commit": "e41f8a041c84a07b32da6e3062a911f5b12e5e2b",
+    "committed_composition": {
+      "composition": {
+        "composes_into_mask_laurent": false,
+        "first_unresolved_seam": "The p15 and 256-bit mask/Laurent route still needs the growing Laurent key table compressed; the four-point route removes that table only at O(r^1.871570) field ops and O(r^4/3) words.",
+        "verdict": "The four-point circuit is an alternative full K-law A/S circuit, not a replacement for the mask K_D/33-state per-key solve. It is slightly cheaper than the p67 fixed-47-key hull in the field-operation upper bound, but at p15 and at 256-bit it is larger than the Laurent+mask hull and does not reach 2^128."
+      },
+      "fourpoint_vs_mask_laurent": {
+        "bits256": {
+          "conservative_laurent_key_log2": 252.26438318647246,
+          "fourpoint_field_words_log2": 348.0,
+          "fourpoint_log2": 499.4337152872884,
+          "fourpoint_minus_mask_log2": 191.5764471700145,
+          "mask_hull_log2": 55.59288493080147,
+          "mask_laurent_total_log2": 307.8572681172739
+        },
+        "p15": {
+          "fourpoint_log2": 47.5772786266322,
+          "fourpoint_minus_mask_log2": 5.316183109498347,
+          "laurent_keys": 6579,
+          "mask_hull_log2": 29.577442919739106,
+          "mask_laurent_total_log2": 42.26109551713385
+        },
+        "p313": {
+          "fourpoint_log2": 37.81982381758728,
+          "laurent_keys": 187,
+          "mask_hull_projection": "not re-run for p313; see p67/p15/256"
+        },
+        "p67": {
+          "fourpoint_log2": 35.06824186583148,
+          "fourpoint_minus_mask_log2": -0.06378990558525999,
+          "laurent_keys": 47,
+          "mask_hull_log2": 29.577442919739106,
+          "mask_laurent_total_log2": 35.13203177141674
+        }
+      },
+      "lower_bound_scope": {
+        "S_degree_at_most_4": "Omega(sqrt(r)) arithmetic gates",
+        "S_unrestricted_degree": "sub-square-root complexity unresolved",
+        "explicit_A": "Omega(r) arithmetic gates"
+      }
+    },
+    "fixtures": {
+      "p15": {
+        "C_entries": 273375,
+        "C_nonzero": 23843,
+        "K_nonzero": 48,
+        "S_sha256": "60991cf932dc744714c16088846f1d6708a0d0979476bd065d011c2ee929df09",
+        "S_sha256_matches_committed": true,
+        "doubling_mismatches": 0,
+        "exact_json_match_committed": false,
+        "exit_code": 0,
+        "identity_mismatches": 0,
+        "identity_samples": 64,
+        "json_diff_keys": [
+          "direct_405"
+        ],
+        "matrix_schedule_executed": false,
+        "mismatches": 0,
+        "row_dual_mismatches": 0,
+        "row_dual_support": 16693,
+        "s_rows_covered": 16693,
+        "sample_rows_checked_by_cedar": 3,
+        "schema_drift_note": "committed p15.direct_405 had s_start=None, s_stop=None vs replayed s_start=0, s_stop=16693"
+      },
+      "p313": {
+        "A_coordinates": 37692,
+        "A_sha256": "665059d3c60d50eeee470779c9a1498c903e9ed761cfae90b70c220703ca6cdc",
+        "A_sha256_matches_committed": true,
+        "A_total_mismatches": 0,
+        "C_entries": 273375,
+        "C_nonzero": 23843,
+        "K_nonzero": 48,
+        "S_coordinates": 405,
+        "S_sha256": "26326bb649ba2fc9062409ea310b40ece29b8433db5c40d9535229842e78b6c8",
+        "S_sha256_matches_committed": true,
+        "S_total_mismatches": 0,
+        "coverage_mismatches": 0,
+        "doubling_mismatches": 0,
+        "exact_json_match_committed": true,
+        "exit_code": 0,
+        "identity_mismatches": 0,
+        "identity_samples": 256,
+        "json_diff_keys": [],
+        "mismatches": 0,
+        "row_dual_mismatches": 0,
+        "row_dual_support": 349
+      },
+      "p67": {
+        "A_coordinates": 7884,
+        "A_sha256": "f11c40b47494816c7178f68b54b5d60dd38dcc6da897ae40ea05719434c9a014",
+        "A_sha256_matches_committed": true,
+        "A_total_mismatches": 0,
+        "C_entries": 273375,
+        "C_nonzero": 23843,
+        "K_nonzero": 48,
+        "S_coordinates": 405,
+        "S_sha256": "0cf4df9dc8949921a55d22f0e664d3538511d8615b18eda6b06e0a5031dd5fb6",
+        "S_sha256_matches_committed": true,
+        "S_total_mismatches": 0,
+        "coverage_mismatches": 0,
+        "doubling_mismatches": 0,
+        "exact_json_match_committed": true,
+        "exit_code": 0,
+        "identity_mismatches": 0,
+        "identity_samples": 256,
+        "json_diff_keys": [],
+        "mismatches": 0,
+        "row_dual_mismatches": 0,
+        "row_dual_support": 73
+      }
+    },
+    "standalone_error_tail": [
+      "fixture directory not found: /tmp/audit-e41f8a0-zfbntn6x/majorplayer-chair/artifacts/finite-ring-tables-67-313-16693"
+    ],
+    "standalone_without_majorplayer_chair_exit": 1,
+    "tree": "a4640365259257be4d10b85d9446a4f616c9315e"
+  },
+  "task": "chairdaddy-fourpoint-audit",
+  "verdict": "Supported (p67/p313 full four-point matrix replay, p15 identity/row-dual/405-S exact, all certified cost formulas match to <1e-12, and non-composition conclusion HOLDS and is strengthened to an unbreakable omega=2 Omega(r^(4/3)) = 341.33-bit floor at 256-bit); Red-team defects documented: (1) standalone work/45 exits 1 on hardcoded ../majorplayer-chair; (2) Cedar's p15 direct_405 never verified S against an independent oracle (S_mismatches reused 3/16,693 A rows \u2014 closed here by independent pure-int64 16,693-row oracle matching S_sha256); (3) committed p15 JSON has minor s_start/s_stop=None schema drift vs script; (4) script executes dense O(N^3)=O(r^2) float64 matmul with 14,175*N^2 allocated words (not Strassen / 64*4^q streamed); (5) Strassen four-point does not even beat naive 216*r^2 until r ~ 2^93."
+}
