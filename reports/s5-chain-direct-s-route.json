@@ -1,0 +1,513 @@
+{
+  "fixtures": {
+    "p15": {
+      "A": 0,
+      "B": 2,
+      "P": [
+        14928,
+        11036
+      ],
+      "Q": [
+        13056,
+        11840
+      ],
+      "direct_psi33": {
+        "cost": {
+          "field_add_sub": 292121,
+          "field_mul": 809596,
+          "field_ops": 1101717,
+          "half_index_terms": 8346,
+          "peak_words": 100191,
+          "state_words": 33
+        },
+        "state_sha256": "2aecb72dcf0852f034fa739e9e1e41980aae041a7405dd022577012b303e49c2",
+        "stored_state_mismatches": 0
+      },
+      "fixture": "p15",
+      "gamma_block_decomposition": {
+        "cost": {
+          "contribution_add_terms": 684372,
+          "contribution_mul_terms": 1752660,
+          "contribution_words": 45903,
+          "gamma_size": 12,
+          "quotient_m": 1391
+        },
+        "first_missing_transition": "The exact block transition is the nonlinear Q(Z) map; constant affine fits on the 33-vector Gamma contributions do not close at orders 1-3 on p15.",
+        "quotient_m": 1391,
+        "small_block_linear_fits": [
+          {
+            "defined": true,
+            "features": 34,
+            "fit_memory_words": 47025,
+            "order": 1,
+            "rank": 13,
+            "residuals": 18067,
+            "rows": 1390
+          },
+          {
+            "defined": true,
+            "features": 67,
+            "fit_memory_words": 48114,
+            "order": 2,
+            "rank": 25,
+            "residuals": 18057,
+            "rows": 1389
+          },
+          {
+            "defined": true,
+            "features": 100,
+            "fit_memory_words": 49203,
+            "order": 3,
+            "rank": 37,
+            "residuals": 18044,
+            "rows": 1388
+          }
+        ],
+        "sum_plus_corrections_mismatches": 0
+      },
+      "labels": {
+        "alpha": [
+          0,
+          14688
+        ],
+        "beta": [
+          0,
+          0
+        ],
+        "c": [
+          7487,
+          0
+        ],
+        "cost": {
+          "base_add_upper": 1201896,
+          "base_mul_upper": 4006345,
+          "f2_add_sub_calls": 500790,
+          "f2_field_ops": 1402217,
+          "f2_inv_calls": 2,
+          "f2_mul_calls": 801269,
+          "f2_scale_calls": 100158,
+          "label_terms": 100158
+        }
+      },
+      "mismatches": 0,
+      "moment_closure_diagnostic": {
+        "dimension": 16693,
+        "field_add_data_plus_gcd": 279746355,
+        "field_mul_data_plus_gcd": 419801563,
+        "g_degree": 0,
+        "gcd_wall_seconds": 50.19,
+        "scope": "diagnostic only",
+        "source": "executed closure.py data+invariant_generator; full 16693-square matrices not allocated",
+        "zero_tests": 16693
+      },
+      "p": 16477,
+      "pair_interface_diagnostic": {
+        "C_M_N_mismatches": null,
+        "Q_L_coefficients": [
+          0,
+          0,
+          0
+        ],
+        "Q_L_is_zero": true,
+        "actual_cross_ratio_orbit": [
+          4417,
+          4488,
+          5941,
+          10753,
+          12206,
+          12277
+        ],
+        "aligned_cross_ratio_orbit": [
+          2,
+          8347,
+          16692
+        ],
+        "aligned_forms_equivalent": false,
+        "aligned_linear_fallback": {
+          "cycles": 2,
+          "field_add_sub": 20751864,
+          "field_mul": 21110958,
+          "field_ops": 41862822,
+          "inversions": 0,
+          "state_words": 102878
+        },
+        "alignment_intersection": [],
+        "note": "p15 alignment/Q_L are exact; direct 405 S is the e41f8a0 retained oracle."
+      },
+      "q_recurrence": {
+        "all_x": true,
+        "full_step_add_sub": 27,
+        "full_step_mul": 42,
+        "q_mismatches": 0,
+        "replay_add_terms": 801264,
+        "replay_mul_terms": 1602528,
+        "x_checked": 16693
+      },
+      "r": 16693,
+      "recovered_output": {
+        "D_entries": 81,
+        "D_zero_entries": 65,
+        "cols_ok": true,
+        "dD_slots": 324,
+        "extract_B_ec_add_calls": 16852,
+        "extract_B_ec_adds": 16692,
+        "extract_B_lll_steps": 30,
+        "q": [
+          -94,
+          12,
+          12,
+          -87
+        ],
+        "t_hat": 7,
+        "t_hat_ok": true
+      },
+      "status": "Verified",
+      "target_t_verified_in_harness": 7,
+      "total_direct_route_ledger": {
+        "extract_B_ec_add_calls": 16852,
+        "extract_B_ec_adds": 16692,
+        "frame_words": 100158,
+        "inversions": 2,
+        "label_base_upper_ops": 5208241,
+        "label_f2_ops": 1402217,
+        "lll_steps": 30,
+        "log2_256bit_field_ops_projection": 264.5840225461363,
+        "ops_per_r_upper": 383.7498951656383,
+        "psi_field_ops": 1101717,
+        "q_cycle_field_add_sub": 37557,
+        "q_cycle_field_mul": 58422,
+        "q_cycle_field_ops": 95979,
+        "q_replay_field_ops": 2403792,
+        "state_words": {
+          "D_DdD": 405,
+          "labels": 3,
+          "psi": 33,
+          "q": 9
+        },
+        "total_field_ops_upper": 6405937
+      },
+      "wall_seconds_route": 0.46499099998618476
+    },
+    "p313": {
+      "A": 0,
+      "B": 10,
+      "P": [
+        1,
+        18
+      ],
+      "Q": [
+        299,
+        205
+      ],
+      "direct_psi33": {
+        "cost": {
+          "field_add_sub": 6101,
+          "field_mul": 16912,
+          "field_ops": 23013,
+          "half_index_terms": 174,
+          "peak_words": 2127,
+          "state_words": 33
+        },
+        "state_sha256": "693f132f63cf92543ab00fd1a9d5b03906f6cb318632038b4645f6f6b12abede",
+        "stored_state_mismatches": 0
+      },
+      "fixture": "p313",
+      "gamma_block_decomposition": {
+        "cost": {
+          "contribution_add_terms": 14268,
+          "contribution_mul_terms": 36540,
+          "contribution_words": 957,
+          "gamma_size": 12,
+          "quotient_m": 29
+        },
+        "first_missing_transition": "The exact block transition is the nonlinear Q(Z) map; constant affine fits on the 33-vector Gamma contributions do not close at orders 1-3 on p15.",
+        "quotient_m": 29,
+        "small_block_linear_fits": [],
+        "sum_plus_corrections_mismatches": 0
+      },
+      "labels": {
+        "alpha": [
+          0,
+          79
+        ],
+        "beta": [
+          0,
+          0
+        ],
+        "c": [
+          166,
+          0
+        ],
+        "cost": {
+          "base_add_upper": 25128,
+          "base_mul_upper": 83785,
+          "f2_add_sub_calls": 10470,
+          "f2_field_ops": 29321,
+          "f2_inv_calls": 2,
+          "f2_mul_calls": 16757,
+          "f2_scale_calls": 2094,
+          "label_terms": 2094
+        }
+      },
+      "mismatches": 0,
+      "moment_closure_diagnostic": {
+        "dimension": 349,
+        "field_add_sub": 149693,
+        "field_mul": 218352,
+        "g_degree": 0,
+        "scope": "diagnostic only",
+        "source": "closure.py system(full=False)",
+        "zero_tests": 349
+      },
+      "p": 313,
+      "pair_interface_diagnostic": {
+        "C_M_N_mismatches": 12,
+        "Q_L_coefficients": [
+          0,
+          0,
+          0
+        ],
+        "Q_L_is_zero": true,
+        "actual_cross_ratio_orbit": [
+          143,
+          144,
+          145,
+          205,
+          206,
+          207
+        ],
+        "aligned_cross_ratio_orbit": [
+          2,
+          175,
+          348
+        ],
+        "aligned_forms_equivalent": false,
+        "aligned_linear_fallback": {
+          "cycles": 2,
+          "field_add_sub": 501648,
+          "field_mul": 517518,
+          "field_ops": 1019166,
+          "inversions": 0,
+          "state_words": 4814
+        },
+        "alignment_intersection": [],
+        "direct_S_nonzero": 6
+      },
+      "q_recurrence": {
+        "all_x": true,
+        "full_step_add_sub": 27,
+        "full_step_mul": 42,
+        "q_mismatches": 0,
+        "replay_add_terms": 16752,
+        "replay_mul_terms": 33504,
+        "x_checked": 349
+      },
+      "r": 349,
+      "recovered_output": {
+        "D_entries": 81,
+        "D_zero_entries": 65,
+        "cols_ok": true,
+        "dD_slots": 324,
+        "extract_B_ec_add_calls": 443,
+        "extract_B_ec_adds": 348,
+        "extract_B_lll_steps": 24,
+        "q": [
+          -16,
+          -8,
+          -2,
+          -5
+        ],
+        "t_hat": 17,
+        "t_hat_ok": true
+      },
+      "status": "Verified",
+      "target_t_verified_in_harness": 17,
+      "total_direct_route_ledger": {
+        "extract_B_ec_add_calls": 443,
+        "extract_B_ec_adds": 348,
+        "frame_words": 2094,
+        "inversions": 2,
+        "label_base_upper_ops": 108913,
+        "label_f2_ops": 29321,
+        "lll_steps": 24,
+        "log2_256bit_field_ops_projection": 264.5840040889443,
+        "ops_per_r_upper": 383.74498567335246,
+        "psi_field_ops": 23013,
+        "q_cycle_field_add_sub": 783,
+        "q_cycle_field_mul": 1218,
+        "q_cycle_field_ops": 2001,
+        "q_replay_field_ops": 50256,
+        "state_words": {
+          "D_DdD": 405,
+          "labels": 3,
+          "psi": 33,
+          "q": 9
+        },
+        "total_field_ops_upper": 133927
+      },
+      "wall_seconds_route": 0.01707560001523234
+    },
+    "p67": {
+      "A": 0,
+      "B": 2,
+      "P": [
+        2,
+        12
+      ],
+      "Q": [
+        25,
+        4
+      ],
+      "direct_psi33": {
+        "cost": {
+          "field_add_sub": 1271,
+          "field_mul": 3526,
+          "field_ops": 4797,
+          "half_index_terms": 36,
+          "peak_words": 471,
+          "state_words": 33
+        },
+        "state_sha256": "b64688a514a8711246051a8f675b284a2bc32160f7669ff3bf0766442101725d",
+        "stored_state_mismatches": 0
+      },
+      "fixture": "p67",
+      "gamma_block_decomposition": {
+        "cost": {
+          "contribution_add_terms": 2952,
+          "contribution_mul_terms": 7560,
+          "contribution_words": 198,
+          "gamma_size": 12,
+          "quotient_m": 6
+        },
+        "first_missing_transition": "The exact block transition is the nonlinear Q(Z) map; constant affine fits on the 33-vector Gamma contributions do not close at orders 1-3 on p15.",
+        "quotient_m": 6,
+        "small_block_linear_fits": [],
+        "sum_plus_corrections_mismatches": 0
+      },
+      "labels": {
+        "alpha": [
+          0,
+          62
+        ],
+        "beta": [
+          0,
+          0
+        ],
+        "c": [
+          25,
+          0
+        ],
+        "cost": {
+          "base_add_upper": 5256,
+          "base_mul_upper": 17545,
+          "f2_add_sub_calls": 2190,
+          "f2_field_ops": 6137,
+          "f2_inv_calls": 2,
+          "f2_mul_calls": 3509,
+          "f2_scale_calls": 438,
+          "label_terms": 438
+        }
+      },
+      "mismatches": 0,
+      "moment_closure_diagnostic": {
+        "dimension": 73,
+        "field_add_sub": 11272,
+        "field_mul": 15253,
+        "g_degree": 0,
+        "scope": "diagnostic only",
+        "source": "closure.py system(full=False)",
+        "zero_tests": 73
+      },
+      "p": 67,
+      "pair_interface_diagnostic": {
+        "C_M_N_mismatches": 12,
+        "Q_L_coefficients": [
+          0,
+          0,
+          0
+        ],
+        "Q_L_is_zero": true,
+        "actual_cross_ratio_orbit": [
+          4,
+          19,
+          24,
+          50,
+          55,
+          70
+        ],
+        "aligned_cross_ratio_orbit": [
+          2,
+          37,
+          72
+        ],
+        "aligned_forms_equivalent": false,
+        "aligned_linear_fallback": {
+          "cycles": 2,
+          "field_add_sub": 159684,
+          "field_mul": 169758,
+          "field_ops": 329442,
+          "inversions": 0,
+          "state_words": 3158
+        },
+        "alignment_intersection": [],
+        "direct_S_nonzero": 6
+      },
+      "q_recurrence": {
+        "all_x": true,
+        "full_step_add_sub": 27,
+        "full_step_mul": 42,
+        "q_mismatches": 0,
+        "replay_add_terms": 3504,
+        "replay_mul_terms": 7008,
+        "x_checked": 73
+      },
+      "r": 73,
+      "recovered_output": {
+        "D_entries": 81,
+        "D_zero_entries": 65,
+        "cols_ok": true,
+        "dD_slots": 324,
+        "extract_B_ec_add_calls": 143,
+        "extract_B_ec_adds": 72,
+        "extract_B_lll_steps": 18,
+        "q": [
+          -7,
+          2,
+          -2,
+          4
+        ],
+        "t_hat": 3,
+        "t_hat_ok": true
+      },
+      "status": "Verified",
+      "target_t_verified_in_harness": 3,
+      "total_direct_route_ledger": {
+        "extract_B_ec_add_calls": 143,
+        "extract_B_ec_adds": 72,
+        "frame_words": 438,
+        "inversions": 2,
+        "label_base_upper_ops": 22801,
+        "label_f2_ops": 6137,
+        "lll_steps": 18,
+        "log2_256bit_field_ops_projection": 264.58393281325976,
+        "ops_per_r_upper": 383.7260273972603,
+        "psi_field_ops": 4797,
+        "q_cycle_field_add_sub": 162,
+        "q_cycle_field_mul": 252,
+        "q_cycle_field_ops": 414,
+        "q_replay_field_ops": 10512,
+        "state_words": {
+          "D_DdD": 405,
+          "labels": 3,
+          "psi": 33,
+          "q": 9
+        },
+        "total_field_ops_upper": 28012
+      },
+      "wall_seconds_route": 0.009800500003620982
+    }
+  },
+  "mismatches": 0,
+  "priority": "direct actual-frame Psi/S + O(r) labels + Q(Z) Gamma quotient; moment/mask diagnostics only",
+  "task": "s5-chain-direct-s-route"
+}
