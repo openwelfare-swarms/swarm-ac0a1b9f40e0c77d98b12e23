@@ -1,0 +1,1576 @@
+{
+  "all_checks_zero": true,
+  "checks": {
+    "formal_samples_all_exact": true,
+    "no_full_grade_bins": true,
+    "p15_quadratic_potential_refuted": true,
+    "psi_oracle_all_exact": true,
+    "q_orbit_all_exact": true
+  },
+  "fixtures": {
+    "p15": {
+      "alpha": 881,
+      "direct_state_mismatches": 0,
+      "fixture": "p15",
+      "ledger": {
+        "K_seed_frame_recovery_addendum_add": 75595540,
+        "K_seed_frame_recovery_addendum_mul": 53794271,
+        "below_sqrt": false,
+        "direct_verification_block_mul": 751140,
+        "full_K_seed_recovery_total_add": 77852954,
+        "full_K_seed_recovery_total_field_ops": 135206746,
+        "full_K_seed_recovery_total_mul": 57353792,
+        "full_bin_materialization": false,
+        "memory_words": {
+          "block_rotation_sample_scratch": 264,
+          "dense_2r_output": 0,
+          "frame_table": 100158,
+          "grade_bins_materialized": 0,
+          "projective_lookup": 50076,
+          "q_orbit_states": 12528
+        },
+        "setup": {
+          "K_recovery_add": 3610,
+          "K_recovery_mul": 4794,
+          "block_and_rotation_add": 8346,
+          "block_and_rotation_mul": 236470,
+          "lookup_batch_inverse_mul": 66785,
+          "orbit_index_decode_mul": 5585,
+          "origin_add": 12,
+          "q_orbit_add": 37557,
+          "q_orbit_mul": 58422,
+          "rotation_and_coefficient_check_add": 4545,
+          "rotation_and_coefficient_check_mul": 5290,
+          "sample_eval_add": 2203344,
+          "sample_eval_mul": 1652508,
+          "sample_power_mul": 1529664,
+          "sample_power_setup_mul": 3
+        },
+        "sqrt_r": 129.20139318134306,
+        "state_words": {
+          "block_A_D": 66,
+          "q_next": 9,
+          "q_state": 9,
+          "sample_output": 132
+        },
+        "total_add": 2257414,
+        "total_field_ops": 5816935,
+        "total_mul": 3559521
+      },
+      "original_psi_mismatches": 0,
+      "p": 16477,
+      "potential_obstruction": {
+        "candidate_class": "scalar polynomial endpoint potential R_T(Z) of bounded degree; G_n(T)=R_T(Q(Z_n))-R_T(Z_n)+c_T, with no state lift",
+        "first_affine_obstruction_degree": 1,
+        "first_nonlinear_obstruction_degree": 2,
+        "original_psi_mismatches": 0,
+        "rows": [
+          {
+            "columns_including_mean": 10,
+            "consistent": false,
+            "degree": 1,
+            "identifiable": true,
+            "inconsistent_rows": 1381,
+            "minimal_inconsistent_prefix_rows": 11,
+            "rank_a": 10,
+            "rank_augmented": 138,
+            "rows": 1391,
+            "state_features": 9,
+            "witness": {
+              "certificate_sha256": "0c66c54e83a80efc06da43c1298255229feba100ae1f117f4fa206f3ab14b74f",
+              "lambda_nonzero_count": 11,
+              "minor_det": 9828,
+              "prefix_rows": 11,
+              "rank": 10,
+              "rhs_nonzero_count": 132
+            }
+          },
+          {
+            "columns_including_mean": 55,
+            "consistent": false,
+            "degree": 2,
+            "identifiable": true,
+            "inconsistent_rows": 1345,
+            "minimal_inconsistent_prefix_rows": 47,
+            "rank_a": 46,
+            "rank_augmented": 174,
+            "rows": 1391,
+            "state_features": 54,
+            "witness": {
+              "certificate_sha256": "328d3779d6d3f84cd07846edc94a03be4bfb76575b3b7ba10183ba210f652b2f",
+              "lambda_nonzero": [
+                [
+                  0,
+                  6196
+                ],
+                [
+                  1,
+                  1978
+                ],
+                [
+                  2,
+                  3705
+                ],
+                [
+                  3,
+                  7892
+                ],
+                [
+                  4,
+                  5063
+                ],
+                [
+                  5,
+                  6560
+                ],
+                [
+                  6,
+                  6129
+                ],
+                [
+                  7,
+                  6494
+                ],
+                [
+                  8,
+                  11547
+                ],
+                [
+                  9,
+                  7032
+                ],
+                [
+                  10,
+                  4520
+                ],
+                [
+                  11,
+                  1339
+                ],
+                [
+                  12,
+                  15293
+                ],
+                [
+                  13,
+                  4848
+                ],
+                [
+                  14,
+                  15055
+                ],
+                [
+                  15,
+                  8700
+                ],
+                [
+                  16,
+                  1273
+                ],
+                [
+                  17,
+                  3609
+                ],
+                [
+                  18,
+                  776
+                ],
+                [
+                  19,
+                  6230
+                ],
+                [
+                  20,
+                  1719
+                ],
+                [
+                  21,
+                  1890
+                ],
+                [
+                  22,
+                  8081
+                ],
+                [
+                  23,
+                  12572
+                ],
+                [
+                  24,
+                  10450
+                ],
+                [
+                  25,
+                  6178
+                ],
+                [
+                  26,
+                  3287
+                ],
+                [
+                  27,
+                  15119
+                ],
+                [
+                  28,
+                  4118
+                ],
+                [
+                  29,
+                  5818
+                ],
+                [
+                  30,
+                  3877
+                ],
+                [
+                  31,
+                  10287
+                ],
+                [
+                  32,
+                  13121
+                ],
+                [
+                  33,
+                  7328
+                ],
+                [
+                  34,
+                  15114
+                ],
+                [
+                  35,
+                  6326
+                ],
+                [
+                  36,
+                  4407
+                ],
+                [
+                  37,
+                  15279
+                ],
+                [
+                  38,
+                  453
+                ],
+                [
+                  39,
+                  10670
+                ],
+                [
+                  40,
+                  5181
+                ],
+                [
+                  41,
+                  2402
+                ],
+                [
+                  42,
+                  13194
+                ],
+                [
+                  43,
+                  15158
+                ],
+                [
+                  44,
+                  3455
+                ],
+                [
+                  45,
+                  9816
+                ],
+                [
+                  46,
+                  1
+                ]
+              ],
+              "lambda_nonzero_count": 47,
+              "minor_det": 15727,
+              "prefix_rows": 47,
+              "rank": 46,
+              "rhs_nonzero": [
+                [
+                  0,
+                  4232
+                ],
+                [
+                  1,
+                  11916
+                ],
+                [
+                  2,
+                  8906
+                ],
+                [
+                  3,
+                  14735
+                ],
+                [
+                  4,
+                  9529
+                ],
+                [
+                  5,
+                  8013
+                ],
+                [
+                  6,
+                  16085
+                ],
+                [
+                  7,
+                  9247
+                ],
+                [
+                  8,
+                  3006
+                ],
+                [
+                  9,
+                  13404
+                ],
+                [
+                  10,
+                  15421
+                ],
+                [
+                  11,
+                  11823
+                ],
+                [
+                  12,
+                  997
+                ],
+                [
+                  13,
+                  13396
+                ],
+                [
+                  14,
+                  2647
+                ],
+                [
+                  15,
+                  605
+                ],
+                [
+                  16,
+                  7441
+                ],
+                [
+                  17,
+                  10640
+                ],
+                [
+                  18,
+                  7562
+                ],
+                [
+                  19,
+                  11730
+                ],
+                [
+                  20,
+                  3510
+                ],
+                [
+                  21,
+                  15103
+                ],
+                [
+                  22,
+                  3277
+                ],
+                [
+                  23,
+                  4915
+                ],
+                [
+                  24,
+                  1645
+                ],
+                [
+                  25,
+                  5695
+                ],
+                [
+                  26,
+                  30
+                ],
+                [
+                  27,
+                  2232
+                ],
+                [
+                  28,
+                  15229
+                ],
+                [
+                  29,
+                  14770
+                ],
+                [
+                  30,
+                  698
+                ],
+                [
+                  31,
+                  7906
+                ],
+                [
+                  32,
+                  7762
+                ],
+                [
+                  33,
+                  16381
+                ],
+                [
+                  34,
+                  12439
+                ],
+                [
+                  35,
+                  742
+                ],
+                [
+                  36,
+                  14536
+                ],
+                [
+                  37,
+                  5872
+                ],
+                [
+                  38,
+                  192
+                ],
+                [
+                  39,
+                  3840
+                ],
+                [
+                  40,
+                  14263
+                ],
+                [
+                  41,
+                  2732
+                ],
+                [
+                  42,
+                  8502
+                ],
+                [
+                  43,
+                  4563
+                ],
+                [
+                  44,
+                  11183
+                ],
+                [
+                  45,
+                  8334
+                ],
+                [
+                  46,
+                  16331
+                ],
+                [
+                  47,
+                  15698
+                ],
+                [
+                  48,
+                  13663
+                ],
+                [
+                  49,
+                  236
+                ],
+                [
+                  50,
+                  13290
+                ],
+                [
+                  51,
+                  4464
+                ],
+                [
+                  52,
+                  14562
+                ],
+                [
+                  53,
+                  6680
+                ],
+                [
+                  54,
+                  10969
+                ],
+                [
+                  55,
+                  3602
+                ],
+                [
+                  56,
+                  15845
+                ],
+                [
+                  57,
+                  15737
+                ],
+                [
+                  58,
+                  14755
+                ],
+                [
+                  59,
+                  8871
+                ],
+                [
+                  60,
+                  14204
+                ],
+                [
+                  61,
+                  12066
+                ],
+                [
+                  62,
+                  9824
+                ],
+                [
+                  63,
+                  10081
+                ],
+                [
+                  64,
+                  5593
+                ],
+                [
+                  65,
+                  8108
+                ],
+                [
+                  66,
+                  6489
+                ],
+                [
+                  67,
+                  257
+                ],
+                [
+                  68,
+                  6640
+                ],
+                [
+                  69,
+                  3491
+                ],
+                [
+                  70,
+                  833
+                ],
+                [
+                  71,
+                  3499
+                ],
+                [
+                  72,
+                  6111
+                ],
+                [
+                  73,
+                  14050
+                ],
+                [
+                  74,
+                  4491
+                ],
+                [
+                  75,
+                  6714
+                ],
+                [
+                  76,
+                  5679
+                ],
+                [
+                  77,
+                  13620
+                ],
+                [
+                  78,
+                  16133
+                ],
+                [
+                  79,
+                  2265
+                ],
+                [
+                  80,
+                  7296
+                ],
+                [
+                  81,
+                  16035
+                ],
+                [
+                  82,
+                  2568
+                ],
+                [
+                  83,
+                  1639
+                ],
+                [
+                  84,
+                  1614
+                ],
+                [
+                  85,
+                  9968
+                ],
+                [
+                  86,
+                  398
+                ],
+                [
+                  87,
+                  4338
+                ],
+                [
+                  88,
+                  14376
+                ],
+                [
+                  89,
+                  1326
+                ],
+                [
+                  90,
+                  15887
+                ],
+                [
+                  91,
+                  7328
+                ],
+                [
+                  92,
+                  8418
+                ],
+                [
+                  93,
+                  13937
+                ],
+                [
+                  94,
+                  13907
+                ],
+                [
+                  95,
+                  9668
+                ],
+                [
+                  96,
+                  85
+                ],
+                [
+                  97,
+                  8636
+                ],
+                [
+                  98,
+                  8190
+                ],
+                [
+                  99,
+                  13432
+                ],
+                [
+                  100,
+                  12854
+                ],
+                [
+                  101,
+                  7293
+                ],
+                [
+                  102,
+                  7651
+                ],
+                [
+                  103,
+                  558
+                ],
+                [
+                  104,
+                  6090
+                ],
+                [
+                  105,
+                  7984
+                ],
+                [
+                  106,
+                  8167
+                ],
+                [
+                  107,
+                  6760
+                ],
+                [
+                  108,
+                  15942
+                ],
+                [
+                  109,
+                  6049
+                ],
+                [
+                  110,
+                  9719
+                ],
+                [
+                  111,
+                  2025
+                ],
+                [
+                  112,
+                  13540
+                ],
+                [
+                  113,
+                  13700
+                ],
+                [
+                  114,
+                  8245
+                ],
+                [
+                  115,
+                  10346
+                ],
+                [
+                  116,
+                  3539
+                ],
+                [
+                  117,
+                  2580
+                ],
+                [
+                  118,
+                  335
+                ],
+                [
+                  119,
+                  2125
+                ],
+                [
+                  120,
+                  4624
+                ],
+                [
+                  121,
+                  2256
+                ],
+                [
+                  122,
+                  9627
+                ],
+                [
+                  123,
+                  10953
+                ],
+                [
+                  124,
+                  462
+                ],
+                [
+                  125,
+                  9624
+                ],
+                [
+                  126,
+                  13258
+                ],
+                [
+                  127,
+                  15455
+                ],
+                [
+                  128,
+                  14936
+                ],
+                [
+                  129,
+                  388
+                ],
+                [
+                  130,
+                  4611
+                ],
+                [
+                  131,
+                  5356
+                ]
+              ],
+              "rhs_nonzero_count": 132
+            }
+          },
+          {
+            "columns_including_mean": 220,
+            "consistent": false,
+            "degree": 3,
+            "identifiable": true,
+            "inconsistent_rows": 1264,
+            "minimal_inconsistent_prefix_rows": 128,
+            "rank_a": 127,
+            "rank_augmented": 255,
+            "rows": 1391,
+            "state_features": 219,
+            "witness": {
+              "certificate_sha256": "ef702c21a75da5f0800652c26ab5599c6754cf4853f235c4e80ab3d3c4644d3b",
+              "lambda_nonzero_count": 128,
+              "minor_det": 2374,
+              "prefix_rows": 128,
+              "rank": 127,
+              "rhs_nonzero_count": 132
+            }
+          },
+          {
+            "columns_including_mean": 715,
+            "consistent": false,
+            "degree": 4,
+            "identifiable": true,
+            "inconsistent_rows": 1120,
+            "minimal_inconsistent_prefix_rows": 272,
+            "rank_a": 271,
+            "rank_augmented": 399,
+            "rows": 1391,
+            "state_features": 714,
+            "witness": {
+              "certificate_sha256": "74f1f66e8faac1d6d7acf0c62c2d93d8a1c7e5ab4c046f6b0b16e12f8eae4a98",
+              "lambda_nonzero_count": 272,
+              "minor_det": 14552,
+              "prefix_rows": 272,
+              "rank": 271,
+              "rhs_nonzero_count": 132
+            }
+          }
+        ]
+      },
+      "q_orbit_mismatches": 0,
+      "q_orbit_steps": 1391,
+      "quotient_m": 1391,
+      "r": 16693,
+      "sample_D": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "sample_T": [
+        881,
+        1742,
+        2796,
+        7518
+      ],
+      "sample_mismatches": 0,
+      "values": {
+        "D=1": [
+          13620,
+          327,
+          4037,
+          12019,
+          1139,
+          5714,
+          11819,
+          13197,
+          7486,
+          11633,
+          8057,
+          10479,
+          12675,
+          15278,
+          12130,
+          14343,
+          1927,
+          7000,
+          12578,
+          6662,
+          16060,
+          5618,
+          16265,
+          15602,
+          240,
+          10256,
+          9814,
+          4183,
+          2219,
+          6747,
+          12130,
+          5954,
+          1289
+        ],
+        "D=2": [
+          5636,
+          7727,
+          6332,
+          11737,
+          1937,
+          5205,
+          4548,
+          13783,
+          14017,
+          6176,
+          10054,
+          3191,
+          7178,
+          13059,
+          14850,
+          6112,
+          14802,
+          8472,
+          1960,
+          7388,
+          13892,
+          2658,
+          7333,
+          2491,
+          14258,
+          8394,
+          3853,
+          3080,
+          8930,
+          3791,
+          11676,
+          16090,
+          9438
+        ],
+        "D=4": [
+          6091,
+          15990,
+          9275,
+          11745,
+          2573,
+          4295,
+          8353,
+          8735,
+          6365,
+          15807,
+          9268,
+          1706,
+          7757,
+          692,
+          5704,
+          11318,
+          2573,
+          9908,
+          5968,
+          3274,
+          4496,
+          996,
+          9903,
+          8345,
+          13999,
+          6984,
+          13755,
+          7279,
+          874,
+          2843,
+          10182,
+          3343,
+          7795
+        ],
+        "D=8": [
+          12801,
+          15895,
+          6973,
+          696,
+          7297,
+          7352,
+          9964,
+          2147,
+          7482,
+          2676,
+          9572,
+          5231,
+          4503,
+          2526,
+          16122,
+          6751,
+          2023,
+          8063,
+          12492,
+          5592,
+          2545,
+          11174,
+          13808,
+          15408,
+          16283,
+          7223,
+          2520,
+          13583,
+          1288,
+          2727,
+          15003,
+          1913,
+          6178
+        ]
+      }
+    },
+    "p313": {
+      "alpha": 36,
+      "direct_state_mismatches": 0,
+      "fixture": "p313",
+      "ledger": {
+        "K_seed_frame_recovery_addendum_add": 644990,
+        "K_seed_frame_recovery_addendum_mul": 483523,
+        "below_sqrt": false,
+        "direct_verification_block_mul": 15660,
+        "full_K_seed_recovery_total_add": 698232,
+        "full_K_seed_recovery_total_field_ops": 1248832,
+        "full_K_seed_recovery_total_mul": 550600,
+        "full_bin_materialization": false,
+        "memory_words": {
+          "block_rotation_sample_scratch": 264,
+          "dense_2r_output": 0,
+          "frame_table": 2094,
+          "grade_bins_materialized": 0,
+          "projective_lookup": 1044,
+          "q_orbit_states": 270
+        },
+        "setup": {
+          "K_recovery_add": 3610,
+          "K_recovery_mul": 4758,
+          "block_and_rotation_add": 174,
+          "block_and_rotation_mul": 4930,
+          "lookup_batch_inverse_mul": 1403,
+          "orbit_index_decode_mul": 131,
+          "origin_add": 12,
+          "q_orbit_add": 783,
+          "q_orbit_mul": 1218,
+          "rotation_and_coefficient_check_add": 2727,
+          "rotation_and_coefficient_check_mul": 3178,
+          "sample_eval_add": 45936,
+          "sample_eval_mul": 34452,
+          "sample_power_mul": 17004,
+          "sample_power_setup_mul": 3
+        },
+        "sqrt_r": 18.681541692269406,
+        "state_words": {
+          "block_A_D": 66,
+          "q_next": 9,
+          "q_state": 9,
+          "sample_output": 132
+        },
+        "total_add": 53242,
+        "total_field_ops": 120319,
+        "total_mul": 67077
+      },
+      "original_psi_mismatches": 0,
+      "p": 313,
+      "potential_obstruction": {
+        "candidate_class": "scalar polynomial endpoint potential R_T(Z) of bounded degree; G_n(T)=R_T(Q(Z_n))-R_T(Z_n)+c_T, with no state lift",
+        "first_affine_obstruction_degree": 1,
+        "first_nonlinear_obstruction_degree": null,
+        "original_psi_mismatches": 0,
+        "rows": [
+          {
+            "columns_including_mean": 10,
+            "consistent": false,
+            "degree": 1,
+            "identifiable": true,
+            "inconsistent_rows": 19,
+            "minimal_inconsistent_prefix_rows": 11,
+            "rank_a": 10,
+            "rank_augmented": 29,
+            "rows": 29,
+            "state_features": 9,
+            "witness": {
+              "certificate_sha256": "6a255df03482eb4f06ccef0a52b650cd585a76831b9f80e21ef2bbd56916bc91",
+              "lambda_nonzero_count": 11,
+              "minor_det": 267,
+              "prefix_rows": 11,
+              "rank": 10,
+              "rhs_nonzero_count": 132
+            }
+          },
+          {
+            "columns_including_mean": 55,
+            "consistent": true,
+            "degree": 2,
+            "identifiable": false,
+            "inconsistent_rows": 0,
+            "minimal_inconsistent_prefix_rows": null,
+            "rank_a": 29,
+            "rank_augmented": 29,
+            "rows": 29,
+            "state_features": 54
+          },
+          {
+            "columns_including_mean": 220,
+            "consistent": true,
+            "degree": 3,
+            "identifiable": false,
+            "inconsistent_rows": 0,
+            "minimal_inconsistent_prefix_rows": null,
+            "rank_a": 29,
+            "rank_augmented": 29,
+            "rows": 29,
+            "state_features": 219
+          },
+          {
+            "columns_including_mean": 715,
+            "consistent": true,
+            "degree": 4,
+            "identifiable": false,
+            "inconsistent_rows": 0,
+            "minimal_inconsistent_prefix_rows": null,
+            "rank_a": 29,
+            "rank_augmented": 29,
+            "rows": 29,
+            "state_features": 714
+          }
+        ]
+      },
+      "q_orbit_mismatches": 0,
+      "q_orbit_steps": 29,
+      "quotient_m": 29,
+      "r": 349,
+      "sample_D": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "sample_T": [
+        36,
+        44,
+        58,
+        234
+      ],
+      "sample_mismatches": 0,
+      "values": {
+        "D=1": [
+          193,
+          65,
+          264,
+          301,
+          190,
+          240,
+          183,
+          3,
+          111,
+          67,
+          101,
+          147,
+          200,
+          65,
+          118,
+          253,
+          140,
+          161,
+          81,
+          247,
+          165,
+          190,
+          56,
+          141,
+          283,
+          183,
+          85,
+          88,
+          165,
+          286,
+          232,
+          144,
+          305
+        ],
+        "D=2": [
+          225,
+          241,
+          164,
+          247,
+          269,
+          176,
+          217,
+          22,
+          2,
+          98,
+          254,
+          288,
+          255,
+          217,
+          3,
+          123,
+          292,
+          8,
+          121,
+          158,
+          288,
+          142,
+          305,
+          148,
+          159,
+          175,
+          310,
+          93,
+          219,
+          167,
+          210,
+          90,
+          161
+        ],
+        "D=4": [
+          164,
+          15,
+          25,
+          228,
+          99,
+          298,
+          173,
+          116,
+          228,
+          276,
+          31,
+          106,
+          175,
+          7,
+          278,
+          224,
+          183,
+          55,
+          129,
+          67,
+          19,
+          22,
+          286,
+          145,
+          13,
+          108,
+          124,
+          90,
+          158,
+          30,
+          176,
+          4,
+          75
+        ],
+        "D=8": [
+          121,
+          118,
+          300,
+          18,
+          178,
+          71,
+          242,
+          164,
+          170,
+          121,
+          132,
+          186,
+          63,
+          257,
+          101,
+          260,
+          166,
+          196,
+          223,
+          262,
+          31,
+          64,
+          227,
+          31,
+          278,
+          6,
+          243,
+          103,
+          249,
+          116,
+          261,
+          283,
+          36
+        ]
+      }
+    },
+    "p67": {
+      "alpha": 15,
+      "direct_state_mismatches": 0,
+      "fixture": "p67",
+      "ledger": {
+        "K_seed_frame_recovery_addendum_add": 80360,
+        "K_seed_frame_recovery_addendum_mul": 69248,
+        "below_sqrt": false,
+        "direct_verification_block_mul": 3240,
+        "full_K_seed_recovery_total_add": 95805,
+        "full_K_seed_recovery_total_field_ops": 183322,
+        "full_K_seed_recovery_total_mul": 87517,
+        "full_bin_materialization": false,
+        "memory_words": {
+          "block_rotation_sample_scratch": 264,
+          "dense_2r_output": 0,
+          "frame_table": 438,
+          "grade_bins_materialized": 0,
+          "projective_lookup": 216,
+          "q_orbit_states": 63
+        },
+        "setup": {
+          "K_recovery_add": 3610,
+          "K_recovery_mul": 4722,
+          "block_and_rotation_add": 36,
+          "block_and_rotation_mul": 1020,
+          "lookup_batch_inverse_mul": 293,
+          "orbit_index_decode_mul": 33,
+          "origin_add": 12,
+          "q_orbit_add": 162,
+          "q_orbit_mul": 252,
+          "rotation_and_coefficient_check_add": 2121,
+          "rotation_and_coefficient_check_mul": 2470,
+          "sample_eval_add": 9504,
+          "sample_eval_mul": 7128,
+          "sample_power_mul": 2348,
+          "sample_power_setup_mul": 3
+        },
+        "sqrt_r": 8.54400374531753,
+        "state_words": {
+          "block_A_D": 66,
+          "q_next": 9,
+          "q_state": 9,
+          "sample_output": 132
+        },
+        "total_add": 15445,
+        "total_field_ops": 33714,
+        "total_mul": 18269
+      },
+      "original_psi_mismatches": 0,
+      "p": 67,
+      "potential_obstruction": {
+        "candidate_class": "scalar polynomial endpoint potential R_T(Z) of bounded degree; G_n(T)=R_T(Q(Z_n))-R_T(Z_n)+c_T, with no state lift",
+        "first_affine_obstruction_degree": null,
+        "first_nonlinear_obstruction_degree": null,
+        "original_psi_mismatches": 0,
+        "rows": [
+          {
+            "columns_including_mean": 10,
+            "consistent": true,
+            "degree": 1,
+            "identifiable": false,
+            "inconsistent_rows": 0,
+            "minimal_inconsistent_prefix_rows": null,
+            "rank_a": 6,
+            "rank_augmented": 6,
+            "rows": 6,
+            "state_features": 9
+          },
+          {
+            "columns_including_mean": 55,
+            "consistent": true,
+            "degree": 2,
+            "identifiable": false,
+            "inconsistent_rows": 0,
+            "minimal_inconsistent_prefix_rows": null,
+            "rank_a": 6,
+            "rank_augmented": 6,
+            "rows": 6,
+            "state_features": 54
+          },
+          {
+            "columns_including_mean": 220,
+            "consistent": true,
+            "degree": 3,
+            "identifiable": false,
+            "inconsistent_rows": 0,
+            "minimal_inconsistent_prefix_rows": null,
+            "rank_a": 6,
+            "rank_augmented": 6,
+            "rows": 6,
+            "state_features": 219
+          },
+          {
+            "columns_including_mean": 715,
+            "consistent": true,
+            "degree": 4,
+            "identifiable": false,
+            "inconsistent_rows": 0,
+            "minimal_inconsistent_prefix_rows": null,
+            "rank_a": 6,
+            "rank_augmented": 6,
+            "rows": 6,
+            "state_features": 714
+          }
+        ]
+      },
+      "q_orbit_mismatches": 0,
+      "q_orbit_steps": 6,
+      "quotient_m": 6,
+      "r": 73,
+      "sample_D": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "sample_T": [
+        15,
+        24,
+        40,
+        59
+      ],
+      "sample_mismatches": 0,
+      "values": {
+        "D=1": [
+          64,
+          42,
+          5,
+          21,
+          32,
+          6,
+          18,
+          55,
+          52,
+          19,
+          56,
+          47,
+          44,
+          60,
+          55,
+          10,
+          10,
+          13,
+          44,
+          56,
+          5,
+          1,
+          25,
+          38,
+          30,
+          35,
+          18,
+          26,
+          58,
+          35,
+          15,
+          54,
+          19
+        ],
+        "D=2": [
+          14,
+          57,
+          32,
+          22,
+          42,
+          39,
+          66,
+          10,
+          53,
+          33,
+          30,
+          49,
+          3,
+          36,
+          54,
+          63,
+          36,
+          18,
+          31,
+          45,
+          15,
+          4,
+          57,
+          58,
+          20,
+          33,
+          37,
+          18,
+          10,
+          10,
+          29,
+          2,
+          29
+        ],
+        "D=4": [
+          14,
+          8,
+          30,
+          58,
+          64,
+          39,
+          13,
+          3,
+          65,
+          39,
+          5,
+          41,
+          42,
+          18,
+          0,
+          23,
+          20,
+          54,
+          53,
+          50,
+          1,
+          30,
+          11,
+          65,
+          46,
+          5,
+          65,
+          52,
+          30,
+          54,
+          7,
+          27,
+          49
+        ],
+        "D=8": [
+          5,
+          4,
+          20,
+          13,
+          26,
+          57,
+          29,
+          60,
+          10,
+          12,
+          13,
+          14,
+          11,
+          45,
+          10,
+          57,
+          7,
+          23,
+          16,
+          42,
+          65,
+          29,
+          52,
+          60,
+          15,
+          22,
+          1,
+          14,
+          47,
+          0,
+          18,
+          64,
+          10
+        ]
+      }
+    }
+  },
+  "required_sample_rule": "formal recursive levels D in {1,2,4,8}, T_D=alpha^D; the T=1 specialization is checked against the d9ff021 Psi oracle",
+  "status": "Blocked below-sqrt: exact sample evaluation executed with no grade bins; p15 quadratic Q-state endpoint potential refuted.",
+  "task": "s5-nonlinear-orbit-eval"
+}
