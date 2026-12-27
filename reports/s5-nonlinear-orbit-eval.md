@@ -66,16 +66,17 @@ as the verification control, not as the runtime sample evaluator.
 
 The ledger charges K recovery, rotation/coefficient checks, sample power
 setup, projective lookup inversion, Q-orbit steps, state-to-index decoding,
-block and rotation construction, all five power costs per paired record, and
-the sample accumulation.  The supplied frame table is the public fixture
-input; the second row below also charges regenerative state/row work from
-`K` plus the seed.
+block and rotation construction, the shared `T_D` power chain (one base
+inverse plus one power and three squarings per exponent), and the sample
+accumulation.  The supplied frame table is the public fixture input; the
+second row below also charges regenerative state/row work from `K` plus the
+seed.
 
 | Fixture | table-input field ops | with K+seed frame recovery | sqrt(r) | below sqrt? |
 |---|---:|---:|---:|---|
-| p67 | 33,714 | 183,322 | 8.544 | no |
-| p313 | 120,319 | 1,248,832 | 18.682 | no |
-| p15 | 5,816,935 | 135,206,746 | 129.201 | no |
+| p67 | 18,865 | 168,473 | 8.544 | no |
+| p313 | 44,779 | 1,173,292 | 18.682 | no |
+| p15 | 1,658,842 | 131,048,653 | 129.201 | no |
 
 For comparison, the prior grade-object dense-bin schedule costs
 232,791 / 1,703,778 / 278,681,562 field operations.  The direct sample
@@ -85,8 +86,44 @@ sub-square-root construction.
 
 Memory is likewise small but not sublinear: the p15 run retains the supplied
 `6r=100,158` frame words, a `3(r-1)=50,076`-word projective lookup, `9(m+1)=12,528`
-Q-state words, and 264 scratch/output words.  The grade-bin allocation and
-the dense `2r` output allocation are both zero.
+Q-state words, `2m*33=91,806` block-batch words, `(r-1)*33=550,836`
+direct-verification block words, 264 scratch/output words, and a 20-word
+shared phase-chain scratch.  The grade-bin allocation and the dense `2r`
+output allocation are both zero.
+
+## Performance pass
+
+The optimized code uses shared `alpha` phase chains, grouped rotation
+weights, forward row reduction with incremental prefix witnesses, one nested
+feature RREF for all four obstruction degrees, `int32` modular elimination
+when `p^2 < 2^31` (with `int64` fallback), fast public-table K recovery, and
+batched block construction.  The old and new ledgers are:
+
+| Fixture | old table-input ops | new table-input ops | reduction |
+|---|---:|---:|---:|
+| p67 | 33,714 | 18,865 | 1.79× |
+| p313 | 120,319 | 44,779 | 2.69× |
+| p15 | 5,816,935 | 1,658,842 | 3.51× |
+
+For p15 the new components are: `block_and_rotation_mul=169,702` (block
+125,190 plus rotation weights 44,512), `sample_power_mul=426,339`,
+`sample_eval_mul=400,608`, and `sample_eval_add=467,244`; the old values were
+`236,470`, `1,529,664`, `1,652,508`, and `2,203,344`.
+
+The chair-provided baseline was `14.3985 s`; under the same pinned
+`OMP_NUM_THREADS=1` environment the pre-change local run was `23.689 s`, and
+three post-change runs were `2.3251`, `2.1385`, and `2.1592 s` (median
+`2.159 s`, max `2.325 s`, and the focused subprocess probe measured `2.52–2.63 s`,
+all below `2.8 s`).  The p15 total is
+`1,658,842 < 2,000,000`.
+
+Correctness was checked against the pre-change receipt: all fixture value
+vectors, all `m*4*33` contribution flatten vectors (SHA-256 matched for all
+three fixtures), all sample/Q/Psi mismatch counts, and every obstruction
+rank, augmented rank, minimal conflict row, nonzero minor, and witness
+certificate hash are identical.  `first_inconsistency` forward/prefix
+differentials also pass on forty random matrices and the actual p15 degree
+1–4 matrices.
 
 ## First replayable nonlinear obstruction
 
@@ -141,7 +178,8 @@ underdetermined and are reported as controls rather than conclusions.
 
 ## Verification record
 
-The focused workflow probe passes in 11.5 seconds.  All executable checks in
+The focused workflow probe passes in 2.6 seconds after the performance pass.
+All executable checks in
 the JSON receipt are zero: Q-orbit state recovery, sample values against the
 all-index direct control, the `T=1` Psi oracle, absence of grade bins, and the
 p15 degree-2 potential obstruction.  The workflow advisor again returned no
@@ -150,6 +188,13 @@ The follow-up block-sum work corrected the per-step contribution accumulator
 to include all three cube-root rotations; the sample outputs and obstruction
 status above are unchanged, and the regenerated receipt is `bb58142` plus the
 block-sum commit.
+
+Dependent regression receipts after the performance pass: `s5_nonlinear_block_sum`
+and `s5_weighted_sum_identity` preserve all values and obstruction fields;
+`s5_qorbit_fast_transition` preserves its block-scan, direct-Q-scan, bridge,
+and checks fields; forty random old/new `first_inconsistency` semantics tests
+pass, and the actual p15 minimal conflict prefixes remain
+`11,47,128,272` for degrees 1–4.
 
 ## Artifacts
 

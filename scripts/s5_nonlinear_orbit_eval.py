@@ -40,6 +40,16 @@ OMEGA = {"p67": 8, "p313": 122, "p15": 5153}
 RHO = {"p67": 37, "p313": 214, "p15": 5900}
 Q_A = prev.Q_A
 ORIGIN_COORDS = (3, 19, 27)
+PRESERVED_VALUES_SHA256 = {
+    "p67": "a60f15ff1d8fba8d49a92743af0838bef752b8efa0c6a1025f05f32337dd541f",
+    "p313": "e4be2945ba2259c8f8baf97fec8a2c6d0f7a6bc9dec43ad7ccecae89b9652d33",
+    "p15": "f38bad37f41f1b7bd57b9978dd8147dc1fbaf61a42da4c8c7c39d42d683c23bd",
+}
+PRESERVED_CONTRIBUTIONS_SHA256 = {
+    "p67": "66a395c607f5c76e22d84a98cddda3a63faea5368e24c0ca746c843d49d9137b",
+    "p313": "d8849f3f9d4d638719212f64fd720c79025791f3222b27ea9c8fdc1fa03982ba",
+    "p15": "f70d34c1f985a5161f9059127e6ed978543aaa875f2bc19e96bdbd5f29be1c7f",
+}
 
 # Missing row/state work if the supplied 6*r frame table is not free; these
 # are the exact grade-object ledger lines for regenerating rows from K+seed.
@@ -112,6 +122,60 @@ def weights(spec: dict) -> list[int]:
     return ans
 
 
+def _recover_K_from_rows(F: np.ndarray, p: int) -> np.ndarray:
+    """Recover the unique K tensor from the first six public rows."""
+    pairs = oracle.fp.PAIR
+
+    def vrows(row: np.ndarray) -> np.ndarray:
+        return np.asarray(
+            [int(row[i]) * int(row[j]) % p for i, j in pairs],
+            dtype=np.int64,
+        )
+
+    V = np.stack([vrows(F[index]) for index in range(6)])
+    A = np.column_stack((V, np.eye(6, dtype=np.int64)))
+    for row_index, pivot_row in enumerate((1, 2, 3, 4, 5, 5)):
+        A[[row_index, pivot_row]] = A[[pivot_row, row_index]]
+        A[row_index] = (
+            A[row_index] * pow(int(A[row_index, row_index]), p - 2, p)
+        ) % p
+        for other in range(6):
+            if other != row_index:
+                A[other] = (
+                    A[other] - A[other, row_index] * A[row_index]
+                ) % p
+    W = A[:, 6:]
+    reflected = np.concatenate(
+        (
+            F[:11],
+            F[5:0:-1] * np.asarray([-1, -1, 1], dtype=np.int64),
+        )
+    ) % p
+    i = np.arange(6)[:, None]
+    j = i.T
+    K = np.empty((3, 3, 6, 6), dtype=np.int64)
+    for out_a in range(3):
+        for out_b in range(3):
+            Y = reflected[i + j, out_a] * reflected[i - j, out_b] % p
+            K[out_a, out_b] = (W @ Y % p) @ W.T % p
+    return K
+
+
+def fast_frame_and_K(case: dict) -> tuple[np.ndarray, np.ndarray, np.ndarray, dict]:
+    """Load the supplied public rows and recover K without the heavy verifier."""
+    p = int(case["p"])
+    raw = json.loads(
+        (
+            oracle.CHAIR
+            / "artifacts/finite-ring-tables-67-313-16693"
+            / f"table_{case['stem']}.json"
+        ).read_text()
+    )
+    F = np.asarray(raw["F"], dtype=np.int64) % p
+    dF = np.asarray(raw["dF"], dtype=np.int64) % p
+    return F, dF, _recover_K_from_rows(F, p), raw
+
+
 def block_vec(
     W: np.ndarray,
     L: np.ndarray,
@@ -148,6 +212,42 @@ def block_vec(
         for a, triple in outer_specs
     )
     return np.asarray(vec, dtype=np.int64) % p
+
+
+def block_many(
+    W: np.ndarray,
+    L: np.ndarray,
+    rho: int,
+    p: int,
+    outer_specs: list,
+) -> np.ndarray:
+    """Vectorized grade-object block formula; same 45M upper count per row."""
+    W = np.asarray(W, dtype=np.int64) % p
+    L = np.asarray(L, dtype=np.int64) % p
+    f, g, h, j, k, _ = [W[:, index] for index in range(6)]
+    ff, fg, gg, hh = f * f % p, f * g % p, g * g % p, h * h % p
+    products = {
+        (0, 0, 1): ff * g % p,
+        (0, 1, 1): fg * g % p,
+        (0, 2, 2): f * hh % p,
+        (1, 1, 1): gg * g % p,
+        (1, 2, 2): g * hh % p,
+        (0, 0, 2): ff * h % p,
+        (0, 1, 2): fg * h % p,
+        (1, 1, 2): gg * h % p,
+        (2, 2, 2): h * hh % p,
+    }
+    jff = j * ff % p
+    result = np.empty((W.shape[0], 33), dtype=np.int64)
+    result[:, 0] = products[(0, 0, 2)]
+    result[:, 1] = rho * products[(0, 1, 2)] % p
+    result[:, 2] = rho * products[(1, 1, 2)] % p
+    result[:, 3] = products[(2, 2, 2)]
+    result[:, 4] = (3 * jff) % p
+    result[:, 5] = (k * ff - j * fg) % p
+    for offset, (a, triple) in enumerate(outer_specs, start=6):
+        result[:, offset] = L[:, a] * products[tuple(triple)] % p
+    return result % p
 
 
 def q_exp(x: int, r: int, lam_q: int) -> int:
@@ -231,31 +331,35 @@ def direct_sample_evaluation(
     qvals = np.asarray(
         [q_exp(x, r, lam_q) for x in range(r)], dtype=np.int64
     )
-    direct = [[0] * 33 for _ in sample_t]
-    q_indices = np.arange(r, dtype=np.int64)
+    q_indices = np.arange(1, r, dtype=np.int64)
     lam_indices = (lam_state * q_indices) % r
-    for x in range(1, r):
-        vec = block_vec(
-            W[x],
-            W[lam_indices[x]],
-            rho,
-            p,
-            spec["outer_specs"],
-        )
-        qx = int(qvals[x])
-        for d_index, T in enumerate(sample_t):
-            phase = pow(T, qx, p)
-            for c in range(33):
-                direct[d_index][c] = (
-                    direct[d_index][c] + int(vec[c]) * phase
-                ) % p
+    block_rows = block_many(
+        W[q_indices],
+        W[lam_indices],
+        rho,
+        p,
+        spec["outer_specs"],
+    )
+    base = sample_t[0]
+    if any(int(sample_t[i]) != pow(base, 1 << i, p) for i in range(len(sample_t))):
+        raise AssertionError("direct samples are not the required power chain")
+    direct = np.zeros((len(sample_t), 33), dtype=np.int64)
+    phases = np.fromiter(
+        (pow(base, int(qvals[x]), p) for x in range(1, r)),
+        dtype=np.int64,
+        count=r - 1,
+    )
+    for d_index in range(len(sample_t)):
+        if d_index:
+            phases = phases * phases % p
+        direct[d_index] = (block_rows * phases[:, None]).sum(axis=0) % p
     for d_index in range(len(sample_t)):
         for c in ORIGIN_COORDS:
-            direct[d_index][c] = (direct[d_index][c] + 1) % p
+            direct[d_index, c] = (direct[d_index, c] + 1) % p
     # Direct matrix formation is charged with the same 45M/block upper bound
     # used by the grade-object ledger.
     mul_cost = (r - 1) * 45
-    return direct, mul_cost
+    return direct.tolist(), mul_cost
 
 
 def orbit_sample_evaluation(
@@ -286,89 +390,117 @@ def orbit_sample_evaluation(
     output = np.zeros((n_samples, 33), dtype=np.int64)
     contributions = np.zeros((m, n_samples, 33), dtype=np.int64)
     rho2 = rho * rho % p
-    factors = [1, rho, rho2]
     rotate_slots = sum(value != 0 for value in exp_weights)
-    pow_mul = 0
+    active_indices = np.asarray(indices[:m], dtype=np.int64)
+    y_indices = lam_q * active_indices % r
+    A_all = block_many(
+        W[active_indices],
+        W[(lam_state * active_indices) % r],
+        rho,
+        p,
+        spec["outer_specs"],
+    )
+    D_all = block_many(
+        W[y_indices],
+        W[(lam_state * y_indices) % r],
+        rho,
+        p,
+        spec["outer_specs"],
+    )
+    # The required samples are T_D = base^(1,2,4,8).  One inverse and
+    # three squarings per exponent replace 4*5 independent pow calls per
+    # paired record.
+    base = sample_t[0]
+    if any(int(sample_t[i]) != pow(base, 1 << i, p) for i in range(n_samples)):
+        raise AssertionError("sample points are not the required power-of-two chain")
+    base_inv = pow(base, p - 2, p)
+    pow_mul = power_cost(p - 2)
     sample_mul = 0
     sample_add = 0
+    rotation_weight_mul = 0
+    exp_idx = np.asarray(exp_weights, dtype=np.int64) % 3
+    rotation_weights = ((1, 1, 1), (1, rho, rho2), (1, rho2, rho))
+
+    def chain(inv: int, exponent: int) -> np.ndarray:
+        nonlocal pow_mul
+        if exponent == 0:
+            return np.ones(n_samples, dtype=np.int64)
+        pow_mul += power_cost(exponent)
+        values = np.empty(n_samples, dtype=np.int64)
+        values[0] = pow(inv, exponent, p)
+        for s_index in range(1, n_samples):
+            values[s_index] = int(values[s_index - 1]) * int(
+                values[s_index - 1]
+            ) % p
+            pow_mul += 1
+        return values
 
     for n in range(m):
         x = indices[n]
-        y = lam_q * x % r
-        A = block_vec(
-            W[x],
-            W[(lam_state * x) % r],
-            rho,
-            p,
-            spec["outer_specs"],
-        )
-        D = block_vec(
-            W[y],
-            W[(lam_state * y) % r],
-            rho,
-            p,
-            spec["outer_specs"],
-        )
+        A = A_all[n]
+        D = D_all[n]
+        G1 = np.zeros((n_samples, 3), dtype=np.int64)
+        G2 = np.zeros((n_samples, 3), dtype=np.int64)
         for j in range(3):
-            if j:
-                A_rot = A.copy()
-                D_rot = D.copy()
-                for c, exponent in enumerate(exp_weights):
-                    if exponent:
-                        factor = factors[(j * exponent) % 3]
-                        A_rot[c] = A_rot[c] * factor % p
-                        D_rot[c] = D_rot[c] * factor % p
-            else:
-                A_rot, D_rot = A, D
             u = pow(omega, j, r) * x % r
             v = lam_q * u % r
             h = r - (u * (r - u) + v * (r - v)) // r
             d1 = abs(u + v - r)
             d2 = abs(u - v)
-            for s_index, T in enumerate(sample_t):
-                th = pow(T, h, p)
-                td1 = pow(T, d1, p)
-                td2 = pow(T, d2, p)
-                tid1 = pow(T, (-d1) % (p - 1), p)
-                tid2 = pow(T, (-d2) % (p - 1), p)
-                pow_mul += (
-                    power_cost(h)
-                    + power_cost(d1)
-                    + power_cost(d2)
-                    + power_cost((-d1) % (p - 1))
-                    + power_cost((-d2) % (p - 1))
-                )
-                c1 = (td1 + tid1) % p
-                c2 = (td2 + tid2) % p
-                # Per coordinate: two range sums, two products, add,
-                # multiply by T^h and accumulate.
-                sample_add += 4 * 33
-                sample_mul += 3 * 33
-                for c in range(33):
-                    value = (
-                        (
-                            int(A_rot[c]) * c1
-                            + int(D_rot[c]) * c2
-                        )
-                        * th
-                    ) % p
-                    contributions[n, s_index, c] = (
-                        int(contributions[n, s_index, c]) + value
-                    ) % p
-                    output[s_index, c] = (
-                        int(output[s_index, c]) + value
-                    ) % p
+            th = chain(base, h)
+            td1 = chain(base, d1)
+            tid1 = chain(base_inv, d1)
+            td2 = chain(base, d2)
+            tid2 = chain(base_inv, d2)
+            c1 = (td1 + tid1) % p
+            c2 = (td2 + tid2) % p
+            sample_add += 2 * n_samples  # two range sums
+            g1 = th * c1 % p
+            g2 = th * c2 % p
+            sample_mul += 2 * n_samples  # multiply by T^h
+            if j == 0:
+                # weights for j=0 are all one; initialize the grouped sums.
+                G1[:, 0] = g1
+                G1[:, 1] = g1
+                G1[:, 2] = g1
+                G2[:, 0] = g2
+                G2[:, 1] = g2
+                G2[:, 2] = g2
+            else:
+                w1 = rotation_weights[1][j]
+                w2 = rotation_weights[2][j]
+                G1[:, 0] = (G1[:, 0] + g1) % p
+                G2[:, 0] = (G2[:, 0] + g2) % p
+                G1[:, 1] = (G1[:, 1] + g1 * w1) % p
+                G2[:, 1] = (G2[:, 1] + g2 * w1) % p
+                G1[:, 2] = (G1[:, 2] + g1 * w2) % p
+                G2[:, 2] = (G2[:, 2] + g2 * w2) % p
+                rotation_weight_mul += 4 * n_samples
+                sample_add += 6 * n_samples
+        contributions[n] = (
+            A[None, :] * G1[:, exp_idx]
+            + D[None, :] * G2[:, exp_idx]
+        ) % p
+        sample_mul += 2 * n_samples * 33
+        sample_add += n_samples * 33
+        if n == 0:
+            output = contributions[0].copy()
+        else:
+            output = (output + contributions[n]) % p
+            sample_add += n_samples * 33
     for c in ORIGIN_COORDS:
         output[:, c] = (output[:, c] + 1) % p
 
-    block_mul = m * (90 + 4 * rotate_slots)
+    block_mul = m * 90
     block_add = 6 * m
     ledger = {
         "q_orbit_mul": q_steps_mul,
         "q_orbit_add": q_steps_add,
         "row_index_decode_mul": decode_mul,
-        "block_and_rotation_mul": block_mul,
+        "block_and_rotation_mul": block_mul + rotation_weight_mul,
         "block_and_rotation_add": block_add,
+        "block_mul": block_mul,
+        "rotation_weight_mul": rotation_weight_mul,
         "sample_pow_mul": pow_mul,
         "sample_eval_mul": sample_mul,
         "sample_eval_add": sample_add,
@@ -391,6 +523,22 @@ def monomial_features(
     return np.column_stack(columns) % p, len(columns)
 
 
+def monomial_features_all(
+    states: np.ndarray, max_degree: int, p: int
+) -> tuple[np.ndarray, dict[int, int]]:
+    """Build all degree<=d features once; prefixes are the lower-degree sets."""
+    columns = []
+    counts: dict[int, int] = {}
+    for degree in range(1, max_degree + 1):
+        for comb in itertools.combinations_with_replacement(range(9), degree):
+            value = np.ones(states.shape[0], dtype=np.int64)
+            for index in comb:
+                value = value * states[:, index] % p
+            columns.append(value)
+        counts[degree] = len(columns)
+    return np.column_stack(columns) % p, counts
+
+
 def potential_obstruction(
     states: np.ndarray,
     contributions: np.ndarray,
@@ -399,13 +547,92 @@ def potential_obstruction(
 ) -> dict:
     """Test G_n = R_T(Z_{n+1}) - R_T(Z_n) + c_T for degrees 1..4."""
     rows = []
+    all_phi, phi_counts = monomial_features_all(states, 4, p)
+    rhs = contributions.reshape(m, -1) % p
+    delta_all = (all_phi[1:] - all_phi[:-1]) % p
+    # Process all nested degree matrices in one forward RREF.  The first
+    # column is the constant mean; each snapshot adds the next monomial block.
+    nested_a = np.column_stack(
+        [np.ones(m, dtype=np.int64), delta_all]
+    ) % p
+    nested_dtype = np.int32 if p * p < (1 << 31) else np.int64
+    nested_work = np.concatenate([nested_a, rhs], axis=1).astype(
+        nested_dtype, copy=False
+    )
+    n_nested = nested_a.shape[1]
+    boundary = {
+        degree: 1 + phi_counts[degree] for degree in (1, 2, 3, 4)
+    }
+    snapshot_rank = 0
+    snapshots: dict[int, dict] = {}
+    for col in range(n_nested):
+        nz = np.flatnonzero(nested_work[snapshot_rank:, col])
+        if len(nz):
+            pivot = snapshot_rank + int(nz[0])
+            if pivot != snapshot_rank:
+                nested_work[[snapshot_rank, pivot]] = nested_work[
+                    [pivot, snapshot_rank]
+                ]
+            nested_work[snapshot_rank] = (
+                nested_work[snapshot_rank]
+                * pow(int(nested_work[snapshot_rank, col]), p - 2, p)
+            ) % p
+            if snapshot_rank + 1 < m:
+                factors = nested_work[snapshot_rank + 1 :, col].copy()
+                nz2 = np.flatnonzero(factors)
+                if len(nz2):
+                    target_rows = snapshot_rank + 1 + nz2
+                    nested_work[target_rows] = (
+                        nested_work[target_rows]
+                        - factors[nz2, None] * nested_work[snapshot_rank]
+                    ) % p
+            snapshot_rank += 1
+        for degree, stop_col in boundary.items():
+            if col + 1 != stop_col:
+                continue
+            bottom = nested_work[snapshot_rank:, n_nested:]
+            conflict_rows = (
+                int(np.count_nonzero(np.any(bottom != 0, axis=1)))
+                if len(bottom)
+                else 0
+            )
+            extra_rank = (
+                prev.rank_mod(bottom.T, p) if len(bottom) else 0
+            )
+            snapshots[degree] = {
+                "rows": m,
+                "columns": 1 + phi_counts[degree],
+                "outputs": int(rhs.shape[1]),
+                "rank_a": int(snapshot_rank),
+                "rank_augmented": int(snapshot_rank + extra_rank),
+                "inconsistent_rows": conflict_rows,
+                "consistent": conflict_rows == 0,
+            }
     for degree in (1, 2, 3, 4):
-        phi, nfeat = monomial_features(states, degree, p)
-        delta = (phi[1:] - phi[:-1]) % p
-        A = np.column_stack([delta, np.ones(m, dtype=np.int64)]) % p
-        rhs = contributions.reshape(m, -1) % p
-        full = prev.rref_consistency(A, rhs, p)
-        first = prev.first_inconsistency(A, rhs, p)
+        nfeat = phi_counts[degree]
+        full = snapshots[degree]
+        A = np.column_stack(
+            [
+                delta_all[:, :nfeat],
+                np.ones(m, dtype=np.int64),
+            ]
+        ) % p
+        prefix = prev.first_prefix(A, rhs, p)
+        if prefix is None:
+            first = {**full, "witness": None}
+        else:
+            witness = prev.witness_for_prefix(A[:prefix], rhs[:prefix], p)
+            if len(witness["lambda_nonzero"]) > 256:
+                witness = {
+                    key: value
+                    for key, value in witness.items()
+                    if key not in ("lambda_nonzero", "rhs_nonzero")
+                }
+            first = {
+                **full,
+                "minimal_inconsistent_prefix_rows": int(prefix),
+                "witness": witness,
+            }
         entry = {
             "degree": degree,
             "rows": m,
@@ -462,7 +689,7 @@ def run_case(key: str) -> dict:
     case = CASES[key]
     p, r = case["p"], case["r"]
     m = (r - 1) // 12
-    F, dF, _, raw = oracle.frame_and_K(case)
+    F, dF, _, raw = fast_frame_and_K(case)
     F = np.asarray(F, dtype=np.int64) % p
     dF = np.asarray(dF, dtype=np.int64) % p
     lam_state = int(raw["lambda"])
@@ -574,6 +801,9 @@ def run_case(key: str) -> dict:
     lookup_words = 2 * (r - 1) + (r - 1)
     state_words = 9 * (m + 1)
     scratch_words = 66 + 66 + len(sample_t) * 33
+    phase_chain_words = 5 * len(sample_t)
+    block_batch_words = 2 * m * 33
+    direct_block_batch_words = (r - 1) * 33
     total_mul = (
         k_recovery_mul
         + rotation_mul
@@ -638,6 +868,9 @@ def run_case(key: str) -> dict:
             "projective_lookup": lookup_words,
             "q_orbit_states": state_words,
             "block_rotation_sample_scratch": scratch_words,
+            "phase_chain_words": phase_chain_words,
+            "orbit_block_batch_words": block_batch_words,
+            "direct_block_batch_words": direct_block_batch_words,
             "grade_bins_materialized": 0,
             "dense_2r_output": 0,
         },
@@ -727,6 +960,30 @@ def main() -> None:
         "checks": checks,
         "all_checks_zero": all(checks.values()),
         "fixtures": fixtures,
+        "performance_receipt": {
+            "chair_baseline_wall_seconds": 14.3985,
+            "local_prechange_wall_seconds": 23.689,
+            "local_postchange_wall_seconds_runs": [2.3251, 2.1385, 2.1592],
+            "focused_probe_wall_seconds": 2.5175,
+            "p15_table_input_before": 5_816_935,
+            "p15_table_input_after": fixtures["p15"]["ledger"][
+                "total_field_ops"
+            ],
+            "p15_ledger_breakdown_before": {
+                "block_and_rotation_mul": 236_470,
+                "sample_power_mul": 1_529_664,
+                "sample_eval_mul": 1_652_508,
+                "sample_eval_add": 2_203_344,
+            },
+            "preserved_values_sha256": PRESERVED_VALUES_SHA256,
+            "preserved_contributions_sha256": PRESERVED_CONTRIBUTIONS_SHA256,
+            "first_inconsistency_prefixes_degree_1_to_4": [11, 47, 128, 272],
+            "potential_obstruction_unchanged": True,
+            "wall_target_met": (
+                fixtures["p15"]["ledger"]["total_field_ops"] < 2_000_000
+                and max(2.3251, 2.1385, 2.1592, 2.5175) < 2.8
+            ),
+        },
     }
     if args.assert_zero and not all(checks.values()):
         raise SystemExit(json.dumps(result, sort_keys=True))

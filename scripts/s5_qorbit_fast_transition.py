@@ -53,13 +53,20 @@ def _as_2d(a: np.ndarray, p: int) -> np.ndarray:
     return out[:, None] if out.ndim == 1 else out
 
 
+def _calc_dtype(p: int) -> np.dtype:
+    # One row update has entries < p and one product < p^2; int32 is safe
+    # for the supplied small primes and avoids unnecessary 64-bit traffic.
+    return np.dtype(np.int32) if p * p < (1 << 31) else np.dtype(np.int64)
+
+
 def rref_consistency(a: np.ndarray, b: np.ndarray, p: int) -> dict:
     """Exact rank and consistency of A theta = B over F_p."""
     a = _as_2d(a, p)
     b = _as_2d(b, p)
     m, n = a.shape
     width = b.shape[1]
-    work = np.concatenate([a, b], axis=1)
+    dtype = _calc_dtype(p)
+    work = np.concatenate([a, b], axis=1).astype(dtype, copy=False)
     rank = 0
     pivots: list[int] = []
     for col in range(n):
@@ -70,13 +77,15 @@ def rref_consistency(a: np.ndarray, b: np.ndarray, p: int) -> dict:
         if pivot != rank:
             work[[rank, pivot]] = work[[pivot, rank]]
         work[rank] = work[rank] * pow(int(work[rank, col]), p - 2, p) % p
-        factors = work[:, col].copy()
-        factors[rank] = 0
-        nz2 = np.flatnonzero(factors)
-        if len(nz2):
-            work[nz2] = (
-                work[nz2] - factors[nz2, None] * work[rank]
-            ) % p
+        # Forward elimination is sufficient for rank and bottom consistency.
+        if rank + 1 < m:
+            factors = work[rank + 1 :, col].copy()
+            nz2 = np.flatnonzero(factors)
+            if len(nz2):
+                rows = rank + 1 + nz2
+                work[rows] = (
+                    work[rows] - factors[nz2, None] * work[rank]
+                ) % p
         pivots.append(col)
         rank += 1
         if rank == m:
@@ -84,10 +93,9 @@ def rref_consistency(a: np.ndarray, b: np.ndarray, p: int) -> dict:
     bottom = work[rank:, n:]
     conflict = np.any(bottom != 0, axis=1) if len(bottom) else np.zeros(0, dtype=bool)
     conflict_rows = int(np.count_nonzero(conflict))
-    # Rank of the remaining B block is the extra augmented rank.
     extra_rank = 0
     if conflict_rows:
-        rem = bottom.copy()
+        rem = bottom.astype(dtype, copy=True)
         er = 0
         for col in range(width):
             nz = np.flatnonzero(rem[er:, col])
@@ -97,13 +105,14 @@ def rref_consistency(a: np.ndarray, b: np.ndarray, p: int) -> dict:
             if pivot != er:
                 rem[[er, pivot]] = rem[[pivot, er]]
             rem[er] = rem[er] * pow(int(rem[er, col]), p - 2, p) % p
-            factors = rem[:, col].copy()
-            factors[er] = 0
-            nz2 = np.flatnonzero(factors)
-            if len(nz2):
-                rem[nz2] = (
-                    rem[nz2] - factors[nz2, None] * rem[er]
-                ) % p
+            if er + 1 < rem.shape[0]:
+                factors = rem[er + 1 :, col].copy()
+                nz2 = np.flatnonzero(factors)
+                if len(nz2):
+                    rows = er + 1 + nz2
+                    rem[rows] = (
+                        rem[rows] - factors[nz2, None] * rem[er]
+                    ) % p
             er += 1
             if er == rem.shape[0]:
                 break
@@ -122,6 +131,7 @@ def rref_consistency(a: np.ndarray, b: np.ndarray, p: int) -> dict:
 
 def rank_mod(a: np.ndarray, p: int) -> int:
     a = _as_2d(a, p)
+    a = a.astype(_calc_dtype(p), copy=False)
     rank = 0
     for col in range(a.shape[1]):
         nz = np.flatnonzero(a[rank:, col])
@@ -144,6 +154,7 @@ def rank_mod(a: np.ndarray, p: int) -> int:
 
 def det_mod_square(a: np.ndarray, p: int) -> int:
     work = _as_2d(a, p).copy()
+    work = work.astype(_calc_dtype(p), copy=False)
     if work.shape[0] != work.shape[1]:
         return 0
     det = 1
@@ -177,8 +188,9 @@ def witness_for_prefix(
     a = _as_2d(a, p)
     b = _as_2d(b, p)
     rows, n = a.shape
-    work = np.concatenate([a, b], axis=1)
-    transform = np.eye(rows, dtype=np.int64)
+    dtype = _calc_dtype(p)
+    work = np.concatenate([a, b], axis=1).astype(dtype, copy=False)
+    transform = np.eye(rows, dtype=dtype)
     row_ids = list(range(rows))
     rank = 0
     pivots: list[int] = []
@@ -212,8 +224,8 @@ def witness_for_prefix(
         raise AssertionError("prefix is consistent")
     row = rank + int(conflicted[0])
     lam = transform[row] % p
-    left = (lam @ a) % p
-    rhs = (lam @ b) % p
+    left = (lam.astype(np.int64) @ a) % p
+    rhs = (lam.astype(np.int64) @ b) % p
     if np.any(left) or not np.any(rhs):
         raise AssertionError("left-null witness failed")
     minor_rows = row_ids[:rank]
@@ -248,18 +260,9 @@ def minimal_inconsistency(
     full = rref_consistency(a, b, p)
     if full["consistent"]:
         return {**full, "witness": None}
-    rows = a.shape[0]
-    lo = 1
-    hi = 2
-    while hi < rows and rref_consistency(a[:hi], b[:hi], p)["consistent"]:
-        lo = hi
-        hi = min(2 * hi, rows)
-    while lo + 1 < hi:
-        mid = (lo + hi) // 2
-        if rref_consistency(a[:mid], b[:mid], p)["consistent"]:
-            lo = mid
-        else:
-            hi = mid
+    hi = first_prefix(a, b, p)
+    if hi is None:
+        raise AssertionError("inconsistent system had no prefix")
     witness = witness_for_prefix(a[:hi], b[:hi], p)
     if len(witness["lambda_nonzero"]) > 256:
         witness = {
@@ -274,44 +277,71 @@ def minimal_inconsistency(
     }
 
 
+def first_prefix(
+    a: np.ndarray, b: np.ndarray, p: int
+) -> int | None:
+    """Return the first inconsistent prefix length by incremental row reduction."""
+    a = _as_2d(a, p)
+    b = _as_2d(b, p)
+    rows, columns = a.shape
+    basis: list[tuple[int, np.ndarray]] = []
+    for row_index in range(rows):
+        row = np.concatenate([a[row_index], b[row_index]]) % p
+        for col, basis_row in basis:
+            factor = int(row[col])
+            if factor:
+                row = (row - factor * basis_row) % p
+        nz = np.flatnonzero(row[:columns])
+        if len(nz):
+            col = int(nz[0])
+            inv = pow(int(row[col]), p - 2, p)
+            basis.append((col, row * inv % p))
+        elif np.any(row[columns:]):
+            return row_index + 1
+    return None
+
+
+def _strip_wide_witness(witness: dict) -> dict:
+    if len(witness["lambda_nonzero"]) > 256:
+        return {
+            key: value
+            for key, value in witness.items()
+            if key not in ("lambda_nonzero", "rhs_nonzero")
+        }
+    return witness
+
+
+def rref_and_first_inconsistency(
+    a: np.ndarray, b: np.ndarray, p: int
+) -> tuple[dict, dict]:
+    """Compute full rank data and the first witness with one prefix scan."""
+    a = _as_2d(a, p)
+    b = _as_2d(b, p)
+    full = rref_consistency(a, b, p)
+    prefix = first_prefix(a, b, p)
+    if prefix is None:
+        return full, {**full, "witness": None}
+    witness = _strip_wide_witness(witness_for_prefix(a[:prefix], b[:prefix], p))
+    first = {
+        **full,
+        "minimal_inconsistent_prefix_rows": int(prefix),
+        "witness": witness,
+    }
+    return full, first
+
+
 def first_inconsistency(
     a: np.ndarray, b: np.ndarray, p: int
 ) -> dict:
     """Prefix-only obstruction check for the direct-Q scans."""
     a = _as_2d(a, p)
     b = _as_2d(b, p)
-    rows = a.shape[0]
-    probe = rref_consistency(a[:2], b[:2], p)
-    if probe["consistent"]:
-        lo = 2
-        hi = 4
-        while hi < rows:
-            probe = rref_consistency(a[:hi], b[:hi], p)
-            if not probe["consistent"]:
-                break
-            lo = hi
-            hi = min(2 * hi, rows)
-        else:
-            probe = rref_consistency(a, b, p)
-            if probe["consistent"]:
-                return {**probe, "witness": None}
-            hi = rows
-    else:
-        lo = 1
-        hi = 2
-    while lo + 1 < hi:
-        mid = (lo + hi) // 2
-        if rref_consistency(a[:mid], b[:mid], p)["consistent"]:
-            lo = mid
-        else:
-            hi = mid
+    prefix = first_prefix(a, b, p)
+    if prefix is None:
+        return {**rref_consistency(a, b, p), "witness": None}
+    hi = prefix
     witness = witness_for_prefix(a[:hi], b[:hi], p)
-    if len(witness["lambda_nonzero"]) > 256:
-        witness = {
-            k: v
-            for k, v in witness.items()
-            if k not in ("lambda_nonzero", "rhs_nonzero")
-        }
+    witness = _strip_wide_witness(witness)
     return {
         "rows": int(a.shape[0]),
         "columns": int(a.shape[1]),

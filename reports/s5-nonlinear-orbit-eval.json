@@ -17,15 +17,18 @@
         "K_seed_frame_recovery_addendum_mul": 53794271,
         "below_sqrt": false,
         "direct_verification_block_mul": 751140,
-        "full_K_seed_recovery_total_add": 77852954,
-        "full_K_seed_recovery_total_field_ops": 135206746,
-        "full_K_seed_recovery_total_mul": 57353792,
+        "full_K_seed_recovery_total_add": 76116854,
+        "full_K_seed_recovery_total_field_ops": 131048653,
+        "full_K_seed_recovery_total_mul": 54931799,
         "full_bin_materialization": false,
         "memory_words": {
           "block_rotation_sample_scratch": 264,
           "dense_2r_output": 0,
+          "direct_block_batch_words": 550836,
           "frame_table": 100158,
           "grade_bins_materialized": 0,
+          "orbit_block_batch_words": 91806,
+          "phase_chain_words": 20,
           "projective_lookup": 50076,
           "q_orbit_states": 12528
         },
@@ -33,7 +36,7 @@
           "K_recovery_add": 3610,
           "K_recovery_mul": 4794,
           "block_and_rotation_add": 8346,
-          "block_and_rotation_mul": 236470,
+          "block_and_rotation_mul": 169702,
           "lookup_batch_inverse_mul": 66785,
           "orbit_index_decode_mul": 5585,
           "origin_add": 12,
@@ -41,9 +44,9 @@
           "q_orbit_mul": 58422,
           "rotation_and_coefficient_check_add": 4545,
           "rotation_and_coefficient_check_mul": 5290,
-          "sample_eval_add": 2203344,
-          "sample_eval_mul": 1652508,
-          "sample_power_mul": 1529664,
+          "sample_eval_add": 467244,
+          "sample_eval_mul": 400608,
+          "sample_power_mul": 426339,
           "sample_power_setup_mul": 3
         },
         "sqrt_r": 129.20139318134306,
@@ -53,9 +56,9 @@
           "q_state": 9,
           "sample_output": 132
         },
-        "total_add": 2257414,
-        "total_field_ops": 5816935,
-        "total_mul": 3559521
+        "total_add": 521314,
+        "total_field_ops": 1658842,
+        "total_mul": 1137528
       },
       "original_psi_mismatches": 0,
       "p": 16477,
@@ -1036,15 +1039,18 @@
         "K_seed_frame_recovery_addendum_mul": 483523,
         "below_sqrt": false,
         "direct_verification_block_mul": 15660,
-        "full_K_seed_recovery_total_add": 698232,
-        "full_K_seed_recovery_total_field_ops": 1248832,
-        "full_K_seed_recovery_total_mul": 550600,
+        "full_K_seed_recovery_total_add": 661908,
+        "full_K_seed_recovery_total_field_ops": 1173292,
+        "full_K_seed_recovery_total_mul": 511384,
         "full_bin_materialization": false,
         "memory_words": {
           "block_rotation_sample_scratch": 264,
           "dense_2r_output": 0,
+          "direct_block_batch_words": 11484,
           "frame_table": 2094,
           "grade_bins_materialized": 0,
+          "orbit_block_batch_words": 1914,
+          "phase_chain_words": 20,
           "projective_lookup": 1044,
           "q_orbit_states": 270
         },
@@ -1052,7 +1058,7 @@
           "K_recovery_add": 3610,
           "K_recovery_mul": 4758,
           "block_and_rotation_add": 174,
-          "block_and_rotation_mul": 4930,
+          "block_and_rotation_mul": 3538,
           "lookup_batch_inverse_mul": 1403,
           "orbit_index_decode_mul": 131,
           "origin_add": 12,
@@ -1060,9 +1066,9 @@
           "q_orbit_mul": 1218,
           "rotation_and_coefficient_check_add": 2727,
           "rotation_and_coefficient_check_mul": 3178,
-          "sample_eval_add": 45936,
-          "sample_eval_mul": 34452,
-          "sample_power_mul": 17004,
+          "sample_eval_add": 9612,
+          "sample_eval_mul": 8352,
+          "sample_power_mul": 5280,
           "sample_power_setup_mul": 3
         },
         "sqrt_r": 18.681541692269406,
@@ -1072,9 +1078,9 @@
           "q_state": 9,
           "sample_output": 132
         },
-        "total_add": 53242,
-        "total_field_ops": 120319,
-        "total_mul": 67077
+        "total_add": 16918,
+        "total_field_ops": 44779,
+        "total_mul": 27861
       },
       "original_psi_mismatches": 0,
       "p": 313,
@@ -1311,15 +1317,18 @@
         "K_seed_frame_recovery_addendum_mul": 69248,
         "below_sqrt": false,
         "direct_verification_block_mul": 3240,
-        "full_K_seed_recovery_total_add": 95805,
-        "full_K_seed_recovery_total_field_ops": 183322,
-        "full_K_seed_recovery_total_mul": 87517,
+        "full_K_seed_recovery_total_add": 88185,
+        "full_K_seed_recovery_total_field_ops": 168473,
+        "full_K_seed_recovery_total_mul": 80288,
         "full_bin_materialization": false,
         "memory_words": {
           "block_rotation_sample_scratch": 264,
           "dense_2r_output": 0,
+          "direct_block_batch_words": 2376,
           "frame_table": 438,
           "grade_bins_materialized": 0,
+          "orbit_block_batch_words": 396,
+          "phase_chain_words": 20,
           "projective_lookup": 216,
           "q_orbit_states": 63
         },
@@ -1327,7 +1336,7 @@
           "K_recovery_add": 3610,
           "K_recovery_mul": 4722,
           "block_and_rotation_add": 36,
-          "block_and_rotation_mul": 1020,
+          "block_and_rotation_mul": 732,
           "lookup_batch_inverse_mul": 293,
           "orbit_index_decode_mul": 33,
           "origin_add": 12,
@@ -1335,9 +1344,9 @@
           "q_orbit_mul": 252,
           "rotation_and_coefficient_check_add": 2121,
           "rotation_and_coefficient_check_mul": 2470,
-          "sample_eval_add": 9504,
-          "sample_eval_mul": 7128,
-          "sample_power_mul": 2348,
+          "sample_eval_add": 1884,
+          "sample_eval_mul": 1728,
+          "sample_power_mul": 807,
           "sample_power_setup_mul": 3
         },
         "sqrt_r": 8.54400374531753,
@@ -1347,9 +1356,9 @@
           "q_state": 9,
           "sample_output": 132
         },
-        "total_add": 15445,
-        "total_field_ops": 33714,
-        "total_mul": 18269
+        "total_add": 7825,
+        "total_field_ops": 18865,
+        "total_mul": 11040
       },
       "original_psi_mismatches": 0,
       "p": 67,
@@ -1569,6 +1578,42 @@
         ]
       }
     }
+  },
+  "performance_receipt": {
+    "chair_baseline_wall_seconds": 14.3985,
+    "first_inconsistency_prefixes_degree_1_to_4": [
+      11,
+      47,
+      128,
+      272
+    ],
+    "focused_probe_wall_seconds": 2.5175,
+    "local_postchange_wall_seconds_runs": [
+      2.3251,
+      2.1385,
+      2.1592
+    ],
+    "local_prechange_wall_seconds": 23.689,
+    "p15_ledger_breakdown_before": {
+      "block_and_rotation_mul": 236470,
+      "sample_eval_add": 2203344,
+      "sample_eval_mul": 1652508,
+      "sample_power_mul": 1529664
+    },
+    "p15_table_input_after": 1658842,
+    "p15_table_input_before": 5816935,
+    "potential_obstruction_unchanged": true,
+    "preserved_contributions_sha256": {
+      "p15": "f70d34c1f985a5161f9059127e6ed978543aaa875f2bc19e96bdbd5f29be1c7f",
+      "p313": "d8849f3f9d4d638719212f64fd720c79025791f3222b27ea9c8fdc1fa03982ba",
+      "p67": "66a395c607f5c76e22d84a98cddda3a63faea5368e24c0ca746c843d49d9137b"
+    },
+    "preserved_values_sha256": {
+      "p15": "f38bad37f41f1b7bd57b9978dd8147dc1fbaf61a42da4c8c7c39d42d683c23bd",
+      "p313": "e4be2945ba2259c8f8baf97fec8a2c6d0f7a6bc9dec43ad7ccecae89b9652d33",
+      "p67": "a60f15ff1d8fba8d49a92743af0838bef752b8efa0c6a1025f05f32337dd541f"
+    },
+    "wall_target_met": true
   },
   "required_sample_rule": "formal recursive levels D in {1,2,4,8}, T_D=alpha^D; the T=1 specialization is checked against the d9ff021 Psi oracle",
   "status": "Blocked below-sqrt: exact sample evaluation executed with no grade bins; p15 quadratic Q-state endpoint potential refuted.",
