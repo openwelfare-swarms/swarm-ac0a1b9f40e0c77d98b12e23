@@ -146,6 +146,10 @@ the JSON receipt are zero: Q-orbit state recovery, sample values against the
 all-index direct control, the `T=1` Psi oracle, absence of grade bins, and the
 p15 degree-2 potential obstruction.  The workflow advisor again returned no
 verdict under its cryptanalytic framing, so no advisor approval is claimed.
+The follow-up block-sum work corrected the per-step contribution accumulator
+to include all three cube-root rotations; the sample outputs and obstruction
+status above are unchanged, and the regenerated receipt is `bb58142` plus the
+block-sum commit.
 
 ## Artifacts
 

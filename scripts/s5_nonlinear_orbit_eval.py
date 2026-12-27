@@ -352,7 +352,9 @@ def orbit_sample_evaluation(
                         )
                         * th
                     ) % p
-                    contributions[n, s_index, c] = value
+                    contributions[n, s_index, c] = (
+                        int(contributions[n, s_index, c]) + value
+                    ) % p
                     output[s_index, c] = (
                         int(output[s_index, c]) + value
                     ) % p
