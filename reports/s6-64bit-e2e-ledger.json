@@ -1,0 +1,87 @@
+{
+  "fixture": {
+    "p": 9223372037854778803,
+    "A": 0,
+    "B": 2,
+    "P": [
+      2956600822393573338,
+      6122711628536858124
+    ],
+    "Q": [
+      4020367408607334044,
+      2958899958361699228
+    ],
+    "r": 9223372043186831161,
+    "p_bits": 64,
+    "r_bits": 64
+  },
+  "rho": {
+    "steps": 1138695161,
+    "steps_log2": 30.084734430201593,
+    "sqrt_r": 3037000501.0185347,
+    "sqrt_r_log2": 31.50000000049522,
+    "steps_over_sqrt_r": 0.3749407221428215,
+    "wall_seconds": 193.70898649998708,
+    "throughput_steps_per_second": 5878380.665628416,
+    "child_rss_kib": 78324,
+    "t_hat": 1234567,
+    "eq_ok": true,
+    "t_from_B_ok": true
+  },
+  "quotientnative_setup": {
+    "init_and_lift_H16_seconds": 0.061038,
+    "ball_H16_seconds": 2.878109,
+    "setup_H16_seconds": 2.9391469999999997,
+    "setup_H40_seconds": 5.198636,
+    "peak_rss_kib": 142428,
+    "recursive_evals_H16": 1876,
+    "plane_pairs_H16": 52,
+    "bucket_count_H16": 61,
+    "t_hat": null,
+    "scope": "O(log r) lift + H16/H40 ball state; no scalar output"
+  },
+  "composed_end_to_end": {
+    "pure_rho_wall_seconds": 193.70898649998708,
+    "setup_H16_plus_rho_wall_seconds": 196.64813349998707,
+    "setup_H40_plus_rho_wall_seconds": 198.90762249998707,
+    "speedup_over_rho_H16": 0.9850537762668355,
+    "speedup_over_rho_H40": 0.9738640684823412,
+    "overhead_fraction_H16": 0.015173002828137742,
+    "t_hat": 1234567,
+    "eq_ok": true
+  },
+  "formal_seed_aggregation_64": {
+    "m": 37,
+    "d": 4,
+    "H": "10414574138294272",
+    "top_D": "2251799813685248",
+    "top_D_log2": 51.0,
+    "active_M_columns": 5,
+    "folded_address_upper": 122,
+    "phase_address_upper": 366,
+    "symmetric_state_width_upper": 67161,
+    "T_layer_upper": 506250,
+    "coefficient_support_upper": "34000256250",
+    "transition_field_ops_upper": "33966255993750",
+    "transition_log2": 44.94916743624111,
+    "explicit_value_readout_words": "6427752177035978229140160840899702567323412358047664516890625",
+    "explicit_value_readout_log2": 202.0,
+    "readout_words_over_rho_steps_log2": 171.9152655697984,
+    "direct_full_box_pairs": "85070591847040420463292169728720607921",
+    "direct_full_box_pairs_log2": 126.00000000198088,
+    "scope": "Actual 64-bit formal schedule. D=2^51 < p, so no Fermat exponent collapse; explicit readout is charged as b_D^2."
+  },
+  "comparison": {
+    "rho_steps_log2": 30.084734430201593,
+    "setup_H16_is_faster_than_rho_by": 65.90653223536866,
+    "readout_minus_rho_steps_log2": 171.9152655697984,
+    "direct_r2_minus_rho_steps_log2": 95.91526557177929
+  },
+  "verdict": {
+    "rho_recovers_64bit_t": true,
+    "our_route_beats_rho_end_to_end": false,
+    "compositional_penalty": "QuotientNative setup is fast but incomplete; composing it with rho makes the end-to-end wall time slightly slower.",
+    "formal_route_64bit_above_rho": true,
+    "dominant_formal_term": "Explicit D=2^51 value readout has b_D^2=2^202 entries, while rho used 2^30.09 steps."
+  }
+}
