@@ -1,0 +1,126 @@
+{
+  "p67": [
+    {
+      "weights": [
+        1,
+        1
+      ],
+      "cutoff": 48,
+      "max_D": 8,
+      "coefficient_vectors": 251,
+      "vanishing_unmarked_minima": 0,
+      "top_seed_D": 8,
+      "top_seed_pairs": 81,
+      "top_seed_pair_cost": {
+        "D": 8,
+        "b_D": 45,
+        "multiplications": 6849,
+        "additions": 2253,
+        "field_operations": 9102
+      },
+      "top_seed_field_operations": "737262",
+      "top_seed_field_log2": 19.491817873852813,
+      "lower_sparse_K_D_applications": 1153,
+      "lower_sparse_K_D_field_operations": "33794536",
+      "total_charged_field_operations": "34531798",
+      "total_charged_field_log2": 25.041422118534637,
+      "coefficient_mismatches": 0,
+      "value_mismatches": 0,
+      "derivative_mismatches": 0,
+      "direct_raw_evaluations": 352
+    },
+    {
+      "weights": [
+        2,
+        1
+      ],
+      "cutoff": 16,
+      "max_D": 4,
+      "coefficient_vectors": 79,
+      "vanishing_unmarked_minima": 0,
+      "top_seed_D": 4,
+      "top_seed_pairs": 81,
+      "top_seed_pair_cost": {
+        "D": 4,
+        "b_D": 15,
+        "multiplications": 957,
+        "additions": 309,
+        "field_operations": 1266
+      },
+      "top_seed_field_operations": "102546",
+      "top_seed_field_log2": 16.645911692312968,
+      "lower_sparse_K_D_applications": 220,
+      "lower_sparse_K_D_field_operations": "505410",
+      "total_charged_field_operations": "607956",
+      "total_charged_field_log2": 19.21360738876549,
+      "coefficient_mismatches": 0,
+      "value_mismatches": 0,
+      "derivative_mismatches": 0,
+      "direct_raw_evaluations": 116
+    }
+  ],
+  "schedules": {
+    "m15_p15_seed_jump": {
+      "m": 15,
+      "masks": "32768",
+      "top_D": "16777216",
+      "top_D_log2": 24.0,
+      "all_mask_seed_pairs": "205891132094649",
+      "all_mask_seed_pairs_log2": 47.548875021634686,
+      "zero_mask_seed_pairs": "30517578125",
+      "zero_mask_seed_pairs_log2": 34.82892142331043,
+      "pair_cost": {
+        "D": 16777216,
+        "b_D": 140737513521153,
+        "multiplications": 59421143136352140815226634257,
+        "additions": 19807047712117286446733197317,
+        "field_operations": 79228190848469427261959831574
+      },
+      "all_mask_field_operations": "16312381907602279881973353082217437866647526",
+      "all_mask_field_log2": 143.54887553758266,
+      "materialized_output_words": "8156190953800879151491341675702789292224882",
+      "materialized_output_word_log2": 142.5488755375826,
+      "below_2_128": false
+    },
+    "m67_256_seed_jump": {
+      "m": 67,
+      "masks": "147573952589676412928",
+      "top_D": "5070602400912917605986812821504",
+      "top_D_log2": 102.0,
+      "all_mask_seed_pairs": "8595044557171427132038716315969726107279416250769088168531684569",
+      "all_mask_seed_pairs_log2": 212.38497509663492,
+      "zero_mask_seed_pairs": "67762635780344027125465800054371356964111328125",
+      "zero_mask_seed_pairs_log2": 155.5691823574533,
+      "pair_cost": {
+        "D": 5070602400912917605986812821504,
+        "b_D": 12855504354071922204335696738736906723778993326671322901643265,
+        "multiplications": 495791976592686449213936481025164946232487844216056226821748928025583027734003144254915863954166916644247628865995213373457,
+        "additions": 165263992197562149737978827008388315410829281405352075607249634104858106530052911861174128826784489695420325174449803362309,
+        "field_operations": 661055968790248598951915308033553261643317125621408302428998562130441134264056056116089992780951406339667954040445016735766
+      },
+      "all_mask_field_operations": "5681805506536311023945323051685472047014200408100822949199608061529391974205989753449058831193915579673718808694241479135326106422408221606144364987919778141381256170645430308041532594854",
+      "all_mask_field_log2": 620.3849750966349,
+      "materialized_output_words": "2840902753268155511972661525842736023507100204050411474599803036322001433667873135629761695674839907678692800491299494487862518662563089757819395072123754084139724634587811964797738736050",
+      "materialized_output_word_log2": 619.3849750966349,
+      "below_2_128": false
+    }
+  },
+  "comparison": {
+    "previous_p67_D8_27_sparse_applications": "921175740",
+    "seed_lazy_p67_D8": "737262",
+    "D8_speedup": 1249.4550648209186,
+    "previous_m67_mask_layer_lower_log2": 979.5081469036703,
+    "seed_lazy_m67_all_mask_log2": 620.3849750966349,
+    "zero_mask_pair_log2": 155.5691823574533
+  },
+  "negative_control": {
+    "phase_changed": true,
+    "detected": true
+  },
+  "verdict": {
+    "p67_seed_lazy_parity": "Verified through D=8",
+    "dense_tensor_top_level_eliminated": true,
+    "256_bit_below_2_128": false,
+    "unavoidable_seed_pair_term": "Even after replacing the top K_D by an exact pure-seed jump, all masks require 9^m pure seed pairs.  At m=67, 9^67 has log2 212.38; the zero output mask alone requires 5^67, log2 155.57.  Both exceed 2^128 before any output-vector materialisation."
+  }
+}
