@@ -74,9 +74,9 @@ seed.
 
 | Fixture | table-input field ops | with K+seed frame recovery | sqrt(r) | below sqrt? |
 |---|---:|---:|---:|---|
-| p67 | 18,865 | 168,473 | 8.544 | no |
-| p313 | 44,779 | 1,173,292 | 18.682 | no |
-| p15 | 1,658,842 | 131,048,653 | 129.201 | no |
+| p67 | 18,865 | 39,958 | 8.544 | no |
+| p313 | 44,779 | 149,926 | 18.682 | no |
+| p15 | 1,658,842 | 6,816,367 | 129.201 | no |
 
 For comparison, the prior grade-object dense-bin schedule costs
 232,791 / 1,703,778 / 278,681,562 field operations.  The direct sample
@@ -116,6 +116,22 @@ three post-change runs were `2.3251`, `2.1385`, and `2.1592 s` (median
 `2.159 s`, max `2.325 s`, and the focused subprocess probe measured `2.52–2.63 s`,
 all below `2.8 s`).  The p15 total is
 `1,658,842 < 2,000,000`.
+
+The K+seed column now uses the exact sequential K-law row recurrence instead
+of the grade-object bit ladder.  Given `(F(x),F(x-1),dF(x),dF(x-1))`,
+\[
+ K(V(F(x)),V(F(1)))=F(x+1)\otimes F(x-1)
+\]
+extracts `F(x+1)`, and the first-argument variation
+\[
+ K(dV(F(x)),V(F(1)))
+ =dF(x+1)\otimes F(x-1)+F(x+1)\otimes dF(x-1)
+\]
+extracts `dF(x+1)` after subtracting the known second term.  The generated
+rows match every supplied row with zero mismatches on all three fixtures; the
+new p15 row-recovery ledger is `3,404,970 M + 1,752,555 A`, giving full
+K+seed total `6,816,367` (from `131,048,653`).  The `--from-seed` full run is
+2.82–3.30 s on the local host.
 
 Correctness was checked against the pre-change receipt: all fixture value
 vectors, all `m*4*33` contribution flatten vectors (SHA-256 matched for all
@@ -170,9 +186,8 @@ underdetermined and are reported as controls rather than conclusions.
 - The sample set is the `D=1,2,4,8` recursion used by the executed p67 formal
   route; the same function extends to additional levels without creating
   bins.
-- The `K+seed` recovery column is a conservative addendum using the exact
-  grade-object row/state ledger; the primary table-input run uses the actual
-  supplied frame rows.
+- The `K+seed` recovery column uses the exact sequential K-law row recurrence;
+  the primary table-input run uses the actual supplied frame rows.
 - The result is an exact charged baseline and obstruction, not a claim that
   the full formal 256-bit route is below `sqrt(r)`.
 

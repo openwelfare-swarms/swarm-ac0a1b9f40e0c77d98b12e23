@@ -250,7 +250,7 @@ def geometric_gauss_obstruction(
 def run_case(key: str) -> dict:
     case = CASES[key]
     p, r = case["p"], case["r"]
-    F, dF, K, raw = oracle.frame_and_K(case)
+    F, dF, K, raw = nonlin.fast_frame_and_K(case)
     F = np.asarray(F, dtype=np.int64) % p
     dF = np.asarray(dF, dtype=np.int64) % p
     spec = json.loads(
@@ -325,9 +325,9 @@ def run_case(key: str) -> dict:
         + direct_ledger["sample_eval_add"]
         + direct_ledger["origin_add"]
     )
-    addendum = nonlin.FRAME_RECOVERY_ADDENDUM[key]
-    add_mul = sum(v[0] for v in addendum.values())
-    add_add = sum(v[1] for v in addendum.values())
+    sequential = nonlin.row_recovery_ledger(K, p, r)
+    add_mul = sequential["row_recovery_mul"]
+    add_add = sequential["row_recovery_add"]
     ledger = {
         "setup_mul": k_recovery_mul + rotation_mul + sample_setup_mul,
         "setup_add": k_recovery_add + rotation_add,

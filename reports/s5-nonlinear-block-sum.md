@@ -60,9 +60,9 @@ frame rows are regenerated from K plus the seed rather than supplied.
 
 | Fixture | block rule field ops | with K+seed frame recovery | sqrt(r) | below sqrt? |
 |---|---:|---:|---:|---|
-| p67 | 70,660 | 220,268 | 8.544 | no |
-| p313 | 302,951 | 1,431,464 | 18.682 | no |
-| p15 | 25,877,780 | 155,267,591 | 129.201 | no |
+| p67 | 55,686 | 76,779 | 8.544 | no |
+| p313 | 227,173 | 332,320 | 18.682 | no |
+| p15 | 21,719,461 | 26,876,986 | 129.201 | no |
 
 The p15 jump itself costs `10,887,870 M + 9,194,850 A`; the block rule is
 therefore still linear in the number of jumped rows and `O(log r)` per row,

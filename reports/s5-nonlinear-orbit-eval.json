@@ -13,14 +13,16 @@
       "direct_state_mismatches": 0,
       "fixture": "p15",
       "ledger": {
-        "K_seed_frame_recovery_addendum_add": 75595540,
-        "K_seed_frame_recovery_addendum_mul": 53794271,
+        "K_seed_frame_recovery_addendum_add": 1752555,
+        "K_seed_frame_recovery_addendum_mul": 3404970,
         "below_sqrt": false,
         "direct_verification_block_mul": 751140,
-        "full_K_seed_recovery_total_add": 76116854,
-        "full_K_seed_recovery_total_field_ops": 131048653,
-        "full_K_seed_recovery_total_mul": 54931799,
+        "full_K_seed_recovery_total_add": 2273869,
+        "full_K_seed_recovery_total_field_ops": 6816367,
+        "full_K_seed_recovery_total_mul": 4542498,
         "full_bin_materialization": false,
+        "grade_object_frame_recovery_addendum_add": 75595540,
+        "grade_object_frame_recovery_addendum_mul": 53794271,
         "memory_words": {
           "block_rotation_sample_scratch": 264,
           "dense_2r_output": 0,
@@ -31,6 +33,13 @@
           "phase_chain_words": 20,
           "projective_lookup": 50076,
           "q_orbit_states": 12528
+        },
+        "sequential_row_recovery": {
+          "K_nonzero": 48,
+          "row_recovery_add": 1752555,
+          "row_recovery_mul": 3404970,
+          "rows": 16691,
+          "unique_K_input_pairs": 28
         },
         "setup": {
           "K_recovery_add": 3610,
@@ -1035,14 +1044,16 @@
       "direct_state_mismatches": 0,
       "fixture": "p313",
       "ledger": {
-        "K_seed_frame_recovery_addendum_add": 644990,
-        "K_seed_frame_recovery_addendum_mul": 483523,
+        "K_seed_frame_recovery_addendum_add": 36435,
+        "K_seed_frame_recovery_addendum_mul": 68712,
         "below_sqrt": false,
         "direct_verification_block_mul": 15660,
-        "full_K_seed_recovery_total_add": 661908,
-        "full_K_seed_recovery_total_field_ops": 1173292,
-        "full_K_seed_recovery_total_mul": 511384,
+        "full_K_seed_recovery_total_add": 53353,
+        "full_K_seed_recovery_total_field_ops": 149926,
+        "full_K_seed_recovery_total_mul": 96573,
         "full_bin_materialization": false,
+        "grade_object_frame_recovery_addendum_add": 644990,
+        "grade_object_frame_recovery_addendum_mul": 483523,
         "memory_words": {
           "block_rotation_sample_scratch": 264,
           "dense_2r_output": 0,
@@ -1053,6 +1064,13 @@
           "phase_chain_words": 20,
           "projective_lookup": 1044,
           "q_orbit_states": 270
+        },
+        "sequential_row_recovery": {
+          "K_nonzero": 48,
+          "row_recovery_add": 36435,
+          "row_recovery_mul": 68712,
+          "rows": 347,
+          "unique_K_input_pairs": 28
         },
         "setup": {
           "K_recovery_add": 3610,
@@ -1313,14 +1331,16 @@
       "direct_state_mismatches": 0,
       "fixture": "p67",
       "ledger": {
-        "K_seed_frame_recovery_addendum_add": 80360,
-        "K_seed_frame_recovery_addendum_mul": 69248,
+        "K_seed_frame_recovery_addendum_add": 7455,
+        "K_seed_frame_recovery_addendum_mul": 13638,
         "below_sqrt": false,
         "direct_verification_block_mul": 3240,
-        "full_K_seed_recovery_total_add": 88185,
-        "full_K_seed_recovery_total_field_ops": 168473,
-        "full_K_seed_recovery_total_mul": 80288,
+        "full_K_seed_recovery_total_add": 15280,
+        "full_K_seed_recovery_total_field_ops": 39958,
+        "full_K_seed_recovery_total_mul": 24678,
         "full_bin_materialization": false,
+        "grade_object_frame_recovery_addendum_add": 80360,
+        "grade_object_frame_recovery_addendum_mul": 69248,
         "memory_words": {
           "block_rotation_sample_scratch": 264,
           "dense_2r_output": 0,
@@ -1331,6 +1351,13 @@
           "phase_chain_words": 20,
           "projective_lookup": 216,
           "q_orbit_states": 63
+        },
+        "sequential_row_recovery": {
+          "K_nonzero": 48,
+          "row_recovery_add": 7455,
+          "row_recovery_mul": 13638,
+          "rows": 71,
+          "unique_K_input_pairs": 28
         },
         "setup": {
           "K_recovery_add": 3610,
@@ -1588,6 +1615,15 @@
       272
     ],
     "focused_probe_wall_seconds": 2.5175,
+    "from_seed_wall_seconds_runs": [
+      2.835,
+      3.296
+    ],
+    "full_K_seed_recovery_ops": {
+      "p15": 6816367,
+      "p313": 149926,
+      "p67": 39958
+    },
     "local_postchange_wall_seconds_runs": [
       2.3251,
       2.1385,

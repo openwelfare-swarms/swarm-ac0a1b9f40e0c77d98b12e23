@@ -38,8 +38,8 @@
         ]
       },
       "ledger": {
-        "K_seed_frame_recovery_addendum_add": 75595540,
-        "K_seed_frame_recovery_addendum_mul": 53794271,
+        "K_seed_frame_recovery_addendum_add": 1752555,
+        "K_seed_frame_recovery_addendum_mul": 3404970,
         "below_sqrt": false,
         "coefficient_generation": {
           "direct_baseline_K_recovery_mul": 4794,
@@ -54,7 +54,7 @@
         },
         "direct_all_x_add": 4406712,
         "direct_all_x_mul": 7113164,
-        "full_K_seed_recovery_total_field_ops": 140927929,
+        "full_K_seed_recovery_total_field_ops": 16695643,
         "runtime": {
           "dense_2r_output": 0,
           "direct_all_index_steps": 16692,
@@ -475,8 +475,8 @@
         ]
       },
       "ledger": {
-        "K_seed_frame_recovery_addendum_add": 644990,
-        "K_seed_frame_recovery_addendum_mul": 483523,
+        "K_seed_frame_recovery_addendum_add": 36435,
+        "K_seed_frame_recovery_addendum_mul": 68712,
         "below_sqrt": false,
         "coefficient_generation": {
           "direct_baseline_K_recovery_mul": 4758,
@@ -491,7 +491,7 @@
         },
         "direct_all_x_add": 91896,
         "direct_all_x_mul": 136772,
-        "full_K_seed_recovery_total_field_ops": 1371457,
+        "full_K_seed_recovery_total_field_ops": 348091,
         "runtime": {
           "dense_2r_output": 0,
           "direct_all_index_steps": 348,
@@ -912,8 +912,8 @@
         ]
       },
       "ledger": {
-        "K_seed_frame_recovery_addendum_add": 80360,
-        "K_seed_frame_recovery_addendum_mul": 69248,
+        "K_seed_frame_recovery_addendum_add": 7455,
+        "K_seed_frame_recovery_addendum_mul": 13638,
         "below_sqrt": false,
         "coefficient_generation": {
           "direct_baseline_K_recovery_mul": 4722,
@@ -928,7 +928,7 @@
         },
         "direct_all_x_add": 19032,
         "direct_all_x_mul": 27372,
-        "full_K_seed_recovery_total_field_ops": 208938,
+        "full_K_seed_recovery_total_field_ops": 80423,
         "runtime": {
           "dense_2r_output": 0,
           "direct_all_index_steps": 72,

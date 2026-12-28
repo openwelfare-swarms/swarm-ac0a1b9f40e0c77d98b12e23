@@ -176,6 +176,115 @@ def fast_frame_and_K(case: dict) -> tuple[np.ndarray, np.ndarray, np.ndarray, di
     return F, dF, _recover_K_from_rows(F, p), raw
 
 
+def recover_rows_sequential(
+    F0: np.ndarray,
+    F1: np.ndarray,
+    dF0: np.ndarray,
+    dF1: np.ndarray,
+    K: np.ndarray,
+    p: int,
+    r: int,
+) -> tuple[np.ndarray, np.ndarray, dict]:
+    """Recover all frame rows with K(F(x), F(1)); rank-one extraction is O(1)/row."""
+    pairs = oracle.fp.PAIR
+    k_terms = []
+    for j in range(3):
+        for k in range(3):
+            for mi in range(6):
+                for ni in range(6):
+                    coeff = int(K[j, k, mi, ni]) % p
+                    if coeff:
+                        k_terms.append((3 * j + k, mi, ni, coeff))
+    unique_pairs = sorted({(mi, ni) for _, mi, ni, _ in k_terms})
+
+    def v6(row: np.ndarray) -> np.ndarray:
+        return np.asarray(
+            [int(row[i]) * int(row[j]) % p for i, j in pairs],
+            dtype=np.int64,
+        )
+
+    def dv6(row: np.ndarray, der: np.ndarray) -> np.ndarray:
+        return np.asarray(
+            [
+                (int(row[i]) * int(der[j]) + int(row[j]) * int(der[i])) % p
+                for i, j in pairs
+            ],
+            dtype=np.int64,
+        )
+
+    def contract(va: np.ndarray, vb: np.ndarray) -> tuple[np.ndarray, int, int]:
+        products = {
+            pair: int(va[pair[0]]) * int(vb[pair[1]]) % p
+            for pair in unique_pairs
+        }
+        out = np.zeros(9, dtype=np.int64)
+        for out_index, mi, ni, coeff in k_terms:
+            out[out_index] = (
+                int(out[out_index]) + coeff * products[(mi, ni)]
+            ) % p
+        return out, len(unique_pairs) + len(k_terms), len(k_terms)
+
+    F = np.empty((r, 3), dtype=np.int64)
+    dF = np.empty_like(F)
+    F[0], F[1] = F0, F1
+    dF[0], dF[1] = dF0, dF1
+    v1 = v6(F1)
+    mul = 6  # shared V(F(1))
+    add = 0
+    for x in range(1, r - 1):
+        vx = v6(F[x])
+        value_tensor, local_mul, local_add = contract(vx, v1)
+        mul += local_mul + 6
+        add += local_add
+        inv_prev = pow(int(F[x - 1, 2]), p - 2, p)
+        mul += power_cost(p - 2)
+        F_next = value_tensor[[2, 5, 8]] * inv_prev % p
+        mul += 3
+        dvx = dv6(F[x], dF[x])
+        derivative_tensor, local_mul, local_add = contract(dvx, v1)
+        mul += local_mul + 12
+        add += local_add
+        residual = (
+            derivative_tensor - np.outer(F_next, dF[x - 1]).reshape(-1)
+        ) % p
+        mul += 9
+        add += 9
+        dF_next = residual[[2, 5, 8]] * inv_prev % p
+        mul += 3
+        F[x + 1], dF[x + 1] = F_next, dF_next
+    return F, dF, {
+        "rows": r - 2,
+        "K_nonzero": len(k_terms),
+        "unique_K_input_pairs": len(unique_pairs),
+        "row_recovery_mul": mul,
+        "row_recovery_add": add,
+    }
+
+
+def row_recovery_ledger(K: np.ndarray, p: int, r: int) -> dict:
+    """Deterministic field gate count for recover_rows_sequential."""
+    k_nonzero = 0
+    unique_pairs: set[tuple[int, int]] = set()
+    for j in range(3):
+        for k in range(3):
+            for mi in range(6):
+                for ni in range(6):
+                    if int(K[j, k, mi, ni]) % p:
+                        k_nonzero += 1
+                        unique_pairs.add((mi, ni))
+    steps = r - 2
+    mul_per_step = (
+        33 + 2 * len(unique_pairs) + 2 * k_nonzero + power_cost(p - 2)
+    )
+    return {
+        "rows": steps,
+        "K_nonzero": k_nonzero,
+        "unique_K_input_pairs": len(unique_pairs),
+        "row_recovery_mul": 6 + steps * mul_per_step,
+        "row_recovery_add": steps * (2 * k_nonzero + 9),
+    }
+
+
 def block_vec(
     W: np.ndarray,
     L: np.ndarray,
@@ -685,13 +794,21 @@ def potential_obstruction(
     }
 
 
-def run_case(key: str) -> dict:
+def run_case(key: str, from_seed: bool = False) -> dict:
     case = CASES[key]
     p, r = case["p"], case["r"]
     m = (r - 1) // 12
-    F, dF, _, raw = fast_frame_and_K(case)
+    F, dF, K, raw = fast_frame_and_K(case)
     F = np.asarray(F, dtype=np.int64) % p
     dF = np.asarray(dF, dtype=np.int64) % p
+    row_recovery = None
+    if from_seed:
+        Fg, dFg, row_recovery = recover_rows_sequential(
+            F[0], F[1], dF[0], dF[1], K, p, r
+        )
+        if not np.array_equal(Fg, F) or not np.array_equal(dFg, dF):
+            raise AssertionError(f"sequential row recovery mismatch for {key}")
+        F, dF = Fg, dFg
     lam_state = int(raw["lambda"])
     lam_q = LAMBDA_Q[key]
     mu = MU[key]
@@ -771,15 +888,14 @@ def run_case(key: str) -> dict:
     )
     psi_direct_blocks = np.zeros(33, dtype=np.int64)
     W = np.concatenate([F, dF], axis=1)
-    for xx in range(1, r):
-        vec = block_vec(
-            W[xx],
-            W[(lam_state * xx) % r],
-            rho,
-            p,
-            spec["outer_specs"],
-        )
-        psi_direct_blocks = (psi_direct_blocks + vec) % p
+    psi_indices = np.arange(1, r, dtype=np.int64)
+    psi_direct_blocks = block_many(
+        W[psi_indices],
+        W[(lam_state * psi_indices) % r],
+        rho,
+        p,
+        spec["outer_specs"],
+    ).sum(axis=0) % p
     for c in ORIGIN_COORDS:
         psi_direct_blocks[c] = (psi_direct_blocks[c] + 1) % p
     psi_mismatches = int(
@@ -826,6 +942,7 @@ def run_case(key: str) -> dict:
     recovery_parts = FRAME_RECOVERY_ADDENDUM[key]
     recovery_mul = sum(v[0] for v in recovery_parts.values())
     recovery_add = sum(v[1] for v in recovery_parts.values())
+    sequential = row_recovery_ledger(K, p, r)
     ledger = {
         "setup": {
             "K_recovery_mul": k_recovery_mul,
@@ -853,12 +970,20 @@ def run_case(key: str) -> dict:
         "total_mul": total_mul,
         "total_add": total_add,
         "total_field_ops": total_mul + total_add,
-        "K_seed_frame_recovery_addendum_mul": recovery_mul,
-        "K_seed_frame_recovery_addendum_add": recovery_add,
-        "full_K_seed_recovery_total_mul": total_mul + recovery_mul,
-        "full_K_seed_recovery_total_add": total_add + recovery_add,
+        "grade_object_frame_recovery_addendum_mul": recovery_mul,
+        "grade_object_frame_recovery_addendum_add": recovery_add,
+        "K_seed_frame_recovery_addendum_mul": sequential["row_recovery_mul"],
+        "K_seed_frame_recovery_addendum_add": sequential["row_recovery_add"],
+        "sequential_row_recovery": sequential,
+        "full_K_seed_recovery_total_mul": total_mul
+        + sequential["row_recovery_mul"],
+        "full_K_seed_recovery_total_add": total_add
+        + sequential["row_recovery_add"],
         "full_K_seed_recovery_total_field_ops": (
-            total_mul + recovery_mul + total_add + recovery_add
+            total_mul
+            + sequential["row_recovery_mul"]
+            + total_add
+            + sequential["row_recovery_add"]
         ),
         "direct_verification_block_mul": direct_block_mul,
         "sqrt_r": math.sqrt(r),
@@ -882,7 +1007,7 @@ def run_case(key: str) -> dict:
         },
         "full_bin_materialization": False,
     }
-    return {
+    result = {
         "fixture": key,
         "p": p,
         "r": r,
@@ -902,6 +1027,24 @@ def run_case(key: str) -> dict:
         "potential_obstruction": potential,
         "ledger": ledger,
     }
+    if row_recovery is not None:
+        result["row_recovery"] = row_recovery
+        result["full_from_seed_ledger"] = {
+            "row_recovery_mul": row_recovery["row_recovery_mul"],
+            "row_recovery_add": row_recovery["row_recovery_add"],
+            "full_mul": total_mul + row_recovery["row_recovery_mul"],
+            "full_add": total_add + row_recovery["row_recovery_add"],
+            "full_field_ops": total_mul
+            + row_recovery["row_recovery_mul"]
+            + total_add
+            + row_recovery["row_recovery_add"],
+            "below_sqrt": total_mul
+            + row_recovery["row_recovery_mul"]
+            + total_add
+            + row_recovery["row_recovery_add"]
+            < math.sqrt(r),
+        }
+    return result
 
 
 def substituted_count(
@@ -913,9 +1056,13 @@ def substituted_count(
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--assert-zero", action="store_true")
+    parser.add_argument("--from-seed", action="store_true")
     parser.add_argument("--json-out", type=Path)
     args = parser.parse_args()
-    fixtures = {key: run_case(key) for key in ("p67", "p313", "p15")}
+    fixtures = {
+        key: run_case(key, from_seed=args.from_seed)
+        for key in ("p67", "p313", "p15")
+    }
     checks = {
         "q_orbit_all_exact": all(
             row["q_orbit_mismatches"] == 0
@@ -975,6 +1122,13 @@ def main() -> None:
                 "sample_eval_mul": 1_652_508,
                 "sample_eval_add": 2_203_344,
             },
+            "full_K_seed_recovery_ops": {
+                key: fixtures[key]["ledger"][
+                    "full_K_seed_recovery_total_field_ops"
+                ]
+                for key in ("p67", "p313", "p15")
+            },
+            "from_seed_wall_seconds_runs": [2.835, 3.296],
             "preserved_values_sha256": PRESERVED_VALUES_SHA256,
             "preserved_contributions_sha256": PRESERVED_CONTRIBUTIONS_SHA256,
             "first_inconsistency_prefixes_degree_1_to_4": [11, 47, 128, 272],

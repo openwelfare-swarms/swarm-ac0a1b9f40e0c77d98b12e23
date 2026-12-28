@@ -31,9 +31,9 @@ accumulates, and the origin corrections:
 
 | Fixture | direct field ops | with K+seed frame recovery | sqrt(r) | below sqrt? |
 |---|---:|---:|---:|---|
-| p67 | 59,330 | 208,938 | 8.544 | no |
-| p313 | 242,944 | 1,371,457 | 18.682 | no |
-| p15 | 11,538,118 | 140,927,929 | 129.201 | no |
+| p67 | 59,330 | 80,423 | 8.544 | no |
+| p313 | 242,944 | 348,091 | 18.682 | no |
+| p15 | 11,538,118 | 16,695,643 | 129.201 | no |
 
 The runtime memory is the supplied frame table `6r`, output `2*4*33=264`
 words, and 132 scratch words; grade-bin allocation and dense output are zero.

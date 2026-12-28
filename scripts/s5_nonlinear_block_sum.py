@@ -150,7 +150,7 @@ def nonlinear_block_case(key: str) -> dict:
     k = m // 2
     if k < 1:
         raise AssertionError("block size must be positive")
-    F, dF, K, raw = oracle.frame_and_K(case)
+    F, dF, K, raw = nonlin.fast_frame_and_K(case)
     F = np.asarray(F, dtype=np.int64) % p
     dF = np.asarray(dF, dtype=np.int64) % p
     K_matrix = np.asarray(K, dtype=np.int64).reshape(9, 36) % p
@@ -348,9 +348,9 @@ def nonlinear_block_case(key: str) -> dict:
     )
     total_mul = setup_mul + block_eval_mul
     total_add = setup_add + block_eval_add
-    addendum = nonlin.FRAME_RECOVERY_ADDENDUM[key]
-    add_mul = sum(v[0] for v in addendum.values())
-    add_add = sum(v[1] for v in addendum.values())
+    sequential = nonlin.row_recovery_ledger(K, p, r)
+    add_mul = sequential["row_recovery_mul"]
+    add_add = sequential["row_recovery_add"]
     ledger = {
         "setup_mul": setup_mul,
         "setup_add": setup_add,
@@ -414,7 +414,7 @@ def nonlinear_block_obstruction() -> dict:
     case = nonlin.CASES[key]
     p, r = case["p"], case["r"]
     m = (r - 1) // 12
-    F, dF, _, raw = oracle.frame_and_K(case)
+    F, dF, _, raw = nonlin.fast_frame_and_K(case)
     F = np.asarray(F, dtype=np.int64) % p
     dF = np.asarray(dF, dtype=np.int64) % p
     spec = json.loads(
