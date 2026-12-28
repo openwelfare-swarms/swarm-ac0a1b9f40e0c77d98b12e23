@@ -82,7 +82,7 @@ charge every state/bit branch and the phase-aware state width.
 The missing qualification is explicit: for a generic 256-bit prime field
 with `D=2^102 < p-1`, the reduced-monomial collapse of `F_67` is not
 available.  An explicit `V_D⊗V_D` readout still has `b_D^2` entries, whose
-log2 is about `408`.  Therefore this closure passes the **state and
+log2 is `406.000`.  Therefore this closure passes the **state and
 fixed-field schedule gate**, but does not by itself beat rho for an
 unreduced 256-bit field.
 
