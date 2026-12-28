@@ -1,0 +1,162 @@
+{
+  "p67_identity": {
+    "maps": [
+      {
+        "D": 2,
+        "B_value_mismatches": 0,
+        "first_variation_mismatches": 0,
+        "second_variation_mismatches": 0,
+        "source_support": 81,
+        "reduced_support": 81
+      },
+      {
+        "D": 4,
+        "B_value_mismatches": 0,
+        "first_variation_mismatches": 0,
+        "second_variation_mismatches": 0,
+        "source_support": 81,
+        "reduced_support": 81
+      },
+      {
+        "D": 8,
+        "B_value_mismatches": 0,
+        "first_variation_mismatches": 0,
+        "second_variation_mismatches": 0,
+        "source_support": 81,
+        "reduced_support": 81
+      }
+    ],
+    "chained_D8_to_D1": {
+      "B_mismatches": 0,
+      "first_variation_mismatches": 0,
+      "second_variation_mismatches": 0
+    }
+  },
+  "streaming_unit_cost_s1": [
+    {
+      "degree": 1,
+      "b": 3,
+      "support": 1,
+      "h_n": 0,
+      "multiplications": 33,
+      "additions": 0,
+      "field_operations": 33
+    },
+    {
+      "degree": 2,
+      "b": 6,
+      "support": 1,
+      "h_n": 6,
+      "multiplications": 246,
+      "additions": 42,
+      "field_operations": 288
+    },
+    {
+      "degree": 4,
+      "b": 15,
+      "support": 1,
+      "h_n": 21,
+      "multiplications": 1785,
+      "additions": 360,
+      "field_operations": 2145
+    },
+    {
+      "degree": 8,
+      "b": 45,
+      "support": 1,
+      "h_n": 66,
+      "multiplications": 16020,
+      "additions": 3285,
+      "field_operations": 19305
+    }
+  ],
+  "terminal64": {
+    "top_D": "2251799813685248",
+    "fixture_witness_t_used": 1234567,
+    "reduction_steps": 51,
+    "context_support_s": 6561,
+    "reduced_support": 6561,
+    "unique_frame_evaluations": 81,
+    "terminal_B1": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        3017246548654582142
+      ]
+    ],
+    "terminal_nonzero_entries": 1,
+    "terminal_rank": 1,
+    "sparse_terminal_cost": {
+      "degree": 1,
+      "b": 3,
+      "support": 6561,
+      "h_n": 0,
+      "multiplications": 216513,
+      "additions": 177120,
+      "field_operations": 393633
+    },
+    "previous_explicit_readout_log2": 202.0
+  },
+  "one_column_extraction": {
+    "width": 81,
+    "ring_channels": 5,
+    "pivot": 80,
+    "pivot_unit": true,
+    "checked_ring_entries": 810,
+    "mismatches": 0,
+    "all_five_channels_exact": true,
+    "advisor_charge_formula": {
+      "ring_multiplication": "9M + 4A",
+      "ring_addition": "5A",
+      "one_coefficient_recovery_M": 1449,
+      "one_coefficient_recovery_A": 1044,
+      "store_words_sufficient": "405*N + 1247"
+    }
+  },
+  "f3_to_f81_obstruction": {
+    "K1_rank": 9,
+    "K1_extended_R_rank": 45,
+    "K1_minor_columns": [
+      5,
+      1,
+      2,
+      16,
+      3,
+      4,
+      12,
+      13,
+      0
+    ],
+    "K1_minor_det": 23,
+    "last_column_map_det": 2,
+    "last_column_map_rank": 81,
+    "interface_obstruction": true
+  },
+  "mixed_mask_obstruction": {
+    "squares_equal": true,
+    "sums_equal": true,
+    "xor_mask1_a": 35,
+    "xor_mask1_b": 65,
+    "minor": 30,
+    "obstruction": true
+  },
+  "verdict": {
+    "ordered_degree_reduction_verified": true,
+    "one_column_extraction_verified": true,
+    "one_column_mismatches": 0,
+    "f3_to_f81_obstruction_verified": true,
+    "64bit_bD2_readout_removed": true,
+    "64bit_scalar_recovered": false,
+    "remaining_blocker": "The terminal contraction yields a rank-one 3x3 frame square but not the mixed-mask/81-coordinate output map needed to recover t; no rho is required for this contraction."
+  }
+}
