@@ -112,8 +112,8 @@ For p15 the new components are: `block_and_rotation_mul=169,702` (block
 
 The chair-provided baseline was `14.3985 s`; under the same pinned
 `OMP_NUM_THREADS=1` environment the pre-change local run was `23.689 s`, and
-three post-change runs were `2.3251`, `2.1385`, and `2.1592 s` (median
-`2.159 s`, max `2.325 s`, and the focused subprocess probe measured `2.52–2.63 s`,
+three post-change runs were `2.3491`, `2.2160`, and `2.3311 s` (median
+`2.331 s`, max `2.349 s`, and the focused subprocess probe measured `2.261 s`,
 all below `2.8 s`).  The p15 total is
 `1,658,842 < 2,000,000`.
 
@@ -193,7 +193,7 @@ underdetermined and are reported as controls rather than conclusions.
 
 ## Verification record
 
-The focused workflow probe passes in 2.6 seconds after the performance pass.
+The focused workflow probe passes in 2.3 seconds after the performance pass.
 All executable checks in
 the JSON receipt are zero: Q-orbit state recovery, sample values against the
 all-index direct control, the `T=1` Psi oracle, absence of grade bins, and the

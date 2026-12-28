@@ -1614,10 +1614,10 @@
       128,
       272
     ],
-    "focused_probe_wall_seconds": 2.5175,
+    "focused_probe_wall_seconds": 2.2612,
     "from_seed_wall_seconds_runs": [
-      2.835,
-      3.296
+      2.8237,
+      3.2958
     ],
     "full_K_seed_recovery_ops": {
       "p15": 6816367,
@@ -1625,9 +1625,9 @@
       "p67": 39958
     },
     "local_postchange_wall_seconds_runs": [
-      2.3251,
-      2.1385,
-      2.1592
+      2.3491,
+      2.216,
+      2.3311
     ],
     "local_prechange_wall_seconds": 23.689,
     "p15_ledger_breakdown_before": {

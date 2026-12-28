@@ -1110,8 +1110,8 @@ def main() -> None:
         "performance_receipt": {
             "chair_baseline_wall_seconds": 14.3985,
             "local_prechange_wall_seconds": 23.689,
-            "local_postchange_wall_seconds_runs": [2.3251, 2.1385, 2.1592],
-            "focused_probe_wall_seconds": 2.5175,
+            "local_postchange_wall_seconds_runs": [2.3491, 2.2160, 2.3311],
+            "focused_probe_wall_seconds": 2.2612,
             "p15_table_input_before": 5_816_935,
             "p15_table_input_after": fixtures["p15"]["ledger"][
                 "total_field_ops"
@@ -1128,7 +1128,7 @@ def main() -> None:
                 ]
                 for key in ("p67", "p313", "p15")
             },
-            "from_seed_wall_seconds_runs": [2.835, 3.296],
+            "from_seed_wall_seconds_runs": [2.8237, 3.2958],
             "preserved_values_sha256": PRESERVED_VALUES_SHA256,
             "preserved_contributions_sha256": PRESERVED_CONTRIBUTIONS_SHA256,
             "first_inconsistency_prefixes_degree_1_to_4": [11, 47, 128, 272],
