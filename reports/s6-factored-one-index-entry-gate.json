@@ -1,0 +1,246 @@
+{
+  "p67": {
+    "J_transpose": {
+      "pairs_checked": 9,
+      "exact": true,
+      "J_cf_order": [
+        1,
+        -1,
+        -1
+      ]
+    },
+    "Q_orbit": {
+      "x_checked": 73,
+      "q_mismatches": 0,
+      "orbit_size": 6,
+      "q_advances_distinct_mask_points": true
+    },
+    "sparse_K_nonzero": 48,
+    "K_row_nonzero": [
+      [
+        4,
+        6,
+        6
+      ],
+      [
+        6,
+        4,
+        6
+      ],
+      [
+        6,
+        6,
+        4
+      ]
+    ],
+    "dense_oracle_checks": [
+      {
+        "D": 1,
+        "matrices": 3,
+        "mismatches": 0
+      },
+      {
+        "D": 2,
+        "matrices": 3,
+        "mismatches": 0
+      },
+      {
+        "D": 4,
+        "matrices": 3,
+        "mismatches": 0
+      }
+    ],
+    "J_symmetric_annihilation": [
+      {
+        "D": 1,
+        "odd_beta_outputs": 0,
+        "exact_J_annihilation": true
+      },
+      {
+        "D": 2,
+        "odd_beta_outputs": 0,
+        "exact_J_annihilation": true
+      },
+      {
+        "D": 4,
+        "odd_beta_outputs": 0,
+        "exact_J_annihilation": true
+      },
+      {
+        "D": 8,
+        "odd_beta_outputs": 0,
+        "exact_J_annihilation": true
+      }
+    ],
+    "negative_control": {
+      "changed_entries": 1,
+      "detected": true
+    },
+    "one_mask_m3": {
+      "masks": 8,
+      "weights": [
+        2,
+        5,
+        11
+      ],
+      "sparse_kd_tensor_applications": 27,
+      "direct_weighted_disagreements": 0,
+      "exact_value_derivative_parity": true
+    },
+    "weighted_formal_checks": [
+      {
+        "weights": [
+          1,
+          1
+        ],
+        "cutoff": 48,
+        "max_D": 8,
+        "coefficient_vectors": 251,
+        "vanishing_unmarked_minima": 0,
+        "sparse_kd_tensor_applications": 1180,
+        "sparse_kd_tensor_applications_by_D": {
+          "1": 772,
+          "2": 293,
+          "4": 88,
+          "8": 27
+        },
+        "charged_K_D_field_operations": "954970276",
+        "charged_K_D_field_log2": 29.830880588231828,
+        "laurent_keys_traversed": 1180,
+        "raw_evaluations": 361,
+        "coefficient_mismatches": 0,
+        "value_mismatches": 0,
+        "derivative_mismatches": 0
+      },
+      {
+        "weights": [
+          2,
+          1
+        ],
+        "cutoff": 16,
+        "max_D": 4,
+        "coefficient_vectors": 79,
+        "vanishing_unmarked_minima": 0,
+        "sparse_kd_tensor_applications": 249,
+        "sparse_kd_tensor_applications_by_D": {
+          "1": 151,
+          "2": 69,
+          "4": 29
+        },
+        "charged_K_D_field_operations": "10927488",
+        "charged_K_D_field_log2": 23.381458458043195,
+        "laurent_keys_traversed": 249,
+        "raw_evaluations": 125,
+        "coefficient_mismatches": 0,
+        "value_mismatches": 0,
+        "derivative_mismatches": 0
+      }
+    ],
+    "D8_one_application": {
+      "multiplications": "18948576",
+      "additions": "15169044",
+      "field_operations": "34117620",
+      "peak_words": "911250"
+    }
+  },
+  "schedules": {
+    "m3_p67_one_index_D1": {
+      "name": "p67 one-index chain",
+      "masks": "8",
+      "mask_log2": 3.0,
+      "p_bits": 7,
+      "H": "4",
+      "levels": 1,
+      "top_K_D": "1",
+      "top_limit": 4,
+      "top_K_D_log2": 0.0,
+      "one_K_D_multiplications": "96",
+      "one_K_D_additions": "78",
+      "one_K_D_field_operations": "174",
+      "one_K_D_field_log2": 7.442943495848728,
+      "one_K_D_peak_words": "18",
+      "one_K_D_peak_word_log2": 4.169925001442312,
+      "minimum_mask_layer_field_operations": "1392",
+      "minimum_mask_layer_field_log2": 10.442943495848729,
+      "minimum_mask_layer_words": "144",
+      "minimum_mask_layer_word_log2": 7.169925001442312,
+      "mask_scalar_skeleton_ops": "78",
+      "combined_lower_bound_field_operations": "1470",
+      "combined_lower_bound_field_log2": 10.521600439723727,
+      "one_K_D_below_2_128": true,
+      "minimum_mask_layer_below_2_128": true,
+      "m": 3
+    },
+    "m15_p15_formal": {
+      "name": "p15 formal schedule",
+      "masks": "32768",
+      "mask_log2": 15.0,
+      "p_bits": 15,
+      "H": "125829120",
+      "levels": 25,
+      "top_K_D": "16777216",
+      "top_limit": 7,
+      "top_K_D_log2": 24.0,
+      "one_K_D_multiplications": "1337300914627441316693659815835212566946770253132709812208926720",
+      "one_K_D_additions": "1002975775643523497401458336230522295199605576073220520193032192",
+      "one_K_D_field_operations": "2340276690270964814095118152065734862146375829205930332401958912",
+      "one_K_D_field_log2": 210.50814908723532,
+      "one_K_D_peak_words": "30615414485220843153041536640917696672500086237323267200",
+      "one_K_D_peak_word_log2": 184.32030343388186,
+      "minimum_mask_layer_field_operations": "76686186586798975028268831606889999962812443171419925132147389628416",
+      "minimum_mask_layer_field_log2": 225.50814908723532,
+      "minimum_mask_layer_words": "1003205901851716588438865072649591084564482825824608819609600",
+      "minimum_mask_layer_word_log2": 199.32030343388186,
+      "mask_scalar_skeleton_ops": "1114110",
+      "combined_lower_bound_field_operations": "76686186586798975028268831606889999962812443171419925132147390742526",
+      "combined_lower_bound_field_log2": 225.50814908723532,
+      "one_K_D_below_2_128": false,
+      "minimum_mask_layer_below_2_128": false,
+      "m": 15,
+      "formal_p67_reference": 15
+    },
+    "m67_256_formal": {
+      "name": "256-bit formal schedule",
+      "masks": "147573952589676412928",
+      "mask_log2": 67.0,
+      "p_bits": 256,
+      "H": "31849721330734263712604668035072",
+      "levels": 103,
+      "top_K_D": "5070602400912917605986812821504",
+      "top_limit": 6,
+      "top_K_D_log2": 102.0,
+      "one_K_D_multiplications": "28137496699942162354750529133273662157292564631020121265137681576949780644911617779460137721187348532496977096385868715844130977428228191296650118148773127808968799922615080132379589988965567991434222997642806309025848485510574856324047163504692556910355014062485494690742272",
+      "one_K_D_additions": "21103122524956621766062896849961489403596183675118035194095513826727791719755076837968719427831197054456041720953791011097715482606990523890854973207946613365625525459650020621271375858538030575015415619226091820664498648658563497917206300099579464759648834000923055316008960",
+      "one_K_D_field_operations": "49240619224898784120813425983235151560888748306138156459233195403677572364666694617428857149018545586953018817339659726941846460035218715187505091356719741174594325382265100753650965847503598566449638616868898129690347134169138354241253463604272021670003848063408550006751232",
+      "one_K_D_field_log2": 912.5081469036703,
+      "one_K_D_peak_words": "2131357994809152895990719302351010558917811911467158359173934241970105572743717302083510627585416016694444901845049077941814719459253208012870911061247967528540894640050721532654702713697974710035113369356330256410094620934654683870394658000000",
+      "one_K_D_peak_word_log2": 808.3202999942307,
+      "minimum_mask_layer_field_operations": "7266632806981522087595113451235404280495856857013410887522753640580398818723737098950903740639973447426601342667280165709784551859779264795085227871333051158519440437874138786892598458706546315351065245898863110840972222804866016834139981427298303857495035549043299577073379248055640668604727296",
+      "minimum_mask_layer_field_log2": 979.5081469036703,
+      "minimum_mask_layer_words": "314532923677593715678071526420731950362104930506390406793677982390668530269296487384219683087874386719631413262504417609955213359216491744660498769855222309866471815008518670126442728199570175799584835675915928723467777754888000055879864151796557585133338624000000",
+      "minimum_mask_layer_word_log2": 875.3202999942307,
+      "mask_scalar_skeleton_ops": "20365205457375344984062",
+      "combined_lower_bound_field_operations": "7266632806981522087595113451235404280495856857013410887522753640580398818723737098950903740639973447426601342667280165709784551859779264795085227871333051158519440437874138786892598458706546315351065245898863110840972222804866016834139981427298303857495035549043299577073399613261098043949711358",
+      "combined_lower_bound_field_log2": 979.5081469036703,
+      "one_K_D_below_2_128": false,
+      "minimum_mask_layer_below_2_128": false,
+      "m": 67
+    }
+  },
+  "verdict": {
+    "p67_coefficient_value_derivative_parity": "Verified through D=8",
+    "m3_below_2_128": true,
+    "m15_below_2_128": false,
+    "m67_below_2_128": false,
+    "256_bit_optimal_exponent": false,
+    "dense_K_D_eliminated": true,
+    "laurent_key_stream_eliminated": false,
+    "dominant_bottleneck": "The sparse ordered K_D circuit has exact degree-D cost proportional to D^9 and peak state proportional to D^8. At the accepted 256-bit formal schedule the top K_D degree is about 2^102, so even one application exceeds 2^128 field operations and words.  Factoring K_D removes dense storage but does not remove this high-degree top table growth or the marked Laurent-key dimension.",
+    "scope": "Exact finite p67 parity through D=8; schedule charges use the formal_schedule H values and charge the full ordered K_D circuit for two value/derivative channels.  Schedule totals at m=15 and m=67 are exact lower bounds from one K_D layer, not executed high-dimensional tables."
+  },
+  "sha256": {
+    "receipt_without_hashes": "21f57141e80196b46f872026d0192428e6f8454f22c47a6443e3f7b5d3a55319",
+    "p67_frames": "98c98742849d57186b35636bfda9039a4c2b78eba79d21d9358165260f04aaeb",
+    "p67_K": "b3e388d043e5710854e3388ffd8377f48fc11d378ef3b2177a0f93d344f7f208"
+  }
+}
