@@ -152,3 +152,7 @@ runtimes.
 
 - `scripts/s9_signed_aggregate_normalization.py`
 - `reports/s9-signed-aggregate-normalization.json`
+- `artifacts/advisor-context/K-LAW-C_R-EXACT.json` (full exact arrays,
+  including the padded `T+1` lengths)
+- `artifacts/advisor-context/K-LAW-C_R-S7-CONTEXT.md` (exact c_R/S7 feeder
+  contract referenced by the complete breakthrough package README)
