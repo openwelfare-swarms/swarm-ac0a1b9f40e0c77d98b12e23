@@ -104,7 +104,21 @@
       "Apart S.q, Tame S, Solvable S",
       "Represents of dwork Q 0 g and dwork Q (Q-1) g"
     ],
-    "first_failed_condition": "CharZero K is already false for the supplied finite-field K-law orbit; no stable unital p-adic Sys/q, no two dwork representation witnesses B0/B1, and no finite points trace has been constructed.  The trace identity is therefore not instantiated."
+    "first_failed_condition": "CharZero K is already false for the supplied finite-field K-law orbit; no stable unital p-adic Sys/q, no two dwork representation witnesses B0/B1, and no finite points trace has been constructed.  The trace identity is therefore not instantiated.",
+    "small_linear_p_recursive_probe": {
+      "p67": {
+        "max_order": 5,
+        "max_degree": 6,
+        "cases_tested": 35,
+        "small_recurrence_found": false
+      },
+      "p313": {
+        "max_order": 5,
+        "max_degree": 6,
+        "cases_tested": 35,
+        "small_recurrence_found": false
+      }
+    }
   },
   "transfer_3_teleportation_rank_cost": {
     "selector_flattening_ranks": {
@@ -144,5 +158,26 @@
     "TrivSqZeroExt_scalar_directions": 1,
     "first_failed_condition": "The 74 selector has full first-factor flattening rank 3 and 9x9 rank 5, so Teleportation cannot attach it as one unit-labelled leg.  RankComplexityCost has no \ud835\udcdc and only one dual-number direction; the four independent \u03b5_i variation channels are not represented by its single Alg coefficient without an uncharged packing/account."
   },
-  "verdict": "No GLN theorem is instantiated on the K-law circuit yet. The first failures are structural IsSquare type, CharZero/crystal witness, and rank-one unit-leg/dual-number hypotheses."
+  "repurposed_gln_mechanics": {
+    "planar_crossing_repurposing": {
+      "model": "The two-axis cut is a weighted four-corner crossing 1[s0=s1]1[t0=t1] times the K^4 local tensors.",
+      "planar_bond_required": "r (one equality bond for each axis)",
+      "thin_planar_claim": false,
+      "nonplanar_fallback": "The raw contraction K^tensor4(P,Q) has two axis hubs and four K nodes; it is the nonplanar realization used in s9."
+    },
+    "teleported_74_selector": {
+      "positions": 5,
+      "hidden_label_space": 74,
+      "unit_copy_edges": 4,
+      "local_table_entries": 1258,
+      "rank_lower_bounds": {
+        "3x27": 3,
+        "9x9": 5
+      },
+      "exact_selector_entries": 74,
+      "scope": "A 74-label unit-copy network attaches the selector before the four K factors; it changes the selector charging and does not supply the missing second-leg dual."
+    },
+    "remaining_obstruction": "The GLN repurposing gives a nonplanar crossing topology, a charged 74-label copy network, and auxiliary-rank bounds, but none of these eliminates the second K^tensor4 leg or reduces the two axis hubs below r without a new K-law identity."
+  },
+  "verdict": "No GLN theorem is instantiated verbatim. The repurposed pieces are the nonplanar crossing topology, the 74-label Teleportation selector copy, and auxiliary-rank charging; the second K-leg dual and small-rank crystal remain unresolved."
 }

@@ -301,7 +301,11 @@ the two finite `Represents` witnesses `B0,B1`.  The actual K-law orbit is
 over finite field `F_p` (characteristic `p`), and none of those
 characteristic-zero/p-adic objects or representation witnesses has been
 constructed.  The first failed condition is `CharZero K`; consequently the
-Lefschetz trace identity is not instantiated.
+Lefschetz trace identity is not instantiated.  A small linear
+P-recursive probe also found no recurrence of order `<=5` and polynomial
+degree `<=6` on the actual p67/p313 frame sequences (`35` cases each), so
+the orbit does not collapse to the low-rank differential system the trace
+formula would need.
 
 ### 6.3 Teleportation and auxiliary rank cost
 
@@ -315,6 +319,27 @@ arbitrary multipliers.  The actual four separate `ε_i` variation
 channels form a 5-dimensional square-zero ring, while the theorem supplies
 one scalar nilpotent direction.  The first failed condition is the
 missing `𝓜`/dual-number packing and its uncharged four-channel cost.
+
+### 6.4 Repurposed use in the circuit
+
+The useful repurposing is not the verbatim theorem:
+
+- The two-axis cut is a weighted four-corner crossing
+  `1[s0=s1]1[t0=t1]` times the four local `K` tensors.  The planar equality
+  bond has dimension `r`, so `not_crossingBuilt` rules out a thin planar
+  realization; the nonplanar two-hub `K^tensor4(P,Q)` contraction is the
+  correct fallback.
+- The 74-coordinate selector can be attached before the four-factor
+  contraction by a `Teleportation`-style 74-label copy network: five output
+  positions (four K factors plus the five-channel value/variation slot),
+  four unit-copy edges, and `(4*3 + 5)*74 = 1,258` local table entries.
+  This is an exact selector rewrite, not an extra 74 field sums.
+- `RankComplexityCost` charges the selector flat ranks `(3,5)` for the
+  value channel and `(3,4)` for each variation; it still needs an explicit
+  `𝓜` and the uncharged packing of four dual-number directions.
+
+These pieces give a concrete nonplanar circuit rewrite and a charged
+selector, but do not yet eliminate the second `K^tensor4` leg.
 
 ## 7. Artifacts
 

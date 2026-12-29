@@ -164,6 +164,43 @@ def planar_transfer() -> dict:
 
 def crystal_transfer() -> dict:
     """Check the first missing hypothesis for IsCrystal.lefschetz."""
+    small_recurrence = {}
+    # A small linear P-recursive recurrence in the orbit index would be the
+    # finite-dimensional input to a crystal trace.  Test the strict
+    # order<=5, polynomial-degree<=6 class on the actual finite frames.
+    for key in ("p67", "p313"):
+        fixture = json.loads(
+            (
+                CHAIR
+                / f"artifacts/finite-ring-tables-67-313-16693/table_{'67_73' if key == 'p67' else '313_349'}.json"
+            ).read_text()
+        )
+        p, r = (67, 73) if key == "p67" else (313, 349)
+        frames = np.asarray(fixture["F"], dtype=np.int64) % p
+        found = False
+        tested = 0
+        for degree in range(7):
+            for order in range(1, 6):
+                tested += 1
+                rows = []
+                for n in range(r):
+                    row = []
+                    for j in range(order + 1):
+                        value = int(frames[(n + j) % r, 0])
+                        for e in range(degree + 1):
+                            row.append(value * pow(n, e, p) % p)
+                    rows.append(row)
+                if mod_rank(rows, p) < len(rows[0]):
+                    found = True
+                    break
+            if found:
+                break
+        small_recurrence[key] = {
+            "max_order": 5,
+            "max_degree": 6,
+            "cases_tested": tested,
+            "small_recurrence_found": found,
+        }
     return {
         "actual_curve_field": "F_p (p=67 or p=9223372037854778803)",
         "actual_field_characteristic": "p != 0",
@@ -185,6 +222,7 @@ def crystal_transfer() -> dict:
             "trace has been constructed.  The trace identity is therefore "
             "not instantiated."
         ),
+        "small_linear_p_recursive_probe": small_recurrence,
     }
 
 
@@ -223,6 +261,54 @@ def teleport_and_rank_transfer() -> dict:
     }
 
 
+def repurposed_gln_mechanics() -> dict:
+    """Keep the usable GLN pieces while explicitly removing the false claim."""
+    support = selector_support_ranks(67)
+    # Five output positions: four K-law factors plus the five-channel
+    # value/four-variation selector.  A 74-valued hidden label attached to
+    # all five positions is copied by four unit-copy edges (Teleportation).
+    positions = 5
+    hidden_labels = support["total_coordinates"]
+    unit_copy_edges = positions - 1
+    local_table_entries = (4 * 3 + 5) * hidden_labels
+    return {
+        "planar_crossing_repurposing": {
+            "model": (
+                "The two-axis cut is a weighted four-corner crossing "
+                "1[s0=s1]1[t0=t1] times the K^4 local tensors."
+            ),
+            "planar_bond_required": "r (one equality bond for each axis)",
+            "thin_planar_claim": False,
+            "nonplanar_fallback": (
+                "The raw contraction K^tensor4(P,Q) has two axis hubs and "
+                "four K nodes; it is the nonplanar realization used in s9."
+            ),
+        },
+        "teleported_74_selector": {
+            "positions": positions,
+            "hidden_label_space": hidden_labels,
+            "unit_copy_edges": unit_copy_edges,
+            "local_table_entries": local_table_entries,
+            "rank_lower_bounds": {
+                "3x27": support["value"]["first_factor_3x27_rank"],
+                "9x9": support["value"]["two_factor_9x9_rank"],
+            },
+            "exact_selector_entries": hidden_labels,
+            "scope": (
+                "A 74-label unit-copy network attaches the selector before "
+                "the four K factors; it changes the selector charging and "
+                "does not supply the missing second-leg dual."
+            ),
+        },
+        "remaining_obstruction": (
+            "The GLN repurposing gives a nonplanar crossing topology, a "
+            "charged 74-label copy network, and auxiliary-rank bounds, but "
+            "none of these eliminates the second K^tensor4 leg or reduces "
+            "the two axis hubs below r without a new K-law identity."
+        ),
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--gln-root", type=Path, default=GLN)
@@ -242,10 +328,12 @@ def main() -> None:
         "transfer_1_planar_crossing": planar_transfer(),
         "transfer_2_crystal_trace": crystal_transfer(),
         "transfer_3_teleportation_rank_cost": teleport_and_rank_transfer(),
+        "repurposed_gln_mechanics": repurposed_gln_mechanics(),
         "verdict": (
-            "No GLN theorem is instantiated on the K-law circuit yet. "
-            "The first failures are structural IsSquare type, CharZero/"
-            "crystal witness, and rank-one unit-leg/dual-number hypotheses."
+            "No GLN theorem is instantiated verbatim. The repurposed pieces "
+            "are the nonplanar crossing topology, the 74-label Teleportation "
+            "selector copy, and auxiliary-rank charging; the second K-leg "
+            "dual and small-rank crystal remain unresolved."
         ),
     }
     text = json.dumps(result, indent=2) + "\n"
