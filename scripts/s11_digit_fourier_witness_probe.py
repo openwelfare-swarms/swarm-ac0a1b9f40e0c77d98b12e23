@@ -156,6 +156,7 @@ def main() -> None:
             "ta": 0,
             "frequency": [1],
         },
+        "theorem_surface": "ProductFormula consumes Src; SrcAx valuation/place axioms are not asserted",
     }
     print("\n== Src/FreeDigitWord witness ==")
     print("qq=37^6", qq, "qq_mod31", qq % 31, "i=1")
@@ -229,6 +230,7 @@ def main() -> None:
             "multiplier_inverse_mod37": pow(g_mod37, -1, 37),
             "word_sum_formula": "3*k*sum_{x in F31} F(x) + 3*F(0)",
             "recovery_formula_in_F37": "(word_sum - 3*F(0)) * (3*k)^(-1)",
+            "scope": "multiplicity/character-sum recovery; arbitrary F table requires its additive Fourier coefficients",
             "toy_check_pass": True,
             "nonzero_character_recovered": nonzero_recovered,
             "zero_character_recovered": zero_recovered,

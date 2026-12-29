@@ -83,6 +83,7 @@
     "q_mod_31": 1,
     "qq": 2565726409,
     "recovery_formula_in_F37": "(word_sum - 3*F(0)) * (3*k)^(-1)",
+    "scope": "multiplicity/character-sum recovery; arbitrary F table requires its additive Fourier coefficients",
     "toy_check_pass": true,
     "word_cardinality": 7697179227,
     "word_sum_formula": "3*k*sum_{x in F31} F(x) + 3*F(0)",
@@ -160,7 +161,8 @@
     "la": "empty (J=0)",
     "qq": 2565726409,
     "s": "s(0,0,n)=1 and s(0,1,n)=s(0,2,n)=0 for all n>=1",
-    "t": 1
+    "t": 1,
+    "theorem_surface": "ProductFormula consumes Src; SrcAx valuation/place axioms are not asserted"
   },
   "std_witness": {
     "N31_Q_mod": 1,

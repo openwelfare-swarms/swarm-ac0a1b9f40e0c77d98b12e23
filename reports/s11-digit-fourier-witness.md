@@ -126,6 +126,13 @@ Reducing `aOf` modulo `qq-1` and then onto the 31-state quotient gives
 Since `3k mod 37 = 19` is invertible, the target uniform 31-state sum is
 recovered exactly over `F_37` by the displayed formula.
 
+For an arbitrary table `F`, this is the characteristic-sum/multiplicity step
+after the usual additive Fourier expansion
+`F(x)=sum_h c_h chi_h(x)`; the `FreeDigitWord` phase theorem supplies each
+`chi_h` sum, while the coefficient table `c_h` is not itself factorized. The
+probe's toy `F` check is a multiplicity/recovery check, not a claim that
+`ProductFormula` reads an arbitrary `F` table directly.
+
 This is deliberately a **uniform 31-state scalar character sum** witness.
 It does not assert that the target's 405 output coordinates are factorized.
 
