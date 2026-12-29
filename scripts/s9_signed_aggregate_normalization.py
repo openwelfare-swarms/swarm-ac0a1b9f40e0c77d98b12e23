@@ -503,6 +503,40 @@ def advisor_pruning_ref() -> dict:
     }
 
 
+def v2_package_summary() -> dict:
+    """Replay v2 hashes and report its optimized totals alongside c_R."""
+    v2 = PACKAGE / "signed-aggregate-S37-S133-v2"
+    hashes = []
+    for line in (v2 / "SHA256SUMS").read_text().splitlines():
+        if not line.strip():
+            continue
+        expected, name = line.split(None, 1)
+        actual = __import__("hashlib").sha256((v2 / name.strip()).read_bytes()).hexdigest()
+        hashes.append({"name": name.strip(), "ok": actual == expected})
+    counts = json.loads((v2 / "counts.json").read_text())
+    out = {}
+    for name in ("S37", "S133"):
+        row = counts[name]
+        out[name] = {
+            "field_ops": row["field_ops"],
+            "field_ops_log2": log2_exactish(row["field_ops"]),
+            "work_words": row["work_words"],
+            "work_words_log2": log2_exactish(row["work_words"]),
+            "M": row["M"],
+            "A": row["A"],
+            "readout_M": row["readout"]["M"],
+            "readout_A": row["readout"]["A"],
+            "endpoint_A": row["endpoint"]["A"],
+            "endpoint_radix_A": row["endpoint"].get("radix_A", 0),
+            "endpoint_cut": row["endpoint"].get("cut"),
+        }
+    return {
+        "hashes_ok": all(row["ok"] for row in hashes),
+        "hashes": hashes,
+        "counts": out,
+    }
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--json-out", type=Path)
@@ -543,6 +577,7 @@ def main() -> None:
         )
 
     s133 = s133_weighted_ledger()
+    v2 = v2_package_summary()
     receipt = {
         "task": "s9-signed-aggregate-normalization",
         "p67_c6": {k: v for k, v in p67_c6.items() if k != "c"},
@@ -551,6 +586,7 @@ def main() -> None:
         "s133_c_first_coefficients": s133_c["c"][:12],
         "p67_weighted_checks": p67_checks,
         "s133_weighted_ledger": s133,
+        "advisor_v2_package": v2,
         "wall_seconds": time.perf_counter() - started,
     }
     summary = {
@@ -573,6 +609,10 @@ def main() -> None:
             s133["projected_74_total_ops"]
         ),
         "advisor_update": s133["advisor_update_factors"],
+        "advisor_v2_hashes_ok": v2["hashes_ok"],
+        "advisor_v2_S37_field_ops_log2": v2["counts"]["S37"]["field_ops_log2"],
+        "advisor_v2_S133_field_ops_log2": v2["counts"]["S133"]["field_ops_log2"],
+        "advisor_v2_S133_work_words_log2": v2["counts"]["S133"]["work_words_log2"],
     }
     if args.json_out:
         args.json_out.parent.mkdir(parents=True, exist_ok=True)

@@ -63,31 +63,47 @@ The ordinary box SHA-256 is reproduced exactly
 The weighted run takes `0.17 s` in Python (0.29 s total for both caps),
 versus the advisor's 123M-pair literal unit-weight check.
 
-## 3. S133 weighted ledger after `c_R`
+## 3. S133 weighted ledger after `c_R` and the advisor v2 package
 
-Applying `c_R` support `Rmax=258` to the S133 schedule (`d=22,b=6`,
+The advisor's `signed-aggregate-S37-S133-v2.zip` (SHA
+`c329b9f1fe7a2e3d754158c4f5ddb775537d94126f7db9c1d1df25f72260401b`) was
+replayed: all twelve `SHA256SUMS` entries match and its full `verify.py`
+reproduces `All stored results reproduced.`  Its optimized totals are:
+
+| Schedule | v2 field ops | log2 | v2 working words | log2 |
+|---|---:|---:|---:|---:|
+| S37 | `52,372,884,655,285,739,275,622,803,057,975` | 105.369 | `207,820,358,898,895,186,019,570,173` | 57.58 |
+| S133 | `3,857,549,927,477,310,685,056,184,556,197,022,595,915,228` | 141.469 | `2,384,159,956,899,984,964,295,821,939,264,930,181` | 120.843 |
+
+The v2 package still uses the unit-weight signed measure (its own p67
+`G` vs `G0` readout differences remain 402/405).  Applying our
+`c_R` support `Rmax=258` to the S133 schedule (`d=22,b=6`,
 `U=[128,24,16,16,16,16]`) gives:
 
-| Quantity | Original advisor | `c_R` weighted (this run) | log2 |
+| Quantity | Advisor v2 | `c_R` weighted (this run) | log2 |
 |---|---:|---:|---:|
-| Shaping stage dot sum | ~`2^147.6` total | `2^117.497` | 117.497 |
-| Endpoint/radix `A` | `2^141.5` | `2^141.102` | 141.102 |
+| Shaping stage dot sum | `2^140.567` (stage A) | `2^117.497` | 117.497 |
+| Endpoint/radix `A` | `2^140.239` (streamed radix) | `2^141.102` (literal formula) | 141.102 / 140.239 |
 | 74-support frame readout | — | `2^133.700` | 133.700 |
-| Projected total (74 readout) | — | `2^141.110` | 141.110 |
+| Projected total (74 readout) | `2^141.469` | `~2^140.24` with v2 radix | 140.24 |
 
-The stage is no longer the bottleneck: the literal `r^2` radix endpoint is
-now `2^141.102` and the literal frame readout is `2^133.700`.  The advisor's
-latest pruning update reports ~`740x` for S37, ~`73x` for S133, and
-~`191,350x` for S133 radix storage; these are recorded as advisor-reported
-projections, not yet executed in this receipt.  Even applying the 73x factor
-to the endpoint leaves `~2^134.9`, dominated by the `r^2` frame readout
-(`2^133.7` after the verified 74-coordinate support reduction).
+The `c_R` normalization removes the **stage** bottleneck (`2^140.567` ->
+`2^117.497`), but the advisor v2 streamed radix transfer (`2^140.239`) and
+the literal `r^2` frame readout (`2^133.700` after the verified 74-support
+reduction) still dominate.  The advisor's v2 `S37` and `S133` totals are
+the best verified unweighted circuits; the combined `c_R` + v2 circuit is
+`~2^140.24` field ops, still far above the 64-bit rho `2^30.085` budget.
+The next required intervention is replacing the `r^2` radix/frame readout
+with the `K_D` / seed-aggregation context contraction (the existing `s7`
+`K_D` interface), while using the `c_R`-weighted transfer as its scalar
+feeder.  No BSGS or rho fallback is used.
 
-Consequently, the exact 64-bit scalar gate is still not recovered: the next
-required intervention is replacing the `r^2` radix/frame readout with the
-`K_D` / seed-aggregation context contraction (the existing `s7` `K_D`
-interface), while using the `c_R`-weighted transfer as its scalar feeder.
-No BSGS or rho fallback is used.
+The v2 package's `IMPROVEMENTS.md` also records the verified pruning
+update: `739.77x` S37 field-gate reduction, `72.82x` S133 field-gate
+reduction, `430,505x` S37 / `191,350x` S133 working-memory reduction, and
+the rejected `(10,-50)` negative-row test (with the retained counterexample
+`f(copy(10,-50))=22`).  These are exact circuit counts, not measured
+runtimes.
 
 ## 4. Artifacts
 

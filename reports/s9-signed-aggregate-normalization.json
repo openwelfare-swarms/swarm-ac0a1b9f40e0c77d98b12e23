@@ -12,7 +12,7 @@
     "mismatches": 0,
     "inconsistent_rref": false,
     "backend": "flint.fmpz_mod_mat",
-    "wall_seconds": 0.015518800006248057
+    "wall_seconds": 0.013850399991497397
   },
   "p67_c7": {
     "d": 2,
@@ -26,7 +26,7 @@
     "mismatches": 0,
     "inconsistent_rref": false,
     "backend": "flint.fmpz_mod_mat",
-    "wall_seconds": 0.0003848000196740031
+    "wall_seconds": 0.0002759000053629279
   },
   "s133_c": {
     "d": 22,
@@ -40,7 +40,7 @@
     "mismatches": 0,
     "inconsistent_rref": false,
     "backend": "flint.fmpz_mod_mat",
-    "wall_seconds": 4.891883299977053
+    "wall_seconds": 4.57727700000396
   },
   "s133_c_first_coefficients": [
     5124853126523390395,
@@ -221,5 +221,90 @@
     },
     "scope": "c_R-normalized weighted stage ledger with support Rmax=258; endpoint/readout still use the literal radix visits r^2, which must be replaced by the K_D/seed-aggregation interface."
   },
-  "wall_seconds": 12.498695000016596
+  "advisor_v2_package": {
+    "hashes_ok": true,
+    "hashes": [
+      {
+        "name": "IMPROVEMENTS.md",
+        "ok": true
+      },
+      {
+        "name": "PROOF.md",
+        "ok": true
+      },
+      {
+        "name": "README.md",
+        "ok": true
+      },
+      {
+        "name": "checks.txt",
+        "ok": true
+      },
+      {
+        "name": "counts.json",
+        "ok": true
+      },
+      {
+        "name": "crosschecks.py",
+        "ok": true
+      },
+      {
+        "name": "ledger.py",
+        "ok": true
+      },
+      {
+        "name": "p67.cjs",
+        "ok": true
+      },
+      {
+        "name": "p67.tsv",
+        "ok": true
+      },
+      {
+        "name": "readout.py",
+        "ok": true
+      },
+      {
+        "name": "small.py",
+        "ok": true
+      },
+      {
+        "name": "totals.tsv",
+        "ok": true
+      },
+      {
+        "name": "verify.py",
+        "ok": true
+      }
+    ],
+    "counts": {
+      "S37": {
+        "field_ops": 52372884655285739275622803057975,
+        "field_ops_log2": 105.36859101093675,
+        "work_words": 207820358898895186019570173,
+        "work_words_log2": 87.42546746031135,
+        "M": 713762097455418179483994843822,
+        "A": 51659122557830321096138808214153,
+        "readout_M": 713595925861298583653716702913,
+        "readout_A": 621519032108947409070195472117,
+        "endpoint_A": 2952471363105068109570344749,
+        "endpoint_radix_A": 0,
+        "endpoint_cut": null
+      },
+      "S133": {
+        "field_ops": 3857549927477310685056184556197022595915228,
+        "field_ops_log2": 141.468664814692,
+        "work_words": 2384159956899984964295821939264930181,
+        "work_words_log2": 120.84289244758608,
+        "M": 84577315117899736744926593080261121870114,
+        "A": 3772972612359410948311257963116761474045114,
+        "readout_M": 39557825208873795516855869904527448097913,
+        "readout_A": 34453589698051370288781638559508606687117,
+        "endpoint_A": 1652971330114930845252331861476330328065572,
+        "endpoint_radix_A": 1645331205991210317166594372863299507460986,
+        "endpoint_cut": 3
+      }
+    }
+  },
+  "wall_seconds": 11.700226699991617
 }
