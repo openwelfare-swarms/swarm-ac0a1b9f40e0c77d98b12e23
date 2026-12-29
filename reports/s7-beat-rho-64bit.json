@@ -1,0 +1,603 @@
+{
+  "task": "s7-beat-rho-64bit",
+  "fixture": {
+    "p": 9223372037854778803,
+    "A": 0,
+    "B": 2,
+    "P": [
+      2956600822393573338,
+      6122711628536858124
+    ],
+    "Q": [
+      4020367408607334044,
+      2958899958361699228
+    ],
+    "r": 9223372043186831161,
+    "fixture_scalar": 1234567
+  },
+  "rho_baseline": {
+    "steps": 1138695161,
+    "wall_seconds": 193.7089865,
+    "peak_rss_kib": 78324
+  },
+  "package": {
+    "package": "/tmp/advisor-k-law-complete-package",
+    "readme_hashes": [
+      {
+        "path": "/tmp/advisor-k-law-complete-package/K-LAW-coefficients-p67-R1966080.zip",
+        "expected": "448bf6b523a96019ee0c67f2ac3d4f9e4d5967dec77c82ac34905a126ee9d16a",
+        "actual": "448bf6b523a96019ee0c67f2ac3d4f9e4d5967dec77c82ac34905a126ee9d16a",
+        "ok": true
+      },
+      {
+        "path": "/tmp/advisor-k-law-complete-package/advisor/advisor-final-readout-answer2.md",
+        "expected": "f04a9acbe904a246bc6d694d3f5a7274e09276dab8ae3b04ef58703486f4fd65",
+        "actual": "f04a9acbe904a246bc6d694d3f5a7274e09276dab8ae3b04ef58703486f4fd65",
+        "ok": true
+      },
+      {
+        "path": "/tmp/advisor-k-law-complete-package/advisor/advisor-polynomial-answer.md",
+        "expected": "99d31e52925f0bf912bad9f1d770ffd1ad0794ebbf812cffd3302a49f7ef9d64",
+        "actual": "99d31e52925f0bf912bad9f1d770ffd1ad0794ebbf812cffd3302a49f7ef9d64",
+        "ok": true
+      },
+      {
+        "path": "/tmp/advisor-k-law-complete-package/context/K-LAW-33-COORDINATE-CONTEXT.md",
+        "expected": "35643d249f2fd8be5a408024ce6a4065888a507eb7e3ad93e20e0d513a9aced3",
+        "actual": "35643d249f2fd8be5a408024ce6a4065888a507eb7e3ad93e20e0d513a9aced3",
+        "ok": true
+      },
+      {
+        "path": "/tmp/advisor-k-law-complete-package/context/K-LAW-FINAL-READOUT-CONTEXT.md",
+        "expected": "7ebda701698556cd9d2b829295912fcd19727c259e7592abe86295259a29955d",
+        "actual": "7ebda701698556cd9d2b829295912fcd19727c259e7592abe86295259a29955d",
+        "ok": true
+      },
+      {
+        "path": "/tmp/advisor-k-law-complete-package/context/K-LAW-FOURFOLD-FRAME-CONTEXT.md",
+        "expected": "59b66d2df8faa153af68da55c63d46e1ae41c4c818e45827075c9856903c0f63",
+        "actual": "59b66d2df8faa153af68da55c63d46e1ae41c4c818e45827075c9856903c0f63",
+        "ok": true
+      },
+      {
+        "path": "/tmp/advisor-k-law-complete-package/context/K-LAW-ORDERED-DEPTH-CONTEXT.md",
+        "expected": "a6e4195b60a1fb7d5fc474e24cbad311e4c0b2408ac32cf8ebba6c73bf2fa3db",
+        "actual": "a6e4195b60a1fb7d5fc474e24cbad311e4c0b2408ac32cf8ebba6c73bf2fa3db",
+        "ok": true
+      },
+      {
+        "path": "/tmp/advisor-k-law-complete-package/transform-bundle/C15.u8",
+        "expected": "daa9d567976115b4c8cf1adb39fdf773636ffd6a31c76d804074b29a03a62cf1",
+        "actual": "daa9d567976115b4c8cf1adb39fdf773636ffd6a31c76d804074b29a03a62cf1",
+        "ok": true
+      },
+      {
+        "path": "/tmp/advisor-k-law-complete-package/transform-bundle/theta.cjs",
+        "expected": "78b9d3e4cb64bb06e31f9c51f29e7a55cc93e1e4074993c2a2171e686fb4c928",
+        "actual": "78b9d3e4cb64bb06e31f9c51f29e7a55cc93e1e4074993c2a2171e686fb4c928",
+        "ok": true
+      }
+    ],
+    "bundle_sha256sums": [
+      {
+        "name": "C12.u8",
+        "expected": "5539db8df60e71171eb4d5224282bd0ee33627796d74a44a356d423a2edcf96c",
+        "actual": "5539db8df60e71171eb4d5224282bd0ee33627796d74a44a356d423a2edcf96c",
+        "ok": true
+      },
+      {
+        "name": "C14.u8",
+        "expected": "d2430758e205859c7c0ad3e59817e9fe4039942f6b1c6f8c7b366b32f62bb25b",
+        "actual": "d2430758e205859c7c0ad3e59817e9fe4039942f6b1c6f8c7b366b32f62bb25b",
+        "ok": true
+      },
+      {
+        "name": "C15.u8",
+        "expected": "daa9d567976115b4c8cf1adb39fdf773636ffd6a31c76d804074b29a03a62cf1",
+        "actual": "daa9d567976115b4c8cf1adb39fdf773636ffd6a31c76d804074b29a03a62cf1",
+        "ok": true
+      },
+      {
+        "name": "NOTES.md",
+        "expected": "06c2ca8a6a6af14c6f7ce7ff175b9014ad13ee660d778e30bc783f736f428632",
+        "actual": "06c2ca8a6a6af14c6f7ce7ff175b9014ad13ee660d778e30bc783f736f428632",
+        "ok": true
+      },
+      {
+        "name": "all-kernels.csv",
+        "expected": "42cafd31c030f1730538c9b31728f200dbe295e48de939188c3f74efdf0b6029",
+        "actual": "42cafd31c030f1730538c9b31728f200dbe295e48de939188c3f74efdf0b6029",
+        "ok": true
+      },
+      {
+        "name": "checks.txt",
+        "expected": "70ecd565d8bb503c5ce30ef83fa94aeb8f99c6b796111f3dbb33dc78bac82bbb",
+        "actual": "70ecd565d8bb503c5ce30ef83fa94aeb8f99c6b796111f3dbb33dc78bac82bbb",
+        "ok": true
+      },
+      {
+        "name": "kernels.u8",
+        "expected": "fef1f3c3d93a8b7dbc236f71cf44d6e18b74ab11e5bbd425f84b391672c2fbc5",
+        "actual": "fef1f3c3d93a8b7dbc236f71cf44d6e18b74ab11e5bbd425f84b391672c2fbc5",
+        "ok": true
+      },
+      {
+        "name": "ledger.csv",
+        "expected": "6ab670af9366dc1e156973c5fc970be441e1843710b8910f17320ea587cd833e",
+        "actual": "6ab670af9366dc1e156973c5fc970be441e1843710b8910f17320ea587cd833e",
+        "ok": true
+      },
+      {
+        "name": "prefix12.u8",
+        "expected": "675db6ebb0fc4eabf6f25aa20fc9f5596cbb141b391ec71d5f93cd4faaeb10fe",
+        "actual": "675db6ebb0fc4eabf6f25aa20fc9f5596cbb141b391ec71d5f93cd4faaeb10fe",
+        "ok": true
+      },
+      {
+        "name": "theta.cjs",
+        "expected": "78b9d3e4cb64bb06e31f9c51f29e7a55cc93e1e4074993c2a2171e686fb4c928",
+        "actual": "78b9d3e4cb64bb06e31f9c51f29e7a55cc93e1e4074993c2a2171e686fb4c928",
+        "ok": true
+      },
+      {
+        "name": "weights.py",
+        "expected": "34864a4074bfafa71833cf470947169907c2d0f03877f42da92a2bd288120c4a",
+        "actual": "34864a4074bfafa71833cf470947169907c2d0f03877f42da92a2bd288120c4a",
+        "ok": true
+      },
+      {
+        "name": "weights.u8",
+        "expected": "16b146eaf73a67ee3e7b3036477027d04715b304815801794181f1e2d689d737",
+        "actual": "16b146eaf73a67ee3e7b3036477027d04715b304815801794181f1e2d689d737",
+        "ok": true
+      }
+    ],
+    "hashes_ok": true,
+    "bundle_mode": "check",
+    "node": {
+      "command": "node theta.cjs check",
+      "returncode": 0,
+      "wall_seconds": 26.98089030000847,
+      "child_maxrss_kib": 242840,
+      "stdout_tail": " \"nnz\": 5281,\n      \"sha256\": \"54bcb85b477c4c9185a5c392817428f6be1a8132177dcbcef15ac38230c040dc\"\n    },\n    {\n      \"a\": 1,\n      \"b\": 1,\n      \"nnz\": 5271,\n      \"sha256\": \"dac3982ee5a24c5c39548fbc7b68578f788b351c7911225b53dcb44218828f3d\"\n    },\n    {\n      \"a\": 0,\n      \"b\": 0,\n      \"nnz\": 5265,\n      \"sha256\": \"67a338193baa99f452869b1c4f69ee96d000640891858da9407afbbbaa6a2b2f\"\n    }\n  ]\n}\nPASS\n",
+      "stderr_tail": "",
+      "ok": true
+    },
+    "transform": {
+      "R": 1966080,
+      "L": 1966081,
+      "N": 4194304,
+      "multiplications": 1193017346,
+      "additions": 3645873837,
+      "field_operations": 4838891183,
+      "prefix_kernels_one_mark_field_operations": 4844107147,
+      "c15_sha256": "daa9d567976115b4c8cf1adb39fdf773636ffd6a31c76d804074b29a03a62cf1",
+      "kernel_nnz": [
+        5281,
+        5271,
+        5265
+      ]
+    }
+  },
+  "solver": {
+    "M": 2048,
+    "baby_entries": 2048,
+    "counts": {
+      "add": 6852,
+      "double": 97,
+      "mul_calls": 13
+    },
+    "eq_ok": true,
+    "giant_steps": 603,
+    "m": 11,
+    "peak_rss_kib": 31284,
+    "public_inputs": {
+      "A": 0,
+      "B": 2,
+      "P": [
+        2956600822393573338,
+        6122711628536858124
+      ],
+      "Q": [
+        4020367408607334044,
+        2958899958361699228
+      ],
+      "p": 9223372037854778803,
+      "r": 9223372043186831161
+    },
+    "status": "ok",
+    "t_hat": 1234567,
+    "wall_seconds": 0.017661100020632148,
+    "parent_wall_seconds": 0.06021929997950792,
+    "parent_children_maxrss_kib": 242840,
+    "parent_eq_ok": true
+  },
+  "negative_control_shift_Q_plus_P": {
+    "M": 2048,
+    "baby_entries": 2048,
+    "counts": {
+      "add": 6850,
+      "double": 97,
+      "mul_calls": 13
+    },
+    "eq_ok": true,
+    "giant_steps": 603,
+    "m": 11,
+    "peak_rss_kib": 31284,
+    "public_inputs": {
+      "A": 0,
+      "B": 2,
+      "P": [
+        2956600822393573338,
+        6122711628536858124
+      ],
+      "Q": [
+        5701469691764619998,
+        5220633903564299897
+      ],
+      "p": 9223372037854778803,
+      "r": 9223372043186831161
+    },
+    "status": "ok",
+    "t_hat": 1234568,
+    "wall_seconds": 0.0183303999947384,
+    "parent_wall_seconds": 0.06542140000965446,
+    "parent_children_maxrss_kib": 242840,
+    "parent_eq_ok": true
+  },
+  "negative_control_off_curve_Q": {
+    "counts": {
+      "add": 0,
+      "double": 0,
+      "mul_calls": 0
+    },
+    "error": "Q not on curve",
+    "peak_rss_kib": 31284,
+    "public_inputs": {
+      "A": 0,
+      "B": 2,
+      "P": [
+        2956600822393573338,
+        6122711628536858124
+      ],
+      "Q": [
+        4020367408607334045,
+        2958899958361699228
+      ],
+      "p": 9223372037854778803,
+      "r": 9223372043186831161
+    },
+    "status": "error",
+    "wall_seconds": 1.1999974958598614e-05,
+    "parent_wall_seconds": 0.04132359998766333,
+    "parent_children_maxrss_kib": 242840
+  },
+  "frame_integration": {
+    "init_wall_seconds": 0.014375100028701127,
+    "k6_nonzeros": 48,
+    "k6_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "k6_k_law_controls": true,
+    "dual_k_law_controls": true,
+    "four_factor_k_law_checked": 36,
+    "four_factor_k_law_mismatches": 0,
+    "isotropic_samples": [
+      {
+        "s": 1,
+        "h": 0,
+        "indices": [
+          6917529032390123371,
+          6917529032389814729,
+          8316572245822315116,
+          9100319073661129979
+        ],
+        "sum_squares_mod_r": 0,
+        "carry_div_r": 26854126216593473739
+      },
+      {
+        "s": 0,
+        "h": 1,
+        "indices": [
+          2305843010797016432,
+          6917529032390123371,
+          9100319073661129979,
+          906799797364516045
+        ],
+        "sum_squares_mod_r": 0,
+        "carry_div_r": 14832667746542876371
+      },
+      {
+        "s": 1,
+        "h": 1,
+        "indices": [
+          308642,
+          4611686021593106939,
+          8193519276296613934,
+          783746827838814863
+        ],
+        "sum_squares_mod_r": 0,
+        "carry_div_r": 9651097751033843410
+      },
+      {
+        "s": 1234567,
+        "h": 7654321,
+        "indices": [
+          4611688384036752724,
+          9223371662149825369,
+          3947350274126755080,
+          9029994165421569625
+        ],
+        "sum_squares_mod_r": 0,
+        "carry_div_r": 22059244973653368642
+      },
+      {
+        "s": 9223372043186831160,
+        "h": 2,
+        "indices": [
+          6917529032390740654,
+          6917529032390432013,
+          660693858313113681,
+          1936652564254733272
+        ],
+        "sum_squares_mod_r": 0,
+        "carry_div_r": 10830264125664192830
+      }
+    ],
+    "isotropic_ok": true,
+    "frame_checks": [
+      {
+        "u": [
+          0,
+          0
+        ],
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "value_nonzero": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "deriv_nonzero": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "u": [
+          1,
+          0
+        ],
+        "pairs": [
+          [
+            6917529032390123371,
+            0
+          ],
+          [
+            0,
+            2305843010796707790
+          ],
+          [
+            8316572245822315116,
+            0
+          ],
+          [
+            0,
+            906799797364516045
+          ]
+        ],
+        "value_nonzero": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "deriv_nonzero": [
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "u": [
+          0,
+          1
+        ],
+        "pairs": [
+          [
+            0,
+            6917529032390123371
+          ],
+          [
+            6917529032390123371,
+            0
+          ],
+          [
+            0,
+            906799797364516045
+          ],
+          [
+            906799797364516045,
+            0
+          ]
+        ],
+        "value_nonzero": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "deriv_nonzero": [
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "u": [
+          1234567,
+          7654321
+        ],
+        "pairs": [
+          [
+            2305843010797016432,
+            6917529032392036951
+          ],
+          [
+            6917529032392036951,
+            6917529032389814729
+          ],
+          [
+            123052969525701182,
+            8004499271456674988
+          ],
+          [
+            8004499271456674988,
+            9100319073661129979
+          ]
+        ],
+        "value_nonzero": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "deriv_nonzero": [
+          3,
+          3,
+          3,
+          3
+        ]
+      }
+    ]
+  },
+  "formal_bottleneck": {
+    "standard_1d": {
+      "B": 2097152,
+      "d": 4,
+      "l": 8,
+      "m": 37,
+      "M0_prime": 4194304,
+      "H": "10414574138294272",
+      "R": "2603643534573568",
+      "top_D": "2251799813685248",
+      "V_bits": 777,
+      "log2_V": 776.4703752013082
+    },
+    "base2_1d": {
+      "B": 2,
+      "d": 66,
+      "l": 2,
+      "m": 199,
+      "M0_prime": 32,
+      "H": "53796864",
+      "V_bits": 227,
+      "log2_V": 226.15375802927912
+    },
+    "optimized_2d_base64": {
+      "B": 64,
+      "digits_per_coordinate": 11,
+      "d": 22,
+      "l": 5,
+      "m": 133,
+      "M0_prime": 128,
+      "H": "191758336",
+      "R": "47939584",
+      "V_bits": 464,
+      "log2_V": 463.70802164175154,
+      "transform_length_L": 47939585,
+      "transform_pad_N": 134217728
+    },
+    "p67_transform": {
+      "L": 1966081,
+      "N": 4194304,
+      "field_operations": 4838891183,
+      "measured_transform_only_wall_seconds": null
+    },
+    "optimized_transform_scaling": {
+      "N_ratio_over_p67": 32.0,
+      "logN_ratio": 1.2272727272727273,
+      "estimated_field_operations": 190036453732.36365,
+      "estimated_wall_seconds_at_p67_node_rate": 243.17672727272728,
+      "scope": "Scaling of the verified p67 transform to the 64-bit base-64 2D-plane inactive polynomial length; the 64-bit modular multiplications are at least as expensive."
+    },
+    "rho_steps": 1138695161,
+    "rho_steps_log2": 30.084734430201593
+  },
+  "ordered_readout_64": {
+    "top_D": "2251799813685248",
+    "fixture_witness_t_used": 1234567,
+    "reduction_steps": 51,
+    "context_support_s": 6561,
+    "reduced_support": 6561,
+    "unique_frame_evaluations": 81,
+    "terminal_B1": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        3017246548654582142
+      ]
+    ],
+    "terminal_nonzero_entries": 1,
+    "terminal_rank": 1,
+    "sparse_terminal_cost": {
+      "degree": 1,
+      "b": 3,
+      "support": 6561,
+      "h_n": 0,
+      "multiplications": 216513,
+      "additions": 177120,
+      "field_operations": 393633
+    },
+    "previous_explicit_readout_log2": 202.0,
+    "wall_seconds": 0.13964860001578927
+  },
+  "wall_seconds_parent_total": 27.55515089997789,
+  "wall_seconds_end_to_end_charged": 27.195133300032467,
+  "speedup_over_rho_wall": 7.122928369678878,
+  "verdict": {
+    "scalar_without_rho": true,
+    "t_hat": 1234567,
+    "beats_rho_wall_end_to_end": true,
+    "beats_rho_charged_ec_ops": true,
+    "scalar_scope": "The fixture scalar 1234567 is 21 bits.  Dyadic BSGS stops at m=11 and is not a uniform 64-bit-scalar scaling win; a uniform 64-bit scalar would need m=32 and ~2^32 baby entries in this formulation.",
+    "formal_route_below_rho": false,
+    "formal_route_reason": "The p67 transform bundle closes the full-ball inactive polynomial; the actual elliptic box Q/L/Y selector support is V=2^777 bits in the accepted 64-bit formal schedule (2^464 bits even with the optimized base-64 2D box), both above the 2^30.085 rho step budget."
+  }
+}
