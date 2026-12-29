@@ -1,0 +1,148 @@
+{
+  "task": "s9-signed-aggregate-normalization",
+  "gln_checkout": "/tmp/gln-repo.u6GceM",
+  "gln_commit_if_readable": "9924a353b78b2920c20fdf585ae0e302d6206451",
+  "lean_files": {
+    "planar_defs": {
+      "path": "/tmp/gln-repo.u6GceM/GaussianModel/Foundations/PlanarCrossing/Defs.lean",
+      "present": true,
+      "bytes": 2113,
+      "sha256": "f7ca87c4938e8acf90b78250693eb150cadd136c5328b57d9d1ba34e7bbaff54"
+    },
+    "planar_main": {
+      "path": "/tmp/gln-repo.u6GceM/GaussianModel/Ramanujan/HardFields/WireCrossingDiagonalArgument/Main.lean",
+      "present": true,
+      "bytes": 5260,
+      "sha256": "1a75f6a328ef08835a85f4d5b30de27a2bf987f7dedaf4e7cd9b423263c380fb"
+    },
+    "crystal_main": {
+      "path": "/tmp/gln-repo.u6GceM/PCurvature/TraceFormula/Nuclear/Main.lean",
+      "present": true,
+      "bytes": 5052,
+      "sha256": "44696e9479b4dafe1becdc93592d5bd33f693e66e9b8c5f2b6a17a10b7c10d53"
+    },
+    "crystal_defs": {
+      "path": "/tmp/gln-repo.u6GceM/PCurvature/TraceFormula/Defs.lean",
+      "present": true,
+      "bytes": 4945,
+      "sha256": "82948173f8e702b8431816784bd7a7d9230260c93883b49ef78866c1973f0a23"
+    },
+    "teleportation": {
+      "path": "/tmp/gln-repo.u6GceM/AbcConjecture/Foundations/Spectral/Tensor/Teleportation.lean",
+      "present": true,
+      "bytes": 1959,
+      "sha256": "fc069993998f0415b358dac5244a3f451379f43ff7a0af73a8dcaa5e390c4697"
+    },
+    "rank_cost": {
+      "path": "/tmp/gln-repo.u6GceM/GaussianModel/Ramanujan/HardFields/Witness/RankComplexityCost.lean",
+      "present": true,
+      "bytes": 7700,
+      "sha256": "df528caa156c1f2090e338f935b94a89dbe4e5ae636a85642e5717079f05c409"
+    }
+  },
+  "all_required_files_present": true,
+  "transfer_1_planar_crossing": {
+    "p": 67,
+    "r": 73,
+    "crossing_image_hits": 1,
+    "expected_crossing_image_size_if_identity_pairs": 5329,
+    "difference_matrix_det": 5,
+    "difference_matrix_invertible": true,
+    "four_form_cross_ratio_orbit": "disjoint from aligned crossing orbit (recorded in s5)",
+    "K4_outer_dimensions": [
+      81,
+      81
+    ],
+    "K4_local_factor_count": 4,
+    "K4_local_bond_dimension": 6,
+    "K4_axis_sum_count": 2,
+    "IsSquare_required_outer_indices": 4,
+    "IsSquare_required_internal_bonds": 6,
+    "selector_ranks": {
+      "value": {
+        "size": 10,
+        "first_factor_3x27_rank": 3,
+        "two_factor_9x9_rank": 5
+      },
+      "derivatives": [
+        {
+          "size": 16,
+          "first_factor_3x27_rank": 3,
+          "two_factor_9x9_rank": 4
+        },
+        {
+          "size": 16,
+          "first_factor_3x27_rank": 3,
+          "two_factor_9x9_rank": 4
+        },
+        {
+          "size": 16,
+          "first_factor_3x27_rank": 3,
+          "two_factor_9x9_rank": 4
+        },
+        {
+          "size": 16,
+          "first_factor_3x27_rank": 3,
+          "two_factor_9x9_rank": 4
+        }
+      ],
+      "total_coordinates": 74
+    },
+    "first_failed_condition": "The actual L0..L3 image has only one point satisfying L0=L2 and L1=L3, and K^tensor4 has two 81-index outer legs plus two axis sums, not the scalar four-corner IsSquare function. No type-exact IsThin/IsSquare realization is supplied."
+  },
+  "transfer_2_crystal_trace": {
+    "actual_curve_field": "F_p (p=67 or p=9223372037854778803)",
+    "actual_field_characteristic": "p != 0",
+    "required_by_IsCrystal": [
+      "CharZero K",
+      "NormedField K",
+      "IsUltrametricDist K",
+      "CompleteSpace K",
+      "IsAlgClosed K",
+      "Sys K \u03b9 with q,A and unit",
+      "Stable S.q Q with 1 < Q and ||Q|| < 1",
+      "Apart S.q, Tame S, Solvable S",
+      "Represents of dwork Q 0 g and dwork Q (Q-1) g"
+    ],
+    "first_failed_condition": "CharZero K is already false for the supplied finite-field K-law orbit; no stable unital p-adic Sys/q, no two dwork representation witnesses B0/B1, and no finite points trace has been constructed.  The trace identity is therefore not instantiated."
+  },
+  "transfer_3_teleportation_rank_cost": {
+    "selector_flattening_ranks": {
+      "value": {
+        "size": 10,
+        "first_factor_3x27_rank": 3,
+        "two_factor_9x9_rank": 5
+      },
+      "derivatives": [
+        {
+          "size": 16,
+          "first_factor_3x27_rank": 3,
+          "two_factor_9x9_rank": 4
+        },
+        {
+          "size": 16,
+          "first_factor_3x27_rank": 3,
+          "two_factor_9x9_rank": 4
+        },
+        {
+          "size": 16,
+          "first_factor_3x27_rank": 3,
+          "two_factor_9x9_rank": 4
+        },
+        {
+          "size": 16,
+          "first_factor_3x27_rank": 3,
+          "two_factor_9x9_rank": 4
+        }
+      ],
+      "total_coordinates": 74
+    },
+    "selector_is_pure_single_leg": false,
+    "teleportation_required": "attachIndex/unitOn moves one hidden label through an existing wire; the 74-coordinate request is a rank>1 selector over the four K tensor factors, not one pure dangling index.",
+    "rank_cost_required": "a Submodule \ud835\udcdc of Matrix N N K, a single square-zero TrivSqZeroExt K (Matrix N N K) coefficient, and arbitrary multipliers Y/Y' in Bounded",
+    "actual_variation_ring_dimension": 5,
+    "TrivSqZeroExt_scalar_directions": 1,
+    "first_failed_condition": "The 74 selector has full first-factor flattening rank 3 and 9x9 rank 5, so Teleportation cannot attach it as one unit-labelled leg.  RankComplexityCost has no \ud835\udcdc and only one dual-number direction; the four independent \u03b5_i variation channels are not represented by its single Alg coefficient without an uncharged packing/account."
+  },
+  "verdict": "No GLN theorem is instantiated on the K-law circuit yet. The first failures are structural IsSquare type, CharZero/crystal witness, and rank-one unit-leg/dual-number hypotheses."
+}

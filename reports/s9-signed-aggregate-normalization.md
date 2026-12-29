@@ -264,11 +264,65 @@ costs about `5,748 r` field operations (`log2 ≈ 75.49`) if frames are
 already materialized; computing those frames by the `O(log r)` lift makes
 it `O(r log r)`.  Both remain far above the `2^30.085` rho baseline.
 
-## 6. Artifacts
+## 6. GLN transfer audit (`#8138`)
+
+The scoped transfer checks are executable in
+`scripts/s9_gln_transfer_checks.py`; the checkout receipts are in
+`reports/s9-gln-transfer-checks.json`.  The Lean repository is
+`future3OOO/gln` at `9924a353b78b2920c20fdf585ae0e302d6206451`.
+No theorem from that repository is instantiated on the K-law circuit yet.
+
+### 6.1 Planar crossing / `not_crossingBuilt`
+
+`GaussianFoundations.Seed.IsSquare` asks for a scalar function
+`F : (Fin 4 -> Fin N) -> Int` represented by a four-corner square, with six
+bounded internal bonds.  The actual p67 four forms give
+
+```text
+L_i image size                         = r^2 = 5,329
+points with L0=L2 and L1=L3             = 1
+det(L0-L2, L1-L3)                       = 5 mod 73
+```
+
+`K^tensor4` instead has two 81-component outer legs, four local factors
+with bond dimension 6, and two axis sums.  Its verified 74-coordinate
+selector has flattening ranks `3` and `5` (or `3` and `4` for each
+derivative channel), so it is not a pure corner tensor either.  The first
+failed condition is therefore the type/cut map to `IsSquare`, not the
+theorem `not_crossingBuilt p`: no exact `IsThin` realization is supplied,
+and the planar theorem does not yield an `r^(1/2)` exponent here.
+
+### 6.2 `IsCrystal.lefschetz`
+
+The `PCurvature` theorem requires a characteristic-zero normed ultrametric
+complete algebraically closed field `K`, a `Sys K iota` with `q,A`, a
+stable unital crystal `Stable S.q Q`, `Apart`, `Tame`, `Solvable`, and
+the two finite `Represents` witnesses `B0,B1`.  The actual K-law orbit is
+over finite field `F_p` (characteristic `p`), and none of those
+characteristic-zero/p-adic objects or representation witnesses has been
+constructed.  The first failed condition is `CharZero K`; consequently the
+Lefschetz trace identity is not instantiated.
+
+### 6.3 Teleportation and auxiliary rank cost
+
+`Teleportation.transfer_relation` only relocates one hidden copied label
+through `unitOn`/`attachIndex`; it does not create a selector.  The
+universal value selector has flattening ranks `(3,5)` (`(3,4)` for each
+variation), so it is not a rank-one dangling leg.  `RankComplexityCost`
+needs a specified submodule `𝓜`, one square-zero dual-number coefficient
+`TrivSqZeroExt K (Matrix N N K)`, and a `Bounded` rank bound stable under
+arbitrary multipliers.  The actual four separate `ε_i` variation
+channels form a 5-dimensional square-zero ring, while the theorem supplies
+one scalar nilpotent direction.  The first failed condition is the
+missing `𝓜`/dual-number packing and its uncharged four-channel cost.
+
+## 7. Artifacts
 
 - `scripts/s9_signed_aggregate_normalization.py`
 - `scripts/s5_fourpoint_matrix_circuit.py`
+- `scripts/s9_gln_transfer_checks.py`
 - `reports/s9-signed-aggregate-normalization.json`
+- `reports/s9-gln-transfer-checks.json`
 - `artifacts/advisor-context/K-LAW-C_R-EXACT.json` (full exact arrays,
   including the padded `T+1` lengths)
 - `artifacts/advisor-context/K-LAW-C_R-S7-CONTEXT.md` (exact c_R/S7 feeder
