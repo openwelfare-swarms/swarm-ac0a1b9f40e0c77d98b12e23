@@ -93,10 +93,33 @@ the literal `r^2` frame readout (`2^133.700` after the verified 74-support
 reduction) still dominate.  The advisor's v2 `S37` and `S133` totals are
 the best verified unweighted circuits; the combined `c_R` + v2 circuit is
 `~2^140.24` field ops, still far above the 64-bit rho `2^30.085` budget.
-The next required intervention is replacing the `r^2` radix/frame readout
-with the `K_D` / seed-aggregation context contraction (the existing `s7`
-`K_D` interface), while using the `c_R`-weighted transfer as its scalar
-feeder.  No BSGS or rho fallback is used.
+
+### Prior `r^2` eliminations already in the archive
+
+The signed-selector v2 circuit is not the only route, and its `r^2` radix
+readout must not be mistaken for an unavoidable lower bound:
+
+- `s5_chain_direct_s_route` (commits through `d9ff021`) executes the actual
+  public frames -> direct 33-coordinate `Psi` -> phase-free `O(r)` three-label
+  factorization -> exact 81-D / 324-dD / `t_hat` on p67, p313, and p15,
+  with `r2_plane_scan = plane_pairs = direct81 = q_index = 0`.  Its cost is
+  linear in `r` (`6,405,937` field ops at p15), not quadratic.
+- `s5_label_factorization` explicitly reduced the three labels from `3 r^2`
+  plane terms to `6 r` terms (`36.5x` at p67, `174.5x` at p313) and recovered
+  all 72 nonzero p67 targets from one setup.
+- `s6_sparse_degree_reduction` removes the explicit `b_D^2` readout via the
+  ordered `K_D` residue permutation: the 64-bit one-direction context has
+  `s = 6,561` and costs `393,633` field operations, with only `81` frame
+  evaluations.
+
+Those routes prove that the `r^2` plane/readout is eliminable in principle.
+At 64-bit the direct `O(r)` route is still `~2^63` field ops, and the
+`s6` one-direction test leaves the two-dimensional/fourfold terminal
+interface open; the `s9` signed-selector v2 circuit instead pays a literal
+`r^2` radix readout.  The actionable composition is therefore the `s6`
+seed-aggregation/`K_D` context (`s` small, `393,633` one-direction witness)
+fed by the c_R-weighted transfer, followed by the 81x81 rank-one terminal
+square-root extraction.  No BSGS or rho fallback is used.
 
 The v2 package's `IMPROVEMENTS.md` also records the verified pruning
 update: `739.77x` S37 field-gate reduction, `72.82x` S133 field-gate
