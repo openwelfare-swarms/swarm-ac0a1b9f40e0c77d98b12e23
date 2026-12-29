@@ -182,6 +182,209 @@ def diag_pairs(k_law: list, l_rows: list[tuple[int, int]],
     return out
 
 
+def _scale_small(value: int, weight: int) -> int:
+    """Multiply by 1, 2, or 4 using additions only."""
+
+    if weight not in (1, 2, 4):
+        raise AssertionError(f"unexpected weight {weight}")
+    while weight > 1:
+        value = (value + value) % P
+        weight //= 2
+    return value
+
+
+def diag_pairs_fast(
+    k_law: list, l_rows: list[tuple[int, int]], seed: list[int]
+) -> list[tuple[int, int]]:
+    """Two-sign diagonal schedule sharing both pair products and weights.
+
+    The endpoint weight at t+64 is nonzero only for t=0..8.  For the
+    remaining 55 values, only the two ``B0`` products are formed and the
+    two diagonal signs share the same ``A0``/``A1`` tables.  The five value
+    and variation channels share those tables as well.
+    """
+
+    frames, derivs = recover_rows(k_law, seed[:3])
+    common0 = [[0] * 81 for _ in range(5)]
+    common1 = [[0] * 81 for _ in range(5)]
+    special0 = [[0] * 81 for _ in range(5)]
+    special1 = [[0] * 81 for _ in range(5)]
+    out_indices = [
+        (row // 3, row % 3, col // 3, col % 3)
+        for row in range(9)
+        for col in range(9)
+    ]
+    out_index = [
+        d0 + 3 * d1 + 9 * d2 + 27 * d3
+        for d0, d2, d1, d3 in out_indices
+    ]
+
+    for u in range(R):
+        alpha = 2 if u < 55 else 1
+        for t in range(HALF):
+            has_second = t < 9
+            weight0 = alpha * (2 if t < 55 else 1)
+
+            # Shift t. All six value/derivative pair tables are needed.
+            points = [
+                (frames[(a * u + b * t) % R], derivs[(a * u + b * t) % R])
+                for a, b in l_rows
+            ]
+            value_a0 = [
+                points[0][0][d0] * points[2][0][d2] % P
+                for d0 in range(3)
+                for d2 in range(3)
+            ]
+            deriv_a0 = [
+                points[0][1][d0] * points[2][0][d2] % P
+                for d0 in range(3)
+                for d2 in range(3)
+            ]
+            deriv_a2 = [
+                points[0][0][d0] * points[2][1][d2] % P
+                for d0 in range(3)
+                for d2 in range(3)
+            ]
+            value_b0 = [
+                points[1][0][d1] * points[3][0][d3] % P
+                for d1 in range(3)
+                for d3 in range(3)
+            ]
+            deriv_b1 = [
+                points[1][1][d1] * points[3][0][d3] % P
+                for d1 in range(3)
+                for d3 in range(3)
+            ]
+            deriv_b3 = [
+                points[1][0][d1] * points[3][1][d3] % P
+                for d1 in range(3)
+                for d3 in range(3)
+            ]
+            value_b0 = [_scale_small(x, weight0) for x in value_b0]
+            deriv_b1 = [_scale_small(x, weight0) for x in deriv_b1]
+            deriv_b3 = [_scale_small(x, weight0) for x in deriv_b3]
+
+            # Shift t+64. The B tables vanish after t=8.
+            points1 = [
+                (
+                    frames[(a * u + b * (t + HALF)) % R],
+                    derivs[(a * u + b * (t + HALF)) % R],
+                )
+                for a, b in l_rows
+            ]
+            value_a1 = [
+                points1[0][0][d0] * points1[2][0][d2] % P
+                for d0 in range(3)
+                for d2 in range(3)
+            ]
+            deriv_a1 = [
+                points1[0][1][d0] * points1[2][0][d2] % P
+                for d0 in range(3)
+                for d2 in range(3)
+            ]
+            deriv_a3 = [
+                points1[0][0][d0] * points1[2][1][d2] % P
+                for d0 in range(3)
+                for d2 in range(3)
+            ]
+
+            if has_second:
+                value_b1 = [
+                    points1[1][0][d1] * points1[3][0][d3] % P
+                    for d1 in range(3)
+                    for d3 in range(3)
+                ]
+                deriv_b2 = [
+                    points1[1][1][d1] * points1[3][0][d3] % P
+                    for d1 in range(3)
+                    for d3 in range(3)
+                ]
+                deriv_b4 = [
+                    points1[1][0][d1] * points1[3][1][d3] % P
+                    for d1 in range(3)
+                    for d3 in range(3)
+                ]
+                value_b1 = [_scale_small(x, alpha) for x in value_b1]
+                deriv_b2 = [_scale_small(x, alpha) for x in deriv_b2]
+                deriv_b4 = [_scale_small(x, alpha) for x in deriv_b4]
+
+            a0_tables = [
+                value_a0,
+                deriv_a0,
+                value_a0,
+                deriv_a2,
+                value_a0,
+            ]
+            a1_tables = [
+                value_a1,
+                deriv_a1,
+                value_a1,
+                deriv_a3,
+                value_a1,
+            ]
+            b0_tables = [
+                value_b0,
+                value_b0,
+                deriv_b1,
+                value_b0,
+                deriv_b3,
+            ]
+            if has_second:
+                b1_tables = [
+                    value_b1,
+                    value_b1,
+                    deriv_b2,
+                    value_b1,
+                    deriv_b4,
+                ]
+
+            for channel in range(5):
+                a0 = a0_tables[channel]
+                a1 = a1_tables[channel]
+                b0 = b0_tables[channel]
+                if has_second:
+                    b1 = b1_tables[channel]
+                    a_plus = [(a0[i] + a1[i]) % P for i in range(9)]
+                    a_minus = [(a0[i] - a1[i]) % P for i in range(9)]
+                    b_plus = [(b0[i] + b1[i]) % P for i in range(9)]
+                    b_minus = [(b0[i] - b1[i]) % P for i in range(9)]
+                    acc0 = special0[channel]
+                    acc1 = special1[channel]
+                    for cell, oi in enumerate(out_index):
+                        ai, bi = divmod(cell, 9)
+                        acc0[oi] = (
+                            acc0[oi] + a_plus[ai] * b_plus[bi]
+                        ) % P
+                        acc1[oi] = (
+                            acc1[oi] + a_minus[ai] * b_minus[bi]
+                        ) % P
+                else:
+                    acc0 = common0[channel]
+                    acc1 = common1[channel]
+                    for cell, oi in enumerate(out_index):
+                        ai, bi = divmod(cell, 9)
+                        b = b0[bi]
+                        acc0[oi] = (acc0[oi] + a0[ai] * b) % P
+                        acc1[oi] = (acc1[oi] + a1[ai] * b) % P
+
+    inv2 = pow(2, -1, P)
+    out: list[tuple[int, int]] = []
+    for channel in range(5):
+        for oi in range(81):
+            m00 = (
+                common0[channel][oi]
+                + common1[channel][oi]
+                + special0[channel][oi]
+            ) * inv2 % P
+            m11 = (
+                common0[channel][oi]
+                - common1[channel][oi]
+                + special1[channel][oi]
+            ) * inv2 % P
+            out.append((m00, m11))
+    return out
+
+
 def read_seeds() -> dict[int, list[int]]:
     cases = json.loads((ONE / "checks.json").read_text())["cases"]
     return {
@@ -195,7 +398,7 @@ def main() -> None:
     l_rows = parse_l()
     seeds = read_seeds()
     ordered = sorted(seeds)
-    values = {v: diag_pairs(k_law, l_rows, seeds[v]) for v in ordered}
+    values = {v: diag_pairs_fast(k_law, l_rows, seeds[v]) for v in ordered}
 
     # Optional comparison only; never used to construct U/V.
     reference = {}
@@ -259,11 +462,30 @@ def main() -> None:
                 ) % P
                 mismatches += int(got != values[v][c][sign])
 
-    direct_iterations = len(ordered) * 405 * R * HALF
-    # Conservative direct arithmetic count per loop term:
-    # 8 M (a0,a1,b0,b1 and two products/two scales) and 6 A.
-    direct_m = direct_iterations * 8
-    direct_a = direct_iterations * 6
+    old_iterations = len(ordered) * 405 * R * HALF
+    old_m = old_iterations * 8
+    old_a = old_iterations * 6
+    # Exact two-row construction schedule: u in Z_73 and t=0..63,
+    # sharing the four pair tables across all five channels.  The t+64
+    # branch is evaluated only for t=0..8.
+    fast_m = fast_a = 0
+    for u in range(R):
+        alpha = 2 if u < 55 else 1
+        for t in range(HALF):
+            second = t < 9
+            fast_m += (108 if second else 81) + 5 * 2 * 81
+            fast_a += (990 if second else 810)
+            weight0 = alpha * (2 if t < 55 else 1)
+            fast_a += 27 * (weight0.bit_length() - 1)
+            if second:
+                fast_a += 27 * (alpha.bit_length() - 1)
+    fast_m += 5 * 81 * 2
+    fast_a += 5 * 81 * 4
+    construction_m = 2 * fast_m
+    construction_a = 2 * fast_a
+    replay_m = len(ordered) * fast_m
+    replay_a = len(ordered) * fast_a
+    direct_ops = construction_m + construction_a
     result = {
         "task": "s11-seed-multiplier-referee",
         "p": P,
@@ -284,22 +506,36 @@ def main() -> None:
         "nonzero_U": sum(value != 0 for value in ucoef.values()),
         "nonzero_V": sum(value != 0 for value in vcoef.values()),
         "direct_construction": {
-            "iterations": direct_iterations,
-            "conservative_M": direct_m,
-            "conservative_A": direct_a,
-            "conservative_field_ops": direct_m + direct_a,
-            "scope": "direct residue-pair schedule; no claim of optimal straight-line compilation",
+            "required_seed_rows": [1, 6],
+            "rows_used": 2,
+            "old_seven_seed_iterations": old_iterations,
+            "old_seven_seed_M": old_m,
+            "old_seven_seed_A": old_a,
+            "old_seven_seed_field_ops": old_m + old_a,
+            "fast_construction_M": construction_m,
+            "fast_construction_A": construction_a,
+            "fast_construction_field_ops": direct_ops,
+            "fast_all_seven_replay_M": replay_m,
+            "fast_all_seven_replay_A": replay_a,
+            "fast_all_seven_replay_field_ops": replay_m + replay_a,
+            "improvement_over_old_seven_seed": (old_m + old_a) / direct_ops,
+            "improvement_all_seven_replay": (old_m + old_a) / (replay_m + replay_a),
+            "scope": (
+                "charged public construction of U/V from seeds 1 and 6; "
+                "all seven rows are still evaluated for the public replay check"
+            ),
         },
         "budget_comparison": {
             "p67_trace_circuit_gates": 221250,
             "p67_published_combined_gates": 253538,
             "hundred_x_milestone": 46571,
-            "direct_multiplier_ops_hit_253538": direct_m + direct_a < 253538,
-            "direct_multiplier_ops_hit_46571": direct_m + direct_a < 46571,
+            "advisor_multiplier_gates": 19678662,
+            "direct_multiplier_ops_hit_253538": direct_ops < 253538,
+            "direct_multiplier_ops_hit_46571": direct_ops < 46571,
+            "direct_multiplier_ops_below_advisor": direct_ops < 19678662,
             "note": (
-                "The direct seven-seed construction is far above both budgets; "
-                "the unique public solve is established, but a compiled pair "
-                "circuit under budget is not supplied by this direct schedule."
+                "The optimized two-row schedule is below the advisor's "
+                "19,678,662 gates but still above both circuit budgets."
             ),
         },
         "verdict": (
@@ -308,8 +544,8 @@ def main() -> None:
             "type has rank 2 and nullity 0. The six rotation seeds alone "
             "have rank 1 and nullity 1 (U arbitrary); the unit-1 seed is "
             "necessary. The construction is public and uncalibrated, but "
-            "the direct residue-pair schedule does not reach 253,538 or "
-            "46,571 charged field operations."
+            "the charged two-row construction is 16,604,622 field operations, "
+            "below the advisor's 19,678,662 but above 253,538 and 46,571."
         ),
         "wall_seconds": time.perf_counter() - started,
     }

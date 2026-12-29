@@ -65,20 +65,35 @@
   "nonzero_U": 796,
   "nonzero_V": 795,
   "direct_construction": {
-    "iterations": 13245120,
-    "conservative_M": 105960960,
-    "conservative_A": 79470720,
-    "conservative_field_ops": 185431680,
-    "scope": "direct residue-pair schedule; no claim of optimal straight-line compilation"
+    "required_seed_rows": [
+      1,
+      6
+    ],
+    "rows_used": 2,
+    "old_seven_seed_iterations": 13245120,
+    "old_seven_seed_M": 105960960,
+    "old_seven_seed_A": 79470720,
+    "old_seven_seed_field_ops": 185431680,
+    "fast_construction_M": 8362602,
+    "fast_construction_A": 8242020,
+    "fast_construction_field_ops": 16604622,
+    "fast_all_seven_replay_M": 29269107,
+    "fast_all_seven_replay_A": 28847070,
+    "fast_all_seven_replay_field_ops": 58116177,
+    "improvement_over_old_seven_seed": 11.167473731109325,
+    "improvement_all_seven_replay": 3.19070678031695,
+    "scope": "charged public construction of U/V from seeds 1 and 6; all seven rows are still evaluated for the public replay check"
   },
   "budget_comparison": {
     "p67_trace_circuit_gates": 221250,
     "p67_published_combined_gates": 253538,
     "hundred_x_milestone": 46571,
+    "advisor_multiplier_gates": 19678662,
     "direct_multiplier_ops_hit_253538": false,
     "direct_multiplier_ops_hit_46571": false,
-    "note": "The direct seven-seed construction is far above both budgets; the unique public solve is established, but a compiled pair circuit under budget is not supplied by this direct schedule."
+    "direct_multiplier_ops_below_advisor": true,
+    "note": "The optimized two-row schedule is below the advisor's 19,678,662 gates but still above both circuit budgets."
   },
-  "verdict": "For the full seven ordered seeds all 810 diagonal targets and 1,620 U/V multipliers are uniquely determined: every output type has rank 2 and nullity 0. The six rotation seeds alone have rank 1 and nullity 1 (U arbitrary); the unit-1 seed is necessary. The construction is public and uncalibrated, but the direct residue-pair schedule does not reach 253,538 or 46,571 charged field operations.",
-  "wall_seconds": 12.08409419999225
+  "verdict": "For the full seven ordered seeds all 810 diagonal targets and 1,620 U/V multipliers are uniquely determined: every output type has rank 2 and nullity 0. The six rotation seeds alone have rank 1 and nullity 1 (U arbitrary); the unit-1 seed is necessary. The construction is public and uncalibrated, but the charged two-row construction is 16,604,622 field operations, below the advisor's 19,678,662 but above 253,538 and 46,571.",
+  "wall_seconds": 1.7056975000305101
 }

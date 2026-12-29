@@ -8,8 +8,10 @@ weights, `L0..L3`, and the seven seed vectors reproduces all 2,835
 `(M00,M11)` pairs (5,670 scalar diagonals) with **0 mismatches**.
 
 This is a uniqueness/identifiability result, not a budget win: the direct
-public schedule costs `185,431,680` field operations and therefore does not
-reach either `253,538` or `46,571`.
+public schedule now costs `16,604,622` field operations using only the two
+independent seed rows `(1,6)`.  It is below the advisor's `19,678,662`-gate
+construction and `11.17x` below the previous `185,431,680`-operation
+seven-row replay, but it still does not reach `253,538` or `46,571`.
 
 ## Exact rank equations
 
@@ -82,7 +84,14 @@ are nonzero.
 
 ## Budget comparison
 
-The direct public schedule uses
+The optimized public construction evaluates only the two rows needed by the
+rank-two system and shares the four pair tables across the value and four
+variation channels.  It also uses the exact endpoint support: the `t+64`
+branch is nonzero only for `t=0..8`, so the remaining `55` shifts evaluate
+only the two `B0` products.  These are algebraically identical terms, not
+approximations.
+
+The previous seven-row direct schedule used
 
 ```text
 13,245,120 loop iterations
@@ -91,7 +100,18 @@ The direct public schedule uses
 185,431,680 field operations
 ```
 
-so it exceeds both `253,538` and `46,571`.  The published `221,250`-gate
+The optimized seven-row replay costs `58,116,177` field operations
+(`3.19x` faster), while the two-row `U,V` construction costs
+
+```text
+ 8,362,602 multiplications
+ 8,242,020 additions
+16,604,622 field operations
+```
+
+(`11.17x` below the old seven-row schedule and `1.19x` below the advisor's
+`19,678,662`-gate construction).  It still exceeds both `253,538` and
+`46,571`.  The published `221,250`-gate
 `p67.bin` circuit computes only the trace `a+d` for one seed; it does not
 separate `M00` and `M11`, and running it twice still costs more than
 `253,538` and does not by itself recover the two diagonals.  The
@@ -101,8 +121,9 @@ that is conditional on the coefficient construction.  Thus:
 
 ```text
 unique public identification:       yes, 0 mismatches
-253,538-gate public construction:   not reached by this direct schedule
-46,571-gate public construction:    not reached by this direct schedule
+optimized two-row construction:     16,604,622 field operations
+253,538-gate public construction:   not reached
+46,571-gate public construction:    not reached
 ```
 
 ## Artifacts
