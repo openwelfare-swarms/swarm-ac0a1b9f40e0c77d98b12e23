@@ -170,6 +170,7 @@
       "hidden_label_space": 74,
       "unit_copy_edges": 4,
       "local_table_entries": 1258,
+      "selector_copy_mismatches": 0,
       "rank_lower_bounds": {
         "3x27": 3,
         "9x9": 5

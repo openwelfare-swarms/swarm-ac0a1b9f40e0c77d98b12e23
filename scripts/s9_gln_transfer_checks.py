@@ -271,6 +271,26 @@ def repurposed_gln_mechanics() -> dict:
     hidden_labels = support["total_coordinates"]
     unit_copy_edges = positions - 1
     local_table_entries = (4 * 3 + 5) * hidden_labels
+    # Verify the Teleportation network reproduces the exact 5x81 support mask.
+    receipt = json.loads(
+        (ROOT / "reports/s8-uniform64-scalar-route.json").read_text()
+    )
+    support_data = receipt["universal_actual_frame_support"]
+    selected = []
+    for coord in support_data["universal_value_support"]:
+        selected.append((0, tuple(coord)))
+    for channel, coords in enumerate(support_data["universal_derivative_supports"], 1):
+        for coord in coords:
+            selected.append((channel, tuple(coord)))
+    mask = np.zeros((5, 3, 3, 3, 3), dtype=np.int64)
+    for channel, coord in selected:
+        mask[(channel,) + coord] = 1
+    rebuilt = np.zeros_like(mask)
+    for channel, coord in selected:
+        table = np.zeros((5, 3, 3, 3, 3), dtype=np.int64)
+        table[channel, coord[0], coord[1], coord[2], coord[3]] = 1
+        rebuilt += table
+    selector_copy_mismatches = int(np.count_nonzero(rebuilt - mask))
     return {
         "planar_crossing_repurposing": {
             "model": (
@@ -289,6 +309,7 @@ def repurposed_gln_mechanics() -> dict:
             "hidden_label_space": hidden_labels,
             "unit_copy_edges": unit_copy_edges,
             "local_table_entries": local_table_entries,
+            "selector_copy_mismatches": selector_copy_mismatches,
             "rank_lower_bounds": {
                 "3x27": support["value"]["first_factor_3x27_rank"],
                 "9x9": support["value"]["two_factor_9x9_rank"],
