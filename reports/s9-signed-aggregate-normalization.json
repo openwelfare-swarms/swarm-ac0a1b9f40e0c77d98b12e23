@@ -12,7 +12,7 @@
     "mismatches": 0,
     "inconsistent_rref": false,
     "backend": "flint.fmpz_mod_mat",
-    "wall_seconds": 0.012697099999058992
+    "wall_seconds": 0.012453699950128794
   },
   "p67_c7": {
     "d": 2,
@@ -26,7 +26,7 @@
     "mismatches": 0,
     "inconsistent_rref": false,
     "backend": "flint.fmpz_mod_mat",
-    "wall_seconds": 0.00023300002794712782
+    "wall_seconds": 0.00022740004351362586
   },
   "s133_c": {
     "d": 22,
@@ -40,7 +40,7 @@
     "mismatches": 0,
     "inconsistent_rref": false,
     "backend": "flint.fmpz_mod_mat",
-    "wall_seconds": 4.97570310003357
+    "wall_seconds": 8.141787100001238
   },
   "s133_c_first_coefficients": [
     5124853126523390395,
@@ -261,6 +261,16 @@
     "terminal_pair_is_rank_one": true,
     "scope": "Exact even-depth pullback of the nonuniform feeder; removes the S7 rank-one obstruction without enumerating r^2 residues. The weighted frame sum itself still has to be evaluated."
   },
+  "p67_raw_two_axis_K4_contraction": {
+    "direct_pair_mismatches": 0,
+    "direct_pair_entries": 6561,
+    "contracted_pair_rank": 81,
+    "contracted_vs_S_square_mismatches": 6457,
+    "direct_value_nonzero": 79,
+    "axis_operations_per_index": 2874,
+    "axis_operations_total": 419604,
+    "scope": "Exact raw-form two-axis K^tensor4 contraction. It computes the weighted pair of Phi(s,t) and Phi(s,-t), not the one-leg sum S."
+  },
   "advisor_v2_package": {
     "hashes_ok": true,
     "hashes": [
@@ -346,5 +356,5 @@
       }
     }
   },
-  "wall_seconds": 13.017220300040208
+  "wall_seconds": 18.579609699954744
 }

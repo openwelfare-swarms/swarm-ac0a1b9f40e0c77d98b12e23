@@ -29,6 +29,7 @@ import numpy as np
 
 
 ROOT = Path(__file__).resolve().parents[1]
+CHAIR = ROOT.parent / "majorplayer-chair"
 PACKAGE_CANDIDATES = (
     Path("/tmp/advisor-k-law-complete-package"),
     ROOT / ".workflow-probes/advisor-k-law-complete-package",
@@ -729,6 +730,121 @@ def cR_s7_bundle_receipt() -> dict:
     }
 
 
+def p67_raw_two_axis_contraction() -> dict:
+    """Apply K^tensor4 to the two separable axis sums for the raw feeder."""
+    import s5_fourpoint_matrix_circuit as fp
+
+    frame = fp.load_fixture("p67")
+    p, r, frames, K = frame["p"], frame["r"], frame["F"], frame["K"]
+    raw = json.loads(
+        (
+            CHAIR
+            / "artifacts/finite-ring-tables-67-313-16693/table_67_73.json"
+        ).read_text()
+    )
+    forms = np.asarray(raw["L_raw"], dtype=np.int64)
+    pairs = list(combinations_with_replacement(range(3), 2))
+    weights = (1 + (np.arange(r) < 55)).astype(np.int64)
+
+    def v2(x):
+        return np.asarray(
+            [int(x[i]) * int(x[j]) % p for i, j in pairs],
+            dtype=np.int64,
+        )
+
+    def axis_sum(column: int) -> np.ndarray:
+        total = np.zeros(6**4, dtype=np.int64)
+        for index in range(r):
+            factors = [
+                v2(frames[(int(forms[i, column]) * index) % r])
+                for i in range(4)
+            ]
+            factors[0] = factors[0] * weights[index] % p
+            tensor = np.einsum(
+                "a,b,c,d->abcd", *factors, dtype=np.int64
+            ).reshape(-1)
+            total = (total + tensor) % p
+        return total
+
+    left = axis_sum(0)
+    right = axis_sum(1)
+    tensor = np.einsum(
+        "abcd,efgh->abcdefgh",
+        left.reshape([6] * 4),
+        right.reshape([6] * 4),
+        dtype=np.int64,
+    )
+    axes = [("p", index) for index in range(4)] + [
+        ("q", index) for index in range(4)
+    ]
+    for index in range(4):
+        left_axis = axes.index(("p", index))
+        right_axis = axes.index(("q", index))
+        tensor = (
+            np.tensordot(
+                tensor, K, axes=([left_axis, right_axis], [2, 3])
+            )
+            % p
+        )
+        remaining = [
+            axis
+            for position, axis in enumerate(axes)
+            if position not in (left_axis, right_axis)
+        ]
+        axes = remaining + [("o", 0, index), ("o", 1, index)]
+    order = sorted(
+        range(len(axes)), key=lambda position: (axes[position][1], axes[position][2])
+    )
+    contracted = np.transpose(tensor, order).reshape(81, 81) % p
+
+    def phi(s: int, t: int, sign: int) -> np.ndarray:
+        value = np.ones(1, dtype=np.int64)
+        for i in range(4):
+            address = (
+                int(forms[i, 0]) * s + sign * int(forms[i, 1]) * t
+            ) % r
+            value = np.multiply.outer(value, frames[address]).reshape(-1)
+        return value % p
+
+    direct_pair = np.zeros((81, 81), dtype=np.int64)
+    direct_value = np.zeros(81, dtype=np.int64)
+    for s in range(r):
+        for t in range(r):
+            coeff = weights[s] * weights[t] % p
+            plus = phi(s, t, 1)
+            minus = phi(s, t, -1)
+            direct_pair = (direct_pair + coeff * np.outer(plus, minus)) % p
+            direct_value = (direct_value + coeff * plus) % p
+
+    pair_mismatches = int(np.count_nonzero((contracted - direct_pair) % p))
+    square_mismatches = int(
+        np.count_nonzero(
+            (contracted - np.outer(direct_value, direct_value)) % p
+        )
+    )
+    if pair_mismatches:
+        raise AssertionError(("two-axis pair mismatch", pair_mismatches))
+    # Cost of the two axis accumulations, excluding the fixed K4 contraction:
+    # 4 V2s (24 M), one weight scale (6 M), and 6^2+6^3+6^4 outer products
+    # (1,548 M) plus 6^4 accumulations (1,296 A) per evaluated axis index.
+    axis_ops_per_index = 24 + 6 + 1548 + 1296
+    return {
+        "direct_pair_mismatches": pair_mismatches,
+        "direct_pair_entries": 81 * 81,
+        "contracted_pair_rank": int(
+            np.linalg.matrix_rank(contracted.astype(np.int64))
+        ),
+        "contracted_vs_S_square_mismatches": square_mismatches,
+        "direct_value_nonzero": int(np.count_nonzero(direct_value)),
+        "axis_operations_per_index": axis_ops_per_index,
+        "axis_operations_total": axis_ops_per_index * (2 * r),
+        "scope": (
+            "Exact raw-form two-axis K^tensor4 contraction. It computes the "
+            "weighted pair of Phi(s,t) and Phi(s,-t), not the one-leg sum S."
+        ),
+    }
+
+
 def v2_package_summary() -> dict:
     """Replay v2 hashes and report its optimized totals alongside c_R."""
     v2 = PACKAGE / "signed-aggregate-S37-S133-v2"
@@ -806,6 +922,7 @@ def main() -> None:
     p67_prepull = p67_cR_s7_prepull()
     s133_prepull = s133_cR_s7_even_depth()
     composition_bundle = cR_s7_bundle_receipt()
+    raw_two_axis = p67_raw_two_axis_contraction()
     v2 = v2_package_summary()
     receipt = {
         "task": "s9-signed-aggregate-normalization",
@@ -818,6 +935,7 @@ def main() -> None:
         "cR_s7_composition_bundle": composition_bundle,
         "p67_cR_s7_prepull_repair": p67_prepull,
         "s133_cR_s7_even_depth": s133_prepull,
+        "p67_raw_two_axis_K4_contraction": raw_two_axis,
         "advisor_v2_package": v2,
         "wall_seconds": time.perf_counter() - started,
     }
@@ -846,6 +964,10 @@ def main() -> None:
         "p67_s7_prepull_mismatches": p67_prepull["prepull_terminal_mismatches"],
         "s133_s7_chosen_depth": s133_prepull["chosen_even_depth_steps"],
         "s133_s7_pull_scalar": s133_prepull["pull_scalar"],
+        "p67_two_axis_pair_mismatches": raw_two_axis["direct_pair_mismatches"],
+        "p67_two_axis_vs_S_square_mismatches": raw_two_axis[
+            "contracted_vs_S_square_mismatches"
+        ],
         "advisor_update": s133["advisor_update_factors"],
         "advisor_v2_hashes_ok": v2["hashes_ok"],
         "advisor_v2_S37_field_ops_log2": v2["counts"]["S37"]["field_ops_log2"],

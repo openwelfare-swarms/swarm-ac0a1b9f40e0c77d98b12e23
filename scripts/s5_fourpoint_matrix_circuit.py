@@ -423,6 +423,9 @@ def run_matrix_circuit(
     frame: dict[str, Any],
     C: np.ndarray,
     U: np.ndarray,
+    weight_s: np.ndarray | None = None,
+    weight_t: np.ndarray | None = None,
+    verify_coverage: bool = True,
 ) -> dict[str, Any]:
     p, r, F, D, K = (
         frame["p"],
@@ -432,6 +435,14 @@ def run_matrix_circuit(
         frame["K"],
     )
     a, b, c, d = frame["a"], frame["b"], frame["c"], frame["d"]
+    if weight_s is None:
+        weight_s = np.ones(r, dtype=np.int64)
+    if weight_t is None:
+        weight_t = np.ones(r, dtype=np.int64)
+    weight_s = np.asarray(weight_s, dtype=np.int64) % p
+    weight_t = np.asarray(weight_t, dtype=np.int64) % p
+    if weight_s.shape != (r,) or weight_t.shape != (r,):
+        raise ValueError("axis weights must have length r")
     de = (U * D).sum(axis=1) % p
     T = np.array(
         [np.prod(F[:, q], axis=1) for q in QUART], dtype=np.int64
@@ -458,7 +469,7 @@ def run_matrix_circuit(
     ab = pow(a, -1, r)
     bb = pow(b, -1, r)
     half = pow(2, -1, r)
-    seen = np.zeros((r, r), dtype=np.int64)
+    seen = np.zeros((r, r), dtype=np.int64) if verify_coverage else None
     output = np.zeros((4, r, 3, 3, 3), dtype=np.int64)
     wrap_log: list[dict[str, Any]] = []
     for e in range(2):
@@ -476,8 +487,11 @@ def run_matrix_circuit(
             t = y * bb % r
             keepx = (x >= 0) & (x < r)
             keepy = (y >= 0) & (y < r)
-            i, j, kidx = np.nonzero(keepx[:, None, :] & keepy[None, :, :])
-            np.add.at(seen, (s[i, kidx], t[j, kidx]), 1)
+            if verify_coverage:
+                i, j, kidx = np.nonzero(
+                    keepx[:, None, :] & keepy[None, :, :]
+                )
+                np.add.at(seen, (s[i, kidx], t[j, kidx]), 1)
             Y = (
                 np.einsum(
                     "iabcrth,xa,zc,xzt->xzibrh",
@@ -489,8 +503,18 @@ def run_matrix_circuit(
                 )
                 % p
             )
-            V = F[t] * keepy[:, :, None]
-            Vd = D[t] * keepy[:, :, None]
+            V = (
+                F[t]
+                * weight_t[t][:, :, None]
+                * keepy[:, :, None]
+                % p
+            )
+            Vd = (
+                D[t]
+                * weight_t[t][:, :, None]
+                * keepy[:, :, None]
+                % p
+            )
             H4 = T[H]
             for ch in range(4):
                 Tf = (
@@ -530,6 +554,9 @@ def run_matrix_circuit(
                         ]
                     ) % p
                 value = matrix_value_contraction(M, Y, p)
+                value = (
+                    value * weight_s[s][:, :, None, None, None] % p
+                )
                 np.add.at(output[ch], s[keepx], value[keepx])
             wrap_log.append(
                 {
@@ -539,7 +566,9 @@ def run_matrix_circuit(
                     "valid_triples": int(len(i)),
                 }
             )
-    coverage_mismatches = int(np.count_nonzero(seen != 1))
+    coverage_mismatches = (
+        int(np.count_nonzero(seen != 1)) if verify_coverage else 0
+    )
     A_mismatches = np.zeros(4, dtype=np.int64)
     S_mismatches = np.zeros(5, dtype=np.int64)
     sgrid = np.arange(r, dtype=np.int64)[:, None]
@@ -549,9 +578,13 @@ def run_matrix_circuit(
         (a * sgrid + b * tgrid) % r,
         (c * sgrid + d * tgrid) % r,
     ]
+    grid_weight = weight_s[:, None] * weight_t[None, :] % p
     for ch in range(4):
         rows = [(D if ch == z + 1 else F)[idx] for z, idx in enumerate(indices)]
-        ref = np.einsum("stj,stg,sti->sjgi", *rows, optimize=True) % p
+        ref = (
+            np.einsum("st,stj,stg,sti->sjgi", grid_weight, *rows, optimize=True)
+            % p
+        )
         A_mismatches[ch] = np.count_nonzero(ref != output[ch] % p)
     grid = np.broadcast_arrays(sgrid, tgrid, (a * sgrid + b * tgrid) % r, (c * sgrid + d * tgrid) % r)
     S = np.zeros((5, 3, 3, 3, 3), dtype=np.int64)
@@ -566,7 +599,15 @@ def run_matrix_circuit(
             % p
         )
         v = [(D if channel == z + 1 else F)[grid[z]] for z in range(4)]
-        ref = np.einsum("sti,stj,stk,stl->ijkl", *v, optimize=True) % p
+        ref = (
+            np.einsum(
+                "st,sti,stj,stk,stl->ijkl",
+                grid_weight,
+                *v,
+                optimize=True,
+            )
+            % p
+        )
         S_mismatches[channel] = np.count_nonzero(ans != ref)
         S[channel] = ans
     a_digest = hashlib.sha256(output.astype("<i8").tobytes()).hexdigest()

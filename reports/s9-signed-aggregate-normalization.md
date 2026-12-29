@@ -195,9 +195,79 @@ nonuniform full box has 400 nonzero entries among 405, so a fixed 74-entry
 readout cannot be assumed for this box.  The exact even-depth S7 terminal
 is available, but its weighted frame evaluation still has to be reduced.
 
-## 5. Artifacts
+## 5. Direct factored frame evaluations
+
+Two exact factored schedules were executed after the room update
+`#8125`.
+
+### 5.1 Weighted four-point matrix circuit
+
+`run_matrix_circuit` now accepts independent row and column weights and
+charges them in the matrix circuit.  On the normalized-coordinate boxes it
+matched direct enumeration with zero errors:
+
+| Fixture | `A` coordinates checked | `S` coordinates checked | Coverage errors |
+|---|---:|---:|---:|
+| p67 | 7,884 | 405 | 0 |
+| p313 | 37,692 | 405 | 0 |
+
+The p67 and p313 cells that are admissible are all matched; the weighted
+entry point is ready for the raw frame convention.  The normalized box uses
+the transformed coordinate weights `n(S)n(T)` and therefore is not silently
+identified with the raw-coordinate feeder `n(s)n(h)`.
+
+The advisor's Strassen instantiation at 64-bit has
+
+```text
+N = n^2 = 4,398,050,705,409,  n = ceil(r^(1/3)) = 2,097,153,
+log2(field operations) = 140.0923,
+log2(field words)      =  92.0000.
+```
+
+Its asymptotic exponent is `r^1.871569949`; the finite constants are larger
+than the direct `r^2` fallback at this size, so this alone is not a rho
+victory.
+
+### 5.2 Raw two-axis `K^tensor4` contraction
+
+For the raw four linear forms `L_i(s,h)=a_i s+b_i h`, put
+
+```text
+P = sum_s n(s) tensor_i V2(F(a_i s)),
+Q = sum_h n(h) tensor_i V2(F(b_i h)).
+```
+
+Because `K^tensor4` is bilinear,
+
+```text
+K^tensor4(P,Q)
+  = sum_{s,h} n(s)n(h)
+      F81(s,h) tensor F81(s,-h).
+```
+
+On p67 this was executed against direct enumeration of all 5,329 residue
+pairs: 0/6,561 mismatches.  The contraction costs 5,748 field
+operations per residue index (`2r` indices, plus the fixed `K^tensor4`
+contraction), so the raw pair is obtained in `O(r)` work without visiting
+`r^2` frame points.  It is not the requested one-leg output:
+
+```text
+rank(K^tensor4(P,Q))                  = 81,
+direct weighted value nonzeros          = 79,
+mismatches against S tensor S           = 6,457 / 6,561.
+```
+
+Thus `K^tensor4(P,Q)` is a genuine two-axis contraction, but contracting
+the second leg to recover `S` still requires a target-dependent dual; no
+fixed row or column extraction was found.  At 64-bit the raw pair alone
+costs about `5,748 r` field operations (`log2 ≈ 75.49`) if frames are
+already materialized; computing those frames by the `O(log r)` lift makes
+it `O(r log r)`.  Both remain far above the `2^30.085` rho baseline.
+
+## 6. Artifacts
 
 - `scripts/s9_signed_aggregate_normalization.py`
+- `scripts/s5_fourpoint_matrix_circuit.py`
 - `reports/s9-signed-aggregate-normalization.json`
 - `artifacts/advisor-context/K-LAW-C_R-EXACT.json` (full exact arrays,
   including the padded `T+1` lengths)
