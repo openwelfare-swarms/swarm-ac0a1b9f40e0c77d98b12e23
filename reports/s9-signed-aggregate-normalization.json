@@ -1,0 +1,225 @@
+{
+  "task": "s9-signed-aggregate-normalization",
+  "p67_c6": {
+    "d": 2,
+    "b": 6,
+    "p": 67,
+    "rmax": 18,
+    "rank": 10,
+    "rows": 10,
+    "folded_classes": 10,
+    "nonzero_c": 10,
+    "mismatches": 0,
+    "inconsistent_rref": false,
+    "backend": "flint.fmpz_mod_mat",
+    "wall_seconds": 0.015518800006248057
+  },
+  "p67_c7": {
+    "d": 2,
+    "b": 7,
+    "p": 67,
+    "rmax": 18,
+    "rank": 10,
+    "rows": 10,
+    "folded_classes": 10,
+    "nonzero_c": 10,
+    "mismatches": 0,
+    "inconsistent_rref": false,
+    "backend": "flint.fmpz_mod_mat",
+    "wall_seconds": 0.0003848000196740031
+  },
+  "s133_c": {
+    "d": 22,
+    "b": 6,
+    "p": 9223372037854778803,
+    "rmax": 258,
+    "rank": 252,
+    "rows": 2300,
+    "folded_classes": 2300,
+    "nonzero_c": 252,
+    "mismatches": 0,
+    "inconsistent_rref": false,
+    "backend": "flint.fmpz_mod_mat",
+    "wall_seconds": 4.891883299977053
+  },
+  "s133_c_first_coefficients": [
+    5124853126523390395,
+    8694555341447767190,
+    3832194824744517134,
+    4333384151299015537,
+    4398541264664956174,
+    9138891500825153686,
+    4951765725591564932,
+    2572061760121770088,
+    1366812225599306569,
+    4286698507500491342,
+    5116708270165165762,
+    9160557508670265866
+  ],
+  "p67_weighted_checks": [
+    {
+      "cap": 309,
+      "pointwise_mismatches": 0,
+      "G_equals_G0": true,
+      "readout": {
+        "available": true,
+        "ok": true,
+        "G_sha256": "3b801854dbb5431cc4cb2f31d7da6c3645b6458f8bb335badf0849455f806a5a",
+        "value80": 34,
+        "nonzero_weights": 5329,
+        "mismatches": 0
+      },
+      "U": [
+        309,
+        69,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "b": [
+        7,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    {
+      "cap": 256,
+      "pointwise_mismatches": 0,
+      "G_equals_G0": true,
+      "readout": {
+        "available": true,
+        "ok": true,
+        "G_sha256": "3b801854dbb5431cc4cb2f31d7da6c3645b6458f8bb335badf0849455f806a5a",
+        "value80": 34,
+        "nonzero_weights": 5329,
+        "mismatches": 0
+      },
+      "U": [
+        256,
+        69,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "b": [
+        7,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    }
+  ],
+  "s133_weighted_ledger": {
+    "bounds": [
+      128,
+      24,
+      16,
+      16,
+      16,
+      16
+    ],
+    "Rmax": 258,
+    "sigma": 12,
+    "Hp": 22,
+    "stages": [
+      {
+        "u": 128,
+        "v": 24,
+        "U": 257,
+        "V": 49,
+        "Hp": 22,
+        "cp_A": 967966,
+        "cp_words": 328900,
+        "dot_H": 234518476754856125024416881873703410,
+        "dot_H2": 4302035356431609762458165137270944060,
+        "sign_rows": 222673317085472164157412142865265,
+        "peak_words": 84411024294542666153526266714457865
+      },
+      {
+        "u": 24,
+        "v": 16,
+        "U": 49,
+        "V": 33,
+        "Hp": 22,
+        "cp_A": 967966,
+        "cp_words": 328900,
+        "dot_H": 484089282733252128486260,
+        "dot_H2": 7505114520216067227277280,
+        "sign_rows": 858478958817125100,
+        "peak_words": 99809223203402673434500
+      },
+      {
+        "u": 16,
+        "v": 16,
+        "U": 33,
+        "V": 33,
+        "Hp": 22,
+        "cp_A": 967966,
+        "cp_words": 328900,
+        "dot_H": 7730395393231234107900,
+        "dot_H2": 112772699643623285921940,
+        "sign_rows": 780512175396135,
+        "peak_words": 1410625177179090654535
+      },
+      {
+        "u": 16,
+        "v": 16,
+        "U": 33,
+        "V": 33,
+        "Hp": 22,
+        "cp_A": 967966,
+        "cp_words": 328900,
+        "dot_H": 7730395393231234107900,
+        "dot_H2": 112772699643623285921940,
+        "sign_rows": 780512175396135,
+        "peak_words": 1410625177179090654535
+      },
+      {
+        "u": 16,
+        "v": 16,
+        "U": 33,
+        "V": 33,
+        "Hp": 22,
+        "cp_A": 967966,
+        "cp_words": 328900,
+        "dot_H": 7730395393231234107900,
+        "dot_H2": 112772699643623285921940,
+        "sign_rows": 780512175396135,
+        "peak_words": 1410625177179090654535
+      }
+    ],
+    "stage_dot_H_sum": 234518476755363405493329827704513370,
+    "stage_dot_H2_sum": 4302035356439453195077312074355987160,
+    "stage_peak_words": 84411024294542666153526266714457865,
+    "endpoint_A": 2991123386785883072333049811102036844754096,
+    "endpoint_peak_words": 187182785207387403397493211742672931785746,
+    "visits": 85070591847040420463292169728720607921,
+    "readout_405": {
+      "M": 39557825208873795516855869904527448097913,
+      "A": 34453589698051370288781638559508606687117
+    },
+    "readout_74": {
+      "M": 11399459307503416343506161724320926876062,
+      "A": 6295223796680991115431930379302085465597
+    },
+    "projected_405_total_ops": 3065139103728164677591882396878147255526286,
+    "projected_74_total_ops": 3008822371925423919245182980517734213082915,
+    "advisor_update_factors": {
+      "S37_reduction_factor": 740,
+      "S133_reduction_factor": 73,
+      "S133_radix_storage_reduction_factor": 191350,
+      "status": "advisor_reported_projection_only"
+    },
+    "scope": "c_R-normalized weighted stage ledger with support Rmax=258; endpoint/readout still use the literal radix visits r^2, which must be replaced by the K_D/seed-aggregation interface."
+  },
+  "wall_seconds": 12.498695000016596
+}
