@@ -1,0 +1,81 @@
+{
+  "N": 128,
+  "all_checks_passed": true,
+  "charged_p37_style_extension": {
+    "T_M": 101898,
+    "matrix_apply_A": 292187,
+    "matrix_apply_M": 288614,
+    "obstruction": "nonuniform weights destroy the p37 79-row/rank-55 collapse: 219 exact oriented matrices have average rank 367.3 and average 385.3 unique rows; the direct p37-style extension costs 683,919 gates before row generation",
+    "origin_gates": 5,
+    "pair_sum_A": 1215,
+    "total_A": 293407,
+    "total_M": 390512,
+    "total_gates": 683919,
+    "vs_253538": 0.371
+  },
+  "exact_oriented_matrices": {
+    "count": 219,
+    "dest_nonzero": 87956,
+    "multiplicities": {
+      "1": 216,
+      "2": 3
+    },
+    "rank_avg": 367.301,
+    "rank_max": 405,
+    "rank_min": 193,
+    "rank_sum": 80439,
+    "terms_unique": 288614,
+    "unique_rows_avg": 385.311,
+    "unique_rows_max": 405,
+    "unique_rows_min": 235,
+    "unique_rows_sum": 84383
+  },
+  "group_size": 24,
+  "instance": "reports/s12-p67-instance.json",
+  "instance_sha256": "e81177af35615db939cfbe6ca4494b28bf1df6e45829a7958728be0c40e5050d",
+  "orbits": {
+    "nonzero": 222,
+    "origin": 1,
+    "total": 223
+  },
+  "p": 67,
+  "r": 73,
+  "seven_seed_replay": [
+    {
+      "mismatches": 0,
+      "nonzero": 399,
+      "unit": 1
+    },
+    {
+      "mismatches": 0,
+      "nonzero": 397,
+      "unit": 6
+    },
+    {
+      "mismatches": 0,
+      "nonzero": 397,
+      "unit": 19
+    },
+    {
+      "mismatches": 0,
+      "nonzero": 397,
+      "unit": 25
+    },
+    {
+      "mismatches": 0,
+      "nonzero": 397,
+      "unit": 48
+    },
+    {
+      "mismatches": 0,
+      "nonzero": 397,
+      "unit": 54
+    },
+    {
+      "mismatches": 0,
+      "nonzero": 397,
+      "unit": 67
+    }
+  ],
+  "task": "s12-p67-orbit-projection"
+}
