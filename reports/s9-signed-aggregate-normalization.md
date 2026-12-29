@@ -112,6 +112,26 @@ readout must not be mistaken for an unavoidable lower bound:
   `s = 6,561` and costs `393,633` field operations, with only `81` frame
   evaluations.
 
+Exact earlier receipts for the two named breakthroughs:
+
+- **Four-point matrix circuit:** `artifacts/advisor-bundles/finite-ring-circuit/finite-ring-circuit.zip`
+  (SHA `5ca692cb...`), replayed in `scripts/s5_fourpoint_matrix_circuit.py`
+  and `reports/s5-fourpoint-matrix-circuit.md`.  The advisor verifier checks
+  16 fixtures, 27,000 A coordinates, 6,480 S coordinates, both K-law
+  variations and the four-point identity; our actual p67/p313 runs execute
+  the three-index matrix schedule against direct enumeration, and p15 uses
+  the direct oracle with the Strassen cost projection
+  `O(r^{(2/3)log_2 7}) = O(r^{1.871570})`.
+- **Orbit initializer replacing radix-six:**
+  `artifacts/advisor-bundles/orbit-initializer-d9shhGdz/orbit-initializer.zip`
+  (SHA `7b1733f7...`), replayed by `seed.py` and `audit.py`.  It visits one
+  nonzero reflection representative per orbit and shares the three cyclic
+  positions `(x, omega*x, omega^2*x)` between the two cube roots; both roots
+  pass every 33-coordinate seed/readout check at depths 0-64 with random
+  reflection controls.  The charged totals are `4023/4267` (p67),
+  `18385/19449` (p313), `872680/922776` (p15) for one root / both roots,
+  i.e. `Theta(r + log p)` field operations, not `o(sqrt r)`.
+
 Those routes prove that the `r^2` plane/readout is eliminable in principle.
 At 64-bit the direct `O(r)` route is still `~2^63` field ops, and the
 `s6` one-direction test leaves the two-dimensional/fourfold terminal
