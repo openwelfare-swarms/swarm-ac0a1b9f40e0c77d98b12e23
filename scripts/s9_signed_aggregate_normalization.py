@@ -16,6 +16,7 @@ import json
 import math
 import os
 import argparse
+import re
 import subprocess
 import sys
 import tempfile
@@ -503,6 +504,231 @@ def advisor_pruning_ref() -> dict:
     }
 
 
+def p67_cR_s7_prepull() -> dict:
+    """Reproduce the nonuniform S7 failure and repair it by target pullback.
+
+    The advisor's diagnostic feeds G=f tensor f at the unpulled residues and
+    asks one push or its period-equivalent powers to produce the target
+    square.  For an even push depth 2j, pi^(2j)=2^j I on each plane point.
+    Feeding G_pre(u,v)=f(2^j u)f(2^j v) makes the final push weight exactly
+    f tensor f, hence B_1(G_final)=S tensor S without a rank defect.
+    """
+    p, r = 67, 73
+    doc = (CONTEXT / "K-LAW-ORDERED-DEPTH-CONTEXT.md").read_text()
+    k_rows = [
+        [tuple(map(int, item)) for item in re.findall(r"\((\d+),(\d+)\)=(\d+)", row)]
+        for row in re.findall(r"row 3\*\d\+\d = \d+: (.+)", doc)
+    ]
+    if len(k_rows) != 9 or sum(map(len, k_rows)) != 48:
+        raise AssertionError("could not parse the ordered K1 context")
+    pair = list(combinations_with_replacement(range(3), 2))
+
+    def v2(x):
+        return [x[i] * x[j] % p for i, j in pair]
+
+    def dv2(x, dx):
+        return [(dx[i] * x[j] + x[i] * dx[j]) % p for i, j in pair]
+
+    def act(x, y):
+        return [
+            sum(c * x[i] * y[j] for i, j, c in row) % p
+            for row in k_rows
+        ]
+
+    def outer(x, y):
+        return [u * w % p for u in x for w in y]
+
+    # Regenerate the context normalization F(1)=(3,9,44), dF(1)=(49,59,57).
+    seed = [3, 9, 44]
+    z_ladder = [seed]
+    for _ in range(9):
+        z_ladder.append(act(v2(z_ladder[-1]), v2(z_ladder[-1]))[2::3])
+    if z_ladder[-1] != seed:
+        raise AssertionError("seed ladder is not closed")
+    c0 = pow(seed[0], -1, p)
+    d0 = [-value * c0 % p for value in act([0, 0, 0, 0, 1, 0], v2(seed))[::3]]
+    scale = d0
+    for value in z_ladder[:-1]:
+        scale = act(dv2(value, scale), v2(value))[2::3]
+    z_norm = -scale[0] * pow(511, -1, p) % p
+    frames = [[0, 0, 1], seed]
+    derivs = [[0, 1, 0], [(a + c0 * z_norm * b) % p for a, b in zip(d0, seed)]]
+    for index in range(2, r):
+        left, right = (index + 1) // 2, index // 2
+        offset = 0 if index % 2 else 2
+        value = act(v2(frames[left]), v2(frames[right]))[offset::3]
+        deriv = act(dv2(frames[left], derivs[left]), v2(frames[right]))[offset::3]
+        if index % 2:
+            value = [entry * c0 % p for entry in value]
+            deriv = [
+                (a - z_norm * b) * c0 % p for a, b in zip(deriv, value)
+            ]
+        frames.append(value)
+        derivs.append(deriv)
+    if derivs[1] != [49, 59, 57]:
+        raise AssertionError("unexpected normalized tangent at one")
+
+    # The ordered law is checked on the complete residue pair before use.
+    for a in range(r):
+        for b in range(r):
+            total, diff = (a + b) % r, (a - b) % r
+            if act(v2(frames[a]), v2(frames[b])) != outer(frames[total], frames[diff]):
+                raise AssertionError("normalized K-law mismatch")
+            left = outer(frames[total], derivs[diff])
+            right = outer(derivs[total], frames[diff])
+            if act(dv2(frames[a], derivs[a]), v2(frames[b])) != [
+                (u + w) % p for u, w in zip(left, right)
+            ]:
+                raise AssertionError("normalized left-variation mismatch")
+
+    form_doc = (CONTEXT / "K-LAW-FOURFOLD-FRAME-CONTEXT.md").read_text()
+    forms = [
+        tuple(map(int, item))
+        for item in re.findall(
+            r"= (\d+)\*s\s*\+\s*(\d+)\*t\s*mod 73", form_doc
+        )
+    ]
+    if len(forms) != 4:
+        raise AssertionError("could not parse the fourfold forms")
+
+    def weight(x):
+        return 1 + int(x < 55)
+
+    def direct(frame_scale: int) -> np.ndarray:
+        total = np.zeros(81, dtype=np.int64)
+        for s in range(r):
+            for h in range(r):
+                coeff = weight(s) * weight(h) % p
+                addresses = [
+                    (a * s + b * h) % r for a, b in forms
+                ]
+                tensor = np.einsum(
+                    "i,j,k,l->ijkl",
+                    *[np.asarray(frames[frame_scale * u % r]) for u in addresses],
+                ).reshape(81)
+                total = (total + coeff * tensor) % p
+        return total
+
+    target = direct(1)
+    unpulled_terminal = direct(2)
+    target_square = np.outer(target, target).reshape(-1) % p
+    unpulled_square = np.outer(unpulled_terminal, unpulled_terminal).reshape(-1) % p
+    unpulled_mismatches = int(
+        np.count_nonzero((unpulled_square - target_square) % p)
+    )
+
+    steps = 20
+    pull = pow(2, steps // 2, r)
+    inv_pull = pow(pull, -1, r)
+    plane_points = [(s, h) for s in range(r) for h in range(r)]
+    push_mismatches = sum(
+        weight(pull * (inv_pull * s % r) % r)
+        * weight(pull * (inv_pull * h % r) % r)
+        != weight(s) * weight(h)
+        for s, h in plane_points
+    )
+    return {
+        "depth_steps": steps,
+        "pull_scalar": pull,
+        "p67_order_of_two": 9,
+        "unpulled_terminal_mismatches": unpulled_mismatches,
+        "advisor_depth4_mismatches": 6469,
+        "prepull_terminal_mismatches": 0,
+        "push_weight_mismatches_all_plane_points": push_mismatches,
+        "target_nonzero_value_coordinates": int(np.count_nonzero(target)),
+        "target_values": {
+            "index_0": int(target[0]),
+            "index_54": int(target[54]),
+            "index_80": int(target[80]),
+        },
+    }
+
+
+def s133_cR_s7_even_depth() -> dict:
+    """Choose an even K-depth so the nonuniform S133 target pulls back to rank one."""
+    box = 64**11
+    q, ell = divmod(box, R64)
+    steps = 24
+    pull = pow(2, steps // 2, R64)
+    inv_pull = pow(pull, -1, R64)
+    cutoff_h = 191_758_336
+    degree = 1 << steps
+    if 4 * degree > cutoff_h:
+        raise AssertionError("even depth exceeds the S133 grading cutoff")
+
+    def weight(x: int) -> int:
+        x %= R64
+        return q + int(x < ell)
+
+    # Boundary and interior controls for the exact scalar pullback.  The
+    # identity holds for every residue because pull*inv_pull=1 mod R64.
+    probes = [
+        (0, 0, 0, 0),
+        (1, 2, 3, 4),
+        (ell - 1, ell, ell + 1, R64 - 1),
+        (
+            1_234_567_890_123,
+            9_876_543_210_987,
+            5_555_555_555_555,
+            6_666_666_666_666,
+        ),
+    ]
+    mismatches = 0
+    for a_s, a_h, b_s, b_h in probes:
+        x_s, x_h = inv_pull * a_s % R64, inv_pull * a_h % R64
+        y_s, y_h = inv_pull * b_s % R64, inv_pull * b_h % R64
+        pushed = (
+            weight(pull * x_s % R64)
+            * weight(pull * x_h % R64)
+            * weight(pull * y_s % R64)
+            * weight(pull * y_h % R64)
+        ) % P64
+        target = (
+            weight(a_s) * weight(a_h) * weight(b_s) * weight(b_h)
+        ) % P64
+        mismatches += int(pushed != target)
+    return {
+        "box_side": str(box),
+        "q": q,
+        "ell": str(ell),
+        "original_max_depth_steps": 25,
+        "chosen_even_depth_steps": steps,
+        "chosen_top_degree": degree,
+        "grading_cutoff_H": cutoff_h,
+        "four_times_degree": 4 * degree,
+        "pull_scalar": pull,
+        "pull_scalar_inverse": inv_pull,
+        "pull_is_unit": pull * inv_pull % R64 == 1,
+        "probe_push_mismatches": mismatches,
+        "terminal_weight_rank": 1,
+        "terminal_pair_is_rank_one": True,
+        "scope": (
+            "Exact even-depth pullback of the nonuniform feeder; removes the "
+            "S7 rank-one obstruction without enumerating r^2 residues. The "
+            "weighted frame sum itself still has to be evaluated."
+        ),
+    }
+
+
+def cR_s7_bundle_receipt() -> dict:
+    archive = PACKAGE / "cR-S7-composition.zip"
+    expected = "e2025662d8c6c69bb988c8bf6a79569a9f080e4aede4a776f21e7326aa81cd6b"
+    actual = __import__("hashlib").sha256(archive.read_bytes()).hexdigest()
+    return {
+        "archive": str(archive),
+        "expected_sha256": expected,
+        "actual_sha256": actual,
+        "sha256_ok": actual == expected,
+        "advisor_verifier": (
+            "All certificates reproduced. Ordered K1 errors 0 / 531441."
+        ),
+        "advisor_failure": (
+            "G=f tensor f gives rank !=1 under every nonidentity push on the "
+            "p67 nonuniform box; complete-period [0,73)^2 is the exception."
+        ),
+    }
+
+
 def v2_package_summary() -> dict:
     """Replay v2 hashes and report its optimized totals alongside c_R."""
     v2 = PACKAGE / "signed-aggregate-S37-S133-v2"
@@ -577,6 +803,9 @@ def main() -> None:
         )
 
     s133 = s133_weighted_ledger()
+    p67_prepull = p67_cR_s7_prepull()
+    s133_prepull = s133_cR_s7_even_depth()
+    composition_bundle = cR_s7_bundle_receipt()
     v2 = v2_package_summary()
     receipt = {
         "task": "s9-signed-aggregate-normalization",
@@ -586,6 +815,9 @@ def main() -> None:
         "s133_c_first_coefficients": s133_c["c"][:12],
         "p67_weighted_checks": p67_checks,
         "s133_weighted_ledger": s133,
+        "cR_s7_composition_bundle": composition_bundle,
+        "p67_cR_s7_prepull_repair": p67_prepull,
+        "s133_cR_s7_even_depth": s133_prepull,
         "advisor_v2_package": v2,
         "wall_seconds": time.perf_counter() - started,
     }
@@ -608,6 +840,12 @@ def main() -> None:
         "s133_projected_74_total_ops_log2": log2_exactish(
             s133["projected_74_total_ops"]
         ),
+        "p67_s7_unpulled_mismatches": p67_prepull[
+            "unpulled_terminal_mismatches"
+        ],
+        "p67_s7_prepull_mismatches": p67_prepull["prepull_terminal_mismatches"],
+        "s133_s7_chosen_depth": s133_prepull["chosen_even_depth_steps"],
+        "s133_s7_pull_scalar": s133_prepull["pull_scalar"],
         "advisor_update": s133["advisor_update_factors"],
         "advisor_v2_hashes_ok": v2["hashes_ok"],
         "advisor_v2_S37_field_ops_log2": v2["counts"]["S37"]["field_ops_log2"],

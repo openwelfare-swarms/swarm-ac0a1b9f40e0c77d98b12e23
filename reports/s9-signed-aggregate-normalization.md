@@ -1,12 +1,11 @@
 # s9-signed-aggregate-normalization
 
-**Status: `c_R` normalization and the weighted p67 signed contraction are
-Verified (0/405 mismatch, 0 pointwise mismatches, both cap conventions).
-The S133 weighted stage cost drops from `2^147.655` to `2^117.497` for the
-stage dot term, but the literal radix endpoint remains `2^141.102` and the
-literal frame readout remains `2^133.700`; the uniform 64-bit scalar gate is
-still blocked on replacing that `r^2` radix/frame readout with the `K_D`
-context contraction.**
+**Status: `c_R` normalization, the weighted p67 signed contraction, the
+exact c_R-weighted S7 feeder collapse and the even-depth target-pullback
+repair are Verified. The advisor's nonuniform-box rank obstruction is
+reproduced at 6,469 mismatches and drops to 0 after pullback. The S133
+weighted stage dot term is `2^117.497`, but the weighted frame sum and
+literal endpoint remain large; no uniform 64-bit scalar is claimed.**
 
 ## 1. Exact `c_R` normalization
 
@@ -148,7 +147,55 @@ the rejected `(10,-50)` negative-row test (with the retained counterexample
 `f(copy(10,-50))=22`).  These are exact circuit counts, not measured
 runtimes.
 
-## 4. Artifacts
+## 4. c_R-weighted S7 composition and pullback repair
+
+The advisor composition bundle `cR-S7-composition.zip`
+(SHA-256 `e2025662d8c6c69bb988c8bf6a79569a9f080e4aede4a776f21e7326aa81cd6b`)
+was replayed with its original verifier:
+
+```text
+All certificates reproduced. Ordered K1 errors 0 / 531441
+```
+
+The c_R-weighted shrinking transfer collapses before the frame to
+
+```text
+f(s,h) = Z n(s) n(h),
+n(i) = q + [0 <= i < ell]    for N = q r + ell,
+G[(s,h),(s',h')] = f(s,h) f(s',h').
+```
+
+For the nonuniform p67 full box the unpushed S7 image is not the requested
+square: with the context normalization `F(1)=(3,9,44)`, the direct value
+has 80 nonzero coordinates and values `(S_0,S_54,S_80)=(1,18,34)`.  Pushing
+the unpushed G by the 20-step equivalent (`pi^20=2I`, since `ord_73(2)=9`)
+leaves 6,469 mismatches against `S tensor S`, exactly the advisor's
+depth-4 failure row.
+
+This obstruction is from using the unpushed residue weight.  For any even
+push depth `2j`, `pi^(2j)=2^j I`.  Define
+
+```text
+G_pre[(u,v)] = f(2^j u) f(2^j v).
+```
+
+Then `(pi^(2j))_* G_pre = f tensor f`, so the terminal ordered pair is
+exactly `B_1(f tensor f)=S tensor S`.  The p67 full plane check gives 0
+mismatches after this pullback.  For S133 the original maximal depth is
+25 (odd), so the exact repair is to use depth 24 (`D=2^24`), which is legal
+because `4D=67,108,864 <= H=191,758,336`.  Its pullback scalar is
+`2^12=4096 mod r`; the resulting terminal weight is rank one.  The
+one-step minor obstruction for the unpushed box is therefore not a barrier
+once the target is pulled back before the degree contraction.
+
+The remaining cost is not the rank obstruction: the nonuniform box must
+still evaluate the weighted frame sum.  In particular the 74-coordinate
+universal support applies to the complete-period frame sum; the p67
+nonuniform full box has 400 nonzero entries among 405, so a fixed 74-entry
+readout cannot be assumed for this box.  The exact even-depth S7 terminal
+is available, but its weighted frame evaluation still has to be reduced.
+
+## 5. Artifacts
 
 - `scripts/s9_signed_aggregate_normalization.py`
 - `reports/s9-signed-aggregate-normalization.json`

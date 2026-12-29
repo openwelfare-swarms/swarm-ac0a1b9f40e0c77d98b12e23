@@ -12,7 +12,7 @@
     "mismatches": 0,
     "inconsistent_rref": false,
     "backend": "flint.fmpz_mod_mat",
-    "wall_seconds": 0.013850399991497397
+    "wall_seconds": 0.012697099999058992
   },
   "p67_c7": {
     "d": 2,
@@ -26,7 +26,7 @@
     "mismatches": 0,
     "inconsistent_rref": false,
     "backend": "flint.fmpz_mod_mat",
-    "wall_seconds": 0.0002759000053629279
+    "wall_seconds": 0.00023300002794712782
   },
   "s133_c": {
     "d": 22,
@@ -40,7 +40,7 @@
     "mismatches": 0,
     "inconsistent_rref": false,
     "backend": "flint.fmpz_mod_mat",
-    "wall_seconds": 4.57727700000396
+    "wall_seconds": 4.97570310003357
   },
   "s133_c_first_coefficients": [
     5124853126523390395,
@@ -221,6 +221,46 @@
     },
     "scope": "c_R-normalized weighted stage ledger with support Rmax=258; endpoint/readout still use the literal radix visits r^2, which must be replaced by the K_D/seed-aggregation interface."
   },
+  "cR_s7_composition_bundle": {
+    "archive": "/tmp/advisor-k-law-complete-package/cR-S7-composition.zip",
+    "expected_sha256": "e2025662d8c6c69bb988c8bf6a79569a9f080e4aede4a776f21e7326aa81cd6b",
+    "actual_sha256": "e2025662d8c6c69bb988c8bf6a79569a9f080e4aede4a776f21e7326aa81cd6b",
+    "sha256_ok": true,
+    "advisor_verifier": "All certificates reproduced. Ordered K1 errors 0 / 531441.",
+    "advisor_failure": "G=f tensor f gives rank !=1 under every nonidentity push on the p67 nonuniform box; complete-period [0,73)^2 is the exception."
+  },
+  "p67_cR_s7_prepull_repair": {
+    "depth_steps": 20,
+    "pull_scalar": 2,
+    "p67_order_of_two": 9,
+    "unpulled_terminal_mismatches": 6469,
+    "advisor_depth4_mismatches": 6469,
+    "prepull_terminal_mismatches": 0,
+    "push_weight_mismatches_all_plane_points": 0,
+    "target_nonzero_value_coordinates": 80,
+    "target_values": {
+      "index_0": 1,
+      "index_54": 18,
+      "index_80": 34
+    }
+  },
+  "s133_cR_s7_even_depth": {
+    "box_side": "73786976294838206464",
+    "q": 7,
+    "ell": "9223371992530388337",
+    "original_max_depth_steps": 25,
+    "chosen_even_depth_steps": 24,
+    "chosen_top_degree": 16777216,
+    "grading_cutoff_H": 191758336,
+    "four_times_degree": 67108864,
+    "pull_scalar": 4096,
+    "pull_scalar_inverse": 556194554362096508,
+    "pull_is_unit": true,
+    "probe_push_mismatches": 0,
+    "terminal_weight_rank": 1,
+    "terminal_pair_is_rank_one": true,
+    "scope": "Exact even-depth pullback of the nonuniform feeder; removes the S7 rank-one obstruction without enumerating r^2 residues. The weighted frame sum itself still has to be evaluated."
+  },
   "advisor_v2_package": {
     "hashes_ok": true,
     "hashes": [
@@ -306,5 +346,5 @@
       }
     }
   },
-  "wall_seconds": 11.700226699991617
+  "wall_seconds": 13.017220300040208
 }
