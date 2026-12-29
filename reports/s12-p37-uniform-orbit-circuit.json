@@ -1,0 +1,54 @@
+{
+  "all_checks_passed": true,
+  "charged": {
+    "generation_A": 1658,
+    "generation_M": 3630,
+    "generation_gates": 5288,
+    "memory": {
+      "field_registers_estimate": 1245,
+      "note": "F,D,V,dV tables + 197 temp + 79 accumulators + 405 output; <~10 KiB total field/index storage",
+      "public_index_coefficient_words": 810
+    },
+    "nonzero_orbit_reps": 135,
+    "orbit_A": 42255,
+    "orbit_M": 38745,
+    "orbit_T_M_per_rep": 287,
+    "orbit_combine_A_per_rep": 313,
+    "orbit_reps": 136,
+    "p37_direct_field_gates": 835592,
+    "p37_vs_direct_speedup": 9.665,
+    "readout_A": 163,
+    "total_A": 44076,
+    "total_M": 42375,
+    "total_field_gates": 86451,
+    "vs_p67_253538": 2.933
+  },
+  "instance": "reports/s12-p37-instance.json",
+  "instance_sha256": "465ea81dfc57c6c2f05dea91e3652df7ee75dd106473ac09e1d9f5d529c46006",
+  "p": 37,
+  "r": 31,
+  "task": "s12-p37-uniform-orbit-circuit",
+  "verified": {
+    "K_first_variation_pairs": 961,
+    "K_second_variation_pairs": 961,
+    "K_value_pairs": 961,
+    "distinct_half_rows": 79,
+    "distinct_projection_rank_upper_bound": 55,
+    "linear_form_pairwise_dets_nonzero": true,
+    "orbit_count": 136,
+    "orbit_sizes": {
+      "1": 1,
+      "4": 30,
+      "8": 105
+    },
+    "output_exact_match": true,
+    "source_channel_counts": {
+      "0": 37,
+      "1": 40,
+      "2": 40,
+      "3": 40,
+      "4": 40
+    },
+    "used_source_coordinates": 197
+  }
+}
