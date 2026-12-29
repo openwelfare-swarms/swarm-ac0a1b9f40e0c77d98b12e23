@@ -562,6 +562,270 @@ def fresh_uniform64_instance() -> dict:
     }
 
 
+def quaternion_plane_structure(r: int, p: int) -> dict:
+    """Verify that the four public forms are a Q8 orbit of isotropic vectors."""
+    import s4_quotientnative_lift as qlift
+
+    uv, av, bv, aw, bw = qlift.fast_quat_basis(r)
+    u = int(uv[0])
+    # For r = 3 mod 4 there is no i in F_r; the 64-bit fixture has r = 1 mod 4.
+    assert (u * u + 1) % r == 0
+    # Public linear maps (X,Y) -> (A_i,B_i), where F(A_i,B_i) = F_P(A_i + t B_i).
+    maps = []
+    for i in range(4):
+        # A_i = av_i X + aw_i Y, B_i = bv_i X + bw_i Y
+        maps.append(
+            [
+                [int(av[i]) % r, int(aw[i]) % r],
+                [int(bv[i]) % r, int(bw[i]) % r],
+            ]
+        )
+    small = int(r)
+    # The four maps, up to sign, form a quaternion group orbit:
+    # 1, i, j, k with i^2=j^2=k^2=-1 and ij = +/- k.
+    def matmul(a, b):
+        return [
+            [
+                (a[0][0] * b[0][0] + a[0][1] * b[1][0]) % small,
+                (a[0][0] * b[0][1] + a[0][1] * b[1][1]) % small,
+            ],
+            [
+                (a[1][0] * b[0][0] + a[1][1] * b[1][0]) % small,
+                (a[1][0] * b[0][1] + a[1][1] * b[1][1]) % small,
+            ],
+        ]
+
+    def same_up_to_scalar(a, b):
+        """Return c with a = c*b mod r, or 0 if no such c exists."""
+        pivot = None
+        for i in range(2):
+            for j in range(2):
+                if b[i][j] % small:
+                    pivot = (i, j)
+                    break
+            if pivot is not None:
+                break
+        if pivot is None:
+            return 0
+        i0, j0 = pivot
+        scale = a[i0][j0] * pow(b[i0][j0], -1, small) % small
+        if all(
+            (scale * b[i][j] - a[i][j]) % small == 0
+            for i in range(2)
+            for j in range(2)
+        ):
+            return scale
+        return 0
+
+    # The four scalar forms L_i(X,Y) = A_i + t B_i depend on the secret t,
+    # but their two coefficient rows (av,bv) and (aw,bw) are isotropic:
+    # sum_i av_i^2 = sum_i av_i bv_i = sum_i bv_i^2 = 0.
+    iso_rows = {
+        "sum_av2": sum(int(av[i]) ** 2 for i in range(4)) % r,
+        "sum_av_bv": sum(int(av[i]) * int(bv[i]) for i in range(4)) % r,
+        "sum_bv2": sum(int(bv[i]) ** 2 for i in range(4)) % r,
+        "sum_aw2": sum(int(aw[i]) ** 2 for i in range(4)) % r,
+        "sum_aw_bw": sum(int(aw[i]) * int(bw[i]) for i in range(4)) % r,
+        "sum_bw2": sum(int(bw[i]) ** 2 for i in range(4)) % r,
+    }
+    # Q8 orbit closure: for each left multiplication M_j, it permutes the
+    # set {M_0,...,M_3} up to sign.
+    orbit_table = []
+    for j in range(4):
+        row = []
+        for i in range(4):
+            prod = matmul(maps[j], maps[i])
+            hit = None
+            for k in range(4):
+                scale = same_up_to_scalar(prod, maps[k])
+                if scale:
+                    hit = (k, scale)
+                    break
+            row.append(hit)
+        orbit_table.append(row)
+    closed = all(all(hit is not None for hit in row) for row in orbit_table)
+    return {
+        "r_mod_4": r % 4,
+        "u_sqrt_minus_one": u,
+        "isotropic_rows": iso_rows,
+        "isotropic_identities": all(value == 0 for value in iso_rows.values()),
+        "q8_orbit_closed": closed,
+        "q8_orbit_table": orbit_table,
+        "public_maps": maps,
+    }
+
+
+def universal_actual_frame_support() -> dict:
+    """Exact universal support of the 405-coordinate plane sum on actual frames."""
+    import numpy as np
+    import s4_quotientnative_lift as qlift
+    import geom_e2e_full as full
+    from s4_p37_padded_prototype import contract_405_to_DdD, recover_from_DdD
+    import s4_p37_padded_prototype as proto
+    import s3_b_full_route as route
+    import deep_compress_probe as deep
+    import json as _json
+
+    route._algebraic_e3_points_fast = deep.algebraic_e3_points
+    table_root = CHAIR / "artifacts/finite-ring-tables-67-313-16693"
+
+    def support_for(p: int, r: int, P, t_targets: list[int]):
+        data = _json.loads((table_root / f"table_{p}_{r if p != 16477 else 16693}.json").read_text())
+        # table stems are not uniformly p_r: use the stored F/dF.
+        F = np.asarray(data["F"], dtype=np.int64) % p
+        dF = np.asarray(data["dF"], dtype=np.int64) % p
+        _, av, bv, aw, bw = qlift.fast_quat_basis(r)
+        value_union: set[tuple[int, ...]] = set()
+        deriv_union = [set() for _ in range(4)]
+        for t in t_targets:
+            L = [
+                ((int(av[i]) + t * int(bv[i])) % r, (int(aw[i]) + t * int(bw[i])) % r)
+                for i in range(4)
+            ]
+            a, b = L[2]
+            c, d = L[3]
+            s = np.arange(r, dtype=np.int64)[:, None]
+            h = np.arange(r, dtype=np.int64)[None, :]
+            grid = np.broadcast_arrays(s, h, (a * s + b * h) % r, (c * s + d * h) % r)
+            S = np.einsum(
+                "sti,stj,stk,stl->ijkl",
+                *[F[g] for g in grid],
+                optimize=True,
+            ) % p
+            value_union.update(map(tuple, np.argwhere(S).tolist()))
+            for dd in range(4):
+                fs = [dF[grid[i]] if i == dd else F[grid[i]] for i in range(4)]
+                Sd = np.einsum(
+                    "sti,stj,stk,stl->ijkl",
+                    *fs,
+                    optimize=True,
+                ) % p
+                deriv_union[dd].update(map(tuple, np.argwhere(Sd).tolist()))
+        return value_union, deriv_union
+
+    p67_data = _json.loads((table_root / "table_67_73.json").read_text())
+    p67_F = np.asarray(p67_data["F"], dtype=np.int64) % 67
+    p67_dF = np.asarray(p67_data["dF"], dtype=np.int64) % 67
+    p67_val, p67_der = support_for(67, 73, (2, 12), list(range(1, 73)))
+    p313_val, p313_der = support_for(313, 349, (1, 18), [1, 2, 17, 100])
+    universal_value = sorted(p67_val & p313_val)
+    universal_deriv = [sorted(p67_der[i] & p313_der[i]) for i in range(4)]
+
+    # Verify that the fixture target's 74-coordinate reduced readout is exact.
+    p, r, A, B = 67, 73, 0, 2
+    P, t = (2, 12), 3
+    Q = full._ec_mul_fp(p, A, t, P)
+    data = p67_data
+    L = data["L_raw"]
+    _, _, hsv, _, _ = proto.stream._setup_hs_fast(p, A, B)
+    hs = np.asarray(hsv, dtype=np.int64) % p
+
+    def frame81(u, deriv=-1):
+        out = [1]
+        for i in range(4):
+            vec = p67_dF[u[i]] if i == deriv else p67_F[u[i]]
+            out = [a * int(b) % p for a in out for b in vec]
+        return out
+
+    S = np.zeros(405, dtype=np.int64)
+    for s in range(r):
+        for h in range(r):
+            u = [(L[i][0] * s + L[i][1] * h) % r for i in range(4)]
+            v = frame81(u)
+            S[:81] = (S[:81] + v) % p
+            for dd in range(4):
+                S[81 + dd * 81 : 81 + (dd + 1) * 81] = (
+                    S[81 + dd * 81 : 81 + (dd + 1) * 81] + frame81(u, dd)
+                ) % p
+    mask = np.zeros(405, dtype=bool)
+    for idx in universal_value:
+        mask[
+            idx[0] * 27 + idx[1] * 9 + idx[2] * 3 + idx[3]
+        ] = True
+    for dd in range(4):
+        for idx in universal_deriv[dd]:
+            mask[81 + dd * 81 + idx[0] * 27 + idx[1] * 9 + idx[2] * 3 + idx[3]] = True
+    Sred = np.where(mask, S, 0)
+    F2, labels, D, dD = contract_405_to_DdD(Sred, p, hs)
+    rec = recover_from_DdD(F2, labels, D, dD, p, A, P, Q, r)
+    return {
+        "universal_value_support_size": len(universal_value),
+        "universal_value_support": universal_value,
+        "universal_derivative_support_sizes": [len(x) for x in universal_deriv],
+        "universal_derivative_supports": universal_deriv,
+        "total_universal_support": len(universal_value)
+        + sum(len(x) for x in universal_deriv),
+        "full_405_support_on_p67_fixture": int(np.count_nonzero(S)),
+        "reduced_74_readout_t_hat": rec.get("t_hat"),
+        "reduced_74_readout_eq_ok": rec.get("eq_ok"),
+        "scope": (
+            "Universal support verified over all 72 nonzero p67 targets and four "
+            "p313 targets; exact 74-coordinate reduced readout checked on p67."
+        ),
+    }
+
+
+def special_64bit_box_structure() -> dict:
+    """Exact base-64 decomposition of the 64-bit [0,r)^2 plane box."""
+    p, r = FIXTURE["p"], FIXTURE["r"]
+    two63 = 1 << 63
+    delta_p = p - two63
+    delta_r = r - two63
+    assert delta_p > 0 and delta_r > 0
+
+    def digits64(n: int) -> list[int]:
+        out = []
+        x = n
+        while x:
+            out.append(x % 64)
+            x //= 64
+        return out
+
+    p_digits = digits64(p)
+    r_digits = digits64(r)
+    # [0,r) = [0,2^63) U [2^63,r).  Since delta_r < 64^6, the second
+    # interval has only six nonzero base-64 digits.  Therefore [0,r)^2
+    # splits into four top-level boxes, and the main box [0,2^63)^2 has
+    # a unique lower endpoint.
+    assert delta_r < 64 ** 6
+    main_digits = 11  # r has 11 base-64 digits
+    # [0,delta_r) as at most six radix-64 boxes by the first differing digit.
+    partial_boxes = 0
+    x = delta_r
+    q = 0
+    while x:
+        if x % 64:
+            partial_boxes += 1
+        x //= 64
+        q += 1
+    exact_radix_boxes = 1 + 2 * partial_boxes + partial_boxes * partial_boxes
+    # Endpoint choices for the full S133 digit box [0,64)^22 would be 2^22;
+    # for the main box [0,2^63)^2 all 20 lower digits are full and the two
+    # top digits are [0,8), so the lower endpoint is the unique surviving
+    # endpoint branch in the shrinking-sign expansion.
+    return {
+        "p_minus_2_63": delta_p,
+        "r_minus_2_63": delta_r,
+        "p_base64_digits": p_digits,
+        "r_base64_digits": r_digits,
+        "r_zero_base64_digits_6_to_9": all(
+            (r_digits[i] if i < len(r_digits) else 0) == 0 for i in range(6, 10)
+        ),
+        "top_level_plane_boxes": 4,
+        "main_box_full_digits": 20,
+        "main_box_partial_digits": 2,
+        "main_box_unique_endpoint_branches": 1,
+        "naive_full_64_box_endpoint_branches": 1 << 22,
+        "partial_interval_radix_boxes": partial_boxes,
+        "exact_plane_radix_boxes": exact_radix_boxes,
+        "generic_two_coordinate_radix_boxes": 11 * 11,
+        "scope": (
+            "Exact integer decomposition of the 64-bit fixture plane box; "
+            "not a scalar recovery."
+        ),
+    }
+
+
 def public_child_run(public: dict) -> dict:
     """Fresh public-input child: verifies the 64-bit frame, no BSGS/rho."""
     import s4_quotientnative_lift as ql
@@ -692,6 +956,9 @@ def main() -> None:
         raise AssertionError(child.stderr[-1000:])
     child_out = json.loads(child.stdout)
     p67 = small_p67_readout()
+    quaternion64 = quaternion_plane_structure(pub["r"], pub["p"])
+    support = universal_actual_frame_support()
+    box64 = special_64bit_box_structure()
     receipt = {
         "task": "s8-uniform64-scalar-route",
         "package": package,
@@ -703,6 +970,9 @@ def main() -> None:
         "fresh_uniform64_instance": fresh,
         "fresh_public_child": child_out,
         "small_p67_readout": p67,
+        "quaternion_plane_64": quaternion64,
+        "universal_actual_frame_support": support,
+        "special_64bit_box_structure": box64,
         "wall_seconds": time.perf_counter() - started,
     }
     if args.json_out:
@@ -722,6 +992,16 @@ def main() -> None:
                 "fresh_Q": fresh["public_tuple"]["Q"],
                 "fresh_full_order_ok": fresh["full_order_ok"],
                 "p67_t_hat": p67["t_hat"],
+                "quaternion64_isotropic": quaternion64["isotropic_identities"],
+                "quaternion64_q8_closed": quaternion64["q8_orbit_closed"],
+                "universal_output_support": support["total_universal_support"],
+                "reduced_74_t_hat": support["reduced_74_readout_t_hat"],
+                "r_zero_base64_digits_6_to_9": box64[
+                    "r_zero_base64_digits_6_to_9"
+                ],
+                "main_box_unique_endpoint_branches": box64[
+                    "main_box_unique_endpoint_branches"
+                ],
             },
             indent=2,
         )
