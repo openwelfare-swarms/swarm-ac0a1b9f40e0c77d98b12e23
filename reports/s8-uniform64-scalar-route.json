@@ -1,0 +1,228 @@
+{
+  "task": "s8-uniform64-scalar-route",
+  "package": {
+    "package": "/tmp/advisor-k-law-complete-package",
+    "readme_hashes": [
+      {
+        "path": "/tmp/advisor-k-law-complete-package/K-LAW-coefficients-p67-R1966080.zip",
+        "expected": "448bf6b523a96019ee0c67f2ac3d4f9e4d5967dec77c82ac34905a126ee9d16a",
+        "actual": "448bf6b523a96019ee0c67f2ac3d4f9e4d5967dec77c82ac34905a126ee9d16a",
+        "ok": true
+      },
+      {
+        "path": "/tmp/advisor-k-law-complete-package/selector-S37-S133.zip",
+        "expected": "6bb0ebeda5dd572cd2f8b398a4ac20972afec469e405f8428b0b7eda774b9f42",
+        "actual": "6bb0ebeda5dd572cd2f8b398a4ac20972afec469e405f8428b0b7eda774b9f42",
+        "ok": true
+      },
+      {
+        "path": "/tmp/advisor-k-law-complete-package/context/K-LAW-33-COORDINATE-CONTEXT.md",
+        "expected": "35643d249f2fd8be5a408024ce6a4065888a507eb7e3ad93e20e0d513a9aced3",
+        "actual": "35643d249f2fd8be5a408024ce6a4065888a507eb7e3ad93e20e0d513a9aced3",
+        "ok": true
+      },
+      {
+        "path": "/tmp/advisor-k-law-complete-package/context/K-LAW-FINAL-READOUT-CONTEXT.md",
+        "expected": "7ebda701698556cd9d2b829295912fcd19727c259e7592abe86295259a29955d",
+        "actual": "7ebda701698556cd9d2b829295912fcd19727c259e7592abe86295259a29955d",
+        "ok": true
+      },
+      {
+        "path": "/tmp/advisor-k-law-complete-package/context/K-LAW-FOURFOLD-FRAME-CONTEXT.md",
+        "expected": "59b66d2df8faa153af68da55c63d46e1ae41c4c818e45827075c9856903c0f63",
+        "actual": "59b66d2df8faa153af68da55c63d46e1ae41c4c818e45827075c9856903c0f63",
+        "ok": true
+      },
+      {
+        "path": "/tmp/advisor-k-law-complete-package/context/K-LAW-ORDERED-DEPTH-CONTEXT.md",
+        "expected": "a6e4195b60a1fb7d5fc474e24cbad311e4c0b2408ac32cf8ebba6c73bf2fa3db",
+        "actual": "a6e4195b60a1fb7d5fc474e24cbad311e4c0b2408ac32cf8ebba6c73bf2fa3db",
+        "ok": true
+      },
+      {
+        "path": "/tmp/advisor-k-law-complete-package/context/K-LAW-SELECTOR-CONTEXT.md",
+        "expected": "82d433b981762d5cb4140623be7f001ab4fa05953c03bb58ddc721d08a9ff92d",
+        "actual": "82d433b981762d5cb4140623be7f001ab4fa05953c03bb58ddc721d08a9ff92d",
+        "ok": true
+      },
+      {
+        "path": "/tmp/advisor-k-law-complete-package/advisor/advisor-final-readout-answer2.md",
+        "expected": "f04a9acbe904a246bc6d694d3f5a7274e09276dab8ae3b04ef58703486f4fd65",
+        "actual": "f04a9acbe904a246bc6d694d3f5a7274e09276dab8ae3b04ef58703486f4fd65",
+        "ok": true
+      },
+      {
+        "path": "/tmp/advisor-k-law-complete-package/advisor/advisor-polynomial-answer.md",
+        "expected": "99d31e52925f0bf912bad9f1d770ffd1ad0794ebbf812cffd3302a49f7ef9d64",
+        "actual": "99d31e52925f0bf912bad9f1d770ffd1ad0794ebbf812cffd3302a49f7ef9d64",
+        "ok": true
+      },
+      {
+        "path": "/tmp/advisor-k-law-complete-package/advisor/advisor-selector-schedules-answer.md",
+        "expected": "744b92b6033d24d4b2b577c0a9708b7df91095cd5667b442267f8c8e6f683b14",
+        "actual": "744b92b6033d24d4b2b577c0a9708b7df91095cd5667b442267f8c8e6f683b14",
+        "ok": true
+      },
+      {
+        "path": "/tmp/advisor-k-law-complete-package/transform-bundle/theta.cjs",
+        "expected": "78b9d3e4cb64bb06e31f9c51f29e7a55cc93e1e4074993c2a2171e686fb4c928",
+        "actual": "78b9d3e4cb64bb06e31f9c51f29e7a55cc93e1e4074993c2a2171e686fb4c928",
+        "ok": true
+      },
+      {
+        "path": "/tmp/advisor-k-law-complete-package/transform-bundle/C15.u8",
+        "expected": "daa9d567976115b4c8cf1adb39fdf773636ffd6a31c76d804074b29a03a62cf1",
+        "actual": "daa9d567976115b4c8cf1adb39fdf773636ffd6a31c76d804074b29a03a62cf1",
+        "ok": true
+      },
+      {
+        "path": "/tmp/advisor-k-law-complete-package/selector-S37-S133/SHA256SUMS",
+        "expected": "495e725892df10c2abba23bb008d1f2aac378b96c4f2e3a9779fd158437635b4",
+        "actual": "495e725892df10c2abba23bb008d1f2aac378b96c4f2e3a9779fd158437635b4",
+        "ok": true
+      }
+    ],
+    "selector_sha256sums": [
+      {
+        "name": "CERTIFICATE.md",
+        "expected": "5e63443d277e1f280a76c019c76cf2d8ec2b8591fdf63b0878da1101e15c1af7",
+        "actual": "5e63443d277e1f280a76c019c76cf2d8ec2b8591fdf63b0878da1101e15c1af7",
+        "ok": true
+      },
+      {
+        "name": "certificate.py",
+        "expected": "fac7c9c0d0e52e081ee07233157b7575cdf30841ff8c368679f2ba2d0f461533",
+        "actual": "fac7c9c0d0e52e081ee07233157b7575cdf30841ff8c368679f2ba2d0f461533",
+        "ok": true
+      },
+      {
+        "name": "checks.txt",
+        "expected": "dacba2c950a45bf90ffec2c37f8a7ed0bbed0b8480686d63cc52e0e03d108136",
+        "actual": "dacba2c950a45bf90ffec2c37f8a7ed0bbed0b8480686d63cc52e0e03d108136",
+        "ok": true
+      },
+      {
+        "name": "ledger.csv",
+        "expected": "30b09176585e09d145ec024ee6e89c08eae0782810b6a2ec1591c816dfcfa2b4",
+        "actual": "30b09176585e09d145ec024ee6e89c08eae0782810b6a2ec1591c816dfcfa2b4",
+        "ok": true
+      },
+      {
+        "name": "inputs.sha256",
+        "expected": "1426b3471feb2a4562969ccadf22c08bcd61fd38b86cbafe75e7508d9e97f855",
+        "actual": "1426b3471feb2a4562969ccadf22c08bcd61fd38b86cbafe75e7508d9e97f855",
+        "ok": true
+      }
+    ],
+    "hashes_ok": true,
+    "certificate": {
+      "returncode": 0,
+      "wall_seconds": 4.504578799998853,
+      "pass": true,
+      "stdout_tail": "652803974605338535682598757613719864037411 terms 127643270656104226719518396782866000382155280368584041168896\nconditional initial block rank 81402749386839761113321\nstep 0 b 6 T 28512 pairs 14435 edges 274969011 live 7327033 spectators 8933430659072072677417875256729678178387179684613654\nstep 1 b 6 T 28512 pairs 14435 edges 274969011 live 7327033 spectators 8933430659072072677417875256729678178387179684613654\nstep 2 b 6 T 28512 pairs 14435 edges 274969011 live 7327033 spectators 8933430659072072677417875256729678178387179684613654\nstep 3 b 6 T 28512 pairs 14435 edges 274969011 live 7327033 spectators 8933430659072072677417875256729678178387179684613654\nstep 4 b 6 T 28512 pairs 14435 edges 274969011 live 7327033 spectators 8933430659072072677417875256729678178387179684613654\nfield additions 11954805259599465879719380331341944394834908103157072611838060 reads 24236888225410095888867956296663597910131929967944614399219030 writes 12282119056870492660322192733537690703196862548993467626543130 peak 5951159950382305101869316403559023788399171742479909358274\njoint deterministic lower: A22, A21, bitlength 7079132477175048645027 782702131559232571750 470\ndirect small branch checks 2025\nPASS\n",
+      "stderr_tail": ""
+    },
+    "ok": true
+  },
+  "naive_s37": {
+    "adds": 6069390105227536941128551861331189191896,
+    "reads": 12152862310961301443486416097660057025784,
+    "writes": 6083472216913530280897946377091173103912,
+    "peak_words": 14068372793129317155319522548452925570
+  },
+  "naive_s133": {
+    "adds": 11954805259599465879719380331341944394834908103157072611838060,
+    "reads": 24236888225410095888867956296663597910131929967944614399219030,
+    "writes": 12282119056870492660322192733537690703196862548993467626543130,
+    "peak_words": 5951159950382305101869316403559023788399171742479909358274
+  },
+  "small_reverse_transition": {
+    "d": 2,
+    "B": 3,
+    "branches": 81,
+    "checked": 2025
+  },
+  "small_suffix_quotient": {
+    "weights": [
+      1,
+      1,
+      1
+    ],
+    "R": 4,
+    "widths": [
+      1,
+      3,
+      4,
+      5
+    ],
+    "direct_widths": [
+      1,
+      3,
+      4,
+      5
+    ],
+    "live_edges": 8,
+    "root": 0
+  },
+  "separable_norm_optimization": {
+    "d": 22,
+    "b": 6,
+    "M": 128,
+    "N": 128,
+    "T": 28512,
+    "kernel_nnz": 169,
+    "ntt_len": 65536,
+    "convolutions": 7,
+    "wall_seconds": 1.8222949000191875,
+    "full_length_ntt_len": 1048576,
+    "full_length_butterflies": 20971520,
+    "full_length_wall_seconds": 4.754615599988028,
+    "full_length_peak_words": 2125665,
+    "result_len": 28513,
+    "result_sum_mod_verification_prime": 32817385,
+    "small_convolution_check": true,
+    "certified_naive_adds": 11954805259599465879719380331341944394834908103157072611838060,
+    "certified_naive_peak_words": 5951159950382305101869316403559023788399171742479909358274,
+    "optimized_butterflies": 11010048,
+    "optimized_peak_words": 159585,
+    "scope": "Separable norm-only block optimization; the coupled selector/frame transfer is not yet executed in this reduction."
+  },
+  "fresh_uniform64_instance": {
+    "public_tuple": {
+      "p": 9223372037854778803,
+      "r": 9223372043186831161,
+      "A": 0,
+      "B": 2,
+      "P": [
+        2956600822393573338,
+        6122711628536858124
+      ],
+      "Q": [
+        2308053982880181385,
+        2095561697801668726
+      ]
+    },
+    "secret_for_harness_only": 380573734751278296,
+    "on_curve": true,
+    "full_order_ok": true
+  },
+  "fresh_public_child": {
+    "dual_k_law_controls": true,
+    "eq_ok": null,
+    "k6_k_law_controls": true,
+    "k6_nonzeros": 48,
+    "peak_rss_kib": 84580,
+    "scope": "Public frame/control check only; no BSGS/rho and no scalar claim.",
+    "status": "blocked_coupled_transfer",
+    "t_hat": null,
+    "wall_seconds": 0.016576399968471378
+  },
+  "small_p67_readout": {
+    "direct_plane_points": 5329,
+    "outputs_405_nonzero": 70,
+    "t_hat": 3,
+    "eq_ok": true,
+    "scope": "Direct small p67 plane 405 value+four-variation readout and scalar recovery."
+  },
+  "wall_seconds": 15.848935100017115
+}
