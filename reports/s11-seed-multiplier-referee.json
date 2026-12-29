@@ -1,0 +1,84 @@
+{
+  "task": "s11-seed-multiplier-referee",
+  "p": 67,
+  "r": 73,
+  "ordered_seeds": [
+    1,
+    6,
+    19,
+    25,
+    48,
+    54,
+    67
+  ],
+  "diagonal_pairs": 810,
+  "multipliers": 1620,
+  "reference_matrix_mismatches": 0,
+  "base_reference_rows": 2835,
+  "rank_equations": {
+    "(0, 0)": {
+      "seven_seed_rank": 2,
+      "seven_seed_nullity": 0,
+      "six_rotation_rank": 1,
+      "six_rotation_nullity": 1,
+      "unit1_unit6_minor": 6
+    },
+    "(0, 1)": {
+      "seven_seed_rank": 2,
+      "seven_seed_nullity": 0,
+      "six_rotation_rank": 1,
+      "six_rotation_nullity": 1,
+      "unit1_unit6_minor": 47
+    },
+    "(0, 2)": {
+      "seven_seed_rank": 2,
+      "seven_seed_nullity": 0,
+      "six_rotation_rank": 1,
+      "six_rotation_nullity": 1,
+      "unit1_unit6_minor": 9
+    },
+    "(1, 0)": {
+      "seven_seed_rank": 2,
+      "seven_seed_nullity": 0,
+      "six_rotation_rank": 1,
+      "six_rotation_nullity": 1,
+      "unit1_unit6_minor": 19
+    },
+    "(1, 1)": {
+      "seven_seed_rank": 2,
+      "seven_seed_nullity": 0,
+      "six_rotation_rank": 1,
+      "six_rotation_nullity": 1,
+      "unit1_unit6_minor": 38
+    },
+    "(1, 2)": {
+      "seven_seed_rank": 2,
+      "seven_seed_nullity": 0,
+      "six_rotation_rank": 1,
+      "six_rotation_nullity": 1,
+      "unit1_unit6_minor": 14
+    }
+  },
+  "full_seed_rank_all_types": true,
+  "six_rotation_rank_all_types": true,
+  "unique_solution_mismatches": 0,
+  "nonzero_U": 796,
+  "nonzero_V": 795,
+  "direct_construction": {
+    "iterations": 13245120,
+    "conservative_M": 105960960,
+    "conservative_A": 79470720,
+    "conservative_field_ops": 185431680,
+    "scope": "direct residue-pair schedule; no claim of optimal straight-line compilation"
+  },
+  "budget_comparison": {
+    "p67_trace_circuit_gates": 221250,
+    "p67_published_combined_gates": 253538,
+    "hundred_x_milestone": 46571,
+    "direct_multiplier_ops_hit_253538": false,
+    "direct_multiplier_ops_hit_46571": false,
+    "note": "The direct seven-seed construction is far above both budgets; the unique public solve is established, but a compiled pair circuit under budget is not supplied by this direct schedule."
+  },
+  "verdict": "For the full seven ordered seeds all 810 diagonal targets and 1,620 U/V multipliers are uniquely determined: every output type has rank 2 and nullity 0. The six rotation seeds alone have rank 1 and nullity 1 (U arbitrary); the unit-1 seed is necessary. The construction is public and uncalibrated, but the direct residue-pair schedule does not reach 253,538 or 46,571 charged field operations.",
+  "wall_seconds": 12.08409419999225
+}
