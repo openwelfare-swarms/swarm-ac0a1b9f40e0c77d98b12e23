@@ -1,0 +1,260 @@
+{
+  "all_probes_passed": true,
+  "file_receipts": {
+    "carry": {
+      "bytes": 53479,
+      "declaration_present": true,
+      "path": "Reciprocity/RegularWeight/GaloisRepresentations/JacobiSums/SumsOverZMod.lean",
+      "present": true,
+      "required_declaration": "carryFormula_holds",
+      "sha256": "a6785be4bf1a42096834ab2916e1602da29c947b30f4a9d27bcdafa2d371e48e"
+    },
+    "cost_defs": {
+      "bytes": 6843,
+      "declaration_present": true,
+      "path": "GaussianModel/Foundations/CostComplexityMeasures/Defs.lean",
+      "present": true,
+      "required_declaration": "IsComplexityMeasure",
+      "sha256": "f92d2900e294416d6039f02ce5a0aa27a84bd8779ad20d16d0beab8b8902b1c0"
+    },
+    "crossing_main": {
+      "bytes": 5260,
+      "declaration_present": true,
+      "path": "GaussianModel/Ramanujan/HardFields/WireCrossingDiagonalArgument/Main.lean",
+      "present": true,
+      "required_declaration": "not_crossingBuilt",
+      "sha256": "1a75f6a328ef08835a85f4d5b30de27a2bf987f7dedaf4e7cd9b423263c380fb"
+    },
+    "crossing_square": {
+      "bytes": 9882,
+      "declaration_present": true,
+      "path": "GaussianModel/Ramanujan/HardFields/FarMatrices/CrossingSquare.lean",
+      "present": true,
+      "required_declaration": null,
+      "sha256": "d8bbe2ccb831e0cbfa6937ec33edaef0c5c538ce34dd6fab22a10236493a9703"
+    },
+    "crystal_defs": {
+      "bytes": 4945,
+      "declaration_present": true,
+      "path": "PCurvature/TraceFormula/Defs.lean",
+      "present": true,
+      "required_declaration": null,
+      "sha256": "82948173f8e702b8431816784bd7a7d9230260c93883b49ef78866c1973f0a23"
+    },
+    "crystal_main": {
+      "bytes": 5052,
+      "declaration_present": true,
+      "path": "PCurvature/TraceFormula/Nuclear/Main.lean",
+      "present": true,
+      "required_declaration": "IsCrystal.lefschetz",
+      "sha256": "44696e9479b4dafe1becdc93592d5bd33f693e66e9b8c5f2b6a17a10b7c10d53"
+    },
+    "digit_phase": {
+      "bytes": 4473,
+      "declaration_present": true,
+      "path": "AnabelianGeometry/Foundations/Combinatorics/DigitFourier/Phase.lean",
+      "present": true,
+      "required_declaration": null,
+      "sha256": "322ea9a78e8b4357108773d8f600a6c2068e7ee0ae3925fb1cfcd57da278327c"
+    },
+    "digit_product": {
+      "bytes": 5029,
+      "declaration_present": true,
+      "path": "AnabelianGeometry/Foundations/Combinatorics/DigitFourier/ProductFormula.lean",
+      "present": true,
+      "required_declaration": "exp_phase_eq_prod_fourierFactorAt",
+      "sha256": "88f930dafdf6764bf6f470aaeb144fa38624697c04e7eccf723b54ba366b5902"
+    },
+    "dwork_main": {
+      "bytes": 3950,
+      "declaration_present": true,
+      "path": "PCurvature/TraceFormula/Dwork/Main.lean",
+      "present": true,
+      "required_declaration": "cartierTrace_eq",
+      "sha256": "6ad52d6b58bce99bce571e100dc28a20ba02705482f0ad2f4bb5ed77695a52cd"
+    },
+    "elimination_positive_char": {
+      "bytes": 5347,
+      "declaration_present": true,
+      "path": "AbcConjecture/NumberFields/Elimination/PositiveCharacteristic.lean",
+      "present": true,
+      "required_declaration": "elimOf",
+      "sha256": "a44c2f2b04ac8754e9bd294e420035dcd74a05bb45eb74da40b190e1cc734f68"
+    },
+    "elimination_statement": {
+      "bytes": 7815,
+      "declaration_present": true,
+      "path": "AbcConjecture/NumberFields/Elimination/Statement.lean",
+      "present": true,
+      "required_declaration": null,
+      "sha256": "be59e09e203bfdae5ddf765595f87ac9cff507e0b6365ffd1017d11f82928d97"
+    },
+    "fourier_parseval": {
+      "bytes": 4422,
+      "declaration_present": true,
+      "path": "AnabelianGeometry/Foundations/RepresentationTheory/SumsOfLinearCharacters/FourierParseval.lean",
+      "present": true,
+      "required_declaration": "theorem inversion",
+      "sha256": "10b517384d00d929dcd1374ef0a63ec2fb1e4e6fbb976bd9ff883d6c0c63d9e4"
+    },
+    "gauss_finite_ring": {
+      "bytes": 5107,
+      "declaration_present": true,
+      "path": "AnabelianGeometry/Foundations/LFunctions/GaussSums/FiniteRing.lean",
+      "present": true,
+      "required_declaration": null,
+      "sha256": "e7f1ffaa3ca3bce3b111f6fcb57ee97e33b0aa75dab2fdbacfdf41b71ea5830e"
+    },
+    "hidden_variables": {
+      "bytes": 9148,
+      "declaration_present": true,
+      "path": "AbcConjecture/Foundations/Tiling/TensorNetwork/HiddenVariables.lean",
+      "present": true,
+      "required_declaration": null,
+      "sha256": "0220f12d6d9995a5e22e4701e500faea93a4f73c10f80d9da1b915d632d28e85"
+    },
+    "isotypic": {
+      "bytes": 5844,
+      "declaration_present": true,
+      "path": "AnabelianGeometry/Foundations/RepresentationTheory/SumsOfLinearCharacters/IsotypicProjection.lean",
+      "present": true,
+      "required_declaration": "proj_idem",
+      "sha256": "63c73c746d448c91ef8b3ea0e8f7083e043b7b5a00b749586c62f7724e69c7ba"
+    },
+    "jacobi": {
+      "bytes": 6147,
+      "declaration_present": true,
+      "path": "AnabelianGeometry/Foundations/FieldTheory/GaussJacobiSums/JacobiSumStatements.lean",
+      "present": true,
+      "required_declaration": "JacobiSumGaussForm",
+      "sha256": "756f9401bbac48d5c32e5426272f68dee0ca60d3a0430dce594268983b64c83d"
+    },
+    "planar_defs": {
+      "bytes": 2113,
+      "declaration_present": true,
+      "path": "GaussianModel/Foundations/PlanarCrossing/Defs.lean",
+      "present": true,
+      "required_declaration": "def IsSquare",
+      "sha256": "f7ca87c4938e8acf90b78250693eb150cadd136c5328b57d9d1ba34e7bbaff54"
+    },
+    "rank_cost": {
+      "bytes": 7700,
+      "declaration_present": true,
+      "path": "GaussianModel/Ramanujan/HardFields/Witness/RankComplexityCost.lean",
+      "present": true,
+      "required_declaration": "isMono_auxiliaryRank_for_cost",
+      "sha256": "df528caa156c1f2090e338f935b94a89dbe4e5ae636a85642e5717079f05c409"
+    },
+    "stepanov_main": {
+      "bytes": 2923,
+      "declaration_present": true,
+      "path": "PCurvature/StepanovMethod/Main.lean",
+      "present": true,
+      "required_declaration": "algebraic_of_torsion",
+      "sha256": "18a0cd1a1da308fff5eb1883fc47268f22728b8cf67cbc9794a3ae06b162455c"
+    },
+    "stepanov_relation": {
+      "bytes": 7295,
+      "declaration_present": true,
+      "path": "PCurvature/StepanovMethod/TraceRelation.lean",
+      "present": true,
+      "required_declaration": "exists_relation",
+      "sha256": "5149df6d30abc297c1f413e2500e96ddb19437d44e82178b9ac732519c2b0ea8"
+    },
+    "teleportation": {
+      "bytes": 1959,
+      "declaration_present": true,
+      "path": "AbcConjecture/Foundations/Spectral/Tensor/Teleportation.lean",
+      "present": true,
+      "required_declaration": "transfer_relation",
+      "sha256": "fc069993998f0415b358dac5244a3f451379f43ff7a0af73a8dcaa5e390c4697"
+    },
+    "telescoping": {
+      "bytes": 6583,
+      "declaration_present": true,
+      "path": "AbcConjecture/Foundations/Tiling/TensorNetwork/TelescopingCommunicationCost.lean",
+      "present": true,
+      "required_declaration": null,
+      "sha256": "5e2a4e4dfcba00387ae3d2ee9957420c794d295ff35f42e7b8db4bf9ba6383f8"
+    },
+    "tensor_cost": {
+      "bytes": 1863,
+      "declaration_present": true,
+      "path": "AbcConjecture/Foundations/Tiling/TensorDecompositionCost/Defs.lean",
+      "present": true,
+      "required_declaration": "minimalDecompositionCostValue",
+      "sha256": "b05a9c4a9e473e4cbf724bf8cae8e61bae41749c9198f3c7ddd560e5a680a93b"
+    },
+    "weighted_compression": {
+      "bytes": 4990,
+      "declaration_present": true,
+      "path": "AbcConjecture/Foundations/Tiling/WeightedTensors/Compression.lean",
+      "present": true,
+      "required_declaration": "sum_active",
+      "sha256": "d0e9e50eb8f3078ad06056f5e28f16a44f3a541a728ff7e7978923012585c6d9"
+    },
+    "weighted_label_transfer": {
+      "bytes": 16640,
+      "declaration_present": true,
+      "path": "AbcConjecture/Foundations/Tiling/WeightedTensors/LabelTransfer.lean",
+      "present": true,
+      "required_declaration": "value_labelTransfer_le",
+      "sha256": "b854fc2ddc6550e1d1b95625ac5fda4e47b3dc27d10a6b48aff70945f831a472"
+    }
+  },
+  "gln_commit_actual": "9924a353b78b2920c20fdf585ae0e302d6206451",
+  "gln_commit_expected": "9924a353b78b2920c20fdf585ae0e302d6206451",
+  "gln_root": "/tmp/gln-repo.u6GceM",
+  "probe_1_weighted_compression": {
+    "ledger_checked": true,
+    "obstruction": "196 distinct equality classes; no further equality-based pattern merge",
+    "p67_distinct_weight_patterns": 196,
+    "p67_orbit_representatives": 222
+  },
+  "probe_2_digit_fourier": {
+    "FreeDigitWord_32_1_cardinality": 96,
+    "factorial_positions": [
+      1,
+      2,
+      6,
+      24,
+      120,
+      720,
+      5040
+    ],
+    "first_failed_type_condition": "no Src/FreeDigitWord representation of F,dF and no IsDworkParameter witness",
+    "gcd_p_minus_1_r_minus_1": 6,
+    "p37_r31_order": 6,
+    "qn_minus_1_31_solutions": [
+      [
+        2,
+        5
+      ],
+      [
+        32,
+        1
+      ]
+    ]
+  },
+  "supplemental": {
+    "p37_pairwise_determinants": [
+      13,
+      16,
+      28,
+      28,
+      15,
+      13
+    ],
+    "p37_square_crossing_hits": 1,
+    "p67_pairwise_determinants": [
+      39,
+      4,
+      19,
+      19,
+      69,
+      39
+    ],
+    "p67_square_crossing_hits": 1
+  },
+  "task": "s10-gln-transfer-mining"
+}

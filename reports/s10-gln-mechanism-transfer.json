@@ -1,0 +1,341 @@
+{
+  "task": "s10-gln-transfer-mining",
+  "gln_commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+  "source_status": "source-level audit; Lean rebuild not performed",
+  "target": {
+    "p": 37,
+    "r": 31,
+    "K": "3x3x6x6 bilinear tensor with the two separate first-variation identities",
+    "L0_L3": "four fixed linear forms with nonzero pairwise determinants",
+    "p37_pairwise_determinants_mod31": [13, 16, 28, 28, 15, 13],
+    "p37_square_crossing_hits": 1,
+    "p67_r73_pairwise_determinants_mod73": [39, 4, 19, 19, 69, 39],
+    "p67_square_crossing_hits": 1
+  },
+  "charged_baseline": {
+    "artifact": "/tmp/one-leg-extraction.zip",
+    "sha256": "7cb21696a167443145005813f832fde38b3d31493b71bd73d46fa7791be8c9e1",
+    "p67_total_field_gates": 253538,
+    "p67_online_gates": 221250,
+    "p67_feeder_gates": 892,
+    "p67_coefficient_pattern_gates": 31396,
+    "p67_registers": 10444,
+    "p67_binary_words_32bit": 886285,
+    "p67_operand_reads": 442500,
+    "p67_writes": 221250,
+    "p67_checks": 439,
+    "direct_paired_baseline_gates": 4657108,
+    "orbit_representatives_p67": 222,
+    "distinct_weight_patterns_p67": 196
+  },
+  "probe_artifacts": {
+    "script": "scripts/s10_gln_transfer_probe.py",
+    "script_sha256": "9a134ece7887fce08cb15c6d28a856612245f261b42008aba592f7ff847d0e91",
+    "receipt": "reports/s10-gln-transfer-probe.json",
+    "receipt_sha256": "4c03711f2a9bfa421602003f014073b7269f90eaaf5249ebcaece1de4533efc4",
+    "result": "ALL_PROBES_PASSED"
+  },
+  "mechanisms": [
+    {
+      "rank": 1,
+      "id": "weighted_tensor_compression_label_transfer",
+      "name": "Weighted tensor fiber compression / label transfer",
+      "family": "weighted tensor compression/label transfer",
+      "gln_files": [
+        "AbcConjecture/Foundations/Tiling/WeightedTensors/Compression.lean",
+        "AbcConjecture/Foundations/Tiling/WeightedTensors/LabelTransfer.lean"
+      ],
+      "theorem": "Comp, prod_active, sum_active; value_labelTransfer_le, le_value_labelTransfer",
+      "proof_status": "source-level (Lean theorem text audited; not replayed)",
+      "hypotheses": [
+        "a finite indexed weighted tensor (Y m) and a label map omega: Fin n -> M",
+        "fibers fib omega m of prescribed cardinality k m",
+        "Comp P h eta xi is a bijective fiber compression: eta is none outside P and some (xi j) on the ordered embedding of P",
+        "label-transfer inequality additionally uses h0: T != 0, finite group action, and a real-valued WeightedPlacedTensor functional"
+      ],
+      "finite_ring_compliance": "partial: the exact fiber identity transfers to the finite-ring coefficient partition, because it uses no division; the analytic LabelTransfer inequality is over the reals and is not a field-gate equality",
+      "transfer_equation": "For each weight signature sigma, let P_sigma be its fiber. prod_active and sum_active replace sum_i active(...) by the compressed product/sum over j: Fin k; in the target, the 222 nonzero representatives partition into exactly 196 nonempty fibers and every fiber has a distinct signature.",
+      "first_failed_condition": "No further equality-based merge exists at p=67,N=128: the 196 signatures are pairwise distinct. The Gln label-transfer inequality has no F_p equality consequence and therefore cannot charge a gate reduction.",
+      "cost_model": {
+        "setup": "222 orbit representatives -> 196 signatures; 317,520 signed routing references in the p67 compiler; 10,444 registers and 886,285 32-bit words",
+        "runtime": "253,538 total gates = 221,250 circuit + 892 feeder + 31,396 coefficient-pattern setup; the 196-pattern count is already the compressed count",
+        "memory": "3,545,140 bytes for p67.bin; 442,500 operand reads, 221,250 writes, 439 checks",
+        "charged_consequence": "zero additional field-gate saving; 196 is the exact attained compression"
+      },
+      "transferability_score": 0.55,
+      "decision": "admissible exact compression, no new win"
+    },
+    {
+      "rank": 2,
+      "id": "digit_fourier_carry",
+      "name": "Digit Fourier / carry factorization",
+      "family": "digit/Fourier/carry factorization",
+      "gln_files": [
+        "AnabelianGeometry/Foundations/Combinatorics/DigitFourier/ProductFormula.lean",
+        "AnabelianGeometry/Foundations/Combinatorics/DigitFourier/Phase.lean",
+        "Reciprocity/RegularWeight/GaloisRepresentations/JacobiSums/SumsOverZMod.lean",
+        "AnabelianGeometry/Foundations/Combinatorics/DigitBoxes/PrescribedPlaces.lean"
+      ],
+      "theorem": "exp_phase_eq_prod_fourierFactorAt; norm_character_sum_eq_prod_norm_letter_average; carry_iff; carryFormula_holds; card_backgroundLetters",
+      "proof_status": "source-level (Lean theorem text audited; not replayed)",
+      "hypotheses": [
+        "X : Src K with qq X >= 2 and i : Nat; FreeDigitWord (qq X) i has i.factorial positions",
+        "each free letter lies in backgroundLetters (qq X), whose card is 3*qq X",
+        "carryFormula_holds additionally requires IsDworkParameterAnyRank N n u, a prime e, N=e*N', N' > 0, coprimality, and a Dwork construction Std N P Q"
+      ],
+      "finite_ring_compliance": "fails at the type/witness level: p=37,r=31 has 31=2^5-1, but no i has i!=5; the alternative q=32,i=1 gives 3*32=96 free letters, not 31 residues; no Src/FreeDigitWord or IsDworkParameter witness is present",
+      "transfer_equation": "If a witness existed, exp(2*pi*i*phase) factors as the product of fourierFactorAt(q,...) over y : Fin i.factorial; for a residual carry digit the identity is carry_iff and carryFormula_holds. The target currently has no q,N,u,q/P/Q fields to substitute.",
+      "first_failed_condition": "No Src/FreeDigitWord representation of F,dF and no IsDworkParameterAnyRank witness for the required carry formula; 5 is not a factorial position and the q=32 alternative has 96 letters.",
+      "cost_model": {
+        "setup": "p37/r31 multiplicative character/extension arithmetic: ord_31(37)=6 and gcd(36,30)=6",
+        "runtime": "conditional full 31-point extension DFT on six coordinate tables costs 6*31^2 = 5,766 multiplications in F_{37^6} before contractions; not below the direct 31^2=961 pair sum with 405 coordinates, and p67/r73 has ord_73(67)=36",
+        "memory": "conditional extension-field tables for 31 residues; no charged Src/Dwork table exists in the target",
+        "charged_consequence": "no executable p37/r31 cost until the missing type witnesses are supplied"
+      },
+      "transferability_score": 0.48,
+      "decision": "best asymptotic candidate, exact first type obstruction"
+    },
+    {
+      "rank": 3,
+      "id": "auxiliary_rank_dual_number_cost",
+      "name": "Auxiliary-rank / dual-number cost calculus",
+      "family": "auxiliary-rank/dual-number cost",
+      "gln_files": [
+        "GaussianModel/Foundations/CostComplexityMeasures/Defs.lean",
+        "GaussianModel/Ramanujan/HardFields/Witness/RankComplexityCost.lean"
+      ],
+      "theorem": "IsComplexityMeasure; flatRank, Bounded, cost, cost_auxiliaryRank_le_of_bounded, isMono_auxiliaryRank_for_cost, exists_rankFun",
+      "proof_status": "source-level (Lean theorem text audited; not replayed)",
+      "hypotheses": [
+        "a Submodule M of Matrix N N K for the quotient/auxiliary space",
+        "one square-zero direction Alg = TrivSqZeroExt K (Matrix N N K)",
+        "Bounded M k X quantifies arbitrary left/right multipliers Y,Y'",
+        "isMono_auxiliaryRank_for_cost requires Infinite K; the cost is a flat-rank measure, not a scalar-gate count"
+      ],
+      "finite_ring_compliance": "insufficient: the finite field F_p is not Infinite K; the target has a five-dimensional value-plus-four-variation ring (or four independent nilpotent directions), whereas Alg has one nilpotent direction; no M or Bounded witness is supplied",
+      "transfer_equation": "flatRank X = rank(comp X), and cost M X = inf {k | Bounded M k X}. For the target, four separate derivative channels would need four Alg copies or a larger algebra; the theorem only bounds the minimum auxiliary flat rank, not the cost of packing, table formation, or contraction.",
+      "first_failed_condition": "No submodule M/Bounded witness and one dual-number direction does not represent the four independent first variations without an uncharged packing; Infinite K is false at F_37/F_67.",
+      "cost_model": {
+        "setup": "no circuit instantiation; thresholds for M,N not supplied",
+        "runtime": "rank measure ignores scalar multiplication/addition and index/address gates",
+        "memory": "auxiliary flat-rank dimension only; no field-register count",
+        "charged_consequence": "valid accounting constraint, no gate reduction certified"
+      },
+      "transferability_score": 0.42,
+      "decision": "rejected as standalone gate-cost transfer"
+    },
+    {
+      "rank": 4,
+      "id": "finite_field_character_gauss_jacobi",
+      "name": "Finite-field multiplicative characters, Gauss and Jacobi sums",
+      "family": "finite-field character/Gauss/Jacobi identities",
+      "gln_files": [
+        "AnabelianGeometry/Foundations/FieldTheory/GaussJacobiSums/JacobiSumStatements.lean",
+        "AnabelianGeometry/Foundations/LFunctions/GaussSums/FiniteRing.lean",
+        "AnabelianGeometry/Foundations/RepresentationTheory/SumsOfLinearCharacters/FourierParseval.lean"
+      ],
+      "theorem": "MultiJacobiSum, JacobiSumGaussForm, HasseDavenportLifting; gaussSum_mul_gaussSum_inv_eq_card; inversion and parseval",
+      "proof_status": "source-level (Lean theorem text audited; not replayed)",
+      "hypotheses": [
+        "multiplicative characters chi : MulChar F R with IsDomain R and primitive additive character psi",
+        "JacobiSumGaussForm requires product chi_i != 1; trivial-product identities separate",
+        "FourierParseval uses finite abelian group representations and complex additive characters"
+      ],
+      "finite_ring_compliance": "partial: multiplicative characters of F_r^* exist, but F,dF are arbitrary additive-domain tables, not multiplicative characters; F_37-valued characters have order dividing gcd(36,30)=6, while a full expansion uses F_{37^6} (ord=6) or cyclotomic values",
+      "transfer_equation": "F(x)=sum_chi c(chi) chi(x) on F_r^*; then S=sum_{chi0..chi3, product=1} c(chi0)⊗...⊗J(chi0,chi1,chi2,chi3), using the scaling invariance of the four linear forms. Non-product character tuples vanish by character orthogonality.",
+      "first_failed_condition": "The target supplies no multiplicative-character decomposition and F_p has only six characters of order dividing gcd(p-1,r-1); full character expansion requires the degree-6 extension for p37/r31 and degree-36 for p67/r73.",
+      "cost_model": {
+        "setup": "p37/r31: 30-character expansion in F_{37^6}; p67/r73: 72-character expansion in F_{67^36}",
+        "runtime": "product=1 character triples: (r-1)^3 = 27,000 at r=31 and 373,248 at r=73, compared with r^2 = 961 and 5,329 direct linear-form pairs",
+        "memory": "extension-field character tables and coefficient vectors; at least 6 base coordinates per extension element at p37",
+        "charged_consequence": "more charged terms than the direct pair sweep before any output contraction"
+      },
+      "transferability_score": 0.38,
+      "decision": "rejected as speedup; exact identity available only at extension-field cost"
+    },
+    {
+      "rank": 5,
+      "id": "exact_index_teleportation",
+      "name": "Exact index teleportation / hidden-label relabeling",
+      "family": "exact index teleportation/relabeling",
+      "gln_files": [
+        "AbcConjecture/Foundations/Spectral/Tensor/Teleportation.lean",
+        "AbcConjecture/Foundations/Tiling/TensorNetwork/HiddenVariables.lean",
+        "AbcConjecture/Foundations/Tiling/TensorNetwork/TelescopingCommunicationCost.lean"
+      ],
+      "theorem": "transfer_relation; net_eq, val_net, g_eq_halfPerimeter_image; tell_one, tell_many",
+      "proof_status": "source-level (Lean theorem text audited; not replayed)",
+      "hypotheses": [
+        "one hidden label A with a unit tensor unitOn {u,q}",
+        "a dangling index u and relabel site q with u != q",
+        "HiddenVariables network identity uses a single shared hidden-label equality; telescoping cost charges half-perimeter cuts"
+      ],
+      "finite_ring_compliance": "partial: one hidden label is exact in any commutative ring, but the target selector is not a single pure leg: Cedar's p67 selector flattening ranks are (3,5) for value and (3,4) for each first variation",
+      "transfer_equation": "attachIndex q G = tensorImage (unitOn {u,q} with equality indicator) (kr (attachIndex u G) unitOn). In the target one would need to attach the 405-output functional before K^tensor4; it has rank > 1 and requires 2 outer 81-legs plus two axes.",
+      "first_failed_condition": "The 74-coordinate selector is not rank-one in one hidden label; after widening it to 405 outputs the teleportation unit tensor has to be expanded over the two 81-leg outer factors, so no r^2 reduction follows.",
+      "cost_model": {
+        "setup": "one unitOn equality tensor plus index relabeling; 317,520 signed routing references remain in the p67 compiler",
+        "runtime": "relabeling is public wiring, but expanding a rank>1 selector pays the 405-output readout; no operation count below r^2 is proved",
+        "memory": "unit tensor plus selector registers; target register count remains 10,444",
+        "charged_consequence": "zero proved gate saving"
+      },
+      "transferability_score": 0.35,
+      "decision": "exact one-label theorem, target rank obstruction"
+    },
+    {
+      "rank": 6,
+      "id": "four_wire_planar_crossing_hard_fields",
+      "name": "Thin four-wire crossing / HardFields lower bound",
+      "family": "four-wire crossing or thin tensor networks",
+      "gln_files": [
+        "GaussianModel/Foundations/PlanarCrossing/Defs.lean",
+        "GaussianModel/Ramanujan/HardFields/WireCrossingDiagonalArgument/Main.lean",
+        "GaussianModel/Ramanujan/HardFields/FarMatrices/CrossingSquare.lean"
+      ],
+      "theorem": "IsSquare, IsThin, CrossingBuilt; not_crossingBuilt; not_affords",
+      "proof_status": "source-level (Lean theorem text audited; not replayed)",
+      "hypotheses": [
+        "the equality/crossing tensor crossing(N) on Fin 4 -> Fin N",
+        "IsSquare four-corner maps A,B,C,D with Boolean contractions and internal dimensions ab,bc,cd,da,ac,bd",
+        "CrossingBuilt is an asymptotic statement over Fin (2^k) as k grows, with finite nearSpan and thin width; not_affords gives a lower bound for a tariff"
+      ],
+      "finite_ring_compliance": "fails type-exactness: the actual L0..L3 image meets the crossing equality only at the origin (1 hit out of r^2), while K^tensor4 has two 81-index outer legs and two axis sums, not four scalar corners; the p67 pairwise difference determinant is nonzero",
+      "transfer_equation": "The crossing tensor is F(x)=ind(x0=x2 and x1=x3), represented by sum over six bond indices of A,B,C,D Boolean contractions. The target instead has sum_s sum_t F(s)⊗F(t)⊗F(L2(s,t))⊗F(L3(s,t)) with K^4 bonds.",
+      "first_failed_condition": "No IsSquare/IsThin type-exact realization of the target K^4 expression; the theorem is asymptotic in k and gives no finite p37/r31 or p67/r73 exponent by itself.",
+      "cost_model": {
+        "setup": "no finite-ring circuit identified; 4 scalar corners would replace 405-output K^4 only if the type map existed",
+        "runtime": "a lower bound in the thin planar model, not a gate count for the 253,538 circuit",
+        "memory": "thin-width parameter only; no p67 register reduction proved",
+        "charged_consequence": "no charged p37 or p67 gate saving"
+      },
+      "transferability_score": 0.30,
+      "decision": "rejected headline for the target"
+    },
+    {
+      "rank": 7,
+      "id": "dwork_lefschetz_cartier_trace",
+      "name": "Dwork trace / Lefschetz crystal reduction",
+      "family": "finite-dimensional trace/Lefschetz/Cartier reduction",
+      "gln_files": [
+        "PCurvature/TraceFormula/Defs.lean",
+        "PCurvature/TraceFormula/Nuclear/Main.lean",
+        "PCurvature/TraceFormula/Dwork/Main.lean"
+      ],
+      "theorem": "IsCrystal.lefschetz; cartierTrace_eq, tendsto_cartierTrace; IsFrobenius, IsCrystal",
+      "proof_status": "source-level (Lean theorem text audited; not replayed)",
+      "hypotheses": [
+        "IsCrystal extends IsFrobenius with [CharZero K], IsAlgClosed K, Stable q Q, 1 < Q, ||Q|| < 1, Apart S.q, Tame S, Solvable S",
+        "two finite representation witnesses Represents for B0 and B1",
+        "tendsto_cartierTrace requires IsUltrametricDist, CompleteSpace, CharZero and IsAlgClosed"
+      ],
+      "finite_ring_compliance": "fails immediately: the target field is F_p in characteristic p != 0; the finite field has no normed nonarchimedean lift or stable q with ||Q||<1 supplied, and no B0/B1 representation witnesses are constructed",
+      "transfer_equation": "If instantiated, sum_{alpha in points q Q} trace(g(map(value,alpha))) = Q * B0.trace - B1.trace. For the target this would replace the orbit sum by a constant-size trace, but Q*tr(B0)-tr(B1) is conditional on IsCrystal.",
+      "first_failed_condition": "CharZero K is already false for F_37/F_67; no p-adic lift, stable q/Q, Apart/Tame/Solvable witnesses, or B0/B1 Represents matrices exist for K-law",
+      "cost_model": {
+        "setup": "conditional matrices B0,B1 and q/Q; none supplied; no chargeable finite setup",
+        "runtime": "conditional O(d0^2+d1^2) trace evaluation after setup, versus 222 representatives; dimensions are not supplied",
+        "memory": "conditional d0^2+d1^2 field entries",
+        "charged_consequence": "no finite-ring cost until the crystal witness is constructed"
+      },
+      "transferability_score": 0.28,
+      "decision": "headline rejected for direct CharZero-to-F_p transfer"
+    },
+    {
+      "rank": 8,
+      "id": "stepanov_pcurvature_elimination",
+      "name": "Rank/elimination and Stepanov p-curvature",
+      "family": "rank/elimination/Stepanov mechanisms",
+      "gln_files": [
+        "PCurvature/StepanovMethod/TraceRelation.lean",
+        "PCurvature/StepanovMethod/Main.lean",
+        "AbcConjecture/NumberFields/Elimination/PositiveCharacteristic.lean",
+        "AbcConjecture/NumberFields/Elimination/Statement.lean"
+      ],
+      "theorem": "Obeys, exists_relation, Sys.Irred.algebraic_of_torsion; elimOf, ZeroEstimate, DropCoordinate, SpanWith",
+      "proof_status": "source-level (Lean theorem text audited; not replayed)",
+      "hypotheses": [
+        "a differential system S : Sys K ι, formal fundamental matrix S.fund, a nonvanishing relation Obeys q A Y with q != 0",
+        "Stepanov Main needs Irred and char-zero/p-adic reduction data; Elimination needs weighted-degree derivative ideals and factorial bounds such as (r*m)! e^(r*m) <= p"
+      ],
+      "finite_ring_compliance": "fails: the target supplies only F,dF,K and linear forms, with no Sys/connection, no formal fundamental matrix S.fund, no q/A relation, and no derivative-ideal certificate; a factorial-degree bound is not even formed",
+      "transfer_equation": "Stepanov would evaluate the trace of a nilpotent Frobenius/aeval relation in O,[X]/q; elimination would produce a univariate remainder R with DerivativeIdeal_2 membership. Neither q,A,Y nor the elimination weights are supplied by K,L0..L3.",
+      "first_failed_condition": "No Sys S and no Obeys relation; in Elimination, no DerivativeIdeal certificate and no (r*m)! e^(r*m) <= p witness",
+      "cost_model": {
+        "setup": "unknown derivative-ideal/weighted-degree cost; no finite-ring table",
+        "runtime": "not charged; theorem yields existence/algebraicity, not an arithmetic gate count",
+        "memory": "unbounded degree polynomial/derivative-ideal storage in the stated theorem",
+        "charged_consequence": "no p37/r31 or p67 gate claim"
+      },
+      "transferability_score": 0.22,
+      "decision": "rejected headline without a differential-module witness"
+    },
+    {
+      "rank": 9,
+      "id": "tensor_decomposition_cost",
+      "name": "p-adic tensor-decomposition cost and catalyst compression",
+      "family": "weighted tensor compression / tensor decomposition cost",
+      "gln_files": [
+        "AbcConjecture/Foundations/Tiling/TensorDecompositionCost/Defs.lean",
+        "AbcConjecture/Foundations/Tiling/TensorDecompositionCost/UnitTensorProducts.lean"
+      ],
+      "theorem": "minimalDecompositionCostValue, cl, decompositionValueHat; IsCat, IsCat.unitOn, IsCat.kr",
+      "proof_status": "source-level (Lean theorem text audited; not replayed)",
+      "hypotheses": [
+        "a p-adic norm/p-adic divisibility condition PowDvdEntries l m T",
+        "a real-valued Flat functional F, a parameter G>0, and a decomposition T=sum_j t_j",
+        "IsCat is a ZEquiv/catalyst unit-tensor statement, not a finite-field gate identity"
+      ],
+      "finite_ring_compliance": "partial: the unit-tensor catalyst identities are combinatorial, but the cost is an infimum of real logarithms and p-adic divisibility; F_p has no nontrivial p-adic norm without lifting, and no exact field-gate count is expressed",
+      "transfer_equation": "cl(F,l,G,T,y)=inf_n minimalDecompositionCostValue(... pw n T ...)/n. It can rewrite a tensor as a sum of unit-tensor catalysts; it does not exhibit the finite-ring field operations or the K-law contraction schedule.",
+      "first_failed_condition": "No PowDvdEntries/Tame witness and no real Flat functional calibrated to the target circuit; therefore a real-number lower bound is being mistaken for a gate count if quoted as an improvement",
+      "cost_model": {
+        "setup": "unbounded catalyst decomposition search; no finite table",
+        "runtime": "logarithmic real cost only; not a sum of field multiplications/additions",
+        "memory": "catalyst tensor width only; no register/address count",
+        "charged_consequence": "no operation count below 253,538"
+      },
+      "transferability_score": 0.18,
+      "decision": "headline rejected"
+    },
+    {
+      "rank": 10,
+      "id": "isotypic_fourier_projection",
+      "name": "Isotypic projection / Fourier-Parseval on finite abelian groups",
+      "family": "Fourier/isotypic projection",
+      "gln_files": [
+        "AnabelianGeometry/Foundations/RepresentationTheory/SumsOfLinearCharacters/FourierParseval.lean",
+        "AnabelianGeometry/Foundations/RepresentationTheory/SumsOfLinearCharacters/IsotypicProjection.lean"
+      ],
+      "theorem": "proj_idem, trace_proj_eq_finrank, trace_mul_proj, inversion, parseval",
+      "proof_status": "source-level (Lean theorem text audited; not replayed)",
+      "hypotheses": [
+        "finite-dimensional representations over C (or a field containing the character values)",
+        "a finite additive character group of the finite abelian group P",
+        "an injective projection proj sigma H chi = |H|^{-1} sum_h chi(h)^{-1} sigma(h)"
+      ],
+      "finite_ring_compliance": "partial: additive characters on Z_r^2 are not F_p-valued unless an r-th root of unity is adjoined; for p37/r31 this requires F_{37^6}; for p67/r73 F_{67^36}. The character projection is exact but does not compress a dense rank>1 four-leg selector.",
+      "transfer_equation": "Fourier inversion writes each table entry as sum_chi c(chi) chi(x); Parseval/trace_proj gives the zero-mode as a sum over chi. On Z_r^2 this retains r^2 character evaluations unless a sparsity or low-rank witness is supplied.",
+      "first_failed_condition": "No finite-field-valued character system over F_p and no low-rank support; the theorem's exact inversion is still an r^2 sweep",
+      "cost_model": {
+        "setup": "extension field for r-th roots of unity; character tables",
+        "runtime": "r^2 character evaluations for Z_r^2; 961 at p37/r31 and 5,329 at p67/r73 before 405-output contraction",
+        "memory": "r^2 character coefficients unless sparse; no chargeable saving",
+        "charged_consequence": "at best equal to the direct pair sweep; no sub-r^2 claim"
+      },
+      "transferability_score": 0.20,
+      "decision": "rejected as standalone speedup"
+    }
+  ],
+  "verdict": {
+    "new_gate_improvement_found": false,
+    "best_implementable_candidate": "WeightedTensor fiber compression is already instantiated by the 222 -> 196 p67 weight-pattern reduction; no further equality-based merge exists.",
+    "best_asymptotic_candidate": "DigitFourier/carry at p37/r31, blocked first by the missing Src/FreeDigitWord and IsDworkParameter witnesses.",
+    "stated_baseline": "253,538 charged p67 gates",
+    "no_claims": [
+      "no p37/r31, p67/r73 or uniform 64-bit exponent claimed",
+      "no sub-square-root claim",
+      "no rank-only operation count accepted as a gate reduction",
+      "no answer S calibration used"
+    ]
+  }
+}
