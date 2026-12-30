@@ -48,6 +48,11 @@ For a 405-output row component, the same charged chain gives
 is the row-transport component only; the feeder/alignment aggregation is
 charged separately.
 
+For the p67 control, the corresponding 405-row component is
+`326,025` multiplications plus `272,160` additions, total **598,185
+field operations**; the reported 4,455-coordinate control replay is a
+separate charge.
+
 The sparse K slice has 16 nonzero coefficients and 13 additions per
 contraction.  The large-ring inverse exponent contributes 81
 multiplications per row and the odd `q^(-1)` scaling contributes 366

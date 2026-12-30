@@ -298,6 +298,14 @@ def main() -> None:
                 "the full large-support aggregation are charged separately."
             ),
         },
+        "p67_405_output_row_component": {
+            "row_transports": 405,
+            "multiplications": 405 * per_row["multiplications"],
+            "additions": 405 * per_row["additions"],
+            "field_ops": 405
+            * (per_row["multiplications"] + per_row["additions"]),
+            "scope": "p67 row-transport component only.",
+        },
         "p67_405_control_replay": control_replay,
         "scope": (
             "Exact K-law addition/subtraction chain on all p67 rows and "
