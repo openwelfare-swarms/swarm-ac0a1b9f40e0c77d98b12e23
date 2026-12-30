@@ -1,0 +1,20 @@
+{
+  "task": "s29-gmix-p67-control",
+  "parameters": {
+    "p": 67,
+    "r": 73,
+    "m": 2,
+    "weights": [
+      1,
+      1
+    ],
+    "cutoff": 4,
+    "series_keys": 3,
+    "pivot": 80
+  },
+  "pi_identity_mismatches": 0,
+  "ordered_K4_matrix_mismatches": 0,
+  "recovered_components_checked": 1215,
+  "recovered_mismatches": 0,
+  "scope": "Actual p67 frame/forms and a truncated m=2 formal series: tagged mixed-child G_mix, pi identity, ordered K4, and single-leg value+four-variation extraction."
+}
