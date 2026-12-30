@@ -65,6 +65,11 @@ finite-ring frame** using `QuotientNativeFrameLift`: the six-lift rank is
 `(6,15)`, while degree-five monomials give `(36,36)`. This is a real
 large-ring finite witness repair, not a p67-only rank fit.
 
+The corresponding large-ring single-terminal aggregate was also executed
+from the 55 summed features: FLINT finds **324 nonzero coefficients**, and
+all 9 aggregate coordinates match the direct 36-row sum. Its charged upper
+bound is `324 + 36*55 = 2,304` field operations on the witness support.
+
 FLINT also constructs the explicit 55-by-9 coefficient map for these 36
 witnesses; it has **319 nonzero coefficients** and reproduces all 36
 9-coordinate targets with zero mismatch.

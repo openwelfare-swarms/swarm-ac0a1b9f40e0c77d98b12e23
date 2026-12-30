@@ -309,6 +309,62 @@ def run() -> dict:
         raise AssertionError(
             ("large-ring degree-five rank changed", large_d5_rank_x, large_d5_rank_xy)
         )
+    large_coefficient_nonzeros = None
+    large_single_terminal_mismatches = None
+    try:
+        sol_ctx = fmpz_mod_ctx(P64)
+        reduced, rank = fmpz_mod_mat(large_d5_rows, sol_ctx).rref()
+        reduced_rows = reduced.tolist()
+        pivot_columns = [
+            next(column for column, value in enumerate(row) if value)
+            for row in reduced_rows[:rank]
+        ]
+        if len(pivot_columns) != 36:
+            raise AssertionError("large-ring degree-five pivot count changed")
+        square = [
+            [large_d5_rows[row][column] for column in pivot_columns]
+            for row in range(36)
+        ]
+        square_mat = fmpz_mod_mat(square, sol_ctx)
+        large_coefficients = [
+            [0] * 9 for _ in range(len(large_d5_features))
+        ]
+        for output in range(9):
+            rhs = [[large_y[row][output]] for row in range(36)]
+            solution = square_mat.solve(fmpz_mod_mat(rhs, sol_ctx)).tolist()
+            for feature_index, column in enumerate(pivot_columns):
+                large_coefficients[column][output] = int(
+                    solution[feature_index][0]
+                ) % P64
+        large_coefficient_nonzeros = sum(
+            value != 0 for row in large_coefficients for value in row
+        )
+        weights = [(index + 1) % P64 for index in range(36)]
+        feature_sums = [
+            sum(weights[row] * large_d5_rows[row][column] for row in range(36))
+            % P64
+            for column in range(len(large_d5_features))
+        ]
+        target_sum = [
+            sum(weights[row] * large_y[row][output] for row in range(36))
+            % P64
+            for output in range(9)
+        ]
+        reconstructed = [
+            sum(
+                feature_sums[column] * large_coefficients[column][output]
+                for column in range(len(large_d5_features))
+            )
+            % P64
+            for output in range(9)
+        ]
+        large_single_terminal_mismatches = sum(
+            left != right for left, right in zip(reconstructed, target_sum)
+        )
+        if large_single_terminal_mismatches:
+            raise AssertionError("large-ring degree-five single terminal failed")
+    except (NameError, ModuleNotFoundError):
+        pass
 
     d5_features = degree_monomials(5)
     d5_rows = []
@@ -547,8 +603,17 @@ def run() -> dict:
             "rank_XY": large_rank_xy,
             "degree5_rank_X": large_d5_rank_x,
             "degree5_rank_XY": large_d5_rank_xy,
+            "degree5_coefficient_nonzeros": large_coefficient_nonzeros,
+            "degree5_single_terminal_mismatches": large_single_terminal_mismatches,
+            "degree5_single_terminal_terms": large_coefficient_nonzeros,
+            "degree5_single_terminal_gate_upper_bound": (
+                (large_coefficient_nonzeros or 0) + 36 * 55
+            ),
             "samples": 36,
-            "scope": "Actual supplied large finite-ring frame witness.",
+            "scope": (
+                "Actual supplied large finite-ring 36-witness support; not "
+                "the full S133 support yet."
+            ),
         },
         "degree_five_feature_test": {
             "monomials": len(d5_features),

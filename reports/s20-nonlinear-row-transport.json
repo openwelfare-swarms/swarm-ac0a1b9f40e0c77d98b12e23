@@ -25,8 +25,12 @@
     "rank_XY": 15,
     "degree5_rank_X": 36,
     "degree5_rank_XY": 36,
+    "degree5_coefficient_nonzeros": 324,
+    "degree5_single_terminal_mismatches": 0,
+    "degree5_single_terminal_terms": 324,
+    "degree5_single_terminal_gate_upper_bound": 2304,
     "samples": 36,
-    "scope": "Actual supplied large finite-ring frame witness."
+    "scope": "Actual supplied large finite-ring 36-witness support; not the full S133 support yet."
   },
   "degree_five_feature_test": {
     "monomials": 55,
