@@ -249,6 +249,46 @@ def alignment_evaluation() -> dict:
         raise AssertionError("p order mod q failed")
     if any(pow(P64, j, q) == 1 for j in (1, 2, 3)):
         raise AssertionError("q divides |GL3(F_p)|")
+    # Independent FLINT replay of the p67 36-witness rank obstruction.
+    p67_table = (
+        CHAIR
+        / "artifacts/finite-ring-tables-67-313-16693/table_67_73.json"
+    )
+    p67_data = json.loads(p67_table.read_text())
+    p67_frames = p67_data["F"]
+    pairs = list(combinations_with_replacement(range(3), 2))
+    x_rows = []
+    y_rows = []
+    for index in range(1, 37):
+        row = p67_frames[index]
+        nu62 = p67_frames[(62 * index) % R67]
+        x_rows.append([row[i] * row[j] % P67 for i, j in pairs])
+        y_rows.append(
+            [row[i] * nu62[j] % P67 for i in range(3) for j in range(3)]
+        )
+    try:
+        from flint import fmpz_mod_ctx, fmpz_mod_mat
+
+        context = fmpz_mod_ctx(P67)
+        rank_x = int(fmpz_mod_mat(x_rows, context).rank())
+        rank_xy = int(
+            fmpz_mod_mat(
+                [left + right for left, right in zip(x_rows, y_rows)],
+                context,
+            ).rank()
+        )
+        rank_backend = "flint.fmpz_mod_mat"
+    except ModuleNotFoundError:
+        import q_linalg
+
+        rank_x = q_linalg.rank_mod(x_rows, P67)
+        rank_xy = q_linalg.rank_mod(
+            [left + right for left, right in zip(x_rows, y_rows)],
+            P67,
+        )
+        rank_backend = "numpy.exact_modular"
+    if (rank_x, rank_xy) != (6, 15):
+        raise AssertionError(("p67 FLINT rank witness changed", rank_x, rank_xy))
     ledger = recorded["p67"]["normalized_control_ledger"]
     if (ledger["M"], ledger["A"], ledger["total"]) != (933824, 849011, 1782835):
         raise AssertionError(("p67 corrected control ledger changed", ledger))
@@ -259,6 +299,9 @@ def alignment_evaluation() -> dict:
         "fixed_bilinear_K_fails": True,
         "rank_X": 6,
         "rank_X_augmented_Y_lower_bound": 7,
+        "p67_flint_rank_X": rank_x,
+        "p67_flint_rank_XY": rank_xy,
+        "p67_rank_backend": rank_backend,
         "mu": mu,
         "inverse_mu": inv_mu,
         "order_mu": order_mu,

@@ -93,7 +93,7 @@
     "base_field_multiplications_factorized_inverses": 898776,
     "frame_value_multiplications": 2477985,
     "frame_additions": 2157840,
-    "wall_seconds": 0.3139489000895992,
+    "wall_seconds": 0.3132335999980569,
     "scope": "Exact paired identity on the actual p67 405-coordinate frame and p67 selector weights. It verifies the interface, not a sub-ceiling finite-ring evaluation circuit."
   },
   "alignment_evaluation": {
@@ -103,6 +103,9 @@
     "fixed_bilinear_K_fails": true,
     "rank_X": 6,
     "rank_X_augmented_Y_lower_bound": 7,
+    "p67_flint_rank_X": 6,
+    "p67_flint_rank_XY": 15,
+    "p67_rank_backend": "flint.fmpz_mod_mat",
     "mu": 628227859903282382,
     "inverse_mu": 2756859953189558221,
     "order_mu": 3074457347728943720,
@@ -114,5 +117,5 @@
     "scope": "The index alignment is verified, but the naive fixed bilinear K replacement is refuted on 36 signed witnesses. A nonlinear row transport or richer feature family is required."
   },
   "status": "Refuted for the degree-at-most-four common exponent-addition circuit class; generalized index alignment Verified; naive fixed bilinear K replacement Refuted by rank 7>6; p67 paired identity Verified; the six-seed nonlinear transport remains open.",
-  "wall_seconds": 1.10745270003099
+  "wall_seconds": 1.1273295000428334
 }

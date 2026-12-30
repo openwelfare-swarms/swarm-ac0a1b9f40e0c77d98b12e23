@@ -1,0 +1,41 @@
+{
+  "task": "s20-nonlinear-row-transport",
+  "field": {
+    "p": 67,
+    "r": 73,
+    "nu": 62
+  },
+  "transport": {
+    "pairs_checked": 5329,
+    "mismatches": 0,
+    "canonical_frame_cache_points": 73,
+    "psi_calls": 262800,
+    "ec_scalar_adds": 52560,
+    "definition": "Recover projective F(w+z) and F(w-z) from the 9 K-output entries, canonicalize both with the finite-ring frame, advance the second point by nu, and form the outer product.",
+    "scope": "Exact nonlinear row transport on p67; per-pair transport uses point maps and is not a degree-five aggregate circuit."
+  },
+  "witness_rank": {
+    "rank_X": 6,
+    "rank_XY": 15,
+    "samples": 36,
+    "backend": "flint.fmpz_mod_mat"
+  },
+  "degree_five_feature_test": {
+    "monomials": 55,
+    "rank_X_36_witness": 36,
+    "rank_XY_36_witness": 36,
+    "rank_X_all_r": 45,
+    "rank_XY_all_r": 54,
+    "uniform_degree_five_repair": false,
+    "backend": "flint.fmpz_mod_mat",
+    "scope": "Degree-five monomials repair the 36 symbolic rank witness but do not repair the complete p67 ring; the nonlinear point transport is therefore required for the uniform map."
+  },
+  "large_ring_transport_ledger": {
+    "nu_bit_length": 62,
+    "point_add_lower_bound": 124,
+    "base_field_inverse_multiplier_lower_bound": 81,
+    "field_ops_per_point_transport_lower_bound": 10044,
+    "point_transports_for_full_r_table": 9223372043186831161,
+    "full_r_table_lower_bound": 92639548801768532181084
+  }
+}
