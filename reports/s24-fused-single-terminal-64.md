@@ -37,6 +37,7 @@ nonconstant value seeds.
 | 462 degree-5 monomials of `V(F(1))` | 462 | 161 | 162 | 81 / 81 |
 | Aggregated `P,Q` degree at most two | 190 | 172 | 173 | 81 / 81 |
 | Aggregated `P,Q` degree two plus seed even monomials through degree ten | 351 | 332 | — | 81 / 81 |
+| `P,Q` degree two plus pure cubic monomials of `P` or `Q` | 520 | 370 | 371 | 81 / 81 |
 | Degree-5 monomials of `(F(1),F(2))` | 462 | 388 | 389 | 81 / 81 |
 | Degree-3 monomials of `(F(1),F(2),F(3))` | 220 | 213 | 214 | 81 / 81 |
 

@@ -48,6 +48,13 @@
       "rank_X": 213,
       "rank_XY": 214,
       "failing_outputs": 81
+    },
+    {
+      "family": "fused_PQ_degree2_plus_pure_cubic",
+      "features": 520,
+      "rank_X": 370,
+      "rank_XY": 371,
+      "failing_outputs": 81
     }
   ],
   "scope": "Exact p67/r73 fused feature-span obstructions; no unrestricted circuit bound and no 64-bit K-law scalar claim."
