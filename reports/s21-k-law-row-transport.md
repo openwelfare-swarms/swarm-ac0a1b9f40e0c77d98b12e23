@@ -48,6 +48,10 @@ For a 405-output row component, the same charged chain gives
 is the row-transport component only; the feeder/alignment aggregation is
 charged separately.
 
+All 405 of those large-ring rows and their first variations were executed
+against `QuotientNativeFrameLift`: **405/405 rows, 0 mismatches**, with
+the same `6,887,835` charged operations.
+
 For the p67 control, the corresponding 405-row component is
 `326,025` multiplications plus `272,160` additions, total **598,185
 field operations**; the reported 4,455-coordinate control replay is a

@@ -47,6 +47,13 @@
     "below_ceiling": true,
     "scope": "Row-transport component only: 405 transported rows with the charged per-row K-law chain; feeder, alignment and the full large-support aggregation are charged separately."
   },
+  "large_ring_405_verified_rows": {
+    "rows_checked": 405,
+    "value_and_derivative_mismatches": 0,
+    "multiplications": 3757995,
+    "additions": 3129840,
+    "field_ops": 6887835
+  },
   "p67_405_output_row_component": {
     "row_transports": 405,
     "multiplications": 326025,

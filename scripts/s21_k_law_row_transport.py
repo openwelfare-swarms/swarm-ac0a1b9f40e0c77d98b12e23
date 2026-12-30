@@ -56,17 +56,25 @@ def dv2(row, derivative, p: int) -> list[int]:
     ]
 
 
-def k_col2(k: np.ndarray, left: list[int], right: list[int], p: int) -> tuple[list[int], int, int]:
+def k_col2(
+    k: np.ndarray,
+    left: list[int],
+    right: list[int],
+    p: int,
+    terms: list[tuple[int, int, int, int]] | None = None,
+) -> tuple[list[int], int, int]:
     """Return K_{i,2}(V(left),V(right)), i=0,1,2 and exact sparse M count."""
-    terms = []
+    if terms is None:
+        terms = []
+        for output in range(3):
+            for i in range(6):
+                for j in range(6):
+                    coefficient = int(k[output, 2, i, j]) % p
+                    if coefficient:
+                        terms.append((output, i, j, coefficient))
     terms_per_output = [0, 0, 0]
-    for output in range(3):
-        for i in range(6):
-            for j in range(6):
-                coefficient = int(k[output, 2, i, j]) % p
-                if coefficient:
-                    terms.append((output, i, j, coefficient))
-                    terms_per_output[output] += 1
+    for output, _, _, _ in terms:
+        terms_per_output[output] += 1
     out = [0, 0, 0]
     for output, i, j, coefficient in terms:
         out[output] = (
@@ -84,6 +92,7 @@ def chain_row(
     nu: int,
     p: int,
     r: int,
+    terms: list[tuple[int, int, int, int]] | None = None,
 ) -> tuple[list[int], list[int], dict]:
     """Return F(nu t), dF(nu t), and charged sparse K operations."""
     value = tuple(int(x) for x in frames[t])
@@ -99,7 +108,7 @@ def chain_row(
 
     def kc(left, right):
         nonlocal muls, additions
-        result, count, add_count = k_col2(k, left, right, p)
+        result, count, add_count = k_col2(k, left, right, p, terms)
         muls += count
         additions += add_count
         return result
@@ -113,7 +122,7 @@ def chain_row(
         return [(a + b) % p for a, b in zip(left_part, right_part)]
 
     # The sparse K_{:,2} term count is constant.
-    probe_k, count_k, count_a = k_col2(k, [0] * 6, [0] * 6, p)
+    probe_k, count_k, count_a = k_col2(k, [0] * 6, [0] * 6, p, terms)
     # Initialize the pair (F(t), F(2t)).
     va, dva = v2(value, p), dv2(value, derivative, p)
     f2 = kc(va, va)
@@ -161,11 +170,18 @@ def main() -> None:
     frames = np.asarray(fixture["F"], dtype=np.int64) % P67
     derivs = np.asarray(fixture["D"], dtype=np.int64) % P67
     k = np.asarray(fixture["K"], dtype=np.int64) % P67
+    terms67 = [
+        (output, i, j, int(k[output, 2, i, j]) % P67)
+        for output in range(3)
+        for i in range(6)
+        for j in range(6)
+        if int(k[output, 2, i, j]) % P67
+    ]
     mismatches = 0
     rows = []
     for t in range(R67):
         got_f, got_d, charge = chain_row(
-            frames, derivs, k, t, NU67, P67, R67
+            frames, derivs, k, t, NU67, P67, R67, terms67
         )
         want_f = [int(x) for x in frames[(NU67 * t) % R67]]
         want_d = [int(x) for x in derivs[(NU67 * t) % R67]]
@@ -199,6 +215,13 @@ def main() -> None:
     large_k = np.asarray(lift.K6, dtype=object)[
         :, :, permutation, :
     ][:, :, :, permutation] % p64
+    terms64 = [
+        (output, i, j, int(large_k[output, 2, i, j]) % p64)
+        for output in range(3)
+        for i in range(6)
+        for j in range(6)
+        if int(large_k[output, 2, i, j]) % p64
+    ]
     large_rows = []
     for t in range(1, 37):
         got_f, got_d, charge = chain_row(
@@ -209,6 +232,7 @@ def main() -> None:
             nu64,
             p64,
             r64,
+            terms64,
         )
         if (
             got_f != list(map(int, large_wants_f[t - 1]))
@@ -216,6 +240,25 @@ def main() -> None:
         ):
             raise AssertionError(("large-ring row transport mismatch", t))
         large_rows.append(charge)
+    large_frames_405 = [lift._fdual(t, 0)[0] for t in range(1, 406)]
+    large_derivs_405 = [lift._fdual(t, 0)[1] for t in range(1, 406)]
+    large_405_rows = []
+    large_405_mismatches = 0
+    for t in range(1, 406):
+        got_f, got_d, charge = chain_row(
+            large_frames_405,
+            large_derivs_405,
+            large_k,
+            t - 1,
+            nu64,
+            p64,
+            r64,
+            terms64,
+        )
+        want_f, want_d = lift._fdual((nu64 * t) % r64, 0)
+        large_405_mismatches += int(got_f != list(map(int, want_f)))
+        large_405_mismatches += int(got_d != list(map(int, want_d)))
+        large_405_rows.append(charge)
     large_row_charge = large_rows[0]
     large_405_m = 405 * large_row_charge["multiplications"]
     large_405_a = 405 * large_row_charge["additions"]
@@ -296,6 +339,18 @@ def main() -> None:
                 "Row-transport component only: 405 transported rows with "
                 "the charged per-row K-law chain; feeder, alignment and "
                 "the full large-support aggregation are charged separately."
+            ),
+        },
+        "large_ring_405_verified_rows": {
+            "rows_checked": len(large_405_rows),
+            "value_and_derivative_mismatches": large_405_mismatches,
+            "multiplications": sum(
+                row["multiplications"] for row in large_405_rows
+            ),
+            "additions": sum(row["additions"] for row in large_405_rows),
+            "field_ops": sum(
+                row["multiplications"] + row["additions"]
+                for row in large_405_rows
             ),
         },
         "p67_405_output_row_component": {
