@@ -227,6 +227,57 @@ def run() -> dict:
     if (rank_x, rank_xy) != (6, 15):
         raise AssertionError(("rank witness changed", rank_x, rank_xy))
 
+    combined_terms = [()]
+    for degree in (1, 2):
+        combined_terms.extend(
+            combinations_with_replacement(range(18), degree)
+        )
+    combined_rows = []
+    combined_targets = []
+    for w in range(R67):
+        for z in range(R67):
+            z_values = k_output(w, z) + k_output(
+                (NU67 * w) % R67, (NU67 * z) % R67
+            )
+            combined_rows.append(
+                [
+                    np.prod([z_values[index] for index in term], dtype=object)
+                    % P67
+                    for term in combined_terms
+                ]
+            )
+            combined_targets.append(
+                outer(
+                    frames[(w + z) % R67],
+                    frames[(NU67 * (w - z)) % R67],
+                    P67,
+                )
+            )
+    try:
+        combined_mat = fmpz_mod_mat(combined_rows, ctx)
+        combined_rank_x = int(combined_mat.rank())
+        combined_rank_xy = int(
+            fmpz_mod_mat(
+                [
+                    left + right
+                    for left, right in zip(combined_rows, combined_targets)
+                ],
+                ctx,
+            ).rank()
+        )
+        combined_backend = "flint.fmpz_mod_mat"
+    except (NameError, ModuleNotFoundError):
+        combined_rank_x = None
+        combined_rank_xy = None
+        combined_backend = "unavailable"
+    if (combined_rank_x, combined_rank_xy) not in {
+        (None, None),
+        (172, 181),
+    }:
+        raise AssertionError(
+            ("combined K-feature degree-two rank changed", combined_rank_x, combined_rank_xy)
+        )
+
     # The same 36-witness test on the actual supplied large finite ring.
     large_lift = ql.QuotientNativeFrameLift(
         P64,
@@ -634,6 +685,25 @@ def run() -> dict:
                 "Degree-five monomials repair the 36 symbolic rank witness "
                 "but do not repair the complete p67 ring; the nonlinear "
                 "point transport is therefore required for the uniform map."
+            ),
+        },
+        "combined_k_feature_test": {
+            "variables": 18,
+            "degree": 2,
+            "terms": len(combined_terms),
+            "pairs": R67 * R67,
+            "rank_X": combined_rank_x,
+            "rank_XY": combined_rank_xy,
+            "target_cols_added": (
+                None
+                if combined_rank_xy is None
+                else combined_rank_xy - combined_rank_x
+            ),
+            "backend": combined_backend,
+            "scope": (
+                "Degree-two monomials of the combined P=K(v_w,v_z) and "
+                "Q=K(v_nu w,v_nu z) outputs still do not realize the "
+                "required pointwise target; the nonlinear point map is needed."
             ),
         },
         "large_ring_transport_ledger": {

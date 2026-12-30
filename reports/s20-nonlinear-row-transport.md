@@ -93,6 +93,12 @@ Degree eight monomials repair the complete p67 ring (`rank 72/72`,
 the ring and cannot simply be replaced by the 55-feature degree-five
 witness map.
 
+Combining both K outputs `P=K(v_w,v_z)` and
+`Q=K(v_{νw},v_{νz})` in the same 18-coordinate degree-two feature space
+still fails pointwise: on all 5,329 p67 pairs,
+`rank X=172` and `rank [X|Y]=181`, so all nine target columns remain
+outside the span.
+
 Thus the 36-witness certificate cannot be silently promoted to a uniform
 bounded-degree feature theorem. The point transport is required for the
 uniform map.
