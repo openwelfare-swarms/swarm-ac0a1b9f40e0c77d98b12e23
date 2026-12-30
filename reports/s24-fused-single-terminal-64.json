@@ -1,0 +1,54 @@
+{
+  "task": "s24-fused-single-terminal-64",
+  "status": "fused 64-bit K-law gate open; exact p67 fused-class obstructions verified",
+  "actual_weight": {
+    "source": "reports/s23-actual-s133-weight.json",
+    "rank_X": 73,
+    "nonzero": 5255,
+    "proxy_rank": 1
+  },
+  "fused_p67_contraction": {
+    "coordinate_checks": 405,
+    "mismatches": 0,
+    "multiplications": 1849890,
+    "additions": 1609225,
+    "field_gates": 3459115
+  },
+  "obstructions": [
+    {
+      "family": "seed_VF1_degree5",
+      "features": 462,
+      "rank_X": 161,
+      "rank_XY": 162,
+      "failing_outputs": 81
+    },
+    {
+      "family": "fused_PQ_degree2",
+      "features": 190,
+      "rank_X": 172,
+      "rank_XY": 173,
+      "failing_outputs": 81
+    },
+    {
+      "family": "fused_PQ_degree2_plus_seed_even_deg10",
+      "features": 351,
+      "rank_X": 332,
+      "failing_outputs": 81
+    },
+    {
+      "family": "F1_F2_degree5",
+      "features": 462,
+      "rank_X": 388,
+      "rank_XY": 389,
+      "failing_outputs": 81
+    },
+    {
+      "family": "F1_F2_F3_degree3",
+      "features": 220,
+      "rank_X": 213,
+      "rank_XY": 214,
+      "failing_outputs": 81
+    }
+  ],
+  "scope": "Exact p67/r73 fused feature-span obstructions; no unrestricted circuit bound and no 64-bit K-law scalar claim."
+}
