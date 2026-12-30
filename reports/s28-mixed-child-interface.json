@@ -1,0 +1,63 @@
+{
+  "task": "s28-mixed-child-interface",
+  "mixed_child_interface": {
+    "sha256": "cd60b5f862707d574cf56718bd1eb585dc6d795de87146cccb58435a5a441eae",
+    "p67_witness_components": 405,
+    "p67_witness_mismatches": 0,
+    "S133_depth": {
+      "H": 191758336,
+      "minimum_shortest_only_degree": 67108864,
+      "steps": 26,
+      "retained_cutoffs_last_two": [
+        5,
+        2
+      ],
+      "strict_subunit_cutoff_steps": 28
+    },
+    "S37_depth": {
+      "H": 10414574138294272,
+      "minimum_shortest_only_degree": 4503599627370496,
+      "steps": 52,
+      "retained_cutoffs_last_two": [
+        4,
+        2
+      ],
+      "strict_subunit_cutoff_steps": 54
+    },
+    "p67_depth": {
+      "H": 7864320,
+      "minimum_shortest_only_degree": 2097152,
+      "steps": 21,
+      "retained_cutoffs_last_two": [
+        7,
+        3
+      ],
+      "strict_subunit_cutoff_steps": 23
+    },
+    "folded_rank": 252,
+    "folded_free_columns": [
+      239,
+      247,
+      251,
+      254,
+      255,
+      256,
+      257
+    ],
+    "full_box_minor": [
+      4096,
+      3584,
+      4096,
+      4096
+    ],
+    "full_box_det": 2097152
+  },
+  "large_cycle_obstruction": {
+    "sha256": "22841a050970d43114d980e7b66c7dc9e5c7f5e500e70636f55c682430b54483",
+    "distinct_mask_positions": 22066326148421650,
+    "first_not_excluded_block_size": 19378608,
+    "floor_at_2_pow_24": 1315255526,
+    "floor_at_19378608": 1138695103
+  },
+  "status": "The five-file mixed-child interface and large-cycle obstruction replay cleanly. The p67 direct field-valued matrix identification is not sufficient; G^mix must carry the tagged child substitutions."
+}
