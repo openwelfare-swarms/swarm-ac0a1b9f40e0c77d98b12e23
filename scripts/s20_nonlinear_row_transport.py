@@ -276,6 +276,43 @@ def run() -> dict:
     if (d5_rank_x, d5_rank_xy) != (45, 54):
         raise AssertionError(("p67 degree-five rank changed", d5_rank_x, d5_rank_xy))
 
+    d8_features = degree_monomials(8)
+    d8_rows = []
+    d8_targets = []
+    for index in range(R67):
+        row = frames[index]
+        d8_rows.append(
+            [
+                pow(int(row[0]), a, P67)
+                * pow(int(row[1]), b, P67)
+                * pow(int(row[2]), c, P67)
+                % P67
+                for a, b, c in d8_features
+            ]
+        )
+        d8_targets.append(outer(row, frames[(NU67 * index) % R67], P67))
+    try:
+        d8_ctx = _mod_ctx(P67)
+        d8_rank_x = int(_mod_mat(d8_rows, d8_ctx).rank())
+        d8_rank_xy = int(
+            _mod_mat(
+                [left + right for left, right in zip(d8_rows, d8_targets)],
+                d8_ctx,
+            ).rank()
+        )
+    except NameError:
+        import q_linalg
+
+        d8_rank_x = q_linalg.rank_mod(d8_rows, P67)
+        d8_rank_xy = q_linalg.rank_mod(
+            [left + right for left, right in zip(d8_rows, d8_targets)],
+            P67,
+        )
+    if (d8_rank_x, d8_rank_xy) != (72, 72):
+        raise AssertionError(
+            ("p67 degree-eight rank changed", d8_rank_x, d8_rank_xy)
+        )
+
     d5_witness_rows = []
     d5_witness_targets = []
     for index in range(1, 37):
@@ -324,6 +361,7 @@ def run() -> dict:
     # Construct an explicit coefficient map on the 36-witness feature matrix.
     # This is a finite repair certificate, not the uniform p67 map.
     coefficient_nonzeros = None
+    single_terminal_mismatches = None
     coefficient_backend = "unavailable"
     try:
         from flint import fmpz_mod_ctx as _sol_ctx, fmpz_mod_mat as _sol_mat
@@ -361,6 +399,36 @@ def run() -> dict:
         coefficient_nonzeros = sum(
             value != 0 for row in coefficients for value in row
         )
+        witness_weights = [(index + 1) % P67 for index in range(36)]
+        feature_sums = [
+            sum(
+                witness_weights[row] * d5_witness_rows[row][column]
+                for row in range(36)
+            )
+            % P67
+            for column in range(len(d5_features))
+        ]
+        target_sum = [
+            sum(
+                witness_weights[row] * d5_witness_targets[row][output]
+                for row in range(36)
+            )
+            % P67
+            for output in range(9)
+        ]
+        reconstructed = [
+            sum(
+                feature_sums[column] * coefficients[column][output]
+                for column in range(len(d5_features))
+            )
+            % P67
+            for output in range(9)
+        ]
+        single_terminal_mismatches = sum(
+            left != right for left, right in zip(reconstructed, target_sum)
+        )
+        if single_terminal_mismatches:
+            raise AssertionError("degree-five single-terminal aggregation failed")
         coefficient_backend = "flint.fmpz_mod_mat"
     except ModuleNotFoundError:
         # The rank checks above already establish exact consistency; the
@@ -405,9 +473,14 @@ def run() -> dict:
             "rank_XY_36_witness": d5_witness_rank_xy,
             "coefficient_nonzeros_36_witness": coefficient_nonzeros,
             "coefficient_backend": coefficient_backend,
+            "single_terminal_mismatches": single_terminal_mismatches,
+            "single_terminal_terms": coefficient_nonzeros,
             "rank_X_all_r": d5_rank_x,
             "rank_XY_all_r": d5_rank_xy,
             "uniform_degree_five_repair": d5_rank_x == d5_rank_xy,
+            "degree8_full_p67_monomials": len(d8_features),
+            "degree8_full_p67_rank_X": d8_rank_x,
+            "degree8_full_p67_rank_XY": d8_rank_xy,
             "backend": d5_backend,
             "scope": (
                 "Degree-five monomials repair the 36 symbolic rank witness "

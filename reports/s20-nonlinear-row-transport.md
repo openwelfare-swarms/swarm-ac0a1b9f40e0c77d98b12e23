@@ -64,12 +64,24 @@ FLINT also constructs the explicit 55-by-9 coefficient map for these 36
 witnesses; it has **319 nonzero coefficients** and reproduces all 36
 9-coordinate targets with zero mismatch.
 
+The corresponding single-terminal aggregate
+`sum_t w_t Y(t)` was executed from the 55 summed features in exactly
+`319` multiplications plus the feature accumulation; all 9 aggregate
+coordinates matched the direct 36-row sum.  This is a real degree-five
+single-terminal circuit for the repaired finite witness set, but it is not
+yet the uniform large-ring circuit.
+
 They do **not** repair the complete p67 ring:
 
 ```text
 rank X_73       = 45
 rank [X|Y]_73   = 54
 ```
+
+Degree eight monomials repair the complete p67 ring (`rank 72/72`,
+164 monomials), confirming that the bounded-degree correction grows with
+the ring and cannot simply be replaced by the 55-feature degree-five
+witness map.
 
 Thus the 36-witness certificate cannot be silently promoted to a uniform
 bounded-degree feature theorem. The point transport is required for the
