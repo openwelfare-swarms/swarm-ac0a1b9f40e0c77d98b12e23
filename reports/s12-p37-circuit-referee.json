@@ -1,0 +1,195 @@
+{
+  "K_uniqueness": {
+    "mismatches": 0,
+    "ranks": [
+      36,
+      36,
+      36,
+      36,
+      36,
+      36,
+      36,
+      36,
+      36
+    ]
+  },
+  "algebra": {
+    "K_first_variation_pairs": 961,
+    "K_second_variation_pairs": 961,
+    "K_value_pairs": 961,
+    "all_pass": true,
+    "direct_outputs": 405,
+    "half_rows": 79,
+    "linear_form_determinants": [
+      1,
+      10,
+      5,
+      26,
+      10,
+      1
+    ],
+    "orbit_count": 136,
+    "orbit_output_mismatches": 0,
+    "orbit_sizes": {
+      "1": 1,
+      "4": 30,
+      "8": 105
+    },
+    "output_exact": true,
+    "projection_rank": 55,
+    "source_channel_counts": {
+      "0": 37,
+      "1": 40,
+      "2": 40,
+      "3": 40,
+      "4": 40
+    },
+    "stabilizer_order": 8,
+    "used_sources": 197
+  },
+  "charges": {
+    "corrected_direct": 835704,
+    "corrected_speedup_vs_direct": 9.654,
+    "corrected_total": 86563,
+    "field_registers_recomputed": 1318,
+    "field_registers_reported": 1245,
+    "generation_delta": 112,
+    "generation_execution": {
+      "F_mismatches": 0,
+      "c0": 6,
+      "dF_mismatches": 0,
+      "verified": true,
+      "z": 14
+    },
+    "generation_recomputed": 5400,
+    "orbit_A": 42255,
+    "orbit_M": 38745,
+    "orbit_T_M_per_rep": 287,
+    "orbit_combine_A_per_rep": 313,
+    "public_words_recomputed": 983,
+    "public_words_reported": 810,
+    "readout_A": 163,
+    "reported_direct": 835592,
+    "reported_generation": 5288,
+    "reported_speedup_vs_direct": 9.665,
+    "reported_total": 86451,
+    "scope": "Generation delta is for the same supplied K-action convention with all three derivative coordinates normalized; normalization constants are treated as public/precomputed."
+  },
+  "comparison": {
+    "corrected_ratio": 2.929,
+    "p67_reference": 253538,
+    "reported_ratio": 2.933,
+    "same_instance": false
+  },
+  "instance_path": "reports/s12-p37-referee-instance.json",
+  "instance_sha256": "465ea81dfc57c6c2f05dea91e3652df7ee75dd106473ac09e1d9f5d529c46006",
+  "lift_to_p67": {
+    "reasons": [
+      "The p37 circuit uses a uniform full-period 31x31 sum; p67 uses the nonuniform N=128/196-pattern target.",
+      "The signed stabilizer size matches eight, but the p67 orbit count is 667 (666 nonzero) rather than 136, so the charge does not transfer.",
+      "The instance uses L=((1,0),(0,1),(5,10),(21,5)); the advisor's p37 production forms have stabilizer order 24 and 51 orbits, so this is not that production target."
+    ],
+    "safe_without_new_projection": false
+  },
+  "public_fixture": {
+    "A": 5,
+    "B": 11,
+    "P": [
+      0,
+      14
+    ],
+    "p": 37,
+    "public_t": 12,
+    "r": 31
+  },
+  "public_reconstruction": {
+    "F_mismatches": 0,
+    "dF_mismatches": 0,
+    "secret_t_used": false
+  },
+  "scope_comparison": {
+    "advisor_p37_forms": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        26
+      ]
+    ],
+    "advisor_p37_regime": {
+      "orbit_count": 51,
+      "orbit_sizes": {
+        "1": 1,
+        "24": 35,
+        "8": 15
+      },
+      "signed_stabilizer_order": 24
+    },
+    "p67_forms": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        7,
+        60
+      ],
+      [
+        60,
+        66
+      ]
+    ],
+    "p67_regime": {
+      "orbit_count": 667,
+      "orbit_sizes": {
+        "1": 1,
+        "8": 666
+      },
+      "signed_stabilizer_order": 8
+    },
+    "reported_p37_forms": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        21,
+        5
+      ]
+    ],
+    "reported_p37_regime": {
+      "orbit_count": 136,
+      "orbit_sizes": {
+        "1": 1,
+        "4": 30,
+        "8": 105
+      },
+      "signed_stabilizer_order": 8
+    }
+  },
+  "source_commit": "a2228dde5ebe7d272a2899c806d55638c5b6083a",
+  "task": "s12-p37-circuit-referee",
+  "verdict": "Verified algebra, orbit count, 79-row/55-rank projection and 405-output equality. Refuted as an exact 86,451-gate/1,245-word/810-public-word receipt: the matching recurrence costs 5,400 gates (86,563 total), and the implemented shared-row table needs 1,318 field registers and 983 public words. The p37 result is not by itself a p67 reduction."
+}
