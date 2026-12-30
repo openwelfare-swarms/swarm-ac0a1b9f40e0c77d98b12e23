@@ -1,0 +1,24 @@
+{
+  "task": "s30-s133-gmix-actual-p67",
+  "parameters": {
+    "p": 67,
+    "r": 73,
+    "plane_points": 5329,
+    "b2_entries": 1679616,
+    "terminal_entries": 6561
+  },
+  "push_identity_mismatches": 0,
+  "terminal_rank_one_mismatches": 0,
+  "direct_405_mismatches": 0,
+  "normalized_value_mismatches": 0,
+  "terminal_nonzero_entries": 6084,
+  "direct_one_leg_nonzero": 78,
+  "pivot": 0,
+  "control_field_ops": {
+    "G_mix_multiplications": 28398241,
+    "B2_matrix_multiplications": 45754794000,
+    "K4_multiplications": 2974320,
+    "K4_additions": 2416635
+  },
+  "scope": "Actual p67/r73 S133 plane weight through G_mix, pi push, and ordered K1^tensor4; all arithmetic exact, zero mismatches. This is the full-plane consumer control, not the compressed 64-bit S133 feeder."
+}
