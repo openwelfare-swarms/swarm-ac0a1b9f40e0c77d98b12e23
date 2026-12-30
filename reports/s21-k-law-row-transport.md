@@ -58,3 +58,7 @@ PYTHONPATH=scripts:artifacts/prime-field-formal-source \
 The residual step is the full 405-output large-support aggregation: the
 row primitive is exact and charged, but applying it to the full S133
 support still requires the degree-five single-terminal aggregation.
+
+The independent s15 control replay also passes: **4,455 p67 control
+coordinates** (11 cases × 405) and the **36 S133 witnesses**, with `0`
+nonsingular small-order alignments.
