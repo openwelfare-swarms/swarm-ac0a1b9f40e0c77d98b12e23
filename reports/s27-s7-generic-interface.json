@@ -1,0 +1,41 @@
+{
+  "task": "s27-s7-generic-interface",
+  "sparse_pullback_steps_1": {
+    "steps": 1,
+    "support": 9,
+    "pivot_expected": 0,
+    "coordinate_checks": 405,
+    "mismatches": 0
+  },
+  "sparse_pullback_steps_20": {
+    "steps": 20,
+    "support": 9,
+    "pivot_expected": 0,
+    "coordinate_checks": 405,
+    "mismatches": 0
+  },
+  "p67_separable_prepull": {
+    "steps": 20,
+    "half_scale": 2,
+    "pullback_is_bijection": true,
+    "coordinate_checks": 405,
+    "mismatches": 0
+  },
+  "h_inverse": {
+    "steps_checked": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "failed": []
+  },
+  "scope": "Generic sparse G[pair] -> pi^steps -> 81x81 terminal -> normalized 405 interface, verified on p67. The 64-bit sparse G is supplied by the S133 c_R feeder."
+}
