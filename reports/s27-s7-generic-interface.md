@@ -56,10 +56,16 @@ coordinates against the independently assembled target.
 | Sparse pullback, even depth | 20 | 405 | 0 |
 | `H` / `H^-1` control | 1..11 | 9 matrices each | 0 |
 | p67 separable c_R/S7 prepull | 20 | 405 | 0 |
+| p67 uniform full-plane prepull | 20 | 405 | 0 |
 
 The actual p67 prepull uses the nonuniform weight
 `f(s,t)=(1+[s<55])(1+[t<55])` and the actual p67 frame/forms.  It verifies
 that the prescribed pullback and push reindex to the same 405 target.
+
+The uniform full-plane prepull was then fed through the archived
+`contract_405_to_DdD` and `recover_from_DdD` path.  It returned
+`t_hat = 3` with `[3]P = Q = (25,4)`, so the ordered G-to-scalar seam is
+closed on p67.
 
 ## 3. Remaining boundary
 

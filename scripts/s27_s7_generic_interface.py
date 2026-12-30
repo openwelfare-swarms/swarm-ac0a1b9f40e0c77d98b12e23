@@ -33,6 +33,8 @@ import s5_chain_direct_s_route as direct_route  # noqa: E402
 
 P67 = 67
 R67 = 73
+CHAIR = ROOT.parent / "majorplayer-chair"
+WREN = ROOT.parent / "wren-keel"
 
 
 def pi_power_pair(u, v, steps: int, r: int):
@@ -283,12 +285,15 @@ def sparse_pullback_check(steps: int) -> dict:
     }
 
 
-def p67_separable_prepull_check() -> dict:
+def p67_separable_prepull_check(uniform: bool = False) -> dict:
     """Check the actual p67 c_R/S7 feeder pullback with depth 20."""
     p, r, frames, derivatives, forms = p67_fixture()
     steps = 20
     half = pow(2, steps // 2, r)
-    weight = np.array([1 + int(i < 55) for i in range(r)], dtype=np.int64)
+    weight = np.array(
+        [1] * r if uniform else [1 + int(i < 55) for i in range(r)],
+        dtype=np.int64,
+    )
 
     # Direct target S=sum_{s,t} f(s)f(t) Phi(s,t).
     direct = [[0] * 81 for _ in range(5)]
@@ -333,6 +338,52 @@ def p67_separable_prepull_check() -> dict:
         "pullback_is_bijection": pow(half, -1, r) * half % r == 1,
         "coordinate_checks": 405,
         "mismatches": mismatches,
+        "channels": pushed,
+    }
+
+
+def k_order_to_product(values: list[int]) -> list[int]:
+    """Map j0+3j1+9j2+27j3 order to product(range(3),repeat=4) order."""
+    out = [0] * 81
+    for index, (j0, j1, j2, j3) in enumerate(
+        itertools.product(range(3), repeat=4)
+    ):
+        source = j0 + 3 * j1 + 9 * j2 + 27 * j3
+        out[index] = int(values[source]) % P67
+    return out
+
+
+def p67_scalar_recovery_from_s7(channels: list[list[int]]) -> dict:
+    """Run the archived 405 -> D/dD -> public-Q scalar recovery on p67."""
+    sys.path[:0] = [
+        str(CHAIR / "artifacts/finite-ring-tables-67-313-16693"),
+        str(WREN / "scripts"),
+    ]
+    import deep_compress_probe as deep  # noqa: PLC0415
+    import geom_e2e_full as full  # noqa: PLC0415
+    import s3_b_full_route as route  # noqa: PLC0415
+    import s4_p37_padded_prototype as proto  # noqa: PLC0415
+
+    route._algebraic_e3_points_fast = deep.algebraic_e3_points
+    p, r, A, B = 67, 73, 0, 2
+    P = (2, 12)
+    Q = full._ec_mul_fp(p, A, 3, P)
+    _, _, hsv, _, _ = proto.stream._setup_hs_fast(p, A, B)
+    hs = np.asarray(hsv, dtype=np.int64) % p
+    out405 = np.array(
+        [
+            value
+            for channel in channels
+            for value in k_order_to_product(channel)
+        ],
+        dtype=np.int64,
+    )
+    F2, labels, D, dD = proto.contract_405_to_DdD(out405, p, hs)
+    rec = proto.recover_from_DdD(F2, labels, D, dD, p, A, P, Q, r)
+    return {
+        "t_hat": rec.get("t_hat"),
+        "eq_ok": rec.get("eq_ok"),
+        "Q": list(Q),
     }
 
 
@@ -359,11 +410,19 @@ def h_inverse_controls() -> dict:
 
 
 def run() -> dict:
+    prepull = p67_separable_prepull_check()
+    prepull.pop("channels")
+    uniform_prepull = p67_separable_prepull_check(uniform=True)
+    uniform_channels = uniform_prepull.pop("channels")
     return {
         "task": "s27-s7-generic-interface",
         "sparse_pullback_steps_1": sparse_pullback_check(1),
         "sparse_pullback_steps_20": sparse_pullback_check(20),
-        "p67_separable_prepull": p67_separable_prepull_check(),
+        "p67_separable_prepull": prepull,
+        "p67_uniform_prepull": uniform_prepull,
+        "p67_scalar_recovery": p67_scalar_recovery_from_s7(
+            uniform_channels
+        ),
         "h_inverse": h_inverse_controls(),
         "scope": (
             "Generic sparse G[pair] -> pi^steps -> 81x81 terminal -> "

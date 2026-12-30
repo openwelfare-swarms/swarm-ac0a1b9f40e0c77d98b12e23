@@ -21,6 +21,21 @@
     "coordinate_checks": 405,
     "mismatches": 0
   },
+  "p67_uniform_prepull": {
+    "steps": 20,
+    "half_scale": 2,
+    "pullback_is_bijection": true,
+    "coordinate_checks": 405,
+    "mismatches": 0
+  },
+  "p67_scalar_recovery": {
+    "t_hat": 3,
+    "eq_ok": true,
+    "Q": [
+      25,
+      4
+    ]
+  },
   "h_inverse": {
     "steps_checked": [
       1,
