@@ -71,9 +71,10 @@ weight over all 405 value and first-variation coordinates, including the
 chair's fused-accumulator rank update: see
 `reports/s25-fused-accumulator-interface.md`. The direct raw `(P,Q)`
 405-channel aggregate costs `870` field gates per occupied state and
-composes locally with the verified 64-bit stack to `7,479,270` gates,
-below the `1,138,695,161` ceiling. This is the charged local terminal
-stage, not an end-to-end scalar claim.
+has a conditional 64-bit stack projection of `7,479,270` gates, below the
+`1,138,695,161` ceiling. `reports/s26-context-interface-audit.md` shows
+that the scalar 6,561-state witness is not itself the four-factor
+quadrature; the exact `G`/`Phi` projection remains to be executed.
 
 ## 3. Next circuit interface
 

@@ -80,8 +80,9 @@ nonsingular small-order alignments.
 
 The chair's fused-accumulator rank update is incorporated through
 `reports/s25-fused-accumulator-interface.md`: the verified per-row charge
-composes with the 6,561-state terminal context and the direct raw-`(P,Q)`
-405-channel whole sum to a local 64-bit terminal ledger of `7,479,270`
-field gates, below the `1,138,695,161` ceiling. The rank obstruction
+has a conditional composition with the 6,561-state context and the direct
+raw-`(P,Q)` 405-channel whole sum giving `7,479,270` local terminal-stage
+field gates. The `s26` audit shows that the scalar witness does not by
+itself supply the four-factor `G`/`Phi` interface. The rank obstruction
 excludes block-subtotal/affine-recoverable streaming, not the direct
 whole-sum interface.

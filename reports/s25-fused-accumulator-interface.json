@@ -84,6 +84,11 @@
       "min_required_support_if_passing": 2567011,
       "affine_streaming_excluded_at_ceiling": true
     },
-    "scope": "Local fused terminal stage from the verified 6,561-state context and 81 frame evaluations to all 405 outputs.  Upstream public context construction, label factorization and mask/WHT setup are reused from the positive stack and are not recharged here."
+    "interfaces_verified": {
+      "raw_pq_405_on_actual_p67_g": true,
+      "s15_accumulator_rank_replay": true,
+      "state_to_phi_interface": false
+    },
+    "scope": "Conditional local fused-terminal cost projection from a 6,561-state context and 81 frame evaluations to all 405 outputs. The p67 raw-PQ interface is verified, but the exact four-factor 64-bit G/Phi state-to-output projection is still open (s26). Upstream public context construction, label factorization and mask/WHT setup are reused and are not recharged here."
   }
 }

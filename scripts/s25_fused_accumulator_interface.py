@@ -300,11 +300,18 @@ def composed_terminal_ledger(p67_gates: int, rank: dict) -> dict:
         "remaining_ceiling_budget": CEILING - total,
         "p67_local_gate_total": p67_gates,
         "rank_constraint": rank,
+        "interfaces_verified": {
+            "raw_pq_405_on_actual_p67_g": True,
+            "s15_accumulator_rank_replay": True,
+            "state_to_phi_interface": False,
+        },
         "scope": (
-            "Local fused terminal stage from the verified 6,561-state context "
-            "and 81 frame evaluations to all 405 outputs.  Upstream public "
-            "context construction, label factorization and mask/WHT setup are "
-            "reused from the positive stack and are not recharged here."
+            "Conditional local fused-terminal cost projection from a "
+            "6,561-state context and 81 frame evaluations to all 405 outputs. "
+            "The p67 raw-PQ interface is verified, but the exact four-factor "
+            "64-bit G/Phi state-to-output projection is still open (s26). "
+            "Upstream public context construction, label factorization and "
+            "mask/WHT setup are reused and are not recharged here."
         ),
     }
 

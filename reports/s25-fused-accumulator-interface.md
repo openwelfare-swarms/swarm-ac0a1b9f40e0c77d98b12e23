@@ -2,10 +2,11 @@
 
 **Status: the direct raw `(P,Q)` whole-sum interface is Verified on the
 actual p67 S133 weight over all 405 value and first-variation coordinates.
-The chair's fused-accumulator rank obstruction is replayed and composed
-with the verified 64-bit positive stack. The resulting local terminal-stage
-ledger is 7,479,270 field gates, below the 1,138,695,161 ceiling. This is
-the charged fused terminal stage, not a public-input scalar recovery.**
+The chair's fused-accumulator rank obstruction is replayed. A conditional
+64-bit positive-stack projection gives 7,479,270 field gates for the local
+terminal stage, below the 1,138,695,161 ceiling. The exact four-factor
+64-bit `G`/`Phi` state-to-output projection is not yet verified (s26). This
+is not a public-input scalar recovery.**
 
 ## 1. Exact interface
 
@@ -98,10 +99,12 @@ exclude the direct raw `(P,Q)` whole-sum interface in Section 1, which has
 no block-subtotal outputs and must not be implemented as an
 affine-recoverable per-block stream.
 
-## 4. Composition with the verified positive 64-bit stack
+## 4. Conditional composition with the verified positive 64-bit stack
 
-The existing verified context has support `s = 6,561` residue pairs and
-`81` unique frame evaluations (`reports/s6-ordered-readout-interface.json`).
+The existing scalar-direction witness has support `s = 6,561` residue pairs
+and `81` unique frame evaluations
+(`reports/s6-ordered-readout-interface.json`). The cost below is conditional
+on supplying the exact four-factor `G`/`Phi` projection at those states.
 The s21 large-ring row charge is `9,279 M + 7,728 A` per row, so the 81
 frame rows cost
 
@@ -130,6 +133,12 @@ total       = 5,708,070 field gates.
 
 This is below the signed-selector ceiling `1,138,695,161` by
 `1,131,215,891` gates.
+
+The s26 audit shows that the 81-node collision-free terminal is not itself
+a quadrature for the four-factor `Psi` or for the direct 81-entry box sum:
+`reports/s26-context-interface-audit.md`. Therefore these 7,479,270 gates
+are a conditional terminal-stage projection, not an executed end-to-end
+64-bit circuit.
 
 The positive stack remains the upstream source of:
 
