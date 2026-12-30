@@ -206,15 +206,18 @@ def witness_for_prefix(
         inv = pow(int(work[rank, col]), p - 2, p)
         work[rank] = work[rank] * inv % p
         transform[rank] = transform[rank] * inv % p
-        factors = work[:, col].copy()
-        factors[rank] = 0
+        # The conflicting row is below the pivot rank.  Forward elimination
+        # leaves exactly the same bottom-row nullspace and transform rows as
+        # full Gauss-Jordan elimination, while avoiding updates above rank.
+        factors = work[rank + 1 :, col].copy()
         nz2 = np.flatnonzero(factors)
         if len(nz2):
-            work[nz2] = (
-                work[nz2] - factors[nz2, None] * work[rank]
+            targets = rank + 1 + nz2
+            work[targets] = (
+                work[targets] - factors[nz2, None] * work[rank]
             ) % p
-            transform[nz2] = (
-                transform[nz2] - factors[nz2, None] * transform[rank]
+            transform[targets] = (
+                transform[targets] - factors[nz2, None] * transform[rank]
             ) % p
         pivots.append(col)
         rank += 1

@@ -17,11 +17,21 @@ P = 67
 R = 73
 N = 128
 UNITS = (1, 6, 19, 25, 48, 54, 67)
-K_CTX = Path(
-    "/tmp/advisor-k-law-complete-package/context/"
-    "K-LAW-ORDERED-DEPTH-CONTEXT.md"
+K_CTX_CANDIDATES = (
+    Path("/tmp/advisor-k-law-complete-package/context/K-LAW-ORDERED-DEPTH-CONTEXT.md"),
+    ROOT
+    / ".workflow-probes/advisor-k-law-complete-package/context/"
+    "K-LAW-ORDERED-DEPTH-CONTEXT.md",
+    ROOT / "artifacts/advisor-context/K-LAW-ORDERED-DEPTH-CONTEXT.md",
 )
-ONELEG_OUTPUTS = Path("/tmp/one-leg-extraction/outputs.tsv")
+K_CTX = next((path for path in K_CTX_CANDIDATES if path.exists()), K_CTX_CANDIDATES[0])
+ONELEG_CANDIDATES = (
+    Path("/tmp/one-leg-extraction/outputs.tsv"),
+    ROOT / ".workflow-probes/one-leg-extraction/outputs.tsv",
+)
+ONELEG_OUTPUTS = next(
+    (path for path in ONELEG_CANDIDATES if path.exists()), ONELEG_CANDIDATES[0]
+)
 
 
 def parse_K() -> tuple[list, str]:

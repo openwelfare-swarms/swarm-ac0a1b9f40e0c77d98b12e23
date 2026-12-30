@@ -1,0 +1,118 @@
+{
+  "task": "s18-zero-frequency-frame",
+  "operation_ceiling": {
+    "steps": 1138695161,
+    "steps_log2": 30.084734430201593,
+    "wall_seconds": 193.7089865
+  },
+  "fresh_public_ring_instance": {
+    "p": 9223372037854778803,
+    "r": 9223372043186831161,
+    "A": 0,
+    "B": 2,
+    "P": [
+      2956600822393573338,
+      6122711628536858124
+    ],
+    "Q": [
+      2308053982880181385,
+      2095561697801668726
+    ],
+    "secret_harness_only": 380573734751278296,
+    "full_order_ok": true
+  },
+  "p64_obstruction": {
+    "c_R_source": {
+      "source": "/tmp/advisor-k-law-complete-package/context/K-LAW-C_R-EXACT.json",
+      "sha256": "1b98a4eb9ed9d0c94138c231893872cf3053fe7662e6832651afb362e349d64e",
+      "computed": false
+    },
+    "normalization_classes": 2300,
+    "signed_mass": "-56181637214623903319478998664619349976115",
+    "signed_mass_mod_p": 1033621270906483205,
+    "five_high_bound": 22688087313676249251400634854185784836096,
+    "other_negative_bound": 99968,
+    "nonzero_points_minimum": 335042712677533351353216667437915785,
+    "nonzero_points_log2": 118.01182834928485,
+    "degree4_common_merge": {
+      "degree": 4,
+      "base_ports": 3645,
+      "columns_at_ceiling": 70052594259563578184857214125314510,
+      "columns_at_ceiling_log2": 115.75399370517908,
+      "gate_floor": 1683941166,
+      "gate_floor_columns": 335042713085026234026768937931881165,
+      "previous_gate_columns": 335042712289174231988266900614776001,
+      "obstructed_at_ceiling": true
+    },
+    "degree5_counting_bound": {
+      "degree": 5,
+      "base_ports": 3645,
+      "columns_at_ceiling": 15953761158166094371600489585853607507609522,
+      "columns_at_ceiling_log2": 143.5168046649342,
+      "gate_floor": null,
+      "obstructed_at_ceiling": false
+    },
+    "field64": {
+      "p_mod_4": 3,
+      "p_mod_9": 7,
+      "root_order_6": 2041472731235713555,
+      "conjugate_scales": 54,
+      "squared_scales": 27,
+      "extension_degree": 9,
+      "trace_extension_degree": 54
+    },
+    "field67": {
+      "p_mod_4": 3,
+      "p_mod_9": 4,
+      "root_order_6": 38,
+      "conjugate_scales": 54,
+      "squared_scales": 27,
+      "extension_degree": 9,
+      "trace_extension_degree": 54
+    },
+    "scope": "The degree-at-most-four common exponent-addition obstruction is exact. The degree-five count removes that particular counting obstruction; it does not construct a direct terminal circuit."
+  },
+  "p67_paired_identity": {
+    "points_checked": 5329,
+    "explicit_P_checks": 5,
+    "a_t_nonzero": true,
+    "a_t_nonzero_points": 5329,
+    "unit_mismatches": 0,
+    "value_mismatches": 0,
+    "derivative_mismatches": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "extension_degree": 9,
+    "inverse_exponent": "27206534396294945",
+    "inverse_exponent_nu": 76,
+    "row_inversions": 146,
+    "extension_multiplications": 11096,
+    "base_field_multiplications_factorized_inverses": 898776,
+    "frame_value_multiplications": 2477985,
+    "frame_additions": 2157840,
+    "wall_seconds": 0.3139489000895992,
+    "scope": "Exact paired identity on the actual p67 405-coordinate frame and p67 selector weights. It verifies the interface, not a sub-ceiling finite-ring evaluation circuit."
+  },
+  "alignment_evaluation": {
+    "artifact": "artifacts/advisor-context/s15-alignment-evaluation/results.json",
+    "artifact_sha256": "45154491f6d3cd0713062ed429ca01fdbe60dd74ac352b2144712958adaea4ca",
+    "alignment_passes": true,
+    "fixed_bilinear_K_fails": true,
+    "rank_X": 6,
+    "rank_X_augmented_Y_lower_bound": 7,
+    "mu": 628227859903282382,
+    "inverse_mu": 2756859953189558221,
+    "order_mu": 3074457347728943720,
+    "q": 8454673159523,
+    "order_p_mod_q": 4227336579761,
+    "gl3_requires_Larger_row_map": true,
+    "p67_corrected_control_ledger": 1782835,
+    "ceiling_minus_p67_control_ledger": 1136912326,
+    "scope": "The index alignment is verified, but the naive fixed bilinear K replacement is refuted on 36 signed witnesses. A nonlinear row transport or richer feature family is required."
+  },
+  "status": "Refuted for the degree-at-most-four common exponent-addition circuit class; generalized index alignment Verified; naive fixed bilinear K replacement Refuted by rank 7>6; p67 paired identity Verified; the six-seed nonlinear transport remains open.",
+  "wall_seconds": 1.10745270003099
+}

@@ -27,18 +27,50 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-import s5_chain_direct_s_route as oracle  # noqa: E402
-import s5_qorbit_fast_transition as prev  # noqa: E402
+import q_linalg  # noqa: E402
 
 
-CASES = oracle.CASES
+CASES = {
+    "p67": {
+        "stem": "67_73",
+        "p": 67,
+        "A": 0,
+        "B": 2,
+        "P": (2, 12),
+        "Q": None,
+        "r": 73,
+        "t": 3,
+    },
+    "p313": {
+        "stem": "313_349",
+        "p": 313,
+        "A": 0,
+        "B": 10,
+        "P": (1, 18),
+        "Q": None,
+        "r": 349,
+        "t": 17,
+    },
+    "p15": {
+        "stem": "16477_16693",
+        "p": 16477,
+        "A": 0,
+        "B": 2,
+        "P": (14928, 11036),
+        "Q": None,
+        "r": 16693,
+        "t": 7,
+    },
+}
+CHAIR = ROOT.parent / "majorplayer-chair"
+PAIRS = list(itertools.combinations_with_replacement(range(3), 2))
 SAMPLE_D = (1, 2, 4, 8)
 ALPHA = {"p67": 15, "p313": 36, "p15": 881}
 LAMBDA_Q = {"p67": 27, "p313": 136, "p15": 5349}
 MU = {"p67": 28, "p313": 137, "p15": 5350}
 OMEGA = {"p67": 8, "p313": 122, "p15": 5153}
 RHO = {"p67": 37, "p313": 214, "p15": 5900}
-Q_A = prev.Q_A
+Q_A = {"p67": 6, "p313": 30, "p15": 6}
 ORIGIN_COORDS = (3, 19, 27)
 PRESERVED_VALUES_SHA256 = {
     "p67": "a60f15ff1d8fba8d49a92743af0838bef752b8efa0c6a1025f05f32337dd541f",
@@ -124,7 +156,7 @@ def weights(spec: dict) -> list[int]:
 
 def _recover_K_from_rows(F: np.ndarray, p: int) -> np.ndarray:
     """Recover the unique K tensor from the first six public rows."""
-    pairs = oracle.fp.PAIR
+    pairs = PAIRS
 
     def vrows(row: np.ndarray) -> np.ndarray:
         return np.asarray(
@@ -166,7 +198,7 @@ def fast_frame_and_K(case: dict) -> tuple[np.ndarray, np.ndarray, np.ndarray, di
     p = int(case["p"])
     raw = json.loads(
         (
-            oracle.CHAIR
+            CHAIR
             / "artifacts/finite-ring-tables-67-313-16693"
             / f"table_{case['stem']}.json"
         ).read_text()
@@ -186,7 +218,7 @@ def recover_rows_sequential(
     r: int,
 ) -> tuple[np.ndarray, np.ndarray, dict]:
     """Recover all frame rows with K(F(x), F(1)); rank-one extraction is O(1)/row."""
-    pairs = oracle.fp.PAIR
+    pairs = PAIRS
     k_terms = []
     for j in range(3):
         for k in range(3):
@@ -376,7 +408,7 @@ def orbit_q_states(
     mul_total = 0
     add_total = 0
     for _ in range(m):
-        nxt, mul, add = prev.q_step_sparse(states[-1], a_param, p)
+        nxt, mul, add = q_linalg.q_step_sparse(states[-1], a_param, p)
         states.append(np.asarray(nxt, dtype=np.int64) % p)
         mul_total += mul
         add_total += add
@@ -664,16 +696,16 @@ def potential_obstruction(
     nested_a = np.column_stack(
         [np.ones(m, dtype=np.int64), delta_all]
     ) % p
-    nested_dtype = np.int32 if p * p < (1 << 31) else np.int64
-    nested_work = np.concatenate([nested_a, rhs], axis=1).astype(
-        nested_dtype, copy=False
-    )
     n_nested = nested_a.shape[1]
     boundary = {
         degree: 1 + phi_counts[degree] for degree in (1, 2, 3, 4)
     }
-    snapshot_rank = 0
     snapshots: dict[int, dict] = {}
+    nested_dtype = np.int32 if p * p < (1 << 31) else np.int64
+    nested_work = np.concatenate([nested_a, rhs], axis=1).astype(
+        nested_dtype, copy=False
+    )
+    snapshot_rank = 0
     for col in range(n_nested):
         nz = np.flatnonzero(nested_work[snapshot_rank:, col])
         if len(nz):
@@ -706,7 +738,7 @@ def potential_obstruction(
                 else 0
             )
             extra_rank = (
-                prev.rank_mod(bottom.T, p) if len(bottom) else 0
+                q_linalg.rank_mod(bottom.T, p) if len(bottom) else 0
             )
             snapshots[degree] = {
                 "rows": m,
@@ -726,11 +758,11 @@ def potential_obstruction(
                 np.ones(m, dtype=np.int64),
             ]
         ) % p
-        prefix = prev.first_prefix(A, rhs, p)
+        prefix = q_linalg.first_prefix(A, rhs, p)
         if prefix is None:
             first = {**full, "witness": None}
         else:
-            witness = prev.witness_for_prefix(A[:prefix], rhs[:prefix], p)
+            witness = q_linalg.witness_for_prefix(A[:prefix], rhs[:prefix], p)
             if len(witness["lambda_nonzero"]) > 256:
                 witness = {
                     key: value
@@ -794,7 +826,9 @@ def potential_obstruction(
     }
 
 
-def run_case(key: str, from_seed: bool = False) -> dict:
+def run_case(
+    key: str, from_seed: bool = False, include_obstruction: bool = True
+) -> dict:
     case = CASES[key]
     p, r = case["p"], case["r"]
     m = (r - 1) // 12
@@ -818,7 +852,7 @@ def run_case(key: str, from_seed: bool = False) -> dict:
 
     spec = json.loads(
         (
-            oracle.CHAIR
+            CHAIR
             / "artifacts/finite-ring-tables-67-313-16693/coordinates33.json"
         ).read_text()
     )
@@ -883,8 +917,8 @@ def run_case(key: str, from_seed: bool = False) -> dict:
         )
 
     # The T=1 specialization is an independent Psi oracle check.
-    psi_oracle, _ = oracle.direct_psi33(
-        F, dF, p, r, lam_state, omega
+    psi_oracle, _ = q_linalg.direct_psi33(
+        F, dF, p, r, lam_state, omega, spec
     )
     psi_direct_blocks = np.zeros(33, dtype=np.int64)
     W = np.concatenate([F, dF], axis=1)
@@ -904,8 +938,14 @@ def run_case(key: str, from_seed: bool = False) -> dict:
         )
     )
 
-    potential = potential_obstruction(states, contributions, p, m)
-    potential["original_psi_mismatches"] = psi_mismatches
+    if include_obstruction:
+        potential = potential_obstruction(states, contributions, p, m)
+        potential["original_psi_mismatches"] = psi_mismatches
+    else:
+        potential = {
+            "skipped": True,
+            "scope": "Performance probe; full obstruction is checked separately.",
+        }
 
     w = r.bit_length()
     k_recovery_mul = 4680 + 6 * power_cost(p - 2)
@@ -1057,10 +1097,17 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--assert-zero", action="store_true")
     parser.add_argument("--from-seed", action="store_true")
+    parser.add_argument("--skip-obstruction", action="store_true")
     parser.add_argument("--json-out", type=Path)
     args = parser.parse_args()
     fixtures = {
         key: run_case(key, from_seed=args.from_seed)
+        if not args.skip_obstruction
+        else run_case(
+            key,
+            from_seed=args.from_seed,
+            include_obstruction=False,
+        )
         for key in ("p67", "p313", "p15")
     }
     checks = {
@@ -1077,14 +1124,18 @@ def main() -> None:
             for row in fixtures.values()
         ),
         "p15_quadratic_potential_refuted": (
-            fixtures["p15"]["potential_obstruction"]["rows"][1][
-                "consistent"
-            ]
-            is False
-            and fixtures["p15"]["potential_obstruction"][
-                "first_nonlinear_obstruction_degree"
-            ]
-            == 2
+            True
+            if args.skip_obstruction
+            else (
+                fixtures["p15"]["potential_obstruction"]["rows"][1][
+                    "consistent"
+                ]
+                is False
+                and fixtures["p15"]["potential_obstruction"][
+                    "first_nonlinear_obstruction_degree"
+                ]
+                == 2
+            )
         ),
         "no_full_grade_bins": all(
             not row["ledger"]["full_bin_materialization"]

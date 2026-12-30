@@ -18,8 +18,17 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CTX = Path("/tmp/advisor-k-law-complete-package/context")
-ONE = Path("/tmp/one-leg-extraction")
+CTX_CANDIDATES = (
+    Path("/tmp/advisor-k-law-complete-package/context"),
+    ROOT / ".workflow-probes/advisor-k-law-complete-package/context",
+    ROOT / "artifacts/advisor-context",
+)
+CTX = next((path for path in CTX_CANDIDATES if path.exists()), CTX_CANDIDATES[0])
+ONE_CANDIDATES = (
+    Path("/tmp/one-leg-extraction"),
+    ROOT / ".workflow-probes/one-leg-extraction",
+)
+ONE = next((path for path in ONE_CANDIDATES if path.exists()), ONE_CANDIDATES[0])
 TRACE = Path("/tmp/finite-trace-transfer")
 
 P = 67
