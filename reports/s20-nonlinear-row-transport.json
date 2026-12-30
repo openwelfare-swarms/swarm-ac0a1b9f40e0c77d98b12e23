@@ -57,8 +57,12 @@
     "rank_X": 172,
     "rank_XY": 181,
     "target_cols_added": 9,
+    "degree3_terms": 1330,
+    "degree3_rank_X": 978,
+    "degree3_rank_XY": 987,
+    "degree3_target_cols_added": 9,
     "backend": "flint.fmpz_mod_mat",
-    "scope": "Degree-two monomials of the combined P=K(v_w,v_z) and Q=K(v_nu w,v_nu z) outputs still do not realize the required pointwise target; the nonlinear point map is needed."
+    "scope": "Degree-two and degree-three monomials of the combined P=K(v_w,v_z) and Q=K(v_nu w,v_nu z) outputs still do not realize the required pointwise target; the nonlinear point map is needed."
   },
   "large_ring_transport_ledger": {
     "nu_bit_length": 62,

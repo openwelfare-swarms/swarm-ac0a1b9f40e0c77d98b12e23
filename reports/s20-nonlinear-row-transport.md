@@ -99,6 +99,12 @@ still fails pointwise: on all 5,329 p67 pairs,
 `rank X=172` and `rank [X|Y]=181`, so all nine target columns remain
 outside the span.
 
+The fixed feature family still fails at degree three on the same pairs:
+1,330 monomials, `rank X=978`, `rank [X|Y]=987`, again all nine target
+columns outside the span.  At degree four the p67 row count alone is below
+the 7,315-column feature count, so a finite p67 fit is underdetermined; it
+does not establish a uniform large-ring map.
+
 Thus the 36-witness certificate cannot be silently promoted to a uniform
 bounded-degree feature theorem. The point transport is required for the
 uniform map.

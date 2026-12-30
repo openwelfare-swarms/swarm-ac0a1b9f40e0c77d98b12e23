@@ -233,12 +233,14 @@ def run() -> dict:
             combinations_with_replacement(range(18), degree)
         )
     combined_rows = []
+    combined_z_values = []
     combined_targets = []
     for w in range(R67):
         for z in range(R67):
             z_values = k_output(w, z) + k_output(
                 (NU67 * w) % R67, (NU67 * z) % R67
             )
+            combined_z_values.append(z_values)
             combined_rows.append(
                 [
                     np.prod([z_values[index] for index in term], dtype=object)
@@ -266,9 +268,36 @@ def run() -> dict:
             ).rank()
         )
         combined_backend = "flint.fmpz_mod_mat"
+        combined_d3_terms = [()]
+        for degree in (1, 2, 3):
+            combined_d3_terms.extend(
+                combinations_with_replacement(range(18), degree)
+            )
+        combined_z_matrix = np.asarray(combined_z_values, dtype=np.int64) % P67
+        d3_columns = [np.ones(len(combined_z_matrix), dtype=np.int64)]
+        for term in combined_d3_terms[1:]:
+            value = combined_z_matrix[:, term[0]].copy()
+            for index in term[1:]:
+                value = value * combined_z_matrix[:, index] % P67
+            d3_columns.append(value)
+        combined_d3_matrix = np.column_stack(d3_columns) % P67
+        combined_d3_rank_x = int(
+            fmpz_mod_mat(combined_d3_matrix.tolist(), ctx).rank()
+        )
+        combined_d3_rank_xy = int(
+            fmpz_mod_mat(
+                np.c_[
+                    combined_d3_matrix,
+                    np.asarray(combined_targets, dtype=np.int64) % P67,
+                ].tolist(),
+                ctx,
+            ).rank()
+        )
     except (NameError, ModuleNotFoundError):
         combined_rank_x = None
         combined_rank_xy = None
+        combined_d3_rank_x = None
+        combined_d3_rank_xy = None
         combined_backend = "unavailable"
     if (combined_rank_x, combined_rank_xy) not in {
         (None, None),
@@ -276,6 +305,13 @@ def run() -> dict:
     }:
         raise AssertionError(
             ("combined K-feature degree-two rank changed", combined_rank_x, combined_rank_xy)
+        )
+    if (combined_d3_rank_x, combined_d3_rank_xy) not in {
+        (None, None),
+        (978, 987),
+    }:
+        raise AssertionError(
+            ("combined K-feature degree-three rank changed", combined_d3_rank_x, combined_d3_rank_xy)
         )
 
     # The same 36-witness test on the actual supplied large finite ring.
@@ -699,9 +735,19 @@ def run() -> dict:
                 if combined_rank_xy is None
                 else combined_rank_xy - combined_rank_x
             ),
+            "degree3_terms": (
+                None if combined_d3_rank_x is None else 1330
+            ),
+            "degree3_rank_X": combined_d3_rank_x,
+            "degree3_rank_XY": combined_d3_rank_xy,
+            "degree3_target_cols_added": (
+                None
+                if combined_d3_rank_xy is None
+                else combined_d3_rank_xy - combined_d3_rank_x
+            ),
             "backend": combined_backend,
             "scope": (
-                "Degree-two monomials of the combined P=K(v_w,v_z) and "
+                "Degree-two and degree-three monomials of the combined P=K(v_w,v_z) and "
                 "Q=K(v_nu w,v_nu z) outputs still do not realize the "
                 "required pointwise target; the nonlinear point map is needed."
             ),
