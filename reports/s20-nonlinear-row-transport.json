@@ -24,6 +24,8 @@
     "monomials": 55,
     "rank_X_36_witness": 36,
     "rank_XY_36_witness": 36,
+    "coefficient_nonzeros_36_witness": 319,
+    "coefficient_backend": "flint.fmpz_mod_mat",
     "rank_X_all_r": 45,
     "rank_XY_all_r": 54,
     "uniform_degree_five_repair": false,

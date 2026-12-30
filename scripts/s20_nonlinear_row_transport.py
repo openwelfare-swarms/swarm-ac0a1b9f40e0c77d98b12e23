@@ -321,6 +321,52 @@ def run() -> dict:
             ("degree-five 36-witness rank changed", d5_witness_rank_x, d5_witness_rank_xy)
         )
 
+    # Construct an explicit coefficient map on the 36-witness feature matrix.
+    # This is a finite repair certificate, not the uniform p67 map.
+    coefficient_nonzeros = None
+    coefficient_backend = "unavailable"
+    try:
+        from flint import fmpz_mod_ctx as _sol_ctx, fmpz_mod_mat as _sol_mat
+
+        sol_ctx = _sol_ctx(P67)
+        feature_mat = _sol_mat(d5_witness_rows, sol_ctx)
+        reduced, rank = feature_mat.rref()
+        reduced_rows = reduced.tolist()
+        pivot_columns = []
+        for row in reduced_rows[:rank]:
+            pivot_columns.append(
+                next(column for column, value in enumerate(row) if value)
+            )
+        if len(pivot_columns) != 36:
+            raise AssertionError("degree-five witness pivot count changed")
+        square = [
+            [d5_witness_rows[row][column] for column in pivot_columns]
+            for row in range(36)
+        ]
+        square_mat = _sol_mat(square, sol_ctx)
+        coefficients = [[0] * 9 for _ in range(len(d5_features))]
+        for output in range(9):
+            rhs = [[d5_witness_targets[row][output]] for row in range(36)]
+            solution = square_mat.solve(_sol_mat(rhs, sol_ctx)).tolist()
+            for feature_index, column in enumerate(pivot_columns):
+                coefficients[column][output] = int(solution[feature_index][0]) % P67
+        for row, target in zip(d5_witness_rows, d5_witness_targets):
+            recovered = [
+                sum(row[column] * coefficients[column][output]
+                    for column in range(len(d5_features))) % P67
+                for output in range(9)
+            ]
+            if recovered != target:
+                raise AssertionError("degree-five coefficient repair failed")
+        coefficient_nonzeros = sum(
+            value != 0 for row in coefficients for value in row
+        )
+        coefficient_backend = "flint.fmpz_mod_mat"
+    except ModuleNotFoundError:
+        # The rank checks above already establish exact consistency; the
+        # coefficient construction is optional when FLINT is unavailable.
+        pass
+
     nu64 = 2756859953189558221
     point_adds = 2 * nu64.bit_length()
     inverse_mults = (P64 - 2).bit_length() + (P64 - 2).bit_count() - 2
@@ -357,6 +403,8 @@ def run() -> dict:
             "monomials": len(d5_features),
             "rank_X_36_witness": d5_witness_rank_x,
             "rank_XY_36_witness": d5_witness_rank_xy,
+            "coefficient_nonzeros_36_witness": coefficient_nonzeros,
+            "coefficient_backend": coefficient_backend,
             "rank_X_all_r": d5_rank_x,
             "rank_XY_all_r": d5_rank_xy,
             "uniform_degree_five_repair": d5_rank_x == d5_rank_xy,

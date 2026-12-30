@@ -60,6 +60,10 @@ rank X_36       = 36
 rank [X|Y]_36   = 36
 ```
 
+FLINT also constructs the explicit 55-by-9 coefficient map for these 36
+witnesses; it has **319 nonzero coefficients** and reproduces all 36
+9-coordinate targets with zero mismatch.
+
 They do **not** repair the complete p67 ring:
 
 ```text
