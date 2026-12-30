@@ -1,0 +1,90 @@
+{
+  "N": 128,
+  "all_checks_passed": true,
+  "boundary_correction": {
+    "T_M": 101898,
+    "apply_A": 291725,
+    "apply_M": 288152,
+    "combined_uniform_plus_boundary_gates": 698670,
+    "dest_nonzero": 87966,
+    "exact_matrices": 219,
+    "obstruction": "boundary matrices retain p37-style full rank: avg 367.735, avg 385.356 distinct rows, 288,152 unique-row terms; the exact boundary correction costs 682,990 gates before adding the uniform component",
+    "pair_sum_A": 1215,
+    "rank_avg": 367.735,
+    "rank_max": 405,
+    "rank_min": 193,
+    "split": "n(t)=2-1[t>=55], C={55..72}",
+    "terms_unique": 288152,
+    "total_A": 292940,
+    "total_M": 390050,
+    "total_gates": 682990,
+    "unique_rows": 84393,
+    "vs_253538": 0.371
+  },
+  "complete_period": {
+    "charged_A": 15562,
+    "charged_M": 26758,
+    "group_size": 24,
+    "nonzero_orbits": 222,
+    "pair_A_products": 25,
+    "pair_B_products": 25,
+    "projection_core_gates": 42320,
+    "projection_rank": 19,
+    "row_terms": 118,
+    "shared_feeder": 892,
+    "shared_generation_check_stage": 2158,
+    "source_coordinates": 70,
+    "total_with_shared_stages": 45370,
+    "unique_rows": 31,
+    "vs_253538": 5.588,
+    "vs_46571": 1.026
+  },
+  "instance": "reports/s12-p67-instance.json",
+  "p": 67,
+  "r": 73,
+  "seven_unit_checks": [
+    {
+      "direct_nonzero": 399,
+      "uniform_mismatches": 0,
+      "uniform_plus_boundary_mismatches": 0,
+      "unit": 1
+    },
+    {
+      "direct_nonzero": 397,
+      "uniform_mismatches": 0,
+      "uniform_plus_boundary_mismatches": 0,
+      "unit": 6
+    },
+    {
+      "direct_nonzero": 397,
+      "uniform_mismatches": 0,
+      "uniform_plus_boundary_mismatches": 0,
+      "unit": 19
+    },
+    {
+      "direct_nonzero": 397,
+      "uniform_mismatches": 0,
+      "uniform_plus_boundary_mismatches": 0,
+      "unit": 25
+    },
+    {
+      "direct_nonzero": 397,
+      "uniform_mismatches": 0,
+      "uniform_plus_boundary_mismatches": 0,
+      "unit": 48
+    },
+    {
+      "direct_nonzero": 397,
+      "uniform_mismatches": 0,
+      "uniform_plus_boundary_mismatches": 0,
+      "unit": 54
+    },
+    {
+      "direct_nonzero": 397,
+      "uniform_mismatches": 0,
+      "uniform_plus_boundary_mismatches": 0,
+      "unit": 67
+    }
+  ],
+  "task": "s13-p67-uniform-boundary"
+}
