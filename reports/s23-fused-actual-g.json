@@ -1,0 +1,14 @@
+{
+  "task": "s23-fused-actual-g",
+  "fused": {
+    "p": 67,
+    "r": 73,
+    "coordinate_checks": 405,
+    "mismatches": 0,
+    "multiplications": 1849890,
+    "additions": 1609225,
+    "field_gates": 3459115,
+    "value_constraint_80": 7,
+    "scope": "Actual p67 G replay through the advisor's coupled fused contraction; p67 verification ledger, not a 64-bit circuit."
+  }
+}

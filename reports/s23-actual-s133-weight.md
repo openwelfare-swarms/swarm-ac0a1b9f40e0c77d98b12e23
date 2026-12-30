@@ -89,6 +89,28 @@ is a finite, exact obstruction for the stated fused linear feature class;
 it does not exclude a richer nonlinear fused circuit or a higher-degree
 identity.
 
+### Fused K-pair degree-two obstruction
+
+A second fused family was tested without exposing a transported row: for
+each plane point form the two nine-entry pairs
+
+```text
+P = F(w+z) tensor F(w-z),   Q = F(nu(w+z)) tensor F(nu(w-z)),
+```
+
+and aggregate every degree-at-most-two monomial of `(P,Q)` with the actual
+weight `G`.  This gives `190` fused features.  The exact ranks are:
+
+```text
+rank X = 172
+rank [X|Y] = 173 for all 81 value outputs
+inconsistent outputs = 81 / 81
+```
+
+Adding all even-degree seed monomials through degree ten gives
+`rank X = 332`, and all 81 outputs remain inconsistent.  These are exact
+obstructions to the fused degree-two / seed-polynomial readout classes.
+
 ## 3a. Fused actual-G 405-output parity
 
 The verified `s15-nonlinear-transport` coupled contraction was replayed with
@@ -106,6 +128,16 @@ This confirms that the actual nonseparable weight fits the advisor's fused
 formula, not just the rank-one proxy. The gate count is still the p67
 verification ledger obtained by the direct `z,v` double loop; replacing that
 loop by a 64-bit sub-ceiling aggregate is the remaining gate.
+
+The replay is executable from the retained advisor context:
+
+```sh
+PYTHONPATH=scripts:artifacts/prime-field-formal-source \
+/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python -B \
+  scripts/s23_fused_actual_g.py \
+  --weight-json reports/s23-actual-s133-weight-matrix.json \
+  --json-out reports/s23-fused-actual-g.json
+```
 
 ## 4. Reproduction
 

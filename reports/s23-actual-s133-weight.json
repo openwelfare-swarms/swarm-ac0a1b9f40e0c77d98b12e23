@@ -5572,6 +5572,14 @@
       }
     },
     "wall_seconds": 28.40293860004749,
-    "scope": "Exact obstruction for a fused linear readout through the 462 degree-five monomials of V(F(1)); not an unrestricted circuit bound."
+    "scope": "Exact obstruction for a fused linear readout through the 462 degree-five monomials of V(F(1)); not an unrestricted circuit bound.",
+    "fused_pq_degree_two": {
+      "features": 190,
+      "rank_X": 172,
+      "rank_XY_all_81": 173,
+      "inconsistent_value_outputs": 81,
+      "combined_seed_even_degree10_rank_X": 332,
+      "combined_seed_even_degree10_inconsistent_outputs": 81
+    }
   }
 }
