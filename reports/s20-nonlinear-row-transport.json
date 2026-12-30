@@ -20,6 +20,14 @@
     "samples": 36,
     "backend": "flint.fmpz_mod_mat"
   },
+  "large_ring_witness_rank": {
+    "rank_X": 6,
+    "rank_XY": 15,
+    "degree5_rank_X": 36,
+    "degree5_rank_XY": 36,
+    "samples": 36,
+    "scope": "Actual supplied large finite-ring frame witness."
+  },
   "degree_five_feature_test": {
     "monomials": 55,
     "rank_X_36_witness": 36,
@@ -31,6 +39,9 @@
     "rank_X_all_r": 45,
     "rank_XY_all_r": 54,
     "uniform_degree_five_repair": false,
+    "degree8_full_p67_monomials": 164,
+    "degree8_full_p67_rank_X": 72,
+    "degree8_full_p67_rank_XY": 72,
     "backend": "flint.fmpz_mod_mat",
     "scope": "Degree-five monomials repair the 36 symbolic rank witness but do not repair the complete p67 ring; the nonlinear point transport is therefore required for the uniform map."
   },

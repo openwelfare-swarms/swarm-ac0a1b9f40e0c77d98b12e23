@@ -227,6 +227,45 @@ def run() -> dict:
     if (rank_x, rank_xy) != (6, 15):
         raise AssertionError(("rank witness changed", rank_x, rank_xy))
 
+    # The same 36-witness test on the actual supplied large finite ring.
+    large_lift = ql.QuotientNativeFrameLift(
+        P64,
+        0,
+        2,
+        (2956600822393573338, 6122711628536858124),
+        (2308053982880181385, 2095561697801668726),
+        R64,
+    )
+    large_frames = [large_lift._fdual(index, 0)[0] for index in range(1, 37)]
+    large_nu = 2756859953189558221 % R64
+    large_x = []
+    large_y = []
+    for index, row in enumerate(large_frames, start=1):
+        nu_row = large_lift._fdual((large_nu * index) % R64, 0)[0]
+        large_x.append(v2(row, P64))
+        large_y.append(outer(row, nu_row, P64))
+    try:
+        large_ctx = fmpz_mod_ctx(P64)
+        large_rank_x = int(fmpz_mod_mat(large_x, large_ctx).rank())
+        large_rank_xy = int(
+            fmpz_mod_mat(
+                [left + right for left, right in zip(large_x, large_y)],
+                large_ctx,
+            ).rank()
+        )
+    except NameError:
+        import q_linalg
+
+        large_rank_x = q_linalg.rank_mod(large_x, P64)
+        large_rank_xy = q_linalg.rank_mod(
+            [left + right for left, right in zip(large_x, large_y)],
+            P64,
+        )
+    if (large_rank_x, large_rank_xy) != (6, 15):
+        raise AssertionError(
+            ("large-ring witness rank changed", large_rank_x, large_rank_xy)
+        )
+
     def degree_monomials(degree: int) -> list[tuple[int, int, int]]:
         terms = []
         for total in range(1, degree + 1):
@@ -234,6 +273,42 @@ def run() -> dict:
                 for b in range(total - a + 1):
                     terms.append((a, b, total - a - b))
         return list(dict.fromkeys(terms))
+
+    large_d5_features = degree_monomials(5)
+    large_d5_rows = [
+        [
+            pow(int(row[0]), a, P64)
+            * pow(int(row[1]), b, P64)
+            * pow(int(row[2]), c, P64)
+            % P64
+            for a, b, c in large_d5_features
+        ]
+        for row in large_frames
+    ]
+    try:
+        large_ctx = fmpz_mod_ctx(P64)
+        large_d5_rank_x = int(fmpz_mod_mat(large_d5_rows, large_ctx).rank())
+        large_d5_rank_xy = int(
+            fmpz_mod_mat(
+                [
+                    left + right
+                    for left, right in zip(large_d5_rows, large_y)
+                ],
+                large_ctx,
+            ).rank()
+        )
+    except NameError:
+        import q_linalg
+
+        large_d5_rank_x = q_linalg.rank_mod(large_d5_rows, P64)
+        large_d5_rank_xy = q_linalg.rank_mod(
+            [left + right for left, right in zip(large_d5_rows, large_y)],
+            P64,
+        )
+    if (large_d5_rank_x, large_d5_rank_xy) != (36, 36):
+        raise AssertionError(
+            ("large-ring degree-five rank changed", large_d5_rank_x, large_d5_rank_xy)
+        )
 
     d5_features = degree_monomials(5)
     d5_rows = []
@@ -466,6 +541,14 @@ def run() -> dict:
             "rank_XY": rank_xy,
             "samples": 36,
             "backend": rank_backend,
+        },
+        "large_ring_witness_rank": {
+            "rank_X": large_rank_x,
+            "rank_XY": large_rank_xy,
+            "degree5_rank_X": large_d5_rank_x,
+            "degree5_rank_XY": large_d5_rank_xy,
+            "samples": 36,
+            "scope": "Actual supplied large finite-ring frame witness.",
         },
         "degree_five_feature_test": {
             "monomials": len(d5_features),

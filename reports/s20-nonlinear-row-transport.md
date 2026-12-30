@@ -60,6 +60,11 @@ rank X_36       = 36
 rank [X|Y]_36   = 36
 ```
 
+The same 36-witness repair was verified on the **actual supplied large
+finite-ring frame** using `QuotientNativeFrameLift`: the six-lift rank is
+`(6,15)`, while degree-five monomials give `(36,36)`. This is a real
+large-ring finite witness repair, not a p67-only rank fit.
+
 FLINT also constructs the explicit 55-by-9 coefficient map for these 36
 witnesses; it has **319 nonzero coefficients** and reproduces all 36
 9-coordinate targets with zero mismatch.
