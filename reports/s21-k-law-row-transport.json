@@ -38,6 +38,15 @@
     "covered_rows_additions": 278208,
     "covered_rows_total_field_ops": 612252
   },
+  "large_ring_405_output_row_component": {
+    "row_transports": 405,
+    "multiplications": 3757995,
+    "additions": 3129840,
+    "field_ops": 6887835,
+    "ceiling": 1138695161,
+    "below_ceiling": true,
+    "scope": "Row-transport component only: 405 transported rows with the charged per-row K-law chain; feeder, alignment and the full large-support aggregation are charged separately."
+  },
   "p67_405_control_replay": {
     "status": "Verified",
     "control_coordinates": 4455,

@@ -42,6 +42,12 @@ The p67 all-row charge is `58,765` multiplications plus `49,056` additions.
 The large-ring 36-row witness charge is `334,044` multiplications plus
 `278,208` additions, total **612,252 field operations**.
 
+For a 405-output row component, the same charged chain gives
+`3,757,995` multiplications plus `3,129,840` additions, total
+**6,887,835 field operations**, below the `1,138,695,161` ceiling.  This
+is the row-transport component only; the feeder/alignment aggregation is
+charged separately.
+
 The sparse K slice has 16 nonzero coefficients and 13 additions per
 contraction.  The large-ring inverse exponent contributes 81
 multiplications per row and the odd `q^(-1)` scaling contributes 366

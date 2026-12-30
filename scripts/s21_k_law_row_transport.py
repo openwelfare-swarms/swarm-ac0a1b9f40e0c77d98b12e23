@@ -216,6 +216,9 @@ def main() -> None:
         ):
             raise AssertionError(("large-ring row transport mismatch", t))
         large_rows.append(charge)
+    large_row_charge = large_rows[0]
+    large_405_m = 405 * large_row_charge["multiplications"]
+    large_405_a = 405 * large_row_charge["additions"]
 
     control_candidates = [
         Path("/tmp/alerteval-inputs.wkMUHp"),
@@ -280,6 +283,19 @@ def main() -> None:
             "covered_rows_total_field_ops": sum(
                 row["multiplications"] + row["additions"]
                 for row in large_rows
+            ),
+        },
+        "large_ring_405_output_row_component": {
+            "row_transports": 405,
+            "multiplications": large_405_m,
+            "additions": large_405_a,
+            "field_ops": large_405_m + large_405_a,
+            "ceiling": 1138695161,
+            "below_ceiling": large_405_m + large_405_a < 1138695161,
+            "scope": (
+                "Row-transport component only: 405 transported rows with "
+                "the charged per-row K-law chain; feeder, alignment and "
+                "the full large-support aggregation are charged separately."
             ),
         },
         "p67_405_control_replay": control_replay,
