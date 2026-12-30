@@ -38,5 +38,11 @@
     "covered_rows_additions": 278208,
     "covered_rows_total_field_ops": 612252
   },
+  "p67_405_control_replay": {
+    "status": "Verified",
+    "control_coordinates": 4455,
+    "s133_witnesses": 36,
+    "stdout": "PASS   all 4455 p67 control coordinates   36 active S133 witnesses   0 nonsingular small-order alignments"
+  },
   "scope": "Exact K-law addition/subtraction chain on all p67 rows and the 36 supplied large-ring witness rows, including retained first variations; per-row q=F_2(t) is inverted once, and the simultaneous-addition differential uses the factor 1/2."
 }

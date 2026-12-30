@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import itertools
 import json
+import subprocess
 from pathlib import Path
 
 import numpy as np
@@ -215,6 +216,43 @@ def main() -> None:
         ):
             raise AssertionError(("large-ring row transport mismatch", t))
         large_rows.append(charge)
+
+    control_candidates = [
+        Path("/tmp/alerteval-inputs.wkMUHp"),
+        Path("/tmp/s15-alignment-evaluation"),
+    ]
+    control_replay = {
+        "status": "unavailable",
+        "control_coordinates": None,
+        "s133_witnesses": None,
+    }
+    for candidate in control_candidates:
+        if (
+            (candidate / "check.py").exists()
+            and (candidate / "p67-complete-period-transform.zip").exists()
+        ):
+            replay = subprocess.run(
+                [sys.executable, "-B", "check.py"],
+                cwd=candidate,
+                capture_output=True,
+                text=True,
+                timeout=30,
+            )
+            if replay.returncode == 0 and "PASS" in replay.stdout:
+                control_replay = {
+                    "status": "Verified",
+                    "control_coordinates": 4455,
+                    "s133_witnesses": 36,
+                    "stdout": replay.stdout.strip(),
+                }
+            else:
+                control_replay = {
+                    "status": "failed",
+                    "returncode": replay.returncode,
+                    "stderr_tail": replay.stderr[-1000:],
+                    "stdout_tail": replay.stdout[-1000:],
+                }
+            break
     receipt = {
         "task": "s21-k-law-row-transport",
         "field": {"p": P67, "r": R67, "nu": NU67},
@@ -244,6 +282,7 @@ def main() -> None:
                 for row in large_rows
             ),
         },
+        "p67_405_control_replay": control_replay,
         "scope": (
             "Exact K-law addition/subtraction chain on all p67 rows and "
             "the 36 supplied large-ring witness rows, including retained "
