@@ -1,0 +1,42 @@
+{
+  "task": "s21-k-law-row-transport",
+  "field": {
+    "p": 67,
+    "r": 73,
+    "nu": 62
+  },
+  "rows_checked": 73,
+  "value_and_derivative_mismatches": 0,
+  "per_row_charge": {
+    "sparse_k_terms_per_contraction": 16,
+    "sparse_k_additions_per_contraction": 13,
+    "multiplications": 805,
+    "additions": 672,
+    "q_inverse_multiplications": 7,
+    "q_scalar_multiplications": 30,
+    "binary_bits_processed": 5
+  },
+  "all_rows_multiplications": 58765,
+  "all_rows_additions": 49056,
+  "witness_36_multiplications": 28980,
+  "witness_36_additions": 24192,
+  "large_ring": {
+    "rows_checked": 36,
+    "value_and_derivative_mismatches": 0,
+    "nu": 2756859953189558221,
+    "nu_bit_length": 62,
+    "per_row_charge": {
+      "sparse_k_terms_per_contraction": 16,
+      "sparse_k_additions_per_contraction": 13,
+      "multiplications": 9279,
+      "additions": 7728,
+      "q_inverse_multiplications": 81,
+      "q_scalar_multiplications": 366,
+      "binary_bits_processed": 61
+    },
+    "covered_rows_multiplications": 334044,
+    "covered_rows_additions": 278208,
+    "covered_rows_total_field_ops": 612252
+  },
+  "scope": "Exact K-law addition/subtraction chain on all p67 rows and the 36 supplied large-ring witness rows, including retained first variations; per-row q=F_2(t) is inverted once, and the simultaneous-addition differential uses the factor 1/2."
+}
