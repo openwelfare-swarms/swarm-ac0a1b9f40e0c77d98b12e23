@@ -64,5 +64,13 @@
     "target": "fixed permutation of 81 P_i Q_j moments",
     "features_needed": 81,
     "status": "exact fixed linear readout; K-law recurrence to compute moments below ceiling remains open"
+  },
+  "puzzle70_validation": {
+    "known_answer_check": true,
+    "known_scalar_hex": "0x349b84b6431a6c4ef1",
+    "small_34bit_scalar_hex": "0x300000000",
+    "small_34bit_updates": 357952,
+    "small_34bit_wall_seconds": 0.131,
+    "full70_status": "running public-input interval solver with DP_BITS=30; no result yet"
   }
 }

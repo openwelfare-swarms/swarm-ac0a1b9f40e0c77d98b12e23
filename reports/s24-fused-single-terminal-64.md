@@ -82,3 +82,9 @@ The public-input custom batch-Jacobian comparator remains a separate
 wall-time validation result (`28.845 s` at 64 bits), not the K-law gate.
 Puzzle #70 is being tested separately as a 70-bit interval validation on
 secp256k1; its known scalar is used only for post-run verification.
+
+The custom 4-limb secp256k1 interval solver passes the known-answer control
+`[0x349b84b6431a6c4ef1]G = Q`.  A scaled 34-bit control recovered its known
+scalar `0x300000000` in `0.13 s` and `357,952` updates after the endpoint
+term and DP/jump scale were fixed.  The 70-bit run uses the corresponding
+scaled parameters `DP_BITS=30` and jump mean `2^38`.
