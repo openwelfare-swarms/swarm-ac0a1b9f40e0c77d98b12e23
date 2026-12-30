@@ -89,6 +89,24 @@ is a finite, exact obstruction for the stated fused linear feature class;
 it does not exclude a richer nonlinear fused circuit or a higher-degree
 identity.
 
+## 3a. Fused actual-G 405-output parity
+
+The verified `s15-nonlinear-transport` coupled contraction was replayed with
+the actual `G` weight, using the supplied p67 seed and both separate
+variation channels. It matches the direct 405-coordinate sum on every
+coordinate:
+
+```text
+value + four variation channels   405 / 405 exact, 0 mismatches
+p67 fused ledger                  1,849,890 M + 1,609,225 A
+                                   = 3,459,115 field gates
+```
+
+This confirms that the actual nonseparable weight fits the advisor's fused
+formula, not just the rank-one proxy. The gate count is still the p67
+verification ledger obtained by the direct `z,v` double loop; replacing that
+loop by a 64-bit sub-ceiling aggregate is the remaining gate.
+
 ## 4. Reproduction
 
 ```sh

@@ -175,12 +175,14 @@ def degree_five_obstruction(weight_path: Path) -> dict:
                 (int(a) * s + int(b) * h) % R for a, b in FORMS
             ]
             rows = np.stack([frames[address] for address in addresses], axis=1)
-            tensor = np.ones((n, 1), dtype=np.int64)
-            for row_index in range(4):
-                tensor = (
-                    tensor[:, :, None] * rows[:, row_index, :][:, None, :]
-                ) % P
-                tensor = tensor.reshape(n, -1)
+            tensor = np.einsum(
+                "ni,nj,nk,nl->nijkl",
+                rows[:, 0],
+                rows[:, 1],
+                rows[:, 2],
+                rows[:, 3],
+                dtype=np.int64,
+            )[:, ::-1, ::-1, ::-1, ::-1].reshape(n, 81) % P
             targets = (targets + coefficient * tensor) % P
 
     ranks_xy = []

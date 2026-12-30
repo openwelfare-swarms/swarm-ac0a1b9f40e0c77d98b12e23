@@ -5520,7 +5520,14 @@
     "proxy_nonzero_differences": 5274,
     "proxy_rank": 1,
     "wall_seconds": 41.705231499974616,
-    "scope": "Exact p67/r73 actual S133 signed residue weight; the weight matrix is certificate data, not a proposed 64-bit circuit."
+    "scope": "Exact p67/r73 actual S133 signed residue weight; the weight matrix is certificate data, not a proposed 64-bit circuit.",
+    "fused_actual_g_405": {
+      "mismatches": 0,
+      "value_and_four_variation_outputs": 405,
+      "multiplications": 1849890,
+      "additions": 1609225,
+      "field_gates": 3459115
+    }
   },
   "s23_degree_five_obstruction": {
     "p": 67,
@@ -5564,7 +5571,7 @@
         "inconsistent_output_columns": 9
       }
     },
-    "wall_seconds": 28.903354300069623,
+    "wall_seconds": 28.40293860004749,
     "scope": "Exact obstruction for a fused linear readout through the 462 degree-five monomials of V(F(1)); not an unrestricted circuit bound."
   }
 }
