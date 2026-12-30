@@ -45,6 +45,27 @@ The four failures are independent tests of the same single-terminal
 value vector; none excludes an unrestricted nonlinear or higher-degree
 circuit.
 
+### Raw-row pair aggregate interface
+
+For the raw four forms `L0,L1,L2,L3`, define the two raw nine-entry pair
+tensors
+
+```text
+P = F(L0) tensor F(L3),     Q = F(L1) tensor F(L2).
+```
+
+Then `P tensor Q` is the raw 81-coordinate value tensor up to a fixed
+coordinate permutation.  Thus the fused value output is exactly a fixed
+selection of 81 of the 190 degree-at-most-two aggregate monomials of
+`(P,Q)`, with no coefficient fitting.  The obstruction above for
+`P=F(w+z) tensor F(w-z)` and its corrected/transported companion is a
+different pair basis; it does not obstruct this raw pair interface.
+
+The remaining 64-bit gate is to compute the 81 weighted pair moments
+`sum_{s,h} G[s,h] P_i(s,h) Q_j(s,h)` from the 22-digit signed feeder by a
+K-law recurrence without exposing a row or pair, and charge it below the
+ceiling.
+
 ## 3. Next circuit interface
 
 The advisor's fused block bound leaves `b >= 445,916` and direct whole-sum
