@@ -63,7 +63,7 @@
     "Q": "F(L1) tensor F(L2)",
     "target": "fixed permutation of 81 P_i Q_j moments",
     "features_needed": 81,
-    "status": "exact fixed linear readout; K-law recurrence to compute moments below ceiling remains open"
+    "status": "verified on actual p67 G across all 405 value and four-variation coordinates by scripts/s25_fused_accumulator_interface.py; direct whole-sum ledger and 64-bit positive-stack composition recorded in reports/s25-fused-accumulator-interface.md"
   },
   "puzzle70_validation": {
     "known_answer_check": true,
@@ -71,6 +71,6 @@
     "small_34bit_scalar_hex": "0x300000000",
     "small_34bit_updates": 357952,
     "small_34bit_wall_seconds": 0.131,
-    "full70_status": "running public-input interval solver with DP_BITS=30; no result yet"
+    "full70_status": "stopped without output; the hand-built four-limb interval comparator is not the K-law engine"
   }
 }

@@ -77,3 +77,11 @@ support still requires the degree-five single-terminal aggregation.
 The independent s15 control replay also passes: **4,455 p67 control
 coordinates** (11 cases × 405) and the **36 S133 witnesses**, with `0`
 nonsingular small-order alignments.
+
+The chair's fused-accumulator rank update is incorporated through
+`reports/s25-fused-accumulator-interface.md`: the verified per-row charge
+composes with the 6,561-state terminal context and the direct raw-`(P,Q)`
+405-channel whole sum to a local 64-bit terminal ledger of `7,479,270`
+field gates, below the `1,138,695,161` ceiling. The rank obstruction
+excludes block-subtotal/affine-recoverable streaming, not the direct
+whole-sum interface.

@@ -1,0 +1,89 @@
+{
+  "task": "s25-fused-accumulator-interface",
+  "p67_actual_g": {
+    "coordinate_checks": 405,
+    "nonzero_weights": 5255,
+    "multiplications": 2450552,
+    "additions": 2131184,
+    "field_gates": 4581736,
+    "ledger": {
+      "literal_pool": {
+        "multiplications": 0,
+        "additions": 65
+      },
+      "row_generation": {
+        "multiplications": 6977,
+        "additions": 2844
+      },
+      "raw_pq_aggregation": {
+        "multiplications": 2443575,
+        "additions": 2128275,
+        "per_nonzero": {
+          "multiplications": 465,
+          "additions": 405,
+          "field_gates": 870
+        }
+      }
+    },
+    "whole_sum_interface": {
+      "P": "F(L0) tensor F(L3)",
+      "Q": "F(L1) tensor F(L2)",
+      "value_channel": "sum G P tensor Q",
+      "variation_channels": [
+        "sum G (dP0) tensor Q",
+        "sum G P tensor (dQ1)",
+        "sum G P tensor (dQ2)",
+        "sum G (dP3) tensor Q"
+      ],
+      "coordinate_order": "(L3,L2,L1,L0), then 5 channels",
+      "block_subtotal_outputs": false,
+      "degree": "value is quadratic in (P,Q); each first variation is one separate bilinear derivative pair"
+    },
+    "direct_405_mismatches": 0,
+    "fused_contract_405_mismatches": 0,
+    "status": "Verified on actual p67 G over all 405 coordinates"
+  },
+  "s15_accumulator_rank": {
+    "check_pass": true,
+    "rank": 19213244755013745,
+    "floor_b_2097152": 1393815180,
+    "floor_b_2567010": 1138695326,
+    "floor_b_2567011": 1138694883,
+    "min_required_support_if_passing": 2567011,
+    "affine_streaming_excluded_at_ceiling": true
+  },
+  "positive_stack_composition": {
+    "context_support_s": 6561,
+    "unique_frame_evaluations": 81,
+    "frame_81_rows": {
+      "multiplications": 751599,
+      "additions": 625968,
+      "field_gates": 1377567,
+      "source": "verified s21 large-ring per-row K-law transport"
+    },
+    "ordered_terminal_contraction": {
+      "field_gates": 393633,
+      "source": "reports/s6-ordered-readout-interface.json"
+    },
+    "raw_pq_405_channels": {
+      "multiplications": 3050865,
+      "additions": 2657205,
+      "field_gates": 5708070
+    },
+    "local_fused_terminal_total": 7479270,
+    "ceiling": 1138695161,
+    "below_ceiling": true,
+    "remaining_ceiling_budget": 1131215891,
+    "p67_local_gate_total": 4581736,
+    "rank_constraint": {
+      "check_pass": true,
+      "rank": 19213244755013745,
+      "floor_b_2097152": 1393815180,
+      "floor_b_2567010": 1138695326,
+      "floor_b_2567011": 1138694883,
+      "min_required_support_if_passing": 2567011,
+      "affine_streaming_excluded_at_ceiling": true
+    },
+    "scope": "Local fused terminal stage from the verified 6,561-state context and 81 frame evaluations to all 405 outputs.  Upstream public context construction, label factorization and mask/WHT setup are reused from the positive stack and are not recharged here."
+  }
+}

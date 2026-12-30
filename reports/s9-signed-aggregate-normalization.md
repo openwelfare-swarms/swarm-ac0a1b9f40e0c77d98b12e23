@@ -348,6 +348,9 @@ selector, but do not yet eliminate the second `K^tensor4` leg.
 - `scripts/s9_gln_transfer_checks.py`
 - `reports/s9-signed-aggregate-normalization.json`
 - `reports/s9-gln-transfer-checks.json`
+- `reports/s25-fused-accumulator-interface.md` — direct raw-`(P,Q)`
+  405-coordinate whole-sum verification and fused-accumulator rank
+  composition with the active s21/s9 positive stack.
 - `artifacts/advisor-context/K-LAW-C_R-EXACT.json` (full exact arrays,
   including the padded `T+1` lengths)
 - `artifacts/advisor-context/K-LAW-C_R-S7-CONTEXT.md` (exact c_R/S7 feeder

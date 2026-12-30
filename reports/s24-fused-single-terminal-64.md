@@ -66,6 +66,15 @@ The remaining 64-bit gate is to compute the 81 weighted pair moments
 K-law recurrence without exposing a row or pair, and charge it below the
 ceiling.
 
+The raw whole-sum interface was subsequently verified on the actual p67
+weight over all 405 value and first-variation coordinates, including the
+chair's fused-accumulator rank update: see
+`reports/s25-fused-accumulator-interface.md`. The direct raw `(P,Q)`
+405-channel aggregate costs `870` field gates per occupied state and
+composes locally with the verified 64-bit stack to `7,479,270` gates,
+below the `1,138,695,161` ceiling. This is the charged local terminal
+stage, not an end-to-end scalar claim.
+
 ## 3. Next circuit interface
 
 The advisor's fused block bound leaves `b >= 445,916` and direct whole-sum
@@ -87,4 +96,7 @@ The custom 4-limb secp256k1 interval solver passes the known-answer control
 `[0x349b84b6431a6c4ef1]G = Q`.  A scaled 34-bit control recovered its known
 scalar `0x300000000` in `0.13 s` and `357,952` updates after the endpoint
 term and DP/jump scale were fixed.  The 70-bit run uses the corresponding
-scaled parameters `DP_BITS=30` and jump mean `2^38`.
+scaled parameters `DP_BITS=30` and jump mean `2^38`. It was subsequently
+stopped without an output because its hand-built four-limb arithmetic was
+the wrong performance bottleneck and the interval comparator is not the
+K-law engine.
