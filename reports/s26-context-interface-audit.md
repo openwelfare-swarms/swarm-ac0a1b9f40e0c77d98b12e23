@@ -31,6 +31,12 @@ The naive sum over the 81 pushed nodes was compared with two exact targets:
 |---|---:|
 | Sum of `B(u)` over 81 nodes vs direct `Psi33` | 33 / 33 |
 | Sum of `F(u)` over 81 nodes vs direct box sum | 3 / 3 |
+| Uniform `81×81` grid vs direct four-factor full plane | 37 / 81 |
+| Uniform `81×81` grid vs direct four-factor `81×81` box | 81 / 81 |
+
+The four-factor grid test uses the actual p313 `L_raw` and
+`Phi(s,h)=⊗_{i=0}^3 F(L_i(s,h))`. Its full-plane mismatch also has four
+different nonzero ratios, so it is not merely a missing global scalar.
 
 For the 64-bit fixture the existing witness has the same 6,561 support and
 81 nodes (`reports/s6-ordered-readout-interface.json`), but its terminal is

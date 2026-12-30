@@ -94,7 +94,10 @@
       253,
       43
     ],
-    "scalar_box_mismatches": 3
+    "scalar_box_mismatches": 3,
+    "cartesian_grid_vs_direct_plane_mismatches": 37,
+    "cartesian_grid_vs_direct_box81_mismatches": 81,
+    "cartesian_grid_vs_direct_plane_ratio_count": 4
   },
   "p64_scalar_terminal": {
     "context_support_s": 6561,
@@ -103,5 +106,5 @@
     "terminal_nonzero_entries": 1,
     "scope": "Scalar-direction K_D witness; terminal is 3x3 and has only B1[2,2]. It does not by itself provide the four-factor 81x81 terminal in K-LAW-C_R-S7-CONTEXT."
   },
-  "status": "The 81-node collision-free pushed state is not itself a quadrature for the four-factor Psi or the direct box; the exact G/Phi/endpoint interface remains to be supplied by the formal box construction."
+  "status": "The 81-node collision-free pushed state is not itself a quadrature for Psi, the direct box, or the Cartesian-grid four-factor plane sum; the exact G/Phi/endpoint interface remains to be supplied by the formal box construction."
 }

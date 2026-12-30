@@ -189,6 +189,32 @@ def collision_free_p313_audit() -> dict:
     direct_box = sum(
         (frames[x % r] for x in range(81)), np.zeros(3, dtype=np.int64)
     ) % p
+
+    forms = np.asarray(table["L_raw"], dtype=np.int64) % r
+
+    def frame81(s: int, h: int) -> np.ndarray:
+        output = np.array([1], dtype=np.int64)
+        for a, b in forms:
+            output = (
+                np.einsum("i,j->ij", output, frames[(int(a) * s + int(b) * h) % r])
+                .reshape(-1)
+                % p
+            )
+        return output
+
+    coefficient = next(iter(reduced.values()))
+    grid = np.zeros(81, dtype=np.int64)
+    for s, h in reduced:
+        grid = (grid + coefficient * frame81(s, h)) % p
+    direct_plane = np.zeros(81, dtype=np.int64)
+    for s in range(r):
+        for h in range(r):
+            direct_plane = (direct_plane + frame81(s, h)) % p
+    direct_box2 = np.zeros(81, dtype=np.int64)
+    for s in range(81):
+        for h in range(81):
+            direct_box2 = (direct_box2 + frame81(s, h)) % p
+
     return {
         "fixture": "p313/r349",
         "b": 3,
@@ -211,6 +237,19 @@ def collision_free_p313_audit() -> dict:
         "scalar_direct_box_0_81": [int(x) for x in direct_box],
         "scalar_box_mismatches": int(
             sum(a != b for a, b in zip(scalar_sum, direct_box))
+        ),
+        "cartesian_grid_vs_direct_plane_mismatches": int(
+            np.count_nonzero(grid != direct_plane)
+        ),
+        "cartesian_grid_vs_direct_box81_mismatches": int(
+            np.count_nonzero(grid != direct_box2)
+        ),
+        "cartesian_grid_vs_direct_plane_ratio_count": len(
+            {
+                int(grid[i]) * pow(int(direct_plane[i]), -1, p) % p
+                for i in range(81)
+                if grid[i] and direct_plane[i]
+            }
         ),
     }
 
@@ -241,9 +280,9 @@ def run() -> dict:
         "p64_scalar_terminal": p64_terminal_shape(),
         "status": (
             "The 81-node collision-free pushed state is not itself a "
-            "quadrature for the four-factor Psi or the direct box; the exact "
-            "G/Phi/endpoint interface remains to be supplied by the formal "
-            "box construction."
+            "quadrature for Psi, the direct box, or the Cartesian-grid "
+            "four-factor plane sum; the exact G/Phi/endpoint interface "
+            "remains to be supplied by the formal box construction."
         ),
     }
 
