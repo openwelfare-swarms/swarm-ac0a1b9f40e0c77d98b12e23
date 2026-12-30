@@ -5,6 +5,7 @@
 #include <pthread.h>
 #include <time.h>
 typedef unsigned __int128 u128;
+typedef __int128 i128;
 typedef struct { uint64_t v[4]; } Fp;
 static const Fp PMOD={{0xFFFFFFFEFFFFFC2FULL,0xFFFFFFFFFFFFFFFFULL,0xFFFFFFFFFFFFFFFFULL,0xFFFFFFFFFFFFFFFFULL}};
 static const uint64_t CHI=0x1000003D1ULL;
@@ -42,7 +43,7 @@ static Aff jmulG_aff(u128 k){return jaff(jmul_known(k));}
 static Jac jQplus(u128 k){Jac r=jfrom(Q);for(int i=0;i<70;i++)if((k>>i)&1)r=jadd_aff(r,GB[i]);return r;}
 static uint64_t rst[64];static u128 rnd128(int id){uint64_t a=rst[id];a^=a<<13;a^=a>>7;a^=a<<17;rst[id]=a;uint64_t b=(uint64_t)(a*0x9e3779b97f4a7c15ULL);b^=b<<13;b^=b>>7;b^=b<<17;return ((u128)b<<64)|a;}
 #define NW 1024
-#define DPBITS 20
+#define DPBITS 30
 #define TABBITS 21
 #define TSIZE (1<<TABBITS)
 typedef struct{Fp x,y;u128 st,sm;uint8_t typ,used;} Entry;static Entry *table;static pthread_mutex_t lock=PTHREAD_MUTEX_INITIALIZER;
@@ -61,7 +62,7 @@ static void *worker(void *vp){Arg *a=vp;Jac X[NW];u128 st[NW],sm[NW];uint8_t ty[
    Fp z2=fsqr(invz[i]),xx=fmul(X[i].X,z2),yy=fmul(X[i].Y,fmul(z2,invz[i]));
    if((xx.v[0]&((1ULL<<DPBITS)-1))==0){
     pthread_mutex_lock(&lock);uint64_t h=hpt(xx,yy);int k=0;
-    while(k<TSIZE&&table[h].used){if(feq(table[h].x,xx)&&feq(table[h].y,yy)){if(table[h].typ!=ty[i]){u128 cand;if(ty[i]==0)cand=(st[i]+sm[i])-(table[h].st+table[h].sm);else cand=(table[h].st+table[h].sm)-(st[i]+sm[i]);if(cand>=LVAL&&cand<NVAL){Jac chk=jmul_known(cand);Aff cp=jaff(chk);if(feq(cp.x,Q.x)&&feq(cp.y,Q.y)){found=1;found_t=cand;total_updates=steps;}}}break;}h=(h+1)&(TSIZE-1);k++;}
+    while(k<TSIZE&&table[h].used){if(feq(table[h].x,xx)&&feq(table[h].y,yy)){if(table[h].typ!=ty[i]){u128 tame=(ty[i]==0)?(st[i]+sm[i]):(table[h].st+table[h].sm);u128 wild=(ty[i]==1)?(st[i]+sm[i]):(table[h].st+table[h].sm);i128 cc=(i128)LVAL+(i128)tame-(i128)wild;if(cc>=(i128)LVAL&&cc<(i128)NVAL){u128 cand=(u128)cc;Jac chk=jmul_known(cand);Aff cp=jaff(chk);if(feq(cp.x,Q.x)&&feq(cp.y,Q.y)){found=1;found_t=cand;total_updates=steps;}}}break;}h=(h+1)&(TSIZE-1);k++;}
     if(!found&&k<TSIZE&&!table[h].used)table[h]=(Entry){xx,yy,st[i],sm[i],ty[i],1};
     pthread_mutex_unlock(&lock);
    }
@@ -85,7 +86,7 @@ int main(int argc,char**argv){
   u128 tk=((u128)0x34ULL<<64)|0x9b84b6431a6c4ef1ULL;Aff chk=jaff(jmul_known(tk));printf("check_eq=%d\n",feq(chk.x,Q.x)&&feq(chk.y,Q.y));return feq(chk.x,Q.x)&&feq(chk.y,Q.y)?0:1;
  }
  for(int i=0;i<64;i++)rst[i]=0x9e3779b97f4a7c15ULL*(i+1);
- for(int i=0;i<16;i++){jumps[i]=((u128)1<<45)+ (rnd128(0)%((u128)1<<46));Aff jp=jmulG_aff(jumps[i]);jpts[i]=jp;}
+ for(int i=0;i<16;i++){jumps[i]=((u128)1<<37)+ (rnd128(0)%((u128)1<<38));Aff jp=jmulG_aff(jumps[i]);jpts[i]=jp;}
  table=calloc(TSIZE,sizeof(Entry));if(!table)return 2;
  double timeout=argc>1?atof(argv[1]):3600.0;double start=(double)now_ns()/1e9,deadline=start+timeout;
  pthread_t th[8];Arg args[8];for(int i=0;i<8;i++){args[i]=(Arg){i,deadline,0};pthread_create(&th[i],NULL,worker,&args[i]);}for(int i=0;i<8;i++)pthread_join(th[i],NULL);
