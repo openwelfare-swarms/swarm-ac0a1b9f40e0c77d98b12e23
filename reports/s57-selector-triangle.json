@@ -1,0 +1,35 @@
+{
+  "task": "s57-selector-triangle",
+  "p": 67,
+  "r": 73,
+  "selectors": {
+    "uniform": {
+      "rank": 10,
+      "support_union": 70,
+      "D_zero_counts": [
+        65
+      ]
+    },
+    "literal_box": {
+      "rank": 73,
+      "support_union": 405,
+      "D_zero_counts": [
+        0,
+        2
+      ]
+    },
+    "signed_s133": {
+      "rank": 73,
+      "support_union": 405,
+      "D_zero_counts": [
+        0,
+        1
+      ]
+    }
+  },
+  "literal_half_weight": {
+    "quotient": 1010780497189564472,
+    "remainder": 8
+  },
+  "scope": "Only the constant complete-period selector is rank 10 and decoder-compatible. Both the literal box n(s)n(h) and the signed S133 selector have full rank 73 and full 405 support."
+}
