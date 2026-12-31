@@ -1,0 +1,30 @@
+{
+  "task": "s58-p64-gmix-subplane-control",
+  "p": 9223372037854778803,
+  "r": 9223372043186831161,
+  "left_points": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      0
+    ]
+  ],
+  "right_points": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "mixed_child_records": 4,
+  "weight_mismatches": 0,
+  "terminal_entries": 6561,
+  "terminal_mismatches": 0,
+  "scope": "Real p64 S133 weight/frame on a 2x2 ordered plane subgrid: assembled G_mix, then applied ordered K1^tensor4 to obtain the exact rank-one sub-sum terminal."
+}
