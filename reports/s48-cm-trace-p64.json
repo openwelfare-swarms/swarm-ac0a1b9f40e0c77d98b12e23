@@ -1,0 +1,24 @@
+{
+  "task": "s48-cm-trace-p64",
+  "p": 9223372037854778803,
+  "r": 9223372043186831161,
+  "trace": -5332052357,
+  "cm_form": "4p = t^2 + 27*b^2",
+  "b": 559851363,
+  "trace_mod_3": 1,
+  "b_mod_3": 0,
+  "twist_trace_basis": [
+    -5332052357,
+    -146695045,
+    -5185357312
+  ],
+  "signed_twist_traces": [
+    -5332052357,
+    -5185357312,
+    -146695045,
+    146695045,
+    5185357312,
+    5332052357
+  ],
+  "scope": "Exact CM/Frobenius trace data for y^2=x^3+2 over the p64 field; not a Gauss-sum evaluation by itself."
+}
