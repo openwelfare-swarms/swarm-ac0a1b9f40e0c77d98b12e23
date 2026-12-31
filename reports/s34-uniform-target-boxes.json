@@ -362,5 +362,5 @@
       ]
     }
   },
-  "scope": "Exact target decomposition for [0,r)^2 and the uniform p67 405-to-scalar control. The p64 global sum remains to be executed."
+  "scope": "Auxiliary decomposition for [0,r)^2 and the uniform p67 405-to-scalar control. Not the production capped S133 selector."
 }

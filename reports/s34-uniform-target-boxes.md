@@ -1,9 +1,9 @@
 # s34-uniform-target-boxes
 
-**Status: the exact `[0,r)^2` scalar target is decomposed into 49 base-64
-radix boxes and the corresponding uniform-weight p67 control recovers
-`t_hat=3` with zero 405-coordinate mismatches. This fixes the target-weight
-convention before the global p64 sum.**
+**Status: the auxiliary `[0,r)^2` plane is decomposed into 49 base-64 radix
+boxes and the corresponding uniform-weight p67 control recovers `t_hat=3`
+with zero 405-coordinate mismatches. This is not the production capped
+S133 selector.**
 
 ## 1. Exact p64 radix partition
 
@@ -19,9 +19,9 @@ volumes is exactly `r`, and each of seven sampled residues lies in exactly
 one box.
 
 Thus, after reducing each box modulo `r`, the summed residue weight on the
-plane is identically `1`.  This is a different object from the single
-`[0,64)^22` box sampled in `s31`; that box has nontrivial residue
-multiplicities.
+plane is identically `1`.  This is a reference object; the production S133
+c_R selector is the capped signed support sampled in `s31`:
+`[0,63]-[129,192]` with `||x||^2 <= 90112`.
 
 ## 2. p67 scalar control
 
@@ -38,13 +38,12 @@ The p67 uniform value and four derivative channels are carried through the
 same scalar readout, confirming that the uniform target is the one consumed
 by scalar recovery.
 
-## 3. Consequence
+## 3. Scope of the auxiliary control
 
-The global p64 target is the complete-period sum with weight one.  It is
-not necessary to materialize the pseudo-random signed-cap weight sampled
-in `s31` for every plane point.  The remaining optimization is to evaluate
-this uniform plane sum (equivalently the 49 boxes) and feed it through the
-verified p64 `K_D` consumer below the field-gate ceiling.
+The uniform plane sum is useful as a normalization/reference control: it
+has only six nonzero value coordinates on p67 and p313.  It must not be
+substituted for the production capped S133 selector, whose residue weight
+is nontrivial and carries the target information.
 
 ## 4. Reproduction
 

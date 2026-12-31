@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""Check the exact [0,r)^2 radix-box decomposition and the uniform p67 control.
+"""Check an auxiliary [0,r)^2 radix decomposition and uniform p67 control.
 
-The scalar target is the plane box [0,r)^2.  In eleven base-64 digits it
-is a disjoint union of 7 one-dimensional prefix boxes; their Cartesian
-product is 49 plane boxes.  Reducing each box modulo r gives total residue
-weight one at every plane point.
+The plane box [0,r)^2 is a disjoint union of 7 one-dimensional prefix boxes
+in eleven base-64 digits; their Cartesian product is 49 plane boxes.
+Reducing each box modulo r gives total residue weight one at every point.
 
-This is distinct from the single [0,64)^22 box whose signed residue weights
-were sampled in s31.
+This is a reference decomposition, not the production S133 selector.  The
+production S133 c_R signed support is the capped signed box sampled in s31.
 """
 
 from __future__ import annotations
@@ -124,8 +123,8 @@ def run() -> dict:
         "p64_partition": partition,
         "p67_uniform_control": p67,
         "scope": (
-            "Exact target decomposition for [0,r)^2 and the uniform p67 "
-            "405-to-scalar control. The p64 global sum remains to be executed."
+            "Auxiliary decomposition for [0,r)^2 and the uniform p67 "
+            "405-to-scalar control. Not the production capped S133 selector."
         ),
     }
 
