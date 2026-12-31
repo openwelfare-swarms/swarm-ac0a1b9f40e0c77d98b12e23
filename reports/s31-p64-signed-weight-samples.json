@@ -1,0 +1,133 @@
+{
+  "task": "s31-p64-signed-weight-samples",
+  "parameters": {
+    "p": 9223372037854778803,
+    "r": 9223372043186831161,
+    "digits_per_half": 11,
+    "base": 64,
+    "cap": 90112,
+    "max_digit_value": 224874594422364057792,
+    "max_value_over_r": 25
+  },
+  "toy_dp": {
+    "base": 5,
+    "positions": 2,
+    "targets_checked": 85,
+    "mismatches": 0
+  },
+  "samples_checked": 10,
+  "sample_rows_sha256": "4624953877ee22294771e168e38221e066b2b1a909daa12a396cfa067e3b0ffb",
+  "rows": [
+    {
+      "left": "0",
+      "right": "0",
+      "low_half_count_left": 8,
+      "low_half_count_right": 8,
+      "low_weight": 64,
+      "signed_cap_weight": 3470,
+      "signed_minus_low": 3406,
+      "left_distinct_norms": 13461,
+      "right_distinct_norms": 13461
+    },
+    {
+      "left": "1",
+      "right": "0",
+      "low_half_count_left": 8,
+      "low_half_count_right": 8,
+      "low_weight": 64,
+      "signed_cap_weight": 3466,
+      "signed_minus_low": 3402,
+      "left_distinct_norms": 13625,
+      "right_distinct_norms": 13461
+    },
+    {
+      "left": "0",
+      "right": "1",
+      "low_half_count_left": 8,
+      "low_half_count_right": 8,
+      "low_weight": 64,
+      "signed_cap_weight": 3466,
+      "signed_minus_low": 3402,
+      "left_distinct_norms": 13461,
+      "right_distinct_norms": 13625
+    },
+    {
+      "left": "1",
+      "right": "1",
+      "low_half_count_left": 8,
+      "low_half_count_right": 8,
+      "low_weight": 64,
+      "signed_cap_weight": 3472,
+      "signed_minus_low": 3408,
+      "left_distinct_norms": 13625,
+      "right_distinct_norms": 13625
+    },
+    {
+      "left": "9223372043186831160",
+      "right": "0",
+      "low_half_count_left": 7,
+      "low_half_count_right": 8,
+      "low_weight": 56,
+      "signed_cap_weight": 3288,
+      "signed_minus_low": 3232,
+      "left_distinct_norms": 13608,
+      "right_distinct_norms": 13461
+    },
+    {
+      "left": "9223372043186831160",
+      "right": "9223372043186831160",
+      "low_half_count_left": 7,
+      "low_half_count_right": 7,
+      "low_weight": 49,
+      "signed_cap_weight": 3095,
+      "signed_minus_low": 3046,
+      "left_distinct_norms": 13608,
+      "right_distinct_norms": 13608
+    },
+    {
+      "left": "9223371992530388337",
+      "right": "9223371992530388338",
+      "low_half_count_left": 7,
+      "low_half_count_right": 7,
+      "low_weight": 49,
+      "signed_cap_weight": 1200,
+      "signed_minus_low": 1151,
+      "left_distinct_norms": 11636,
+      "right_distinct_norms": 11405
+    },
+    {
+      "left": "4611686021593415580",
+      "right": "3074457347728943720",
+      "low_half_count_left": 8,
+      "low_half_count_right": 8,
+      "low_weight": 64,
+      "signed_cap_weight": 4391,
+      "signed_minus_low": 4327,
+      "left_distinct_norms": 13766,
+      "right_distinct_norms": 11346
+    },
+    {
+      "left": "1234567890123456789",
+      "right": "987654321098765432",
+      "low_half_count_left": 8,
+      "low_half_count_right": 8,
+      "low_weight": 64,
+      "signed_cap_weight": 2029,
+      "signed_minus_low": 1965,
+      "left_distinct_norms": 15139,
+      "right_distinct_norms": 15376
+    },
+    {
+      "left": "6917529032390123371",
+      "right": "2305843010797016432",
+      "low_half_count_left": 8,
+      "low_half_count_right": 8,
+      "low_weight": 64,
+      "signed_cap_weight": 991,
+      "signed_minus_low": 927,
+      "left_distinct_norms": 13686,
+      "right_distinct_norms": 13501
+    }
+  ],
+  "scope": "Exact public p64 S133 half-distribution and signed-cap weight at sampled plane residues; not the full-plane scalar recovery."
+}
