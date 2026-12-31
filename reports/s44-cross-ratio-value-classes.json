@@ -1,0 +1,28 @@
+{
+  "task": "s44-cross-ratio-value-classes",
+  "p": 67,
+  "r": 73,
+  "targets": 73,
+  "distinct_cross_ratios": 20,
+  "cross_ratio_fiber_sizes": [
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      4,
+      17
+    ]
+  ],
+  "value_classes": {
+    "0": 17,
+    "27": 28,
+    "40": 28
+  },
+  "value_constant_on_each_cross_ratio_fiber": true,
+  "scope": "p67 uniform value channel factors through 20 cross-ratio values into the three values 0,27,40."
+}
