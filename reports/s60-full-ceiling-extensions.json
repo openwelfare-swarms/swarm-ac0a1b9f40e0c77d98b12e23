@@ -1,0 +1,37 @@
+{
+  "task": "s60-full-ceiling-extensions",
+  "max_steps_per_thread": 556003,
+  "rho_step_ceiling": 1138695161,
+  "fresh_scalars": 3,
+  "hits": 2,
+  "rows": [
+    {
+      "seed": 2,
+      "found": true,
+      "eq_ok": true,
+      "updates": 1031676672,
+      "wall_seconds": 58.876653300001635,
+      "peak_rss_kib": 65460,
+      "solver_stdout": "found=1 t=1689441204489037472 found_iter=503520 total_updates=1031676672 dp=15817 hits=1 rejected=0 wall=58.845234"
+    },
+    {
+      "seed": 3,
+      "found": true,
+      "eq_ok": true,
+      "updates": 728846080,
+      "wall_seconds": 41.81409580000036,
+      "peak_rss_kib": 65396,
+      "solver_stdout": "found=1 t=2405875930906139467 found_iter=351953 total_updates=728846080 dp=11126 hits=1 rejected=0 wall=41.781200"
+    },
+    {
+      "seed": 4,
+      "found": false,
+      "eq_ok": false,
+      "updates": 1138694144,
+      "wall_seconds": 65.27123980000033,
+      "peak_rss_kib": 65556,
+      "solver_stdout": "found=0 t=0 found_iter=0 total_updates=1138694144 dp=17359 hits=0 rejected=0 wall=65.239890"
+    }
+  ],
+  "scope": "Previously missed seeds extended to the largest whole-thread boundary below the matched rho step ceiling."
+}

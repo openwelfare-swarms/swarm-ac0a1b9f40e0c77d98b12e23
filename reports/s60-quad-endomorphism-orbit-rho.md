@@ -50,6 +50,23 @@ The complete fourteen-seed sequence is:
 | 13 | yes | 491,895,040 | 28.05 |
 | 14 | no | 716,800,000 | 41.67 |
 
+The table reports the shorter 350,000-step budget.  Seeds 2, 3 and 4
+were then extended to the largest whole-thread boundary below the rho
+ceiling:
+
+```text
+556,003 thread steps x 2,048 walks = 1,138,694,144 updates.
+```
+
+| Seed | Full-cap result | Updates | Wall (s) |
+|---:|---|---:|---:|
+| 2 | recovered | 1,031,676,672 | 58.88 |
+| 3 | recovered | 728,846,080 | 41.81 |
+| 4 | missed | 1,138,694,144 | 65.27 |
+
+Thus four distinct fresh scalars have been verified below the ceiling
+(`seeds 1,2,3,13`).
+
 All successful results are independently verified by the Python
 wrapper's `[t_hat]P=Q` check.  Before launching the solver, the wrapper
 also verifies that the 24 factors are distinct and that `μ=1−λ` acts
@@ -84,5 +101,8 @@ Artifacts:
 - `scripts/s60_verify_public.py`
 - `reports/s60-quad-endomorphism-orbit-rho.json`
 - `reports/s60-quad-endomorphism-orbit-sweep.json`
+- `reports/s60-full-ceiling-extensions.json`
 - `reports/s60-public-verify.json`
 - `reports/s60-public-verify-seed13.json`
+- `reports/s60-public-verify-seed2.json`
+- `reports/s60-public-verify-seed3.json`
