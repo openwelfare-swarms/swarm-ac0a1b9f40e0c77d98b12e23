@@ -1,8 +1,9 @@
 # s36-target-weight-injectivity
 
-**Status: the capped S133 signed weight is target-injective on the actual
-p67 `81`-coordinate value tensor (73/73 distinct). The auxiliary uniform
-plane weight has only three distinct outputs (class sizes 17, 28, 28).**
+**Status: in the value channel alone, the capped S133 signed weight is
+target-injective (73/73 distinct), while the uniform plane weight has only
+three distinct outputs (class sizes 17, 28, 28). The full 405 uniform
+target is separately shown to be scalar-bearing in `s42`.**
 
 ## 1. Control
 
@@ -25,15 +26,13 @@ the script evaluates the 81-coordinate value tensor for:
 | capped S133 signed | **73 / 73** |
 | uniform `[0,r)^2` | **3 / 73** |
 
-The uniform classes have sizes `17, 28, 28`.  Thus the uniform-plane sum
-cannot determine a general scalar, while the capped S133 weight is
-injective in the value channel on this fixture.
+The uniform classes have sizes `17, 28, 28`.  This proves only that the
+value channel alone is insufficient for the uniform target; the four
+derivative channels recover all 72 nonzero scalars in `s42`.
 
 ## 3. Consequence
 
-This closes the target-convention ambiguity: `s31` and `s32` are on the
-production selector, and `s34`'s 49-box uniform control is auxiliary only.
-The scalar-bearing object to compress is the capped signed sum.
+This is a value-channel control, not a selector-convention decision.
 
 ## 4. Reproduction
 

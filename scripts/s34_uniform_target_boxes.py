@@ -5,8 +5,9 @@ The plane box [0,r)^2 is a disjoint union of 7 one-dimensional prefix boxes
 in eleven base-64 digits; their Cartesian product is 49 plane boxes.
 Reducing each box modulo r gives total residue weight one at every point.
 
-This is a reference decomposition, not the production S133 selector.  The
-production S133 c_R signed support is the capped signed box sampled in s31.
+This is a reference decomposition.  The uniform full-405 p67 control in
+s42 shows that it is scalar-bearing through the four derivative channels.
+The capped signed box sampled in s31 is a separate selector convention.
 """
 
 from __future__ import annotations
@@ -124,7 +125,7 @@ def run() -> dict:
         "p67_uniform_control": p67,
         "scope": (
             "Auxiliary decomposition for [0,r)^2 and the uniform p67 "
-            "405-to-scalar control. Not the production capped S133 selector."
+            "full-405 scalar control; not a value-only target claim."
         ),
     }
 

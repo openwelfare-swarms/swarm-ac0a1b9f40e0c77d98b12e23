@@ -11,8 +11,8 @@ the script evaluates the 81-coordinate value tensor under
 2. the auxiliary uniform plane weight 1.
 
 The capped weight gives 73 distinct value tensors for the 73 targets; the
-uniform weight gives only three.  Therefore the capped selector, not the
-uniform `[0,r)^2` sum, is the scalar-bearing target.
+uniform weight gives only three value-only tensors.  The uniform target
+still becomes scalar-bearing through its four derivative channels (s42).
 """
 
 from __future__ import annotations
@@ -135,8 +135,8 @@ def run() -> dict:
         "capped_is_target_injective": len(capped_hashes) == R,
         "uniform_is_target_injective": len(uniform_hashes) == R,
         "scope": (
-            "Finite p67 value-channel control distinguishing the production "
-            "capped S133 selector from the auxiliary uniform plane."
+            "Finite p67 value-channel comparison of capped versus uniform "
+            "weights; full 405 uniform recovery is checked separately in s42."
         ),
     }
 

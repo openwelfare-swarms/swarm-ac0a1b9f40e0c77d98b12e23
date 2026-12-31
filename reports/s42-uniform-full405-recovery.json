@@ -1,0 +1,14 @@
+{
+  "task": "s42-uniform-full405-recovery",
+  "p": 67,
+  "r": 73,
+  "nonzero_targets": 72,
+  "distinct_value_only_vectors": 3,
+  "distinct_full_405_vectors": 72,
+  "D_zero_counts": [
+    65
+  ],
+  "all_t_hat_eq_target": true,
+  "all_eq_ok": true,
+  "scope": "Complete p67 uniform-plane 405 control: value+four separate variations recover every nonzero scalar through D/dD."
+}

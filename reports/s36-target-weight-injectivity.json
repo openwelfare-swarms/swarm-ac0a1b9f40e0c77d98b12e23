@@ -16,5 +16,5 @@
   },
   "capped_is_target_injective": true,
   "uniform_is_target_injective": false,
-  "scope": "Finite p67 value-channel control distinguishing the production capped S133 selector from the auxiliary uniform plane."
+  "scope": "Finite p67 value-channel comparison of capped versus uniform weights; full 405 uniform recovery is checked separately in s42."
 }
