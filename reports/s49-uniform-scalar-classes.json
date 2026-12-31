@@ -1,0 +1,90 @@
+{
+  "task": "s49-uniform-scalar-classes",
+  "fixtures": [
+    {
+      "p": 19,
+      "r": 13,
+      "raw_value_classes": [
+        0,
+        5,
+        14
+      ],
+      "signed_scalar_classes": [
+        5
+      ],
+      "sextic_twist_traces_mod_p": [
+        1,
+        7,
+        8,
+        11,
+        12,
+        18
+      ],
+      "scalar_equals_twist_trace": false
+    },
+    {
+      "p": 67,
+      "r": 73,
+      "raw_value_classes": [
+        0,
+        27,
+        40
+      ],
+      "signed_scalar_classes": [
+        27
+      ],
+      "sextic_twist_traces_mod_p": [
+        5,
+        11,
+        16,
+        51,
+        56,
+        62
+      ],
+      "scalar_equals_twist_trace": false
+    },
+    {
+      "p": 313,
+      "r": 349,
+      "raw_value_classes": [
+        0,
+        4,
+        309
+      ],
+      "signed_scalar_classes": [
+        4
+      ],
+      "sextic_twist_traces_mod_p": [
+        13,
+        22,
+        35,
+        278,
+        291,
+        300
+      ],
+      "scalar_equals_twist_trace": false
+    },
+    {
+      "p": 379,
+      "r": 409,
+      "raw_value_classes": [
+        0,
+        100,
+        279
+      ],
+      "signed_scalar_classes": [
+        100
+      ],
+      "sextic_twist_traces_mod_p": [
+        8,
+        29,
+        37,
+        342,
+        350,
+        371
+      ],
+      "scalar_equals_twist_trace": false
+    }
+  ],
+  "scope": "Compares uniform value-channel scalars with CM sextic-twist traces; value scalar is not a single twist trace."
+}
