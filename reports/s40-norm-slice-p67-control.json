@@ -1,0 +1,14 @@
+{
+  "task": "s40-norm-slice-p67-control",
+  "p": 67,
+  "r": 73,
+  "cap": 90112,
+  "half_shape": [
+    73,
+    90113
+  ],
+  "weight_entries": 5329,
+  "mismatches": 0,
+  "factorization": "g = M^T P M with P_{ab}=1[a+b<=90112]",
+  "scope": "Actual p67 eleven-digit half distribution and the exact norm-slice factorization of the S133 veto weight."
+}
