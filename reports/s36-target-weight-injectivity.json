@@ -1,0 +1,20 @@
+{
+  "task": "s36-target-weight-injectivity",
+  "p": 67,
+  "r": 73,
+  "targets": 73,
+  "capped_S133_distinct_value_tensors": 73,
+  "uniform_distinct_value_tensors": 3,
+  "uniform_class_counts": [
+    28,
+    28,
+    17
+  ],
+  "uniform_class_sizes": {
+    "17": 1,
+    "28": 2
+  },
+  "capped_is_target_injective": true,
+  "uniform_is_target_injective": false,
+  "scope": "Finite p67 value-channel control distinguishing the production capped S133 selector from the auxiliary uniform plane."
+}
