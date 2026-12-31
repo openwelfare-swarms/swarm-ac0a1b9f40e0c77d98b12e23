@@ -1,0 +1,24 @@
+{
+  "task": "s37-uniform-seed-invariance",
+  "p": 67,
+  "r": 73,
+  "admissible_value_seeds": 1152,
+  "distinct_uniform_81_vectors": 1,
+  "nonzero_indices": [
+    0,
+    13,
+    31,
+    37,
+    39,
+    80
+  ],
+  "nonzero_values": [
+    27,
+    13,
+    13,
+    13,
+    13,
+    33
+  ],
+  "scope": "Fixed-K fixed-forms p67 invariance over all admissible value seeds; the uniform sum is an auxiliary K invariant."
+}
