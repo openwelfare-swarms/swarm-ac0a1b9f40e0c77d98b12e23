@@ -1,0 +1,39 @@
+{
+  "task": "s32-p64-gmix-frame-sample",
+  "p": 9223372037854778803,
+  "r": 9223372043186831161,
+  "K_nonzero": 48,
+  "sample_push_pairs": 4,
+  "sample_push_mismatches": 0,
+  "K4_value_entries": 6561,
+  "K4_value_mismatches": 0,
+  "K4_first_variation_entries": 26244,
+  "K4_first_variation_mismatches": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "K4_left_variation_mismatches": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "K4_right_variation_mismatches": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "per_K4_application_charge": {
+    "multiplications": 2974320,
+    "additions": 2416635
+  },
+  "sample_total_charge": {
+    "K4_applications": 9,
+    "multiplications": 26768880,
+    "additions": 21749715
+  },
+  "scope": "Actual p64 S133 weight and frame: sampled G^mix push, one full ordered K1^tensor4 value matrix, and its four first variations. Not a global compressed sum or scalar recovery."
+}

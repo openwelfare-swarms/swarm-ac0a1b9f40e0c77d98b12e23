@@ -116,7 +116,11 @@ def phi1_variation_matrix(
     ).transpose(0, 4, 3, 2, 1).reshape(len(points), 81) % P
 
 
-def apply_k4_to_b2(b2: np.ndarray, k_tensor: np.ndarray) -> np.ndarray:
+def apply_k4_to_b2(
+    b2: np.ndarray,
+    k_tensor: np.ndarray,
+    p: int = P,
+) -> np.ndarray:
     """Apply K_1^tensor4 to an ordered 1296x1296 frame-pair matrix."""
     # B2 is indexed by four factors of V2(F(u)) followed by four factors
     # of V2(F(v)).  Contract factor i with its partner through K.
@@ -126,7 +130,8 @@ def apply_k4_to_b2(b2: np.ndarray, k_tensor: np.ndarray) -> np.ndarray:
     axes = [("L", i) for i in (3, 2, 1, 0)] + [
         ("R", i) for i in (3, 2, 1, 0)
     ]
-    k = np.asarray(k_tensor, dtype=np.int64) % P
+    dtype = np.int64 if p < (1 << 31) else object
+    k = np.asarray(k_tensor, dtype=dtype) % p
     # K has output (F(u+v), F(u-v)); flatten both outputs to 3x3.
     k33 = k.reshape(3, 3, 6, 6)
     for factor in range(4):
@@ -139,8 +144,8 @@ def apply_k4_to_b2(b2: np.ndarray, k_tensor: np.ndarray) -> np.ndarray:
         head = moved.shape[:-2]
         work = moved.reshape((-1, 6, 6))
         contracted = np.einsum(
-            "nij,abij->nab", work, k33, dtype=np.int64, optimize=True
-        ) % P
+            "nij,abij->nab", work, k33, dtype=dtype, optimize=True
+        ) % p
         tensor = contracted.reshape(head + (3, 3))
         axes = [axes[i] for i in remaining] + [
             ("A", factor),
@@ -150,7 +155,7 @@ def apply_k4_to_b2(b2: np.ndarray, k_tensor: np.ndarray) -> np.ndarray:
         axes.index(("B", i)) for i in (3, 2, 1, 0)
     ]
     tensor = np.transpose(tensor, order)
-    return tensor.reshape(81, 81) % P
+    return tensor.reshape(81, 81) % p
 
 
 def run() -> dict:
