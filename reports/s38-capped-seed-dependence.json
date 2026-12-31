@@ -1,0 +1,10 @@
+{
+  "task": "s38-capped-seed-dependence",
+  "p": 67,
+  "r": 73,
+  "admissible_value_seeds": 1152,
+  "distinct_capped_81_vectors": 1152,
+  "rank_over_F_p": 81,
+  "seed_independent": false,
+  "scope": "Fixed-K fixed-forms p67 capped S133 aggregate over all admissible value seeds."
+}
