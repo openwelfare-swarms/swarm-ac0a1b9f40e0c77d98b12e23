@@ -48,6 +48,7 @@ def run() -> dict:
     max_mark_norm2 = 4 * MARK_WEIGHT
     h_target = max_digit_norm2 + max_mark_norm2
     depth = least_depth(h_target)
+    even_depth = depth["k"] + (depth["k"] % 2)
     if not (
         depth["four_times_domain"] > h_target
         and depth["previous_domain"] <= h_target
@@ -70,10 +71,20 @@ def run() -> dict:
             "target_H": h_target,
         },
         "target_aware_depth": depth,
+        "rank_one_pullback_even_depth": {
+            "k": even_depth,
+            "top_D": 1 << even_depth,
+            "four_times_domain": 4 * (1 << even_depth),
+            "top_child_cutoff_floor": h_target // (1 << even_depth),
+            "top_child_nonzero_degree_floor": 4,
+        },
         "old_full_H_depth": full_depth,
         "old_even_prepull_depth": 24,
         "degree_reduction_vs_full": (1 << full_depth["k"]) // depth["top_D"],
         "degree_reduction_vs_even_prepull": (1 << 24) // depth["top_D"],
+        "even_prepull_degree_reduction": (1 << 24) // (1 << even_depth),
+        "cr_residual_units_H_prime": 22,
+        "cr_residual_units_are_not_final_T_cutoff": True,
         "scope": (
             "Exact shortest-only depth for the actual capped S133 signed "
             "support. It does not by itself charge the remaining global sum."

@@ -1,9 +1,10 @@
 # s35-s133-depth-reduction
 
 **Status: the actual capped S133 signed support gives an exact
-shortest-only depth `k=17` (`D=131,072`). This is 128x below the previous
-even-prepull depth `k=24` and 512x below the full-schedule table depth
-`k=26`.**
+shortest-only depth `k=17` (`D=131,072`). A rank-one scalar prepull needs
+the next even depth `k=18` (`D=262,144`). These are 512x/256x below the
+full-schedule table depth `k=26` and 128x/64x below the old even-prepull
+depth `k=24`.**
 
 ## 1. Exact target degree bound
 
@@ -47,13 +48,19 @@ This is exactly the shortest-only condition.
 | Setting | k | D | relative degree |
 |---|---:|---:|---:|
 | full schedule H=`191,758,336` | 26 | 67,108,864 | 512x |
-| bare scalar even prepull | 24 | 16,777,216 | 128x |
-| target-aware S133 support | **17** | **131,072** | 1x |
+| old bare scalar even prepull | 24 | 16,777,216 | 128x |
+| target-aware scalar even prepull | **18** | **262,144** | 64x |
+| target-aware mixed-child `G^mix` | **17** | **131,072** | 1x |
 
 The mixed-child `G^mix` / ordered `pi` formulation does not require the
 bare scalar even-depth repair: `pi^{2a+1}` is defined explicitly, so the
-odd `k=17` is valid.  The old `k=24` repair applied only to the
-unmixed rank-one prepull.
+odd `k=17` is valid.  The old `k=24` repair applied only to the unmixed
+rank-one prepull.  If the implementation uses that rank-one prepull, the
+least valid even depth is `k=18`, still 64x below `k=24`.
+
+The `c_R` residual-unit cutoff `H'=22` is not the final T-degree bound.
+It bounds the folded shrinking cost after normalization; the selected
+initial vector still has `N(2x) <= 425,984`.
 
 ## 4. Scope
 

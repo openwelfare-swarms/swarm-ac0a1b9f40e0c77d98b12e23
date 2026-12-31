@@ -20,6 +20,13 @@
     "top_child_cutoff_floor": 3,
     "top_child_nonzero_degree_floor": 4
   },
+  "rank_one_pullback_even_depth": {
+    "k": 18,
+    "top_D": 262144,
+    "four_times_domain": 1048576,
+    "top_child_cutoff_floor": 1,
+    "top_child_nonzero_degree_floor": 4
+  },
   "old_full_H_depth": {
     "k": 26,
     "top_D": 67108864,
@@ -31,5 +38,8 @@
   "old_even_prepull_depth": 24,
   "degree_reduction_vs_full": 512,
   "degree_reduction_vs_even_prepull": 128,
+  "even_prepull_degree_reduction": 64,
+  "cr_residual_units_H_prime": 22,
+  "cr_residual_units_are_not_final_T_cutoff": true,
   "scope": "Exact shortest-only depth for the actual capped S133 signed support. It does not by itself charge the remaining global sum."
 }
