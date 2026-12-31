@@ -1,0 +1,32 @@
+{
+  "task": "s55-glv-quotient-rho",
+  "public_input": {
+    "p": 9223372037854778803,
+    "r": 9223372043186831161,
+    "P": [
+      2956600822393573338,
+      6122711628536858124
+    ],
+    "Q": [
+      3342094467771488746,
+      6189465893221098041
+    ],
+    "zeta_p": 2041472731235713554,
+    "lambda_r": 52252764466709111
+  },
+  "harness_secret": 4937772249435845479,
+  "t_hat": 4937772249435845479,
+  "eq_ok": true,
+  "solver_stdout": "found=1 t=4937772249435845479 found_iter=2987064 total_updates=6158589184 dp=93640 hits=1 rejected=0 wall=78.328660",
+  "wall_seconds": 78.35915039999963,
+  "peak_rss_kib": 65328,
+  "updates": 6158589184,
+  "sympy_version": "1.14.0",
+  "rho_budget": {
+    "steps": 1138695161,
+    "wall_seconds": 193.7089865,
+    "updates_below_rho_steps": false,
+    "wall_below_rho": true
+  },
+  "scope": "Fresh public-input 64-bit scalar recovery using the curve's six-element CM automorphism quotient walk. Collision comparator, not the below-ceiling K-law circuit."
+}
