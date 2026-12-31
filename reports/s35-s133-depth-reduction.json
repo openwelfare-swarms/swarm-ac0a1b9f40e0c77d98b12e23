@@ -1,0 +1,35 @@
+{
+  "task": "s35-s133-depth-reduction",
+  "inputs": {
+    "digit_count": 22,
+    "digit_squared_norm_cap": 90112,
+    "mark_weight": 16384,
+    "mark_value": 1,
+    "full_schedule_H": 191758336
+  },
+  "bounds": {
+    "max_digit_N2": 360448,
+    "max_mark_N2": 65536,
+    "target_H": 425984
+  },
+  "target_aware_depth": {
+    "k": 17,
+    "top_D": 131072,
+    "four_times_domain": 524288,
+    "previous_domain": 262144,
+    "top_child_cutoff_floor": 3,
+    "top_child_nonzero_degree_floor": 4
+  },
+  "old_full_H_depth": {
+    "k": 26,
+    "top_D": 67108864,
+    "four_times_domain": 268435456,
+    "previous_domain": 134217728,
+    "top_child_cutoff_floor": 2,
+    "top_child_nonzero_degree_floor": 4
+  },
+  "old_even_prepull_depth": 24,
+  "degree_reduction_vs_full": 512,
+  "degree_reduction_vs_even_prepull": 128,
+  "scope": "Exact shortest-only depth for the actual capped S133 signed support. It does not by itself charge the remaining global sum."
+}
