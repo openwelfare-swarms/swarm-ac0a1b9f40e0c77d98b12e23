@@ -1,0 +1,14 @@
+{
+  "task": "s50-p64-jacobi-embedding",
+  "p": 9223372037854778803,
+  "r": 9223372043186831161,
+  "trace": -5332052357,
+  "b": 559851363,
+  "sqrt_minus_three": 5140426575383351694,
+  "jacobi_embeddings": [
+    9223372032522726446,
+    0
+  ],
+  "note": "one embedding is zero and the other is trace mod p",
+  "scope": "Naive cubic-Jacobi embedding baseline for the p64 CM curve; the uniform value scalar is a different character sum."
+}
