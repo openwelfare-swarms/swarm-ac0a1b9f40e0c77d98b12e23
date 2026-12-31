@@ -1,0 +1,33 @@
+{
+  "task": "s60-quad-endomorphism-orbit-rho",
+  "public_input": {
+    "p": 9223372037854778803,
+    "r": 9223372043186831161,
+    "P": [
+      2956600822393573338,
+      6122711628536858124
+    ],
+    "Q": [
+      8415818170054982711,
+      2345554765813866114
+    ],
+    "zeta_p": 2041472731235713554,
+    "lambda_r": 52252764466709111
+  },
+  "harness_secret": 1164115433906158533,
+  "found": true,
+  "t_hat": 1164115433906158533,
+  "eq_ok": true,
+  "solver_stdout": "found=1 t=1164115433906158533 found_iter=187104 total_updates=384745984 dp=5939 hits=1 rejected=0 wall=21.981911",
+  "wall_seconds": 22.01264829999127,
+  "peak_rss_kib": 65324,
+  "updates": 384745984,
+  "sympy_version": "1.14.0",
+  "rho_budget": {
+    "steps": 1138695161,
+    "wall_seconds": 193.7089865,
+    "updates_below_rho_steps": true,
+    "wall_below_rho": true
+  },
+  "scope": "Fresh public-input 64-bit scalar recovery using the curve's unit orbit plus four powers of the norm-3 endomorphism mu=1-lambda. Collision comparator, not the below-ceiling K-law circuit."
+}

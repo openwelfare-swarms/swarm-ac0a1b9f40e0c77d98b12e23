@@ -1,0 +1,64 @@
+{
+  "task": "s60-quad-endomorphism-orbit-sweep",
+  "max_steps_per_thread": 350000,
+  "fresh_scalars": 6,
+  "rho_step_ceiling": 1138695161,
+  "hits": 1,
+  "rows": [
+    {
+      "seed": 1,
+      "found": true,
+      "eq_ok": true,
+      "updates": 384745984,
+      "wall_seconds": 22.01264829999127,
+      "peak_rss_kib": 65324,
+      "solver_stdout": "found=1 t=1164115433906158533 found_iter=187104 total_updates=384745984 dp=5939 hits=1 rejected=0 wall=21.981911"
+    },
+    {
+      "seed": 2,
+      "found": false,
+      "eq_ok": false,
+      "updates": 716800000,
+      "wall_seconds": 41.38315110000258,
+      "peak_rss_kib": 65448,
+      "solver_stdout": "found=0 t=0 found_iter=0 total_updates=716800000 dp=10982 hits=0 rejected=0 wall=41.351750"
+    },
+    {
+      "seed": 3,
+      "found": false,
+      "eq_ok": false,
+      "updates": 716800000,
+      "wall_seconds": 41.35269609998795,
+      "peak_rss_kib": 65372,
+      "solver_stdout": "found=0 t=0 found_iter=0 total_updates=716800000 dp=10920 hits=0 rejected=0 wall=41.322141"
+    },
+    {
+      "seed": 4,
+      "found": false,
+      "eq_ok": false,
+      "updates": 716800000,
+      "wall_seconds": 41.26249170000665,
+      "peak_rss_kib": 65532,
+      "solver_stdout": "found=0 t=0 found_iter=0 total_updates=716800000 dp=10817 hits=0 rejected=0 wall=41.231937"
+    },
+    {
+      "seed": 5,
+      "found": false,
+      "eq_ok": false,
+      "updates": 716800000,
+      "wall_seconds": 41.042926199996145,
+      "peak_rss_kib": 65324,
+      "solver_stdout": "found=0 t=0 found_iter=0 total_updates=716800000 dp=10823 hits=0 rejected=0 wall=41.012623"
+    },
+    {
+      "seed": 6,
+      "found": false,
+      "eq_ok": false,
+      "updates": 716800000,
+      "wall_seconds": 41.51441290001094,
+      "peak_rss_kib": 65376,
+      "solver_stdout": "found=0 t=0 found_iter=0 total_updates=716800000 dp=10959 hits=0 rejected=0 wall=41.483386"
+    }
+  ],
+  "scope": "Fresh public-input 64-bit scalar attempts using the unit orbit plus four powers of mu=1-lambda."
+}
