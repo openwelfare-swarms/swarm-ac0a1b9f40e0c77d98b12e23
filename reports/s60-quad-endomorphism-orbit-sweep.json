@@ -9,10 +9,10 @@
       "seed": 1,
       "found": true,
       "eq_ok": true,
-      "updates": 384745984,
-      "wall_seconds": 22.01264829999127,
-      "peak_rss_kib": 65324,
-      "solver_stdout": "found=1 t=1164115433906158533 found_iter=187104 total_updates=384745984 dp=5939 hits=1 rejected=0 wall=21.981911"
+      "updates": 379447552,
+      "wall_seconds": 21.782745299991802,
+      "peak_rss_kib": 65632,
+      "solver_stdout": "found=1 t=1164115433906158533 found_iter=187104 total_updates=379447552 dp=5857 hits=1 rejected=0 wall=21.751926"
     },
     {
       "seed": 2,

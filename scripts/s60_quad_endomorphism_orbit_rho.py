@@ -102,6 +102,23 @@ def run(seed: int, max_steps: int, timeout: float) -> dict:
     zeta, lam = public_constants()
     if ec_mul(lam, target) != (zeta * target[0] % P, target[1]):
         raise AssertionError("lambda/Q automorphism mismatch")
+    mu = (1 - lam) % R
+
+    def neg(point):
+        return point[0], (-point[1]) % P
+
+    if ec_mul(mu, P_POINT) != ec_add(P_POINT, neg(ec_mul(lam, P_POINT))):
+        raise AssertionError("mu endomorphism mismatch on P")
+    if ec_mul(mu, target) != ec_add(target, neg(ec_mul(lam, target))):
+        raise AssertionError("mu endomorphism mismatch on Q")
+    orbit = {
+        sign * pow(lam, j, R) * pow(mu, k, R) % R
+        for k in range(4)
+        for j in range(3)
+        for sign in (1, -1)
+    }
+    if len(orbit) != 24:
+        raise AssertionError(("endomorphism orbit collapsed", len(orbit)))
 
     binary = compile_solver(ROOT / ".run")
     command = [
@@ -161,6 +178,12 @@ def run(seed: int, max_steps: int, timeout: float) -> dict:
             "wall_seconds": RHO_WALL,
             "updates_below_rho_steps": int(fields["total_updates"]) < RHO_STEPS,
             "wall_below_rho": wall < RHO_WALL,
+        },
+        "endomorphism_orbit": {
+            "mu": mu,
+            "size": len(orbit),
+            "mu_on_P_ok": True,
+            "mu_on_Q_ok": True,
         },
         "scope": (
             "Fresh public-input 64-bit scalar recovery using the curve's "

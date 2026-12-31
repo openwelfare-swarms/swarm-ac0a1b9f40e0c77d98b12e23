@@ -18,16 +18,22 @@
   "found": true,
   "t_hat": 1164115433906158533,
   "eq_ok": true,
-  "solver_stdout": "found=1 t=1164115433906158533 found_iter=187104 total_updates=384745984 dp=5939 hits=1 rejected=0 wall=21.981911",
-  "wall_seconds": 22.01264829999127,
-  "peak_rss_kib": 65324,
-  "updates": 384745984,
+  "solver_stdout": "found=1 t=1164115433906158533 found_iter=187104 total_updates=379447552 dp=5857 hits=1 rejected=0 wall=21.751926",
+  "wall_seconds": 21.782745299991802,
+  "peak_rss_kib": 65632,
+  "updates": 379447552,
   "sympy_version": "1.14.0",
   "rho_budget": {
     "steps": 1138695161,
     "wall_seconds": 193.7089865,
     "updates_below_rho_steps": true,
     "wall_below_rho": true
+  },
+  "endomorphism_orbit": {
+    "mu": 9171119278720122051,
+    "size": 24,
+    "mu_on_P_ok": true,
+    "mu_on_Q_ok": true
   },
   "scope": "Fresh public-input 64-bit scalar recovery using the curve's unit orbit plus four powers of the norm-3 endomorphism mu=1-lambda. Collision comparator, not the below-ceiling K-law circuit."
 }
