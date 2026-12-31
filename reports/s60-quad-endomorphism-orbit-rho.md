@@ -44,6 +44,17 @@ also verifies that the 24 factors are distinct and that `μ=1−λ` acts
 consistently on both `P` and `Q`.  This is an endomorphism-orbit collision
 comparator, not the K-law algebraic gate.
 
+An additional process, `s60_verify_public.py`, reads only the public
+report and does not read the harness secret.  It confirms:
+
+```text
+[t_hat]P = Q                 true
+[t_hat+1]P != Q              true
+corrupted Q.x is off curve   true
+mu action on P               true
+24-element orbit             true
+```
+
 ## Reproduction
 
 ```sh
@@ -58,5 +69,7 @@ Artifacts:
 - `scripts/s60_quad_endomorphism_orbit_rho.c`
 - `scripts/s60_quad_endomorphism_orbit_rho.py`
 - `scripts/s60_quad_endomorphism_orbit_sweep.py`
+- `scripts/s60_verify_public.py`
 - `reports/s60-quad-endomorphism-orbit-rho.json`
 - `reports/s60-quad-endomorphism-orbit-sweep.json`
+- `reports/s60-public-verify.json`

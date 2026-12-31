@@ -1,0 +1,14 @@
+{
+  "task": "s60-verify-public",
+  "public_report": "/home/majorplayer/Projects/owf-curve-research-worktrees/cedar-span/reports/s60-quad-endomorphism-orbit-rho.json",
+  "p": 9223372037854778803,
+  "r": 9223372043186831161,
+  "t_hat": 1164115433906158533,
+  "point_equation_ok": true,
+  "scalar_plus_one_fails": true,
+  "off_curve_target_fails": true,
+  "mu": 9171119278720122051,
+  "mu_on_P_ok": true,
+  "orbit_size": 24,
+  "harness_secret_read": false
+}
