@@ -349,7 +349,8 @@ def k_order_to_product(values: list[int]) -> list[int]:
         itertools.product(range(3), repeat=4)
     ):
         source = j0 + 3 * j1 + 9 * j2 + 27 * j3
-        out[index] = int(values[source]) % P67
+        # Callers supply values already reduced in their own field.
+        out[index] = int(values[source])
     return out
 
 

@@ -1,0 +1,174 @@
+{
+  "task": "s51-uniform-ten-scalar-interface",
+  "groups": [
+    {
+      "representative": 0,
+      "positive": [
+        0
+      ],
+      "negative": [
+        13,
+        31,
+        37,
+        39
+      ]
+    },
+    {
+      "representative": 80,
+      "positive": [
+        80
+      ],
+      "negative": []
+    },
+    {
+      "representative": 86,
+      "positive": [
+        86,
+        92,
+        110,
+        169,
+        177,
+        195
+      ],
+      "negative": [
+        262,
+        264,
+        288,
+        379,
+        381,
+        387
+      ]
+    },
+    {
+      "representative": 88,
+      "positive": [
+        88,
+        96,
+        114,
+        343,
+        345,
+        369
+      ],
+      "negative": [
+        167,
+        173,
+        191,
+        298,
+        300,
+        306
+      ]
+    },
+    {
+      "representative": 100,
+      "positive": [
+        100,
+        102,
+        126,
+        248,
+        254,
+        272
+      ],
+      "negative": [
+        217,
+        219,
+        225,
+        331,
+        339,
+        357
+      ]
+    },
+    {
+      "representative": 134,
+      "positive": [
+        134,
+        233,
+        320,
+        403
+      ],
+      "negative": []
+    },
+    {
+      "representative": 136,
+      "positive": [
+        136,
+        138,
+        144,
+        181,
+        183,
+        207,
+        250,
+        258,
+        276,
+        329,
+        335,
+        353
+      ],
+      "negative": []
+    },
+    {
+      "representative": 152,
+      "positive": [
+        152,
+        322
+      ],
+      "negative": [
+        215,
+        401
+      ]
+    },
+    {
+      "representative": 158,
+      "positive": [
+        158,
+        395
+      ],
+      "negative": [
+        241,
+        296
+      ]
+    },
+    {
+      "representative": 160,
+      "positive": [
+        160,
+        239
+      ],
+      "negative": [
+        314,
+        377
+      ]
+    }
+  ],
+  "p67_control": {
+    "p": 67,
+    "r": 73,
+    "targets_checked": 73,
+    "coordinate_checks": 29565,
+    "mismatches": 0,
+    "support_size": 70,
+    "group0_scale": 65
+  },
+  "p313_control": {
+    "p": 313,
+    "r": 349,
+    "targets_checked": 20,
+    "coordinate_checks": 8100,
+    "mismatches": 0,
+    "support_size": 70,
+    "group0_scale": 303
+  },
+  "p379_control": {
+    "p": 379,
+    "r": 409,
+    "targets_checked": 8,
+    "coordinate_checks": 3240,
+    "mismatches": 0,
+    "group0_scale": 377
+  },
+  "p67_scalar_recovery": {
+    "targets": 72,
+    "recovered": 72,
+    "all_recovered": true
+  },
+  "scope": "Exact p67/p313 interface equivalence: all nonzero 405 coordinates are fixed field multiples of ten scalar outputs (group 0 uses p-2 for p=3 mod 4; all others use +/-1)."
+}

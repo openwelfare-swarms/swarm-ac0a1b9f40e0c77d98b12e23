@@ -45,8 +45,9 @@
   "p313_rank_sample": {
     "p": 313,
     "r": 349,
-    "sample_targets": 20,
-    "sample_rank": 17
+    "sample_targets": 349,
+    "sample_rank": 10
   },
-  "scope": "Shows rank10 and cross-ratio20 from p67 are finite-size phenomena, not constants for p64."
+  "k_order_field_preservation_312": true,
+  "scope": "The cross-ratio count scales as (r+7)/4, while the complete uniform 405 family retains exact rank 10 over all p313/r349 targets after fixing the hard-coded mod-67 reorder."
 }

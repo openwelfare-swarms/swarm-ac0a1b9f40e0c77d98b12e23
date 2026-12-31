@@ -97,7 +97,7 @@ def p313_rank_sample() -> dict:
     _, av, bv, aw, bw = qlift.fast_quat_basis(r)
     ss = np.arange(r, dtype=np.int64)[:, None]
     hh = np.arange(r, dtype=np.int64)[None, :]
-    targets = list(range(20))
+    targets = list(range(r))
     vectors = np.empty((len(targets), 405), dtype=np.int64)
     for row, target in enumerate(targets):
         forms = [
@@ -147,15 +147,20 @@ def run() -> dict:
     if not all(row["equals_r_plus_7_over_4"] for row in crosses):
         raise AssertionError("cross-ratio count formula changed")
     p313 = p313_rank_sample()
-    if p313["sample_rank"] <= 10:
-        raise AssertionError("p313 rank did not exceed p67 rank 10")
+    field_probe = s27.k_order_to_product([312] * 81)
+    if field_probe != [312] * 81:
+        raise AssertionError("k_order_to_product reduced a p313 field value")
+    if p313["sample_rank"] != 10:
+        raise AssertionError("p313 full output rank changed from 10")
     return {
         "task": "s46-rank-scale-boundary",
         "cross_ratio_scaling": crosses,
         "p313_rank_sample": p313,
+        "k_order_field_preservation_312": True,
         "scope": (
-            "Shows rank10 and cross-ratio20 from p67 are finite-size "
-            "phenomena, not constants for p64."
+            "The cross-ratio count scales as (r+7)/4, while the complete "
+            "uniform 405 family retains exact rank 10 over all p313/r349 "
+            "targets after fixing the hard-coded mod-67 reorder."
         ),
     }
 
