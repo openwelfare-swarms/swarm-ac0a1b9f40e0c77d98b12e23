@@ -1,0 +1,17 @@
+{
+  "task": "s47-uniform-support-scale",
+  "p313": {
+    "stem": "313_349",
+    "p": 313,
+    "r": 349,
+    "support_sizes": [
+      6,
+      16,
+      16,
+      16,
+      16
+    ],
+    "per_vector_support_total": 70
+  },
+  "scope": "Uniform p313 support agrees with p67 at 6 value + 4x16 variation coordinates per target vector."
+}
