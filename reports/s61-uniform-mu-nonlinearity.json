@@ -1,0 +1,22 @@
+{
+  "task": "s61-uniform-mu-nonlinearity",
+  "p": 67,
+  "r": 73,
+  "mu": 10,
+  "mu_order": 8,
+  "uniform_rank": 10,
+  "joined_ranks_by_output_column": [
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11
+  ],
+  "linear_operator_exists": false,
+  "scope": "Multiplying targets by the curve endomorphism mu=1-lambda does not extend to a linear operator on the ten-dimensional p67 uniform output span."
+}
