@@ -1,0 +1,73 @@
+{
+  "task": "s59-endomorphism-orbit-sweep",
+  "max_steps_per_thread": 556003,
+  "fresh_scalars": 7,
+  "rho_step_ceiling": 1138695161,
+  "hits": 2,
+  "rows": [
+    {
+      "seed": 1,
+      "found": false,
+      "eq_ok": false,
+      "updates": 1138694144,
+      "wall_seconds": 30.81794880000234,
+      "peak_rss_kib": 65420,
+      "solver_stdout": "found=0 t=0 found_iter=0 total_updates=1138694144 dp=17375 hits=0 rejected=0 wall=30.786975"
+    },
+    {
+      "seed": 2,
+      "found": false,
+      "eq_ok": false,
+      "updates": 1138694144,
+      "wall_seconds": 30.60929200000828,
+      "peak_rss_kib": 65188,
+      "solver_stdout": "found=0 t=0 found_iter=0 total_updates=1138694144 dp=17616 hits=0 rejected=0 wall=30.578459"
+    },
+    {
+      "seed": 3,
+      "found": false,
+      "eq_ok": false,
+      "updates": 1138694144,
+      "wall_seconds": 30.789312799999607,
+      "peak_rss_kib": 65492,
+      "solver_stdout": "found=0 t=0 found_iter=0 total_updates=1138694144 dp=17566 hits=0 rejected=0 wall=30.755662"
+    },
+    {
+      "seed": 4,
+      "found": false,
+      "eq_ok": false,
+      "updates": 1138694144,
+      "wall_seconds": 31.101393999997526,
+      "peak_rss_kib": 65400,
+      "solver_stdout": "found=0 t=0 found_iter=0 total_updates=1138694144 dp=17453 hits=0 rejected=0 wall=31.069571"
+    },
+    {
+      "seed": 5,
+      "found": false,
+      "eq_ok": false,
+      "updates": 1138694144,
+      "wall_seconds": 30.887932600002387,
+      "peak_rss_kib": 65492,
+      "solver_stdout": "found=0 t=0 found_iter=0 total_updates=1138694144 dp=17622 hits=0 rejected=0 wall=30.857387"
+    },
+    {
+      "seed": 6,
+      "found": true,
+      "eq_ok": true,
+      "updates": 842410240,
+      "wall_seconds": 22.66717850000714,
+      "peak_rss_kib": 65336,
+      "solver_stdout": "found=1 t=1486246605650367639 found_iter=408927 total_updates=842410240 dp=12868 hits=1 rejected=0 wall=22.636519"
+    },
+    {
+      "seed": 7,
+      "found": true,
+      "eq_ok": true,
+      "updates": 767502080,
+      "wall_seconds": 20.608059000005596,
+      "peak_rss_kib": 65380,
+      "solver_stdout": "found=1 t=7283207964119141688 found_iter=367495 total_updates=767502080 dp=11537 hits=1 rejected=0 wall=20.577551"
+    }
+  ],
+  "scope": "Fresh public-input 64-bit scalar attempts using the unit orbit plus the norm-3 endomorphism mu=1-lambda."
+}

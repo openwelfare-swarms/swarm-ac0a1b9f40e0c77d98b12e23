@@ -1,0 +1,33 @@
+{
+  "task": "s59-endomorphism-orbit-rho",
+  "public_input": {
+    "p": 9223372037854778803,
+    "r": 9223372043186831161,
+    "P": [
+      2956600822393573338,
+      6122711628536858124
+    ],
+    "Q": [
+      213933370930037119,
+      2940148680669092402
+    ],
+    "zeta_p": 2041472731235713554,
+    "lambda_r": 52252764466709111
+  },
+  "harness_secret": 7283207964119141688,
+  "found": true,
+  "t_hat": 7283207964119141688,
+  "eq_ok": true,
+  "solver_stdout": "found=1 t=7283207964119141688 found_iter=367495 total_updates=767502080 dp=11537 hits=1 rejected=0 wall=20.577551",
+  "wall_seconds": 20.608059000005596,
+  "peak_rss_kib": 65380,
+  "updates": 767502080,
+  "sympy_version": "1.14.0",
+  "rho_budget": {
+    "steps": 1138695161,
+    "wall_seconds": 193.7089865,
+    "updates_below_rho_steps": true,
+    "wall_below_rho": true
+  },
+  "scope": "Fresh public-input 64-bit scalar recovery using the curve's unit orbit plus the norm-3 endomorphism mu=1-lambda. Collision comparator, not the below-ceiling K-law circuit."
+}
