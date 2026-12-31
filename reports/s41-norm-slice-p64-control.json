@@ -1,0 +1,82 @@
+{
+  "task": "s41-norm-slice-p64-control",
+  "p": 9223372037854778803,
+  "r": 9223372043186831161,
+  "cap": 90112,
+  "samples": 10,
+  "mismatches": 0,
+  "rows": [
+    {
+      "left": "0",
+      "right": "0",
+      "direct": 3470,
+      "norm_slice": 3470,
+      "ok": true
+    },
+    {
+      "left": "1",
+      "right": "0",
+      "direct": 3466,
+      "norm_slice": 3466,
+      "ok": true
+    },
+    {
+      "left": "0",
+      "right": "1",
+      "direct": 3466,
+      "norm_slice": 3466,
+      "ok": true
+    },
+    {
+      "left": "1",
+      "right": "1",
+      "direct": 3472,
+      "norm_slice": 3472,
+      "ok": true
+    },
+    {
+      "left": "9223372043186831160",
+      "right": "0",
+      "direct": 3288,
+      "norm_slice": 3288,
+      "ok": true
+    },
+    {
+      "left": "9223372043186831160",
+      "right": "9223372043186831160",
+      "direct": 3095,
+      "norm_slice": 3095,
+      "ok": true
+    },
+    {
+      "left": "9223371992530388337",
+      "right": "9223371992530388338",
+      "direct": 1200,
+      "norm_slice": 1200,
+      "ok": true
+    },
+    {
+      "left": "4611686021593415580",
+      "right": "3074457347728943720",
+      "direct": 4391,
+      "norm_slice": 4391,
+      "ok": true
+    },
+    {
+      "left": "1234567890123456789",
+      "right": "987654321098765432",
+      "direct": 2029,
+      "norm_slice": 2029,
+      "ok": true
+    },
+    {
+      "left": "6917529032390123371",
+      "right": "2305843010797016432",
+      "direct": 991,
+      "norm_slice": 991,
+      "ok": true
+    }
+  ],
+  "identity": "g(s,h)=sum_{a+b<=90112}M_a(s)M_b(h)",
+  "scope": "Actual p64 carry-DP half distributions and sampled capped weight entries under the norm-slice factorization."
+}
