@@ -1,0 +1,80 @@
+{
+  "task": "s54-uniform-local-shortcuts",
+  "degree_two_frame_features": [
+    {
+      "p": 67,
+      "feature_rank": 24,
+      "joined_rank": 34,
+      "output_rank": 10
+    },
+    {
+      "p": 313,
+      "feature_rank": 24,
+      "joined_rank": 34,
+      "output_rank": 10
+    }
+  ],
+  "p67_constant_recurrences": [
+    {
+      "order": 1,
+      "rank_A": 1,
+      "rank_Ab": 2,
+      "fits": false
+    },
+    {
+      "order": 2,
+      "rank_A": 2,
+      "rank_Ab": 3,
+      "fits": false
+    },
+    {
+      "order": 3,
+      "rank_A": 3,
+      "rank_Ab": 4,
+      "fits": false
+    },
+    {
+      "order": 4,
+      "rank_A": 4,
+      "rank_Ab": 5,
+      "fits": false
+    },
+    {
+      "order": 5,
+      "rank_A": 5,
+      "rank_Ab": 6,
+      "fits": false
+    },
+    {
+      "order": 6,
+      "rank_A": 6,
+      "rank_Ab": 7,
+      "fits": false
+    },
+    {
+      "order": 7,
+      "rank_A": 7,
+      "rank_Ab": 8,
+      "fits": false
+    },
+    {
+      "order": 8,
+      "rank_A": 8,
+      "rank_Ab": 9,
+      "fits": false
+    },
+    {
+      "order": 9,
+      "rank_A": 9,
+      "rank_Ab": 10,
+      "fits": false
+    },
+    {
+      "order": 10,
+      "rank_A": 10,
+      "rank_Ab": 11,
+      "fits": false
+    }
+  ],
+  "scope": "The ten complete-period scalars are not in degree-two target-frame features and have no constant recurrence of order at most ten on p67."
+}
