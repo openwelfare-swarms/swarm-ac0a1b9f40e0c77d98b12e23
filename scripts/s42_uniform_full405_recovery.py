@@ -83,10 +83,25 @@ def run() -> dict:
     hh = np.arange(R, dtype=np.int64)[None, :]
     _, _, hsv, _, _ = proto.stream._setup_hs_fast(P, 0, 2)
     hs = np.asarray(hsv, dtype=np.int64) % P
+    capped = np.asarray(
+        json.loads(
+            (ROOT / "reports/s23-actual-s133-weight-matrix.json").read_text()
+        )["s23_actual_s133_weight"]["weight"],
+        dtype=object,
+    ) % P
+    power = 64**11
+    quotient, remainder = divmod(power, R)
+    n_low = np.asarray(
+        [quotient + int(index < remainder) for index in range(R)],
+        dtype=object,
+    ) % P
+    literal = np.outer(n_low, n_low) % P
 
     full_vectors = set()
     value_vectors = set()
     zero_counts = []
+    capped_zero_counts = []
+    literal_zero_counts = []
     recovered = []
     for target in range(1, R):
         forms = [
@@ -147,6 +162,32 @@ def run() -> dict:
                 "eq_ok": bool(rec.get("eq_ok")),
             }
         )
+        for weight_name, weight, destination in (
+            ("capped", capped, capped_zero_counts),
+            ("literal", literal, literal_zero_counts),
+        ):
+            weighted = (
+                np.einsum(
+                    "ij,ijp,ijq,ijr,ijs->pqrs",
+                    weight,
+                    frames[addrs[0]],
+                    frames[addrs[1]],
+                    frames[addrs[2]],
+                    frames[addrs[3]],
+                    dtype=object,
+                )
+                .transpose(3, 2, 1, 0)
+                .reshape(81)
+                % P
+            )
+            weighted_out = np.zeros(405, dtype=np.int64)
+            weighted_out[:81] = s27.k_order_to_product(
+                [int(x) for x in weighted]
+            )
+            Fw, _, Dw, _ = proto.contract_405_to_DdD(
+                weighted_out, P, hs
+            )
+            destination.append(sum(value == Fw.zero() for value in Dw))
 
     if len(full_vectors) != R - 1:
         raise AssertionError(("full405 not distinct", len(full_vectors)))
@@ -167,6 +208,8 @@ def run() -> dict:
         "distinct_value_only_vectors": len(value_vectors),
         "distinct_full_405_vectors": len(full_vectors),
         "D_zero_counts": sorted(set(zero_counts)),
+        "capped_D_zero_counts": sorted(set(capped_zero_counts)),
+        "literal_D_zero_counts": sorted(set(literal_zero_counts)),
         "all_t_hat_eq_target": True,
         "all_eq_ok": True,
         "scope": (

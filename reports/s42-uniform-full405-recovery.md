@@ -34,6 +34,11 @@ This supersedes the value-only interpretation in `s36`: the uniform-plane
 target is scalar-bearing through its derivative channels and cannot be
 dismissed from the value channel alone.
 
+For comparison, the same value-channel contraction on the capped signed
+weight gives only `{0,1}` zero `D` labels, and the `[0,64^11)^22` literal
+box gives `{0,2}`.  Neither reaches the 65 zeros required by
+`recover_from_DdD`; only the uniform target does.
+
 ## 3. Reproduction
 
 ```sh

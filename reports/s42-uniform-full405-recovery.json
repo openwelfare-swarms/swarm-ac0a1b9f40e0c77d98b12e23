@@ -8,6 +8,14 @@
   "D_zero_counts": [
     65
   ],
+  "capped_D_zero_counts": [
+    0,
+    1
+  ],
+  "literal_D_zero_counts": [
+    0,
+    2
+  ],
   "all_t_hat_eq_target": true,
   "all_eq_ok": true,
   "scope": "Complete p67 uniform-plane 405 control: value+four separate variations recover every nonzero scalar through D/dD."
