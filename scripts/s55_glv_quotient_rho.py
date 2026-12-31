@@ -123,18 +123,20 @@ def run(seed: int, max_steps: int, timeout: float) -> dict:
         command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True
     )
     _, status, usage = os.wait4(proc.pid, 0)
+    exit_code = os.waitstatus_to_exitcode(status)
     stdout = proc.stdout.read()
     stderr = proc.stderr.read()
     wall = time.perf_counter() - started
-    if status:
+    if exit_code not in (0, 1) or not stdout.strip():
         raise AssertionError(
-            ("solver failed", status, stdout, stderr)
+            ("solver failed", exit_code, stdout, stderr)
         )
     fields = dict(
         item.split("=", 1) for item in stdout.strip().split()
     )
+    found = int(fields["found"]) == 1
     t_hat = int(fields["t"])
-    eq_ok = ec_mul(t_hat, P_POINT) == target
+    eq_ok = found and ec_mul(t_hat, P_POINT) == target
     return {
         "task": "s55-glv-quotient-rho",
         "public_input": {
@@ -146,6 +148,7 @@ def run(seed: int, max_steps: int, timeout: float) -> dict:
             "lambda_r": lam,
         },
         "harness_secret": secret,
+        "found": found,
         "t_hat": t_hat,
         "eq_ok": eq_ok,
         "solver_stdout": stdout.strip(),

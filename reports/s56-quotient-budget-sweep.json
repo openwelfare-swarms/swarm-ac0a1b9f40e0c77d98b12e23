@@ -1,0 +1,146 @@
+{
+  "task": "s56-quotient-budget-sweep",
+  "max_steps_per_thread": 556003,
+  "fresh_scalars": 15,
+  "rho_step_ceiling": 1138695161,
+  "all_updates_below_ceiling": true,
+  "hits": 0,
+  "rows": [
+    {
+      "seed": 1,
+      "starts_updates": 1138694144,
+      "found": false,
+      "eq_ok": false,
+      "wall_seconds": 14.682184499994037,
+      "peak_rss_kib": 65140,
+      "solver_stdout": "found=0 t=0 found_iter=0 total_updates=1138694144 dp=17345 hits=0 rejected=0 wall=14.651599"
+    },
+    {
+      "seed": 2,
+      "starts_updates": 1138694144,
+      "found": false,
+      "eq_ok": false,
+      "wall_seconds": 14.478352700010873,
+      "peak_rss_kib": 65140,
+      "solver_stdout": "found=0 t=0 found_iter=0 total_updates=1138694144 dp=17494 hits=0 rejected=0 wall=14.447864"
+    },
+    {
+      "seed": 3,
+      "starts_updates": 1138694144,
+      "found": false,
+      "eq_ok": false,
+      "wall_seconds": 14.654692299998715,
+      "peak_rss_kib": 65140,
+      "solver_stdout": "found=0 t=0 found_iter=0 total_updates=1138694144 dp=17294 hits=0 rejected=0 wall=14.624029"
+    },
+    {
+      "seed": 4,
+      "starts_updates": 1138694144,
+      "found": false,
+      "eq_ok": false,
+      "wall_seconds": 14.643861300006392,
+      "peak_rss_kib": 65140,
+      "solver_stdout": "found=0 t=0 found_iter=0 total_updates=1138694144 dp=17319 hits=0 rejected=0 wall=14.612048"
+    },
+    {
+      "seed": 5,
+      "starts_updates": 1138694144,
+      "found": false,
+      "eq_ok": false,
+      "wall_seconds": 14.613670299993828,
+      "peak_rss_kib": 65140,
+      "solver_stdout": "found=0 t=0 found_iter=0 total_updates=1138694144 dp=17335 hits=0 rejected=0 wall=14.583470"
+    },
+    {
+      "seed": 6,
+      "starts_updates": 1138694144,
+      "found": false,
+      "eq_ok": false,
+      "wall_seconds": 14.56107849998807,
+      "peak_rss_kib": 65140,
+      "solver_stdout": "found=0 t=0 found_iter=0 total_updates=1138694144 dp=17437 hits=0 rejected=0 wall=14.530258"
+    },
+    {
+      "seed": 7,
+      "starts_updates": 1138694144,
+      "found": false,
+      "eq_ok": false,
+      "wall_seconds": 14.899668300000485,
+      "peak_rss_kib": 65140,
+      "solver_stdout": "found=0 t=0 found_iter=0 total_updates=1138694144 dp=17273 hits=0 rejected=0 wall=14.869570"
+    },
+    {
+      "seed": 8,
+      "starts_updates": 1138694144,
+      "found": false,
+      "eq_ok": false,
+      "wall_seconds": 14.994161599999643,
+      "peak_rss_kib": 65140,
+      "solver_stdout": "found=0 t=0 found_iter=0 total_updates=1138694144 dp=17547 hits=0 rejected=0 wall=14.959042"
+    },
+    {
+      "seed": 9,
+      "starts_updates": 1138694144,
+      "found": false,
+      "eq_ok": false,
+      "wall_seconds": 14.50909990000946,
+      "peak_rss_kib": 65140,
+      "solver_stdout": "found=0 t=0 found_iter=0 total_updates=1138694144 dp=17455 hits=0 rejected=0 wall=14.478314"
+    },
+    {
+      "seed": 10,
+      "starts_updates": 1138694144,
+      "found": false,
+      "eq_ok": false,
+      "wall_seconds": 14.564397900001495,
+      "peak_rss_kib": 65140,
+      "solver_stdout": "found=0 t=0 found_iter=0 total_updates=1138694144 dp=17239 hits=0 rejected=0 wall=14.534201"
+    },
+    {
+      "seed": 11,
+      "starts_updates": 1138694144,
+      "found": false,
+      "eq_ok": false,
+      "wall_seconds": 14.84339659998659,
+      "peak_rss_kib": 65140,
+      "solver_stdout": "found=0 t=0 found_iter=0 total_updates=1138694144 dp=17245 hits=0 rejected=0 wall=14.813102"
+    },
+    {
+      "seed": 12,
+      "starts_updates": 1138694144,
+      "found": false,
+      "eq_ok": false,
+      "wall_seconds": 14.934888700008742,
+      "peak_rss_kib": 65140,
+      "solver_stdout": "found=0 t=0 found_iter=0 total_updates=1138694144 dp=17459 hits=0 rejected=0 wall=14.904386"
+    },
+    {
+      "seed": 13,
+      "starts_updates": 1138694144,
+      "found": false,
+      "eq_ok": false,
+      "wall_seconds": 15.02989720000187,
+      "peak_rss_kib": 65140,
+      "solver_stdout": "found=0 t=0 found_iter=0 total_updates=1138694144 dp=17249 hits=0 rejected=0 wall=14.998411"
+    },
+    {
+      "seed": 14,
+      "starts_updates": 1138694144,
+      "found": false,
+      "eq_ok": false,
+      "wall_seconds": 14.842738399995142,
+      "peak_rss_kib": 65140,
+      "solver_stdout": "found=0 t=0 found_iter=0 total_updates=1138694144 dp=17416 hits=0 rejected=0 wall=14.810588"
+    },
+    {
+      "seed": 15,
+      "starts_updates": 1138694144,
+      "found": false,
+      "eq_ok": false,
+      "wall_seconds": 14.903654800000368,
+      "peak_rss_kib": 65140,
+      "solver_stdout": "found=0 t=0 found_iter=0 total_updates=1138694144 dp=17346 hits=0 rejected=0 wall=14.873295"
+    }
+  ],
+  "scope": "Fresh public-input 64-bit scalar attempts stopped at the largest whole-thread step boundary below the matched rho step ceiling."
+}
