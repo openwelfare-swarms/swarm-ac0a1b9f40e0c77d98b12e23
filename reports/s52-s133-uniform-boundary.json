@@ -1,0 +1,23 @@
+{
+  "task": "s52-s133-uniform-boundary",
+  "p": 67,
+  "r": 73,
+  "targets": 73,
+  "capped_s133": {
+    "rank": 73,
+    "support_union": 405,
+    "D_zero_counts": [
+      0,
+      1
+    ]
+  },
+  "complete_period_uniform": {
+    "rank": 10,
+    "support_union": 70,
+    "D_zero_counts": [
+      65
+    ]
+  },
+  "joined_rank": 73,
+  "scope": "The complete-period uniform family is a 10-dimensional subspace inside the rank-73 capped S133 family. The capped selector has full 405-coordinate support and is not covered by the ten-scalar uniform interface."
+}
