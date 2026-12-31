@@ -1,0 +1,16 @@
+{
+  "task": "s53-capped-D-information",
+  "p": 67,
+  "r": 73,
+  "targets": 73,
+  "distinct_full_D_vectors": 73,
+  "distinct_first_component_vectors": 73,
+  "distinct_D0_base_field_values": 27,
+  "D_zero_counts": [
+    0,
+    1
+  ],
+  "legacy_zero_decoder_recoveries": 0,
+  "legacy_zero_decoder_targets": 72,
+  "scope": "The capped S133 full 81-label D vector identifies all 73 p67 targets, even though the zero-label recover_from_DdD decoder finds no zero pattern and recovers none of the 72 nonzero targets."
+}
