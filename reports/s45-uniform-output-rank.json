@@ -1,0 +1,22 @@
+{
+  "task": "s45-uniform-output-rank",
+  "p": 67,
+  "r": 73,
+  "target_rows": 73,
+  "full_405_rank": 10,
+  "derivative_only_rank": 8,
+  "value_only_rank": 2,
+  "basis_target_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10
+  ],
+  "scope": "Exact F_67 rank of the complete-period uniform p67 target family; the p64 basis values still need to be computed."
+}
