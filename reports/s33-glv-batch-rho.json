@@ -1,0 +1,32 @@
+{
+  "task": "s33-glv-batch-rho",
+  "public_input": {
+    "p": 9223372037854778803,
+    "r": 9223372043186831161,
+    "P": [
+      2956600822393573338,
+      6122711628536858124
+    ],
+    "Q": [
+      8656508265745553741,
+      8435189689023087629
+    ],
+    "zeta_p": 2041472731235713554,
+    "lambda_r": 52252764466709111
+  },
+  "harness_secret": 5614542767189483685,
+  "t_hat": 5614542767189483685,
+  "eq_ok": true,
+  "solver_stdout": "found=1 t=5614542767189483685 found_iter=1751695 total_updates=3828259072 wall=39.850800",
+  "wall_seconds": 39.85361340000236,
+  "peak_rss_kib": 65376,
+  "updates": 3828259072,
+  "sympy_version": "1.14.0",
+  "rho_budget": {
+    "steps": 1138695161,
+    "wall_seconds": 193.7089865,
+    "updates_below_rho_steps": false,
+    "wall_below_rho": true
+  },
+  "scope": "Fresh public-input 64-bit scalar recovery using the curve's six-element CM automorphism orbit. Collision comparator, not the below-ceiling K-law circuit."
+}
