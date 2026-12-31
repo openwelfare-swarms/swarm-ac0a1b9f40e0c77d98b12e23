@@ -26,5 +26,12 @@
   "weight_mismatches": 0,
   "terminal_entries": 6561,
   "terminal_mismatches": 0,
-  "scope": "Real p64 S133 weight/frame on a 2x2 ordered plane subgrid: assembled G_mix, then applied ordered K1^tensor4 to obtain the exact rank-one sub-sum terminal."
+  "variation_entries": 26244,
+  "variation_mismatches": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "scope": "Real p64 S133 weight/frame on a 2x2 ordered plane subgrid: assembled G_mix, then applied ordered K1^tensor4 to obtain the exact rank-one sub-sum terminal and all four separate first-variation terminals."
 }

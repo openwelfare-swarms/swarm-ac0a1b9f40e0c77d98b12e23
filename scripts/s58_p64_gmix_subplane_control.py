@@ -79,27 +79,47 @@ def run() -> dict:
         )
 
     b2 = np.zeros((1296, 1296), dtype=object)
+    b2_variations = [
+        np.zeros((1296, 1296), dtype=object)
+        for _ in range(4)
+    ]
     direct_left = np.zeros(81, dtype=object)
     direct_right = np.zeros(81, dtype=object)
+    direct_left_variations = [
+        np.zeros(81, dtype=object) for _ in range(4)
+    ]
+    direct_right_variations = [
+        np.zeros(81, dtype=object) for _ in range(4)
+    ]
     records = 0
     weight_mismatches = 0
     right_data = []
     for right in right_points:
-        phi_right, _ = frame.phi1_and_derivs(lift, right)
+        phi_right, dphi_right = frame.phi1_and_derivs(lift, right)
         coefficient_right = weight(right)
         direct_right = (
             direct_right + coefficient_right * phi_right
         ) % P
+        for varying in range(4):
+            direct_right_variations[varying] = (
+                direct_right_variations[varying]
+                + coefficient_right * dphi_right[varying]
+            ) % P
         right_data.append(
-            (right, phi_right, coefficient_right)
+            (right, phi_right, dphi_right, coefficient_right)
         )
     for left in left_points:
-        phi_left, _ = frame.phi1_and_derivs(lift, left)
+        phi_left, dphi_left = frame.phi1_and_derivs(lift, left)
         coefficient_left = weight(left)
         direct_left = (
             direct_left + coefficient_left * phi_left
         ) % P
-        for right, phi_right, coefficient_right in right_data:
+        for varying in range(4):
+            direct_left_variations[varying] = (
+                direct_left_variations[varying]
+                + coefficient_left * dphi_left[varying]
+            ) % P
+        for right, phi_right, _dphi_right, coefficient_right in right_data:
             if int(coefficient_left * coefficient_right % P) != (
                 weight(left) * weight(right) % P
             ):
@@ -108,7 +128,7 @@ def run() -> dict:
             difference = pair_sub(left, right)
             u = pair_half(summed)
             v = pair_half(difference)
-            phi2_u, _ = frame.phi2_and_derivs(lift, u)
+            phi2_u, dphi2_u = frame.phi2_and_derivs(lift, u)
             phi2_v, _ = frame.phi2_and_derivs(lift, v)
             coefficient = coefficient_left * coefficient_right % P
             b2 = (
@@ -116,6 +136,14 @@ def run() -> dict:
                 + coefficient
                 * np.multiply.outer(phi2_u, phi2_v, dtype=object)
             ) % P
+            for varying in range(4):
+                b2_variations[varying] = (
+                    b2_variations[varying]
+                    + coefficient
+                    * np.multiply.outer(
+                        dphi2_u[varying], phi2_v, dtype=object
+                    )
+                ) % P
             records += 1
 
     terminal = gmix.apply_k4_to_b2(b2, k_tensor, p=P)
@@ -123,11 +151,32 @@ def run() -> dict:
     mismatches = int(
         np.count_nonzero((terminal - expected) % P)
     )
-    if mismatches or weight_mismatches:
+    variation_mismatches = []
+    for varying in range(4):
+        terminal_variation = gmix.apply_k4_to_b2(
+            b2_variations[varying], k_tensor, p=P
+        )
+        expected_variation = (
+            np.outer(
+                direct_left_variations[varying], direct_right
+            )
+            + np.outer(
+                direct_left, direct_right_variations[varying]
+            )
+        ) % P
+        variation_mismatches.append(
+            int(
+                np.count_nonzero(
+                    (terminal_variation - expected_variation) % P
+                )
+            )
+        )
+    if mismatches or weight_mismatches or any(variation_mismatches):
         raise AssertionError(
             (
                 "p64 subplane G_mix terminal mismatch",
                 mismatches,
+                variation_mismatches,
                 int(terminal[0, 0]),
                 int(expected[0, 0]),
             )
@@ -142,10 +191,13 @@ def run() -> dict:
         "weight_mismatches": weight_mismatches,
         "terminal_entries": 6561,
         "terminal_mismatches": mismatches,
+        "variation_entries": 4 * 6561,
+        "variation_mismatches": variation_mismatches,
         "scope": (
             "Real p64 S133 weight/frame on a 2x2 ordered plane subgrid: "
             "assembled G_mix, then applied ordered K1^tensor4 to obtain "
-            "the exact rank-one sub-sum terminal."
+            "the exact rank-one sub-sum terminal and all four separate "
+            "first-variation terminals."
         ),
     }
 

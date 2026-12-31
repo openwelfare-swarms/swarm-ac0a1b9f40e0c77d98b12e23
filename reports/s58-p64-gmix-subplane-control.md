@@ -19,11 +19,13 @@ G^mix(u,v) = g(x)g(y).
 ```
 
 The four mixed-child records are assembled into the full ordered
-`B₂(G^mix)` matrix using the real p64 frames.  One ordered
-`K₁^{⊗4}` application produces
+`B₂(G^mix)` matrix using the real p64 frames, including each of the
+four separate first-variation matrices.  Ordered `K₁^{⊗4}` applications
+produce
 
 ```text
 T_left ⊗ T_right
+T'_left ⊗ T_right + T_left ⊗ T'_right
 ```
 
 with `T_left` and `T_right` computed independently from the two
@@ -35,6 +37,8 @@ one-leg sums.
 | Weight mismatches | 0 |
 | Terminal entries | 6,561 |
 | Terminal mismatches | 0 |
+| Variation entries | 26,244 |
+| Variation mismatches | `0,0,0,0` |
 
 This checks the mixed-child assembly and ordered contraction on real
 p64 values.  It is a subgrid control, not the global `r²` S133 feeder.
