@@ -1,18 +1,18 @@
 {
   "task": "s60-quad-endomorphism-orbit-sweep",
   "max_steps_per_thread": 350000,
-  "fresh_scalars": 6,
+  "fresh_scalars": 14,
   "rho_step_ceiling": 1138695161,
-  "hits": 1,
+  "hits": 2,
   "rows": [
     {
       "seed": 1,
       "found": true,
       "eq_ok": true,
-      "updates": 379447552,
-      "wall_seconds": 21.782745299991802,
-      "peak_rss_kib": 65632,
-      "solver_stdout": "found=1 t=1164115433906158533 found_iter=187104 total_updates=379447552 dp=5857 hits=1 rejected=0 wall=21.751926"
+      "updates": 384745984,
+      "wall_seconds": 22.01264829999127,
+      "peak_rss_kib": 65324,
+      "solver_stdout": "found=1 t=1164115433906158533 found_iter=187104 total_updates=384745984 dp=5939 hits=1 rejected=0 wall=21.981911"
     },
     {
       "seed": 2,
@@ -58,6 +58,78 @@
       "wall_seconds": 41.51441290001094,
       "peak_rss_kib": 65376,
       "solver_stdout": "found=0 t=0 found_iter=0 total_updates=716800000 dp=10959 hits=0 rejected=0 wall=41.483386"
+    },
+    {
+      "seed": 7,
+      "found": false,
+      "eq_ok": false,
+      "updates": 716800000,
+      "wall_seconds": 41.285160400002496,
+      "peak_rss_kib": 65484,
+      "solver_stdout": "found=0 t=0 found_iter=0 total_updates=716800000 dp=10739 hits=0 rejected=0 wall=41.254383"
+    },
+    {
+      "seed": 8,
+      "found": false,
+      "eq_ok": false,
+      "updates": 716800000,
+      "wall_seconds": 41.11600840000028,
+      "peak_rss_kib": 65648,
+      "solver_stdout": "found=0 t=0 found_iter=0 total_updates=716800000 dp=10791 hits=0 rejected=0 wall=41.085547"
+    },
+    {
+      "seed": 9,
+      "found": false,
+      "eq_ok": false,
+      "updates": 716800000,
+      "wall_seconds": 41.057348100002855,
+      "peak_rss_kib": 65436,
+      "solver_stdout": "found=0 t=0 found_iter=0 total_updates=716800000 dp=10813 hits=0 rejected=0 wall=41.025958"
+    },
+    {
+      "seed": 10,
+      "found": false,
+      "eq_ok": false,
+      "updates": 716800000,
+      "wall_seconds": 41.371089599997504,
+      "peak_rss_kib": 65368,
+      "solver_stdout": "found=0 t=0 found_iter=0 total_updates=716800000 dp=10850 hits=0 rejected=0 wall=41.340071"
+    },
+    {
+      "seed": 11,
+      "found": false,
+      "eq_ok": false,
+      "updates": 716800000,
+      "wall_seconds": 41.09668609999062,
+      "peak_rss_kib": 65412,
+      "solver_stdout": "found=0 t=0 found_iter=0 total_updates=716800000 dp=10924 hits=0 rejected=0 wall=41.066072"
+    },
+    {
+      "seed": 12,
+      "found": false,
+      "eq_ok": false,
+      "updates": 716800000,
+      "wall_seconds": 41.243470100002014,
+      "peak_rss_kib": 65544,
+      "solver_stdout": "found=0 t=0 found_iter=0 total_updates=716800000 dp=10894 hits=0 rejected=0 wall=41.212935"
+    },
+    {
+      "seed": 13,
+      "found": true,
+      "eq_ok": true,
+      "updates": 491895040,
+      "wall_seconds": 28.05024619998585,
+      "peak_rss_kib": 65408,
+      "solver_stdout": "found=1 t=5363532663318536572 found_iter=238760 total_updates=491895040 dp=7573 hits=1 rejected=0 wall=28.019993"
+    },
+    {
+      "seed": 14,
+      "found": false,
+      "eq_ok": false,
+      "updates": 716800000,
+      "wall_seconds": 41.67073700000765,
+      "peak_rss_kib": 65372,
+      "solver_stdout": "found=0 t=0 found_iter=0 total_updates=716800000 dp=11058 hits=0 rejected=0 wall=41.639524"
     }
   ],
   "scope": "Fresh public-input 64-bit scalar attempts using the unit orbit plus four powers of mu=1-lambda."

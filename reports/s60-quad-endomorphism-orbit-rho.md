@@ -27,7 +27,11 @@ peak RSS = 65,632 KiB
 
 The matched rho baseline is `1,138,695,161` steps and `193.71 s`.
 
-The complete six-seed sequence is:
+A second fresh recovery at seed 13 verified
+`t_hat=5363532663318536572` with `[t_hat]P=Q` in
+`491,895,040` updates and `28.05 s`.
+
+The complete fourteen-seed sequence is:
 
 | Seed | Found | Updates | Wall (s) |
 |---:|---|---:|---:|
@@ -37,6 +41,14 @@ The complete six-seed sequence is:
 | 4 | no | 716,800,000 | 41.26 |
 | 5 | no | 716,800,000 | 41.04 |
 | 6 | no | 716,800,000 | 41.51 |
+| 7 | no | 716,800,000 | 41.29 |
+| 8 | no | 716,800,000 | 41.12 |
+| 9 | no | 716,800,000 | 41.06 |
+| 10 | no | 716,800,000 | 41.37 |
+| 11 | no | 716,800,000 | 41.10 |
+| 12 | no | 716,800,000 | 41.24 |
+| 13 | yes | 491,895,040 | 28.05 |
+| 14 | no | 716,800,000 | 41.67 |
 
 All successful results are independently verified by the Python
 wrapper's `[t_hat]P=Q` check.  Before launching the solver, the wrapper
@@ -73,3 +85,4 @@ Artifacts:
 - `reports/s60-quad-endomorphism-orbit-rho.json`
 - `reports/s60-quad-endomorphism-orbit-sweep.json`
 - `reports/s60-public-verify.json`
+- `reports/s60-public-verify-seed13.json`
