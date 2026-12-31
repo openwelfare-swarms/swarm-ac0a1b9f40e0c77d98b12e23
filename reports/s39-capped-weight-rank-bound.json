@@ -1,0 +1,14 @@
+{
+  "task": "s39-capped-weight-rank-bound",
+  "p": 9223372037854778803,
+  "r": 9223372043186831161,
+  "cap": 90112,
+  "half_digits": 11,
+  "distinct_allowed_digit_squares": 128,
+  "reachable_half_norms": 90113,
+  "rank_g_upper_bound": 90113,
+  "rank_bound_log2": 16.45944762856978,
+  "rank_bound_vs_r_ratio_log2": 46.54055237242066,
+  "identity": "g(s,h)=sum_{a+b<=90112} M_a(s)M_b(h)=M^T P M",
+  "scope": "Exact rank upper bound for the p64 capped weight matrix; the remaining problem is evaluating the weighted frame contraction."
+}
