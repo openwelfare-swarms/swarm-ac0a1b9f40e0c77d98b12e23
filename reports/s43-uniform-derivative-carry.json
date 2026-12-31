@@ -1,0 +1,17 @@
+{
+  "task": "s43-uniform-derivative-carry",
+  "p": 67,
+  "r": 73,
+  "nonzero_targets": 72,
+  "distinct_value_only_vectors": 3,
+  "distinct_four_derivative_vectors": 72,
+  "value_support_size": 6,
+  "derivative_support_sizes": [
+    16,
+    16,
+    16,
+    16
+  ],
+  "total_nonzero_support": 70,
+  "scope": "p67 uniform plane: the four derivative blocks, not the value block alone, distinguish all nonzero scalar targets."
+}
