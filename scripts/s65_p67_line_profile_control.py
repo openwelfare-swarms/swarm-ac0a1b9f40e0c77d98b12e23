@@ -741,6 +741,7 @@ def main() -> None:
             {
                 "shape": list(matrix.shape),
                 "nonzero": int(np.count_nonzero(matrix)),
+                "rank": rank_mod_prime(matrix),
             }
             for matrix in derivative_row_maps
         ],
@@ -748,6 +749,7 @@ def main() -> None:
             {
                 "shape": list(matrix.shape),
                 "nonzero": int(np.count_nonzero(matrix)),
+                "rank": rank_mod_prime(matrix),
             }
             for matrix in derivative_column_maps
         ],

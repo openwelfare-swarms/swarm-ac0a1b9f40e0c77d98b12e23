@@ -31,14 +31,16 @@
         18,
         9
       ],
-      "nonzero": 161
+      "nonzero": 161,
+      "rank": 9
     },
     {
       "shape": [
         18,
         9
       ],
-      "nonzero": 162
+      "nonzero": 162,
+      "rank": 9
     }
   ],
   "high_digit_derivative_column_maps": [
@@ -47,14 +49,16 @@
         9,
         18
       ],
-      "nonzero": 161
+      "nonzero": 161,
+      "rank": 9
     },
     {
       "shape": [
         9,
         18
       ],
-      "nonzero": 158
+      "nonzero": 158,
+      "rank": 9
     }
   ],
   "high_digit_right_factor_ranks": [

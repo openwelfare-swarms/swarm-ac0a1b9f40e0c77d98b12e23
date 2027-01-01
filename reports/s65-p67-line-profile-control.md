@@ -131,6 +131,11 @@ The row maps have 161 and 162 nonzero entries; the column maps have
 matrix (81 entries)**, not the full 405-output state. The fixed maps
 recover every derivative channel after aggregation.
 
+All four maps have rank 9. Thus the derivative rows and columns span the
+complete nine-dimensional value state in both directions: discarding
+the explicit variation blocks before K aggregation loses no linear
+information about the supported variation outputs.
+
 Reproduction:
 
 ```sh
