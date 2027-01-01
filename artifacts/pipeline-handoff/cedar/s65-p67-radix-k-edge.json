@@ -1,0 +1,86 @@
+{
+  "task": "s65-p64-final-coefficients",
+  "p67_edge_identity": {
+    "bases": 5329,
+    "parities_per_base": 4,
+    "forms_per_state": 4,
+    "checked_value_and_tangent_states": 85264,
+    "value_mismatches": 0,
+    "derivative_mismatches": 0
+  },
+  "p67_depth_two_composition": {
+    "root_base": [
+      3,
+      5
+    ],
+    "second_base": [
+      6,
+      10
+    ],
+    "grandchildren": [
+      [
+        12,
+        20
+      ],
+      [
+        13,
+        21
+      ],
+      [
+        12,
+        21
+      ],
+      [
+        13,
+        20
+      ]
+    ],
+    "channels": 5,
+    "output_coordinates": 405,
+    "mismatches": 0
+  },
+  "p67_full_plane_profile_contraction": {
+    "K_edges": 1895,
+    "plane_points": 5329,
+    "forms_per_point": 4,
+    "value_mismatches": 0,
+    "derivative_mismatches": 0,
+    "projective_directions": 74,
+    "requested_outputs": 405,
+    "output_mismatches": 0
+  },
+  "p64_edge_charge": {
+    "parent_points_per_child_edge": 2,
+    "forms_per_parent_point": 4,
+    "parent_feature_gates": 168,
+    "value_K_calls": 4,
+    "tangent_K_calls": 8,
+    "K_column_slice_gates": 40,
+    "K_gates": 480,
+    "value_extraction_gates": 12,
+    "tangent_extraction_gates": 24,
+    "total": 684,
+    "four_child_batch_total": 2400,
+    "value_only_total": 220
+  },
+  "p64_conservative_ledger": {
+    "tree_nodes": 359839,
+    "tree_edges": 359670,
+    "tree_leaves": 267289,
+    "root_boxes": 169,
+    "charged_stages": {
+      "edge_frame_and_tangent_transitions": 246014280,
+      "leaf_value_and_four_separate_variations": 122685651,
+      "leaf_selector_weighting": 108252045,
+      "tree_accumulation": 108251640,
+      "root_frame_initialization": 42917888,
+      "unrolled_addressing": 11514848,
+      "final_405_postprocessing": 20000,
+      "shared_constants_and_inverse": 1000000
+    },
+    "total_charged_gates": 640656352,
+    "gate": 1138695161,
+    "margin": 498038809
+  },
+  "scope": "The radix/K transition and depth-two five-channel composition are executed on p67 with zero mismatches. The p64 ledger uses single-child point-node edges, charging the two parent points and all four forms afresh on every edge. Every leaf is charged all 405 value plus separate-variation products, and every root box is charged a complete 2x2 value/tangent grid."
+}

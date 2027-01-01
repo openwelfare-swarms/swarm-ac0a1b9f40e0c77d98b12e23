@@ -1,0 +1,141 @@
+{
+  "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+  "files": [
+    {
+      "path": "GaussianModel/Foundations/CostComplexityMeasures/Defs.lean",
+      "bytes": 6843
+    },
+    {
+      "path": "GaussianModel/Ramanujan/HardFields/Witness/RankComplexityCost.lean",
+      "bytes": 7700
+    },
+    {
+      "path": "GaussianModel/Foundations/PlanarCrossing/Defs.lean",
+      "bytes": 2113
+    },
+    {
+      "path": "GaussianModel/Ramanujan/HardFields/WireCrossingDiagonalArgument/Main.lean",
+      "bytes": 5260
+    },
+    {
+      "path": "GaussianModel/Ramanujan/HardFields/FarMatrices/CrossingSquare.lean",
+      "bytes": 9882
+    },
+    {
+      "path": "PCurvature/TraceFormula/Defs.lean",
+      "bytes": 4945
+    },
+    {
+      "path": "PCurvature/TraceFormula/Nuclear/Main.lean",
+      "bytes": 5052
+    },
+    {
+      "path": "PCurvature/TraceFormula/Dwork/Main.lean",
+      "bytes": 3950
+    },
+    {
+      "path": "AbcConjecture/Foundations/Spectral/Tensor/Teleportation.lean",
+      "bytes": 1959
+    },
+    {
+      "path": "AbcConjecture/Foundations/Tiling/TensorNetwork/HiddenVariables.lean",
+      "bytes": 9148
+    },
+    {
+      "path": "AbcConjecture/Foundations/Tiling/TensorNetwork/TelescopingCommunicationCost.lean",
+      "bytes": 6583
+    },
+    {
+      "path": "AbcConjecture/Foundations/Tiling/WeightedTensors/Compression.lean",
+      "bytes": 4990
+    },
+    {
+      "path": "AbcConjecture/Foundations/Tiling/WeightedTensors/LabelTransfer.lean",
+      "bytes": 16640
+    },
+    {
+      "path": "AnabelianGeometry/Foundations/Combinatorics/DigitFourier/ProductFormula.lean",
+      "bytes": 5029
+    },
+    {
+      "path": "AnabelianGeometry/Foundations/Combinatorics/DigitFourier/Phase.lean",
+      "bytes": 4473
+    },
+    {
+      "path": "Reciprocity/RegularWeight/GaloisRepresentations/JacobiSums/SumsOverZMod.lean",
+      "bytes": 53479
+    },
+    {
+      "path": "AnabelianGeometry/Foundations/FieldTheory/GaussJacobiSums/JacobiSumStatements.lean",
+      "bytes": 6147
+    },
+    {
+      "path": "AnabelianGeometry/Foundations/LFunctions/GaussSums/FiniteRing.lean",
+      "bytes": 5107
+    },
+    {
+      "path": "AnabelianGeometry/Foundations/RepresentationTheory/SumsOfLinearCharacters/FourierParseval.lean",
+      "bytes": 4422
+    },
+    {
+      "path": "AnabelianGeometry/Foundations/RepresentationTheory/SumsOfLinearCharacters/IsotypicProjection.lean",
+      "bytes": 5844
+    },
+    {
+      "path": "PCurvature/StepanovMethod/TraceRelation.lean",
+      "bytes": 7295
+    },
+    {
+      "path": "PCurvature/StepanovMethod/Main.lean",
+      "bytes": 2923
+    },
+    {
+      "path": "AbcConjecture/NumberFields/Elimination/PositiveCharacteristic.lean",
+      "bytes": 5347
+    },
+    {
+      "path": "AbcConjecture/NumberFields/Elimination/Statement.lean",
+      "bytes": 7815
+    },
+    {
+      "path": "AbcConjecture/Foundations/Tiling/TensorDecompositionCost/Defs.lean",
+      "bytes": 1863
+    },
+    {
+      "path": "AnabelianGeometry/Foundations/Combinatorics/DigitPatterns/Defs.lean",
+      "bytes": 3239
+    },
+    {
+      "path": "AnabelianGeometry/Foundations/Combinatorics/DigitPatterns/Reduction.lean",
+      "bytes": 6584
+    },
+    {
+      "path": "AnabelianGeometry/Foundations/Combinatorics/DigitBoxes/PrescribedPlaces.lean",
+      "bytes": 5934
+    },
+    {
+      "path": "AnabelianGeometry/Foundations/Combinatorics/DigitSums/Defs.lean",
+      "bytes": 1448
+    },
+    {
+      "path": "AnabelianGeometry/Foundations/Assembly/KummerReduction/Statements.lean",
+      "bytes": 10120
+    },
+    {
+      "path": "Functoriality/SmallRank/EtaleCohomology/DworkFamilyAllRanks/JacobiAndGaussSums.lean",
+      "bytes": 54201
+    },
+    {
+      "path": "Reciprocity/RegularWeight/Families/Monodromy/Statement.lean",
+      "bytes": 90986
+    },
+    {
+      "path": "Reciprocity/RegularWeight/Families/Monodromy/BurnsideAdjointAction.lean",
+      "bytes": 46007
+    },
+    {
+      "path": "Functoriality/SmallRank/GaloisRepresentations/DworkMonodromy/CharacterSums.lean",
+      "bytes": 89244
+    }
+  ]
+}

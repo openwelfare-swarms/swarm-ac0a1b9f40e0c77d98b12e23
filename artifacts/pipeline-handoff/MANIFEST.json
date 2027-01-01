@@ -2,7 +2,7 @@
   "worker": "pipeline-heron",
   "task": "s66-pipeline-break-rho",
   "swarm": 8,
-  "frozen_cedar_commit": "c63962273f8cd15f53e3c3e3902c6132ea8a091e",
+  "frozen_cedar_commit": "41f28cc",
   "worktree": "/home/majorplayer/Projects/owf-curve-research-worktrees/pipeline-heron",
   "handoff": {
     "path": "reports/PIPELINE-HANDOFF.md",
@@ -75,6 +75,41 @@
       "sha256": "12f9ea05d0493a631c73731ae465dea878edcbde67c6ed8f1a0187a86914ca7a"
     },
     {
+      "path": "artifacts/pipeline-handoff/cedar/UPDATE-41f28cc.md",
+      "bytes": 753,
+      "sha256": "651a5d0df4cb4c94b3fefed884fd0b1811a3c0d90461a05e25b954f7333429d8"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/cedar/draft/s62_puzzle70_orbit_interval.c",
+      "bytes": 22144,
+      "sha256": "624445c2f9fe0d21c18a41e01bc00750e9be9eddde17312f67ade522151f6e22"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/cedar/s65-p67-radix-k-edge.json",
+      "bytes": 2292,
+      "sha256": "aa6416774d5986815267d8565036e9b4a19f3f41f2fdc82747e8d5e6b0123b30"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/cedar/s65-p67-radix-k-edge.md",
+      "bytes": 4783,
+      "sha256": "e959ecb15dc8dbc46cafd6746a659176fd20f5d68e2c4648f83cc93415329627"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/cedar/s65_p67_radix_k_edge.py",
+      "bytes": 21157,
+      "sha256": "1de5b6c9da787cae5ae01db21dce7e6edb3d73f099cd518178302e3bcb54e389"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/gln/probes/s10_gln_transfer_probe.py",
+      "bytes": 14957,
+      "sha256": "9a134ece7887fce08cb15c6d28a856612245f261b42008aba592f7ff847d0e91"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/gln/probes/s11_digit_fourier_witness_probe.py",
+      "bytes": 10168,
+      "sha256": "a3e35cf0346ac362accde907c59ced5f1b2e6cc4d4053f629d46f358711dcdbd"
+    },
+    {
       "path": "artifacts/pipeline-handoff/gln/s10-gln-mechanism-transfer.json",
       "bytes": 25017,
       "sha256": "c118f26b1f9e1290840769a9f8c8db7e662a8ff8d96735be10b504cfe80fc38a"
@@ -103,6 +138,181 @@
       "path": "artifacts/pipeline-handoff/gln/s15-p67-boundary-four-term.md",
       "bytes": 3166,
       "sha256": "1830113a9d3296d9b28da5daa4ce837bbc253938fddc6aea991f7c8beaa8734f"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/gln/source/AbcConjecture/Foundations/Spectral/Tensor/Teleportation.lean",
+      "bytes": 1959,
+      "sha256": "fc069993998f0415b358dac5244a3f451379f43ff7a0af73a8dcaa5e390c4697"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/gln/source/AbcConjecture/Foundations/Tiling/TensorDecompositionCost/Defs.lean",
+      "bytes": 1863,
+      "sha256": "b05a9c4a9e473e4cbf724bf8cae8e61bae41749c9198f3c7ddd560e5a680a93b"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/gln/source/AbcConjecture/Foundations/Tiling/TensorNetwork/HiddenVariables.lean",
+      "bytes": 9148,
+      "sha256": "0220f12d6d9995a5e22e4701e500faea93a4f73c10f80d9da1b915d632d28e85"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/gln/source/AbcConjecture/Foundations/Tiling/TensorNetwork/TelescopingCommunicationCost.lean",
+      "bytes": 6583,
+      "sha256": "5e2a4e4dfcba00387ae3d2ee9957420c794d295ff35f42e7b8db4bf9ba6383f8"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/gln/source/AbcConjecture/Foundations/Tiling/WeightedTensors/Compression.lean",
+      "bytes": 4990,
+      "sha256": "d0e9e50eb8f3078ad06056f5e28f16a44f3a541a728ff7e7978923012585c6d9"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/gln/source/AbcConjecture/Foundations/Tiling/WeightedTensors/LabelTransfer.lean",
+      "bytes": 16640,
+      "sha256": "b854fc2ddc6550e1d1b95625ac5fda4e47b3dc27d10a6b48aff70945f831a472"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/gln/source/AbcConjecture/NumberFields/Elimination/PositiveCharacteristic.lean",
+      "bytes": 5347,
+      "sha256": "a44c2f2b04ac8754e9bd294e420035dcd74a05bb45eb74da40b190e1cc734f68"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/gln/source/AbcConjecture/NumberFields/Elimination/Statement.lean",
+      "bytes": 7815,
+      "sha256": "be59e09e203bfdae5ddf765595f87ac9cff507e0b6365ffd1017d11f82928d97"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/gln/source/AnabelianGeometry/Foundations/Assembly/KummerReduction/Statements.lean",
+      "bytes": 10120,
+      "sha256": "24691aae397bdb7cd8beb66e5619f13e32d0fdb099a4ef4f8f2df112dbbd85c0"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/gln/source/AnabelianGeometry/Foundations/Combinatorics/DigitBoxes/PrescribedPlaces.lean",
+      "bytes": 5934,
+      "sha256": "2683afc5e903e226d43b8cc75a0e045ce21e5d50d9bf4f63bca2e8a69f877831"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/gln/source/AnabelianGeometry/Foundations/Combinatorics/DigitFourier/Phase.lean",
+      "bytes": 4473,
+      "sha256": "322ea9a78e8b4357108773d8f600a6c2068e7ee0ae3925fb1cfcd57da278327c"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/gln/source/AnabelianGeometry/Foundations/Combinatorics/DigitFourier/ProductFormula.lean",
+      "bytes": 5029,
+      "sha256": "88f930dafdf6764bf6f470aaeb144fa38624697c04e7eccf723b54ba366b5902"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/gln/source/AnabelianGeometry/Foundations/Combinatorics/DigitPatterns/Defs.lean",
+      "bytes": 3239,
+      "sha256": "aa261965f782609e21cfd557f7b1ea7e5baf488a0fe46bae4272b45a8bb33e8e"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/gln/source/AnabelianGeometry/Foundations/Combinatorics/DigitPatterns/Reduction.lean",
+      "bytes": 6584,
+      "sha256": "36e90e98f4639c5b0388330e5bdf1a91da276e24fe5edd362bd6b15cf21a78f0"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/gln/source/AnabelianGeometry/Foundations/Combinatorics/DigitSums/Defs.lean",
+      "bytes": 1448,
+      "sha256": "c0d577a9ed656d731581c64f2bdbf6841ac81d891c911892d5e1364142bd2f43"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/gln/source/AnabelianGeometry/Foundations/FieldTheory/GaussJacobiSums/JacobiSumStatements.lean",
+      "bytes": 6147,
+      "sha256": "756f9401bbac48d5c32e5426272f68dee0ca60d3a0430dce594268983b64c83d"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/gln/source/AnabelianGeometry/Foundations/LFunctions/GaussSums/FiniteRing.lean",
+      "bytes": 5107,
+      "sha256": "e7f1ffaa3ca3bce3b111f6fcb57ee97e33b0aa75dab2fdbacfdf41b71ea5830e"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/gln/source/AnabelianGeometry/Foundations/RepresentationTheory/SumsOfLinearCharacters/FourierParseval.lean",
+      "bytes": 4422,
+      "sha256": "10b517384d00d929dcd1374ef0a63ec2fb1e4e6fbb976bd9ff883d6c0c63d9e4"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/gln/source/AnabelianGeometry/Foundations/RepresentationTheory/SumsOfLinearCharacters/IsotypicProjection.lean",
+      "bytes": 5844,
+      "sha256": "63c73c746d448c91ef8b3ea0e8f7083e043b7b5a00b749586c62f7724e69c7ba"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/gln/source/FILES.json",
+      "bytes": 4044,
+      "sha256": "944e8ee80f1027ca0962cf82bc83fc110b7d6c2f870c128dfe720c61ae739346"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/gln/source/Functoriality/SmallRank/EtaleCohomology/DworkFamilyAllRanks/JacobiAndGaussSums.lean",
+      "bytes": 54201,
+      "sha256": "fa81b619079fca17e837edd31cf75a5266f727d256060edf7b6946c436aad04e"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/gln/source/Functoriality/SmallRank/GaloisRepresentations/DworkMonodromy/CharacterSums.lean",
+      "bytes": 89244,
+      "sha256": "2518a54cd170477fb14d152565f8e79fa83f153386654bca039529936b05fd45"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/gln/source/GaussianModel/Foundations/CostComplexityMeasures/Defs.lean",
+      "bytes": 6843,
+      "sha256": "f92d2900e294416d6039f02ce5a0aa27a84bd8779ad20d16d0beab8b8902b1c0"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/gln/source/GaussianModel/Foundations/PlanarCrossing/Defs.lean",
+      "bytes": 2113,
+      "sha256": "f7ca87c4938e8acf90b78250693eb150cadd136c5328b57d9d1ba34e7bbaff54"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/gln/source/GaussianModel/Ramanujan/HardFields/FarMatrices/CrossingSquare.lean",
+      "bytes": 9882,
+      "sha256": "d8bbe2ccb831e0cbfa6937ec33edaef0c5c538ce34dd6fab22a10236493a9703"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/gln/source/GaussianModel/Ramanujan/HardFields/WireCrossingDiagonalArgument/Main.lean",
+      "bytes": 5260,
+      "sha256": "1a75f6a328ef08835a85f4d5b30de27a2bf987f7dedaf4e7cd9b423263c380fb"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/gln/source/GaussianModel/Ramanujan/HardFields/Witness/RankComplexityCost.lean",
+      "bytes": 7700,
+      "sha256": "df528caa156c1f2090e338f935b94a89dbe4e5ae636a85642e5717079f05c409"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/gln/source/PCurvature/StepanovMethod/Main.lean",
+      "bytes": 2923,
+      "sha256": "18a0cd1a1da308fff5eb1883fc47268f22728b8cf67cbc9794a3ae06b162455c"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/gln/source/PCurvature/StepanovMethod/TraceRelation.lean",
+      "bytes": 7295,
+      "sha256": "5149df6d30abc297c1f413e2500e96ddb19437d44e82178b9ac732519c2b0ea8"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/gln/source/PCurvature/TraceFormula/Defs.lean",
+      "bytes": 4945,
+      "sha256": "82948173f8e702b8431816784bd7a7d9230260c93883b49ef78866c1973f0a23"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/gln/source/PCurvature/TraceFormula/Dwork/Main.lean",
+      "bytes": 3950,
+      "sha256": "6ad52d6b58bce99bce571e100dc28a20ba02705482f0ad2f4bb5ed77695a52cd"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/gln/source/PCurvature/TraceFormula/Nuclear/Main.lean",
+      "bytes": 5052,
+      "sha256": "44696e9479b4dafe1becdc93592d5bd33f693e66e9b8c5f2b6a17a10b7c10d53"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/gln/source/Reciprocity/RegularWeight/Families/Monodromy/BurnsideAdjointAction.lean",
+      "bytes": 46007,
+      "sha256": "c60cd9f04ae78d931fb6159e20bd69f28222cecc76c9d3f6fea42db16ce51a9d"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/gln/source/Reciprocity/RegularWeight/Families/Monodromy/Statement.lean",
+      "bytes": 90986,
+      "sha256": "87050f57ba772a57750a655fd71c21faaf5fdf69ad3e374702d10e3d4f3846ba"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/gln/source/Reciprocity/RegularWeight/GaloisRepresentations/JacobiSums/SumsOverZMod.lean",
+      "bytes": 53479,
+      "sha256": "a6785be4bf1a42096834ab2916e1602da29c947b30f4a9d27bcdafa2d371e48e"
     },
     {
       "path": "artifacts/pipeline-handoff/ledger/ADVISOR-FRAMING-NOTES.md",
