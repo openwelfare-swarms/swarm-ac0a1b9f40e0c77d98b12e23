@@ -61,6 +61,17 @@ column sequence BM order    512
 Thus neither coordinate admits a short exact linear recurrence on the
 root control.
 
+To probe low-degree multiplicative nonlinearity, the first row was
+replayed through Berlekamp–Massey after every pointwise power
+\(E^k\) with
+
+```text
+k in {-4,-3,-2,-1,1,2,...,12}.
+```
+
+All sixteen exponents retain BM order **512**. No tested low-degree
+power transforms the sequence into a short linear recurrence.
+
 For coordinate 80, the two-dimensional Walsh transform over the leading
 digits was also full:
 
@@ -74,7 +85,8 @@ Consequently, the exposed \(H_0\) tensor has no single-mode linear
 compression in either leading-digit mode or in its 81-coordinate mode,
 its character transform is dense, and the scalar root matrix is full
 rank, with half-maximal BM order 512 along both coordinates. Compression
-must occur before exposing the block or must be nonlinear.
+must occur before exposing the block or use a nonlinear mechanism
+outside the tested power family.
 
 ## Complete root value ledger
 

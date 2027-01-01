@@ -35,6 +35,24 @@
   "coordinate80_root_matrix_dimension": 1024,
   "coordinate80_row_recurrence_order": 512,
   "coordinate80_column_recurrence_order": 512,
+  "coordinate80_nonzero_power_bm_orders": {
+    "-4": 512,
+    "-3": 512,
+    "-2": 512,
+    "-1": 512,
+    "1": 512,
+    "2": 512,
+    "3": 512,
+    "4": 512,
+    "5": 512,
+    "6": 512,
+    "7": 512,
+    "8": 512,
+    "9": 512,
+    "10": 512,
+    "11": 512,
+    "12": 512
+  },
   "coordinate80_walsh_nonzero": 256,
   "coordinate80_walsh_entries": 256,
   "coordinate80_walsh_rank": 16,
@@ -48,5 +66,5 @@
     "total_gates": 188989615,
     "root_total_weighted_hash_mod_2_64": 8117625
   },
-  "scope": "Exact signed-K smaller control. The q=1 H0 block is full rank in every output coordinate and its Walsh transform is dense. All three tensor unfoldings are full rank (16,16,81), and the raw scalar integrand root matrix has full rank1024. No single-mode or scalar-root linear compression exists on this control, and the first coordinate row/column both have half-maximal BM order512. Unrestricted nonlinear sums remain open."
+  "scope": "Exact signed-K smaller control. The q=1 H0 block is full rank in every output coordinate and its Walsh transform is dense. All three tensor unfoldings are full rank (16,16,81), and the raw scalar integrand root matrix has full rank1024. No single-mode or scalar-root linear compression exists on this control, and the first coordinate row/column both have half-maximal BM order512. Unrestricted nonlinear sums remain open; pointwise exponents -4..12 also retain BM order512."
 }

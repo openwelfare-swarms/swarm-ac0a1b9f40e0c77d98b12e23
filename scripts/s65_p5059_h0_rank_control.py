@@ -238,6 +238,19 @@ def main() -> None:
     row_recurrence_order = berlekamp_massey(integrand80[0, :])
     column_recurrence_order = berlekamp_massey(integrand80[:, 0])
     assert (row_recurrence_order, column_recurrence_order) == (512, 512)
+    power_orders = {}
+    for exponent in range(-4, 13):
+        if exponent == 0:
+            continue
+        sequence = np.asarray(
+            [
+                pow(int(value), exponent, P)
+                for value in integrand80[0, :]
+            ],
+            dtype=np.int64,
+        )
+        power_orders[exponent] = berlekamp_massey(sequence)
+    assert set(power_orders.values()) == {512}
 
     coordinate = h0[:, :, 80]
     walsh = np.asarray(
@@ -287,6 +300,10 @@ def main() -> None:
         "coordinate80_root_matrix_dimension": root_length,
         "coordinate80_row_recurrence_order": row_recurrence_order,
         "coordinate80_column_recurrence_order": column_recurrence_order,
+        "coordinate80_nonzero_power_bm_orders": {
+            str(exponent): order
+            for exponent, order in power_orders.items()
+        },
         "coordinate80_walsh_nonzero": walsh_nonzero,
         "coordinate80_walsh_entries": LEADING * LEADING,
         "coordinate80_walsh_rank": walsh_rank,
@@ -308,7 +325,8 @@ def main() -> None:
             "full rank1024. No single-mode or scalar-root linear "
             "compression exists on this control, and the first coordinate "
             "row/column both have half-maximal BM order512. Unrestricted "
-            "nonlinear sums remain open."
+            "nonlinear sums remain open; pointwise exponents -4..12 "
+            "also retain BM order512."
         ),
     }
     print(json.dumps(result, indent=2))
