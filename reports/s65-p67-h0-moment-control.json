@@ -35,5 +35,13 @@
   "normalized_direct_per_point": 240,
   "normalized_direct_gates": 983040,
   "normalized_direct_to_direct_ratio": 1.3333333333333333,
+  "p64_pointwise_h0_scale": {
+    "padded_axis_memberships": 9223372120299772879,
+    "ordered_memberships": "85070593269523128029091330738983948641",
+    "frames_free_value_gates": "15312706788514163045236439533017110755380",
+    "frames_free_405_gates": "73500992584867982617134909758482131625824",
+    "gate": 1138695161,
+    "scope": "Pointwise non-materialized H0 cost with frames and normalized features supplied for free; this is a program-model boundary, not an unrestricted lower bound."
+  },
   "scope": "Executed weighted four-form V2 moment contraction for one full 64x64 digit cell on p67. It is exact on all 81 value outputs, but the unoptimized moment construction is more expensive than direct summation. Even with every offset tensor and weight shared for free, materializing the 1296 entries costs 9.596x direct. The point-local normalized moment removes all center-dependent weights and K calls, but still materializes the same tensor. Reading F directly from the three selected normalized-V2 entries avoids that materialization."
 }

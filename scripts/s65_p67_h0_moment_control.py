@@ -232,6 +232,15 @@ def main() -> None:
     normalized_direct_per_point = 24 + 12 + 24 + 99 + 81
     normalized_direct_gates = 4096 * normalized_direct_per_point
 
+    # Full p64 padded-axis membership count from the verified character
+    # tree certificate.  Even with every frame and normalized feature
+    # supplied for free, the non-materialized pointwise H0 bound is
+    # unavoidable for a program that visits every ordered membership.
+    padded_axis_memberships = 9223372120299772879
+    ordered_memberships = padded_axis_memberships**2
+    frames_free_value_h0_gates = ordered_memberships * 180
+    frames_free_405_h0_gates = ordered_memberships * 864
+
     result = {
         "task": "s65-p64-final-coefficients",
         "p": P,
@@ -271,6 +280,18 @@ def main() -> None:
         "normalized_direct_to_direct_ratio": (
             normalized_direct_gates / direct_gates
         ),
+        "p64_pointwise_h0_scale": {
+            "padded_axis_memberships": padded_axis_memberships,
+            "ordered_memberships": str(ordered_memberships),
+            "frames_free_value_gates": str(frames_free_value_h0_gates),
+            "frames_free_405_gates": str(frames_free_405_h0_gates),
+            "gate": 1138695161,
+            "scope": (
+                "Pointwise non-materialized H0 cost with frames and "
+                "normalized features supplied for free; this is a "
+                "program-model boundary, not an unrestricted lower bound."
+            ),
+        },
         "scope": (
             "Executed weighted four-form V2 moment contraction for one "
             "full 64x64 digit cell on p67. It is exact on all 81 value "

@@ -147,6 +147,34 @@ Thus avoiding materialization cuts the normalized circuit from
 33.3% over frames-free direct is exactly the normalized-feature charge,
 before any frame-generation cost.
 
+## P64 pointwise \(H_0\) scale
+
+The verified character-tree certificate gives the padded-axis membership
+count
+
+```text
+U = 9,223,372,120,299,772,879.
+```
+
+Every pointwise \(H_0\) program visits \(U^2\) ordered memberships.
+Granting every frame and normalized feature for free, the non-materialized
+cell contraction still costs:
+
+```text
+ordered memberships             U^2
+                              = 85,070,593,269,523,128,029,091,330,738,983,948,641
+
+value channel: 180 * U^2
+                              = 15,312,706,788,514,163,045,236,439,533,017,110,755,380
+
+all 405 channels: 864 * U^2
+                              = 73,500,992,584,867,982,617,134,909,758,482,131,625,824
+```
+
+Both are far above the 1,138,695,161-gate ceiling before frame generation.
+Therefore a complete below-gate \(H_0\) route must avoid visiting every
+ordered membership; no cell-level contraction order alone can close it.
+
 Reproduction:
 
 ```sh
