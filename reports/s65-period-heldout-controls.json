@@ -1,0 +1,111 @@
+{
+  "task": "s65-p64-final-coefficients",
+  "heldout_controls": [
+    {
+      "p": 3853,
+      "r": 3739,
+      "L": -113,
+      "M": 9,
+      "period_outputs": {
+        "c": 7,
+        "d": 1348,
+        "S2222": 1926,
+        "S0000": 1980,
+        "S0111": 3746
+      },
+      "cubic_branches": [
+        {
+          "omega": 2713,
+          "B": [
+            3717,
+            201,
+            603
+          ],
+          "norm": 3739,
+          "amplitude": 1470
+        },
+        {
+          "omega": 1139,
+          "B": [
+            137,
+            3655,
+            3250
+          ],
+          "norm": 1437,
+          "amplitude": 2383
+        }
+      ]
+    },
+    {
+      "p": 3739,
+      "r": 3853,
+      "L": 115,
+      "M": 9,
+      "period_outputs": {
+        "c": 3,
+        "d": 605,
+        "S2222": 1869,
+        "S0000": 2233,
+        "S0111": 3012
+      },
+      "cubic_branches": [
+        {
+          "omega": 3044,
+          "B": [
+            2248,
+            364,
+            1092
+          ],
+          "norm": 114,
+          "amplitude": 1915
+        },
+        {
+          "omega": 694,
+          "B": [
+            1492,
+            3378,
+            2647
+          ],
+          "norm": 1779,
+          "amplitude": 1824
+        }
+      ]
+    },
+    {
+      "p": 2797,
+      "r": 2887,
+      "L": 91,
+      "M": 11,
+      "period_outputs": {
+        "c": 2,
+        "d": 915,
+        "S2222": 1398,
+        "S0000": 2292,
+        "S0111": 1010
+      },
+      "cubic_branches": [
+        {
+          "omega": 1696,
+          "B": [
+            443,
+            2140,
+            817
+          ],
+          "norm": 2506,
+          "amplitude": 567
+        },
+        {
+          "omega": 1100,
+          "B": [
+            2355,
+            660,
+            1980
+          ],
+          "norm": 90,
+          "amplitude": 2230
+        }
+      ]
+    }
+  ],
+  "scope": "Held-out executable controls for validating the remaining map from cubic-period data to S0000."
+}
