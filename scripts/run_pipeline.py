@@ -24,6 +24,7 @@ VERIFY = SCRIPTS / "verify_public_scalar.py"
 INTERVAL_SOURCE = SCRIPTS / "s24_puzzle70_interval.c"
 ORBIT_ENDPOINT_SOURCE = SCRIPTS / "pipeline_orbit_endpoint_interval.c"
 ORBIT_FULL_SOURCE = SCRIPTS / "pipeline_orbit_interval.c"
+PLAIN_AFFINE_SOURCE = SCRIPTS / "pipeline_plain_affine_interval.c"
 S60_WRAPPER = SCRIPTS / "s60_quad_endomorphism_orbit_rho.py"
 P64_BACKEND = SCRIPTS / "p64_finite_ring_backend.py"
 
@@ -104,6 +105,10 @@ def compile_interval(backend: str, dpbits: int) -> Path:
         source = ORBIT_FULL_SOURCE
         binary = out / "pipeline_orbit_interval"
         defines = []
+    elif backend == "plain-affine":
+        source = PLAIN_AFFINE_SOURCE
+        binary = out / "pipeline_plain_affine_interval"
+        defines = []
     else:
         raise ValueError(("unknown interval backend", backend))
     if (
@@ -165,6 +170,10 @@ def run_interval(timeout: float, dpbits: int, backend: str) -> dict:
             "orbit-full": (
                 "interval walk with 24-element endomorphism-orbit "
                 "canonicalization at every state"
+            ),
+            "plain-affine": (
+                "plain affine interval walk matched to the endpoint-orbit "
+                "backend parameters"
             ),
         }[backend],
         "public_inputs": public,
@@ -372,7 +381,12 @@ def main() -> None:
     parser.add_argument("--dpbits", type=int, default=16)
     parser.add_argument(
         "--backend",
-        choices=("orbit-endpoint", "orbit-full", "plain-s24"),
+        choices=(
+            "orbit-endpoint",
+            "orbit-full",
+            "plain-affine",
+            "plain-s24",
+        ),
         default="orbit-endpoint",
     )
     parser.add_argument("--skip-collision", action="store_true")
