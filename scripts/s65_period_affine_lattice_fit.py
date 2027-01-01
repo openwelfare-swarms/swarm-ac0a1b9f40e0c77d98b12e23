@@ -40,6 +40,83 @@ PERIOD_NORM_ROWS = [
     (2797, 2506, 2292),
 ]
 
+MULTIVARIATE_ROWS = [
+    (67, 6, 36, 29, 27),
+    (139, 24, 20, 42, 56),
+    (163, 139, 87, 58, 43),
+    (541, 30, 359, 411, 278),
+    (571, 541, 329, 461, 230),
+    (613, 48, 465, 547, 315),
+    (661, 613, 321, 364, 560),
+    (757, 30, 143, 729, 368),
+    (787, 757, 113, 407, 470),
+    (877, 60, 92, 282, 134),
+    (3853, 3739, 3739, 1139, 1980),
+    (3739, 114, 1779, 694, 2233),
+    (2797, 90, 2506, 1100, 2292),
+]
+
+
+def monomial_exponents(total_degree: int):
+    return [
+        (delta_degree, norm_degree, character_degree)
+        for total in range(total_degree + 1)
+        for delta_degree in range(total + 1)
+        for norm_degree in range(total - delta_degree + 1)
+        for character_degree in (
+            total - delta_degree - norm_degree,
+        )
+    ]
+
+
+def multivariate_fit(total_degree: int):
+    training, held_out = MULTIVARIATE_ROWS[:10], MULTIVARIATE_ROWS[10:]
+    powers = monomial_exponents(total_degree)
+    feature_count = len(powers)
+    matrix = sympy.zeros(
+        len(training), feature_count + 1 + len(training)
+    )
+    for row, (p, delta, norm, rho, output) in enumerate(training):
+        features = [
+            pow(delta, a, p) * pow(norm, b, p) * pow(rho, c, p) % p
+            for a, b, c in powers
+        ]
+        for column, value in enumerate(features):
+            matrix[row, column] = value
+        matrix[row, feature_count] = -output
+        matrix[row, feature_count + 1 + row] = -p
+    basis = []
+    for vector in matrix.nullspace():
+        denominator = sympy.ilcm(*[entry.q for entry in vector])
+        basis.append((vector * denominator).applyfunc(int))
+    lattice = sympy.Matrix.hstack(*basis).T.lll()
+    for vector in lattice.tolist():
+        target_scale = vector[feature_count]
+        if target_scale == 0:
+            continue
+        valid = True
+        for p, delta, norm, rho, output in held_out:
+            features = [
+                pow(delta, a, p)
+                * pow(norm, b, p)
+                * pow(rho, c, p)
+                % p
+                for a, b, c in powers
+            ]
+            numerator = sum(
+                vector[index] * feature
+                for index, feature in enumerate(features)
+            ) % p
+            if (
+                numerator * pow(target_scale, -1, p) % p
+                != output
+            ):
+                valid = False
+                break
+        if valid:
+            return vector[: feature_count + 1]
+    return None
+
 
 def norm_fit(numerator_degree: int, denominator_degree: int):
     training = PERIOD_NORM_ROWS[:10]
@@ -147,6 +224,16 @@ def main() -> None:
         )
     ]
     assert all(fit["matching_vector"] is None for fit in norm_fits)
+    multivariate_fits = [
+        {
+            "total_degree": degree,
+            "matching_vector": multivariate_fit(degree),
+        }
+        for degree in (1, 2)
+    ]
+    assert all(
+        fit["matching_vector"] is None for fit in multivariate_fits
+    )
     print(json.dumps({
         "task": "s65-p64-final-coefficients",
         "training_primes": [row[0] for row in training],
@@ -154,6 +241,7 @@ def main() -> None:
         "lattice_basis_rows_checked": min(200, lattice.rows),
         "held_out_matches": matches,
         "period_norm_fits": norm_fits,
+        "multivariate_parameter_fits": multivariate_fits,
         "scope": (
             "Corrected affine-character lattice test: an integer vector "
             "encodes rational coefficients through the denominator column; "

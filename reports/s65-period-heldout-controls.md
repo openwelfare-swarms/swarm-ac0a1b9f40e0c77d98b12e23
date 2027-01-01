@@ -36,6 +36,12 @@ The same corrected construction was applied to polynomials of degrees
 `(5,4)` and `(5,5)`. None survives the held-out controls. Those
 period-only exclusions are therefore restored on valid evidence.
 
+Finally, total-degree one and two polynomials in
+`(L-1,N_other,rho)` were fitted on the ten training primes. Neither
+matches the three held-out outputs. Thus the failure does not come
+from using only one period norm; low-degree multivariate public-parameter
+laws in these three quantities are also excluded.
+
 Reproduction:
 
 ```sh

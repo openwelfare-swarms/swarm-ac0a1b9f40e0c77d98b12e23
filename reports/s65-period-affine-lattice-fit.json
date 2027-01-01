@@ -51,5 +51,15 @@
       "matching_vector": null
     }
   ],
+  "multivariate_parameter_fits": [
+    {
+      "total_degree": 1,
+      "matching_vector": null
+    },
+    {
+      "total_degree": 2,
+      "matching_vector": null
+    }
+  ],
   "scope": "Corrected affine-character lattice test: an integer vector encodes rational coefficients through the denominator column; no LLL basis vector of norm rank at most 200 matches all held-out controls."
 }
