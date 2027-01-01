@@ -101,5 +101,43 @@
       ]
     }
   ],
+  "simple_cubic_character_fourier_refutation": {
+    "p67_diagonal_autocorrelations": {
+      "0": {
+        "distinct_values": 11,
+        "values": [
+          0,
+          4,
+          15,
+          24,
+          31,
+          34,
+          37,
+          39,
+          51,
+          55,
+          56
+        ]
+      },
+      "2": {
+        "distinct_values": 12,
+        "values": [
+          11,
+          17,
+          28,
+          35,
+          39,
+          43,
+          45,
+          47,
+          52,
+          59,
+          60,
+          61
+        ]
+      }
+    },
+    "scope": "A single cubic multiplicative character would leave only three scaled autocorrelation values. The 11 and 12 values refute that simplified Fourier ansatz."
+  },
   "scope": "Executed cubic Gaussian-period seam. It gives the cubic-field representation of the remaining complete-period amplitude; the final formula in terms of B and the p64 selector still has to be evaluated."
 }

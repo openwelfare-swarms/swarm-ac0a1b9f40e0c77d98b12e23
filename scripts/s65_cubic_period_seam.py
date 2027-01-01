@@ -4,9 +4,11 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 
 CONTROLS = [(67, 73, 7, 36), (139, 163, 25, 24), (163, 139, -23, 139)]
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def primitive_root(p: int) -> int:
@@ -140,9 +142,45 @@ def main() -> None:
             "trace": trace,
             "pair_sum": pair_sum,
         })
+    table = json.loads(
+        (
+            ROOT.parent
+            / "majorplayer-chair/artifacts/finite-ring-tables-67-313-16693"
+            / "table_67_73.json"
+        ).read_text()
+    )
+    p67 = 67
+    r67 = 73
+    frames = [[int(value) % p67 for value in row] for row in table["F"]]
+    correlations = {}
+    for coordinate in (0, 2):
+        values = []
+        for shift in range(1, r67):
+            values.append(
+                sum(
+                    frames[index][coordinate]
+                    * frames[(index + shift) % r67][coordinate]
+                    for index in range(r67)
+                )
+                % p67
+            )
+        correlations[str(coordinate)] = {
+            "distinct_values": len(set(values)),
+            "values": sorted(set(values)),
+        }
+    assert correlations["0"]["distinct_values"] == 11
+    assert correlations["2"]["distinct_values"] == 12
     print(json.dumps({
         "task": "s65-p64-final-coefficients",
         "controls": controls,
+        "simple_cubic_character_fourier_refutation": {
+            "p67_diagonal_autocorrelations": correlations,
+            "scope": (
+                "A single cubic multiplicative character would leave only "
+                "three scaled autocorrelation values. The 11 and 12 values "
+                "refute that simplified Fourier ansatz."
+            ),
+        },
         "scope": (
             "Executed cubic Gaussian-period seam. It gives the cubic-field "
             "representation of the remaining complete-period amplitude; "

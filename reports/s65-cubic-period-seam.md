@@ -44,6 +44,14 @@ complete-period scalar, and then to the selector-corrected p64 output,
 remains to be derived. This is a cubic-field representation, not yet a
 charged circuit below the gate.
 
+A direct check also rejects the simplest Fourier ansatz. If one Fourier
+component depended only on a single cubic multiplicative character, a
+diagonal frame autocorrelation would take at most three scaled values.
+At p67 the executed diagonal autocorrelations take **11** distinct
+values for coordinate 0 and **12** for coordinate 2. Thus the period
+representation must retain the nontrivial frequency dependence; it is
+not a one-character transform.
+
 Reproduction:
 
 ```sh
