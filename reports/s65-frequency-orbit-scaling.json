@@ -1,0 +1,36 @@
+{
+  "task": "s65-p64-final-coefficients",
+  "control_counts": {
+    "p67": {
+      "order": 36,
+      "period_pairs": 149,
+      "strip_triples": 10807,
+      "corner_quadruples": 788841
+    },
+    "p613": {
+      "order": 165,
+      "period_pairs": 2649,
+      "strip_triples": 1750333,
+      "corner_quadruples": 1156969457
+    },
+    "p13": {
+      "order": 18,
+      "period_pairs": 21,
+      "strip_triples": 382,
+      "corner_quadruples": 7241
+    }
+  },
+  "p64": {
+    "order": 2305843010796707790,
+    "period_pairs": 36893488172747324649,
+    "strip_triples": 340282367388161681890062167087629756333,
+    "corner_quadruples": 3138550874157400735675617576131272014726628882389654661457
+  },
+  "gate": 1138695161,
+  "p64_gate_ratios": {
+    "period_pairs": 32399793585.095707,
+    "strip_triples": 2.988353503577958e+29,
+    "corner_quadruples": 2.7562696160060355e+48
+  },
+  "scope": "Exact frequencies-orbit counts; a direct orbit enumeration at p64 exceeds the gate, so algebraic radix/K contraction is mandatory."
+}
