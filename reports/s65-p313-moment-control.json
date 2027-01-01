@@ -1,0 +1,14 @@
+{
+  "task": "s65-p64-final-coefficients",
+  "control": "p313-r349-full-plane",
+  "p": 313,
+  "r": 349,
+  "rho": 98,
+  "moment_actual_nonzero": 193,
+  "moment_candidate_support": 217,
+  "orbits": 64,
+  "predicted_nonzero_entries": 199,
+  "nonzero_representative_orbits": 55,
+  "relation_failures": 0,
+  "scope": "Independent larger-prime replay of the p64 moment compression: 193 actual nonzero entries, 199 symmetry-compatible entries, 55 independent orbits, zero orbit-relation failures."
+}
