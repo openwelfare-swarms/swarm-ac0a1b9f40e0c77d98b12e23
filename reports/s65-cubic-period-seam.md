@@ -99,9 +99,10 @@ Tr(B0^(p^i) * B1^(p^i)) = 15996157074
 for i = 0, 1, 2.
 ```
 
-The same constancy holds on the controls. The mixed period-trace
-algebra therefore supplies an ordinary-sized p64 scalar alongside the
-cubic norm, without any field inversion or random extension choice.
+The same constancy holds on the controls, and the trace is exactly
+`3*(L-1)`. It is therefore not an independent period scalar: the
+two-branch period algebra collapses back to `(L-1, N_other)` without
+any auxiliary scalar or extension choice.
 
 The period norm is not itself the output scalar. On the three
 irreducible controls, no integer exponent in `[-20,20]` satisfies

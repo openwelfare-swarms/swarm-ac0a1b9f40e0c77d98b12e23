@@ -307,6 +307,7 @@ def main() -> None:
             )
         )
     assert len(set(mixed_traces64)) == 1
+    assert mixed_traces64[0] == 3 * (L64 - 1) % p64
 
     print(json.dumps({
         "task": "s65-p64-final-coefficients",
@@ -335,6 +336,7 @@ def main() -> None:
             ],
             "conjugate_branch_norm_is_L_minus_1": L64 - 1,
             "diagonal_mixed_traces": mixed_traces64,
+            "diagonal_mixed_trace_identity": "3*(L-1)",
         },
         "simple_cubic_character_fourier_refutation": {
             "p67_diagonal_autocorrelations": correlations,
