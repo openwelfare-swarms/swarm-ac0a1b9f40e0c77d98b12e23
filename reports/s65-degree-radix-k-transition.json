@@ -123,11 +123,20 @@
   },
   "depth_edge_counts": {
     "1": 441,
-    "2": 1369,
-    "3": 4761,
-    "4": 17689,
-    "5": 68121,
-    "6": 267289
+    "2": 1521,
+    "3": 5776,
+    "4": 23104,
+    "5": 92416,
+    "6": 369664
+  },
+  "ordered_tree_nodes": {
+    "0": 169,
+    "1": 441,
+    "2": 1521,
+    "3": 5776,
+    "4": 23104,
+    "5": 92416,
+    "6": 369664
   },
   "degree_schedules": {
     "nominal": {
@@ -139,7 +148,7 @@
         "5": 2,
         "6": 1
       },
-      "edge_gates": 288735120
+      "edge_gates": 388011288
     },
     "upper": {
       "degrees": {
@@ -150,23 +159,23 @@
         "5": 4,
         "6": 2
       },
-      "edge_gates": 437411520
+      "edge_gates": 571082328
     }
   },
   "p64_upper_ledger": {
     "charged_stages": {
-      "degree_weighted_edges_upper_schedule": 437411520,
-      "leaf_value_and_four_separate_variations": 122685651,
-      "leaf_selector_weighting": 108252045,
-      "tree_accumulation": 108251640,
+      "degree_weighted_edges_upper_schedule": 571082328,
+      "leaf_value_and_four_separate_variations": 169675776,
+      "leaf_selector_weighting": 149713920,
+      "tree_accumulation": 149713515,
       "root_frame_initialization": 42917888,
-      "unrolled_addressing": 11514848,
+      "unrolled_addressing": 15778912,
       "final_405_postprocessing": 20000,
       "shared_constants_and_inverse": 1000000
     },
-    "total_charged_gates": 832053592,
+    "total_charged_gates": 1099902339,
     "gate": 1138695161,
-    "margin": 306641569
+    "margin": 38792822
   },
-  "scope": "The degree-D transition is executed on p67 for all 85,264 states at D=1,2,4 and on 100 sampled states at each of D=8,16,32,64. The upper p64 schedule charges one extra degree-doubling level at every depth and still remains below the gate. No dense degree-D tensor is formed."
+  "scope": "The degree-D transition is executed on p67 for all 85,264 states at D=1,2,4 and on 100 sampled states at each of D=8,16,32,64. The upper p64 ledger charges the corrected 369,664-leaf ordered Walsh tree, with one extra degree-doubling level at every depth. It is post-H0 transform arithmetic and still fits below the gate. The root H0 cell data-generation circuit is not supplied by this ledger."
 }

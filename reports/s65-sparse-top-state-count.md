@@ -1,54 +1,49 @@
 # s65-sparse-top-state-count
 
-**Status: exact top-interface state count for the compact sparse-Walsh
-radix route.**
+**Status: corrected ordered Walsh-tree count from the verified advisor
+`s133-character-tree` certificate.**
 
-The compact selector boxes have Walsh support size at most four. Summed
-over the support-size census:
-
-| component | frequency records |
-|---|---:|
-| short axis | 10 |
-| full axis | 11 |
-| corner | 100 |
-| one strip | 110 |
-| complete period | 121 |
-
-After the final selector decomposition
-`64*period - 8*strip_x - 8*strip_y + corner`, one support level has
+The earlier 267,289-leaf census omitted retained character prefixes. The
+13 axis-root lengths are
 
 ```text
-121 + 2*110 + 100 = 441
+period: 8, 5, 57, 26, 55, 60, 57
+tail:   47, 11, 22, 63, 39, 8
 ```
 
-character records are available at each support level. The frequency
-choice is retained across all six levels, so a box with Walsh support
-size `s` has `s^6` combined character leaves:
+For a root length \(\ell=2^t q\) with \(q\) odd, the number of surviving
+character prefixes at depth \(j\) is \(2^{\max(0,j-t)}\). Summed over all
+13 roots:
+
+| Depth | Axis labels | Ordered product nodes |
+|---:|---:|---:|
+| 0 | 13 | 169 |
+| 1 | 21 | 441 |
+| 2 | 39 | 1,521 |
+| 3 | 76 | 5,776 |
+| 4 | 152 | 23,104 |
+| 5 | 304 | 92,416 |
+| 6 | 608 | 369,664 |
+
+There are **493,091** ordered nodes and **492,922** tree edges. The
+terminal tree has **369,664 leaves**.
+
+With an 81-entry value state per retained record:
 
 ```text
-period: 9*1^6 + 24*2^6 + 16*4^6 = 67,081
-strip:  6*1^6 + 20*2^6 + 16*4^6 = 66,822
-corner: 4*1^6 + 16*2^6 + 16*4^6 = 66,564
+369,664 * 81 = 29,942,784 field entries.
 ```
 
-After `64*period - 8*strip_x - 8*strip_y + corner` the exact combined
-record count is
+These nodes are retained transform states. They do not by themselves form
+the root \(H_0[(I,d),(J,e)]\) cell sums.
 
-```text
-67,081 + 2*66,822 + 66,564 = 267,289 records.
+Reproduction:
+
+```sh
+python3 -B scripts/s65_sparse_top_state_count.py
 ```
 
-With the verified 81-entry value-state reduction, the top interface
-therefore carries
+Artifacts:
 
-```text
-267,289 * 81 = 21,650,409 field entries,
-```
-
-instead of the dense D=64 companion tensor's 1,358,954,496 entries.
-This leaves **1,117,044,752 gates** after the top value interface for
-all K transition arithmetic, character setup, addressing and readout.
-
-This resolves the dense-state memory obstruction at the top level. The
-remaining task is to charge and execute the sparse K transitions between
-these character records.
+- `scripts/s65_sparse_top_state_count.py`
+- `reports/s65-sparse-top-state-count.json`

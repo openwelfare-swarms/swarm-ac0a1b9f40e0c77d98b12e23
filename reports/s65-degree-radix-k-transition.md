@@ -2,8 +2,9 @@
 
 **Status: the degree-\(D\) radix/K transition is executable without a dense
 \(K_D\) tensor and is verified on p67 through \(D=64\). The conservative
-depth-weighted p64 ledger is 832,053,592 gates, 306,641,569 below the
-ceiling.**
+post-\(H_0\) transform ledger on the corrected ordered tree is 1,099,902,339
+gates, 38,792,822 below the ceiling. The root \(H_0\) data-generation
+circuit remains a separate cost.**
 
 ## Exact factorized degree-\(D\) transition
 
@@ -83,45 +84,68 @@ The complete four-form edge charge is:
 These are unreduced Veronese charges. Reducing degree-\(D\) jets modulo the
 frame cubic to dimension \(3D\) can only lower them.
 
-## Depth-weighted p64 ledger
+## Corrected depth-weighted p64 ledger
 
-The committed support tree has:
+The earlier support census was short by retained character prefixes. The
+verified advisor `s133-character-tree` certificate gives 13 axis roots and
+the corrected ordered tree:
 
 | Depth | Edges |
 |---:|---:|
 | 1 | 441 |
-| 2 | 1,369 |
-| 3 | 4,761 |
-| 4 | 17,689 |
-| 5 | 68,121 |
-| 6 | 267,289 |
-| **Total** | **359,670** |
+| 2 | 1,521 |
+| 3 | 5,776 |
+| 4 | 23,104 |
+| 5 | 92,416 |
+| 6 | 369,664 |
+| **Total** | **492,922** |
 
-The nominal degree schedule is `32,16,8,4,2,1`, giving 288,735,120 edge
+The axis-label counts are `13,21,39,76,152,304,608`; their squares give
+`169,441,1521,5776,23104,92416,369664` ordered product nodes, or 493,091
+nodes including depth zero.
+
+The nominal degree schedule is `32,16,8,4,2,1`, giving 388,011,288 edge
 gates. To avoid relying on the nominal choice, the ledger uses the upper
 schedule `64,32,16,8,4,2`, one extra doubling level at every depth.
 
 | Stage | Gates |
 |---|---:|
-| Degree-weighted edges, upper schedule | 437,411,520 |
-| 267,289 leaf 405 value/variation products | 122,685,651 |
-| 267,289 leaf selector-weight products | 108,252,045 |
-| Output accumulation | 108,251,640 |
+| Degree-weighted edges, upper schedule | 571,082,328 |
+| 369,664 leaf 405 value/variation products | 169,675,776 |
+| 369,664 leaf selector-weight products | 149,713,920 |
+| Output accumulation | 149,713,515 |
 | 169 root boxes, 16 frames each | 42,917,888 |
-| Addressing | 11,514,848 |
+| Addressing, 493,091 nodes | 15,778,912 |
 | Final postprocessing | 20,000 |
 | Shared constants and inversions | 1,000,000 |
-| **Total** | **832,053,592** |
+| **Total** | **1,099,902,339** |
 
 ```text
 ceiling                         1,138,695,161
-charged                           832,053,592
-margin                            306,641,569
+charged                         1,099,902,339
+margin                             38,792,822
 ```
 
-This supersedes the earlier flat 684-gate-per-edge estimate. Every level
-now carries its degree-labelled K transition, and the conservative schedule
-still fits below the ceiling.
+This supersedes both the earlier flat 684-gate-per-edge estimate and the
+uncorrected 267,289-leaf count. Every level now carries its degree-labelled
+K transition, and the conservative schedule still fits below the ceiling.
+
+## Missing \(H_0\) boundary
+
+The 169 roots are pairs of axis roots, not individual frame points. Each
+root cell is
+
+```text
+H0[(I,d),(J,e)] =
+  sum_{s in D_(I,d), h in D_(J,e)} E(s,h),
+```
+
+and has to be formed before the character transform. The experienced
+advisor obstruction stands: the K law determines matched products but does
+not identify their sum with a product of sums because unmatched cross-terms
+remain. The explicit K-driven \(H_0\) reference costs about \(1.172e41\)
+gates, so the ledger in this report is the charged post-\(H_0\) transform,
+not yet a complete below-gate p64 input circuit.
 
 Reproduction:
 

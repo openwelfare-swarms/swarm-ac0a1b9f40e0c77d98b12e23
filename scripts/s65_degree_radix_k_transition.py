@@ -263,33 +263,28 @@ def main() -> None:
     }
     assert charges[1]["four_form_edge"] == 684
 
-    census = {
-        "period": (9, 24, 16),
-        "strip": (6, 20, 16),
-        "corner": (4, 16, 16),
+    # Corrected ordered Walsh tree from the verified advisor certificate
+    # s133-character-tree.  For a root length ell=2^t q, q odd, the number
+    # of surviving character prefixes at depth j is 2^max(0,j-t).
+    root_lengths = [8, 5, 57, 26, 55, 60, 57, 47, 11, 22, 63, 39, 8]
+    axis_labels = []
+    for depth in range(7):
+        count = 0
+        for length in root_lengths:
+            valuation = 0
+            remaining = length
+            while remaining % 2 == 0:
+                remaining //= 2
+                valuation += 1
+            count += 2 ** max(0, depth - valuation)
+        axis_labels.append(count)
+    assert axis_labels == [13, 21, 39, 76, 152, 304, 608]
+    depth_nodes = [count * count for count in axis_labels]
+    assert depth_nodes == [169, 441, 1521, 5776, 23104, 92416, 369664]
+    depth_edges = {
+        depth: depth_nodes[depth] for depth in range(1, 7)
     }
-    depth_edges = {}
-    for depth in range(1, 7):
-        def component_nodes(counts: tuple[int, int, int]) -> int:
-            return sum(
-                count * support**depth
-                for count, support in zip(counts, (1, 2, 4))
-            )
-
-        depth_edges[depth] = (
-            component_nodes(census["period"])
-            + 2 * component_nodes(census["strip"])
-            + component_nodes(census["corner"])
-        )
-    assert list(depth_edges.values()) == [
-        441,
-        1369,
-        4761,
-        17689,
-        68121,
-        267289,
-    ]
-    assert sum(depth_edges.values()) == 359670
+    assert sum(depth_edges.values()) == 492922
 
     nominal_degrees = {depth: 2 ** (6 - depth) for depth in range(1, 7)}
     upper_degrees = {depth: 2 ** (7 - depth) for depth in range(1, 7)}
@@ -301,12 +296,12 @@ def main() -> None:
         depth_edges[depth] * charges[upper_degrees[depth]]["four_form_edge"]
         for depth in range(1, 7)
     )
-    assert nominal_edges == 288_735_120
-    assert upper_edges == 437_411_520
+    assert nominal_edges == 388_011_288
+    assert upper_edges == 571_082_328
 
-    leaves = 267289
+    leaves = 369664
     boxes = 169
-    nodes = 359839
+    nodes = 493091
     stages = {
         "degree_weighted_edges_upper_schedule": upper_edges,
         "leaf_value_and_four_separate_variations": leaves * 459,
@@ -318,7 +313,7 @@ def main() -> None:
         "shared_constants_and_inverse": 1_000_000,
     }
     total = sum(stages.values())
-    assert total == 832_053_592
+    assert total == 1_099_902_339
     assert total < GATE
 
     result = {
@@ -334,6 +329,9 @@ def main() -> None:
         },
         "depth_edge_counts": {
             str(depth): count for depth, count in depth_edges.items()
+        },
+        "ordered_tree_nodes": {
+            str(depth): count for depth, count in enumerate(depth_nodes)
         },
         "degree_schedules": {
             "nominal": {
@@ -354,9 +352,11 @@ def main() -> None:
         "scope": (
             "The degree-D transition is executed on p67 for all 85,264 "
             "states at D=1,2,4 and on 100 sampled states at each of "
-            "D=8,16,32,64. The upper p64 schedule charges one extra "
-            "degree-doubling level at every depth and still remains below "
-            "the gate. No dense degree-D tensor is formed."
+            "D=8,16,32,64. The upper p64 ledger charges the corrected "
+            "369,664-leaf ordered Walsh tree, with one extra degree-"
+            "doubling level at every depth. It is post-H0 transform "
+            "arithmetic and still fits below the gate. The root H0 cell "
+            "data-generation circuit is not supplied by this ledger."
         ),
     }
     print(json.dumps(result, indent=2))

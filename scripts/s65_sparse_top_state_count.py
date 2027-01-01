@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Top-interface state count for the sparse compact-box frequency records."""
+"""Corrected ordered-character-tree count for the p64 selector."""
 
 from __future__ import annotations
 
@@ -8,73 +8,55 @@ import json
 
 GATE = 1138695161
 VALUE_STATE = 81
-LEVELS = 6
+ROOT_LENGTHS = [8, 5, 57, 26, 55, 60, 57, 47, 11, 22, 63, 39, 8]
 
 
 def main() -> None:
-    # Frequencies per compact box summed over Walsh support sizes:
-    # support-size census (1,2,4) -> weighted frequency records.
-    per_component = {
-        "short_axis": 2 * 1 + 4 * 2,
-        "full_axis": 3 * 1 + 4 * 2,
-        "corner": 4 * 1 + 16 * 2 + 16 * 4,
-        "strip": 6 * 1 + 20 * 2 + 16 * 4,
-        "period": 9 * 1 + 24 * 2 + 16 * 4,
-    }
-    assert per_component["short_axis"] == 10
-    assert per_component["full_axis"] == 11
-    assert per_component["corner"] == 100
-    assert per_component["strip"] == 110
-    assert per_component["period"] == 121
-    per_level = (
-        per_component["period"]
-        + 2 * per_component["strip"]
-        + per_component["corner"]
-    )
-    assert per_level == 441
-    support_census = {
-        "short_axis": (2, 4, 0),
-        "full_axis": (3, 4, 0),
-        "corner": (4, 16, 16),
-        "strip": (6, 20, 16),
-        "period": (9, 24, 16),
-    }
+    axis_labels = []
+    for depth in range(7):
+        count = 0
+        for length in ROOT_LENGTHS:
+            valuation = 0
+            remaining = length
+            while remaining % 2 == 0:
+                remaining //= 2
+                valuation += 1
+            count += 2 ** max(0, depth - valuation)
+        axis_labels.append(count)
+    assert axis_labels == [13, 21, 39, 76, 152, 304, 608]
 
-    def six_level_records(counts):
-        return sum(
-            count * (support**LEVELS)
-            for support, count in zip((1, 2, 4), counts)
-        )
+    ordered_nodes = [count * count for count in axis_labels]
+    assert ordered_nodes == [
+        169,
+        441,
+        1521,
+        5776,
+        23104,
+        92416,
+        369664,
+    ]
+    total_nodes = sum(ordered_nodes)
+    edges = total_nodes - ordered_nodes[0]
+    assert (total_nodes, edges) == (493091, 492922)
 
-    combined_records = {
-        component: six_level_records(counts)
-        for component, counts in support_census.items()
-    }
-    assert combined_records["period"] == 67081
-    assert combined_records["strip"] == 66822
-    assert combined_records["corner"] == 66564
-    total_records = (
-        combined_records["period"]
-        + 2 * combined_records["strip"]
-        + combined_records["corner"]
-    )
-    assert total_records == 267289
-    top_values = total_records * VALUE_STATE
+    leaves = ordered_nodes[-1]
+    top_values = leaves * VALUE_STATE
     print(json.dumps({
         "task": "s65-p64-final-coefficients",
-        "frequency_records_by_component": per_component,
-        "records_per_support_level": per_level,
-        "support_levels": LEVELS,
-        "combined_records_by_component": combined_records,
-        "total_character_records": total_records,
+        "root_lengths": ROOT_LENGTHS,
+        "axis_labels_by_depth": axis_labels,
+        "ordered_nodes_by_depth": ordered_nodes,
+        "total_ordered_nodes": total_nodes,
+        "total_tree_edges": edges,
+        "leaf_records": leaves,
         "value_state_entries_per_record": VALUE_STATE,
         "top_value_entries": top_values,
         "gate": GATE,
         "gate_remaining_after_top_values": GATE - top_values,
         "scope": (
-            "Sparse compact-box character records replace dense mask "
-            "materialization at the radix top interface; transition "
-            "arithmetic is still to be charged."
+            "Corrected ordered Walsh character tree from advisor "
+            "s133-character-tree. These are retained transform states, "
+            "not root H0 data-generation gates."
         ),
     }, indent=2))
 
