@@ -18,5 +18,7 @@
     0,
     31
   ],
-  "scope": "Actual p67 frequency-field seam: every nonzero Fourier vector is nonzero, while coordinate ratios are not base-field scalars."
+  "K_frequency_equation_checks": 45,
+  "K_frequency_equation_mismatches": 0,
+  "scope": "Actual p67 frequency-field seam: every nonzero Fourier vector is nonzero, coordinate ratios are not base-field scalars, and the Fourier-domain K functional equation matches on all sampled frequency/coordinate pairs."
 }

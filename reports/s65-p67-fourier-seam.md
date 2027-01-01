@@ -17,6 +17,19 @@ coordinate vector. The actual frequency field is genuinely degree 36,
 and it—not only the degree-3 Gaussian-period subfield—is needed for the
 K/forms coefficient row.
 
+The Fourier-domain K-law equation was also executed:
+
+```text
+Fhat_i(k) Fhat_j(l)
+  = sum_{m,n} K_ij,mn Qhat_m(k+l) Qhat_n(k-l),
+
+Qhat_ab(u) = (1/r) sum_t Fhat_a(t) Fhat_b(u-t).
+```
+
+At p67 it matches on all **45/45** sampled frequency/coordinate pairs,
+including zero, wrap-around and large frequencies. This is the concrete
+frequency-row interface that must now be lifted from p67 to p64.
+
 This is the first seam on the post-period-exclusion route. Extending it
 to the K-law functional equation and then to the p64 frequency orbit is
 the next construction step.
