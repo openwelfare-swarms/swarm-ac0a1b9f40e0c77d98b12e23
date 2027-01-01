@@ -1,0 +1,18 @@
+{
+  "task": "s65-p64-final-coefficients",
+  "source": "reports/s32-p64-gmix-frame-sample.json",
+  "one_scalar_K4_application": {
+    "multiplications": 2974320,
+    "additions": 2416635,
+    "gates": 5390955
+  },
+  "five_channel_forward_mode_charge": {
+    "channels": 5,
+    "multiplications": 14871600,
+    "additions": 12083175,
+    "gates": 26954775
+  },
+  "fused_wht_route": 1107296785,
+  "after_dense_readout_and_five_K4_channels": 4423756,
+  "scope": "Constant K contractions act componentwise on the value and four separate variation matrices. The count is the verified single-K4 charge from s32 times five; frame preparation, pi wiring and seed setup must still fit in the remainder."
+}
