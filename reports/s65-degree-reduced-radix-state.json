@@ -1,0 +1,29 @@
+{
+  "task": "s65-p64-final-coefficients",
+  "frame_curve": "X0*X2^2 - X1^3 - 2*X0^3 = 0",
+  "doubling_degrees": [
+    2,
+    4,
+    8,
+    16,
+    32,
+    64
+  ],
+  "per_factor_frame_dimensions": [
+    6,
+    12,
+    24,
+    48,
+    96,
+    192
+  ],
+  "two_factor_state_dimensions": [
+    36,
+    144,
+    576,
+    2304,
+    9216,
+    36864
+  ],
+  "scope": "Exact degree-reduced homogeneous coordinate state on the cubic frame for six doubling levels; not a gate ledger."
+}
