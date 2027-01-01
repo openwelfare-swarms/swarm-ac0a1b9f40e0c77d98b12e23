@@ -19,5 +19,37 @@
   ],
   "lattice_basis_rows_checked": 5,
   "held_out_matches": [],
+  "period_norm_fits": [
+    {
+      "numerator_degree": 7,
+      "denominator_degree": 0,
+      "matching_vector": null
+    },
+    {
+      "numerator_degree": 8,
+      "denominator_degree": 0,
+      "matching_vector": null
+    },
+    {
+      "numerator_degree": 9,
+      "denominator_degree": 0,
+      "matching_vector": null
+    },
+    {
+      "numerator_degree": 4,
+      "denominator_degree": 4,
+      "matching_vector": null
+    },
+    {
+      "numerator_degree": 5,
+      "denominator_degree": 4,
+      "matching_vector": null
+    },
+    {
+      "numerator_degree": 5,
+      "denominator_degree": 5,
+      "matching_vector": null
+    }
+  ],
   "scope": "Corrected affine-character lattice test: an integer vector encodes rational coefficients through the denominator column; no LLL basis vector of norm rank at most 200 matches all held-out controls."
 }

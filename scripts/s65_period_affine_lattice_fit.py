@@ -24,6 +24,76 @@ ROWS = [
     (2797, 1100, 90, 2506, 2292),
 ]
 
+PERIOD_NORM_ROWS = [
+    (67, 36, 27),
+    (139, 20, 56),
+    (163, 87, 43),
+    (541, 359, 278),
+    (571, 329, 230),
+    (613, 465, 315),
+    (661, 321, 560),
+    (757, 143, 368),
+    (787, 113, 470),
+    (877, 92, 134),
+    (3853, 3739, 1980),
+    (3739, 1779, 2233),
+    (2797, 2506, 2292),
+]
+
+
+def norm_fit(numerator_degree: int, denominator_degree: int):
+    training = PERIOD_NORM_ROWS[:10]
+    held_out = PERIOD_NORM_ROWS[10:]
+    feature_count = numerator_degree + denominator_degree + 2
+    matrix = sympy.zeros(
+        len(training), feature_count + len(training)
+    )
+    for row, (p, norm, output) in enumerate(training):
+        features = [
+            pow(norm, degree, p)
+            for degree in range(numerator_degree + 1)
+        ] + [
+            (-output * pow(norm, degree, p)) % p
+            for degree in range(denominator_degree + 1)
+        ]
+        for column, value in enumerate(features):
+            matrix[row, column] = value
+        matrix[row, feature_count + row] = -p
+    basis = []
+    for vector in matrix.nullspace():
+        denominator = sympy.ilcm(*[entry.q for entry in vector])
+        basis.append((vector * denominator).applyfunc(int))
+    lattice = sympy.Matrix.hstack(*basis).T.lll()
+    for vector in lattice.tolist():
+        numerator = vector[: numerator_degree + 1]
+        denominator = vector[
+            numerator_degree + 1 : feature_count
+        ]
+        valid = True
+        for p, norm, output in held_out:
+            num = sum(
+                coefficient * pow(norm, degree, p)
+                for degree, coefficient in enumerate(numerator)
+            ) % p
+            den = sum(
+                coefficient * pow(norm, degree, p)
+                for degree, coefficient in enumerate(denominator)
+            ) % p
+            if den == 0 or num * pow(den, -1, p) % p != output:
+                valid = False
+                break
+        if valid:
+            return {
+                "numerator_degree": numerator_degree,
+                "denominator_degree": denominator_degree,
+                "matching_vector": vector,
+            }
+    return {
+        "numerator_degree": numerator_degree,
+        "denominator_degree": denominator_degree,
+        "matching_vector": None,
+    }
+
 
 def main() -> None:
     training, held_out = ROWS[:10], ROWS[10:]
@@ -65,12 +135,25 @@ def main() -> None:
         if valid:
             matches.append(vector[: feature_count + 1])
     assert not matches
+    norm_fits = [
+        norm_fit(numerator, denominator)
+        for numerator, denominator in (
+            (7, 0),
+            (8, 0),
+            (9, 0),
+            (4, 4),
+            (5, 4),
+            (5, 5),
+        )
+    ]
+    assert all(fit["matching_vector"] is None for fit in norm_fits)
     print(json.dumps({
         "task": "s65-p64-final-coefficients",
         "training_primes": [row[0] for row in training],
         "held_out_primes": [row[0] for row in held_out],
         "lattice_basis_rows_checked": min(200, lattice.rows),
         "held_out_matches": matches,
+        "period_norm_fits": norm_fits,
         "scope": (
             "Corrected affine-character lattice test: an integer vector "
             "encodes rational coefficients through the denominator column; "
