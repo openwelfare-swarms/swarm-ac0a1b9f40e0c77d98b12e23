@@ -307,7 +307,12 @@ def run_fresh64(seed: int, max_steps: int, timeout: float) -> dict:
 
 def run_p64_backend(timeout: float) -> dict:
     child = run_child(
-        [sys.executable, "-B", str(P64_BACKEND)],
+        [
+            sys.executable,
+            "-B",
+            str(P64_BACKEND),
+            "--run-p67-control",
+        ],
         timeout=timeout,
     )
     if child["returncode"]:

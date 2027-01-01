@@ -1,0 +1,46 @@
+{
+  "stage": "collision_backend",
+  "method": "interval walk with 24-element endomorphism-orbit canonicalization at distinguished endpoints",
+  "public_inputs": {
+    "p": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f",
+    "a": 0,
+    "b": 7,
+    "G": [
+      "0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+      "0x483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8"
+    ],
+    "Q": [
+      "0x90e6900a58d33393bc1097b5aed31f2e4e7cbd3e5466af958665bc0121248483",
+      "0xd7319f127105f492fd15e009b103b4a83295722f28f07c95f9a5443ef8e77ce0"
+    ],
+    "range": [
+      "0x200000000000000000",
+      "0x400000000000000000"
+    ],
+    "dpbits": 16,
+    "backend": "orbit-endpoint",
+    "known_scalar_passed_to_solver": false
+  },
+  "public_input_sha256": "cf59b6fc03907eb8610545df535793607a64d9d670912b0b8d96353df80aa33e",
+  "binary_sha256": "9debaacd6b446bacc5d8192ca446f57ab610582e2038d9512abd8063af2d6438",
+  "source_sha256": "16f851b69d61fc1b8f9adf0ceb3b99040ccb9d16e2b8731cb9324f2e13810207",
+  "backend": "orbit-endpoint",
+  "dpbits": 16,
+  "found": true,
+  "t_hat": 970436974005023690481,
+  "t_hat_hex": "0x349b84b6431a6c4ef1",
+  "updates": 21145439232,
+  "updates_per_second": 25320261.0,
+  "dps": 322902,
+  "orbit_hits": 1,
+  "rejected_hits": 0,
+  "extra_orbit_group_adds_at_dp": 968706,
+  "group_add_charge": 21146407938,
+  "wall_seconds": 835.119,
+  "process_wall_seconds": 835.119,
+  "stdout": "found=1 t_hex=00000000000000349b84b6431a6c4ef1 updates=21145439232 dps=322902 orbit_hits=1 rejected=0 updates_per_second=25320261 wall=835.119",
+  "stderr": "final progress updates=21097938944 wall=830.107 updates_per_second=25415931 dps=322158 table_used=322158; progress logged every 5 s during run",
+  "returncode": 0,
+  "success_probability_note": "parallel collision search on width 2^69; exact first-hit event observed at 21.145b updates; no miss in this run",
+  "scope": "24-orbit endpoint canonicalization measured against matched plain-affine and plain-s24 backends; interval is not lambda/mu invariant."
+}

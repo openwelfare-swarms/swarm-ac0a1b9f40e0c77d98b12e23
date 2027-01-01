@@ -1,0 +1,91 @@
+{
+  "task": "s66-interval-benchmarks",
+  "width": "2^69 (Puzzle #70 interval [2^69,2^70))",
+  "parameters": "DPBITS=16; orbit-endpoint/plain-affine use 256 walks/thread x 8 threads and 1024 jump directions; s24 uses 1024 walks/thread and 16 jump directions",
+  "benchmarks": [
+    {
+      "name": "orbit-endpoint",
+      "binary_sha256": "9debaacd6b446bacc5d8192ca446f57ab610582e2038d9512abd8063af2d6438",
+      "source_sha256": "16f851b69d61fc1b8f9adf0ceb3b99040ccb9d16e2b8731cb9324f2e13810207",
+      "timeout_seconds": 10.0,
+      "found": false,
+      "updates": 293261312,
+      "updates_per_second": 29313977.0,
+      "dps": 4491,
+      "orbit_hits": 0,
+      "rejected_hits": 0,
+      "wall_seconds": 10.004,
+      "stdout": "found=0 t_hex= updates=293261312 dps=4491 orbit_hits=0 rejected=0 updates_per_second=29313977 wall=10.004",
+      "last_progress": "progress updates=147259392 wall=5.004 updates_per_second=29428623 dps=2229 table_used=2229",
+      "miss": true
+    },
+    {
+      "name": "plain-affine",
+      "binary_sha256": "84e9f8e72cb666a752135868a0c4e555c12a54247bb0057d631693f0d25df9d6",
+      "source_sha256": "2054b7db26e49e82817296c32058b43a16f6f2b745e4d107829dea0886a2f46e",
+      "timeout_seconds": 10.0,
+      "found": false,
+      "updates": 298113792,
+      "updates_per_second": 29809207.0,
+      "dps": 4574,
+      "orbit_hits": 0,
+      "rejected_hits": 0,
+      "wall_seconds": 10.001,
+      "stdout": "found=0 t_hex= updates=298113792 dps=4574 orbit_hits=0 rejected=0 updates_per_second=29809207 wall=10.001",
+      "last_progress": "progress updates=149028864 wall=5.001 updates_per_second=29802400 dps=2257 table_used=2257",
+      "miss": true
+    },
+    {
+      "name": "orbit-full",
+      "binary_sha256": "60e8ea84939d81eba9aee16662da4d0b0de75c71047324476f2acf85efc1fa9d",
+      "source_sha256": "03c6f7d3e008147b883e2ac628f93d0ff73589c60b6e0664395187abe059cd7c",
+      "timeout_seconds": 10.0,
+      "found": false,
+      "updates": 49757184,
+      "updates_per_second": 4975172.0,
+      "dps": 806,
+      "orbit_hits": 0,
+      "rejected_hits": 0,
+      "wall_seconds": 10.001,
+      "stdout": "found=0 t_hex= updates=49757184 dps=806 orbit_hits=0 rejected=0 updates_per_second=4975172 wall=10.001",
+      "last_progress": "progress updates=24313856 wall=5.001 updates_per_second=4861807 dps=408 table_used=408",
+      "miss": true
+    },
+    {
+      "name": "plain-s24",
+      "binary_sha256": "855fe0248bbfa3da84bf340144b8538996a2e7257db854eac7c24740d7cb74c8",
+      "source_sha256": "6e82fd428edaba563442535117a73613d9ce7ac4dbdf1a4a37fdab08805e4f1d",
+      "timeout_seconds": 10.0,
+      "found": false,
+      "updates": 141569024,
+      "updates_per_second": 14155486.851314869,
+      "dps": 0,
+      "orbit_hits": 0,
+      "rejected_hits": 0,
+      "wall_seconds": 10.001,
+      "stdout": "found=0 t=0 hex= updates=141569024 wall=10.001",
+      "last_progress": "progress updates=69009408 wall=5.001 updates_per_second=13799393 table_used=1052",
+      "miss": true
+    }
+  ],
+  "full_recovery": {
+    "backend": "orbit-endpoint",
+    "found": true,
+    "t_hat_hex": "0x349b84b6431a6c4ef1",
+    "updates": 21145439232,
+    "dps": 322902,
+    "orbit_hits": 1,
+    "rejected_hits": 0,
+    "wall_seconds": 835.119,
+    "updates_per_second": 25320261.0,
+    "group_add_charge": 21146407938
+  },
+  "comparison": {
+    "orbit_endpoint_vs_orbit_full_speedup": 5.892052978268892,
+    "orbit_endpoint_vs_s24_speedup": 2.0708561498382583,
+    "plain_affine_vs_orbit_endpoint_ratio": 1.0168939888299702,
+    "scaled_rho_wall_seconds": 1549.671892,
+    "full_recovery_wall_vs_scaled_rho": 0.5389005274672686,
+    "interval_lambda_mu_invariance": "false; [2^69,2^70) is not invariant under scalar lambda or mu, so orbit canonicalization gives no state-space reduction on this interval"
+  }
+}

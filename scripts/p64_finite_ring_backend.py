@@ -251,7 +251,7 @@ def run_p67_control() -> dict:
         [sys.executable, "-B", str(P67_EDGE_CONTROL)],
         capture_output=True,
         text=True,
-        timeout=30,
+        timeout=120,
         cwd=ROOT,
         env={
             "OMP_NUM_THREADS": "1",
