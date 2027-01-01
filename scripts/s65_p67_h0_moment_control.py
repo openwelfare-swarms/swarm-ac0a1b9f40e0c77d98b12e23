@@ -139,6 +139,13 @@ def main() -> None:
     moment_total = (
         moment_formation_gates + contracted_gates + final_contraction_gates
     )
+    # Even if every offset tensor and scalar weight were free and shared,
+    # materializing O still costs one scale multiply and one accumulation
+    # for each of its 6^4 entries at each offset.
+    shared_materialization_per_offset = 6**4 + (6**4 - 1)
+    shared_materialization_gates = (
+        4096 * shared_materialization_per_offset
+    )
 
     result = {
         "task": "s65-p64-final-coefficients",
@@ -157,12 +164,23 @@ def main() -> None:
         "final_contraction_gates": final_contraction_gates,
         "moment_total_gates": moment_total,
         "moment_to_direct_ratio": moment_total / direct_gates,
+        "shared_tensor_materialization_per_offset": (
+            shared_materialization_per_offset
+        ),
+        "shared_tensor_materialization_gates": (
+            shared_materialization_gates
+        ),
+        "shared_tensor_materialization_to_direct_ratio": (
+            shared_materialization_gates / direct_gates
+        ),
         "scope": (
             "Executed weighted four-form V2 moment contraction for one "
             "full 64x64 digit cell on p67. It is exact on all 81 value "
             "outputs, but the unoptimized moment construction is more "
-            "expensive than direct summation; it is an H0 building-block "
-            "control, not a gate improvement."
+            "expensive than direct summation. Even with every offset "
+            "tensor and weight shared for free, materializing the 1296 "
+            "entries costs 9.596x direct. A cheaper H0 route must avoid "
+            "materializing this four-form moment."
         ),
     }
     assert mismatches == 0

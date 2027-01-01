@@ -21,5 +21,8 @@
   "final_contraction_gates": 104976,
   "moment_total_gates": 11198096,
   "moment_to_direct_ratio": 10.125593171296297,
-  "scope": "Executed weighted four-form V2 moment contraction for one full 64x64 digit cell on p67. It is exact on all 81 value outputs, but the unoptimized moment construction is more expensive than direct summation; it is an H0 building-block control, not a gate improvement."
+  "shared_tensor_materialization_per_offset": 2591,
+  "shared_tensor_materialization_gates": 10612736,
+  "shared_tensor_materialization_to_direct_ratio": 9.596296296296297,
+  "scope": "Executed weighted four-form V2 moment contraction for one full 64x64 digit cell on p67. It is exact on all 81 value outputs, but the unoptimized moment construction is more expensive than direct summation. Even with every offset tensor and weight shared for free, materializing the 1296 entries costs 9.596x direct. A cheaper H0 route must avoid materializing this four-form moment."
 }

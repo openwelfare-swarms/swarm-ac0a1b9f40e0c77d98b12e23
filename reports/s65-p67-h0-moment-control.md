@@ -70,6 +70,28 @@ It is a concrete \(H_0\) building-block control: any successful moment
 route must beat it by sharing the offset moments across centers or by a
 cheaper contraction order.
 
+## Sharing does not rescue materialization
+
+Grant every offset tensor \(V_2(F(L_i\eta))\) and every scalar weight for
+free, shared across all centers. For each offset, multiplying the rank-one
+tensor by its weight and accumulating it into the 1,296-entry moment still
+takes
+
+```text
+1,296 multiplies + 1,295 additions = 2,591 gates.
+```
+
+For the cell:
+
+```text
+4,096 * 2,591 = 10,612,736 gates
+ratio to direct = 9.5963x.
+```
+
+Thus sharing offset tensors across centers cannot make a materialized
+four-form \(V_2\) moment beat direct enumeration. A cheaper \(H_0\) route
+must avoid forming the 1,296-entry moment itself.
+
 Reproduction:
 
 ```sh
