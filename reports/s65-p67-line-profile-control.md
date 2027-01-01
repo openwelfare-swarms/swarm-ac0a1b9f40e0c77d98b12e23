@@ -39,6 +39,13 @@ The remaining p64 problem is to contract this spatial line-profile
 sum recursively with the radix/K-law, since its direct schedule has
 `r+1` directions and `r` profile bins.
 
+The direction contributions themselves do not collapse to a small
+symmetry class. For coordinate 80 at p67, the 74 directions give
+**44 distinct** inner-product values, and the 73 finite slopes have
+Berlekamp–Massey order **37**. Thus selecting only the four form-aligned
+directions cannot replace the incidence average; the collapse must
+come from the radix/K recurrence over all slopes and bins.
+
 Reproduction:
 
 ```sh

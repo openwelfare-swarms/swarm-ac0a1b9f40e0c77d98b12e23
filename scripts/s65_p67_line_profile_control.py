@@ -30,6 +30,42 @@ def pair_square_zero(values, derivatives):
     ) % P
 
 
+def berlekamp_massey(sequence):
+    connection = [1]
+    previous = [1]
+    length = 0
+    shift = 1
+    last_discrepancy = 1
+    for position in range(len(sequence)):
+        discrepancy = sequence[position]
+        for index in range(1, length + 1):
+            discrepancy = (
+                discrepancy
+                + connection[index] * sequence[position - index]
+            ) % P
+        if discrepancy == 0:
+            shift += 1
+            continue
+        saved = connection[:]
+        factor = discrepancy * pow(last_discrepancy, -1, P) % P
+        if len(connection) < len(previous) + shift:
+            connection += [0] * (
+                len(previous) + shift - len(connection)
+            )
+        for index in range(len(previous)):
+            connection[index + shift] = (
+                connection[index + shift] - factor * previous[index]
+            ) % P
+        if 2 * length <= position:
+            length = position + 1 - length
+            previous = saved
+            last_discrepancy = discrepancy
+            shift = 1
+        else:
+            shift += 1
+    return length
+
+
 def main() -> None:
     table = json.loads(TABLE.read_text())
     frames = np.asarray(table["F"], dtype=np.int64) % P
@@ -119,6 +155,20 @@ def main() -> None:
             )
         )
     assert mismatches == 0
+    direction_values = [
+        int(
+            profile_p[direction, :, 8]
+            @ profile_q[direction, :, 8]
+            % P
+        )
+        for direction in range(R + 1)
+    ]
+    distinct_direction_values = len(set(direction_values))
+    finite_slope_order = berlekamp_massey(
+        direction_values[:R]
+    )
+    assert distinct_direction_values == 44
+    assert finite_slope_order == 37
     print(json.dumps({
         "task": "s65-p64-final-coefficients",
         "p": P,
@@ -126,6 +176,10 @@ def main() -> None:
         "projective_directions": R + 1,
         "selected_outputs": 5 * 81,
         "mismatches": mismatches,
+        "coordinate80_distinct_direction_values": (
+            distinct_direction_values
+        ),
+        "coordinate80_finite_slope_bm_order": finite_slope_order,
         "scope": (
             "Advisor root-free line-profile identity executed on the "
             "actual p67 S133 selector for value and all four variations."
