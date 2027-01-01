@@ -1,0 +1,22 @@
+{
+  "task": "s65-p64-final-coefficients",
+  "p": 67,
+  "r": 73,
+  "cyclotomic_factor_degrees": [
+    36,
+    36
+  ],
+  "nonzero_fourier_frequencies": 72,
+  "coordinate_ratios_in_Fp": 0,
+  "sample_ratio_coordinates": [
+    53,
+    21,
+    20,
+    23,
+    61,
+    62,
+    0,
+    31
+  ],
+  "scope": "Actual p67 frequency-field seam: every nonzero Fourier vector is nonzero, while coordinate ratios are not base-field scalars."
+}
