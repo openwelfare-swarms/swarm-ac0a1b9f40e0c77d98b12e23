@@ -29,10 +29,15 @@ For the 81 value coordinates:
 ```text
 coordinate rank histogram   {16: 81}
 row unfolding rank          16
+column unfolding rank       16
+coordinate unfolding rank   81
+tensor mode ranks           (16, 16, 81)
 ```
 
 Thus every output coordinate, and the combined row space of all 81
-coordinates, has the maximum possible rank 16.
+coordinates, has the maximum possible rank 16. The third unfolding also
+has the maximum possible rank 81, so the four-form output coordinates
+themselves do not collapse linearly.
 
 For coordinate 80, the two-dimensional Walsh transform over the leading
 digits was also full:
@@ -43,9 +48,10 @@ nonzero entries             256
 Walsh rank                   16
 ```
 
-Consequently, neither the exposed \(H_0\) block nor its character
-transform admits linear compression on this control. Compression must
-occur before exposing all block rows, or must be nonlinear.
+Consequently, the exposed \(H_0\) tensor has no single-mode linear
+compression in either leading-digit mode or in its 81-coordinate mode,
+and its character transform is dense. Compression must occur before
+exposing the block or must be nonlinear.
 
 Reproduction:
 

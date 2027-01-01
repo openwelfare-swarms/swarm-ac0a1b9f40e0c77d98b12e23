@@ -24,8 +24,15 @@
     "16": 81
   },
   "row_unfolding_rank": 16,
+  "column_unfolding_rank": 16,
+  "coordinate_unfolding_rank": 81,
+  "tensor_mode_ranks": [
+    16,
+    16,
+    81
+  ],
   "coordinate80_walsh_nonzero": 256,
   "coordinate80_walsh_entries": 256,
   "coordinate80_walsh_rank": 16,
-  "scope": "Exact signed-K smaller control. The q=1 H0 block is full rank in every output coordinate and its Walsh transform is dense. It rules out rank compression of an exposed H0 block on this control, not unrestricted nonlinear sums."
+  "scope": "Exact signed-K smaller control. The q=1 H0 block is full rank in every output coordinate and its Walsh transform is dense. All three tensor unfoldings are full rank (16,16,81), so no single-mode linear compression exists on this control; unrestricted nonlinear sums remain open."
 }

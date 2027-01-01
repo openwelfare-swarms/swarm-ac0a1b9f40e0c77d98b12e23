@@ -150,7 +150,15 @@ def main() -> None:
     }
     assert rank_histogram == {"16": 81}
     row_unfolding_rank = rank_mod_p(h0.reshape(LEADING, -1))
+    column_unfolding_rank = rank_mod_p(
+        h0.transpose(1, 0, 2).reshape(LEADING, -1)
+    )
+    coordinate_unfolding_rank = rank_mod_p(
+        h0.transpose(2, 0, 1).reshape(81, -1)
+    )
     assert row_unfolding_rank == 16
+    assert column_unfolding_rank == 16
+    assert coordinate_unfolding_rank == 81
 
     coordinate = h0[:, :, 80]
     walsh = np.asarray(
@@ -179,14 +187,22 @@ def main() -> None:
         "total_points": (LEADING * LOWER) ** 2,
         "coordinate_rank_histogram": rank_histogram,
         "row_unfolding_rank": row_unfolding_rank,
+        "column_unfolding_rank": column_unfolding_rank,
+        "coordinate_unfolding_rank": coordinate_unfolding_rank,
+        "tensor_mode_ranks": [
+            row_unfolding_rank,
+            column_unfolding_rank,
+            coordinate_unfolding_rank,
+        ],
         "coordinate80_walsh_nonzero": walsh_nonzero,
         "coordinate80_walsh_entries": LEADING * LEADING,
         "coordinate80_walsh_rank": walsh_rank,
         "scope": (
             "Exact signed-K smaller control. The q=1 H0 block is full "
             "rank in every output coordinate and its Walsh transform "
-            "is dense. It rules out rank compression of an exposed H0 "
-            "block on this control, not unrestricted nonlinear sums."
+            "is dense. All three tensor unfoldings are full rank "
+            "(16,16,81), so no single-mode linear compression exists "
+            "on this control; unrestricted nonlinear sums remain open."
         ),
     }
     print(json.dumps(result, indent=2))
