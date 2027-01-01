@@ -4,6 +4,9 @@
 #include <string.h>
 #include <pthread.h>
 #include <time.h>
+#ifndef DPBITS
+#define DPBITS 30
+#endif
 typedef unsigned __int128 u128;
 typedef __int128 i128;
 typedef struct { uint64_t v[4]; } Fp;
@@ -43,7 +46,6 @@ static Aff jmulG_aff(u128 k){return jaff(jmul_known(k));}
 static Jac jQplus(u128 k){Jac r=jfrom(Q);for(int i=0;i<70;i++)if((k>>i)&1)r=jadd_aff(r,GB[i]);return r;}
 static uint64_t rst[64];static u128 rnd128(int id){uint64_t a=rst[id];a^=a<<13;a^=a>>7;a^=a<<17;rst[id]=a;uint64_t b=(uint64_t)(a*0x9e3779b97f4a7c15ULL);b^=b<<13;b^=b>>7;b^=b<<17;return ((u128)b<<64)|a;}
 #define NW 1024
-#define DPBITS 30
 #define TABBITS 21
 #define TSIZE (1<<TABBITS)
 typedef struct{Fp x,y;u128 st,sm;uint8_t typ,used;} Entry;static Entry *table;static pthread_mutex_t lock=PTHREAD_MUTEX_INITIALIZER;
