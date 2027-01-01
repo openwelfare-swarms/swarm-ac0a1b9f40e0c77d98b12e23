@@ -1,0 +1,18 @@
+{
+  "task": "s65-p64-final-coefficients",
+  "control": "p67-r73-full-plane",
+  "moment_shape": [
+    6,
+    6,
+    6,
+    6
+  ],
+  "moment_entries": 1296,
+  "output_square_shape": [
+    81,
+    81
+  ],
+  "S_support": 6,
+  "mismatches": 0,
+  "scope": "Full-period sum-square equals the fourfold K contraction of the degree-two moment sum. It reduces the terminal output to 1296 moment values but does not itself compute those values."
+}
