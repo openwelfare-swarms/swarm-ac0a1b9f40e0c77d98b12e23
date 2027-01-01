@@ -19,6 +19,18 @@ These controls were held out from the earlier low-degree and monomial
 fitting checks. Any proposed map from cubic-period data to `S0000` must
 reproduce them before it can be used at p64.
 
+The held-out rows also reject the affine-character ansatz
+
+```text
+x = (a + b(L-1) + cN + d*rho) /
+    (1 + e(L-1) + fN + g*rho),
+```
+
+on the ten-prime training block. Thus the missing coefficient row is not
+a low-complexity rational function of the two branch norms and the
+quadratic Frobenius character alone; the actual K/forms frequency action
+must be retained.
+
 Reproduction:
 
 ```sh
