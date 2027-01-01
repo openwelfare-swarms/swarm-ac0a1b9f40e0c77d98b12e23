@@ -241,16 +241,66 @@ def main() -> None:
     reconstructed = np.zeros((6,) * 4, dtype=np.int64)
     reconstruction_multiplications = 0
     independent_nonzero_reps = 0
+    representative_values = []
     for orbit in nonzero_orbit_list:
         start = next(iter(orbit))
         representative = int(normalized_moment[start])
         if representative:
             independent_nonzero_reps += 1
+            representative_values.append([list(start), representative])
         for index, coefficient in orbit.items():
             if representative and coefficient != 1:
                 reconstruction_multiplications += 1
             reconstructed[index] = representative * coefficient % p
     assert np.array_equal(reconstructed, normalized_moment)
+
+    # Exact RREF pivot minor in the 36x36 pair unfolding.  Count how many
+    # independent orbit parameters that just one invertible minor already
+    # touches.
+    unfolding = normalized_moment.reshape(36, 36)
+    work = unfolding.copy() % p
+    row_labels = list(range(36))
+    pivot_rows = []
+    pivot_columns = []
+    rank = 0
+    for column in range(36):
+        nz = np.nonzero(work[rank:, column])[0]
+        if not len(nz):
+            continue
+        swap = rank + int(nz[0])
+        work[[rank, swap]] = work[[swap, rank]]
+        row_labels[rank], row_labels[swap] = (
+            row_labels[swap],
+            row_labels[rank],
+        )
+        pivot_columns.append(column)
+        pivot_rows.append(row_labels[rank])
+        inverse = pow(int(work[rank, column]), -1, p)
+        work[rank] = work[rank] * inverse % p
+        below = np.nonzero(work[rank + 1:, column])[0] + rank + 1
+        if len(below):
+            work[below] = (
+                work[below] - work[below, column][:, None] * work[rank]
+            ) % p
+        rank += 1
+    orbit_label = {}
+    for orbit_number, orbit in enumerate(nonzero_orbit_list):
+        for index, coefficient in orbit.items():
+            orbit_label[index] = (orbit_number, int(coefficient))
+    pivot_orbit_ids = set()
+    pivot_coefficient_pairs = set()
+    for rrow in pivot_rows:
+        ra, rb = divmod(int(rrow), 6)
+        for column in pivot_columns:
+            cc, dd = divmod(int(column), 6)
+            key = (ra, rb, cc, dd)
+            if key in orbit_label:
+                oid, coefficient = orbit_label[key]
+                pivot_orbit_ids.add(oid)
+                pivot_coefficient_pairs.add((oid, coefficient))
+    assert rank == 25
+    assert len(pivot_orbit_ids) == 40
+    assert len(pivot_coefficient_pairs) == 54
 
     K_tensor = np.asarray(fp.load_fixture("p67")["K"], dtype=np.int64) % p
     actual_B2 = np.einsum(
@@ -290,8 +340,14 @@ def main() -> None:
             "independent_nonzero_representatives": (
                 independent_nonzero_reps
             ),
+            "representative_values": representative_values,
             "terminal_replay_mismatches": int(
                 np.count_nonzero(actual_terminal - reconstructed_terminal)
+            ),
+            "unfolding_rank": rank,
+            "orbit_parameters_in_pivot_minor": len(pivot_orbit_ids),
+            "coefficient_instances_in_pivot_minor": len(
+                pivot_coefficient_pairs
             ),
         },
         "scope": (

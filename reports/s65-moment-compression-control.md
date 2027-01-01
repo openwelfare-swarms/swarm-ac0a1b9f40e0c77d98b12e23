@@ -60,6 +60,21 @@ charged fourfold K contraction.  For p64 the corresponding upper bound
 is 55 representative scalars, 199 reconstructed entries, and at most 144
 reconstruction multiplications (`199 - 55`).
 
+## What the rank-25 unfolding does and does not save
+
+An invertible 25×25 RREF pivot minor was extracted from the p67 36×36
+pair unfolding.  That minor alone touches:
+
+```text
+40 independent orbit parameters
+54 orbit-character coefficient instances
+```
+
+Thus rank 25 does not reduce the moment input to 25 scalar unknowns.  A
+rank factorization saves terminal evaluation work but still requires
+40 of the 52 actual nonzero orbit scalars even for the chosen pivot
+block.  This rules out the tempting “rank = number of inputs” shortcut.
+
 Reproduction:
 
 ```sh
