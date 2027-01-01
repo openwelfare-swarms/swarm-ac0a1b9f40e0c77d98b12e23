@@ -1,0 +1,11 @@
+{
+  "task": "s65-p64-final-coefficients",
+  "p": 613,
+  "r": 661,
+  "order_of_p_mod_r": 165,
+  "frobenius_orbit_count": 4,
+  "cyclotomic_factor_degree": 165,
+  "K_frequency_equation_checks": 36,
+  "K_frequency_equation_mismatches": 0,
+  "scope": "Small-prime control matching the p64 four-orbit Frobenius frequency type, using the same signed K tensor."
+}
