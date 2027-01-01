@@ -1,0 +1,118 @@
+{
+  "N": 128,
+  "all_checks_passed": true,
+  "charged_direct_four_term": {
+    "coefficient_A": 108,
+    "inner_M": 177390,
+    "inner_full_A": 139968,
+    "inner_rect_A": 33048,
+    "outer_A": 14580,
+    "outer_M": 14580,
+    "projection_core_gates": 422192,
+    "shared_feeder": 892,
+    "shared_generation_check_stage": 2158,
+    "total_A": 203464,
+    "total_M": 218728,
+    "total_with_shared_stages": 425242,
+    "uniform_A": 15562,
+    "uniform_M": 26758,
+    "uniform_core": 42320,
+    "vs_253538": 0.596,
+    "vs_46571": 0.11
+  },
+  "charged_matrix_extension": {
+    "T_M": 101898,
+    "rectangle_apply_A": 103591,
+    "rectangle_apply_M": 67747,
+    "reflection_A": 198,
+    "reflection_M": 0,
+    "stripe_s_apply_A": 281906,
+    "stripe_s_apply_M": 278196,
+    "total_A": 401257,
+    "total_M": 447959,
+    "total_gates": 849216,
+    "uniform_shared_A": 15562,
+    "vs_253538": 0.299
+  },
+  "instance": "reports/s12-p67-instance.json",
+  "p": 67,
+  "r": 73,
+  "rank_obstruction": {
+    "rectangle": {
+      "dest_nonzero": 38495,
+      "groups": 96,
+      "pair_sum_A": 34425,
+      "rank_avg": 369.021,
+      "rank_max": 405,
+      "rank_min": 280,
+      "terms_unique": 67747,
+      "unique_rows": 37076
+    },
+    "reflection": {
+      "R": "R(s,t)=(t,-s)",
+      "R_inv": "R^{-1}(s,t)=(-t,s)",
+      "reflection_A": 198,
+      "reflection_M": 0,
+      "stripe_t_equals_U_Rinv_stripe_s": true
+    },
+    "stripe_s": {
+      "dest_nonzero": 88032,
+      "groups": 219,
+      "pair_sum_A": 1215,
+      "rank_avg": 375.648,
+      "rank_max": 405,
+      "rank_min": 218,
+      "terms_unique": 278196,
+      "unique_rows": 85537
+    },
+    "stripe_t": {
+      "dest_nonzero": 88032,
+      "groups": 219,
+      "pair_sum_A": 1215,
+      "rank_avg": 375.726,
+      "rank_max": 405,
+      "rank_min": 218,
+      "terms_unique": 278196,
+      "unique_rows": 85537
+    }
+  },
+  "seven_unit_checks": [
+    {
+      "mismatches": 0,
+      "nonzero": 399,
+      "unit": 1
+    },
+    {
+      "mismatches": 0,
+      "nonzero": 397,
+      "unit": 6
+    },
+    {
+      "mismatches": 0,
+      "nonzero": 397,
+      "unit": 19
+    },
+    {
+      "mismatches": 0,
+      "nonzero": 397,
+      "unit": 25
+    },
+    {
+      "mismatches": 0,
+      "nonzero": 397,
+      "unit": 48
+    },
+    {
+      "mismatches": 0,
+      "nonzero": 397,
+      "unit": 54
+    },
+    {
+      "mismatches": 0,
+      "nonzero": 397,
+      "unit": 67
+    }
+  ],
+  "split": "n(s)n(t)=4-2*I_C(s)-2*I_C(t)+I_C(s)I_C(t), C={55..72}",
+  "task": "s15-p67-boundary-four-term"
+}

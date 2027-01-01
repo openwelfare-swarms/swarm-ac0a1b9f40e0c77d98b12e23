@@ -1,0 +1,118 @@
+{
+  "worker": "pipeline-heron",
+  "task": "s66-pipeline-break-rho",
+  "swarm": 8,
+  "frozen_cedar_commit": "c63962273f8cd15f53e3c3e3902c6132ea8a091e",
+  "worktree": "/home/majorplayer/Projects/owf-curve-research-worktrees/pipeline-heron",
+  "handoff": {
+    "path": "reports/PIPELINE-HANDOFF.md",
+    "sha256": "3203ae877388101f7a6cedcf31c819bab088fa4a375407733f97367e41b8470f"
+  },
+  "bundle": [
+    {
+      "path": "artifacts/pipeline-handoff/advisor/s133-active-column.zip",
+      "bytes": 1152821,
+      "sha256": "27a2ed6f5c86b46bfd6bf0aaf13a3140f57026fff1947fb6267eb86b2fddee4b"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/advisor/s133-cR-signed-minor.zip",
+      "bytes": 11073,
+      "sha256": "0b72058970b71369c3f22a73309043fcaa6bdc9ea36b7ef4e2fb00ffac252a27"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/advisor/s133-final-only-audit.zip",
+      "bytes": 9246,
+      "sha256": "3b1f6abcf64dd9551d3ad767bf34707a7ed04b7eb9b5585be3b26fcd7744ba77"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/advisor/s133-mixed-child-check.zip",
+      "bytes": 23700,
+      "sha256": "c5eb31e6b53de8675665cb16621c3a074da24a389f5a8224b4de2ba5af1c4ace"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/advisor/s133-profile-cut.zip",
+      "bytes": 23244,
+      "sha256": "ac7101cf67d87be7abb1fdc2bb3fd8e59e4d523cf92783fa9087a588abd96e9c"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/advisor/s133-selector-first-rank.zip",
+      "bytes": 15193,
+      "sha256": "5cf31f50c213589f6aa4588eee98054776b406930266ff5d708bc16040b61c72"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/advisor/s15-64bit-alignment.json",
+      "bytes": 1106,
+      "sha256": "87ef7089069a079788b4b7ddc79046d19b6804a3bb62b70364afafd547c1912e"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/advisor/s15-frequency-row-check.zip",
+      "bytes": 27343,
+      "sha256": "6cdbdc6012ffad6d781814a4d8cbd37a0a001ff2da8f19894a02bfd1b6e83742"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/advisor/s15-fused-accumulator-rank.zip",
+      "bytes": 15110,
+      "sha256": "522048974be9441724935b33b05ced7318a02abc04ce5c46ad83088e36b51f1a"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/advisor/s15-fused-obstructions.zip",
+      "bytes": 10923,
+      "sha256": "24d3bcd18b780334a84b611cc17726d4b3aaae2715d4672550ac3f1b54b120a4"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/advisor/s15-large-cycle-obstruction.zip",
+      "bytes": 15447,
+      "sha256": "22841a050970d43114d980e7b66c7dc9e5c7f5e500e70636f55c682430b54483"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/advisor/s15-nonlinear-transport.zip",
+      "bytes": 274570,
+      "sha256": "584da536c595e91d3d2156be3b1098a78ac08d588639414b0a7e5164a4a21e4d"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/advisor/s15-p64-K-seed.json",
+      "bytes": 6482,
+      "sha256": "12f9ea05d0493a631c73731ae465dea878edcbde67c6ed8f1a0187a86914ca7a"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/gln/s10-gln-mechanism-transfer.json",
+      "bytes": 25017,
+      "sha256": "c118f26b1f9e1290840769a9f8c8db7e662a8ff8d96735be10b504cfe80fc38a"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/gln/s10-gln-mechanism-transfer.md",
+      "bytes": 12184,
+      "sha256": "7fc78b723cfcd40afab2a7c420d7546161c307828927c536331a2f4d92864fc5"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/gln/s11-digit-fourier-witness.json",
+      "bytes": 5507,
+      "sha256": "c5798173dc45ad25ad9a861df7e4d45662c561c42b94dd7e97b70b4e5fa66fc0"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/gln/s11-digit-fourier-witness.md",
+      "bytes": 7520,
+      "sha256": "6855e18ed68578dde8b6c16395f79438e8ce5e70ecba3af3df2a5a801aa9ca21"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/gln/s15-p67-boundary-four-term.json",
+      "bytes": 2541,
+      "sha256": "5c4a41c5b424815e68ad7817413b569e984a48ca6ab7e3afc7b1188a1d1696ac"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/gln/s15-p67-boundary-four-term.md",
+      "bytes": 3166,
+      "sha256": "1830113a9d3296d9b28da5daa4ce837bbc253938fddc6aea991f7c8beaa8734f"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/ledger/ADVISOR-FRAMING-NOTES.md",
+      "bytes": 45099,
+      "sha256": "38d536d9eac4fc5bfce4c76b83d7ae55a396f0fc0de86bbfc13650edd2d9716c"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/ledger/BREAKTHROUGH-LEDGER.md",
+      "bytes": 94438,
+      "sha256": "52694afce18d16c8f5d1156a91e807be60dcd8d211af61d308d026620d56cbba"
+    }
+  ]
+}

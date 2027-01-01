@@ -1,0 +1,173 @@
+{
+  "all_checks_passed": true,
+  "carry_formula": {
+    "N31_cases": [],
+    "N31_note": "31 prime; no e,N' with e prime, N=31, 1<N'",
+    "N93_e31_Np3_constant_K": 0,
+    "N93_y_values_checked": 30
+  },
+  "charged_factorized_scalar_circuit": {
+    "runtime_per_frequency": {
+      "field_ops": 3,
+      "memory": "one F37 scalar",
+      "operations": "zero-frequency branch; word_sum=3 or 3q; (word_sum-3)*(3k)^(-1)"
+    },
+    "setup": {
+      "field_ops": 4,
+      "inverse_of": 19,
+      "inverse_value": 2,
+      "inversions_in_F37": 1,
+      "memory": "two F37 constants plus one index",
+      "operations": "compute qq=37^6, q-1, k=(q-1)/31, g=3k mod 37"
+    },
+    "target_comparison": "factorizes one scalar 31-state character sum; no charged replacement of the 253,538-gate 405-output K-law circuit"
+  },
+  "charged_target_claim": "scalar 31-state uniform character sum is factorizable; the 405-output K-law target still needs an explicit Src-to-K/L mapping",
+  "dwork_parameter_31_5_2": {
+    "N": 31,
+    "all_pass": true,
+    "checks": {
+      "n_positive": true,
+      "neg_one_not_in_powers": true,
+      "odd_N": true,
+      "one_lt_n": true,
+      "one_minus_u_is_unit": true,
+      "orderOf_u_mod_N_is_n": true,
+      "three_le_N": true,
+      "three_le_n": true
+    },
+    "n": 5,
+    "powers": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "u": 2
+  },
+  "dwork_parameter_93_10_2": {
+    "N": 93,
+    "all_pass": true,
+    "checks": {
+      "n_positive": true,
+      "neg_one_not_in_powers": true,
+      "odd_N": true,
+      "one_lt_n": true,
+      "one_minus_u_is_unit": true,
+      "orderOf_u_mod_N_is_n": true,
+      "three_le_N": true,
+      "three_le_n": true
+    },
+    "n": 10,
+    "powers": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      35,
+      47,
+      64,
+      70
+    ],
+    "u": 2
+  },
+  "free_digit_word_31_state": {
+    "i": 1,
+    "k": 82765368,
+    "multiplier_3k_mod37": 19,
+    "multiplier_inverse_mod37": 2,
+    "nonzero_character_recovered": 0,
+    "q_mod_31": 1,
+    "qq": 2565726409,
+    "recovery_formula_in_F37": "(word_sum - 3*F(0)) * (3*k)^(-1)",
+    "scope": "multiplicity/character-sum recovery; arbitrary F table requires its additive Fourier coefficients",
+    "toy_check_pass": true,
+    "word_cardinality": 7697179227,
+    "word_sum_formula": "3*k*sum_{x in F31} F(x) + 3*F(0)",
+    "zero_character_recovered": 31
+  },
+  "gln_commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+  "gln_files": {
+    "AnabelianGeometry/Foundations/Assembly/KummerReduction/Statements.lean": {
+      "present": true,
+      "sha256": "24691aae397bdb7cd8beb66e5619f13e32d0fdb099a4ef4f8f2df112dbbd85c0"
+    },
+    "AnabelianGeometry/Foundations/Combinatorics/DigitBoxes/PrescribedPlaces.lean": {
+      "present": true,
+      "sha256": "2683afc5e903e226d43b8cc75a0e045ce21e5d50d9bf4f63bca2e8a69f877831"
+    },
+    "AnabelianGeometry/Foundations/Combinatorics/DigitFourier/Phase.lean": {
+      "present": true,
+      "sha256": "322ea9a78e8b4357108773d8f600a6c2068e7ee0ae3925fb1cfcd57da278327c"
+    },
+    "AnabelianGeometry/Foundations/Combinatorics/DigitFourier/ProductFormula.lean": {
+      "present": true,
+      "sha256": "88f930dafdf6764bf6f470aaeb144fa38624697c04e7eccf723b54ba366b5902"
+    },
+    "AnabelianGeometry/Foundations/Combinatorics/DigitPatterns/Defs.lean": {
+      "present": true,
+      "sha256": "aa261965f782609e21cfd557f7b1ea7e5baf488a0fe46bae4272b45a8bb33e8e"
+    },
+    "AnabelianGeometry/Foundations/Combinatorics/DigitPatterns/Reduction.lean": {
+      "present": true,
+      "sha256": "36e90e98f4639c5b0388330e5bdf1a91da276e24fe5edd362bd6b15cf21a78f0"
+    },
+    "AnabelianGeometry/Foundations/Combinatorics/DigitSums/Defs.lean": {
+      "present": true,
+      "sha256": "c0d577a9ed656d731581c64f2bdbf6841ac81d891c911892d5e1364142bd2f43"
+    },
+    "Functoriality/SmallRank/EtaleCohomology/DworkFamilyAllRanks/JacobiAndGaussSums.lean": {
+      "present": true,
+      "sha256": "fa81b619079fca17e837edd31cf75a5266f727d256060edf7b6946c436aad04e"
+    },
+    "Functoriality/SmallRank/GaloisRepresentations/DworkMonodromy/CharacterSums.lean": {
+      "present": true,
+      "sha256": "2518a54cd170477fb14d152565f8e79fa83f153386654bca039529936b05fd45"
+    },
+    "Reciprocity/RegularWeight/Families/Monodromy/BurnsideAdjointAction.lean": {
+      "present": true,
+      "sha256": "c60cd9f04ae78d931fb6159e20bd69f28222cecc76c9d3f6fea42db16ce51a9d"
+    },
+    "Reciprocity/RegularWeight/Families/Monodromy/Statement.lean": {
+      "present": true,
+      "sha256": "87050f57ba772a57750a655fd71c21faaf5fdf69ad3e374702d10e3d4f3846ba"
+    },
+    "Reciprocity/RegularWeight/GaloisRepresentations/JacobiSums/SumsOverZMod.lean": {
+      "present": true,
+      "sha256": "a6785be4bf1a42096834ab2916e1602da29c947b30f4a9d27bcdafa2d371e48e"
+    }
+  },
+  "src_witness": {
+    "J": 0,
+    "K": "F_{37^6} (same field)",
+    "ProductFormula_parameters": {
+      "P": "empty (one free position)",
+      "frequency": [
+        1
+      ],
+      "i": 1,
+      "ta": 0
+    },
+    "cw": [
+      1,
+      1,
+      1
+    ],
+    "h": "h(Sum.inr 0)=1 in K (the unique Idx 0 1 point)",
+    "k": "F_{37^6}",
+    "la": "empty (J=0)",
+    "qq": 2565726409,
+    "s": "s(0,0,n)=1 and s(0,1,n)=s(0,2,n)=0 for all n>=1",
+    "t": 1,
+    "theorem_surface": "ProductFormula consumes Src; SrcAx valuation/place axioms are not asserted"
+  },
+  "std_witness": {
+    "N31_Q_mod": 1,
+    "N93_Q_mod": 1,
+    "Q": 2565726409
+  },
+  "task": "s11-digit-fourier-witness"
+}
