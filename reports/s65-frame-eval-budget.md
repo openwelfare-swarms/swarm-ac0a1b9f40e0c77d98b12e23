@@ -1,9 +1,9 @@
 # s65-frame-eval-budget
 
 **Status: one p64 frame value+tangent pair from K and the public seed can
-be evaluated in 16,320 gates by a bit-specialized Lucas ladder using
+be evaluated in 15,872 gates by a bit-specialized Lucas ladder using
 the second-factor reflection symmetry. The remaining 4,423,756-gate
-setup margin covers at most 271 distinct frame points.**
+setup margin covers at most 278 distinct frame points.**
 
 The supplied p64 K has 48 nonzeros.  A fixed output-column slice costs:
 
@@ -24,35 +24,37 @@ The K tensor obeys
 K(x,y)[i,j] = J_j K(y,x)[i,j],   J=(-1,-1,+1).
 ```
 
-Consequently the two derivative contractions for doubling are equal in
-column 2 (`J_2=+1`).  Per bit of a bit-specialized Lucas ladder:
+The two first-variation legs combine by half-sum and half-difference.
+For the sum-output tangent, column 2 of `(K(dV,V)+K(V,dV))/2` equals
+one K slice because the two terms are equal when `J_2=+1`.  Extraction
+of the isolated first derivative needs one multiplication per component,
+six gates total.  Per bit of a bit-specialized Lucas ladder:
 
 | Stage | Gates |
 |---|---:|
 | `V(F)`, `dV(F,dF)` for two adjacent states | 42 |
 | Five K-column slices: doubling value+one derivative, adjacent value+two derivatives | 200 |
-| Doubling scale by 2 | 1 |
-| Rank-one extraction with known `F(1),dF(1)` | 12 |
-| **Per bit** | **255** |
+| Rank-one extraction with known `F(1)` | 6 |
+| **Per bit** | **248** |
 
 The index has 64 bits, so one frame value+tangent pair costs
 
 ```text
-64 * 255 = 16,320 gates.
+64 * 248 = 15,872 gates.
 ```
 
 With a 1,000-gate shared-inverse allowance, the remaining 4,423,756-gate
 setup margin covers
 
 ```text
-floor((4,423,756 - 1,000) / 16,320) = 271
+floor((4,423,756 - 1,000) / 15,872) = 278
 ```
 
 distinct frame points.
 
 This closes frame preparation if the final direct contraction addresses
-at most 271 distinct permutation/symmetry representative rows.  It does
-not yet prove that bound; 272 or more distinct rows would require a
+at most 278 distinct permutation/symmetry representative rows.  It does
+not yet prove that bound; 279 or more distinct rows would require a
 cheaper row-evaluation schedule or a larger WHT saving.
 
 The compact-box scalar-WHT route already recorded in the earlier ledger
@@ -65,10 +67,10 @@ provides that larger saving:
 | Five terminal K channels | 26,954,775 |
 | Remaining setup | **454,509,341** |
 
-At 16,320 gates per frame, after the shared inverse this supports
+At 15,872 gates per frame, after the shared inverse this supports
 
 ```text
-floor((454,509,341 - 1,000) / 16,320) = 27,849
+floor((454,509,341 - 1,000) / 15,872) = 28,635
 ```
 
 distinct frame points.  Thus the tight 235-row limit applies only to the
@@ -78,18 +80,18 @@ optimisation.
 
 Sensitivity against the norm-slice rank ceiling `90,113`:
 
-| Required frame rows | Allowed gates per row | Current 16,320 fits? | Required speedup |
+| Required frame rows | Allowed gates per row | Current 15,872 fits? | Required speedup |
 |---:|---:|---|---:|
 | 18 | 25,250,463 | yes | 1× |
 | 81 | 5,611,214 | yes | 1× |
-| 235 | 1,934,078 | yes | 1× |
+| 278 | 1,634,922 | yes | 1× |
 | 6,561 | 69,274 | yes | 1× |
-| 27,849 | 16,320 | yes | 1× |
-| 90,113 | 5,043 | no | **3.236×** |
+| 28,635 | 15,872 | yes | 1× |
+| 90,113 | 5,043 | no | **3.147×** |
 
-Thus the direct graph is already covered if it needs at most 27,849
+Thus the direct graph is already covered if it needs at most 28,635
 rows.  Hitting the full `90,113` norm-slice bound requires lowering the
-frame charge from 16,320 to at most 5,043 gates per value+tangent pair.
+frame charge from 15,872 to at most 5,043 gates per value+tangent pair.
 
 ### Consecutive-row blocks
 
@@ -98,24 +100,24 @@ frame `F(x+1)` costs one value K slice, two derivative slices and one
 extraction:
 
 ```text
-40 + 80 + 12 = 132 gates.
+40 + 80 + 1 + 6 = 127 gates.
 ```
 
-A block of `B` consecutive frame rows therefore starts with one 16,320
-gate Lucas pair and extends by `B-1` additions at 132 gates each:
+A block of `B` consecutive frame rows therefore starts with one 15,872
+gate Lucas pair and extends by `B-1` additions at 127 gates each:
 
 | Block size `B` | Block gates | Gates/frame |
 |---:|---:|---:|
-| 2 | 16,452 | 8,226.0 |
-| **4** | **16,716** | **4,179.0** |
-| 8 | 17,244 | 2,155.5 |
-| 16 | 18,300 | 1,143.75 |
-| 256 | 49,980 | 195.23 |
+| 2 | 15,999 | 7,999.5 |
+| **4** | **16,253** | **4,063.25** |
+| 8 | 16,761 | 2,095.125 |
+| 16 | 17,777 | 1,111.0625 |
+| 256 | 48,257 | 188.50 |
 
 At block size 4 the per-frame charge is already below the 5,043-gate
 threshold for covering all 90,113 norm-slice rows.  Therefore the full
 bound is covered whenever the required rows can be partitioned into runs
-of at least four consecutive indices; isolated rows remain at 16,320
+of at least four consecutive indices; isolated rows remain at 15,872
 gates each.
 
 Scheduling all `90,113 = 4*22,528 + 1` rows as runs of four plus one
@@ -123,13 +125,13 @@ isolated row gives:
 
 | Block size | Total for 90,113 rows | Fits 454,508,341? |
 |---:|---:|---|
-| 2 | 741,277,632 | no |
-| 4 | **376,594,368** | **yes, 77,913,973 margin** |
-| 8 | 194,252,736 | yes |
-| 16 | 103,081,920 | yes |
-| 256 | 17,609,280 | yes |
+| 2 | 720,866,816 | no |
+| 4 | **366,163,456** | **yes, 88,344,885 margin** |
+| 8 | 188,811,776 | yes |
+| 16 | 100,135,936 | yes |
+| 256 | 17,002,336 | yes |
 
-Thus even modest four-consecutive-row runs leave 77.9m gates after
+Thus even modest four-consecutive-row runs leave 88.3m gates after
 covering the complete norm-slice row ceiling.  The remaining structural
 question is whether the active residue rows supplied by the coefficient
 factorization form such runs (or can be ordered into blocks by a cheap

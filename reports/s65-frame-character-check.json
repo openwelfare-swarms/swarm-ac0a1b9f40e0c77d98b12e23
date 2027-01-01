@@ -1,0 +1,29 @@
+{
+  "task": "s65-p64-final-coefficients",
+  "p": 9223372037854778803,
+  "r": 9223372043186831161,
+  "rho": 2041472731235713554,
+  "identity_checks": 8,
+  "failures": 0,
+  "omega_value_character": [
+    1,
+    "rho",
+    1
+  ],
+  "omega_tangent_character": [
+    "rho^-1",
+    1,
+    "rho^-1"
+  ],
+  "reflection_value": [
+    -1,
+    -1,
+    1
+  ],
+  "reflection_tangent": [
+    1,
+    1,
+    -1
+  ],
+  "scope": "Executed the p64 K-law Lucas ladder with value and tangent states. Both the omega and reflection characters used in the 19-independent-scalar complete-period reduction pass."
+}

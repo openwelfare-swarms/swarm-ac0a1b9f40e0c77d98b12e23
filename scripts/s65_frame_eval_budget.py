@@ -66,9 +66,9 @@ def main() -> None:
     # slice plus two independent derivative slices.
     k_calls = 5
     k_gates = k_calls * max_slice
-    doubling_scale_gate = 1
+    doubling_scale_gate = 0
     # Recover F(sum),dF(sum) from a rank-one column and known F(1),dF(1).
-    extraction_gates = 12
+    extraction_gates = 6
     per_bit = (
         two_states_features
         + k_gates
@@ -77,11 +77,11 @@ def main() -> None:
     )
     bits = max(1, data["r"].bit_length())
     per_frame = bits * per_bit
-    sequential_add_gates = 40 + 80 + 12
+    sequential_add_gates = 40 + 81 + 6
     assert bits == 64
-    assert per_bit == 255
-    assert per_frame == 16_320
-    assert sequential_add_gates == 132
+    assert per_bit == 248
+    assert per_frame == 15_872
+    assert sequential_add_gates == 127
     dense_block_costs = {}
     for block_size in (2, 4, 8, 16, 256):
         total = per_frame + (block_size - 1) * sequential_add_gates
@@ -116,8 +116,8 @@ def main() -> None:
         str(block_size): grouped_cost(norm_slice, block_size)
         for block_size in (2, 4, 8, 16, 256)
     }
-    assert dense_schedule["4"] == 376_594_368
-    assert compact_margin - 1_000 - dense_schedule["4"] == 77_913_973
+    assert dense_schedule["4"] == 366_163_456
+    assert compact_margin - 1_000 - dense_schedule["4"] == 88_344_885
     frame_need_scenarios = {
         str(n): {
             "max_gates_per_frame": (
@@ -134,7 +134,7 @@ def main() -> None:
                 ),
             ),
         }
-        for n in (18, 81, 271, 6561, 27849, 90113)
+        for n in (18, 81, 278, 6561, 28635, 90113)
     }
     result = {
         "task": "s65-p64-final-coefficients",

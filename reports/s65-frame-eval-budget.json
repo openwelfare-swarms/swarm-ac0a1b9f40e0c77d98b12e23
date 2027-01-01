@@ -11,35 +11,35 @@
   "feature_gates_per_state": 21,
   "K_calls_per_bit": 5,
   "K_gates_per_bit": 200,
-  "doubling_scale_gate": 1,
-  "extraction_gates_per_bit": 12,
-  "gates_per_bit": 255,
+  "doubling_scale_gate": 0,
+  "extraction_gates_per_bit": 6,
+  "gates_per_bit": 248,
   "bit_length": 64,
-  "gates_per_frame_value_and_tangent": 16320,
+  "gates_per_frame_value_and_tangent": 15872,
   "remaining_setup_margin": 4423756,
   "shared_inverse_allowance": 1000,
-  "max_frame_points_after_shared_inverse": 271,
-  "sequential_frame_add_gates": 132,
+  "max_frame_points_after_shared_inverse": 278,
+  "sequential_frame_add_gates": 127,
   "dense_block_costs": {
     "2": {
-      "total_gates": 16452,
-      "gates_per_frame": 8226.0
+      "total_gates": 15999,
+      "gates_per_frame": 7999.5
     },
     "4": {
-      "total_gates": 16716,
-      "gates_per_frame": 4179.0
+      "total_gates": 16253,
+      "gates_per_frame": 4063.25
     },
     "8": {
-      "total_gates": 17244,
-      "gates_per_frame": 2155.5
+      "total_gates": 16761,
+      "gates_per_frame": 2095.125
     },
     "16": {
-      "total_gates": 18300,
-      "gates_per_frame": 1143.75
+      "total_gates": 17777,
+      "gates_per_frame": 1111.0625
     },
     "256": {
-      "total_gates": 49980,
-      "gates_per_frame": 195.234375
+      "total_gates": 48257,
+      "gates_per_frame": 188.50390625
     }
   },
   "compact_box_wht_route": {
@@ -47,7 +47,7 @@
     "dense_readout": 19845,
     "five_k_channels": 26954775,
     "remaining_setup_margin": 454509341,
-    "max_frame_points_after_shared_inverse": 27849,
+    "max_frame_points_after_shared_inverse": 28635,
     "frame_need_scenarios": {
       "18": {
         "max_gates_per_frame": 25250463,
@@ -59,8 +59,8 @@
         "current_charge_fits": true,
         "required_speedup": 1.0
       },
-      "271": {
-        "max_gates_per_frame": 1677152,
+      "278": {
+        "max_gates_per_frame": 1634922,
         "current_charge_fits": true,
         "required_speedup": 1.0
       },
@@ -69,25 +69,25 @@
         "current_charge_fits": true,
         "required_speedup": 1.0
       },
-      "27849": {
-        "max_gates_per_frame": 16320,
+      "28635": {
+        "max_gates_per_frame": 15872,
         "current_charge_fits": true,
         "required_speedup": 1.0
       },
       "90113": {
         "max_gates_per_frame": 5043,
         "current_charge_fits": false,
-        "required_speedup": 3.2356813447346613
+        "required_speedup": 3.1468587195850826
       }
     },
     "norm_slice_90113_block_schedule_totals": {
-      "2": 741277632,
-      "4": 376594368,
-      "8": 194252736,
-      "16": 103081920,
-      "256": 17609280
+      "2": 720866816,
+      "4": 366163456,
+      "8": 188811776,
+      "16": 100135936,
+      "256": 17002336
     },
-    "norm_slice_90113_b4_margin_after_inverse": 77913973
+    "norm_slice_90113_b4_margin_after_inverse": 88344885
   },
   "scope": "Lucas-ladder K-law evaluation of one frame value and tangent pair uses five K column slices of at most 40 gates per bit after the reflection symmetry of the second output factor. The count assumes the pivot inverse of F(1) is shared."
 }
