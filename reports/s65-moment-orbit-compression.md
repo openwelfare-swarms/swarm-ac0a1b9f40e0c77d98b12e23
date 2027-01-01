@@ -38,6 +38,12 @@ Thus the full-period moment has at most **55 independent scalar values**
 `1296/55 = 23.56x` reduction.  Deriving these 55 values from the public
 inputs is now the isolated full-period coefficient problem.
 
+The JSON receipt contains the explicit **55-orbit table**: each entry
+lists its representative four-component monomial index and all members
+with the exact field multiplier that reconstructs them.  The table has
+199 member records total, so it is directly consumable by the final
+coefficient circuit without recomputing the stabilizer action.
+
 Reproduction:
 
 ```sh

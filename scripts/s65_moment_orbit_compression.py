@@ -209,6 +209,19 @@ def main() -> None:
     remaining_entries = sum(len(orbit) for orbit in nonzero_orbits)
     assert remaining_entries == 199
     assert len(nonzero_orbits) == 55
+    orbit_table = []
+    for orbit in nonzero_orbits:
+        representative = min(orbit)
+        members = []
+        for index, coefficient in sorted(orbit.items()):
+            members.append({
+                "index": list(index),
+                "multiplier": int(coefficient),
+            })
+        orbit_table.append({
+            "representative": list(representative),
+            "members": members,
+        })
 
     result = {
         "task": "s65-p64-final-coefficients",
@@ -224,6 +237,7 @@ def main() -> None:
         "surviving_orbit_count": len(nonzero_orbits),
         "surviving_entry_upper_bound": remaining_entries,
         "orbit_sizes": sorted(len(orbit) for orbit in nonzero_orbits),
+        "independent_orbit_table": orbit_table,
         "compression_from_1296": 1296 / remaining_entries,
         "scope": (
             "The 24-element signed/scalar stabilizer action is locally "

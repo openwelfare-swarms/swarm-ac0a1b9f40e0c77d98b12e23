@@ -68,6 +68,2349 @@
     4,
     4
   ],
+  "independent_orbit_table": [
+    {
+      "representative": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "members": [
+        {
+          "index": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplier": 1
+        }
+      ]
+    },
+    {
+      "representative": [
+        0,
+        0,
+        0,
+        5
+      ],
+      "members": [
+        {
+          "index": [
+            0,
+            0,
+            0,
+            5
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            0,
+            0,
+            5,
+            0
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            0,
+            5,
+            0,
+            0
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            5,
+            0,
+            0,
+            0
+          ],
+          "multiplier": 1
+        }
+      ]
+    },
+    {
+      "representative": [
+        0,
+        0,
+        1,
+        3
+      ],
+      "members": [
+        {
+          "index": [
+            0,
+            0,
+            1,
+            3
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            0,
+            0,
+            3,
+            1
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            1,
+            3,
+            0,
+            0
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            3,
+            1,
+            0,
+            0
+          ],
+          "multiplier": 1
+        }
+      ]
+    },
+    {
+      "representative": [
+        0,
+        0,
+        5,
+        5
+      ],
+      "members": [
+        {
+          "index": [
+            0,
+            0,
+            5,
+            5
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            5,
+            5,
+            0,
+            0
+          ],
+          "multiplier": 1
+        }
+      ]
+    },
+    {
+      "representative": [
+        0,
+        1,
+        0,
+        3
+      ],
+      "members": [
+        {
+          "index": [
+            0,
+            1,
+            0,
+            3
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            0,
+            3,
+            0,
+            1
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            1,
+            0,
+            3,
+            0
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            3,
+            0,
+            1,
+            0
+          ],
+          "multiplier": 1
+        }
+      ]
+    },
+    {
+      "representative": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "members": [
+        {
+          "index": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "multiplier": 1
+        }
+      ]
+    },
+    {
+      "representative": [
+        0,
+        1,
+        3,
+        0
+      ],
+      "members": [
+        {
+          "index": [
+            0,
+            1,
+            3,
+            0
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            0,
+            3,
+            1,
+            0
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            1,
+            0,
+            0,
+            3
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            3,
+            0,
+            0,
+            1
+          ],
+          "multiplier": 1
+        }
+      ]
+    },
+    {
+      "representative": [
+        0,
+        1,
+        3,
+        5
+      ],
+      "members": [
+        {
+          "index": [
+            0,
+            1,
+            3,
+            5
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            1,
+            0,
+            5,
+            3
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            3,
+            5,
+            0,
+            1
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            5,
+            3,
+            1,
+            0
+          ],
+          "multiplier": 1
+        }
+      ]
+    },
+    {
+      "representative": [
+        0,
+        1,
+        4,
+        4
+      ],
+      "members": [
+        {
+          "index": [
+            0,
+            1,
+            4,
+            4
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            1,
+            0,
+            4,
+            4
+          ],
+          "multiplier": 9223372037854778802
+        },
+        {
+          "index": [
+            4,
+            4,
+            0,
+            1
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            4,
+            4,
+            1,
+            0
+          ],
+          "multiplier": 9223372037854778802
+        }
+      ]
+    },
+    {
+      "representative": [
+        0,
+        1,
+        5,
+        3
+      ],
+      "members": [
+        {
+          "index": [
+            0,
+            1,
+            5,
+            3
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            1,
+            0,
+            3,
+            5
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            3,
+            5,
+            1,
+            0
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            5,
+            3,
+            0,
+            1
+          ],
+          "multiplier": 1
+        }
+      ]
+    },
+    {
+      "representative": [
+        0,
+        2,
+        2,
+        5
+      ],
+      "members": [
+        {
+          "index": [
+            0,
+            2,
+            2,
+            5
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            2,
+            0,
+            5,
+            2
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            2,
+            5,
+            0,
+            2
+          ],
+          "multiplier": 9223372037854778802
+        },
+        {
+          "index": [
+            5,
+            2,
+            2,
+            0
+          ],
+          "multiplier": 9223372037854778802
+        }
+      ]
+    },
+    {
+      "representative": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "members": [
+        {
+          "index": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            2,
+            0,
+            4,
+            3
+          ],
+          "multiplier": 9223372037854778802
+        },
+        {
+          "index": [
+            3,
+            4,
+            0,
+            2
+          ],
+          "multiplier": 9223372037854778802
+        },
+        {
+          "index": [
+            4,
+            3,
+            2,
+            0
+          ],
+          "multiplier": 1
+        }
+      ]
+    },
+    {
+      "representative": [
+        0,
+        2,
+        4,
+        3
+      ],
+      "members": [
+        {
+          "index": [
+            0,
+            2,
+            4,
+            3
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            2,
+            0,
+            3,
+            4
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            3,
+            4,
+            2,
+            0
+          ],
+          "multiplier": 9223372037854778802
+        },
+        {
+          "index": [
+            4,
+            3,
+            0,
+            2
+          ],
+          "multiplier": 9223372037854778802
+        }
+      ]
+    },
+    {
+      "representative": [
+        0,
+        2,
+        5,
+        2
+      ],
+      "members": [
+        {
+          "index": [
+            0,
+            2,
+            5,
+            2
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            2,
+            0,
+            2,
+            5
+          ],
+          "multiplier": 9223372037854778802
+        },
+        {
+          "index": [
+            2,
+            5,
+            2,
+            0
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            5,
+            2,
+            0,
+            2
+          ],
+          "multiplier": 9223372037854778802
+        }
+      ]
+    },
+    {
+      "representative": [
+        0,
+        3,
+        1,
+        5
+      ],
+      "members": [
+        {
+          "index": [
+            0,
+            3,
+            1,
+            5
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            1,
+            5,
+            0,
+            3
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            3,
+            0,
+            5,
+            1
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            5,
+            1,
+            3,
+            0
+          ],
+          "multiplier": 1
+        }
+      ]
+    },
+    {
+      "representative": [
+        0,
+        3,
+        2,
+        4
+      ],
+      "members": [
+        {
+          "index": [
+            0,
+            3,
+            2,
+            4
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            2,
+            4,
+            0,
+            3
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            3,
+            0,
+            4,
+            2
+          ],
+          "multiplier": 9223372037854778802
+        },
+        {
+          "index": [
+            4,
+            2,
+            3,
+            0
+          ],
+          "multiplier": 9223372037854778802
+        }
+      ]
+    },
+    {
+      "representative": [
+        0,
+        3,
+        3,
+        3
+      ],
+      "members": [
+        {
+          "index": [
+            0,
+            3,
+            3,
+            3
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            3,
+            0,
+            3,
+            3
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            3,
+            3,
+            0,
+            3
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            3,
+            3,
+            3,
+            0
+          ],
+          "multiplier": 1
+        }
+      ]
+    },
+    {
+      "representative": [
+        0,
+        3,
+        4,
+        2
+      ],
+      "members": [
+        {
+          "index": [
+            0,
+            3,
+            4,
+            2
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            2,
+            4,
+            3,
+            0
+          ],
+          "multiplier": 9223372037854778802
+        },
+        {
+          "index": [
+            3,
+            0,
+            2,
+            4
+          ],
+          "multiplier": 9223372037854778802
+        },
+        {
+          "index": [
+            4,
+            2,
+            0,
+            3
+          ],
+          "multiplier": 1
+        }
+      ]
+    },
+    {
+      "representative": [
+        0,
+        3,
+        5,
+        1
+      ],
+      "members": [
+        {
+          "index": [
+            0,
+            3,
+            5,
+            1
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            1,
+            5,
+            3,
+            0
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            3,
+            0,
+            1,
+            5
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            5,
+            1,
+            0,
+            3
+          ],
+          "multiplier": 1
+        }
+      ]
+    },
+    {
+      "representative": [
+        0,
+        4,
+        1,
+        4
+      ],
+      "members": [
+        {
+          "index": [
+            0,
+            4,
+            1,
+            4
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            1,
+            4,
+            0,
+            4
+          ],
+          "multiplier": 9223372037854778802
+        },
+        {
+          "index": [
+            4,
+            0,
+            4,
+            1
+          ],
+          "multiplier": 9223372037854778802
+        },
+        {
+          "index": [
+            4,
+            1,
+            4,
+            0
+          ],
+          "multiplier": 1
+        }
+      ]
+    },
+    {
+      "representative": [
+        0,
+        4,
+        2,
+        3
+      ],
+      "members": [
+        {
+          "index": [
+            0,
+            4,
+            2,
+            3
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            2,
+            3,
+            0,
+            4
+          ],
+          "multiplier": 9223372037854778802
+        },
+        {
+          "index": [
+            3,
+            2,
+            4,
+            0
+          ],
+          "multiplier": 9223372037854778802
+        },
+        {
+          "index": [
+            4,
+            0,
+            3,
+            2
+          ],
+          "multiplier": 1
+        }
+      ]
+    },
+    {
+      "representative": [
+        0,
+        4,
+        3,
+        2
+      ],
+      "members": [
+        {
+          "index": [
+            0,
+            4,
+            3,
+            2
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            2,
+            3,
+            4,
+            0
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            3,
+            2,
+            0,
+            4
+          ],
+          "multiplier": 9223372037854778802
+        },
+        {
+          "index": [
+            4,
+            0,
+            2,
+            3
+          ],
+          "multiplier": 9223372037854778802
+        }
+      ]
+    },
+    {
+      "representative": [
+        0,
+        4,
+        4,
+        1
+      ],
+      "members": [
+        {
+          "index": [
+            0,
+            4,
+            4,
+            1
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            1,
+            4,
+            4,
+            0
+          ],
+          "multiplier": 9223372037854778802
+        },
+        {
+          "index": [
+            4,
+            0,
+            1,
+            4
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            4,
+            1,
+            0,
+            4
+          ],
+          "multiplier": 9223372037854778802
+        }
+      ]
+    },
+    {
+      "representative": [
+        0,
+        5,
+        0,
+        5
+      ],
+      "members": [
+        {
+          "index": [
+            0,
+            5,
+            0,
+            5
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            5,
+            0,
+            5,
+            0
+          ],
+          "multiplier": 1
+        }
+      ]
+    },
+    {
+      "representative": [
+        0,
+        5,
+        1,
+        3
+      ],
+      "members": [
+        {
+          "index": [
+            0,
+            5,
+            1,
+            3
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            1,
+            3,
+            0,
+            5
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            3,
+            1,
+            5,
+            0
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            5,
+            0,
+            3,
+            1
+          ],
+          "multiplier": 1
+        }
+      ]
+    },
+    {
+      "representative": [
+        0,
+        5,
+        2,
+        2
+      ],
+      "members": [
+        {
+          "index": [
+            0,
+            5,
+            2,
+            2
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            2,
+            2,
+            0,
+            5
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            2,
+            2,
+            5,
+            0
+          ],
+          "multiplier": 9223372037854778802
+        },
+        {
+          "index": [
+            5,
+            0,
+            2,
+            2
+          ],
+          "multiplier": 9223372037854778802
+        }
+      ]
+    },
+    {
+      "representative": [
+        0,
+        5,
+        3,
+        1
+      ],
+      "members": [
+        {
+          "index": [
+            0,
+            5,
+            3,
+            1
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            1,
+            3,
+            5,
+            0
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            3,
+            1,
+            0,
+            5
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            5,
+            0,
+            1,
+            3
+          ],
+          "multiplier": 1
+        }
+      ]
+    },
+    {
+      "representative": [
+        0,
+        5,
+        5,
+        0
+      ],
+      "members": [
+        {
+          "index": [
+            0,
+            5,
+            5,
+            0
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            5,
+            0,
+            0,
+            5
+          ],
+          "multiplier": 1
+        }
+      ]
+    },
+    {
+      "representative": [
+        0,
+        5,
+        5,
+        5
+      ],
+      "members": [
+        {
+          "index": [
+            0,
+            5,
+            5,
+            5
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            5,
+            0,
+            5,
+            5
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            5,
+            5,
+            0,
+            5
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            5,
+            5,
+            5,
+            0
+          ],
+          "multiplier": 1
+        }
+      ]
+    },
+    {
+      "representative": [
+        1,
+        1,
+        1,
+        5
+      ],
+      "members": [
+        {
+          "index": [
+            1,
+            1,
+            1,
+            5
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            1,
+            1,
+            5,
+            1
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            1,
+            5,
+            1,
+            1
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            5,
+            1,
+            1,
+            1
+          ],
+          "multiplier": 1
+        }
+      ]
+    },
+    {
+      "representative": [
+        1,
+        1,
+        2,
+        4
+      ],
+      "members": [
+        {
+          "index": [
+            1,
+            1,
+            2,
+            4
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            1,
+            1,
+            4,
+            2
+          ],
+          "multiplier": 9223372037854778802
+        },
+        {
+          "index": [
+            2,
+            4,
+            1,
+            1
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            4,
+            2,
+            1,
+            1
+          ],
+          "multiplier": 9223372037854778802
+        }
+      ]
+    },
+    {
+      "representative": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "members": [
+        {
+          "index": [
+            1,
+            1,
+            3,
+            3
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            3,
+            3,
+            1,
+            1
+          ],
+          "multiplier": 1
+        }
+      ]
+    },
+    {
+      "representative": [
+        1,
+        2,
+        1,
+        4
+      ],
+      "members": [
+        {
+          "index": [
+            1,
+            2,
+            1,
+            4
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            1,
+            4,
+            1,
+            2
+          ],
+          "multiplier": 9223372037854778802
+        },
+        {
+          "index": [
+            2,
+            1,
+            4,
+            1
+          ],
+          "multiplier": 9223372037854778802
+        },
+        {
+          "index": [
+            4,
+            1,
+            2,
+            1
+          ],
+          "multiplier": 1
+        }
+      ]
+    },
+    {
+      "representative": [
+        1,
+        2,
+        2,
+        3
+      ],
+      "members": [
+        {
+          "index": [
+            1,
+            2,
+            2,
+            3
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            2,
+            1,
+            3,
+            2
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            2,
+            3,
+            1,
+            2
+          ],
+          "multiplier": 9223372037854778802
+        },
+        {
+          "index": [
+            3,
+            2,
+            2,
+            1
+          ],
+          "multiplier": 9223372037854778802
+        }
+      ]
+    },
+    {
+      "representative": [
+        1,
+        2,
+        3,
+        2
+      ],
+      "members": [
+        {
+          "index": [
+            1,
+            2,
+            3,
+            2
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            2,
+            1,
+            2,
+            3
+          ],
+          "multiplier": 9223372037854778802
+        },
+        {
+          "index": [
+            2,
+            3,
+            2,
+            1
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            3,
+            2,
+            1,
+            2
+          ],
+          "multiplier": 9223372037854778802
+        }
+      ]
+    },
+    {
+      "representative": [
+        1,
+        2,
+        4,
+        1
+      ],
+      "members": [
+        {
+          "index": [
+            1,
+            2,
+            4,
+            1
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            1,
+            4,
+            2,
+            1
+          ],
+          "multiplier": 9223372037854778802
+        },
+        {
+          "index": [
+            2,
+            1,
+            1,
+            4
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            4,
+            1,
+            1,
+            2
+          ],
+          "multiplier": 9223372037854778802
+        }
+      ]
+    },
+    {
+      "representative": [
+        1,
+        3,
+        1,
+        3
+      ],
+      "members": [
+        {
+          "index": [
+            1,
+            3,
+            1,
+            3
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            3,
+            1,
+            3,
+            1
+          ],
+          "multiplier": 1
+        }
+      ]
+    },
+    {
+      "representative": [
+        1,
+        3,
+        2,
+        2
+      ],
+      "members": [
+        {
+          "index": [
+            1,
+            3,
+            2,
+            2
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            2,
+            2,
+            1,
+            3
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            2,
+            2,
+            3,
+            1
+          ],
+          "multiplier": 9223372037854778802
+        },
+        {
+          "index": [
+            3,
+            1,
+            2,
+            2
+          ],
+          "multiplier": 9223372037854778802
+        }
+      ]
+    },
+    {
+      "representative": [
+        1,
+        3,
+        3,
+        1
+      ],
+      "members": [
+        {
+          "index": [
+            1,
+            3,
+            3,
+            1
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            3,
+            1,
+            1,
+            3
+          ],
+          "multiplier": 1
+        }
+      ]
+    },
+    {
+      "representative": [
+        1,
+        3,
+        5,
+        5
+      ],
+      "members": [
+        {
+          "index": [
+            1,
+            3,
+            5,
+            5
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            3,
+            1,
+            5,
+            5
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            5,
+            5,
+            1,
+            3
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            5,
+            5,
+            3,
+            1
+          ],
+          "multiplier": 1
+        }
+      ]
+    },
+    {
+      "representative": [
+        1,
+        4,
+        4,
+        5
+      ],
+      "members": [
+        {
+          "index": [
+            1,
+            4,
+            4,
+            5
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            4,
+            1,
+            5,
+            4
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            4,
+            5,
+            1,
+            4
+          ],
+          "multiplier": 9223372037854778802
+        },
+        {
+          "index": [
+            5,
+            4,
+            4,
+            1
+          ],
+          "multiplier": 9223372037854778802
+        }
+      ]
+    },
+    {
+      "representative": [
+        1,
+        4,
+        5,
+        4
+      ],
+      "members": [
+        {
+          "index": [
+            1,
+            4,
+            5,
+            4
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            4,
+            1,
+            4,
+            5
+          ],
+          "multiplier": 9223372037854778802
+        },
+        {
+          "index": [
+            4,
+            5,
+            4,
+            1
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            5,
+            4,
+            1,
+            4
+          ],
+          "multiplier": 9223372037854778802
+        }
+      ]
+    },
+    {
+      "representative": [
+        1,
+        5,
+        3,
+        5
+      ],
+      "members": [
+        {
+          "index": [
+            1,
+            5,
+            3,
+            5
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            3,
+            5,
+            1,
+            5
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            5,
+            1,
+            5,
+            3
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            5,
+            3,
+            5,
+            1
+          ],
+          "multiplier": 1
+        }
+      ]
+    },
+    {
+      "representative": [
+        1,
+        5,
+        4,
+        4
+      ],
+      "members": [
+        {
+          "index": [
+            1,
+            5,
+            4,
+            4
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            4,
+            4,
+            1,
+            5
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            4,
+            4,
+            5,
+            1
+          ],
+          "multiplier": 9223372037854778802
+        },
+        {
+          "index": [
+            5,
+            1,
+            4,
+            4
+          ],
+          "multiplier": 9223372037854778802
+        }
+      ]
+    },
+    {
+      "representative": [
+        1,
+        5,
+        5,
+        3
+      ],
+      "members": [
+        {
+          "index": [
+            1,
+            5,
+            5,
+            3
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            3,
+            5,
+            5,
+            1
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            5,
+            1,
+            3,
+            5
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            5,
+            3,
+            1,
+            5
+          ],
+          "multiplier": 1
+        }
+      ]
+    },
+    {
+      "representative": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "members": [
+        {
+          "index": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "multiplier": 1
+        }
+      ]
+    },
+    {
+      "representative": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "members": [
+        {
+          "index": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            3,
+            2,
+            5,
+            4
+          ],
+          "multiplier": 9223372037854778802
+        },
+        {
+          "index": [
+            4,
+            5,
+            2,
+            3
+          ],
+          "multiplier": 9223372037854778802
+        },
+        {
+          "index": [
+            5,
+            4,
+            3,
+            2
+          ],
+          "multiplier": 1
+        }
+      ]
+    },
+    {
+      "representative": [
+        2,
+        3,
+        5,
+        4
+      ],
+      "members": [
+        {
+          "index": [
+            2,
+            3,
+            5,
+            4
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            3,
+            2,
+            4,
+            5
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            4,
+            5,
+            3,
+            2
+          ],
+          "multiplier": 9223372037854778802
+        },
+        {
+          "index": [
+            5,
+            4,
+            2,
+            3
+          ],
+          "multiplier": 9223372037854778802
+        }
+      ]
+    },
+    {
+      "representative": [
+        2,
+        4,
+        3,
+        5
+      ],
+      "members": [
+        {
+          "index": [
+            2,
+            4,
+            3,
+            5
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            3,
+            5,
+            2,
+            4
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            4,
+            2,
+            5,
+            3
+          ],
+          "multiplier": 9223372037854778802
+        },
+        {
+          "index": [
+            5,
+            3,
+            4,
+            2
+          ],
+          "multiplier": 9223372037854778802
+        }
+      ]
+    },
+    {
+      "representative": [
+        2,
+        4,
+        4,
+        4
+      ],
+      "members": [
+        {
+          "index": [
+            2,
+            4,
+            4,
+            4
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            4,
+            2,
+            4,
+            4
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            4,
+            4,
+            2,
+            4
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            4,
+            4,
+            4,
+            2
+          ],
+          "multiplier": 1
+        }
+      ]
+    },
+    {
+      "representative": [
+        2,
+        4,
+        5,
+        3
+      ],
+      "members": [
+        {
+          "index": [
+            2,
+            4,
+            5,
+            3
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            3,
+            5,
+            4,
+            2
+          ],
+          "multiplier": 9223372037854778802
+        },
+        {
+          "index": [
+            4,
+            2,
+            3,
+            5
+          ],
+          "multiplier": 9223372037854778802
+        },
+        {
+          "index": [
+            5,
+            3,
+            2,
+            4
+          ],
+          "multiplier": 1
+        }
+      ]
+    },
+    {
+      "representative": [
+        2,
+        5,
+        3,
+        4
+      ],
+      "members": [
+        {
+          "index": [
+            2,
+            5,
+            3,
+            4
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            3,
+            4,
+            2,
+            5
+          ],
+          "multiplier": 9223372037854778802
+        },
+        {
+          "index": [
+            4,
+            3,
+            5,
+            2
+          ],
+          "multiplier": 9223372037854778802
+        },
+        {
+          "index": [
+            5,
+            2,
+            4,
+            3
+          ],
+          "multiplier": 1
+        }
+      ]
+    },
+    {
+      "representative": [
+        2,
+        5,
+        4,
+        3
+      ],
+      "members": [
+        {
+          "index": [
+            2,
+            5,
+            4,
+            3
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            3,
+            4,
+            5,
+            2
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            4,
+            3,
+            2,
+            5
+          ],
+          "multiplier": 9223372037854778802
+        },
+        {
+          "index": [
+            5,
+            2,
+            3,
+            4
+          ],
+          "multiplier": 9223372037854778802
+        }
+      ]
+    },
+    {
+      "representative": [
+        3,
+        3,
+        3,
+        5
+      ],
+      "members": [
+        {
+          "index": [
+            3,
+            3,
+            3,
+            5
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            3,
+            3,
+            5,
+            3
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            3,
+            5,
+            3,
+            3
+          ],
+          "multiplier": 1
+        },
+        {
+          "index": [
+            5,
+            3,
+            3,
+            3
+          ],
+          "multiplier": 1
+        }
+      ]
+    },
+    {
+      "representative": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "members": [
+        {
+          "index": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "multiplier": 1
+        }
+      ]
+    }
+  ],
   "compression_from_1296": 6.5125628140703515,
   "scope": "The 24-element signed/scalar stabilizer action is locally verified on three p64 plane points and applied to the global full-period moment sum. It leaves at most 199 entries in 55 orbits (from 1296). This is a proven symmetry upper bound, not the numerical values or a complete field-gate ledger."
 }
