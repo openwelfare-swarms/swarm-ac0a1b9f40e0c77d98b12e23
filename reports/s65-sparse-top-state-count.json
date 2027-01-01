@@ -1,0 +1,18 @@
+{
+  "task": "s65-p64-final-coefficients",
+  "frequency_records_by_component": {
+    "short_axis": 10,
+    "full_axis": 11,
+    "corner": 100,
+    "strip": 110,
+    "period": 121
+  },
+  "records_per_support_level": 441,
+  "support_levels": 6,
+  "total_character_records": 2646,
+  "value_state_entries_per_record": 81,
+  "top_value_entries": 214326,
+  "gate": 1138695161,
+  "gate_remaining_after_top_values": 1138480835,
+  "scope": "Sparse compact-box character records replace dense mask materialization at the radix top interface; transition arithmetic is still to be charged."
+}
