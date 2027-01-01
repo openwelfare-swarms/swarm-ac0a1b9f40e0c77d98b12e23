@@ -42,6 +42,24 @@ its orbit representative.  One six-entry orbit vanishes beyond the
 linear-character rule (`199 - 193 = 6`), but all surviving orbit
 relations are exact.
 
+## Executed reconstruction into the terminal output
+
+Keeping one scalar per surviving nonzero orbit, reconstructing the full
+p67 moment and replaying the fourfold K contraction gives:
+
+| Stage | Result |
+|---|---:|
+| Independent nonzero representatives | 52 |
+| Reconstructed nonzero moment entries | 193 |
+| Multiplications to reconstruct moment entries | 54 |
+| Reconstructed terminal mismatches | **0 / 6,561** |
+
+Thus the complete-period terminal output is executable from only the
+independent orbit scalars through a short reconstruction followed by one
+charged fourfold K contraction.  For p64 the corresponding upper bound
+is 55 representative scalars, 199 reconstructed entries, and at most 144
+reconstruction multiplications (`199 - 55`).
+
 Reproduction:
 
 ```sh

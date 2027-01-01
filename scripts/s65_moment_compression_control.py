@@ -19,6 +19,8 @@ sys.path[:0] = [
 ]
 
 import s27_s7_generic_interface as s27  # noqa: E402
+import s5_fourpoint_matrix_circuit as fp  # noqa: E402
+import s30_s133_gmix_actual_p67 as s30  # noqa: E402
 
 
 PAIRS = [(0, 0), (0, 1), (0, 2), (1, 1), (1, 2), (2, 2)]
@@ -202,6 +204,7 @@ def main() -> None:
     relation_failures = 0
     predicted_nonzero_entries = 0
     orbit_count = 0
+    nonzero_orbit_list = []
     for start in sorted(grade_support):
         if start in seen:
             continue
@@ -224,6 +227,7 @@ def main() -> None:
         orbit_count += 1
         if not zero:
             predicted_nonzero_entries += len(orbit)
+            nonzero_orbit_list.append(orbit)
         for index, coefficient in orbit.items():
             expected = (
                 int(normalized_moment[index]) * coefficient % p
@@ -233,6 +237,33 @@ def main() -> None:
     assert relation_failures == 0
     assert predicted_nonzero_entries == 199
     assert np.count_nonzero(normalized_moment) == 193
+
+    reconstructed = np.zeros((6,) * 4, dtype=np.int64)
+    reconstruction_multiplications = 0
+    independent_nonzero_reps = 0
+    for orbit in nonzero_orbit_list:
+        start = next(iter(orbit))
+        representative = int(normalized_moment[start])
+        if representative:
+            independent_nonzero_reps += 1
+        for index, coefficient in orbit.items():
+            if representative and coefficient != 1:
+                reconstruction_multiplications += 1
+            reconstructed[index] = representative * coefficient % p
+    assert np.array_equal(reconstructed, normalized_moment)
+
+    K_tensor = np.asarray(fp.load_fixture("p67")["K"], dtype=np.int64) % p
+    actual_B2 = np.einsum(
+        "ijkl,abcd->ijklabcd", normalized_moment, normalized_moment
+    ).reshape(1296, 1296)
+    reconstructed_B2 = np.einsum(
+        "ijkl,abcd->ijklabcd", reconstructed, reconstructed
+    ).reshape(1296, 1296)
+    actual_terminal = s30.apply_k4_to_b2(actual_B2, K_tensor, p=p)
+    reconstructed_terminal = s30.apply_k4_to_b2(
+        reconstructed_B2, K_tensor, p=p
+    )
+    assert np.array_equal(actual_terminal, reconstructed_terminal)
 
     result = {
         "task": "s65-p64-final-coefficients",
@@ -252,6 +283,16 @@ def main() -> None:
                 - int(np.count_nonzero(normalized_moment))
             ),
             "orbit_relation_failures": relation_failures,
+            "reconstructed_entries": int(np.count_nonzero(reconstructed)),
+            "reconstruction_multiplications": (
+                reconstruction_multiplications
+            ),
+            "independent_nonzero_representatives": (
+                independent_nonzero_reps
+            ),
+            "terminal_replay_mismatches": int(
+                np.count_nonzero(actual_terminal - reconstructed_terminal)
+            ),
         },
         "scope": (
             "The equal-character scalar symmetry cuts the 1296-entry "

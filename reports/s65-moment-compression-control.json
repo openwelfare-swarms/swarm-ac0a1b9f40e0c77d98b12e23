@@ -16,7 +16,11 @@
     "predicted_nonzero_entries": 199,
     "actual_nonzero_entries": 193,
     "extra_zero_entries_not_forced_by_linear_characters": 6,
-    "orbit_relation_failures": 0
+    "orbit_relation_failures": 0,
+    "reconstructed_entries": 193,
+    "reconstruction_multiplications": 54,
+    "independent_nonzero_representatives": 52,
+    "terminal_replay_mismatches": 0
   },
   "scope": "The equal-character scalar symmetry cuts the 1296-entry quadratic moment tensor to at most 217 coordinates (193 in the p67 control). Pair unfoldings have rank 25. This is a structural compression of the full-period moment, not a field-gate construction."
 }
