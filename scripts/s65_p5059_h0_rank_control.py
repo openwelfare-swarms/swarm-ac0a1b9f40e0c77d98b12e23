@@ -178,6 +178,56 @@ def main() -> None:
             break
     assert forms is not None
 
+    cyclic_row = np.asarray(
+        [
+            np.prod(
+                [
+                    frames[(a * BASE + b * h) % R][2]
+                    for a, b in forms
+                ]
+            )
+            % P
+            for h in range(R)
+        ],
+        dtype=np.int64,
+    )
+    affine_points = []
+    for h in range(R):
+        inverse = pow(int(frames[h][2]), -1, P)
+        affine_points.append(
+            (
+                int(frames[h][0]) * inverse % P,
+                int(frames[h][1]) * inverse % P,
+            )
+        )
+
+    telescoping_tests = {}
+    for degree_limit in (2, 4, 6, 8, 10):
+        columns = []
+        for power_u in range(degree_limit + 1):
+            for power_v in range(degree_limit + 1 - power_u):
+                values = np.asarray(
+                    [
+                        pow(u, power_u, P) * pow(v, power_v, P) % P
+                        for u, v in affine_points
+                    ],
+                    dtype=np.int64,
+                )
+                columns.append((np.roll(values, -1) - values) % P)
+        columns.append(np.ones(R, dtype=np.int64))
+        coefficient_matrix = np.column_stack(columns)
+        coefficient_rank = rank_mod_p(coefficient_matrix)
+        augmented_rank = rank_mod_p(
+            np.column_stack([coefficient_matrix, cyclic_row])
+        )
+        assert augmented_rank == coefficient_rank + 1
+        telescoping_tests[str(degree_limit)] = {
+            "basis_columns": len(columns),
+            "coefficient_rank": coefficient_rank,
+            "augmented_rank": augmented_rank,
+            "consistent": False,
+        }
+
     h0 = np.zeros((LEADING, LEADING, 81), dtype=np.int64)
     root_length = LEADING * LOWER
     integrand80 = np.empty((root_length, root_length), dtype=np.int64)
@@ -304,6 +354,7 @@ def main() -> None:
             str(exponent): order
             for exponent, order in power_orders.items()
         },
+        "cyclic_row_telescoping_tests": telescoping_tests,
         "coordinate80_walsh_nonzero": walsh_nonzero,
         "coordinate80_walsh_entries": LEADING * LEADING,
         "coordinate80_walsh_rank": walsh_rank,

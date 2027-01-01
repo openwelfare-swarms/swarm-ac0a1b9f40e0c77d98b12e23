@@ -72,6 +72,31 @@ k in {-4,-3,-2,-1,1,2,...,12}.
 All sixteen exponents retain BM order **512**. No tested low-degree
 power transforms the sequence into a short linear recurrence.
 
+## Low-degree elliptic telescoping
+
+For a low-degree rational function \(G\) of the affine curve coordinates,
+a telescoping identity
+
+```text
+E(h) = C + G(h+1) - G(h)
+```
+
+would reduce every interval sum to \(L C+G(B)-G(A)\). On the full cyclic
+row of length 5,179, \(E\) was tested against finite differences of all
+monomials \(u^i v^j\) with \(i+j\le d\):
+
+| Degree limit | Basis columns | Coefficient rank | Augmented rank |
+|---:|---:|---:|---:|
+| 2 | 7 | 6 | 7 |
+| 4 | 16 | 12 | 13 |
+| 6 | 29 | 18 | 19 |
+| 8 | 46 | 24 | 25 |
+| 10 | 67 | 30 | 31 |
+
+Every augmented rank is one larger than the coefficient rank, so the
+system is inconsistent at every tested degree. No supported rational
+telescope through degree 10 represents this root row.
+
 For coordinate 80, the two-dimensional Walsh transform over the leading
 digits was also full:
 
@@ -86,7 +111,8 @@ compression in either leading-digit mode or in its 81-coordinate mode,
 its character transform is dense, and the scalar root matrix is full
 rank, with half-maximal BM order 512 along both coordinates. Compression
 must occur before exposing the block or use a nonlinear mechanism
-outside the tested power family.
+outside both the tested power family and low-degree rational
+telescoping.
 
 ## Complete root value ledger
 

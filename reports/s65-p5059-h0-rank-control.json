@@ -53,6 +53,38 @@
     "11": 512,
     "12": 512
   },
+  "cyclic_row_telescoping_tests": {
+    "2": {
+      "basis_columns": 7,
+      "coefficient_rank": 6,
+      "augmented_rank": 7,
+      "consistent": false
+    },
+    "4": {
+      "basis_columns": 16,
+      "coefficient_rank": 12,
+      "augmented_rank": 13,
+      "consistent": false
+    },
+    "6": {
+      "basis_columns": 29,
+      "coefficient_rank": 18,
+      "augmented_rank": 19,
+      "consistent": false
+    },
+    "8": {
+      "basis_columns": 46,
+      "coefficient_rank": 24,
+      "augmented_rank": 25,
+      "consistent": false
+    },
+    "10": {
+      "basis_columns": 67,
+      "coefficient_rank": 30,
+      "augmented_rank": 31,
+      "consistent": false
+    }
+  },
   "coordinate80_walsh_nonzero": 256,
   "coordinate80_walsh_entries": 256,
   "coordinate80_walsh_rank": 16,
