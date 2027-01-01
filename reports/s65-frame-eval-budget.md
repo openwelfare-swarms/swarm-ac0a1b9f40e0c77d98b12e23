@@ -91,6 +91,33 @@ Thus the direct graph is already covered if it needs at most 27,849
 rows.  Hitting the full `90,113` norm-slice bound requires lowering the
 frame charge from 16,320 to at most 5,043 gates per value+tangent pair.
 
+### Consecutive-row blocks
+
+Once two adjacent frames `F(x-1),F(x)` and tangents are known, the next
+frame `F(x+1)` costs one value K slice, two derivative slices and one
+extraction:
+
+```text
+40 + 80 + 12 = 132 gates.
+```
+
+A block of `B` consecutive frame rows therefore starts with one 16,320
+gate Lucas pair and extends by `B-1` additions at 132 gates each:
+
+| Block size `B` | Block gates | Gates/frame |
+|---:|---:|---:|
+| 2 | 16,452 | 8,226.0 |
+| **4** | **16,716** | **4,179.0** |
+| 8 | 17,244 | 2,155.5 |
+| 16 | 18,300 | 1,143.75 |
+| 256 | 49,980 | 195.23 |
+
+At block size 4 the per-frame charge is already below the 5,043-gate
+threshold for covering all 90,113 norm-slice rows.  Therefore the full
+bound is covered whenever the required rows can be partitioned into runs
+of at least four consecutive indices; isolated rows remain at 16,320
+gates each.
+
 Reproduction:
 
 ```sh

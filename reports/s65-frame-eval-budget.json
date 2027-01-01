@@ -19,6 +19,29 @@
   "remaining_setup_margin": 4423756,
   "shared_inverse_allowance": 1000,
   "max_frame_points_after_shared_inverse": 271,
+  "sequential_frame_add_gates": 132,
+  "dense_block_costs": {
+    "2": {
+      "total_gates": 16452,
+      "gates_per_frame": 8226.0
+    },
+    "4": {
+      "total_gates": 16716,
+      "gates_per_frame": 4179.0
+    },
+    "8": {
+      "total_gates": 17244,
+      "gates_per_frame": 2155.5
+    },
+    "16": {
+      "total_gates": 18300,
+      "gates_per_frame": 1143.75
+    },
+    "256": {
+      "total_gates": 49980,
+      "gates_per_frame": 195.234375
+    }
+  },
   "compact_box_wht_route": {
     "wht_charge": 657211200,
     "dense_readout": 19845,

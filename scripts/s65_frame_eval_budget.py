@@ -77,9 +77,18 @@ def main() -> None:
     )
     bits = max(1, data["r"].bit_length())
     per_frame = bits * per_bit
+    sequential_add_gates = 40 + 80 + 12
     assert bits == 64
     assert per_bit == 255
     assert per_frame == 16_320
+    assert sequential_add_gates == 132
+    dense_block_costs = {}
+    for block_size in (2, 4, 8, 16, 256):
+        total = per_frame + (block_size - 1) * sequential_add_gates
+        dense_block_costs[str(block_size)] = {
+            "total_gates": total,
+            "gates_per_frame": total / block_size,
+        }
 
     margin = 4_423_756
     shared_inverse_allowance = 1_000
@@ -135,6 +144,8 @@ def main() -> None:
         "remaining_setup_margin": margin,
         "shared_inverse_allowance": shared_inverse_allowance,
         "max_frame_points_after_shared_inverse": max_frames,
+        "sequential_frame_add_gates": sequential_add_gates,
+        "dense_block_costs": dense_block_costs,
         "compact_box_wht_route": {
             "wht_charge": compact_wht,
             "dense_readout": dense_readout,
