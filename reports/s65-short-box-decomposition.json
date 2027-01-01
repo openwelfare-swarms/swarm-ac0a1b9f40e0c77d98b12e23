@@ -1404,5 +1404,135 @@
   ],
   "compact_corner_product_boxes": 36,
   "compact_radix_width_sum": 63,
+  "compact_box_formal_schedules": [
+    {
+      "box_length": 50465865728,
+      "d": 2,
+      "W_bounds": [
+        100931731456,
+        108389818,
+        1136656,
+        54458,
+        7184,
+        1862,
+        757,
+        416
+      ],
+      "shrinking_steps": 7,
+      "b_values": [
+        4656,
+        477,
+        105,
+        38,
+        20,
+        13,
+        10
+      ],
+      "m": 17,
+      "sign_expansion_upper": 4782969
+    },
+    {
+      "box_length": 184549376,
+      "d": 2,
+      "W_bounds": [
+        369098752,
+        2572755,
+        93880,
+        10329,
+        2372,
+        890,
+        463,
+        300
+      ],
+      "shrinking_steps": 7,
+      "b_values": [
+        718,
+        138,
+        46,
+        22,
+        14,
+        10,
+        8
+      ],
+      "m": 17,
+      "sign_expansion_upper": 4782969
+    },
+    {
+      "box_length": 5767168,
+      "d": 2,
+      "W_bounds": [
+        11534336,
+        255250,
+        20120,
+        3699,
+        1196,
+        564,
+        342
+      ],
+      "shrinking_steps": 6,
+      "b_values": [
+        226,
+        64,
+        28,
+        16,
+        11,
+        9
+      ],
+      "m": 15,
+      "sign_expansion_upper": 531441
+    },
+    {
+      "box_length": 258048,
+      "d": 2,
+      "W_bounds": [
+        516096,
+        32171,
+        5058,
+        1474,
+        648,
+        375
+      ],
+      "shrinking_steps": 5,
+      "b_values": [
+        81,
+        32,
+        18,
+        12,
+        9
+      ],
+      "m": 13,
+      "sign_expansion_upper": 59049
+    },
+    {
+      "box_length": 2496,
+      "d": 2,
+      "W_bounds": [
+        4992,
+        1461,
+        644,
+        373
+      ],
+      "shrinking_steps": 3,
+      "b_values": [
+        18,
+        12,
+        9
+      ],
+      "m": 9,
+      "sign_expansion_upper": 729
+    },
+    {
+      "box_length": 8,
+      "d": 2,
+      "W_bounds": [
+        16
+      ],
+      "shrinking_steps": 0,
+      "b_values": [],
+      "m": 3,
+      "sign_expansion_upper": 1
+    }
+  ],
+  "compact_corner_max_shrinking_steps": 7,
   "scope": "Exact disjoint base-64 box cover of the short selector interval. No direct circuit below the gate ceiling is claimed."
 }

@@ -39,6 +39,22 @@ position:
 Thus the corner needs only `6^2 = 36` range boxes.  The sum of the
 radix-width statistics `2^q` over these six boxes is `63`.
 
+For the formal two-coordinate shrinking recursion, the six side lengths
+give:
+
+| box length | shrinking steps `l` | variables `m=1+2(l+1)` | final bound |
+|---:|---:|---:|---:|
+| 50,465,865,728 | 7 | 17 | 416 |
+| 184,549,376 | 7 | 17 | 300 |
+| 5,767,168 | 6 | 15 | 342 |
+| 258,048 | 5 | 13 | 375 |
+| 2,496 | 3 | 9 | 373 |
+| 8 | 0 | 3 | 16 |
+
+Thus no compact correction box requires more than seven shrinking steps
+or 17 formal variables. This is the first bounded interface for the
+direct K-law contraction; it is not yet a complete gate ledger.
+
 This is a structural reduction, not a sub-ceiling gate claim.  The next
 step is to contract these mixed-radix boxes directly with the K-law.
 

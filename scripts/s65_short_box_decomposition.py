@@ -15,6 +15,7 @@ Cartesian product of the one-dimensional box families.
 from __future__ import annotations
 
 import json
+import math
 
 
 R = 9223372043186831161
@@ -70,6 +71,43 @@ def compact_range_boxes(digits: list[int]) -> list[dict]:
     return boxes
 
 
+def ceil_cuberoot(value: int) -> int:
+    if value <= 1:
+        return value
+    low, high = 1, 1 << ((value.bit_length() + 2) // 3 + 1)
+    while low + 1 < high:
+        mid = (low + high) // 2
+        if mid * mid * mid >= value:
+            high = mid
+        else:
+            low = mid
+    return high
+
+
+def shrinking_schedule(box_length: int) -> dict:
+    """Formal two-coordinate shrinking bounds from the archive's proof."""
+    d = 2
+    w = 2 * box_length
+    bounds = [w]
+    while w > 432:
+        # ceil(5 * w^(2/3)) is ceil_cuberoot(125 * w^2).
+        w = ceil_cuberoot(125 * w * w)
+        bounds.append(w)
+    l = len(bounds) - 1
+    b_values = [
+        ceil_cuberoot(x) for x in bounds[:-1]
+    ]
+    return {
+        "box_length": box_length,
+        "d": d,
+        "W_bounds": bounds,
+        "shrinking_steps": l,
+        "b_values": b_values,
+        "m": 1 + d * (l + 1),
+        "sign_expansion_upper": 3 ** (d * l),
+    }
+
+
 def main() -> None:
     digits = to_base64(DELTA)
     assert digits == [8, 39, 63, 22, 11, 47]
@@ -87,6 +125,9 @@ def main() -> None:
         assert left[1] == right[0]
     assert compact_intervals[0][0] == 0
     assert compact_intervals[-1][1] == DELTA
+    schedules = [
+        shrinking_schedule(box["volume"]) for box in compact
+    ]
 
     # Exact disjointness: the boxes are ordered by the first digit at which
     # a number is smaller than Delta, so their mixed-radix prefix intervals
@@ -118,6 +159,10 @@ def main() -> None:
         "compact_corner_product_boxes": len(compact) ** 2,
         "compact_radix_width_sum": sum(
             1 << box["free_lower_digits"] for box in compact
+        ),
+        "compact_box_formal_schedules": schedules,
+        "compact_corner_max_shrinking_steps": max(
+            row["shrinking_steps"] for row in schedules
         ),
         "scope": (
             "Exact disjoint base-64 box cover of the short selector "
