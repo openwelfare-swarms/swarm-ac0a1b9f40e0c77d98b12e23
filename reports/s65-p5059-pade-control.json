@@ -1,0 +1,100 @@
+{
+  "task": "s65-p64-final-coefficients",
+  "p": 5059,
+  "r": 5179,
+  "fixed_s": 4096,
+  "cyclic_mean": 959,
+  "tested_degrees": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    10,
+    12,
+    16,
+    20
+  ],
+  "rank_rows": {
+    "1": {
+      "unknowns": 5,
+      "coefficient_rank": 5,
+      "augmented_rank": 6,
+      "consistent": false,
+      "rank_law": "coefficient=6d-1, augmented=6d"
+    },
+    "2": {
+      "unknowns": 11,
+      "coefficient_rank": 11,
+      "augmented_rank": 12,
+      "consistent": false,
+      "rank_law": "coefficient=6d-1, augmented=6d"
+    },
+    "3": {
+      "unknowns": 19,
+      "coefficient_rank": 17,
+      "augmented_rank": 18,
+      "consistent": false,
+      "rank_law": "coefficient=6d-1, augmented=6d"
+    },
+    "4": {
+      "unknowns": 29,
+      "coefficient_rank": 23,
+      "augmented_rank": 24,
+      "consistent": false,
+      "rank_law": "coefficient=6d-1, augmented=6d"
+    },
+    "5": {
+      "unknowns": 41,
+      "coefficient_rank": 29,
+      "augmented_rank": 30,
+      "consistent": false,
+      "rank_law": "coefficient=6d-1, augmented=6d"
+    },
+    "6": {
+      "unknowns": 55,
+      "coefficient_rank": 35,
+      "augmented_rank": 36,
+      "consistent": false,
+      "rank_law": "coefficient=6d-1, augmented=6d"
+    },
+    "8": {
+      "unknowns": 89,
+      "coefficient_rank": 47,
+      "augmented_rank": 48,
+      "consistent": false,
+      "rank_law": "coefficient=6d-1, augmented=6d"
+    },
+    "10": {
+      "unknowns": 131,
+      "coefficient_rank": 59,
+      "augmented_rank": 60,
+      "consistent": false,
+      "rank_law": "coefficient=6d-1, augmented=6d"
+    },
+    "12": {
+      "unknowns": 181,
+      "coefficient_rank": 71,
+      "augmented_rank": 72,
+      "consistent": false,
+      "rank_law": "coefficient=6d-1, augmented=6d"
+    },
+    "16": {
+      "unknowns": 305,
+      "coefficient_rank": 95,
+      "augmented_rank": 96,
+      "consistent": false,
+      "rank_law": "coefficient=6d-1, augmented=6d"
+    },
+    "20": {
+      "unknowns": 461,
+      "coefficient_rank": 119,
+      "augmented_rank": 120,
+      "consistent": false,
+      "rank_law": "coefficient=6d-1, augmented=6d"
+    }
+  },
+  "scope": "Pad\u00e9 test for H(h)=P(u_h,v_h)/Q(u_h,v_h), equivalently E(h)=C+G(h+1)-G(h) for a rational G=P/Q on the curve. Through degree20 coefficient rank is 6d-1 and augmented rank is 6d, always inconsistent. This is a control, not an unrestricted lower bound."
+}
