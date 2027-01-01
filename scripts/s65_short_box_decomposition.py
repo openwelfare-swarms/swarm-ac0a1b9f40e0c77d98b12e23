@@ -64,6 +64,8 @@ def compact_range_boxes(digits: list[int]) -> list[dict]:
                 "fixed_prefix": prefix,
                 "leading_digit_range": [0, d],
                 "free_lower_digits": q,
+                "active_digits": q + 1,
+                "support_masks_per_level": 1 << (q + 1),
                 "volume": d * unit,
             })
         prefix += d * (64**q)
@@ -128,6 +130,17 @@ def main() -> None:
     schedules = [
         shrinking_schedule(box["volume"]) for box in compact
     ]
+    r_digits = to_base64(R)
+    assert r_digits == [57, 60, 55, 26, 57, 5, 0, 0, 0, 0, 8]
+    full_axis_boxes = compact_range_boxes(r_digits)
+    assert sum(box["volume"] for box in full_axis_boxes) == R
+    short_mask_weight = sum(
+        box["support_masks_per_level"] for box in compact
+    )
+    full_mask_weight = sum(
+        box["support_masks_per_level"] for box in full_axis_boxes
+    )
+    support_levels = 6  # cap 64 -> 32 -> 16 -> 8 -> 4 -> 2 -> 1
 
     # Exact disjointness: the boxes are ordered by the first digit at which
     # a number is smaller than Delta, so their mixed-radix prefix intervals
@@ -164,6 +177,22 @@ def main() -> None:
         "compact_corner_max_shrinking_steps": max(
             row["shrinking_steps"] for row in schedules
         ),
+        "full_r_axis_range_boxes": full_axis_boxes,
+        "support_directed_levels": support_levels,
+        "support_mask_ledger": {
+            "short_axis_masks_per_level": short_mask_weight,
+            "full_axis_masks_per_level": full_mask_weight,
+            "corner_masks_per_level": short_mask_weight**2,
+            "corner_mask_level_records": support_levels * short_mask_weight**2,
+            "strip_masks_per_level": short_mask_weight * full_mask_weight,
+            "strip_mask_level_records": (
+                support_levels * short_mask_weight * full_mask_weight
+            ),
+            "period_masks_per_level": full_mask_weight**2,
+            "period_mask_level_records": (
+                support_levels * full_mask_weight**2
+            ),
+        },
         "scope": (
             "Exact disjoint base-64 box cover of the short selector "
             "interval. No direct circuit below the gate ceiling is claimed."

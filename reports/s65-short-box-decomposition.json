@@ -1354,6 +1354,8 @@
         47
       ],
       "free_lower_digits": 5,
+      "active_digits": 6,
+      "support_masks_per_level": 64,
       "volume": 50465865728
     },
     {
@@ -1363,6 +1365,8 @@
         11
       ],
       "free_lower_digits": 4,
+      "active_digits": 5,
+      "support_masks_per_level": 32,
       "volume": 184549376
     },
     {
@@ -1372,6 +1376,8 @@
         22
       ],
       "free_lower_digits": 3,
+      "active_digits": 4,
+      "support_masks_per_level": 16,
       "volume": 5767168
     },
     {
@@ -1381,6 +1387,8 @@
         63
       ],
       "free_lower_digits": 2,
+      "active_digits": 3,
+      "support_masks_per_level": 8,
       "volume": 258048
     },
     {
@@ -1390,6 +1398,8 @@
         39
       ],
       "free_lower_digits": 1,
+      "active_digits": 2,
+      "support_masks_per_level": 4,
       "volume": 2496
     },
     {
@@ -1399,6 +1409,8 @@
         8
       ],
       "free_lower_digits": 0,
+      "active_digits": 1,
+      "support_masks_per_level": 2,
       "volume": 8
     }
   ],
@@ -1534,5 +1546,95 @@
     }
   ],
   "compact_corner_max_shrinking_steps": 7,
+  "full_r_axis_range_boxes": [
+    {
+      "fixed_prefix": 0,
+      "leading_digit_range": [
+        0,
+        8
+      ],
+      "free_lower_digits": 10,
+      "active_digits": 11,
+      "support_masks_per_level": 2048,
+      "volume": 9223372036854775808
+    },
+    {
+      "fixed_prefix": 9223372036854775808,
+      "leading_digit_range": [
+        0,
+        5
+      ],
+      "free_lower_digits": 5,
+      "active_digits": 6,
+      "support_masks_per_level": 64,
+      "volume": 5368709120
+    },
+    {
+      "fixed_prefix": 9223372042223484928,
+      "leading_digit_range": [
+        0,
+        57
+      ],
+      "free_lower_digits": 4,
+      "active_digits": 5,
+      "support_masks_per_level": 32,
+      "volume": 956301312
+    },
+    {
+      "fixed_prefix": 9223372043179786240,
+      "leading_digit_range": [
+        0,
+        26
+      ],
+      "free_lower_digits": 3,
+      "active_digits": 4,
+      "support_masks_per_level": 16,
+      "volume": 6815744
+    },
+    {
+      "fixed_prefix": 9223372043186601984,
+      "leading_digit_range": [
+        0,
+        55
+      ],
+      "free_lower_digits": 2,
+      "active_digits": 3,
+      "support_masks_per_level": 8,
+      "volume": 225280
+    },
+    {
+      "fixed_prefix": 9223372043186827264,
+      "leading_digit_range": [
+        0,
+        60
+      ],
+      "free_lower_digits": 1,
+      "active_digits": 2,
+      "support_masks_per_level": 4,
+      "volume": 3840
+    },
+    {
+      "fixed_prefix": 9223372043186831104,
+      "leading_digit_range": [
+        0,
+        57
+      ],
+      "free_lower_digits": 0,
+      "active_digits": 1,
+      "support_masks_per_level": 2,
+      "volume": 57
+    }
+  ],
+  "support_directed_levels": 6,
+  "support_mask_ledger": {
+    "short_axis_masks_per_level": 126,
+    "full_axis_masks_per_level": 2174,
+    "corner_masks_per_level": 15876,
+    "corner_mask_level_records": 95256,
+    "strip_masks_per_level": 273924,
+    "strip_mask_level_records": 1643544,
+    "period_masks_per_level": 4726276,
+    "period_mask_level_records": 28357656
+  },
   "scope": "Exact disjoint base-64 box cover of the short selector interval. No direct circuit below the gate ceiling is claimed."
 }

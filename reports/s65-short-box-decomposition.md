@@ -55,6 +55,32 @@ Thus no compact correction box requires more than seven shrinking steps
 or 17 formal variables. This is the first bounded interface for the
 direct K-law contraction; it is not yet a complete gate ledger.
 
+### Support-directed mask ledger
+
+The base-64 expansion of `r` is
+
+```text
+r = [57,60,55,26,57,5,0,0,0,0,8]_64.
+```
+
+Using the same compact prefix decomposition, `[0,r)` has seven range
+boxes, with active-digit counts `11,6,5,4,3,2,1`.  If a box has `a`
+active base-64 coordinates, its support mask has at most `2^a`
+possibilities.  The exact sums over the six support-directed halving
+levels (`64 -> 32 -> ... -> 1`) are:
+
+| Component | Masks per level | Mask-level records over 6 levels |
+|---|---:|---:|
+| short axis | 126 | 756 |
+| full `r` axis | 2,174 | 13,044 |
+| corner | 15,876 | 95,256 |
+| strip | 273,924 | 1,643,544 |
+| complete period | 4,726,276 | 28,357,656 |
+
+These are exact addressing-interface counts, not yet field-gate counts.
+They show that the compact cover removes the previous multi-billion mask
+materialization scale.
+
 This is a structural reduction, not a sub-ceiling gate claim.  The next
 step is to contract these mixed-radix boxes directly with the K-law.
 
