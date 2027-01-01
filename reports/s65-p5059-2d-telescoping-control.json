@@ -1,0 +1,35 @@
+{
+  "task": "s65-p64-final-coefficients",
+  "p": 5059,
+  "r": 5179,
+  "tested_degrees": [
+    1,
+    2,
+    3
+  ],
+  "sample_seed": 1,
+  "degree_results": {
+    "1": {
+      "monomials_per_potential": 5,
+      "sample_rows": 51,
+      "coefficient_rank": 5,
+      "augmented_rank": 6,
+      "consistent": false
+    },
+    "2": {
+      "monomials_per_potential": 15,
+      "sample_rows": 71,
+      "coefficient_rank": 19,
+      "augmented_rank": 20,
+      "consistent": false
+    },
+    "3": {
+      "monomials_per_potential": 35,
+      "sample_rows": 111,
+      "coefficient_rank": 49,
+      "augmented_rank": 50,
+      "consistent": false
+    }
+  },
+  "scope": "Necessary-subsystem test for E(s,h)=C+Delta_s G(s,h)+Delta_h H(s,h), where G,H are polynomials of total degree at most d in the four affine coordinates of F(s) and F(h). Inconsistency rules out that tested class, not unrestricted nonlinear sums."
+}
