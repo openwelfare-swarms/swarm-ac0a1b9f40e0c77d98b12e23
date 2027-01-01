@@ -1,0 +1,488 @@
+{
+  "task": "s65-p64-final-coefficients",
+  "p": 9223372037854778803,
+  "r": 9223372043186831161,
+  "base64_power": 73786976294838206464,
+  "B": 9223371992530388337,
+  "deficit": 50656442824,
+  "deficit_base64_digits": [
+    8,
+    39,
+    63,
+    22,
+    11,
+    47
+  ],
+  "deficit_digit_count": 6,
+  "n_rule": "7 + [0 <= t < B] = 8 - [B <= t < r]",
+  "weight_decomposition": "n(s)n(h) = 64 - 8 I(s) - 8 I(h) + I(s)I(h), I(t) = [r-Delta <= t < r]",
+  "normalized_forms": [
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      3554029309073493841,
+      8637297809212148540
+    ],
+    [
+      8637297809212148540,
+      5669342734113337320
+    ]
+  ],
+  "form_checks": {
+    "c2_plus_d2_plus_1_mod_r": 0,
+    "alignment_lambda": 1,
+    "alignment_mu": 628227859903282382,
+    "u_is_A_z": true,
+    "z_is_B_v_plus_C_w": true
+  },
+  "boundary_pairs": [
+    {
+      "s": 0,
+      "h": 0,
+      "weight": 64,
+      "constant": 64,
+      "row_correction": 0,
+      "column_correction": 0,
+      "corner": 0
+    },
+    {
+      "s": 0,
+      "h": 1,
+      "weight": 64,
+      "constant": 64,
+      "row_correction": 0,
+      "column_correction": 0,
+      "corner": 0
+    },
+    {
+      "s": 0,
+      "h": 9223371992530388336,
+      "weight": 64,
+      "constant": 64,
+      "row_correction": 0,
+      "column_correction": 0,
+      "corner": 0
+    },
+    {
+      "s": 0,
+      "h": 9223371992530388337,
+      "weight": 56,
+      "constant": 64,
+      "row_correction": 0,
+      "column_correction": -8,
+      "corner": 0
+    },
+    {
+      "s": 0,
+      "h": 9223372043186831160,
+      "weight": 56,
+      "constant": 64,
+      "row_correction": 0,
+      "column_correction": -8,
+      "corner": 0
+    },
+    {
+      "s": 0,
+      "h": 9223371992530388337,
+      "weight": 56,
+      "constant": 64,
+      "row_correction": 0,
+      "column_correction": -8,
+      "corner": 0
+    },
+    {
+      "s": 0,
+      "h": 9223371992530388336,
+      "weight": 64,
+      "constant": 64,
+      "row_correction": 0,
+      "column_correction": 0,
+      "corner": 0
+    },
+    {
+      "s": 1,
+      "h": 0,
+      "weight": 64,
+      "constant": 64,
+      "row_correction": 0,
+      "column_correction": 0,
+      "corner": 0
+    },
+    {
+      "s": 1,
+      "h": 1,
+      "weight": 64,
+      "constant": 64,
+      "row_correction": 0,
+      "column_correction": 0,
+      "corner": 0
+    },
+    {
+      "s": 1,
+      "h": 9223371992530388336,
+      "weight": 64,
+      "constant": 64,
+      "row_correction": 0,
+      "column_correction": 0,
+      "corner": 0
+    },
+    {
+      "s": 1,
+      "h": 9223371992530388337,
+      "weight": 56,
+      "constant": 64,
+      "row_correction": 0,
+      "column_correction": -8,
+      "corner": 0
+    },
+    {
+      "s": 1,
+      "h": 9223372043186831160,
+      "weight": 56,
+      "constant": 64,
+      "row_correction": 0,
+      "column_correction": -8,
+      "corner": 0
+    },
+    {
+      "s": 1,
+      "h": 9223371992530388337,
+      "weight": 56,
+      "constant": 64,
+      "row_correction": 0,
+      "column_correction": -8,
+      "corner": 0
+    },
+    {
+      "s": 1,
+      "h": 9223371992530388336,
+      "weight": 64,
+      "constant": 64,
+      "row_correction": 0,
+      "column_correction": 0,
+      "corner": 0
+    },
+    {
+      "s": 9223371992530388336,
+      "h": 0,
+      "weight": 64,
+      "constant": 64,
+      "row_correction": 0,
+      "column_correction": 0,
+      "corner": 0
+    },
+    {
+      "s": 9223371992530388336,
+      "h": 1,
+      "weight": 64,
+      "constant": 64,
+      "row_correction": 0,
+      "column_correction": 0,
+      "corner": 0
+    },
+    {
+      "s": 9223371992530388336,
+      "h": 9223371992530388336,
+      "weight": 64,
+      "constant": 64,
+      "row_correction": 0,
+      "column_correction": 0,
+      "corner": 0
+    },
+    {
+      "s": 9223371992530388336,
+      "h": 9223371992530388337,
+      "weight": 56,
+      "constant": 64,
+      "row_correction": 0,
+      "column_correction": -8,
+      "corner": 0
+    },
+    {
+      "s": 9223371992530388336,
+      "h": 9223372043186831160,
+      "weight": 56,
+      "constant": 64,
+      "row_correction": 0,
+      "column_correction": -8,
+      "corner": 0
+    },
+    {
+      "s": 9223371992530388336,
+      "h": 9223371992530388337,
+      "weight": 56,
+      "constant": 64,
+      "row_correction": 0,
+      "column_correction": -8,
+      "corner": 0
+    },
+    {
+      "s": 9223371992530388336,
+      "h": 9223371992530388336,
+      "weight": 64,
+      "constant": 64,
+      "row_correction": 0,
+      "column_correction": 0,
+      "corner": 0
+    },
+    {
+      "s": 9223371992530388337,
+      "h": 0,
+      "weight": 56,
+      "constant": 64,
+      "row_correction": -8,
+      "column_correction": 0,
+      "corner": 0
+    },
+    {
+      "s": 9223371992530388337,
+      "h": 1,
+      "weight": 56,
+      "constant": 64,
+      "row_correction": -8,
+      "column_correction": 0,
+      "corner": 0
+    },
+    {
+      "s": 9223371992530388337,
+      "h": 9223371992530388336,
+      "weight": 56,
+      "constant": 64,
+      "row_correction": -8,
+      "column_correction": 0,
+      "corner": 0
+    },
+    {
+      "s": 9223371992530388337,
+      "h": 9223371992530388337,
+      "weight": 49,
+      "constant": 64,
+      "row_correction": -8,
+      "column_correction": -8,
+      "corner": 1
+    },
+    {
+      "s": 9223371992530388337,
+      "h": 9223372043186831160,
+      "weight": 49,
+      "constant": 64,
+      "row_correction": -8,
+      "column_correction": -8,
+      "corner": 1
+    },
+    {
+      "s": 9223371992530388337,
+      "h": 9223371992530388337,
+      "weight": 49,
+      "constant": 64,
+      "row_correction": -8,
+      "column_correction": -8,
+      "corner": 1
+    },
+    {
+      "s": 9223371992530388337,
+      "h": 9223371992530388336,
+      "weight": 56,
+      "constant": 64,
+      "row_correction": -8,
+      "column_correction": 0,
+      "corner": 0
+    },
+    {
+      "s": 9223372043186831160,
+      "h": 0,
+      "weight": 56,
+      "constant": 64,
+      "row_correction": -8,
+      "column_correction": 0,
+      "corner": 0
+    },
+    {
+      "s": 9223372043186831160,
+      "h": 1,
+      "weight": 56,
+      "constant": 64,
+      "row_correction": -8,
+      "column_correction": 0,
+      "corner": 0
+    },
+    {
+      "s": 9223372043186831160,
+      "h": 9223371992530388336,
+      "weight": 56,
+      "constant": 64,
+      "row_correction": -8,
+      "column_correction": 0,
+      "corner": 0
+    },
+    {
+      "s": 9223372043186831160,
+      "h": 9223371992530388337,
+      "weight": 49,
+      "constant": 64,
+      "row_correction": -8,
+      "column_correction": -8,
+      "corner": 1
+    },
+    {
+      "s": 9223372043186831160,
+      "h": 9223372043186831160,
+      "weight": 49,
+      "constant": 64,
+      "row_correction": -8,
+      "column_correction": -8,
+      "corner": 1
+    },
+    {
+      "s": 9223372043186831160,
+      "h": 9223371992530388337,
+      "weight": 49,
+      "constant": 64,
+      "row_correction": -8,
+      "column_correction": -8,
+      "corner": 1
+    },
+    {
+      "s": 9223372043186831160,
+      "h": 9223371992530388336,
+      "weight": 56,
+      "constant": 64,
+      "row_correction": -8,
+      "column_correction": 0,
+      "corner": 0
+    },
+    {
+      "s": 9223371992530388337,
+      "h": 0,
+      "weight": 56,
+      "constant": 64,
+      "row_correction": -8,
+      "column_correction": 0,
+      "corner": 0
+    },
+    {
+      "s": 9223371992530388337,
+      "h": 1,
+      "weight": 56,
+      "constant": 64,
+      "row_correction": -8,
+      "column_correction": 0,
+      "corner": 0
+    },
+    {
+      "s": 9223371992530388337,
+      "h": 9223371992530388336,
+      "weight": 56,
+      "constant": 64,
+      "row_correction": -8,
+      "column_correction": 0,
+      "corner": 0
+    },
+    {
+      "s": 9223371992530388337,
+      "h": 9223371992530388337,
+      "weight": 49,
+      "constant": 64,
+      "row_correction": -8,
+      "column_correction": -8,
+      "corner": 1
+    },
+    {
+      "s": 9223371992530388337,
+      "h": 9223372043186831160,
+      "weight": 49,
+      "constant": 64,
+      "row_correction": -8,
+      "column_correction": -8,
+      "corner": 1
+    },
+    {
+      "s": 9223371992530388337,
+      "h": 9223371992530388337,
+      "weight": 49,
+      "constant": 64,
+      "row_correction": -8,
+      "column_correction": -8,
+      "corner": 1
+    },
+    {
+      "s": 9223371992530388337,
+      "h": 9223371992530388336,
+      "weight": 56,
+      "constant": 64,
+      "row_correction": -8,
+      "column_correction": 0,
+      "corner": 0
+    },
+    {
+      "s": 9223371992530388336,
+      "h": 0,
+      "weight": 64,
+      "constant": 64,
+      "row_correction": 0,
+      "column_correction": 0,
+      "corner": 0
+    },
+    {
+      "s": 9223371992530388336,
+      "h": 1,
+      "weight": 64,
+      "constant": 64,
+      "row_correction": 0,
+      "column_correction": 0,
+      "corner": 0
+    },
+    {
+      "s": 9223371992530388336,
+      "h": 9223371992530388336,
+      "weight": 64,
+      "constant": 64,
+      "row_correction": 0,
+      "column_correction": 0,
+      "corner": 0
+    },
+    {
+      "s": 9223371992530388336,
+      "h": 9223371992530388337,
+      "weight": 56,
+      "constant": 64,
+      "row_correction": 0,
+      "column_correction": -8,
+      "corner": 0
+    },
+    {
+      "s": 9223371992530388336,
+      "h": 9223372043186831160,
+      "weight": 56,
+      "constant": 64,
+      "row_correction": 0,
+      "column_correction": -8,
+      "corner": 0
+    },
+    {
+      "s": 9223371992530388336,
+      "h": 9223371992530388337,
+      "weight": 56,
+      "constant": 64,
+      "row_correction": 0,
+      "column_correction": -8,
+      "corner": 0
+    },
+    {
+      "s": 9223371992530388336,
+      "h": 9223371992530388336,
+      "weight": 64,
+      "constant": 64,
+      "row_correction": 0,
+      "column_correction": 0,
+      "corner": 0
+    }
+  ],
+  "scope": "Exact reduction of the p64 selector to one constant complete-period term, two equal short-strip terms, and one short box. The strip and corner dimensions have six base-64 digits. No gate-count claim below the s65 ceiling is made yet."
+}
