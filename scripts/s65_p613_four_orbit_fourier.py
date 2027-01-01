@@ -67,17 +67,13 @@ def main() -> None:
         dtype=np.int64,
     )
 
+    reduction = powers[field_degree : 2 * field_degree - 1]
+
     def multiply(left, right):
         product = np.convolve(left, right, mode="full") % P
-        for degree in range(2 * field_degree - 2, field_degree - 1, -1):
-            coefficient = int(product[degree]) % P
-            if coefficient:
-                for offset in range(1, field_degree + 1):
-                    product[degree - offset] = (
-                        product[degree - offset]
-                        - coefficient * coefficients[offset]
-                    ) % P
-        return product[:field_degree]
+        return (
+            product[:field_degree] + product[field_degree:] @ reduction
+        ) % P
 
     sparse_k = family.signed_k_tensor()
     k_lookup = {}
@@ -130,6 +126,103 @@ def main() -> None:
                 mismatches += int(not np.array_equal(left_side, right_side))
     assert checks == 36
     assert mismatches == 0
+
+    c_value = d_value = direct_value = None
+    for c in range(1, R):
+        d = family.sqrt_mod(-1 - c * c, R)
+        if d is None:
+            continue
+        direct = 0
+        horizontal = np.arange(R, dtype=np.int64)
+        for vertical in range(R):
+            form2 = (c * vertical + d * horizontal) % R
+            form3 = (d * vertical - c * horizontal) % R
+            direct = (
+                direct
+                + int(frames[vertical, 2])
+                * int(
+                    np.sum(
+                        frames[:, 2]
+                        * frames[form2, 2]
+                        % P
+                        * frames[form3, 2]
+                        % P
+                    )
+                )
+            ) % P
+        if direct == (P - 1) // 2:
+            c_value, d_value, direct_value = c, d, direct
+            break
+    assert direct_value == (P - 1) // 2
+
+    weights = frames[:, 2]
+    indices_axis = np.arange(R)
+    all_fourier_coordinate2 = np.zeros(
+        (R, field_degree), dtype=np.int64
+    )
+    for coordinate in range(field_degree):
+        phase = powers[
+            np.outer(indices_axis, indices_axis) % R, coordinate
+        ]
+        all_fourier_coordinate2[:, coordinate] = (
+            phase @ weights
+        ) % P
+
+    # Newton sums give the traces of 1,t,...,t^(field_degree-1).
+    trace_basis = [0] * field_degree
+    trace_basis[0] = field_degree % P
+    for degree in range(1, field_degree):
+        value = degree * coefficients[degree] % P
+        for index in range(1, degree):
+            value = (
+                value + coefficients[index] * trace_basis[degree - index]
+            ) % P
+        trace_basis[degree] = (-value) % P
+    trace_basis_array = np.asarray(trace_basis, dtype=np.int64)
+    inverse_field_degree = pow(field_degree, -1, P)
+
+    seen = np.zeros((R, R), dtype=bool)
+    total = 0
+    orbit_count = 0
+    for left_frequency in range(R):
+        for right_frequency in range(R):
+            if seen[left_frequency, right_frequency]:
+                continue
+            current_left, current_right = (
+                left_frequency,
+                right_frequency,
+            )
+            orbit_size = 0
+            while not seen[current_left, current_right]:
+                seen[current_left, current_right] = True
+                orbit_size += 1
+                current_left = current_left * P % R
+                current_right = current_right * P % R
+            form0 = (
+                -c_value * left_frequency - d_value * right_frequency
+            ) % R
+            form1 = (
+                -d_value * left_frequency + c_value * right_frequency
+            ) % R
+            product = multiply(
+                multiply(
+                    all_fourier_coordinate2[form0],
+                    all_fourier_coordinate2[form1],
+                ),
+                multiply(
+                    all_fourier_coordinate2[left_frequency],
+                    all_fourier_coordinate2[right_frequency],
+                ),
+            )
+            trace = int(product @ trace_basis_array % P)
+            total = (
+                total
+                + orbit_size * trace * inverse_field_degree
+            ) % P
+            orbit_count += 1
+    fourier_value = total * pow(R * R, -1, P) % P
+    assert orbit_count == 2649
+    assert fourier_value == direct_value
     print(json.dumps({
         "task": "s65-p64-final-coefficients",
         "p": P,
@@ -139,6 +232,11 @@ def main() -> None:
         "cyclotomic_factor_degree": field_degree,
         "K_frequency_equation_checks": checks,
         "K_frequency_equation_mismatches": mismatches,
+        "complete_period_form_pair": [c_value, d_value],
+        "complete_period_direct_S2222": direct_value,
+        "complete_period_fourier_S2222": fourier_value,
+        "simultaneous_frobenius_pair_orbits": orbit_count,
+        "complete_period_match": fourier_value == direct_value,
         "scope": (
             "Small-prime control matching the p64 four-orbit Frobenius "
             "frequency type, using the same signed K tensor."
