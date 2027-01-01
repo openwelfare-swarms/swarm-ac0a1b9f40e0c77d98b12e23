@@ -68,6 +68,21 @@ minimal one-sweep fusion budget; the compact-box route leaves enough
 room for roughly 24k independently evaluated frame rows before further
 optimisation.
 
+Sensitivity against the norm-slice rank ceiling `90,113`:
+
+| Required frame rows | Allowed gates per row | Current 18,816 fits? | Required speedup |
+|---:|---:|---|---:|
+| 18 | 25,250,463 | yes | 1× |
+| 81 | 5,611,214 | yes | 1× |
+| 235 | 1,934,078 | yes | 1× |
+| 6,561 | 69,274 | yes | 1× |
+| 24,155 | 18,816 | yes | 1× |
+| 90,113 | 5,043 | no | **3.731×** |
+
+Thus the direct graph is already covered if it needs at most 24,155
+rows.  Hitting the full `90,113` norm-slice bound requires lowering the
+frame charge from 18,816 to at most 5,043 gates per value+tangent pair.
+
 Reproduction:
 
 ```sh

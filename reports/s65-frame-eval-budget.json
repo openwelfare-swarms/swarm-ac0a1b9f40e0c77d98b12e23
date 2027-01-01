@@ -23,7 +23,39 @@
     "dense_readout": 19845,
     "five_k_channels": 26954775,
     "remaining_setup_margin": 454509341,
-    "max_frame_points_after_shared_inverse": 24155
+    "max_frame_points_after_shared_inverse": 24155,
+    "frame_need_scenarios": {
+      "18": {
+        "max_gates_per_frame": 25250463,
+        "current_charge_fits": true,
+        "required_speedup": 1.0
+      },
+      "81": {
+        "max_gates_per_frame": 5611214,
+        "current_charge_fits": true,
+        "required_speedup": 1.0
+      },
+      "235": {
+        "max_gates_per_frame": 1934078,
+        "current_charge_fits": true,
+        "required_speedup": 1.0
+      },
+      "6561": {
+        "max_gates_per_frame": 69274,
+        "current_charge_fits": true,
+        "required_speedup": 1.0
+      },
+      "24155": {
+        "max_gates_per_frame": 18816,
+        "current_charge_fits": true,
+        "required_speedup": 1.0
+      },
+      "90113": {
+        "max_gates_per_frame": 5043,
+        "current_charge_fits": false,
+        "required_speedup": 3.7305502562823154
+      }
+    }
   },
   "scope": "Montgomery-ladder K-law evaluation of one frame value and tangent pair uses six K column slices of at most 40 gates per bit. The count assumes the pivot inverse of F(1) is shared. It closes frame preparation only when the final contraction needs at most 235 distinct frame points."
 }

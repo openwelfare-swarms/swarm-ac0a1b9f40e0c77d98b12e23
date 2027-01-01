@@ -77,6 +77,24 @@ def main() -> None:
     compact_max_frames = (
         compact_margin - shared_inverse_allowance
     ) // per_frame
+    frame_need_scenarios = {
+        str(n): {
+            "max_gates_per_frame": (
+                compact_margin - shared_inverse_allowance
+            ) // n,
+            "current_charge_fits": (
+                per_frame * n <= compact_margin - shared_inverse_allowance
+            ),
+            "required_speedup": max(
+                1.0,
+                per_frame
+                / (
+                    (compact_margin - shared_inverse_allowance) / n
+                ),
+            ),
+        }
+        for n in (18, 81, 235, 6561, 24155, 90113)
+    }
     result = {
         "task": "s65-p64-final-coefficients",
         "p": p,
@@ -105,6 +123,7 @@ def main() -> None:
             "five_k_channels": five_k,
             "remaining_setup_margin": compact_margin,
             "max_frame_points_after_shared_inverse": compact_max_frames,
+            "frame_need_scenarios": frame_need_scenarios,
         },
         "scope": (
             "Montgomery-ladder K-law evaluation of one frame value and "
