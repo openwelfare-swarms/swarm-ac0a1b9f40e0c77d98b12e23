@@ -1,0 +1,72 @@
+{
+  "task": "s65-p64-final-coefficients",
+  "p67_edge_identity": {
+    "bases": 5329,
+    "parities_per_base": 4,
+    "forms_per_state": 4,
+    "checked_value_and_tangent_states": 85264,
+    "value_mismatches": 0,
+    "derivative_mismatches": 0
+  },
+  "p67_depth_two_composition": {
+    "root_base": [
+      3,
+      5
+    ],
+    "second_base": [
+      6,
+      10
+    ],
+    "grandchildren": [
+      [
+        12,
+        20
+      ],
+      [
+        13,
+        21
+      ],
+      [
+        12,
+        21
+      ],
+      [
+        13,
+        20
+      ]
+    ],
+    "channels": 5,
+    "output_coordinates": 405,
+    "mismatches": 0
+  },
+  "p64_edge_charge": {
+    "parent_feature_gates": 336,
+    "value_K_calls": 16,
+    "tangent_K_calls": 32,
+    "K_column_slice_gates": 40,
+    "K_gates": 1920,
+    "value_extraction_gates": 48,
+    "tangent_extraction_gates": 96,
+    "total": 2400,
+    "value_only_total": 784
+  },
+  "p64_conservative_ledger": {
+    "tree_nodes": 359839,
+    "tree_edges": 359670,
+    "tree_leaves": 267289,
+    "root_boxes": 169,
+    "charged_stages": {
+      "edge_frame_and_tangent_grids": 863208000,
+      "leaf_value_and_four_separate_variations": 122685651,
+      "tree_accumulation": 108251640,
+      "root_frame_initialization": 10729472,
+      "unrolled_addressing": 11514848,
+      "final_405_postprocessing": 20000,
+      "shared_constants_and_inverse": 1000000
+    },
+    "total_charged_gates": 1117409611,
+    "gate": 1138695161,
+    "margin": 21285550
+  },
+  "scope": "The radix/K transition and depth-two five-channel composition are executed on p67 with zero mismatches. The p64 ledger charges every edge by the full four-parity, four-form value and tangent grid, every leaf by all 405 value plus separate-variation products, and every root by a value/tangent frame. It is conservative per edge because sibling children share the same parent grid."
+}
