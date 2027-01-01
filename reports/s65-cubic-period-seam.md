@@ -139,6 +139,16 @@ Consequently the still-missing coefficient row must use the actual
 frequency action of K and the forms; it cannot be replaced by a single
 power of the cubic-period norm.
 
+Nor is the output a fixed low-degree coordinate functional of the
+cubic-field element `B`: no integer linear combination of the three
+`B` coordinates with coefficients in `[-50,50]`, and no constant
+quadratic coordinate polynomial with coefficients in `[-4,4]`, matches
+all thirteen executed controls. Since `F_p` scalars may be arbitrary
+coordinate projections of `B` without being Frobenius-symmetric field
+elements, this also confirms that simply abandoning the symmetry
+condition does not trivialize the row. The actual K/forms-dependent
+projection must still be derived.
+
 A direct check also rejects the simplest Fourier ansatz. If one Fourier
 component depended only on a single cubic multiplicative character, a
 diagonal frame autocorrelation would take at most three scaled values.
