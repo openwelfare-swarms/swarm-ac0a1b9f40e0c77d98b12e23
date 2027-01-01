@@ -22,6 +22,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "scripts"
 VERIFY = SCRIPTS / "verify_public_scalar.py"
 INTERVAL_SOURCE = SCRIPTS / "s24_puzzle70_interval.c"
+ORBIT_ENDPOINT_SOURCE = SCRIPTS / "pipeline_orbit_endpoint_interval.c"
+ORBIT_FULL_SOURCE = SCRIPTS / "pipeline_orbit_interval.c"
 S60_WRAPPER = SCRIPTS / "s60_quad_endomorphism_orbit_rho.py"
 P64_BACKEND = SCRIPTS / "p64_finite_ring_backend.py"
 
@@ -87,13 +89,26 @@ def run_child(command: list[str], timeout: float | None = None) -> dict:
     }
 
 
-def compile_interval(dpbits: int) -> Path:
+def compile_interval(backend: str, dpbits: int) -> Path:
     out = ROOT / ".run"
     out.mkdir(exist_ok=True)
-    binary = out / f"s24_puzzle70_interval_dp{dpbits}"
+    if backend == "plain-s24":
+        source = INTERVAL_SOURCE
+        binary = out / f"s24_puzzle70_interval_dp{dpbits}"
+        defines = [f"-DDPBITS={dpbits}"]
+    elif backend == "orbit-endpoint":
+        source = ORBIT_ENDPOINT_SOURCE
+        binary = out / "pipeline_orbit_endpoint_interval"
+        defines = []
+    elif backend == "orbit-full":
+        source = ORBIT_FULL_SOURCE
+        binary = out / "pipeline_orbit_interval"
+        defines = []
+    else:
+        raise ValueError(("unknown interval backend", backend))
     if (
         not binary.exists()
-        or binary.stat().st_mtime < INTERVAL_SOURCE.stat().st_mtime
+        or binary.stat().st_mtime < source.stat().st_mtime
     ):
         run = run_child(
             [
@@ -101,8 +116,8 @@ def compile_interval(dpbits: int) -> Path:
                 "-O3",
                 "-march=native",
                 "-pthread",
-                f"-DDPBITS={dpbits}",
-                str(INTERVAL_SOURCE),
+                *defines,
+                str(source),
                 "-o",
                 str(binary),
             ],
@@ -113,7 +128,7 @@ def compile_interval(dpbits: int) -> Path:
     return binary
 
 
-def run_interval(timeout: float, dpbits: int) -> dict:
+def run_interval(timeout: float, dpbits: int, backend: str) -> dict:
     public = {
         "p": hex(SECP_P),
         "a": SECP_A,
@@ -121,10 +136,11 @@ def run_interval(timeout: float, dpbits: int) -> dict:
         "G": [hex(SECP_G[0]), hex(SECP_G[1])],
         "Q": [hex(SECP_Q[0]), hex(SECP_Q[1])],
         "range": [hex(SECP_RANGE[0]), hex(SECP_RANGE[1])],
-        "dpbits": dpbits,
+        "dpbits": 16 if backend != "plain-s24" else dpbits,
+        "backend": backend,
         "known_scalar_passed_to_solver": False,
     }
-    binary = compile_interval(dpbits)
+    binary = compile_interval(backend, dpbits)
     child = run_child([str(binary), str(timeout)], timeout=timeout + 30)
     fields = {}
     for token in child["stdout"].split():
@@ -133,18 +149,44 @@ def run_interval(timeout: float, dpbits: int) -> dict:
             fields[key] = value
     found = fields.get("found") == "1"
     t_hat = int(fields["hex"], 16) if found else None
+    if t_hat is None and fields.get("t_hex"):
+        t_hat = int(fields["t_hex"], 16)
+    updates = int(fields.get("updates", "0"))
+    dps = int(fields.get("dps", "0"))
+    orbit_group_adds = 3 * dps if backend != "plain-s24" else 0
     return {
         "stage": "collision_backend",
-        "method": "diagnosed-point interval collision walk",
+        "method": {
+            "plain-s24": "plain diagnosed-point interval collision walk",
+            "orbit-endpoint": (
+                "interval walk with 24-element endomorphism-orbit "
+                "canonicalization at distinguished endpoints"
+            ),
+            "orbit-full": (
+                "interval walk with 24-element endomorphism-orbit "
+                "canonicalization at every state"
+            ),
+        }[backend],
         "public_inputs": public,
         "public_input_sha256": digest_json(public),
         "binary_sha256": sha256_file(binary),
-        "dpbits": dpbits,
+        "backend": backend,
+        "dpbits": 16 if backend != "plain-s24" else dpbits,
         "found": found,
         "t_hat": t_hat,
         "t_hat_hex": hex(t_hat) if t_hat is not None else None,
-        "updates": int(fields.get("updates", "0")),
-        "group_add_charge": int(fields.get("updates", "0")),
+        "updates": updates,
+        "updates_per_second": float(
+            fields.get(
+                "updates_per_second",
+                updates / max(child["wall_seconds"], 1e-9),
+            )
+        ),
+        "dps": dps,
+        "orbit_hits": int(fields.get("orbit_hits", "0")),
+        "rejected_hits": int(fields.get("rejected", "0")),
+        "extra_orbit_group_adds_at_dp": orbit_group_adds,
+        "group_add_charge": updates + orbit_group_adds,
         "wall_seconds": float(fields.get("wall", child["wall_seconds"])),
         "process_wall_seconds": child["wall_seconds"],
         "stdout": child["stdout"].strip(),
@@ -209,6 +251,48 @@ def run_fresh64(seed: int, max_steps: int, timeout: float) -> dict:
         raise RuntimeError(child["stderr"])
     result = json.loads(child["stdout"])
     result["process_wall_seconds"] = child["wall_seconds"]
+    if result.get("found"):
+        public_input = result["public_input"]
+        tmp = ROOT / ".run" / f"fresh64_public_seed{seed}.json"
+        tmp.parent.mkdir(exist_ok=True)
+        tmp.write_text(
+            json.dumps(public_input, sort_keys=True, indent=2) + "\n"
+        )
+        verified = run_child(
+            [
+                sys.executable,
+                "-B",
+                str(VERIFY),
+                "--p",
+                str(public_input["p"]),
+                "--a",
+                "0",
+                "--b",
+                "2",
+                "--gx",
+                str(public_input["P"][0]),
+                "--gy",
+                str(public_input["P"][1]),
+                "--qx",
+                str(public_input["Q"][0]),
+                "--qy",
+                str(public_input["Q"][1]),
+                "--lo",
+                "0",
+                "--hi",
+                str(P64_R),
+                "--r",
+                str(public_input["r"]),
+                "--t",
+                str(result["t_hat"]),
+            ],
+            timeout=30,
+        )
+        if verified["returncode"] not in (0, 1) or not verified["stdout"].strip():
+            raise RuntimeError(verified["stderr"])
+        result["independent_verifier"] = json.loads(verified["stdout"])
+        result["independent_verifier"]["public_json_path"] = str(tmp)
+        result["independent_verifier"]["public_json_sha256"] = sha256_file(tmp)
     return result
 
 
@@ -275,6 +359,11 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--collision-timeout", type=float, default=7200.0)
     parser.add_argument("--dpbits", type=int, default=16)
+    parser.add_argument(
+        "--backend",
+        choices=("orbit-endpoint", "orbit-full", "plain-s24"),
+        default="orbit-endpoint",
+    )
     parser.add_argument("--skip-collision", action="store_true")
     parser.add_argument("--collision-json", type=Path)
     parser.add_argument("--fresh64-seed", type=int)
@@ -289,7 +378,9 @@ def main() -> None:
     if args.collision_json:
         collision = json.loads(args.collision_json.read_text())
     elif not args.skip_collision:
-        collision = run_interval(args.collision_timeout, args.dpbits)
+        collision = run_interval(
+            args.collision_timeout, args.dpbits, args.backend
+        )
 
     verification = None
     if collision and collision.get("found"):

@@ -50,6 +50,8 @@ static uint64_t rst[64];static u128 rnd128(int id){uint64_t a=rst[id];a^=a<<13;a
 #define TSIZE (1<<TABBITS)
 typedef struct{Fp x,y;u128 st,sm;uint8_t typ,used;} Entry;static Entry *table;static pthread_mutex_t lock=PTHREAD_MUTEX_INITIALIZER;
 static volatile int found=0;static u128 found_t=0;static uint64_t total_updates=0;
+static volatile uint64_t live_steps[8];static volatile uint64_t live_table_used=0;
+static volatile int monitor_stop=0;
 static uint64_t now_ns(void){struct timespec t;clock_gettime(CLOCK_MONOTONIC,&t);return (uint64_t)t.tv_sec*1000000000ULL+t.tv_nsec;}
 static uint64_t hpt(Fp x,Fp y){uint64_t h=x.v[0]^(x.v[1]*0x9e3779b97f4a7c15ULL)^(y.v[0]<<1);h^=h>>29;h*=0xbf58476d1ce4e5b9ULL;h^=h>>32;return h&(TSIZE-1);}
 static uint64_t jumps[16];static Aff jpts[16];
@@ -65,14 +67,27 @@ static void *worker(void *vp){Arg *a=vp;Jac X[NW];u128 st[NW],sm[NW];uint8_t ty[
    if((xx.v[0]&((1ULL<<DPBITS)-1))==0){
     pthread_mutex_lock(&lock);uint64_t h=hpt(xx,yy);int k=0;
     while(k<TSIZE&&table[h].used){if(feq(table[h].x,xx)&&feq(table[h].y,yy)){if(table[h].typ!=ty[i]){u128 tame=(ty[i]==0)?(st[i]+sm[i]):(table[h].st+table[h].sm);u128 wild=(ty[i]==1)?(st[i]+sm[i]):(table[h].st+table[h].sm);i128 cc=(i128)LVAL+(i128)tame-(i128)wild;if(cc>=(i128)LVAL&&cc<(i128)NVAL){u128 cand=(u128)cc;Jac chk=jmul_known(cand);Aff cp=jaff(chk);if(feq(cp.x,Q.x)&&feq(cp.y,Q.y)){found=1;found_t=cand;total_updates=steps;}}}break;}h=(h+1)&(TSIZE-1);k++;}
-    if(!found&&k<TSIZE&&!table[h].used)table[h]=(Entry){xx,yy,st[i],sm[i],ty[i],1};
+   if(!found&&k<TSIZE&&!table[h].used){table[h]=(Entry){xx,yy,st[i],sm[i],ty[i],1};__sync_fetch_and_add(&live_table_used,1);}
     pthread_mutex_unlock(&lock);
    }
    int idx=(xx.v[0]^xx.v[1]^xx.v[2]^xx.v[3])&15;X[i]=jadd_aff(X[i],jpts[idx]);sm[i]+=jumps[idx];steps++;
+   if((steps&65535)==0)live_steps[a->id]=steps;
    if(steps>3000000000ULL)init_walk(&X[i],&st[i],&sm[i],&ty[i],a->id);
   }
  }
- a->steps=steps;return NULL;
+ live_steps[a->id]=steps;a->steps=steps;return NULL;
+}
+static void *monitor(void *vp){
+ double start=*(double*)vp;
+ while(!monitor_stop){
+  struct timespec ts={5,0};nanosleep(&ts,NULL);
+  if(monitor_stop)break;
+  uint64_t ups=0;for(int i=0;i<8;i++)ups+=live_steps[i];
+  double now=(double)now_ns()/1e9,wall=now-start;
+  fprintf(stderr,"progress updates=%llu wall=%.3f updates_per_second=%.0f table_used=%llu\n",(unsigned long long)ups,wall,wall>0?(double)ups/wall:0.0,(unsigned long long)live_table_used);
+  fflush(stderr);
+ }
+ return NULL;
 }
 static void printhex(Fp a){printf("%016llx%016llx%016llx%016llx",(unsigned long long)a.v[3],(unsigned long long)a.v[2],(unsigned long long)a.v[1],(unsigned long long)a.v[0]);}
 int main(int argc,char**argv){
@@ -91,7 +106,9 @@ int main(int argc,char**argv){
  for(int i=0;i<16;i++){jumps[i]=((u128)1<<37)+ (rnd128(0)%((u128)1<<38));Aff jp=jmulG_aff(jumps[i]);jpts[i]=jp;}
  table=calloc(TSIZE,sizeof(Entry));if(!table)return 2;
  double timeout=argc>1?atof(argv[1]):3600.0;double start=(double)now_ns()/1e9,deadline=start+timeout;
- pthread_t th[8];Arg args[8];for(int i=0;i<8;i++){args[i]=(Arg){i,deadline,0};pthread_create(&th[i],NULL,worker,&args[i]);}for(int i=0;i<8;i++)pthread_join(th[i],NULL);
+ pthread_t th[8],mon;pthread_create(&mon,NULL,monitor,&start);
+ Arg args[8];for(int i=0;i<8;i++){args[i]=(Arg){i,deadline,0};pthread_create(&th[i],NULL,worker,&args[i]);}for(int i=0;i<8;i++)pthread_join(th[i],NULL);
+ monitor_stop=1;pthread_join(mon,NULL);
  uint64_t ups=0;for(int i=0;i<8;i++)ups+=args[i].steps;
  double wall=(double)now_ns()/1e9-start;printf("found=%d t=%llu hex=",found,(unsigned long long)found_t);if(found){printf("%llx%016llx",(unsigned long long)(uint64_t)(found_t>>64),(unsigned long long)found_t);}printf(" updates=%llu wall=%.3f\n",(unsigned long long)ups,wall);return found?0:1;
 }
