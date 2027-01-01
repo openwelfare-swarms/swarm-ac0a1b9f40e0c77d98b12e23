@@ -193,9 +193,14 @@ def main() -> None:
     total_mask_level_records = support_levels * total_masks_per_level
     gate_budget = 1_138_695_161
     dense_readout = 19_845
+    dense_22bit_sweep = 22 * (1 << 22)
+    max_dense_sweeps = gate_budget // dense_22bit_sweep
     assert total_masks_per_level == (full_mask_weight + short_mask_weight) ** 2
     assert total_masks_per_level == 5_290_000
     assert total_mask_level_records == 31_740_000
+    assert dense_22bit_sweep == 92_274_688
+    assert max_dense_sweeps == 12
+    assert 13 * dense_22bit_sweep == 1_199_570_944
 
     # Exact disjointness: the boxes are ordered by the first digit at which
     # a number is smaller than Delta, so their mixed-radix prefix intervals
@@ -272,6 +277,12 @@ def main() -> None:
             "remaining_per_mask_record": (
                 (gate_budget - total_wht - dense_readout)
                 / total_mask_level_records
+            ),
+            "dense_22bit_sweep_gates": dense_22bit_sweep,
+            "maximum_dense_sweeps_under_budget": max_dense_sweeps,
+            "thirteen_sweep_excess": 13 * dense_22bit_sweep - gate_budget,
+            "remaining_after_twelve_sweeps_and_readout": (
+                gate_budget - 12 * dense_22bit_sweep - dense_readout
             ),
         },
         "scope": (

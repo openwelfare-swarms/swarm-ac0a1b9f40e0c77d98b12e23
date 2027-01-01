@@ -111,6 +111,18 @@ all K-law feature construction, scalar products, selector feeding and
 accumulation.  This assumes a single scalar mask array per support level;
 proving that one array suffices is part of the remaining contraction.
 
+For comparison, one dense 22-bit Walsh sweep costs
+
+```text
+22 * 2^22 = 92,274,688 gates.
+```
+
+The full ceiling is only `12.340276...` dense sweeps.  Twelve sweeps plus
+the dense readout leave `31,379,060` gates; the archived 13-sweep route
+costs `1,199,570,944`, exceeding the ceiling by `60,875,783`.  Thus the
+direct graph must eliminate at least one full 22-bit sweep, and fit all
+remaining coefficient setup into the 31.4m-gate margin.
+
 The exact mask-popcount distributions per level are:
 
 ```text

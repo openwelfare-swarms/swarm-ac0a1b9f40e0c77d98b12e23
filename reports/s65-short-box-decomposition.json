@@ -1731,7 +1731,11 @@
     },
     "wht_scalar_array_charge_all_levels": 657211200,
     "remaining_after_wht_and_readout": 481464116,
-    "remaining_per_mask_record": 15.169001764335224
+    "remaining_per_mask_record": 15.169001764335224,
+    "dense_22bit_sweep_gates": 92274688,
+    "maximum_dense_sweeps_under_budget": 12,
+    "thirteen_sweep_excess": 60875783,
+    "remaining_after_twelve_sweeps_and_readout": 31379060
   },
   "scope": "Exact disjoint base-64 box cover of the short selector interval. No direct circuit below the gate ceiling is claimed."
 }
