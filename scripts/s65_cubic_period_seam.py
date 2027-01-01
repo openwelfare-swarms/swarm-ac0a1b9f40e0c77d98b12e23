@@ -309,6 +309,48 @@ def main() -> None:
     assert len(set(mixed_traces64)) == 1
     assert mixed_traces64[0] == 3 * (L64 - 1) % p64
 
+    e1_64 = -1 % p64
+    e2_64 = (-(r64 - 1) // 3) % p64
+    e3_64 = ((r64 * (L64 + 3) - 1) // 27) % p64
+    discriminant64 = (
+        e2_64 * e2_64
+        - 4 * pow(e2_64, 3, p64)
+        + 4 * e3_64
+        - 27 * e3_64 * e3_64
+        - 18 * e2_64 * e3_64
+    ) % p64
+    sqrt_discriminant64 = pow(
+        discriminant64, (p64 + 1) // 4, p64
+    )
+    assert (
+        sqrt_discriminant64 * sqrt_discriminant64
+        - discriminant64
+    ) % p64 == 0
+    common64 = (
+        e1_64 * e2_64 - 3 * e3_64
+    ) % p64
+    inverse_two64 = pow(2, -1, p64)
+    t_minus_u64 = sqrt_discriminant64
+    cyclic_t64 = (common64 + t_minus_u64) * inverse_two64 % p64
+    cyclic_u64 = (common64 - t_minus_u64) * inverse_two64 % p64
+    sum_cubes64 = (
+        e1_64**3 - 3 * e1_64 * e2_64 + 3 * e3_64
+    ) % p64
+    norm_scalar_options = [
+        (
+            sum_cubes64
+            + 3 * choice * cyclic_t64
+            + 3 * choice * choice * cyclic_u64
+            + 6 * e3_64
+        )
+        % p64
+        for choice in (omega64, omega64 * omega64 % p64)
+    ]
+    assert set(norm_scalar_options) == {
+        760666234889023755,
+        L64 - 1,
+    }
+
     print(json.dumps({
         "task": "s65-p64-final-coefficients",
         "controls": controls,
@@ -337,6 +379,20 @@ def main() -> None:
             "conjugate_branch_norm_is_L_minus_1": L64 - 1,
             "diagonal_mixed_traces": mixed_traces64,
             "diagonal_mixed_trace_identity": "3*(L-1)",
+            "scalar_norm_formula": {
+                "e1": e1_64,
+                "e2": e2_64,
+                "e3": e3_64,
+                "discriminant": discriminant64,
+                "sqrt_discriminant": sqrt_discriminant64,
+                "cyclic_t": cyclic_t64,
+                "cyclic_u": cyclic_u64,
+                "sum_cubes": sum_cubes64,
+                "norm_options": norm_scalar_options,
+                "formula": (
+                    "sum_cubes + 3*omega*T + 3*omega^2*U + 6*e3"
+                ),
+            },
         },
         "simple_cubic_character_fourier_refutation": {
             "p67_diagonal_autocorrelations": correlations,

@@ -104,6 +104,29 @@ The same constancy holds on the controls, and the trace is exactly
 two-branch period algebra collapses back to `(L-1, N_other)` without
 any auxiliary scalar or extension choice.
 
+The second branch norm is also available in ordinary p64 field
+arithmetic. With
+
+```text
+e1 = -1
+e2 = -(r-1)/3
+e3 = (r(L+3)-1)/27
+T  = (e1*e2 - 3*e3 + sqrt(D))/2
+U  = (e1*e2 - 3*e3 - sqrt(D))/2
+```
+
+one has
+
+```text
+N(omega) =
+  e1^3 - 3*e1*e2 + 3*e3
+  + 3*omega*T + 3*omega^2*U + 6*e3.
+```
+
+The two values `omega = omega_p, omega_p^2` give exactly
+`760666234889023755` and `L-1`. Thus no cubic-field arithmetic is
+required to obtain the two period scalars in the future p64 graph.
+
 The period norm is not itself the output scalar. On the three
 irreducible controls, no integer exponent in `[-20,20]` satisfies
 `x = (B^3)^k` simultaneously for

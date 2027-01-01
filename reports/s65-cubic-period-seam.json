@@ -165,7 +165,22 @@
       15996157074,
       15996157074
     ],
-    "diagonal_mixed_trace_identity": "3*(L-1)"
+    "diagonal_mixed_trace_identity": "3*(L-1)",
+    "scalar_norm_formula": {
+      "e1": 9223372037854778802,
+      "e2": 6148914690125835083,
+      "e3": 8568332118614322343,
+      "discriminant": 188274336408114137,
+      "sqrt_discriminant": 6238215257641114849,
+      "cyclic_t": 1027210162618324573,
+      "cyclic_u": 4012366942831988527,
+      "sum_cubes": 7258252274801357065,
+      "norm_options": [
+        760666234889023755,
+        5332052358
+      ],
+      "formula": "sum_cubes + 3*omega*T + 3*omega^2*U + 6*e3"
+    }
   },
   "simple_cubic_character_fourier_refutation": {
     "p67_diagonal_autocorrelations": {
