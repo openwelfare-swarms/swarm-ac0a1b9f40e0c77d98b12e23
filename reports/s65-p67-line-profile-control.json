@@ -1,0 +1,9 @@
+{
+  "task": "s65-p64-final-coefficients",
+  "p": 67,
+  "r": 73,
+  "projective_directions": 74,
+  "selected_outputs": 405,
+  "mismatches": 0,
+  "scope": "Advisor root-free line-profile identity executed on the actual p67 S133 selector for value and all four variations."
+}

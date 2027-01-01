@@ -1,0 +1,47 @@
+# s65-p67-line-profile-control
+
+**Status: advisor root-free line-profile contraction executed on the
+actual p67 S133 selector for all 405 value/variation outputs.**
+
+The archived advisor verifier was independently replayed first: its
+output was
+`PASS: p67 complete and normalized box, 0/405 mismatches each` and
+`FAIL: explicit frequency-row budget`. The implementation below tests
+the direct contraction alternative that bypasses that failed row.
+
+The artifact `s15-frequency-row-check.zip` supplies the identity
+
+```text
+S^w = r^-1 (
+  sum_{v,t} P_v(t) Q_v^w(t)
+  - P_Sigma Q^w_Sigma
+)
+```
+
+over the `r+1` projective directions `v=(1,j)` and `(0,1)`. Here
+`P_v` and `Q_v^w` are line profiles of the first and second factor
+pairs, with the selector weight included only in `Q_v^w`.
+
+For p67 this was implemented with 27-component square-zero pair vectors:
+
+```text
+projective directions = 74
+selected outputs      = 405
+mismatches             = 0
+```
+
+The result covers value and all four separate variation channels and
+does not form any frequency row, cyclotomic field, frequency orbit, or
+FFT/WHT. It is the direct final-contraction primitive required after
+the advisor's explicit-row obstruction.
+
+The remaining p64 problem is to contract this spatial line-profile
+sum recursively with the radix/K-law, since its direct schedule has
+`r+1` directions and `r` profile bins.
+
+Reproduction:
+
+```sh
+/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python -B \
+  scripts/s65_p67_line_profile_control.py
+```
