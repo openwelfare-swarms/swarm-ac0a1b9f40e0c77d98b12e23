@@ -1,0 +1,105 @@
+{
+  "task": "s65-p64-final-coefficients",
+  "controls": [
+    {
+      "p": 67,
+      "r": 73,
+      "L": 7,
+      "omega": 37,
+      "B": [
+        57,
+        56,
+        25
+      ],
+      "B_p": [
+        45,
+        16,
+        55
+      ],
+      "B_p2": [
+        32,
+        62,
+        54
+      ],
+      "norm_B_cubed": 36,
+      "frobenius_ratio": 29,
+      "trace": [
+        0,
+        0,
+        0
+      ],
+      "pair_sum": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "p": 139,
+      "r": 163,
+      "L": 25,
+      "omega": 96,
+      "B": [
+        10,
+        121,
+        85
+      ],
+      "B_p": [
+        3,
+        78,
+        95
+      ],
+      "B_p2": [
+        126,
+        79,
+        98
+      ],
+      "norm_B_cubed": 24,
+      "frobenius_ratio": 42,
+      "trace": [
+        0,
+        0,
+        0
+      ],
+      "pair_sum": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "p": 163,
+      "r": 139,
+      "L": -23,
+      "omega": 104,
+      "B": [
+        135,
+        39,
+        117
+      ],
+      "B_p": [
+        6,
+        143,
+        103
+      ],
+      "B_p2": [
+        22,
+        144,
+        106
+      ],
+      "norm_B_cubed": 139,
+      "frobenius_ratio": 58,
+      "trace": [
+        0,
+        0,
+        0
+      ],
+      "pair_sum": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "scope": "Executed cubic Gaussian-period seam. It gives the cubic-field representation of the remaining complete-period amplitude; the final formula in terms of B and the p64 selector still has to be evaluated."
+}

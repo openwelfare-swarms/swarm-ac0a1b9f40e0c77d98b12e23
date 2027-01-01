@@ -1,0 +1,156 @@
+#!/usr/bin/env python3
+"""Executable cubic Gaussian-period seam for the p64 complete-period scalar."""
+
+from __future__ import annotations
+
+import json
+
+
+CONTROLS = [(67, 73, 7, 36), (139, 163, 25, 24), (163, 139, -23, 139)]
+
+
+def primitive_root(p: int) -> int:
+    return next(
+        candidate
+        for candidate in range(2, p)
+        if len({pow(candidate, k, p) for k in range(p - 1)}) == p - 1
+    )
+
+
+def field_power(value, exponent: int, p: int, cubic):
+    def multiply(left, right):
+        product = [0] * 5
+        for i in range(3):
+            for j in range(3):
+                product[i + j] = (
+                    product[i + j] + left[i] * right[j]
+                ) % p
+        a, b, c = cubic[2], cubic[1], cubic[0]
+        for degree in (4, 3):
+            coefficient = product[degree]
+            if coefficient:
+                product[degree - 1] = (
+                    product[degree - 1] - coefficient * a
+                ) % p
+                product[degree - 2] = (
+                    product[degree - 2] - coefficient * b
+                ) % p
+                product[degree - 3] = (
+                    product[degree - 3] - coefficient * c
+                ) % p
+        return product[:3]
+
+    result = [1, 0, 0]
+    base = [value[0] % p, value[1] % p, value[2] % p]
+    while exponent:
+        if exponent & 1:
+            result = multiply(result, base)
+        base = multiply(base, base)
+        exponent //= 2
+    return result
+
+
+def add(left, right, p: int):
+    return [(a + b) % p for a, b in zip(left, right)]
+
+
+def scale(value, coefficient: int, p: int):
+    return [entry * coefficient % p for entry in value]
+
+
+def main() -> None:
+    controls = []
+    for p, r, signed_l, expected_norm in CONTROLS:
+        L = signed_l if signed_l % 3 == 1 else -signed_l
+        cubic = [
+            (-(r * (L + 3) - 1) // 27) % p,
+            (-(r - 1) // 3) % p,
+            1,
+        ]
+        generator = [0, 1, 0]
+        frobenius = field_power(generator, p, p, cubic)
+        assert frobenius[1] or frobenius[2]
+        periods = [
+            generator,
+            frobenius,
+            field_power(generator, p * p, p, cubic),
+        ]
+        omega = pow(primitive_root(p), (p - 1) // 3, p)
+        fourier = add(
+            add(periods[0], scale(periods[1], omega, p), p),
+            scale(periods[2], omega * omega % p, p),
+            p,
+        )
+        conjugates = [
+            field_power(fourier, p**index, p, cubic) for index in range(3)
+        ]
+        trace = add(add(conjugates[0], conjugates[1], p), conjugates[2], p)
+        # Compute B0*B1 + B1*B2 + B2*B0 explicitly in the cubic field.
+        def multiply(left, right):
+            product = [0] * 5
+            for i in range(3):
+                for j in range(3):
+                    product[i + j] = (
+                        product[i + j] + left[i] * right[j]
+                    ) % p
+            a, b, c = cubic[2], cubic[1], cubic[0]
+            for degree in (4, 3):
+                coefficient = product[degree]
+                if coefficient:
+                    product[degree - 1] = (
+                        product[degree - 1] - coefficient * a
+                    ) % p
+                    product[degree - 2] = (
+                        product[degree - 2] - coefficient * b
+                    ) % p
+                    product[degree - 3] = (
+                        product[degree - 3] - coefficient * c
+                    ) % p
+            return product[:3]
+
+        pair_sum = add(
+            add(
+                multiply(conjugates[0], conjugates[1]),
+                multiply(conjugates[1], conjugates[2]),
+                p,
+            ),
+            multiply(conjugates[2], conjugates[0]),
+            p,
+        )
+        norm = multiply(multiply(conjugates[0], conjugates[1]), conjugates[2])
+        assert trace == [0, 0, 0]
+        assert pair_sum == [0, 0, 0]
+        assert norm[1] == norm[2] == 0
+        assert norm[0] == expected_norm
+        frobenius_ratio = multiply(
+            field_power(fourier, p, p, cubic),
+            field_power(fourier, p**3 - 2, p, cubic),
+        )
+        assert frobenius_ratio == [omega * omega % p, 0, 0]
+        controls.append({
+            "p": p,
+            "r": r,
+            "L": L,
+            "omega": omega,
+            "B": fourier,
+            "B_p": conjugates[1],
+            "B_p2": conjugates[2],
+            "norm_B_cubed": norm[0],
+            "frobenius_ratio": frobenius_ratio[0],
+            "trace": trace,
+            "pair_sum": pair_sum,
+        })
+    print(json.dumps({
+        "task": "s65-p64-final-coefficients",
+        "controls": controls,
+        "scope": (
+            "Executed cubic Gaussian-period seam. It gives the cubic-field "
+            "representation of the remaining complete-period amplitude; "
+            "the final formula in terms of B and the p64 selector still "
+            "has to be evaluated."
+        ),
+    }, indent=2))
+
+
+if __name__ == "__main__":
+    main()
