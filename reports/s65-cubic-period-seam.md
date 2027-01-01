@@ -156,6 +156,13 @@ data also fails at the affine level:
 primes. Thus the period field alone is not carrying the missing row;
 the K-law transport must enter explicitly.
 
+The quadratic-coordinate cases covered by field powers were checked as
+well: for no common exponent `e in [0,299]` and scalar in
+`{±1,±2,±3,±4}` does a coordinate of `B^e` equal the output on all
+thirteen controls. Since `B^3` is scalar, this covers the full
+`N^q B^r` (`r=0,1,2`) field-power family for those exponents. The
+missing row is not a small field-power monomial either.
+
 A direct check also rejects the simplest Fourier ansatz. If one Fourier
 component depended only on a single cubic multiplicative character, a
 diagonal frame autocorrelation would take at most three scaled values.
