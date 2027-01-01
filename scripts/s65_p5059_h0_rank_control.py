@@ -28,25 +28,22 @@ def rank_mod_p(matrix: np.ndarray) -> int:
     rows, columns = work.shape
     rank = 0
     for column in range(columns):
-        pivot = next(
-            (
-                row
-                for row in range(rank, rows)
-                if work[row, column]
-            ),
-            None,
-        )
-        if pivot is None:
+        nonzero = np.nonzero(work[rank:, column])[0]
+        if len(nonzero) == 0:
             continue
+        pivot = rank + int(nonzero[0])
         work[[rank, pivot]] = work[[pivot, rank]]
         work[rank] = (
             work[rank] * pow(int(work[rank, column]), -1, P)
         ) % P
-        for row in range(rows):
-            if row != rank and work[row, column]:
-                work[row] = (
-                    work[row] - work[row, column] * work[rank]
-                ) % P
+        factors = work[:, column].copy()
+        factors[rank] = 0
+        update_rows = np.nonzero(factors)[0]
+        if len(update_rows):
+            work[update_rows] = (
+                work[update_rows]
+                - factors[update_rows, None] * work[rank]
+            ) % P
         rank += 1
         if rank == rows:
             break
@@ -146,6 +143,8 @@ def main() -> None:
     assert forms is not None
 
     h0 = np.zeros((LEADING, LEADING, 81), dtype=np.int64)
+    root_length = LEADING * LOWER
+    integrand80 = np.empty((root_length, root_length), dtype=np.int64)
     for leading_s in range(LEADING):
         for leading_h in range(LEADING):
             accumulator = np.zeros((3, 3, 3, 3), dtype=np.int64)
@@ -156,6 +155,18 @@ def main() -> None:
                     values = [
                         frames[(a * s + b * h) % R] for a, b in forms
                     ]
+                    integrand80[
+                        64 * leading_s + low_s,
+                        64 * leading_h + low_h,
+                    ] = (
+                        values[0][2]
+                        * values[1][2]
+                        % P
+                        * values[2][2]
+                        % P
+                        * values[3][2]
+                        % P
+                    )
                     accumulator = (
                         accumulator
                         + np.einsum(
@@ -186,6 +197,8 @@ def main() -> None:
     assert row_unfolding_rank == 16
     assert column_unfolding_rank == 16
     assert coordinate_unfolding_rank == 81
+    scalar_root_rank = rank_mod_p(integrand80)
+    assert scalar_root_rank == root_length
 
     coordinate = h0[:, :, 80]
     walsh = np.asarray(
@@ -231,6 +244,8 @@ def main() -> None:
             column_unfolding_rank,
             coordinate_unfolding_rank,
         ],
+        "coordinate80_root_matrix_rank": scalar_root_rank,
+        "coordinate80_root_matrix_dimension": root_length,
         "coordinate80_walsh_nonzero": walsh_nonzero,
         "coordinate80_walsh_entries": LEADING * LEADING,
         "coordinate80_walsh_rank": walsh_rank,
@@ -248,8 +263,10 @@ def main() -> None:
             "Exact signed-K smaller control. The q=1 H0 block is full "
             "rank in every output coordinate and its Walsh transform "
             "is dense. All three tensor unfoldings are full rank "
-            "(16,16,81), so no single-mode linear compression exists "
-            "on this control; unrestricted nonlinear sums remain open."
+            "(16,16,81), and the raw scalar integrand root matrix has "
+            "full rank1024. No single-mode or scalar-root linear "
+            "compression exists on this control; unrestricted nonlinear "
+            "sums remain open."
         ),
     }
     print(json.dumps(result, indent=2))

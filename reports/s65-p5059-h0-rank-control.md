@@ -39,6 +39,17 @@ coordinates, has the maximum possible rank 16. The third unfolding also
 has the maximum possible rank 81, so the four-form output coordinates
 themselves do not collapse linearly.
 
+The raw scalar integrand matrix for coordinate 80 over the whole q=1
+root was also formed and ranked:
+
+```text
+matrix shape                    1,024 x 1,024
+matrix rank                     1,024
+```
+
+So even before forming the \(H_0\) blocks, the scalar root matrix has no
+low-rank decomposition on this control.
+
 For coordinate 80, the two-dimensional Walsh transform over the leading
 digits was also full:
 
@@ -50,8 +61,9 @@ Walsh rank                   16
 
 Consequently, the exposed \(H_0\) tensor has no single-mode linear
 compression in either leading-digit mode or in its 81-coordinate mode,
-and its character transform is dense. Compression must occur before
-exposing the block or must be nonlinear.
+its character transform is dense, and the scalar root matrix is full
+rank. Compression must occur before exposing the block or must be
+nonlinear.
 
 ## Complete root value ledger
 
