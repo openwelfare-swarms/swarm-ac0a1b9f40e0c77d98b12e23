@@ -298,8 +298,8 @@ def run_fresh64(seed: int, max_steps: int, timeout: float) -> dict:
 
 def run_p64_backend(timeout: float) -> dict:
     child = run_child(
-        [sys.executable, "-B", str(P64_BACKEND), "--timeout", str(timeout)],
-        timeout=timeout + 60,
+        [sys.executable, "-B", str(P64_BACKEND)],
+        timeout=timeout,
     )
     if child["returncode"]:
         raise RuntimeError(child["stderr"])
