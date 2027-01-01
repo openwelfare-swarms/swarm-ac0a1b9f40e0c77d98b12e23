@@ -50,6 +50,17 @@ matrix rank                     1,024
 So even before forming the \(H_0\) blocks, the scalar root matrix has no
 low-rank decomposition on this control.
 
+The first coordinate-80 row and column sequences of length 1,024 were
+also replayed through Berlekamp–Massey:
+
+```text
+row sequence BM order       512
+column sequence BM order    512
+```
+
+Thus neither coordinate admits a short exact linear recurrence on the
+root control.
+
 For coordinate 80, the two-dimensional Walsh transform over the leading
 digits was also full:
 
@@ -62,8 +73,8 @@ Walsh rank                   16
 Consequently, the exposed \(H_0\) tensor has no single-mode linear
 compression in either leading-digit mode or in its 81-coordinate mode,
 its character transform is dense, and the scalar root matrix is full
-rank. Compression must occur before exposing the block or must be
-nonlinear.
+rank, with half-maximal BM order 512 along both coordinates. Compression
+must occur before exposing the block or must be nonlinear.
 
 ## Complete root value ledger
 

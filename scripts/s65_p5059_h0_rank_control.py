@@ -64,6 +64,42 @@ def fwht(values: np.ndarray) -> np.ndarray:
     return out
 
 
+def berlekamp_massey(sequence: np.ndarray) -> int:
+    connection = [1]
+    previous = [1]
+    length = 0
+    shift = 1
+    discrepancy_value = 1
+    for position, raw in enumerate(sequence):
+        discrepancy = int(raw)
+        for index in range(1, length + 1):
+            discrepancy = (
+                discrepancy
+                + connection[index] * int(sequence[position - index])
+            ) % P
+        if discrepancy == 0:
+            shift += 1
+            continue
+        saved = connection[:]
+        factor = discrepancy * pow(discrepancy_value, -1, P) % P
+        if len(connection) < len(previous) + shift:
+            connection += [0] * (
+                len(previous) + shift - len(connection)
+            )
+        for index, coefficient in enumerate(previous):
+            connection[index + shift] = (
+                connection[index + shift] - factor * coefficient
+            ) % P
+        if 2 * length <= position:
+            length = position + 1 - length
+            previous = saved
+            discrepancy_value = discrepancy
+            shift = 1
+        else:
+            shift += 1
+    return length
+
+
 def main() -> None:
     tensor = universal.signed_k_tensor()
     r, frame = universal.build_frame_map(P, tensor)
@@ -199,6 +235,9 @@ def main() -> None:
     assert coordinate_unfolding_rank == 81
     scalar_root_rank = rank_mod_p(integrand80)
     assert scalar_root_rank == root_length
+    row_recurrence_order = berlekamp_massey(integrand80[0, :])
+    column_recurrence_order = berlekamp_massey(integrand80[:, 0])
+    assert (row_recurrence_order, column_recurrence_order) == (512, 512)
 
     coordinate = h0[:, :, 80]
     walsh = np.asarray(
@@ -246,6 +285,8 @@ def main() -> None:
         ],
         "coordinate80_root_matrix_rank": scalar_root_rank,
         "coordinate80_root_matrix_dimension": root_length,
+        "coordinate80_row_recurrence_order": row_recurrence_order,
+        "coordinate80_column_recurrence_order": column_recurrence_order,
         "coordinate80_walsh_nonzero": walsh_nonzero,
         "coordinate80_walsh_entries": LEADING * LEADING,
         "coordinate80_walsh_rank": walsh_rank,
@@ -265,8 +306,9 @@ def main() -> None:
             "is dense. All three tensor unfoldings are full rank "
             "(16,16,81), and the raw scalar integrand root matrix has "
             "full rank1024. No single-mode or scalar-root linear "
-            "compression exists on this control; unrestricted nonlinear "
-            "sums remain open."
+            "compression exists on this control, and the first coordinate "
+            "row/column both have half-maximal BM order512. Unrestricted "
+            "nonlinear sums remain open."
         ),
     }
     print(json.dumps(result, indent=2))
