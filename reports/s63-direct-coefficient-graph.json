@@ -1,0 +1,35 @@
+{
+  "task": "s63-direct-coefficient-graph",
+  "public_inputs": [
+    "K",
+    "seed",
+    "forms",
+    "p67 evaluated selector"
+  ],
+  "seed": [
+    59,
+    51,
+    38
+  ],
+  "form_count": 4,
+  "selector_nonzero": 5255,
+  "frame_seed_setup_gates": {
+    "mul": 16376,
+    "add": 6762,
+    "sub": 109,
+    "inverse": 2,
+    "total_field_gates": 23247
+  },
+  "output_graph_gates": {
+    "nonzero_selector_points": 5255,
+    "first_factor_weight_mul": 31080,
+    "pair_mul": 283770,
+    "tensor_combine_mul": 2128275,
+    "output_accumulate_add": 2127870,
+    "total_output_gates": 4570995
+  },
+  "total_graph_gates": 4594242,
+  "allocated_405_mismatches": 0,
+  "outputs_sha256": "251b5a9887dba5802dd7d4fea4c13926c3aa2e986c1af037fc625e1b891120a5",
+  "scope": "Direct 405-coordinate p67 control from public K, seed and forms plus the evaluated selector. No G_mix, B_D, K_D or 33-state node is formed. The digit-rule-to-selector setup is not yet charged in this control."
+}
