@@ -1,0 +1,32 @@
+{
+  "task": "s65-p64-final-coefficients",
+  "p": 5059,
+  "r": 5179,
+  "fixed_s": 4096,
+  "tested_degrees": [
+    2,
+    4,
+    6
+  ],
+  "degree_results": {
+    "2": {
+      "nonconstant_monomials": 5,
+      "sample_rows": 15,
+      "q_values_scanned": 5059,
+      "sample_candidates": []
+    },
+    "4": {
+      "nonconstant_monomials": 14,
+      "sample_rows": 33,
+      "q_values_scanned": 5059,
+      "sample_candidates": []
+    },
+    "6": {
+      "nonconstant_monomials": 27,
+      "sample_rows": 59,
+      "q_values_scanned": 5059,
+      "sample_candidates": []
+    }
+  },
+  "scope": "Necessary-subsystem scan for E(h)=C+G(h+1)-qG(h) with affine polynomial G. Every q in F_p was scanned. No candidate exists at degree2,4,6, so no full-row multiplicative telescope exists in those tested classes."
+}
