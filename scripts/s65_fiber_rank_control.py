@@ -80,6 +80,7 @@ def berlekamp_massey(sequence, p: int) -> int:
 def fiber_rank(name: str, p: int, r: int) -> dict:
     data = json.loads((TABLE_DIR / name).read_text())
     frames = np.asarray(data["F"], dtype=np.int64) % p
+    derivatives = np.asarray(data["dF"], dtype=np.int64) % p
     forms = data["L_normalized"]
     horizontal = np.arange(r, dtype=np.int64)
     fibers = np.zeros((r, 81), dtype=np.int64)
@@ -103,6 +104,38 @@ def fiber_rank(name: str, p: int, r: int) -> dict:
         )
         for column in range(81)
     ]
+    derivative_ranks = []
+    derivative_orders = []
+    for channel in range(4):
+        derived_fibers = np.zeros((r, 81), dtype=np.int64)
+        for vertical in range(r):
+            addresses = [
+                (a * vertical + b * horizontal) % r for a, b in forms
+            ]
+            factors = [
+                derivatives[addresses[index]]
+                if index == channel
+                else frames[addresses[index]]
+                for index in range(4)
+            ]
+            tensor = np.einsum(
+                "ni,nj,nk,nl->nijkl",
+                *factors,
+                optimize=True,
+                dtype=np.int64,
+            ).reshape(r, 81) % p
+            derived_fibers[vertical] = tensor.sum(axis=0) % p
+        derivative_ranks.append(
+            rank_mod_prime(derived_fibers, p)
+        )
+        orders = [
+            berlekamp_massey(
+                [int(value) for value in derived_fibers[:, column]],
+                p,
+            )
+            for column in range(81)
+        ]
+        derivative_orders.append([min(orders), max(orders)])
     return {
         "p": p,
         "r": r,
@@ -110,6 +143,8 @@ def fiber_rank(name: str, p: int, r: int) -> dict:
         "rank": rank_mod_prime(fibers, p),
         "recurrence_order_min": min(recurrence_orders),
         "recurrence_order_max": max(recurrence_orders),
+        "derivative_fiber_ranks": derivative_ranks,
+        "derivative_recurrence_orders": derivative_orders,
     }
 
 
@@ -131,6 +166,8 @@ def main() -> None:
     assert result["controls"][0]["recurrence_order_max"] == 37
     assert result["controls"][1]["recurrence_order_min"] == 175
     assert result["controls"][1]["recurrence_order_max"] == 175
+    assert result["controls"][0]["derivative_fiber_ranks"] == [48, 71, 72, 72]
+    assert result["controls"][1]["derivative_fiber_ranks"] == [81, 81, 81, 81]
     print(json.dumps(result, indent=2))
 
 

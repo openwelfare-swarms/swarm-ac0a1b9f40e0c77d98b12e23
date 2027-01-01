@@ -7,7 +7,31 @@
       "distinct_fibers": 73,
       "rank": 48,
       "recurrence_order_min": 36,
-      "recurrence_order_max": 37
+      "recurrence_order_max": 37,
+      "derivative_fiber_ranks": [
+        48,
+        71,
+        72,
+        72
+      ],
+      "derivative_recurrence_orders": [
+        [
+          36,
+          37
+        ],
+        [
+          36,
+          37
+        ],
+        [
+          36,
+          37
+        ],
+        [
+          36,
+          37
+        ]
+      ]
     },
     {
       "p": 313,
@@ -15,7 +39,31 @@
       "distinct_fibers": 349,
       "rank": 81,
       "recurrence_order_min": 175,
-      "recurrence_order_max": 175
+      "recurrence_order_max": 175,
+      "derivative_fiber_ranks": [
+        81,
+        81,
+        81,
+        81
+      ],
+      "derivative_recurrence_orders": [
+        [
+          175,
+          175
+        ],
+        [
+          175,
+          175
+        ],
+        [
+          174,
+          175
+        ],
+        [
+          175,
+          175
+        ]
+      ]
     }
   ],
   "scope": "The complete one-coordinate fiber sum is neither constant nor bounded below the 81-coordinate output dimension at p313."

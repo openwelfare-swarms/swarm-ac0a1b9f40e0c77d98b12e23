@@ -30,6 +30,17 @@ by a fixed small matrix recurrence is also excluded. The p64 graph must
 use the radix/K-law recurrence, not a universal low-order recurrence in
 the vertical index.
 
+The four derivative channels do not simplify this seam:
+
+| p | derivative fiber ranks | recurrence-order ranges |
+|---:|---|---|
+| 67 | 48, 71, 72, 72 | 36–37 in every channel |
+| 313 | 81, 81, 81, 81 | 174–175 in every channel |
+
+Thus derivative fibers also fill the output space at p313 and scale
+with `r`; the earlier dimension-at-most-three statement concerns the
+dependence on `dF(1)`, not a low-dimensional sum over the plane.
+
 Reproduction:
 
 ```sh
