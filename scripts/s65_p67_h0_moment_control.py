@@ -152,10 +152,46 @@ def main() -> None:
         normalized_moment,
     ) % P
     normalized_mismatches = int(np.count_nonzero(normalized != direct))
+    normalized_direct = np.zeros((3, 3, 3, 3), dtype=np.int64)
+    for s in range(64):
+        for h in range(64):
+            point_frames = []
+            for a, b in forms:
+                address = (a * s + b * h) % R
+                normalized_v2 = (
+                    v2(frames[address])
+                    * pow(int(frames[address, 2]), -1, P)
+                    % P
+                )
+                # The three nonzeros of kernel[:,2,:,5] select F0, F1, F2.
+                point_frames.append(
+                    np.asarray(
+                        [
+                            normalized_v2[2],
+                            normalized_v2[4],
+                            normalized_v2[5],
+                        ],
+                        dtype=np.int64,
+                    )
+                )
+            normalized_direct = (
+                normalized_direct
+                + np.einsum(
+                    "a,b,c,d->abcd",
+                    point_frames[0],
+                    point_frames[1],
+                    point_frames[2],
+                    point_frames[3],
+                )
+            ) % P
+    normalized_direct_mismatches = int(
+        np.count_nonzero(normalized_direct != direct)
+    )
 
-    # Conservative value-only charges.  Direct cell evaluation uses
-    # 9+9+81 products and 9+9+72+81 additions per point.
-    direct_per_point = (9 + 9 + 81) + (9 + 9 + 72 + 81)
+    # Value-only direct charge: two 9-entry pair products, one 81-entry
+    # outer product, and 81 output accumulations.  Pair and outer products
+    # need no internal additions.
+    direct_per_point = (9 + 9 + 81) + 81
     direct_gates = 4096 * direct_per_point
 
     # Moment construction charges each of 4096 offsets: four V2 lifts
@@ -190,6 +226,11 @@ def main() -> None:
     normalized_total = (
         normalized_formation_gates + normalized_readout_terms
     )
+    # Non-materialized normalized point circuit: four V2 lifts (24),
+    # batch inverses (12), twelve normalization scales (24), the 3^4
+    # outer product (99), and 81 accumulations.
+    normalized_direct_per_point = 24 + 12 + 24 + 99 + 81
+    normalized_direct_gates = 4096 * normalized_direct_per_point
 
     result = {
         "task": "s65-p64-final-coefficients",
@@ -202,6 +243,7 @@ def main() -> None:
         "value_outputs": 81,
         "mismatches": mismatches,
         "normalized_mismatches": normalized_mismatches,
+        "normalized_direct_mismatches": normalized_direct_mismatches,
         "direct_value_gates_per_point": direct_per_point,
         "direct_value_gates": direct_gates,
         "moment_formation_gates": moment_formation_gates,
@@ -224,6 +266,11 @@ def main() -> None:
         "normalized_readout_terms": normalized_readout_terms,
         "normalized_total_gates": normalized_total,
         "normalized_total_to_direct_ratio": normalized_total / direct_gates,
+        "normalized_direct_per_point": normalized_direct_per_point,
+        "normalized_direct_gates": normalized_direct_gates,
+        "normalized_direct_to_direct_ratio": (
+            normalized_direct_gates / direct_gates
+        ),
         "scope": (
             "Executed weighted four-form V2 moment contraction for one "
             "full 64x64 digit cell on p67. It is exact on all 81 value "
@@ -232,12 +279,14 @@ def main() -> None:
             "tensor and weight shared for free, materializing the 1296 "
             "entries costs 9.596x direct. The point-local normalized "
             "moment removes all center-dependent weights and K calls, "
-            "but still materializes the same tensor and is charged "
-            "separately."
+            "but still materializes the same tensor. Reading F directly "
+            "from the three selected normalized-V2 entries avoids that "
+            "materialization."
         ),
     }
     assert mismatches == 0
     assert normalized_mismatches == 0
+    assert normalized_direct_mismatches == 0
     print(json.dumps(result, indent=2))
 
 

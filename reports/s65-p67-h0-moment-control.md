@@ -2,7 +2,7 @@
 
 **Status: the weighted four-form \(V_2\) moment contraction reproduces a
 full \(64\times64\) p67 \(H_0\) cell on all 81 value outputs, but the
-charged moment construction is 10.13x more expensive than direct
+charged moment construction is 15.19x more expensive than direct
 summation.**
 
 Take the full p67 digit box \([0,64)^2\), centered at \(c=(63/2,63/2)\),
@@ -45,12 +45,13 @@ value mismatches             0
 
 ## Charge comparison
 
-The direct value cell uses pair products and a four-way product per
-point:
+The direct value cell uses two 9-entry pair products, one 81-entry outer
+product, and output accumulation. Pair and outer products require no
+internal additions:
 
 ```text
-per point: 99 products + 171 additions = 270 gates
-cell:      4,096 * 270            = 1,105,920 gates
+per point: 99 products + 81 accumulations = 180 gates
+cell:      4,096 * 180                     = 737,280 gates
 ```
 
 The moment construction charges, per point, four V2 lifts, the reflected
@@ -62,7 +63,7 @@ per point: 24 + 21 + 1,368 + 1,295 = 2,708 gates
 formation:  4,096 * 2,708           = 11,091,968 gates
 center contraction + final readout  =   106,128 gates
 total                               = 11,198,096 gates
-ratio                               = 10.1256x direct
+ratio                               = 15.1884x direct
 ```
 
 So the unoptimized four-form moment is exact but not a gate reduction.
@@ -85,7 +86,7 @@ For the cell:
 
 ```text
 4,096 * 2,591 = 10,612,736 gates
-ratio to direct = 9.5963x.
+ratio to direct = 14.3944x.
 ```
 
 Thus sharing offset tensors across centers cannot make a materialized
@@ -115,11 +116,36 @@ was executed on the same full 64x64 p67 cell:
 normalized-moment value mismatches      0 / 81
 nonzero entries in each K0 slice        3
 charged normalized circuit              11,159,969 gates
-ratio to direct                         10.0911x
+ratio to direct                         15.1367x
 ```
 
 It is slightly cheaper than the centered moment but still cannot beat
 direct summation because the 1,296-entry tensor is materialized.
+
+## Non-materialized normalized contraction
+
+The fixed `K0` slice has only three nonzero entries, selecting
+\(F_0,F_1,F_2\) from normalized \(V_2\). Therefore the moment does not
+have to be formed at all: read the three coordinates directly and take
+their four-way outer product.
+
+This was executed on all 4,096 points with **0/81 mismatches**:
+
+```text
+four V2 lifts                         24
+batch-inverse allowance               12
+twelve normalization scales           24
+four-way 3^4 outer product            99
+81 output accumulations                81
+per point                            240 gates
+cell: 4,096 * 240                  = 983,040 gates
+ratio to frames-free direct         = 1.3333x
+```
+
+Thus avoiding materialization cuts the normalized circuit from
+11,159,969 to 983,040 gates, an **11.35x** reduction. The remaining
+33.3% over frames-free direct is exactly the normalized-feature charge,
+before any frame-generation cost.
 
 Reproduction:
 
