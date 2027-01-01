@@ -53,6 +53,21 @@ direction contributions before summing needs at least `r+1` independent
 coordinate functions, already above the gate. A valid radix contraction
 must aggregate child products before direction exposure.
 
+Linear radix grouping alone does not compress those blocks. Summing the
+finite-slope contribution vectors by residue modulo `2,4,8,64`, and
+keeping the infinite direction separate, gives:
+
+| slope modulus | number of child blocks | block rank |
+|---:|---:|---:|
+| 2 | 3 | 3 |
+| 4 | 5 | 5 |
+| 8 | 9 | 9 |
+| 64 | 65 | 65 |
+
+The ranks are full. Therefore sharing must use the nonlinear K-law
+transition on child products; merely grouping slopes and adding their
+already-formed 405-output contributions gives no dimensional saving.
+
 Reproduction:
 
 ```sh

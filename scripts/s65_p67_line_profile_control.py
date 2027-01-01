@@ -212,6 +212,21 @@ def main() -> None:
         direction_output_rows.append(row)
     direction_output_rank = rank_mod_prime(direction_output_rows)
     assert direction_output_rank == 74
+    block_ranks = {}
+    for modulus in (2, 4, 8, 64):
+        blocks = []
+        for residue in range(modulus):
+            vector = np.sum(
+                [
+                    direction_output_rows[direction]
+                    for direction in range(R)
+                    if direction % modulus == residue
+                ],
+                axis=0,
+            ) % P
+            blocks.append(vector)
+        blocks.append(direction_output_rows[R])
+        block_ranks[str(modulus)] = rank_mod_prime(blocks)
     print(json.dumps({
         "task": "s65-p64-final-coefficients",
         "p": P,
@@ -224,6 +239,7 @@ def main() -> None:
         ),
         "coordinate80_finite_slope_bm_order": finite_slope_order,
         "direction_contribution_output_rank": direction_output_rank,
+        "direction_child_block_ranks": block_ranks,
         "scope": (
             "Advisor root-free line-profile identity executed on the "
             "actual p67 S133 selector for value and all four variations."
