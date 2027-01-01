@@ -156,6 +156,15 @@ thirteen controls. Since `B^3` is scalar, this covers the full
 `N^q B^r` (`r=0,1,2`) field-power family for those exponents. The
 missing row is not a small field-power monomial either.
 
+The corrected denominator-column lattice was also applied to the full
+ten-dimensional quadratic coordinate space of `B`:
+`{1,B0,B1,B2,B0^2,B0B1,...,B2^2}`. Neither choice of cubic Fourier
+branch yields a rational quadratic law surviving the held-out primes.
+Likewise, no common power `eta^e`, `e in [0,299]`, of a root
+`eta` of the period cubic gives the output as a coordinate on all
+controls. The exclusions now cover both the period root and its
+Fourier combination, with the corrected lattice construction.
+
 A direct check also rejects the simplest Fourier ansatz. If one Fourier
 component depended only on a single cubic multiplicative character, a
 diagonal frame autocorrelation would take at most three scaled values.
