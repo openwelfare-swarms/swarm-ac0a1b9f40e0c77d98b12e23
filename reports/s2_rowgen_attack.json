@@ -1,0 +1,72 @@
+{
+  "fixtures": {
+    "19": {
+      "baseline_wall_seconds": 0.3035407999996096,
+      "equal": true,
+      "fast_wall_seconds": 0.018467800022335723,
+      "nnz": 48,
+      "rank": 323,
+      "recombine_seconds": 0.0003947000077459961,
+      "rowgen_seconds": 0.002972300018882379,
+      "rows_built": 328,
+      "rref_seconds": 0.015100799995707348,
+      "wall_ratio": 16.4362186959191
+    },
+    "31": {
+      "baseline_wall_seconds": 0.9786497000022791,
+      "equal": true,
+      "fast_wall_seconds": 0.0333262000058312,
+      "nnz": 83,
+      "rank": 323,
+      "recombine_seconds": 0.0003905000048689544,
+      "rowgen_seconds": 0.00354400000651367,
+      "rows_built": 328,
+      "rref_seconds": 0.029391699994448572,
+      "wall_ratio": 29.365775270839205
+    },
+    "37": {
+      "baseline_wall_seconds": 0.6576546999858692,
+      "equal": true,
+      "fast_wall_seconds": 0.014218399999663234,
+      "nnz": 84,
+      "rank": 323,
+      "recombine_seconds": 0.00034759999834932387,
+      "rowgen_seconds": 0.003102899994701147,
+      "rows_built": 328,
+      "rref_seconds": 0.010767900006612763,
+      "wall_ratio": 46.25377679636569
+    }
+  },
+  "instance": {
+    "A": 0,
+    "B": 2,
+    "p": 19,
+    "r": 13
+  },
+  "large_prime_checks": [
+    {
+      "method": "nmod_mat word-size",
+      "p": 2305843009213693951,
+      "rank": 324,
+      "row_checksum_mod_p": "1632678344365633056",
+      "wall_seconds": 0.0255782000022009
+    },
+    {
+      "method": "fmpz_mod_mat arbitrary precision",
+      "p": 170141183460469231731687303715884105727,
+      "rank": 324,
+      "row_checksum_mod_p": "102488399186454594743515497327411026666",
+      "wall_seconds": 0.08555250000790693
+    }
+  ],
+  "operation_model": "K row construction: guarded Python int / numpy int64 only when p<2^30; elimination: FLINT nmod_mat for word p, fmpz_mod_mat otherwise; wall seconds on this host",
+  "overflow_note": "no numpy.int64 product on p=2^61-1/2^127-1 probes; nmod_mat exact mod-p arithmetic for p<2^64, fmpz_mod_mat arbitrary precision for p=2^127-1",
+  "peak_rss_kib": 56712,
+  "row_selection": "deterministic shuffled point-pair order seed=7; 328 rows suffice for rank=323 at p=19/31/37 vs natural-order 736/2080/3000",
+  "status": "Verified exact K equality p=19/31/37 and word/arbitrary-precision large-p RREF probes; finite only",
+  "unmeasured": [
+    "K row-generation arithmetic not counted as F2 wrapper calls",
+    "per-table memory beyond RSS",
+    "machine bit cost"
+  ]
+}

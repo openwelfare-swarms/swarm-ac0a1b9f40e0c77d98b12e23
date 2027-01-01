@@ -1,0 +1,135 @@
+{
+  "full_solve_baseline": {
+    "A": 0,
+    "B": 2,
+    "B_zero_ok": true,
+    "K_bad_pairs": 0,
+    "P": [
+      4,
+      3
+    ],
+    "Q": [
+      8,
+      1
+    ],
+    "To_symmetric": true,
+    "derivative_bad_pairs": 0,
+    "derivative_pairs_checked": 49,
+    "eq_ok": true,
+    "etale_geometric_points": 9,
+    "etale_psi3_squarefree": true,
+    "etale_rational_points": 1,
+    "etale_x_roots_Fp2": 4,
+    "frame_y": 15,
+    "multi": 33,
+    "norm_ok": true,
+    "ok": true,
+    "ops": 54756,
+    "p": 19,
+    "r": 13,
+    "rank_To": 16,
+    "ratio_cols": 4,
+    "ratio_groups": 4,
+    "shift_ok": [
+      true,
+      true,
+      true
+    ],
+    "simple": 32,
+    "t_hat": 7,
+    "wall_seconds": 0.4440368000068702,
+    "zeros": 65
+  },
+  "full_solve_wall_seconds": 0.44434410001849756,
+  "instance": {
+    "A": 0,
+    "B": 2,
+    "P": [
+      4,
+      3
+    ],
+    "Q": [
+      8,
+      1
+    ],
+    "p": 19,
+    "r": 13
+  },
+  "peak_rss_kib": 32644,
+  "reproduce": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python prototypes/noncore_attack.py",
+  "stackability": "Independent of K solve and D_L: algebraic E3 replaces only find_E3_points; sequential point table replaces only P-multiple/plane construction, so both can be composed with 9a6d318 pair-prefix D_L, 5839356 K rowgen/RREF, and 77352a2 sign-orbit stack.",
+  "stage_e3": {
+    "algebraic_psi3": {
+      "mean_wall_seconds": 1.5162000781856477e-05,
+      "min_wall_seconds": 1.3399985618889332e-05,
+      "points": 8,
+      "x_roots": [
+        0,
+        5,
+        16,
+        17
+      ]
+    },
+    "brute_f2_scan": {
+      "mean_wall_seconds": 0.0027094719995511695,
+      "min_wall_seconds": 0.0014518999960273504,
+      "points": 8,
+      "x_roots": [
+        0,
+        5,
+        16,
+        17
+      ]
+    },
+    "exact_point_set_equal": true,
+    "wall_ratio_mean_brute_over_alg": 178.70148132385296,
+    "wall_ratio_min_brute_over_alg": 108.35086225620086
+  },
+  "stage_point_table": {
+    "brute_repeated_ec_mul": {
+      "ec_add_calls": 112,
+      "mean_wall_seconds": 4.799400339834392e-05,
+      "min_wall_seconds": 4.530002479441464e-05,
+      "vmod": [
+        7,
+        3,
+        4,
+        11
+      ],
+      "wmod": [
+        10,
+        7,
+        11,
+        9
+      ]
+    },
+    "ec_add_ratio": 16.0,
+    "exact_same_plane_indices": true,
+    "fast_sequential_table_stop_at_Q": {
+      "ec_add_calls": 7,
+      "mean_wall_seconds": 5.385999684222043e-06,
+      "min_wall_seconds": 4.9000082071870565e-06,
+      "vmod": [
+        7,
+        3,
+        4,
+        11
+      ],
+      "wmod": [
+        10,
+        7,
+        11,
+        9
+      ]
+    },
+    "wall_ratio_mean_brute_over_fast": 8.910881212811693,
+    "wall_ratio_min_brute_over_fast": 9.244887534672108
+  },
+  "status": "Verified exact equality for non-core E3 and point-table stages on canonical p=19/r=13; no 100x/256-bit claim",
+  "unmeasured_terms": [
+    "machine bit cost per primitive",
+    "per-table byte allocation (RSS only)",
+    "Python/NumPy/FLINT dispatch",
+    "full-route wall includes unoptimized K/D_L in this baseline"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "fixtures": {
+    "19": {
+      "baseline_nnz": 48,
+      "baseline_wall_seconds": 0.27824479999253526,
+      "equal": true,
+      "flint_nnz": 48,
+      "flint_wall_seconds": 0.14792930000112392,
+      "rank": 323,
+      "rows_built": 800,
+      "wall_ratio": 1.8809309581700262
+    },
+    "31": {
+      "baseline_nnz": 83,
+      "baseline_wall_seconds": 0.9978534000110812,
+      "equal": true,
+      "flint_nnz": 83,
+      "flint_wall_seconds": 0.5163648000161629,
+      "rank": 323,
+      "rows_built": 3000,
+      "wall_ratio": 1.9324582155480914
+    },
+    "37": {
+      "baseline_nnz": 84,
+      "baseline_wall_seconds": 0.8196472999989055,
+      "equal": true,
+      "flint_nnz": 84,
+      "flint_wall_seconds": 0.6869078000017907,
+      "rank": 323,
+      "rows_built": 3000,
+      "wall_ratio": 1.1932420915831334
+    }
+  },
+  "instance": {
+    "A": 0,
+    "B": 2,
+    "p": 19,
+    "r": 13
+  },
+  "large_prime_checks": [
+    {
+      "matrix_dimension": [
+        324,
+        324
+      ],
+      "p": 2305843009213693951,
+      "rank": 324,
+      "row_checksum_mod_p": "1632678344365633056",
+      "row_construction": "Python int -> FLINT fmpz_mod_mat; no numpy.int64 product"
+    },
+    {
+      "matrix_dimension": [
+        324,
+        324
+      ],
+      "p": 170141183460469231731687303715884105727,
+      "rank": 324,
+      "row_checksum_mod_p": "102488399186454594743515497327411026666",
+      "row_construction": "Python int -> FLINT fmpz_mod_mat; no numpy.int64 product"
+    }
+  ],
+  "operation_model": "K row construction exact Python ints; elimination via FLINT fmpz_mod_mat RREF; wall seconds on this host",
+  "overflow_note": "baseline _solve_K uses numpy.int64 for row arithmetic (safe at p<=229 in the gate); new row construction uses Python int and FLINT arbitrary precision; p=2^61-1 and 2^127-1 probes verify FLINT exact RREF without int64 products",
+  "peak_rss_kib": 143204,
+  "status": "Verified exact K equality on p=19/31/37; large-prime overflow-safe RREF probes; no 256-bit extrapolation",
+  "unmeasured": [
+    "K row-generation wall is included in flint_wall_seconds but not separately timed",
+    "F2 wrapper calls are unchanged by K elimination",
+    "memory beyond process RSS"
+  ]
+}

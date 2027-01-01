@@ -1,0 +1,96 @@
+{
+  "algebraic_e3": {
+    "counts": {
+      "add": 77320,
+      "inv": 148,
+      "mul": 287460,
+      "scale": 27717,
+      "sub": 112
+    },
+    "result": {
+      "K_bad_pairs": 0,
+      "algebraic_e3": true,
+      "derivative_bad_pairs": 0,
+      "etale_geometric_points": 9,
+      "etale_psi3_squarefree": true,
+      "etale_x_roots_Fp2": 4,
+      "multi": 33,
+      "ok": true,
+      "rank_To": 16,
+      "ratio_groups": 4,
+      "shift_ok": [
+        true,
+        true,
+        true
+      ],
+      "simple": 32,
+      "wall_seconds": 0.37549760000547394,
+      "zeros": 65
+    },
+    "wall_seconds": 0.37558640001225285
+  },
+  "baseline_e3": {
+    "counts": {
+      "add": 80180,
+      "inv": 1532,
+      "mul": 294478,
+      "scale": 29839,
+      "sub": 7016
+    },
+    "result": {
+      "K_bad_pairs": 0,
+      "algebraic_e3": false,
+      "derivative_bad_pairs": 0,
+      "etale_geometric_points": 9,
+      "etale_psi3_squarefree": true,
+      "etale_x_roots_Fp2": 4,
+      "multi": 33,
+      "ok": true,
+      "rank_To": 16,
+      "ratio_groups": 4,
+      "shift_ok": [
+        true,
+        true,
+        true
+      ],
+      "simple": 32,
+      "wall_seconds": 0.45846250001341105,
+      "zeros": 65
+    },
+    "wall_seconds": 0.45855710000614636
+  },
+  "e3_brute_mul": 3509,
+  "equality": {
+    "K_bad_pairs": true,
+    "derivative_bad_pairs": true,
+    "etale_geometric_points": true,
+    "etale_psi3_squarefree": true,
+    "etale_x_roots_Fp2": true,
+    "multi": true,
+    "ok": true,
+    "rank_To": true,
+    "ratio_groups": true,
+    "shift_ok": true,
+    "simple": true,
+    "zeros": true
+  },
+  "instance": {
+    "A": 0,
+    "B": 2,
+    "P": [
+      4,
+      3
+    ],
+    "Q": [
+      8,
+      1
+    ],
+    "p": 19,
+    "r": 13,
+    "t": 7
+  },
+  "mul_ratio": 1.0244138314895985,
+  "scope": "full-route p=19/r=13 exact equality; no asymptotic/100x claim",
+  "seed": 20261218,
+  "wall_ratio": 1.2209097560273394
+}

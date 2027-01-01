@@ -1,0 +1,162 @@
+{
+  "candidate": {
+    "commit": "ee4fb1f",
+    "main_D_L_subtotal": {
+      "ev_adds": 8112,
+      "ev_calls": 4056,
+      "ev_muls": 12168,
+      "factor_muls": 273780,
+      "hj_pairs": 169,
+      "labels": 81,
+      "moment_derivative_adds": 68445
+    },
+    "peak_rss_kib": 41052,
+    "primitive_counts": {
+      "F2_add": 79331,
+      "F2_inv": 857,
+      "F2_mul": 291670,
+      "F2_scale": 1611,
+      "F2_sub": 3675,
+      "compute_W": 2,
+      "ec_add": 718,
+      "ec_mul": 0,
+      "find_E3_points": 1,
+      "frames": 1,
+      "norm_W": 2
+    },
+    "residual_after_subtotals": {
+      "F2_add": 2774,
+      "F2_mul": 5722
+    },
+    "result": {
+      "A": 0,
+      "B": 2,
+      "B_zero_ok": true,
+      "P": [
+        4,
+        3
+      ],
+      "Q": [
+        8,
+        1
+      ],
+      "eq_ok": true,
+      "multi": 33,
+      "norm_ok": true,
+      "ok": true,
+      "ops": 54756,
+      "p": 19,
+      "r": 13,
+      "ratio_cols": 4,
+      "ratio_groups": 4,
+      "shift_ok": [
+        true,
+        true,
+        true
+      ],
+      "simple": 32,
+      "t_hat": 7,
+      "wall_seconds": 0.17074629999115132,
+      "zeros": 65
+    },
+    "wall_seconds": 0.1708160000271164
+  },
+  "comparison": {
+    "100x_claim": "absent/not proved; native operation models differ and bit costs are unmeasured",
+    "asymptotic_claim": "none",
+    "identical_curve_point_order_instance": true,
+    "route_tasks_differ": "upstream validates formal tables; candidate runs end-to-end geometric recovery"
+  },
+  "instance": {
+    "A": 0,
+    "B": 2,
+    "P": [
+      4,
+      3
+    ],
+    "Q": [
+      8,
+      1
+    ],
+    "p": 19,
+    "r": 13,
+    "t": 7
+  },
+  "operation_model": "exact integer/F_p/F_p2 primitive calls; one call is the unit; hardware bit cost not reduced",
+  "parameters": {
+    "W": [
+      1,
+      1,
+      2
+    ],
+    "cutoff": 20,
+    "n": [
+      2,
+      3,
+      5
+    ],
+    "shifts": [
+      4,
+      1,
+      -2
+    ]
+  },
+  "status": "measured finite instance ledger; not asymptotic or 256-bit",
+  "unmeasured_terms": [
+    "per-call machine bit cost and Python/C dispatch overhead",
+    "exact per-table byte allocation (only process RSS observed)",
+    "upstream numpy int64 overflow exposure cost is not operation-counted; at p=19 no overflow occurs",
+    "candidate residual primitive calls outside the D_L loop are aggregated by the exact wrapper total minus proven source subtotals"
+  ],
+  "upstream": {
+    "baseline_line": "p=19 r=13 dimension=3 levels through D=4 coefficient vectors=324 vanishing unmarked minima=0",
+    "peak_rss_kib": 40412,
+    "source_loop_counts": {
+      "D1_build_termwise": 2674,
+      "D1_mask_pairs": 64,
+      "D1_nonzero_mask": 8,
+      "D1_seen": 198,
+      "D2_build_termwise": 650,
+      "D2_mask_pairs": 64,
+      "D2_nonzero_mask": 8,
+      "D2_seen": 82,
+      "D4_build_termwise": 223,
+      "D4_mask_pairs": 64,
+      "D4_nonzero_mask": 8,
+      "D4_seen": 44,
+      "build_termwise": 3547,
+      "direct_candidates": 1019,
+      "direct_included": 639,
+      "phase_pow": 639,
+      "raw_eval": 639,
+      "reduce_outer_products": 1056,
+      "reduce_value": 264,
+      "sqrt_X_pairs": 28162,
+      "sqrt_leading_pairs": 1284,
+      "sqrt_orders": 280
+    },
+    "wall_seconds": 0.263215000013588
+  },
+  "upstream_proven_matrix_counts": {
+    "2": {
+      "F_val_Ft_mul_adds": 243000,
+      "b_D": 6,
+      "data_mul_adds": 17010,
+      "grid_size": 15,
+      "inner_inverse_mul_sub_calls": 7200,
+      "pairs_squared": 36,
+      "total_lift_mul_adds": 283410,
+      "value_scale_muls": 16200
+    },
+    "4": {
+      "F_val_Ft_mul_adds": 41006250,
+      "b_D": 15,
+      "data_mul_adds": 123930,
+      "grid_size": 45,
+      "inner_inverse_mul_sub_calls": 186300,
+      "pairs_squared": 225,
+      "total_lift_mul_adds": 43138980,
+      "value_scale_muls": 1822500
+    }
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "all_21_equal": true,
+  "all_21_keys_equal": {
+    "B_zero_ok": true,
+    "K_bad_pairs": true,
+    "To_symmetric": true,
+    "derivative_bad_pairs": true,
+    "derivative_pairs_checked": true,
+    "eq_ok": true,
+    "etale_geometric_points": true,
+    "etale_psi3_squarefree": true,
+    "etale_rational_points": true,
+    "etale_x_roots_Fp2": true,
+    "frame_y": true,
+    "multi": true,
+    "norm_ok": true,
+    "ok": true,
+    "rank_To": true,
+    "ratio_cols": true,
+    "ratio_groups": true,
+    "shift_ok": true,
+    "simple": true,
+    "t_hat": true,
+    "zeros": true
+  },
+  "baseline_F2": {
+    "commit": "93d31dd",
+    "counts": {
+      "add": 82126,
+      "inv": 1565,
+      "mul": 312981,
+      "scale": 31103,
+      "sub": 12392
+    },
+    "wall_seconds": 0.464841000008164
+  },
+  "baseline_commit": "93d31dd",
+  "gate": "s2-final-route-ledger",
+  "homogeneous_operation_model": "F2 adapter calls (mul/add/sub/inv/scale) counted below; ec_add is reported separately as a non-F2 stage count",
+  "homogeneous_total_ratios": {
+    "add_baseline_93d31dd_over_final": 1.829698117411162,
+    "all_five_baseline_93d31dd_over_final": 2.3737380818844644,
+    "integrated_stack_over_final_mul": 1.0,
+    "inv_baseline_93d31dd_over_final": 9.542682926829269,
+    "mul_baseline_93d31dd_over_final": 3.060968811430919,
+    "scale_baseline_93d31dd_over_final": 0.9495069756082669,
+    "sub_baseline_93d31dd_over_final": 2.3046308350381253,
+    "wall_baseline_93d31dd_over_final": 1.811323357258238
+  },
+  "instance": {
+    "A": 0,
+    "B": 2,
+    "P": [
+      4,
+      3
+    ],
+    "Q": [
+      8,
+      1
+    ],
+    "p": 19,
+    "r": 13,
+    "t": 7
+  },
+  "integrated_stack_plus_point_table": {
+    "K_bad_pairs": 0,
+    "counts": {
+      "add": 44885,
+      "inv": 164,
+      "mul": 102249,
+      "scale": 32757,
+      "sub": 5377
+    },
+    "derivative_bad_pairs": 0,
+    "eq_ok": true,
+    "multi": 33,
+    "ok": true,
+    "rank_To": 16,
+    "ratio_groups": 4,
+    "simple": 32,
+    "wall_seconds": 0.2566306000226177,
+    "zeros": 65
+  },
+  "peak_rss_kib": 88044,
+  "point_table_stage": {
+    "accepted_baseline_ec_add_calls": 112,
+    "ec_add_ratio": 16.0,
+    "fast_ec_add_calls": 7,
+    "q_index": 7,
+    "vmod": [
+      7,
+      3,
+      4,
+      11
+    ],
+    "wmod": [
+      10,
+      7,
+      11,
+      9
+    ]
+  },
+  "reproduce": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python prototypes/final_route_probe.py",
+  "seed": 20261218,
+  "status": "Verified exact finite canonical instance; no 100x/256-bit claim",
+  "unmeasured_terms": [
+    "machine-bit cost of each primitive",
+    "Python/NumPy/FLINT dispatch",
+    "per-table byte allocation (RSS only)",
+    "F_p point-table/frame construction below F2 wrapper boundary",
+    "wall timing variability; report uses recorded run wall",
+    "point-table ec_add ratio is a non-F2 stage count, not mixed into the F2 total"
+  ]
+}

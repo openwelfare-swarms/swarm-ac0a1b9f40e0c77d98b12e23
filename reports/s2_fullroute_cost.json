@@ -1,0 +1,161 @@
+{
+  "D_block": {
+    "baseline_mul_add": 342225,
+    "factor_block_share_of_full_after": 0.8215121806601989,
+    "optimized_mul_add": 160719,
+    "ratio_mul_add": 2.1293375394321767
+  },
+  "after_verified_D_prefix_reuse_totals": {
+    "F2_add": 79331,
+    "F2_inv": 857,
+    "F2_mul": 110164,
+    "F2_scale": 1611,
+    "F2_sub": 3675
+  },
+  "all_wrapped_totals": {
+    "F2_add": 79331,
+    "F2_inv": 857,
+    "F2_mul": 291670,
+    "F2_scale": 1611,
+    "F2_sub": 3675
+  },
+  "gap_note": "No >=100x full-route claim: after verified D prefix reuse, total wrapped calls are 195,638 vs 377,144 baseline wrapper total; the D block remains 160,719/195,638 (82.1%) and upstream/geometric route tasks differ.",
+  "instance": {
+    "A": 0,
+    "B": 2,
+    "P": [
+      4,
+      3
+    ],
+    "Q": [
+      8,
+      1
+    ],
+    "p": 19,
+    "r": 13
+  },
+  "next_ranked_bottleneck": {
+    "calls": 10144,
+    "falsifiable_test": "On p=19/r=13, implement E3 point finding by factoring 3x^4+6Ax^2+12Bx-A^2 (or deterministic F_p root search) and verify exact U,V/WU,WV and all output invariants; report exact primitive calls versus current E3_basis stage. Separately test sparse zero-pattern pruning against exact D/dD arrays.",
+    "full_D_L_stage_after_opt_share": 0.925173023645713,
+    "prediction": "After D_L prefix reuse, E3_basis brute p^2 enumeration and norm_W/4x4 linear work are the next wrapped stages; on r~p scaling the D_L stage still has O(r^2*81*4) cost, while E3_basis currently uses O(p^2) scan and O(p) x candidates. A 100x attack must replace brute E3 construction with algebraic division-polynomial/root work and exploit the 81-output tensor factorization; a >=10x next-step target is to remove >90% of D_L additions (68,445) via output-support/zero-pattern pruning and replace E3 p^2 scans by F_p polynomial point finding.",
+    "stage": "E3_basis"
+  },
+  "operation_model": "one F2 adapter call = one primitive unit; Fp frames/table and NumPy upstream are excluded or separately noted; no bit-cost reduction",
+  "peak_rss_kib": 34412,
+  "solver_result": {
+    "A": 0,
+    "B": 2,
+    "B_zero_ok": true,
+    "P": [
+      4,
+      3
+    ],
+    "Q": [
+      8,
+      1
+    ],
+    "eq_ok": true,
+    "multi": 33,
+    "norm_ok": true,
+    "ok": true,
+    "ops": 54756,
+    "p": 19,
+    "r": 13,
+    "ratio_cols": 4,
+    "ratio_groups": 4,
+    "shift_ok": [
+      true,
+      true,
+      true
+    ],
+    "simple": 32,
+    "t_hat": 7,
+    "wall_seconds": 0.2462461999966763,
+    "zeros": 65
+  },
+  "stage_ranked_by_wrapped_calls": [
+    {
+      "calls": 362505,
+      "counts": {
+        "F2_add": 76557,
+        "F2_inv": 0,
+        "F2_mul": 285948,
+        "F2_scale": 0,
+        "F2_sub": 0
+      },
+      "stage": "D_L_baseline"
+    },
+    {
+      "calls": 10144,
+      "counts": {
+        "F2_add": 1430,
+        "F2_inv": 692,
+        "F2_mul": 3509,
+        "F2_scale": 1061,
+        "F2_sub": 3452
+      },
+      "stage": "E3_basis"
+    },
+    {
+      "calls": 3727,
+      "counts": {
+        "F2_add": 1216,
+        "F2_inv": 37,
+        "F2_mul": 1829,
+        "F2_scale": 422,
+        "F2_sub": 223
+      },
+      "stage": "norm_W"
+    },
+    {
+      "calls": 768,
+      "counts": {
+        "F2_add": 128,
+        "F2_inv": 128,
+        "F2_mul": 384,
+        "F2_scale": 128,
+        "F2_sub": 0
+      },
+      "stage": "gradient_and_ratios"
+    }
+  ],
+  "stage_wrapper_counts": {
+    "D_L_baseline": {
+      "F2_add": 76557,
+      "F2_inv": 0,
+      "F2_mul": 285948,
+      "F2_scale": 0,
+      "F2_sub": 0
+    },
+    "E3_basis": {
+      "F2_add": 1430,
+      "F2_inv": 692,
+      "F2_mul": 3509,
+      "F2_scale": 1061,
+      "F2_sub": 3452
+    },
+    "gradient_and_ratios": {
+      "F2_add": 128,
+      "F2_inv": 128,
+      "F2_mul": 384,
+      "F2_scale": 128,
+      "F2_sub": 0
+    },
+    "norm_W": {
+      "F2_add": 1216,
+      "F2_inv": 37,
+      "F2_mul": 1829,
+      "F2_scale": 422,
+      "F2_sub": 223
+    }
+  },
+  "status": "Verified wrapper/static source counts on p=19,r=13; no 256-bit claim",
+  "unmeasured_terms": [
+    "F_p arithmetic inside frames and point-table loops (not F2-wrapped)",
+    "NumPy/Python/FLINT bit costs",
+    "exact per-table byte allocation",
+    "the candidate's direct integer loops not represented by F2 adapter"
+  ],
+  "wall_seconds": 0.2463096000137739
+}

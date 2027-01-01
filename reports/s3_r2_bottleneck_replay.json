@@ -1,0 +1,35 @@
+{
+  "gate": "s3-r2-bottleneck-replay",
+  "audited_commit": "834c3989bb0fc25bd202541ee2132638ca381538",
+  "fixed_descendant": "baec4e376a845b4f3aa6029a4764654264b58c9b",
+  "fresh_archive_canonical": {
+    "all_21_equal": true,
+    "D_dD_exact_vs_deep": true,
+    "K_exact_vs_deep": true,
+    "t_hat": 7,
+    "eq_ok": true,
+    "ok": true,
+    "no_q_index": true,
+    "negative_metadata_note": "834c398 canonical reports route negative route_ok=false/t_hat=7/zeros=65; accepted deep negative is t_hat=null, zeros_nonisotropic=9, zeros_mu=65. Fixed in baec4e3."
+  },
+  "independent_arithmetic": {
+    "batch_labels_equal_to_naive_eval_one_label": true,
+    "e3_fast_equal_deep_for_p": [19, 67, 1033, 2069],
+    "k_assertion_canonical": {"new_bad_val": 0, "new_bad_der": 0, "pairs": 49, "old_bad_val": 0, "old_bad_der": 0, "pairs": 49},
+    "k_assertion_p67": {"new_bad_val": 0, "new_bad_der": 0, "pairs": 1369}
+  },
+  "fresh_account": {
+    "baseline_f2_total": 440167,
+    "route_f2_total": 27702,
+    "f2_ratio": 15.889358169085265,
+    "sha256": "79656c0e541c1f6b22b8a1a8fa30eecb69f8a22e69e97e91a654c7bd8e350ce1"
+  },
+  "fresh_ladder": {
+    "passed": 15, "total": 15, "wall_seconds": 14.345420800033025,
+    "max_order_bits": 11, "max_order": 1087, "peak_child_rss_kib": 156808,
+    "sha256": "111881c805fe790786171f7d1dcf7da1e1bda6b4b368e15ef2393691c07c64d6",
+    "rows": [[37,31],[67,73],[97,13],[131,11],[263,11],[523,13],[1051,13],[1033,1087],[10039,283],[2069,23],[4099,37],[8221,13],[16519,13],[32797,31],[65551,37]]
+  },
+  "status": "Verified finite exact replay of 834c398; no 100x/asymptotic/256-bit claim",
+  "limits": ["audited 834c398 includes receipt discrepancies fixed only in baec4e3", "Theta(r^2) remains on label sums/K-coherence and public P table is O(r)", "finite ladder only"]
+}

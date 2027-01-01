@@ -1,0 +1,283 @@
+{
+  "D_dD_K_exact_equal_reference": true,
+  "all_21_equal": true,
+  "baseline": {
+    "commit": "93d31dd",
+    "counts": {
+      "add": 82126,
+      "inv": 1565,
+      "mul": 312981,
+      "scale": 31103,
+      "sub": 12392
+    },
+    "keys": {
+      "B_zero_ok": true,
+      "K_bad_pairs": 0,
+      "To_symmetric": true,
+      "derivative_bad_pairs": 0,
+      "derivative_pairs_checked": 49,
+      "eq_ok": true,
+      "etale_geometric_points": 9,
+      "etale_psi3_squarefree": true,
+      "etale_rational_points": 1,
+      "etale_x_roots_Fp2": 4,
+      "frame_y": 15,
+      "multi": 33,
+      "norm_ok": true,
+      "ok": true,
+      "rank_To": 16,
+      "ratio_cols": 4,
+      "ratio_groups": 4,
+      "shift_ok": [
+        true,
+        true,
+        true
+      ],
+      "simple": 32,
+      "t_hat": 7,
+      "zeros": 65
+    },
+    "wall_seconds": 0.5133529000158887
+  },
+  "candidate": {
+    "counts": {
+      "add": 44885,
+      "inv": 164,
+      "mul": 102249,
+      "scale": 1556,
+      "sub": 5377
+    },
+    "keys": {
+      "B_zero_ok": true,
+      "K_bad_pairs": 0,
+      "To_symmetric": true,
+      "derivative_bad_pairs": 0,
+      "derivative_pairs_checked": 49,
+      "eq_ok": true,
+      "etale_geometric_points": 9,
+      "etale_psi3_squarefree": true,
+      "etale_rational_points": 1,
+      "etale_x_roots_Fp2": 4,
+      "frame_y": 15,
+      "multi": 33,
+      "norm_ok": true,
+      "ok": true,
+      "rank_To": 16,
+      "ratio_cols": 4,
+      "ratio_groups": 4,
+      "shift_ok": [
+        true,
+        true,
+        true
+      ],
+      "simple": 32,
+      "t_hat": 7,
+      "zeros": 65
+    },
+    "wall_seconds": 0.1344610000087414
+  },
+  "candidate_negative_mu": {
+    "counts": {
+      "add": 44885,
+      "inv": 164,
+      "mul": 102249,
+      "scale": 1678,
+      "sub": 5377
+    },
+    "keys": {
+      "B_zero_ok": false,
+      "K_bad_pairs": 0,
+      "To_symmetric": true,
+      "derivative_bad_pairs": 0,
+      "derivative_pairs_checked": 49,
+      "eq_ok": false,
+      "etale_geometric_points": 9,
+      "etale_psi3_squarefree": true,
+      "etale_rational_points": 1,
+      "etale_x_roots_Fp2": 4,
+      "frame_y": 15,
+      "multi": 33,
+      "norm_ok": false,
+      "ok": false,
+      "rank_To": 16,
+      "ratio_cols": 0,
+      "ratio_groups": 4,
+      "shift_ok": [
+        true,
+        true,
+        true
+      ],
+      "simple": 32,
+      "t_hat": null,
+      "zeros": 65
+    },
+    "ok": false,
+    "wall_seconds": 0.12112659998820163
+  },
+  "candidate_negative_nonisotropic": {
+    "counts": {
+      "add": 44789,
+      "inv": 92,
+      "mul": 280566,
+      "scale": 1460,
+      "sub": 182038
+    },
+    "keys": {
+      "B_zero_ok": false,
+      "K_bad_pairs": 0,
+      "To_symmetric": true,
+      "derivative_bad_pairs": 0,
+      "derivative_pairs_checked": 49,
+      "eq_ok": false,
+      "etale_geometric_points": 9,
+      "etale_psi3_squarefree": true,
+      "etale_rational_points": 1,
+      "etale_x_roots_Fp2": 4,
+      "frame_y": 15,
+      "multi": 1,
+      "norm_ok": false,
+      "ok": false,
+      "rank_To": 40,
+      "ratio_cols": 0,
+      "ratio_groups": 4,
+      "shift_ok": [
+        true,
+        true,
+        true
+      ],
+      "simple": 8,
+      "t_hat": null,
+      "zeros": 9
+    },
+    "ok": false,
+    "wall_seconds": 0.2764228999731131
+  },
+  "candidate_stages": {
+    "B_zero_ok": true,
+    "K_bad_pairs": 0,
+    "K_rank_flint": 323,
+    "K_rows_built": 328,
+    "K_times_seconds": {
+      "rowgen": 0.003464399982476607,
+      "rref": 0.014542699995217845,
+      "total": 0.022328399994876236
+    },
+    "derivative_bad_pairs": 0,
+    "etale_geometric_points": 9,
+    "multi": 33,
+    "norm_ok": true,
+    "point_table_ec_add_calls": 7,
+    "point_table_q_index": 7,
+    "rank_To": 16,
+    "ratio_groups": 4,
+    "shift_ok": [
+      true,
+      true,
+      true
+    ],
+    "simple": 32,
+    "t_hat": 7,
+    "zeros": 65
+  },
+  "gate": "s2-deep-compress",
+  "instance": {
+    "A": 0,
+    "B": 2,
+    "P": [
+      4,
+      3
+    ],
+    "Q": [
+      8,
+      1
+    ],
+    "p": 19,
+    "r": 13,
+    "t": 7
+  },
+  "k_exact_checks_multi_prime": {
+    "19": {
+      "exact_K_equal": true,
+      "fast_wall_seconds": 0.019996499991975725,
+      "rank": 323,
+      "rows_built": 328
+    },
+    "31": {
+      "exact_K_equal": true,
+      "fast_wall_seconds": 0.02974450000328943,
+      "rank": 323,
+      "rows_built": 328
+    },
+    "37": {
+      "exact_K_equal": true,
+      "fast_wall_seconds": 0.023688499990385026,
+      "rank": 323,
+      "rows_built": 328
+    }
+  },
+  "negative_baseline_walls": {
+    "mu": 0.5353956999897491,
+    "nonisotropic": 0.6156119999941438
+  },
+  "negative_mu_matches_baseline_keys": true,
+  "negative_nonisotropic_matches_baseline_keys": true,
+  "operation_model": "homogeneous F2 adapter calls (mul/add/sub/inv/scale); each call = 1 declared primitive; wall seconds separate",
+  "peak_rss_kib": 48304,
+  "point_table_vmod": [
+    7,
+    3,
+    4,
+    11
+  ],
+  "point_table_wmod": [
+    10,
+    7,
+    11,
+    9
+  ],
+  "r_divides_p_minus_1_check": {
+    "A": 1,
+    "B": 7,
+    "P": [
+      7,
+      7
+    ],
+    "Q": [
+      1,
+      3
+    ],
+    "eq_ok": true,
+    "etale_geometric_points": 9,
+    "etale_x_roots_Fp2": 4,
+    "ok": true,
+    "p": 11,
+    "r": 5,
+    "shift_ok": [
+      true,
+      true,
+      true
+    ],
+    "t_hat": 2
+  },
+  "ratios": {
+    "add_baseline_over_candidate": 1.829698117411162,
+    "all_five_baseline_over_candidate": 2.8539463531974767,
+    "inv_baseline_over_candidate": 9.542682926829269,
+    "mul_baseline_over_candidate": 3.060968811430919,
+    "scale_baseline_over_candidate": 19.989074550128535,
+    "sub_baseline_over_candidate": 2.3046308350381253,
+    "wall_baseline_over_candidate": 3.8178572224103298
+  },
+  "reproduce": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python prototypes/deep_compress_probe.py",
+  "seed": 7,
+  "stackability": "Exact fac factoring stacks on accepted algebraic E3, sequential point table, pair-prefix/sign-orbit D_L, and fast K rowgen (328 rows seed 7); all 21 keys preserved.",
+  "status": "Verified exact equality on canonical p=19/r=13; no 100x/asymptotic/256-bit claim",
+  "unmeasured_terms": [
+    "machine-bit cost per primitive",
+    "Python/FLINT/NumPy dispatch",
+    "per-table byte allocation (RSS only)",
+    "wall timing variability",
+    "K rowgen arithmetic not counted as F2 wrapper calls",
+    "point-table ec_add count reported separately (7 vs baseline 112 accepted)"
+  ]
+}
