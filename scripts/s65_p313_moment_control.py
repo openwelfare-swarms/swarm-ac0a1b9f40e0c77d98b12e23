@@ -131,6 +131,7 @@ def main() -> None:
     predicted_nonzero = 0
     nonzero_orbits = 0
     relation_failures = 0
+    representative_values = []
     for start in sorted(grade_support):
         if start in seen:
             continue
@@ -154,6 +155,9 @@ def main() -> None:
         if not zero:
             predicted_nonzero += len(orbit)
             nonzero_orbits += 1
+            representative_values.append(
+                [list(start), int(moment[start])]
+            )
         for index, coefficient in orbit.items():
             expected = int(moment[index]) * coefficient % p
             if int(moment[start]) != expected:
@@ -174,6 +178,7 @@ def main() -> None:
         "predicted_nonzero_entries": predicted_nonzero,
         "nonzero_representative_orbits": nonzero_orbits,
         "relation_failures": relation_failures,
+        "representative_values": representative_values,
         "scope": (
             "Independent larger-prime replay of the p64 moment compression: "
             "193 actual nonzero entries, 199 symmetry-compatible entries, "

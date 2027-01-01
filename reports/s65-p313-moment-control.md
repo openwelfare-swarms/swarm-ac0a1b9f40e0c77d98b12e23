@@ -23,6 +23,12 @@ orbit that vanishes beyond the linear-character rule (`199 -> 193`).
 It therefore confirms the p64 upper-bound structure independently at a
 larger prime.
 
+Among the 55 linearly surviving orbit representatives, exactly three
+are zero in the actual p313 moment; the other 52 are nonzero.  Their
+zero orbits cover six of the 199 candidate entries, leaving the observed
+193.  Thus both p67 and p313 have 52 actual nonzero orbit scalars,
+while 55 is the linear-symmetry upper bound relevant to p64.
+
 Reproduction:
 
 ```sh
