@@ -166,6 +166,11 @@
     3554029309073493841,
     8637297809212148540
   ],
+  "p64_eisenstein_parameters": {
+    "L": 5332052359,
+    "M": 559851363,
+    "identity": "4*r=L^2+27*M^2 and p=(L^2+27*M^2)/4-L+1"
+  },
   "p64_is_nondegenerate_class": true,
   "p64_predicted_S2222": 4611686018927389401,
   "p64_complete_value_vector": {

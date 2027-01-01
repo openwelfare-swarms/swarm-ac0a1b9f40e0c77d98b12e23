@@ -49,6 +49,25 @@ derived. Thus this result collapses the three value scalars to one and
 identifies the finite three-class algebra, but is not yet the charged
 final-output circuit.
 
+Every successful control also satisfies the exact Eisenstein parameter
+identity
+
+```text
+L = 1 + r - p
+4r = L^2 + 27 M^2
+p  = (L^2 + 27 M^2)/4 - L + 1.
+```
+
+At p64 the independently checked parameters are
+
+```text
+L = 5332052359
+M = 559851363.
+```
+
+Thus the remaining complete-period scalar is a function of these two
+small Eisenstein parameters, not an unstructured field element.
+
 Reproduction:
 
 ```sh

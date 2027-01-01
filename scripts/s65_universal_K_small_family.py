@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 
 import numpy as np
@@ -256,6 +257,13 @@ def main() -> None:
     alignment = json.loads((ROOT / "reports/s15-64bit-alignment.json").read_text())
     normalized = alignment["normalized_forms"]
     c, d = normalized[2]
+    r64, p64 = alignment["r"], alignment["p"]
+    L64 = 1 + r64 - p64
+    numerator64 = 4 * r64 - L64 * L64
+    assert numerator64 % 27 == 0
+    M64 = math.isqrt(numerator64 // 27)
+    assert L64 * L64 + 27 * M64 * M64 == 4 * r64
+    assert (L64 * L64 + 27 * M64 * M64) // 4 - L64 + 1 == p64
     many = (
         normalized[2] != normalized[3]
         and c != 0
@@ -268,6 +276,11 @@ def main() -> None:
         "task": "s65-p64-final-coefficients",
         "controls": controls,
         "p64_normalized_c_d": [c, d],
+        "p64_eisenstein_parameters": {
+            "L": L64,
+            "M": M64,
+            "identity": "4*r=L^2+27*M^2 and p=(L^2+27*M^2)/4-L+1",
+        },
         "p64_is_nondegenerate_class": many,
         "p64_predicted_S2222": (alignment["p"] - 1) // 2,
         "p64_complete_value_vector": {
