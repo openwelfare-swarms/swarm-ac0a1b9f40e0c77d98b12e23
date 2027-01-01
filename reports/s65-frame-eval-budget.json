@@ -18,5 +18,12 @@
   "remaining_setup_margin": 4423756,
   "shared_inverse_allowance": 1000,
   "max_frame_points_after_shared_inverse": 235,
+  "compact_box_wht_route": {
+    "wht_charge": 657211200,
+    "dense_readout": 19845,
+    "five_k_channels": 26954775,
+    "remaining_setup_margin": 454509341,
+    "max_frame_points_after_shared_inverse": 24155
+  },
   "scope": "Montgomery-ladder K-law evaluation of one frame value and tangent pair uses six K column slices of at most 40 gates per bit. The count assumes the pivot inverse of F(1) is shared. It closes frame preparation only when the final contraction needs at most 235 distinct frame points."
 }

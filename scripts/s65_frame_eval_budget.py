@@ -69,6 +69,14 @@ def main() -> None:
     max_frames = (
         margin - shared_inverse_allowance
     ) // per_frame
+    compact_wht = 657_211_200
+    dense_readout = 19_845
+    five_k = 26_954_775
+    ceiling = 1_138_695_161
+    compact_margin = ceiling - compact_wht - dense_readout - five_k
+    compact_max_frames = (
+        compact_margin - shared_inverse_allowance
+    ) // per_frame
     result = {
         "task": "s65-p64-final-coefficients",
         "p": p,
@@ -91,6 +99,13 @@ def main() -> None:
         "remaining_setup_margin": margin,
         "shared_inverse_allowance": shared_inverse_allowance,
         "max_frame_points_after_shared_inverse": max_frames,
+        "compact_box_wht_route": {
+            "wht_charge": compact_wht,
+            "dense_readout": dense_readout,
+            "five_k_channels": five_k,
+            "remaining_setup_margin": compact_margin,
+            "max_frame_points_after_shared_inverse": compact_max_frames,
+        },
         "scope": (
             "Montgomery-ladder K-law evaluation of one frame value and "
             "tangent pair uses six K column slices of at most 40 gates per "

@@ -47,6 +47,27 @@ at most 235 distinct permutation/symmetry representative rows.  It does
 not yet prove that bound; 236 or more distinct rows would require a
 cheaper row-evaluation schedule or a larger WHT saving.
 
+The compact-box scalar-WHT route already recorded in the earlier ledger
+provides that larger saving:
+
+| Budget line | Gates |
+|---|---:|
+| Compact-box scalar WHT | 657,211,200 |
+| Dense readout | 19,845 |
+| Five terminal K channels | 26,954,775 |
+| Remaining setup | **454,509,341** |
+
+At 18,816 gates per frame, after the shared inverse this supports
+
+```text
+floor((454,509,341 - 1,000) / 18,816) = 24,155
+```
+
+distinct frame points.  Thus the tight 235-row limit applies only to the
+minimal one-sweep fusion budget; the compact-box route leaves enough
+room for roughly 24k independently evaluated frame rows before further
+optimisation.
+
 Reproduction:
 
 ```sh
