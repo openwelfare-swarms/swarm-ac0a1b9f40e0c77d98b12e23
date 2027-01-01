@@ -51,12 +51,42 @@ def prefix_boxes(digits: list[int]) -> list[dict]:
     return boxes
 
 
+def compact_range_boxes(digits: list[int]) -> list[dict]:
+    """Coarser disjoint cover: one range box per nonzero base-64 position."""
+    boxes = []
+    prefix = 0
+    for q in range(len(digits) - 1, -1, -1):
+        d = digits[q]
+        if d:
+            unit = 64**q
+            boxes.append({
+                "fixed_prefix": prefix,
+                "leading_digit_range": [0, d],
+                "free_lower_digits": q,
+                "volume": d * unit,
+            })
+        prefix += d * (64**q)
+    assert prefix == sum(d * 64**q for q, d in enumerate(digits))
+    return boxes
+
+
 def main() -> None:
     digits = to_base64(DELTA)
     assert digits == [8, 39, 63, 22, 11, 47]
     boxes = prefix_boxes(digits)
     assert sum(box["volume"] for box in boxes) == DELTA
     assert len(boxes) == sum(digits) == 190
+    compact = compact_range_boxes(digits)
+    assert len(compact) == 6
+    assert sum(box["volume"] for box in compact) == DELTA
+    compact_intervals = [
+        (box["fixed_prefix"], box["fixed_prefix"] + box["volume"])
+        for box in compact
+    ]
+    for left, right in zip(compact_intervals, compact_intervals[1:]):
+        assert left[1] == right[0]
+    assert compact_intervals[0][0] == 0
+    assert compact_intervals[-1][1] == DELTA
 
     # Exact disjointness: the boxes are ordered by the first digit at which
     # a number is smaller than Delta, so their mixed-radix prefix intervals
@@ -84,6 +114,11 @@ def main() -> None:
         ),
         "corner_product_boxes": len(boxes) ** 2,
         "boxes": boxes,
+        "compact_range_boxes": compact,
+        "compact_corner_product_boxes": len(compact) ** 2,
+        "compact_radix_width_sum": sum(
+            1 << box["free_lower_digits"] for box in compact
+        ),
         "scope": (
             "Exact disjoint base-64 box cover of the short selector "
             "interval. No direct circuit below the gate ceiling is claimed."

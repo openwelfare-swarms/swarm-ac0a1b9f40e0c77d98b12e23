@@ -1346,5 +1346,63 @@
       "volume": 1
     }
   ],
+  "compact_range_boxes": [
+    {
+      "fixed_prefix": 0,
+      "leading_digit_range": [
+        0,
+        47
+      ],
+      "free_lower_digits": 5,
+      "volume": 50465865728
+    },
+    {
+      "fixed_prefix": 50465865728,
+      "leading_digit_range": [
+        0,
+        11
+      ],
+      "free_lower_digits": 4,
+      "volume": 184549376
+    },
+    {
+      "fixed_prefix": 50650415104,
+      "leading_digit_range": [
+        0,
+        22
+      ],
+      "free_lower_digits": 3,
+      "volume": 5767168
+    },
+    {
+      "fixed_prefix": 50656182272,
+      "leading_digit_range": [
+        0,
+        63
+      ],
+      "free_lower_digits": 2,
+      "volume": 258048
+    },
+    {
+      "fixed_prefix": 50656440320,
+      "leading_digit_range": [
+        0,
+        39
+      ],
+      "free_lower_digits": 1,
+      "volume": 2496
+    },
+    {
+      "fixed_prefix": 50656442816,
+      "leading_digit_range": [
+        0,
+        8
+      ],
+      "free_lower_digits": 0,
+      "volume": 8
+    }
+  ],
+  "compact_corner_product_boxes": 36,
+  "compact_radix_width_sum": 63,
   "scope": "Exact disjoint base-64 box cover of the short selector interval. No direct circuit below the gate ceiling is claimed."
 }
