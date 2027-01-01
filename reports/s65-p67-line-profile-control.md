@@ -46,6 +46,13 @@ Berlekamp–Massey order **37**. Thus selecting only the four form-aligned
 directions cannot replace the incidence average; the collapse must
 come from the radix/K recurrence over all slopes and bins.
 
+The full direction-contribution matrix has rank **74** over
+\(\mathbb F_{67}\): all projective directions are linearly independent
+as 405-output vectors. Consequently a p64 circuit that exposes the
+direction contributions before summing needs at least `r+1` independent
+coordinate functions, already above the gate. A valid radix contraction
+must aggregate child products before direction exposure.
+
 Reproduction:
 
 ```sh

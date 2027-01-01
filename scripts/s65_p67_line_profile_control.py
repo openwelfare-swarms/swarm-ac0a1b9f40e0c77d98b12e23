@@ -66,6 +66,33 @@ def berlekamp_massey(sequence):
     return length
 
 
+def rank_mod_prime(matrix):
+    work = np.asarray(matrix, dtype=np.int64).copy() % P
+    rank = 0
+    for column in range(work.shape[1]):
+        pivot = next(
+            (
+                row
+                for row in range(rank, work.shape[0])
+                if work[row, column]
+            ),
+            None,
+        )
+        if pivot is None:
+            continue
+        work[[rank, pivot]] = work[[pivot, rank]]
+        work[rank] = (
+            work[rank] * pow(int(work[rank, column]), -1, P)
+        ) % P
+        for row in range(work.shape[0]):
+            if row != rank and work[row, column]:
+                work[row] = (
+                    work[row] - work[row, column] * work[rank]
+                ) % P
+        rank += 1
+    return rank
+
+
 def main() -> None:
     table = json.loads(TABLE.read_text())
     frames = np.asarray(table["F"], dtype=np.int64) % P
@@ -169,6 +196,22 @@ def main() -> None:
     )
     assert distinct_direction_values == 44
     assert finite_slope_order == 37
+    direction_output_rows = []
+    for direction in range(R + 1):
+        contribution = np.outer(
+            profile_p[direction], profile_q[direction]
+        )
+        row = []
+        for left_block, right_block in selected:
+            row.extend(
+                contribution[
+                    9 * left_block : 9 * (left_block + 1),
+                    9 * right_block : 9 * (right_block + 1),
+                ].reshape(81)
+            )
+        direction_output_rows.append(row)
+    direction_output_rank = rank_mod_prime(direction_output_rows)
+    assert direction_output_rank == 74
     print(json.dumps({
         "task": "s65-p64-final-coefficients",
         "p": P,
@@ -180,6 +223,7 @@ def main() -> None:
             distinct_direction_values
         ),
         "coordinate80_finite_slope_bm_order": finite_slope_order,
+        "direction_contribution_output_rank": direction_output_rank,
         "scope": (
             "Advisor root-free line-profile identity executed on the "
             "actual p67 S133 selector for value and all four variations."

@@ -7,5 +7,6 @@
   "mismatches": 0,
   "coordinate80_distinct_direction_values": 44,
   "coordinate80_finite_slope_bm_order": 37,
+  "direction_contribution_output_rank": 74,
   "scope": "Advisor root-free line-profile identity executed on the actual p67 S133 selector for value and all four variations."
 }
