@@ -1,0 +1,1350 @@
+{
+  "task": "s65-p64-final-coefficients",
+  "r": 9223372043186831161,
+  "B": 9223371992530388337,
+  "Delta": 50656442824,
+  "delta_base64_digits": [
+    8,
+    39,
+    63,
+    22,
+    11,
+    47
+  ],
+  "one_dimensional_boxes": 190,
+  "one_dimensional_box_volumes_sum": 50656442824,
+  "corner_product_boxes": 36100,
+  "boxes": [
+    {
+      "fixed_prefix": 0,
+      "leading_digit_value": 0,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 1073741824,
+      "leading_digit_value": 1,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 2147483648,
+      "leading_digit_value": 2,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 3221225472,
+      "leading_digit_value": 3,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 4294967296,
+      "leading_digit_value": 4,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 5368709120,
+      "leading_digit_value": 5,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 6442450944,
+      "leading_digit_value": 6,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 7516192768,
+      "leading_digit_value": 7,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 8589934592,
+      "leading_digit_value": 8,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 9663676416,
+      "leading_digit_value": 9,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 10737418240,
+      "leading_digit_value": 10,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 11811160064,
+      "leading_digit_value": 11,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 12884901888,
+      "leading_digit_value": 12,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 13958643712,
+      "leading_digit_value": 13,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 15032385536,
+      "leading_digit_value": 14,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 16106127360,
+      "leading_digit_value": 15,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 17179869184,
+      "leading_digit_value": 16,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 18253611008,
+      "leading_digit_value": 17,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 19327352832,
+      "leading_digit_value": 18,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 20401094656,
+      "leading_digit_value": 19,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 21474836480,
+      "leading_digit_value": 20,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 22548578304,
+      "leading_digit_value": 21,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 23622320128,
+      "leading_digit_value": 22,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 24696061952,
+      "leading_digit_value": 23,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 25769803776,
+      "leading_digit_value": 24,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 26843545600,
+      "leading_digit_value": 25,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 27917287424,
+      "leading_digit_value": 26,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 28991029248,
+      "leading_digit_value": 27,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 30064771072,
+      "leading_digit_value": 28,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 31138512896,
+      "leading_digit_value": 29,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 32212254720,
+      "leading_digit_value": 30,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 33285996544,
+      "leading_digit_value": 31,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 34359738368,
+      "leading_digit_value": 32,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 35433480192,
+      "leading_digit_value": 33,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 36507222016,
+      "leading_digit_value": 34,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 37580963840,
+      "leading_digit_value": 35,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 38654705664,
+      "leading_digit_value": 36,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 39728447488,
+      "leading_digit_value": 37,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 40802189312,
+      "leading_digit_value": 38,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 41875931136,
+      "leading_digit_value": 39,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 42949672960,
+      "leading_digit_value": 40,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 44023414784,
+      "leading_digit_value": 41,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 45097156608,
+      "leading_digit_value": 42,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 46170898432,
+      "leading_digit_value": 43,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 47244640256,
+      "leading_digit_value": 44,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 48318382080,
+      "leading_digit_value": 45,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 49392123904,
+      "leading_digit_value": 46,
+      "lowest_free_digit": 4,
+      "free_lower_digits": 5,
+      "volume": 1073741824
+    },
+    {
+      "fixed_prefix": 50465865728,
+      "leading_digit_value": 0,
+      "lowest_free_digit": 3,
+      "free_lower_digits": 4,
+      "volume": 16777216
+    },
+    {
+      "fixed_prefix": 50482642944,
+      "leading_digit_value": 1,
+      "lowest_free_digit": 3,
+      "free_lower_digits": 4,
+      "volume": 16777216
+    },
+    {
+      "fixed_prefix": 50499420160,
+      "leading_digit_value": 2,
+      "lowest_free_digit": 3,
+      "free_lower_digits": 4,
+      "volume": 16777216
+    },
+    {
+      "fixed_prefix": 50516197376,
+      "leading_digit_value": 3,
+      "lowest_free_digit": 3,
+      "free_lower_digits": 4,
+      "volume": 16777216
+    },
+    {
+      "fixed_prefix": 50532974592,
+      "leading_digit_value": 4,
+      "lowest_free_digit": 3,
+      "free_lower_digits": 4,
+      "volume": 16777216
+    },
+    {
+      "fixed_prefix": 50549751808,
+      "leading_digit_value": 5,
+      "lowest_free_digit": 3,
+      "free_lower_digits": 4,
+      "volume": 16777216
+    },
+    {
+      "fixed_prefix": 50566529024,
+      "leading_digit_value": 6,
+      "lowest_free_digit": 3,
+      "free_lower_digits": 4,
+      "volume": 16777216
+    },
+    {
+      "fixed_prefix": 50583306240,
+      "leading_digit_value": 7,
+      "lowest_free_digit": 3,
+      "free_lower_digits": 4,
+      "volume": 16777216
+    },
+    {
+      "fixed_prefix": 50600083456,
+      "leading_digit_value": 8,
+      "lowest_free_digit": 3,
+      "free_lower_digits": 4,
+      "volume": 16777216
+    },
+    {
+      "fixed_prefix": 50616860672,
+      "leading_digit_value": 9,
+      "lowest_free_digit": 3,
+      "free_lower_digits": 4,
+      "volume": 16777216
+    },
+    {
+      "fixed_prefix": 50633637888,
+      "leading_digit_value": 10,
+      "lowest_free_digit": 3,
+      "free_lower_digits": 4,
+      "volume": 16777216
+    },
+    {
+      "fixed_prefix": 50650415104,
+      "leading_digit_value": 0,
+      "lowest_free_digit": 2,
+      "free_lower_digits": 3,
+      "volume": 262144
+    },
+    {
+      "fixed_prefix": 50650677248,
+      "leading_digit_value": 1,
+      "lowest_free_digit": 2,
+      "free_lower_digits": 3,
+      "volume": 262144
+    },
+    {
+      "fixed_prefix": 50650939392,
+      "leading_digit_value": 2,
+      "lowest_free_digit": 2,
+      "free_lower_digits": 3,
+      "volume": 262144
+    },
+    {
+      "fixed_prefix": 50651201536,
+      "leading_digit_value": 3,
+      "lowest_free_digit": 2,
+      "free_lower_digits": 3,
+      "volume": 262144
+    },
+    {
+      "fixed_prefix": 50651463680,
+      "leading_digit_value": 4,
+      "lowest_free_digit": 2,
+      "free_lower_digits": 3,
+      "volume": 262144
+    },
+    {
+      "fixed_prefix": 50651725824,
+      "leading_digit_value": 5,
+      "lowest_free_digit": 2,
+      "free_lower_digits": 3,
+      "volume": 262144
+    },
+    {
+      "fixed_prefix": 50651987968,
+      "leading_digit_value": 6,
+      "lowest_free_digit": 2,
+      "free_lower_digits": 3,
+      "volume": 262144
+    },
+    {
+      "fixed_prefix": 50652250112,
+      "leading_digit_value": 7,
+      "lowest_free_digit": 2,
+      "free_lower_digits": 3,
+      "volume": 262144
+    },
+    {
+      "fixed_prefix": 50652512256,
+      "leading_digit_value": 8,
+      "lowest_free_digit": 2,
+      "free_lower_digits": 3,
+      "volume": 262144
+    },
+    {
+      "fixed_prefix": 50652774400,
+      "leading_digit_value": 9,
+      "lowest_free_digit": 2,
+      "free_lower_digits": 3,
+      "volume": 262144
+    },
+    {
+      "fixed_prefix": 50653036544,
+      "leading_digit_value": 10,
+      "lowest_free_digit": 2,
+      "free_lower_digits": 3,
+      "volume": 262144
+    },
+    {
+      "fixed_prefix": 50653298688,
+      "leading_digit_value": 11,
+      "lowest_free_digit": 2,
+      "free_lower_digits": 3,
+      "volume": 262144
+    },
+    {
+      "fixed_prefix": 50653560832,
+      "leading_digit_value": 12,
+      "lowest_free_digit": 2,
+      "free_lower_digits": 3,
+      "volume": 262144
+    },
+    {
+      "fixed_prefix": 50653822976,
+      "leading_digit_value": 13,
+      "lowest_free_digit": 2,
+      "free_lower_digits": 3,
+      "volume": 262144
+    },
+    {
+      "fixed_prefix": 50654085120,
+      "leading_digit_value": 14,
+      "lowest_free_digit": 2,
+      "free_lower_digits": 3,
+      "volume": 262144
+    },
+    {
+      "fixed_prefix": 50654347264,
+      "leading_digit_value": 15,
+      "lowest_free_digit": 2,
+      "free_lower_digits": 3,
+      "volume": 262144
+    },
+    {
+      "fixed_prefix": 50654609408,
+      "leading_digit_value": 16,
+      "lowest_free_digit": 2,
+      "free_lower_digits": 3,
+      "volume": 262144
+    },
+    {
+      "fixed_prefix": 50654871552,
+      "leading_digit_value": 17,
+      "lowest_free_digit": 2,
+      "free_lower_digits": 3,
+      "volume": 262144
+    },
+    {
+      "fixed_prefix": 50655133696,
+      "leading_digit_value": 18,
+      "lowest_free_digit": 2,
+      "free_lower_digits": 3,
+      "volume": 262144
+    },
+    {
+      "fixed_prefix": 50655395840,
+      "leading_digit_value": 19,
+      "lowest_free_digit": 2,
+      "free_lower_digits": 3,
+      "volume": 262144
+    },
+    {
+      "fixed_prefix": 50655657984,
+      "leading_digit_value": 20,
+      "lowest_free_digit": 2,
+      "free_lower_digits": 3,
+      "volume": 262144
+    },
+    {
+      "fixed_prefix": 50655920128,
+      "leading_digit_value": 21,
+      "lowest_free_digit": 2,
+      "free_lower_digits": 3,
+      "volume": 262144
+    },
+    {
+      "fixed_prefix": 50656182272,
+      "leading_digit_value": 0,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656186368,
+      "leading_digit_value": 1,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656190464,
+      "leading_digit_value": 2,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656194560,
+      "leading_digit_value": 3,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656198656,
+      "leading_digit_value": 4,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656202752,
+      "leading_digit_value": 5,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656206848,
+      "leading_digit_value": 6,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656210944,
+      "leading_digit_value": 7,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656215040,
+      "leading_digit_value": 8,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656219136,
+      "leading_digit_value": 9,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656223232,
+      "leading_digit_value": 10,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656227328,
+      "leading_digit_value": 11,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656231424,
+      "leading_digit_value": 12,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656235520,
+      "leading_digit_value": 13,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656239616,
+      "leading_digit_value": 14,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656243712,
+      "leading_digit_value": 15,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656247808,
+      "leading_digit_value": 16,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656251904,
+      "leading_digit_value": 17,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656256000,
+      "leading_digit_value": 18,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656260096,
+      "leading_digit_value": 19,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656264192,
+      "leading_digit_value": 20,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656268288,
+      "leading_digit_value": 21,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656272384,
+      "leading_digit_value": 22,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656276480,
+      "leading_digit_value": 23,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656280576,
+      "leading_digit_value": 24,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656284672,
+      "leading_digit_value": 25,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656288768,
+      "leading_digit_value": 26,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656292864,
+      "leading_digit_value": 27,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656296960,
+      "leading_digit_value": 28,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656301056,
+      "leading_digit_value": 29,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656305152,
+      "leading_digit_value": 30,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656309248,
+      "leading_digit_value": 31,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656313344,
+      "leading_digit_value": 32,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656317440,
+      "leading_digit_value": 33,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656321536,
+      "leading_digit_value": 34,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656325632,
+      "leading_digit_value": 35,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656329728,
+      "leading_digit_value": 36,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656333824,
+      "leading_digit_value": 37,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656337920,
+      "leading_digit_value": 38,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656342016,
+      "leading_digit_value": 39,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656346112,
+      "leading_digit_value": 40,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656350208,
+      "leading_digit_value": 41,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656354304,
+      "leading_digit_value": 42,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656358400,
+      "leading_digit_value": 43,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656362496,
+      "leading_digit_value": 44,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656366592,
+      "leading_digit_value": 45,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656370688,
+      "leading_digit_value": 46,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656374784,
+      "leading_digit_value": 47,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656378880,
+      "leading_digit_value": 48,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656382976,
+      "leading_digit_value": 49,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656387072,
+      "leading_digit_value": 50,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656391168,
+      "leading_digit_value": 51,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656395264,
+      "leading_digit_value": 52,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656399360,
+      "leading_digit_value": 53,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656403456,
+      "leading_digit_value": 54,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656407552,
+      "leading_digit_value": 55,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656411648,
+      "leading_digit_value": 56,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656415744,
+      "leading_digit_value": 57,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656419840,
+      "leading_digit_value": 58,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656423936,
+      "leading_digit_value": 59,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656428032,
+      "leading_digit_value": 60,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656432128,
+      "leading_digit_value": 61,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656436224,
+      "leading_digit_value": 62,
+      "lowest_free_digit": 1,
+      "free_lower_digits": 2,
+      "volume": 4096
+    },
+    {
+      "fixed_prefix": 50656440320,
+      "leading_digit_value": 0,
+      "lowest_free_digit": 0,
+      "free_lower_digits": 1,
+      "volume": 64
+    },
+    {
+      "fixed_prefix": 50656440384,
+      "leading_digit_value": 1,
+      "lowest_free_digit": 0,
+      "free_lower_digits": 1,
+      "volume": 64
+    },
+    {
+      "fixed_prefix": 50656440448,
+      "leading_digit_value": 2,
+      "lowest_free_digit": 0,
+      "free_lower_digits": 1,
+      "volume": 64
+    },
+    {
+      "fixed_prefix": 50656440512,
+      "leading_digit_value": 3,
+      "lowest_free_digit": 0,
+      "free_lower_digits": 1,
+      "volume": 64
+    },
+    {
+      "fixed_prefix": 50656440576,
+      "leading_digit_value": 4,
+      "lowest_free_digit": 0,
+      "free_lower_digits": 1,
+      "volume": 64
+    },
+    {
+      "fixed_prefix": 50656440640,
+      "leading_digit_value": 5,
+      "lowest_free_digit": 0,
+      "free_lower_digits": 1,
+      "volume": 64
+    },
+    {
+      "fixed_prefix": 50656440704,
+      "leading_digit_value": 6,
+      "lowest_free_digit": 0,
+      "free_lower_digits": 1,
+      "volume": 64
+    },
+    {
+      "fixed_prefix": 50656440768,
+      "leading_digit_value": 7,
+      "lowest_free_digit": 0,
+      "free_lower_digits": 1,
+      "volume": 64
+    },
+    {
+      "fixed_prefix": 50656440832,
+      "leading_digit_value": 8,
+      "lowest_free_digit": 0,
+      "free_lower_digits": 1,
+      "volume": 64
+    },
+    {
+      "fixed_prefix": 50656440896,
+      "leading_digit_value": 9,
+      "lowest_free_digit": 0,
+      "free_lower_digits": 1,
+      "volume": 64
+    },
+    {
+      "fixed_prefix": 50656440960,
+      "leading_digit_value": 10,
+      "lowest_free_digit": 0,
+      "free_lower_digits": 1,
+      "volume": 64
+    },
+    {
+      "fixed_prefix": 50656441024,
+      "leading_digit_value": 11,
+      "lowest_free_digit": 0,
+      "free_lower_digits": 1,
+      "volume": 64
+    },
+    {
+      "fixed_prefix": 50656441088,
+      "leading_digit_value": 12,
+      "lowest_free_digit": 0,
+      "free_lower_digits": 1,
+      "volume": 64
+    },
+    {
+      "fixed_prefix": 50656441152,
+      "leading_digit_value": 13,
+      "lowest_free_digit": 0,
+      "free_lower_digits": 1,
+      "volume": 64
+    },
+    {
+      "fixed_prefix": 50656441216,
+      "leading_digit_value": 14,
+      "lowest_free_digit": 0,
+      "free_lower_digits": 1,
+      "volume": 64
+    },
+    {
+      "fixed_prefix": 50656441280,
+      "leading_digit_value": 15,
+      "lowest_free_digit": 0,
+      "free_lower_digits": 1,
+      "volume": 64
+    },
+    {
+      "fixed_prefix": 50656441344,
+      "leading_digit_value": 16,
+      "lowest_free_digit": 0,
+      "free_lower_digits": 1,
+      "volume": 64
+    },
+    {
+      "fixed_prefix": 50656441408,
+      "leading_digit_value": 17,
+      "lowest_free_digit": 0,
+      "free_lower_digits": 1,
+      "volume": 64
+    },
+    {
+      "fixed_prefix": 50656441472,
+      "leading_digit_value": 18,
+      "lowest_free_digit": 0,
+      "free_lower_digits": 1,
+      "volume": 64
+    },
+    {
+      "fixed_prefix": 50656441536,
+      "leading_digit_value": 19,
+      "lowest_free_digit": 0,
+      "free_lower_digits": 1,
+      "volume": 64
+    },
+    {
+      "fixed_prefix": 50656441600,
+      "leading_digit_value": 20,
+      "lowest_free_digit": 0,
+      "free_lower_digits": 1,
+      "volume": 64
+    },
+    {
+      "fixed_prefix": 50656441664,
+      "leading_digit_value": 21,
+      "lowest_free_digit": 0,
+      "free_lower_digits": 1,
+      "volume": 64
+    },
+    {
+      "fixed_prefix": 50656441728,
+      "leading_digit_value": 22,
+      "lowest_free_digit": 0,
+      "free_lower_digits": 1,
+      "volume": 64
+    },
+    {
+      "fixed_prefix": 50656441792,
+      "leading_digit_value": 23,
+      "lowest_free_digit": 0,
+      "free_lower_digits": 1,
+      "volume": 64
+    },
+    {
+      "fixed_prefix": 50656441856,
+      "leading_digit_value": 24,
+      "lowest_free_digit": 0,
+      "free_lower_digits": 1,
+      "volume": 64
+    },
+    {
+      "fixed_prefix": 50656441920,
+      "leading_digit_value": 25,
+      "lowest_free_digit": 0,
+      "free_lower_digits": 1,
+      "volume": 64
+    },
+    {
+      "fixed_prefix": 50656441984,
+      "leading_digit_value": 26,
+      "lowest_free_digit": 0,
+      "free_lower_digits": 1,
+      "volume": 64
+    },
+    {
+      "fixed_prefix": 50656442048,
+      "leading_digit_value": 27,
+      "lowest_free_digit": 0,
+      "free_lower_digits": 1,
+      "volume": 64
+    },
+    {
+      "fixed_prefix": 50656442112,
+      "leading_digit_value": 28,
+      "lowest_free_digit": 0,
+      "free_lower_digits": 1,
+      "volume": 64
+    },
+    {
+      "fixed_prefix": 50656442176,
+      "leading_digit_value": 29,
+      "lowest_free_digit": 0,
+      "free_lower_digits": 1,
+      "volume": 64
+    },
+    {
+      "fixed_prefix": 50656442240,
+      "leading_digit_value": 30,
+      "lowest_free_digit": 0,
+      "free_lower_digits": 1,
+      "volume": 64
+    },
+    {
+      "fixed_prefix": 50656442304,
+      "leading_digit_value": 31,
+      "lowest_free_digit": 0,
+      "free_lower_digits": 1,
+      "volume": 64
+    },
+    {
+      "fixed_prefix": 50656442368,
+      "leading_digit_value": 32,
+      "lowest_free_digit": 0,
+      "free_lower_digits": 1,
+      "volume": 64
+    },
+    {
+      "fixed_prefix": 50656442432,
+      "leading_digit_value": 33,
+      "lowest_free_digit": 0,
+      "free_lower_digits": 1,
+      "volume": 64
+    },
+    {
+      "fixed_prefix": 50656442496,
+      "leading_digit_value": 34,
+      "lowest_free_digit": 0,
+      "free_lower_digits": 1,
+      "volume": 64
+    },
+    {
+      "fixed_prefix": 50656442560,
+      "leading_digit_value": 35,
+      "lowest_free_digit": 0,
+      "free_lower_digits": 1,
+      "volume": 64
+    },
+    {
+      "fixed_prefix": 50656442624,
+      "leading_digit_value": 36,
+      "lowest_free_digit": 0,
+      "free_lower_digits": 1,
+      "volume": 64
+    },
+    {
+      "fixed_prefix": 50656442688,
+      "leading_digit_value": 37,
+      "lowest_free_digit": 0,
+      "free_lower_digits": 1,
+      "volume": 64
+    },
+    {
+      "fixed_prefix": 50656442752,
+      "leading_digit_value": 38,
+      "lowest_free_digit": 0,
+      "free_lower_digits": 1,
+      "volume": 64
+    },
+    {
+      "fixed_prefix": 50656442816,
+      "leading_digit_value": 0,
+      "lowest_free_digit": -1,
+      "free_lower_digits": 0,
+      "volume": 1
+    },
+    {
+      "fixed_prefix": 50656442817,
+      "leading_digit_value": 1,
+      "lowest_free_digit": -1,
+      "free_lower_digits": 0,
+      "volume": 1
+    },
+    {
+      "fixed_prefix": 50656442818,
+      "leading_digit_value": 2,
+      "lowest_free_digit": -1,
+      "free_lower_digits": 0,
+      "volume": 1
+    },
+    {
+      "fixed_prefix": 50656442819,
+      "leading_digit_value": 3,
+      "lowest_free_digit": -1,
+      "free_lower_digits": 0,
+      "volume": 1
+    },
+    {
+      "fixed_prefix": 50656442820,
+      "leading_digit_value": 4,
+      "lowest_free_digit": -1,
+      "free_lower_digits": 0,
+      "volume": 1
+    },
+    {
+      "fixed_prefix": 50656442821,
+      "leading_digit_value": 5,
+      "lowest_free_digit": -1,
+      "free_lower_digits": 0,
+      "volume": 1
+    },
+    {
+      "fixed_prefix": 50656442822,
+      "leading_digit_value": 6,
+      "lowest_free_digit": -1,
+      "free_lower_digits": 0,
+      "volume": 1
+    },
+    {
+      "fixed_prefix": 50656442823,
+      "leading_digit_value": 7,
+      "lowest_free_digit": -1,
+      "free_lower_digits": 0,
+      "volume": 1
+    }
+  ],
+  "scope": "Exact disjoint base-64 box cover of the short selector interval. No direct circuit below the gate ceiling is claimed."
+}
