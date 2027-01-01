@@ -191,6 +191,68 @@ def completed_partial_matrix(vector):
     return matrix
 
 
+def left_right_factor(matrix):
+    def pivot_columns(matrix):
+        work = matrix.copy()
+        columns = []
+        row = 0
+        for column in range(matrix.shape[1]):
+            pivot = next(
+                (
+                    index
+                    for index in range(row, matrix.shape[0])
+                    if work[index, column]
+                ),
+                None,
+            )
+            if pivot is None:
+                continue
+            work[[row, pivot]] = work[[pivot, row]]
+            work[row] = (
+                work[row] * pow(int(work[row, column]), -1, P)
+            ) % P
+            for index in range(matrix.shape[0]):
+                if index != row and work[index, column]:
+                    work[index] = (
+                        work[index] - work[index, column] * work[row]
+                    ) % P
+            columns.append(column)
+            row += 1
+            if row == matrix.shape[0]:
+                break
+        return columns
+
+    columns = pivot_columns(matrix)
+    rows = pivot_columns(matrix.T)
+    assert len(columns) == len(rows) == 6
+    left = matrix[:, columns]
+    square = left[rows, :].copy()
+    augmented = np.concatenate(
+        [square, np.eye(6, dtype=np.int64)], axis=1
+    ) % P
+    for column in range(6):
+        pivot = next(
+            index
+            for index in range(column, 6)
+            if augmented[index, column]
+        )
+        augmented[[column, pivot]] = augmented[[pivot, column]]
+        augmented[column] = (
+            augmented[column]
+            * pow(int(augmented[column, column]), -1, P)
+        ) % P
+        for index in range(6):
+            if index != column and augmented[index, column]:
+                augmented[index] = (
+                    augmented[index]
+                    - augmented[index, column] * augmented[column]
+                ) % P
+    inverse = augmented[:, 6:]
+    right = inverse @ matrix[rows, :] % P
+    assert np.array_equal(left @ right % P, matrix)
+    return left, right
+
+
 def main() -> None:
     sys.path[:0] = [
         str(ROOT / "scripts"),
@@ -382,6 +444,63 @@ def main() -> None:
             axis=1,
         )
     )
+    right_factors = [
+        left_right_factor(matrix)[1]
+        for matrix in completed_high_digit_matrices
+    ]
+    veronese = []
+    veronese_derivative = []
+    for index in range(R):
+        value = frames[index]
+        derivative = derivatives[index]
+        veronese.append(
+            [
+                int(value[i] * value[j] % P)
+                for i, j in ((0, 0), (0, 1), (0, 2), (1, 1), (1, 2), (2, 2))
+            ]
+        )
+        veronese_derivative.append(
+            [
+                int(
+                    (
+                        derivative[i] * value[j]
+                        + value[i] * derivative[j]
+                    )
+                    % P
+                )
+                for i, j in ((0, 0), (0, 1), (0, 2), (1, 1), (1, 2), (2, 2))
+            ]
+        )
+    right_factor_frame_matches = []
+    for right in right_factors:
+        column_matches = []
+        for column in range(27):
+            vector = right[:, column]
+            matches = []
+            for point in range(R):
+                for kind, table in (
+                    ("value", veronese),
+                    ("derivative", veronese_derivative),
+                ):
+                    other = np.asarray(table[point], dtype=np.int64)
+                    nonzero = next(
+                        (
+                            index
+                            for index in range(6)
+                            if other[index]
+                        ),
+                        None,
+                    )
+                    if nonzero is None:
+                        continue
+                    scale = int(
+                        vector[nonzero] * pow(int(other[nonzero]), -1, P)
+                        % P
+                    )
+                    if np.array_equal(scale * other % P, vector):
+                        matches.append((point, kind, scale))
+            column_matches.append(matches)
+        right_factor_frame_matches.append(column_matches)
     first_block_value = completed_high_digit_matrices[0][:9, :]
     value_pivots = []
     work = first_block_value.copy()
@@ -504,6 +623,16 @@ def main() -> None:
         ),
         "high_digit_completed_column_shared_rank": shared_column_rank,
         "high_digit_completed_row_shared_rank": shared_row_rank,
+        "high_digit_right_factor_ranks": [
+            rank_mod_prime(matrix) for matrix in right_factors
+        ],
+        "high_digit_right_factor_nonzero_counts": [
+            int(np.count_nonzero(matrix)) for matrix in right_factors
+        ],
+        "high_digit_right_factor_veronese_match_counts": [
+            [len(matches) for matches in block]
+            for block in right_factor_frame_matches
+        ],
         "high_digit_value_image_matching_frame_indices": (
             matching_points
         ),
