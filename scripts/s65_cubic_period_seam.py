@@ -170,6 +170,24 @@ def main() -> None:
         }
     assert correlations["0"]["distinct_values"] == 11
     assert correlations["2"]["distinct_values"] == 12
+    period_output_controls = [
+        (67, 36, 27),
+        (139, 24, 56),
+        (163, 139, 43),
+    ]
+    monomial_exponents = []
+    for exponent in range(-20, 21):
+        if all(
+            (
+                pow(norm, exponent, p)
+                if exponent >= 0
+                else pow(pow(norm, -exponent, p), -1, p)
+            )
+            == output
+            for p, norm, output in period_output_controls
+        ):
+            monomial_exponents.append(exponent)
+    assert not monomial_exponents
     alignment = json.loads(
         (ROOT / "reports/s15-64bit-alignment.json").read_text()
     )
@@ -282,6 +300,14 @@ def main() -> None:
                 "A single cubic multiplicative character would leave only "
                 "three scaled autocorrelation values. The 11 and 12 values "
                 "refute that simplified Fourier ansatz."
+            ),
+        },
+        "period_norm_monomial_check": {
+            "tested_exponents": [-20, 20],
+            "matching_exponents": monomial_exponents,
+            "scope": (
+                "No common integer power of N=B^3 produces the executed "
+                "complete-period output scalar x."
             ),
         },
         "scope": (

@@ -77,6 +77,18 @@ observed on the p64 frame:
 cubic-period field to the frame action with no new extension or
 auxiliary prime.
 
+The period norm is not itself the output scalar. On the three
+irreducible controls, no integer exponent in `[-20,20]` satisfies
+`x = (B^3)^k` simultaneously for
+
+```text
+(p, B^3, x) = (67, 36, 27), (139, 24, 56), (163, 139, 43).
+```
+
+Consequently the still-missing coefficient row must use the actual
+frequency action of K and the forms; it cannot be replaced by a single
+power of the cubic-period norm.
+
 A direct check also rejects the simplest Fourier ansatz. If one Fourier
 component depended only on a single cubic multiplicative character, a
 diagonal frame autocorrelation would take at most three scaled values.

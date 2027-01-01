@@ -178,5 +178,13 @@
     },
     "scope": "A single cubic multiplicative character would leave only three scaled autocorrelation values. The 11 and 12 values refute that simplified Fourier ansatz."
   },
+  "period_norm_monomial_check": {
+    "tested_exponents": [
+      -20,
+      20
+    ],
+    "matching_exponents": [],
+    "scope": "No common integer power of N=B^3 produces the executed complete-period output scalar x."
+  },
   "scope": "Executed cubic Gaussian-period seam. It gives the cubic-field representation of the remaining complete-period amplitude; the final formula in terms of B and the p64 selector still has to be evaluated."
 }
