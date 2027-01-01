@@ -4,6 +4,10 @@
 first variations, and the six-level sparse-tree p64 ledger is below the
 1,138,695,161-gate ceiling by 498,038,809 gates.**
 
+The flat 684-gate point-node ledger below is a lower-stage control. The
+authoritative degree-labelled ledger is in
+`reports/s65-degree-radix-k-transition.md`.
+
 ## Exact radix/K transition
 
 For a linear form \(L\), a base \(u\in\mathbb Z_r^2\), and
