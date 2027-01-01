@@ -1,0 +1,20 @@
+{
+  "task": "s65-p64-final-coefficients",
+  "control_bits": 6,
+  "control_size": 64,
+  "separate_dot": 5908581048288534354,
+  "fused_dot": 5908581048288534354,
+  "mismatches": 0,
+  "output_sha256": "fbbfdcfe6b3545d53c62ef0c50cc711a689b1e214204bb0661ae637ada3b9e89",
+  "control_gate_counts": {
+    "forward_plus_inverse": 1343,
+    "fused_precomputed_functional": 959,
+    "saved": 384
+  },
+  "bits22_gate_counts_precomputed_what": {
+    "separate": 289406975,
+    "fused": 197132287,
+    "saved": 92274688
+  },
+  "scope": "The inverse-flight sweep is eliminated exactly when What is precomputed or shared. Charging a separate What sweep per functional cancels the saving."
+}
