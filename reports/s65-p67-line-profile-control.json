@@ -19,19 +19,19 @@
     9
   ],
   "high_base64_digit_completion_ranks": [
-    6,
-    6
+    9,
+    9
   ],
-  "infinity_direction_completion_rank": 1,
-  "high_digit_completed_column_shared_rank": 6,
-  "high_digit_completed_row_shared_rank": 11,
+  "infinity_direction_completion_rank": 6,
+  "high_digit_completed_column_shared_rank": 18,
+  "high_digit_completed_row_shared_rank": 18,
   "high_digit_right_factor_ranks": [
-    6,
-    6
+    9,
+    9
   ],
   "high_digit_right_factor_nonzero_counts": [
-    59,
-    60
+    170,
+    167
   ],
   "high_digit_right_factor_veronese_match_counts": [
     [
@@ -39,8 +39,8 @@
       0,
       0,
       0,
-      1,
-      1,
+      0,
+      0,
       0,
       0,
       0,
@@ -68,8 +68,8 @@
       0,
       0,
       0,
-      1,
-      1,
+      0,
+      0,
       0,
       0,
       0,
@@ -93,27 +93,12 @@
       0
     ]
   ],
-  "high_digit_value_image_matching_frame_indices": [
-    0
+  "shared_left_inverse_reconstruction_flags": [
+    true,
+    false
   ],
-  "high_digit_value_image_rank": 2,
-  "high_digit_origin_veronese_preimages": [
-    [
-      42,
-      0,
-      0,
-      0,
-      0,
-      7
-    ],
-    [
-      33,
-      0,
-      0,
-      0,
-      0,
-      40
-    ]
-  ],
+  "high_digit_value_image_matching_frame_indices": [],
+  "high_digit_value_image_rank": 9,
+  "high_digit_origin_veronese_preimages": [],
   "scope": "Advisor root-free line-profile identity executed on the actual p67 S133 selector for value and all four variations."
 }

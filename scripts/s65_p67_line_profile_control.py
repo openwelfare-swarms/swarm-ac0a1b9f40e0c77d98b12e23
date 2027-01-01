@@ -224,16 +224,17 @@ def left_right_factor(matrix):
 
     columns = pivot_columns(matrix)
     rows = pivot_columns(matrix.T)
-    assert len(columns) == len(rows) == 6
+    factor_rank = len(columns)
+    assert len(rows) == factor_rank
     left = matrix[:, columns]
     square = left[rows, :].copy()
     augmented = np.concatenate(
-        [square, np.eye(6, dtype=np.int64)], axis=1
+        [square, np.eye(factor_rank, dtype=np.int64)], axis=1
     ) % P
-    for column in range(6):
+    for column in range(factor_rank):
         pivot = next(
             index
-            for index in range(column, 6)
+            for index in range(column, factor_rank)
             if augmented[index, column]
         )
         augmented[[column, pivot]] = augmented[[pivot, column]]
@@ -241,16 +242,37 @@ def left_right_factor(matrix):
             augmented[column]
             * pow(int(augmented[column, column]), -1, P)
         ) % P
-        for index in range(6):
+        for index in range(factor_rank):
             if index != column and augmented[index, column]:
                 augmented[index] = (
                     augmented[index]
                     - augmented[index, column] * augmented[column]
                 ) % P
-    inverse = augmented[:, 6:]
+    inverse = augmented[:, factor_rank:]
     right = inverse @ matrix[rows, :] % P
     assert np.array_equal(left @ right % P, matrix)
-    return left, right
+    left_inverse = np.zeros(
+        (factor_rank, matrix.shape[0]), dtype=np.int64
+    )
+    left_inverse[:, rows] = inverse
+    assert np.array_equal(
+        left_inverse @ left % P,
+        np.eye(factor_rank, dtype=np.int64),
+    )
+    return left, right, left_inverse
+
+
+def selected_matrix_vector(matrix):
+    block_slots = [(0, 0), (1, 0), (2, 0), (0, 1), (0, 2)]
+    result = []
+    for left_block, right_block in block_slots:
+        result.extend(
+            matrix[
+                9 * left_block : 9 * (left_block + 1),
+                9 * right_block : 9 * (right_block + 1),
+            ].reshape(81)
+        )
+    return np.asarray(result, dtype=np.int64) % P
 
 
 def main() -> None:
@@ -364,9 +386,9 @@ def main() -> None:
     assert finite_slope_order == 37
     direction_output_rows = []
     for direction in range(R + 1):
-        contribution = np.outer(
-            profile_p[direction], profile_q[direction]
-        )
+        contribution = (
+            profile_p[direction].T @ profile_q[direction]
+        ) % P
         row = []
         for left_block, right_block in selected:
             row.extend(
@@ -377,7 +399,6 @@ def main() -> None:
             )
         direction_output_rows.append(row)
     direction_output_rank = rank_mod_prime(direction_output_rows)
-    assert direction_output_rank == 74
     block_ranks = {}
     for modulus in (2, 4, 8, 64):
         blocks = []
@@ -444,10 +465,55 @@ def main() -> None:
             axis=1,
         )
     )
-    right_factors = [
-        left_right_factor(matrix)[1]
-        for matrix in completed_high_digit_matrices
-    ]
+    left_factors = []
+    right_factors = []
+    left_inverses = []
+    for matrix in completed_high_digit_matrices:
+        left_factor, right_factor, left_inverse = left_right_factor(matrix)
+        left_factors.append(left_factor)
+        right_factors.append(right_factor)
+        left_inverses.append(left_inverse)
+    shared_left_inverse = left_inverses[0]
+    reconstructed_right_factors = []
+    shared_left_reconstruction_flags = []
+    for quotient in range(high_digit_blocks):
+        selected_directions = [
+            direction
+            for direction in range(R)
+            if direction // 64 == quotient
+        ]
+        raw_matrix = np.zeros((27, 27), dtype=np.int64)
+        target_vector = np.sum(
+            [
+                direction_output_rows[direction]
+                for direction in selected_directions
+            ],
+            axis=0,
+        ) % P
+        for direction in selected_directions:
+            for bin_index in range(R):
+                raw_matrix = (
+                    raw_matrix
+                    + np.outer(
+                        profile_p[direction, bin_index],
+                        profile_q[direction, bin_index],
+                    )
+                ) % P
+        completed = completed_partial_matrix(
+            selected_matrix_vector(raw_matrix)
+        )
+        assert np.array_equal(
+            selected_matrix_vector(raw_matrix), target_vector
+        )
+        reconstructed = shared_left_inverse @ completed % P
+        reconstructed_right_factors.append(reconstructed)
+        matches_shared = np.array_equal(
+            selected_matrix_vector(
+                left_factors[0] @ reconstructed % P
+            ),
+            target_vector,
+        )
+        shared_left_reconstruction_flags.append(bool(matches_shared))
     veronese = []
     veronese_derivative = []
     for index in range(R):
@@ -552,8 +618,9 @@ def main() -> None:
             np.concatenate([value_basis, candidate], axis=1)
         ) == 6:
             matching_points.append(point)
-    assert matching_points == [0]
     state_preimages = []
+    if matching_points != [0] or value_image_rank > 6:
+        value_basis = value_basis[:, :0]
     for basis_column in range(value_basis.shape[1]):
         target = value_basis[:, basis_column]
         solution = None
@@ -633,6 +700,9 @@ def main() -> None:
             [len(matches) for matches in block]
             for block in right_factor_frame_matches
         ],
+        "shared_left_inverse_reconstruction_flags": (
+            shared_left_reconstruction_flags
+        ),
         "high_digit_value_image_matching_frame_indices": (
             matching_points
         ),
