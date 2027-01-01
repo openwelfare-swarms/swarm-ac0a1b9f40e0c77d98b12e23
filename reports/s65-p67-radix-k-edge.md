@@ -47,6 +47,23 @@ the complete parent grid of the second edge at base \((6,10)\). The four
 grandchildren \((12,20),(13,21),(12,21),(13,20)\) reproduce all 405
 value and separate-variation coordinates with `0/405` mismatches.
 
+The complete p67 plane was then rebuilt through the same edge recursion:
+
+```text
+K edges                                      1,895
+plane points                                 5,329
+forms per point                                  4
+value mismatches                                 0
+derivative mismatches                            0
+```
+
+Those K-built values and tangents were fed into the verified root-free
+direction/profile contraction over all 74 projective directions. The
+result reproduced the requested 405 coordinates with `0/405` mismatches.
+Thus the executed control uses the recursive radix/K transition, shares
+its form states across all directions, and closes through the actual
+root-free profile identity.
+
 ## Conservative p64 edge charge
 
 One edge starts with sixteen parent states (four linear forms on a 2x2

@@ -39,6 +39,16 @@
     "output_coordinates": 405,
     "mismatches": 0
   },
+  "p67_full_plane_profile_contraction": {
+    "K_edges": 1895,
+    "plane_points": 5329,
+    "forms_per_point": 4,
+    "value_mismatches": 0,
+    "derivative_mismatches": 0,
+    "projective_directions": 74,
+    "requested_outputs": 405,
+    "output_mismatches": 0
+  },
   "p64_edge_charge": {
     "parent_feature_gates": 336,
     "value_K_calls": 16,

@@ -92,6 +92,168 @@ def direct_tensor(
     )
 
 
+def build_form_grid(
+    limit: int,
+    frames: np.ndarray,
+    derivs: np.ndarray,
+    forms: list[list[int]],
+    kernel: np.ndarray,
+) -> tuple[
+    list[list[list[np.ndarray]]],
+    list[list[list[np.ndarray]]],
+    int,
+]:
+    """Build form values on [0,limit]^2 recursively from radix/K edges."""
+    if limit <= 2:
+        values = [
+            [
+                [
+                    frames[(a * x + b * y) % R67].copy()
+                    for a, b in forms
+                ]
+                for y in range(limit + 1)
+            ]
+            for x in range(limit + 1)
+        ]
+        tangents = [
+            [
+                [
+                    derivs[(a * x + b * y) % R67].copy()
+                    for a, b in forms
+                ]
+                for y in range(limit + 1)
+            ]
+            for x in range(limit + 1)
+        ]
+        return values, tangents, 0
+
+    parent_limit = limit // 2 + 1
+    parent_values, parent_tangents, parent_edges = build_form_grid(
+        parent_limit, frames, derivs, forms, kernel
+    )
+    values: list[list[list[np.ndarray]]] = [
+        [[] for _ in range(limit + 1)]
+        for _ in range(limit + 1)
+    ]
+    tangents: list[list[list[np.ndarray]]] = [
+        [[] for _ in range(limit + 1)]
+        for _ in range(limit + 1)
+    ]
+
+    edges = 0
+    for u0 in range(limit // 2 + 1):
+        for u1 in range(limit // 2 + 1):
+            parent_v2 = [
+                [
+                    v2(parent_values[u0 + e0][u1 + e1][form])
+                    for form in range(4)
+                ]
+                for e0, e1 in PARITIES
+            ]
+            parent_dv2 = [
+                [
+                    dv2(
+                        parent_values[u0 + e0][u1 + e1][form],
+                        parent_tangents[u0 + e0][u1 + e1][form],
+                    )
+                    for form in range(4)
+                ]
+                for e0, e1 in PARITIES
+            ]
+            child_values, child_tangents = edge_from_parent_grid(
+                parent_v2, parent_dv2, forms, kernel, frames
+            )
+            edges += 1
+            for child, (e0, e1) in enumerate(PARITIES):
+                x, y = 2 * u0 + e0, 2 * u1 + e1
+                if x <= limit and y <= limit:
+                    values[x][y] = child_values[child]
+                    tangents[x][y] = child_tangents[child]
+    return values, tangents, parent_edges + edges
+
+
+def pair_square_zero(
+    values: list[np.ndarray], derivatives: list[np.ndarray]
+) -> np.ndarray:
+    return np.concatenate(
+        [
+            np.outer(values[0], values[1]).reshape(9),
+            np.outer(derivatives[0], values[1]).reshape(9),
+            np.outer(values[0], derivatives[1]).reshape(9),
+        ]
+    ) % P67
+
+
+def line_profile_405(
+    values: list[list[list[np.ndarray]]],
+    tangents: list[list[list[np.ndarray]]],
+    weight: np.ndarray,
+) -> int:
+    """Apply the verified root-free direction/profile contraction."""
+    profile_p = np.zeros((R67 + 1, R67, 27), dtype=np.int64)
+    profile_q = np.zeros((R67 + 1, R67, 27), dtype=np.int64)
+    total_p = np.zeros(27, dtype=np.int64)
+    total_q = np.zeros(27, dtype=np.int64)
+    direct = np.zeros((27, 27), dtype=np.int64)
+    directions = np.arange(R67, dtype=np.int64)
+
+    for vertical in range(R67):
+        for horizontal in range(R67):
+            f = values[vertical][horizontal]
+            d = tangents[vertical][horizontal]
+            p_vector = pair_square_zero(f[:2], d[:2])
+            q_vector = pair_square_zero(f[2:], d[2:])
+            coefficient = int(weight[vertical, horizontal])
+            total_p = (total_p + p_vector) % P67
+            total_q = (total_q + coefficient * q_vector) % P67
+            direct = (
+                direct + coefficient * np.outer(p_vector, q_vector)
+            ) % P67
+            if horizontal == 0:
+                profile_p[:R67, vertical] = (
+                    profile_p[:R67, vertical] + p_vector
+                ) % P67
+                profile_q[:R67, vertical] = (
+                    profile_q[:R67, vertical] + coefficient * q_vector
+                ) % P67
+            else:
+                line_values = (
+                    vertical + directions * horizontal
+                ) % R67
+                profile_p[directions, line_values] = (
+                    profile_p[directions, line_values] + p_vector
+                ) % P67
+                profile_q[directions, line_values] = (
+                    profile_q[directions, line_values]
+                    + coefficient * q_vector
+                ) % P67
+            profile_p[R67, horizontal] = (
+                profile_p[R67, horizontal] + p_vector
+            ) % P67
+            profile_q[R67, horizontal] = (
+                profile_q[R67, horizontal] + coefficient * q_vector
+            ) % P67
+
+    flat_p = profile_p.reshape((R67 + 1) * R67, 27)
+    flat_q = profile_q.reshape((R67 + 1) * R67, 27)
+    line_result = (
+        flat_p.T @ flat_q - np.outer(total_p, total_q)
+    ) * pow(R67, -1, P67) % P67
+
+    selected = [(0, 0), (1, 0), (2, 0), (0, 1), (0, 2)]
+    mismatches = 0
+    for left_block, right_block in selected:
+        left_slice = slice(9 * left_block, 9 * (left_block + 1))
+        right_slice = slice(9 * right_block, 9 * (right_block + 1))
+        mismatches += int(
+            np.count_nonzero(
+                line_result[left_slice, right_slice]
+                != direct[left_slice, right_slice]
+            )
+        )
+    return mismatches
+
+
 def edge_from_parent_grid(
     parent_values: list[list[np.ndarray]],
     parent_derivs: list[list[np.ndarray]],
@@ -307,6 +469,37 @@ def main() -> None:
             leaf_mismatches += int(np.count_nonzero(left != right))
     assert leaf_mismatches == 0
 
+    # Build the complete p67 plane only through the radix/K edge recursion,
+    # then run the actual root-free direction/profile contraction on it.
+    grid_values, grid_tangents, grid_edges = build_form_grid(
+        R67 - 1, frames, derivs, forms, kernel
+    )
+    grid_value_mismatches = 0
+    grid_derivative_mismatches = 0
+    for x in range(R67):
+        for y in range(R67):
+            for form, (a, b) in enumerate(forms):
+                address = (a * x + b * y) % R67
+                grid_value_mismatches += int(
+                    np.any(grid_values[x][y][form] != frames[address])
+                )
+                grid_derivative_mismatches += int(
+                    np.any(grid_tangents[x][y][form] != derivs[address])
+                )
+    assert grid_value_mismatches == grid_derivative_mismatches == 0
+    weight = np.asarray(
+        json.loads(
+            (
+                ROOT / "reports/s23-actual-s133-weight-matrix.json"
+            ).read_text()
+        )["s23_actual_s133_weight"]["weight"],
+        dtype=np.int64,
+    ) % P67
+    profile_mismatches = line_profile_405(
+        grid_values, grid_tangents, weight
+    )
+    assert profile_mismatches == 0
+
     # Every parent grid has four forms times four parity points.
     feature_gates = 16 * 21
     value_k_calls = 16
@@ -374,6 +567,16 @@ def main() -> None:
             "channels": 5,
             "output_coordinates": 405,
             "mismatches": leaf_mismatches,
+        },
+        "p67_full_plane_profile_contraction": {
+            "K_edges": grid_edges,
+            "plane_points": R67 * R67,
+            "forms_per_point": 4,
+            "value_mismatches": grid_value_mismatches,
+            "derivative_mismatches": grid_derivative_mismatches,
+            "projective_directions": R67 + 1,
+            "requested_outputs": 405,
+            "output_mismatches": profile_mismatches,
         },
         "p64_edge_charge": {
             "parent_feature_gates": feature_gates,
