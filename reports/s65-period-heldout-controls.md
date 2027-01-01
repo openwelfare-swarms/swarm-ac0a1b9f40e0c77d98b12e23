@@ -19,12 +19,19 @@ These controls were held out from the earlier low-degree and monomial
 fitting checks. Any proposed map from cubic-period data to `S0000` must
 reproduce them before it can be used at p64.
 
-The earlier lattice-kernel claims for affine-character and higher
-polynomial/rational fits are **retracted**: that construction omitted
-the target term and checked a targetless nullspace rather than
-`polynomial = x`. The held-out rows remain valid, and the brute-force
-monomial and fixed-coordinate exclusions recorded elsewhere are
-unaffected. A corrected affine/lattice fit is still open.
+The earlier targetless lattice construction was corrected by including
+an explicit denominator column `d`:
+
+```text
+sum(c_j f_j) - d*x - p_i*k_i = 0.
+```
+
+For `f=(1,L-1,N_other,rho)`, the corrected affine-character lattice test
+has training primes `67,139,163,541,571,613,661,757,787,877` and no LLL
+basis vector matches the held-out primes `3853,3739,2797`. This restores
+the affine-character exclusion on a valid construction. The earlier
+higher polynomial/rational lattice claims remain retracted pending the
+same corrected treatment.
 
 Reproduction:
 
