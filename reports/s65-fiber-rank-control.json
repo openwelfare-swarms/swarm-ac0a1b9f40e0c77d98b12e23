@@ -1,0 +1,18 @@
+{
+  "task": "s65-p64-final-coefficients",
+  "controls": [
+    {
+      "p": 67,
+      "r": 73,
+      "distinct_fibers": 73,
+      "rank": 48
+    },
+    {
+      "p": 313,
+      "r": 349,
+      "distinct_fibers": 349,
+      "rank": 81
+    }
+  ],
+  "scope": "The complete one-coordinate fiber sum is neither constant nor bounded below the 81-coordinate output dimension at p313."
+}
