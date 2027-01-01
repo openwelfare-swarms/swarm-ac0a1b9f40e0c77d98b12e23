@@ -168,5 +168,10 @@
   ],
   "p64_is_nondegenerate_class": true,
   "p64_predicted_S2222": 4611686018927389401,
-  "scope": "Executed controls use the exact signed p64 K lift, the fixed cubic, and orthogonal normalized forms. They prove three class vectors with zero coordinatewise sum on each control and identify the p64 forms as nondegenerate. S0000 and S0111 remain to be derived."
+  "p64_complete_value_vector": {
+    "S0000": "x",
+    "S0111": "-2*x mod p",
+    "S2222": 4611686018927389401
+  },
+  "scope": "Executed controls use the exact signed p64 K lift, the fixed cubic, and orthogonal normalized forms. They prove three class vectors with zero coordinatewise sum on each control and identify the p64 forms as nondegenerate. In every nondegenerate class S0111=-2*S0000 and the two class vectors are negatives. Only the scalar S0000 remains to be derived."
 }

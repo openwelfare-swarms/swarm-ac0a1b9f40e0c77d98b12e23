@@ -27,15 +27,27 @@ the control predicts
 S_2222(p64) = (p-1)/2 = 4611686018927389401.
 ```
 
+The two nondegenerate vectors are negatives, and every one satisfies
+
+```text
+S_0111 = -2 S_0000 mod p.
+```
+
+Thus the complete-period value part reduces to one scalar:
+
+```text
+(S_0000, S_0111, S_2222) = (x, -2x, (p-1)/2).
+```
+
 This also corrects the scope of the earlier p15 counterexample. The p15
 fixture has a different recovered K tensor; it refutes a law over all
 admissible K tensors, not over the exact signed K tensor used at p64.
 
-The two remaining complete-period value scalars `S_0000` and `S_0111`
-still have to be derived, followed by the derivative channels and the
-short selector correction. Thus this result closes one of the three value
-orbits and identifies the finite three-class algebra, but is not yet the
-charged final-output circuit.
+Only the scalar `x=S_0000` remains in the complete-period value part. The
+derivative channels and short selector correction still have to be
+derived. Thus this result collapses the three value scalars to one and
+identifies the finite three-class algebra, but is not yet the charged
+final-output circuit.
 
 Reproduction:
 

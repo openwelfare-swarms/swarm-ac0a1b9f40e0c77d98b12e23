@@ -237,6 +237,12 @@ def main() -> None:
             witnesses.append(list(witness))
         assert all(sum(v[index] for v in vectors) % p == 0 for index in range(3))
         assert sorted(v[2] for v in vectors) == [1, (p - 1) // 2, (p - 1) // 2]
+        nondegenerate = [v for v in vectors if v[2] == (p - 1) // 2]
+        assert len(nondegenerate) == 2
+        assert all(v[1] == -2 * v[0] % p for v in nondegenerate)
+        assert nondegenerate[0][:2] == [
+            (-value) % p for value in nondegenerate[1][:2]
+        ]
         controls.append({
             "p": p,
             "r": r,
@@ -264,12 +270,18 @@ def main() -> None:
         "p64_normalized_c_d": [c, d],
         "p64_is_nondegenerate_class": many,
         "p64_predicted_S2222": (alignment["p"] - 1) // 2,
+        "p64_complete_value_vector": {
+            "S0000": "x",
+            "S0111": "-2*x mod p",
+            "S2222": (alignment["p"] - 1) // 2,
+        },
         "scope": (
             "Executed controls use the exact signed p64 K lift, the fixed "
             "cubic, and orthogonal normalized forms. They prove three "
             "class vectors with zero coordinatewise sum on each control "
-            "and identify the p64 forms as nondegenerate. S0000 and S0111 "
-            "remain to be derived."
+            "and identify the p64 forms as nondegenerate. In every "
+            "nondegenerate class S0111=-2*S0000 and the two class vectors "
+            "are negatives. Only the scalar S0000 remains to be derived."
         ),
     }
     print(json.dumps(result, indent=2))
