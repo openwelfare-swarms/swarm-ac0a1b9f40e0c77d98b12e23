@@ -170,9 +170,112 @@ def main() -> None:
         }
     assert correlations["0"]["distinct_values"] == 11
     assert correlations["2"]["distinct_values"] == 12
+    alignment = json.loads(
+        (ROOT / "reports/s15-64bit-alignment.json").read_text()
+    )
+    p64, r64 = alignment["p"], alignment["r"]
+    L64 = 1 + r64 - p64
+    assert L64 % 3 == 1
+    cubic64 = [
+        (-(r64 * (L64 + 3) - 1) // 27) % p64,
+        (-(r64 - 1) // 3) % p64,
+        1,
+    ]
+    generator64 = [0, 1, 0]
+    frobenius64 = field_power(generator64, p64, p64, cubic64)
+    assert frobenius64[1] or frobenius64[2]
+    periods64 = [
+        generator64,
+        frobenius64,
+        field_power(generator64, p64 * p64, p64, cubic64),
+    ]
+    sqrt_minus_three = pow(p64 - 3, (p64 + 1) // 4, p64)
+    assert sqrt_minus_three * sqrt_minus_three % p64 == p64 - 3
+    omega64 = (
+        (-1 + sqrt_minus_three) * pow(2, -1, p64)
+    ) % p64
+    assert (omega64 * omega64 + omega64 + 1) % p64 == 0
+    fourier64 = add(
+        add(
+            periods64[0],
+            scale(periods64[1], omega64, p64),
+            p64,
+        ),
+        scale(periods64[2], omega64 * omega64 % p64, p64),
+        p64,
+    )
+    conjugates64 = [
+        field_power(fourier64, p64**index, p64, cubic64)
+        for index in range(3)
+    ]
+
+    def multiply64(left, right):
+        product = [0] * 5
+        for i in range(3):
+            for j in range(3):
+                product[i + j] = (
+                    product[i + j] + left[i] * right[j]
+                ) % p64
+        a, b, c = cubic64[2], cubic64[1], cubic64[0]
+        for degree in (4, 3):
+            coefficient = product[degree]
+            if coefficient:
+                product[degree - 1] = (
+                    product[degree - 1] - coefficient * a
+                ) % p64
+                product[degree - 2] = (
+                    product[degree - 2] - coefficient * b
+                ) % p64
+                product[degree - 3] = (
+                    product[degree - 3] - coefficient * c
+                ) % p64
+        return product[:3]
+
+    trace64 = add(
+        add(conjugates64[0], conjugates64[1], p64),
+        conjugates64[2],
+        p64,
+    )
+    pair64 = add(
+        add(
+            multiply64(conjugates64[0], conjugates64[1]),
+            multiply64(conjugates64[1], conjugates64[2]),
+            p64,
+        ),
+        multiply64(conjugates64[2], conjugates64[0]),
+        p64,
+    )
+    norm64 = multiply64(
+        multiply64(conjugates64[0], conjugates64[1]),
+        conjugates64[2],
+    )
+    assert trace64 == [0, 0, 0]
+    assert pair64 == [0, 0, 0]
+    assert norm64[1] == norm64[2] == 0
+    ratio64 = multiply64(
+        field_power(fourier64, p64, p64, cubic64),
+        field_power(fourier64, p64**3 - 2, p64, cubic64),
+    )
+    assert ratio64 == [omega64 * omega64 % p64, 0, 0]
+
     print(json.dumps({
         "task": "s65-p64-final-coefficients",
         "controls": controls,
+        "p64_cubic_field": {
+            "p": p64,
+            "r": r64,
+            "L": L64,
+            "cubic": cubic64,
+            "omega": omega64,
+            "cube_root_power": p64 + p64 * p64 + 1,
+            "B": fourier64,
+            "B_p": conjugates64[1],
+            "B_p2": conjugates64[2],
+            "norm_B_cubed": norm64[0],
+            "frobenius_ratio": ratio64[0],
+            "trace": trace64,
+            "pair_sum": pair64,
+        },
         "simple_cubic_character_fourier_refutation": {
             "p67_diagonal_autocorrelations": correlations,
             "scope": (

@@ -44,6 +44,39 @@ complete-period scalar, and then to the selector-corrected p64 output,
 remains to be derived. This is a cubic-field representation, not yet a
 charged circuit below the gate.
 
+## Executed p64 cubic-field object
+
+The same construction now executes directly at the p64 modulus. From
+`L=5332052359`, the period cubic is
+
+```text
+t^3 + 6148914690125835083*t + 655039919240456460.
+```
+
+With
+
+```text
+omega_p = 7181899306619065248,
+B       = (7075057955727408010,
+           3222471123191056197,
+           444041331718389779),
+```
+
+the independently computed p64 checks give
+
+```text
+B^3              = 760666234889023755,
+B^p / B          = 2041472731235713554 = omega_p^2,
+Tr(B)            = 0,
+pair-sum(B,B^p,B^p2) = 0.
+```
+
+The Frobenius ratio is exactly the cube-root character `rho` already
+observed on the p64 frame:
+`F(omega_p*x)_1 / F(x)_1 = rho = 2041472731235713554`. This ties the
+cubic-period field to the frame action with no new extension or
+auxiliary prime.
+
 A direct check also rejects the simplest Fourier ansatz. If one Fourier
 component depended only on a single cubic multiplicative character, a
 diagonal frame autocorrelation would take at most three scaled values.
