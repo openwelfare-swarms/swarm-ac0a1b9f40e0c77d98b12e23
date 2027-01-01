@@ -92,6 +92,35 @@ Thus sharing offset tensors across centers cannot make a materialized
 four-form \(V_2\) moment beat direct enumeration. A cheaper \(H_0\) route
 must avoid forming the 1,296-entry moment itself.
 
+## Center-independent normalized moment
+
+Using \(V_2(F(0))=(0,0,0,0,0,1)\),
+
+```text
+K_:,2(V2(F(x))/F2(x), V2(F(0))) = F(x).
+```
+
+Therefore every cell can instead be read as \(K_0^{\otimes4}\) on the
+point-local moment
+
+```text
+N[alpha_0,...,alpha_3]
+  = sum_z product_i (V2(F(L_i z)) / F2(L_i z))[alpha_i].
+```
+
+This removes all center-dependent weights and all per-point K calls. It
+was executed on the same full 64x64 p67 cell:
+
+```text
+normalized-moment value mismatches      0 / 81
+nonzero entries in each K0 slice        3
+charged normalized circuit              11,159,969 gates
+ratio to direct                         10.0911x
+```
+
+It is slightly cheaper than the centered moment but still cannot beat
+direct summation because the 1,296-entry tensor is materialized.
+
 Reproduction:
 
 ```sh

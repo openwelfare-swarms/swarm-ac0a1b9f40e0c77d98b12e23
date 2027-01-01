@@ -53,6 +53,7 @@ def main() -> None:
     ]
 
     offset_moment = np.zeros((6, 6, 6, 6), dtype=np.int64)
+    normalized_moment = np.zeros((6, 6, 6, 6), dtype=np.int64)
     direct = np.zeros((3, 3, 3, 3), dtype=np.int64)
     for s in range(64):
         for h in range(64):
@@ -77,6 +78,23 @@ def main() -> None:
             ]
 
             point_frames = [frames[address] for address in point_addresses]
+            normalized_features = []
+            for form, address in enumerate(point_addresses):
+                normalized_features.append(
+                    v2(frames[address])
+                    * pow(int(frames[address, 2]), -1, P)
+                    % P
+                )
+            normalized_moment = (
+                normalized_moment
+                + np.einsum(
+                    "a,b,c,d->abcd",
+                    normalized_features[0],
+                    normalized_features[1],
+                    normalized_features[2],
+                    normalized_features[3],
+                )
+            ) % P
             direct = (
                 direct
                 + np.einsum(
@@ -122,6 +140,19 @@ def main() -> None:
     ) % P
     mismatches = int(np.count_nonzero(moment != direct))
 
+    # V2(F(0)) is the unit vector at coordinate 5 (F2^2).  Hence
+    # K[j,2,alpha,5] maps normalized V2(F(x))/F2(x) directly to F_j(x).
+    from_zero = kernel[:, 2, :, 5]
+    normalized = np.einsum(
+        "ia,jb,kc,ld,abcd->ijkl",
+        from_zero,
+        from_zero,
+        from_zero,
+        from_zero,
+        normalized_moment,
+    ) % P
+    normalized_mismatches = int(np.count_nonzero(normalized != direct))
+
     # Conservative value-only charges.  Direct cell evaluation uses
     # 9+9+81 products and 9+9+72+81 additions per point.
     direct_per_point = (9 + 9 + 81) + (9 + 9 + 72 + 81)
@@ -147,6 +178,19 @@ def main() -> None:
         4096 * shared_materialization_per_offset
     )
 
+    # Equivalent point-local normalized circuit: 4 V2 lifts (24), batch
+    # inversion allowance (12), normalization scales (24), tensor product
+    # (1368), accumulation (1295), and the fixed K0^tensor4 readout.
+    normalized_per_point = 24 + 12 + 24 + 1368 + 1295
+    normalized_formation_gates = 4096 * normalized_per_point
+    from_zero_nnz = int(np.count_nonzero(from_zero))
+    # Every output coordinate has one contraction term per tuple of
+    # nonzero input columns of the four from-zero slices.
+    normalized_readout_terms = 81 * from_zero_nnz**4
+    normalized_total = (
+        normalized_formation_gates + normalized_readout_terms
+    )
+
     result = {
         "task": "s65-p64-final-coefficients",
         "p": P,
@@ -157,6 +201,7 @@ def main() -> None:
         "moment_entries": 6**4,
         "value_outputs": 81,
         "mismatches": mismatches,
+        "normalized_mismatches": normalized_mismatches,
         "direct_value_gates_per_point": direct_per_point,
         "direct_value_gates": direct_gates,
         "moment_formation_gates": moment_formation_gates,
@@ -173,17 +218,26 @@ def main() -> None:
         "shared_tensor_materialization_to_direct_ratio": (
             shared_materialization_gates / direct_gates
         ),
+        "normalized_from_zero_slice_nonzeros": from_zero_nnz,
+        "normalized_per_point_charge": normalized_per_point,
+        "normalized_formation_gates": normalized_formation_gates,
+        "normalized_readout_terms": normalized_readout_terms,
+        "normalized_total_gates": normalized_total,
+        "normalized_total_to_direct_ratio": normalized_total / direct_gates,
         "scope": (
             "Executed weighted four-form V2 moment contraction for one "
             "full 64x64 digit cell on p67. It is exact on all 81 value "
             "outputs, but the unoptimized moment construction is more "
             "expensive than direct summation. Even with every offset "
             "tensor and weight shared for free, materializing the 1296 "
-            "entries costs 9.596x direct. A cheaper H0 route must avoid "
-            "materializing this four-form moment."
+            "entries costs 9.596x direct. The point-local normalized "
+            "moment removes all center-dependent weights and K calls, "
+            "but still materializes the same tensor and is charged "
+            "separately."
         ),
     }
     assert mismatches == 0
+    assert normalized_mismatches == 0
     print(json.dumps(result, indent=2))
 
 

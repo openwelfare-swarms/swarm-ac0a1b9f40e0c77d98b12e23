@@ -14,6 +14,7 @@
   "moment_entries": 1296,
   "value_outputs": 81,
   "mismatches": 0,
+  "normalized_mismatches": 0,
   "direct_value_gates_per_point": 270,
   "direct_value_gates": 1105920,
   "moment_formation_gates": 11091968,
@@ -24,5 +25,11 @@
   "shared_tensor_materialization_per_offset": 2591,
   "shared_tensor_materialization_gates": 10612736,
   "shared_tensor_materialization_to_direct_ratio": 9.596296296296297,
-  "scope": "Executed weighted four-form V2 moment contraction for one full 64x64 digit cell on p67. It is exact on all 81 value outputs, but the unoptimized moment construction is more expensive than direct summation. Even with every offset tensor and weight shared for free, materializing the 1296 entries costs 9.596x direct. A cheaper H0 route must avoid materializing this four-form moment."
+  "normalized_from_zero_slice_nonzeros": 3,
+  "normalized_per_point_charge": 2723,
+  "normalized_formation_gates": 11153408,
+  "normalized_readout_terms": 6561,
+  "normalized_total_gates": 11159969,
+  "normalized_total_to_direct_ratio": 10.091117802372684,
+  "scope": "Executed weighted four-form V2 moment contraction for one full 64x64 digit cell on p67. It is exact on all 81 value outputs, but the unoptimized moment construction is more expensive than direct summation. Even with every offset tensor and weight shared for free, materializing the 1296 entries costs 9.596x direct. The point-local normalized moment removes all center-dependent weights and K calls, but still materializes the same tensor and is charged separately."
 }
