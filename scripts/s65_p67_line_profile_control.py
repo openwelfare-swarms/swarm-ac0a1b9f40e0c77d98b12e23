@@ -351,6 +351,53 @@ def main() -> None:
     line_result = (
         profile_matrix - np.outer(total_p, total_q)
     ) * pow(R, -1, P) % P
+    final_value_block = line_result[:9, :9].copy()
+    final_value_rank = rank_mod_prime(final_value_block)
+    assert final_value_rank == 9
+    augmented_final = np.concatenate(
+        [final_value_block, np.eye(9, dtype=np.int64)], axis=1
+    ) % P
+    for column in range(9):
+        pivot = next(
+            index
+            for index in range(column, 9)
+            if augmented_final[index, column]
+        )
+        augmented_final[[column, pivot]] = augmented_final[[pivot, column]]
+        augmented_final[column] = (
+            augmented_final[column]
+            * pow(int(augmented_final[column, column]), -1, P)
+        ) % P
+        for index in range(9):
+            if index != column and augmented_final[index, column]:
+                augmented_final[index] = (
+                    augmented_final[index]
+                    - augmented_final[index, column]
+                    * augmented_final[column]
+                ) % P
+    inverse_final_value = augmented_final[:, 9:]
+    final_row_map = (
+        line_result[9:, :9] @ inverse_final_value
+    ) % P
+    final_column_map = (
+        inverse_final_value @ line_result[:9, 9:]
+    ) % P
+    final_row_expander = np.concatenate(
+        [np.eye(9, dtype=np.int64), final_row_map], axis=0
+    )
+    final_column_expander = np.concatenate(
+        [np.eye(9, dtype=np.int64), final_column_map], axis=1
+    )
+    reconstructed_final = (
+        final_row_expander
+        @ final_value_block
+        @ final_column_expander
+        % P
+    )
+    assert np.array_equal(
+        selected_matrix_vector(reconstructed_final),
+        selected_matrix_vector(line_result),
+    )
 
     selected = [
         (0, 0),
@@ -722,6 +769,17 @@ def main() -> None:
         "projective_directions": R + 1,
         "selected_outputs": 5 * 81,
         "mismatches": mismatches,
+        "final_value_block_rank": final_value_rank,
+        "final_derivative_row_map_shape": list(final_row_map.shape),
+        "final_derivative_row_map_nonzeros": int(
+            np.count_nonzero(final_row_map)
+        ),
+        "final_derivative_column_map_shape": list(
+            final_column_map.shape
+        ),
+        "final_derivative_column_map_nonzeros": int(
+            np.count_nonzero(final_column_map)
+        ),
         "coordinate80_distinct_direction_values": (
             distinct_direction_values
         ),

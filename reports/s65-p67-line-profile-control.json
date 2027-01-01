@@ -5,6 +5,17 @@
   "projective_directions": 74,
   "selected_outputs": 405,
   "mismatches": 0,
+  "final_value_block_rank": 9,
+  "final_derivative_row_map_shape": [
+    18,
+    9
+  ],
+  "final_derivative_row_map_nonzeros": 159,
+  "final_derivative_column_map_shape": [
+    9,
+    18
+  ],
+  "final_derivative_column_map_nonzeros": 162,
   "coordinate80_distinct_direction_values": 44,
   "coordinate80_finite_slope_bm_order": 37,
   "direction_contribution_output_rank": 74,

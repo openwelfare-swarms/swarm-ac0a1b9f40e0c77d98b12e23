@@ -136,6 +136,26 @@ complete nine-dimensional value state in both directions: discarding
 the explicit variation blocks before K aggregation loses no linear
 information about the supported variation outputs.
 
+The same reduction holds for the **global** p67 line result, not only
+for individual high-digit blocks. The final 9×9 value block has rank 9.
+Fixed maps
+
+```text
+L_final : F_p^9  -> F_p^18  (159 nonzeros)
+R_final : F_p^18 -> F_p^9   (162 nonzeros)
+```
+
+reconstruct all 405 prescribed value/variation outputs exactly:
+
+```text
+selected_entries([I;L] * value_9x9 * [I,R]) = final_405
+```
+
+Only the unspecified double-variation block is ignored. Therefore the
+p64 radix contraction needs to produce only the **81 value coordinates**;
+the four derivative channels are a fixed linear postprocessing of that
+value matrix.
+
 Reproduction:
 
 ```sh
