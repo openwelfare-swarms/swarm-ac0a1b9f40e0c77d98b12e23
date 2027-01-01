@@ -68,6 +68,26 @@ The ranks are full. Therefore sharing must use the nonlinear K-law
 transition on child products; merely grouping slopes and adding their
 already-formed 405-output contributions gives no dimensional saving.
 
+The high base-64 digit grouping does compress once the partial output
+matrix is allowed its exact completion rank. At p67:
+
+| high-digit block | finite slopes | minimum completion rank |
+|---:|---:|---:|
+| 0 | 64 | **6** |
+| 1 | 9 | **6** |
+| infinite direction | 1 | 1 |
+
+Here completion rank is
+`rank([A|B]) + rank([A;C]) - rank(A)` for the prescribed 405 entries,
+with the double-variation block unconstrained. Thus a block containing
+all 64 low-slope digits needs only six channels rather than 64.
+
+This is the first concrete child-product compression for the spatial
+line contraction. It means the radix recursion should carry the
+small completed matrix factors of a high-digit block, not its
+per-direction 405 vectors. The K transition that constructs these
+factorized high-digit blocks for p64 is the next implementation target.
+
 Reproduction:
 
 ```sh

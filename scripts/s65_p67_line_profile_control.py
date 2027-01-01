@@ -93,6 +93,23 @@ def rank_mod_prime(matrix):
     return rank
 
 
+def partial_completion_rank(vector):
+    matrix = np.zeros((27, 27), dtype=np.int64)
+    block_slots = [(0, 0), (1, 0), (2, 0), (0, 1), (0, 2)]
+    for block_index, (left_block, right_block) in enumerate(block_slots):
+        values = np.asarray(
+            vector[81 * block_index : 81 * (block_index + 1)]
+        ).reshape(9, 9) % P
+        matrix[
+            9 * left_block : 9 * (left_block + 1),
+            9 * right_block : 9 * (right_block + 1),
+        ] = values
+    value_rank = rank_mod_prime(matrix[:9, :9])
+    top_rank = rank_mod_prime(matrix[:9, :])
+    left_rank = rank_mod_prime(matrix[:, :9])
+    return top_rank + left_rank - value_rank
+
+
 def main() -> None:
     table = json.loads(TABLE.read_text())
     frames = np.asarray(table["F"], dtype=np.int64) % P
@@ -227,6 +244,31 @@ def main() -> None:
             blocks.append(vector)
         blocks.append(direction_output_rows[R])
         block_ranks[str(modulus)] = rank_mod_prime(blocks)
+    high_digit_sizes = []
+    high_digit_completion_ranks = []
+    high_digit_blocks = max(
+        direction // 64 for direction in range(R)
+    ) + 1
+    for quotient in range(high_digit_blocks):
+        selected_directions = [
+            direction
+            for direction in range(R)
+            if direction // 64 == quotient
+        ]
+        vector = np.sum(
+            [
+                direction_output_rows[direction]
+                for direction in selected_directions
+            ],
+            axis=0,
+        ) % P
+        high_digit_sizes.append(len(selected_directions))
+        high_digit_completion_ranks.append(
+            partial_completion_rank(vector)
+        )
+    infinity_completion_rank = partial_completion_rank(
+        direction_output_rows[R]
+    )
     print(json.dumps({
         "task": "s65-p64-final-coefficients",
         "p": P,
@@ -240,6 +282,13 @@ def main() -> None:
         "coordinate80_finite_slope_bm_order": finite_slope_order,
         "direction_contribution_output_rank": direction_output_rank,
         "direction_child_block_ranks": block_ranks,
+        "high_base64_digit_block_sizes": high_digit_sizes,
+        "high_base64_digit_completion_ranks": (
+            high_digit_completion_ranks
+        ),
+        "infinity_direction_completion_rank": (
+            infinity_completion_rank
+        ),
         "scope": (
             "Advisor root-free line-profile identity executed on the "
             "actual p67 S133 selector for value and all four variations."

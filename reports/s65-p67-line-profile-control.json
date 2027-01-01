@@ -14,5 +14,14 @@
     "8": 9,
     "64": 65
   },
+  "high_base64_digit_block_sizes": [
+    64,
+    9
+  ],
+  "high_base64_digit_completion_ranks": [
+    6,
+    6
+  ],
+  "infinity_direction_completion_rank": 1,
   "scope": "Advisor root-free line-profile identity executed on the actual p67 S133 selector for value and all four variations."
 }
