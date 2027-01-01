@@ -1,0 +1,9 @@
+{
+  "task": "s65-p64-final-coefficients",
+  "control": "p67-r73-normalized-forms",
+  "period_nonzero_coordinates": 70,
+  "suffix_strip_s_rank": 73,
+  "suffix_strip_h_rank": 73,
+  "suffix_corner_rank": 405,
+  "scope": "The 405 output channels are already full rank as interval endpoints vary. The selector must be contracted before the final output is exposed; interval correction cannot be compressed by choosing a smaller fixed output-channel span."
+}
