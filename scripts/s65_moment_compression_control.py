@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import hashlib
+import itertools
 import json
 import sys
 from pathlib import Path
@@ -121,6 +122,118 @@ def main() -> None:
         )
         unfolding_ranks[str(permutation)] = rank
 
+    # p67 exact stabilizer-orbit consistency check.
+    omega, rho = 8, 37
+    normalized = json.loads(
+        (
+            ROOT.parent
+            / "majorplayer-chair/artifacts/finite-ring-tables-67-313-16693"
+            / "table_67_73.json"
+        ).read_text()
+    )["L_normalized"]
+    allowed = []
+    for j, (x, y) in enumerate(normalized):
+        for sign in (1, -1):
+            for exponent, scale in enumerate(
+                (1, omega, omega * omega % r)
+            ):
+                allowed.append((
+                    sign * scale * x % r,
+                    sign * scale * y % r,
+                    j, sign, exponent,
+                ))
+    by_vector = {item[:2]: item[2:] for item in allowed}
+    matrices = []
+    for a, b, *_ in allowed:
+        for c, d, *_ in allowed:
+            if (a * d - b * c) % r == 0:
+                continue
+            rows = []
+            for x, y in normalized:
+                key = ((x * a + y * c) % r, (x * b + y * d) % r)
+                if key not in by_vector:
+                    break
+                rows.append(by_vector[key])
+            else:
+                matrices.append(((a, b, c, d), tuple(rows)))
+    matrices = list({entry[0]: entry for entry in matrices}.values())
+    assert len(matrices) == 24
+
+    def component_char(component, sign, exponent):
+        i, j = PAIRS[component]
+        diagonal = [
+            sign % p,
+            sign * pow(rho, exponent, p) % p,
+            1,
+        ]
+        return diagonal[i] * diagonal[j] % p
+
+    # Recompute M for the normalized forms used by the matrix action.
+    normalized_moment = np.zeros((6,) * 4, dtype=np.int64)
+    for s in range(r):
+        for h in range(r):
+            vectors = []
+            for a, b in normalized:
+                x = frames[(a * s + b * h) % r]
+                vectors.append(
+                    np.array(
+                        [int(x[i]) * int(x[j]) % p for i, j in PAIRS],
+                        dtype=np.int64,
+                    )
+                )
+            normalized_moment = (
+                normalized_moment
+                + np.einsum(
+                    "i,j,k,l->ijkl", *vectors, dtype=np.int64
+                )
+            ) % p
+
+    def act(tup, rows):
+        out = [None] * 4
+        multiplier = 1
+        for i, (target, sign, exponent) in enumerate(rows):
+            out[target] = tup[i]
+            multiplier = (
+                multiplier * component_char(tup[i], sign, exponent)
+            ) % p
+        return tuple(out), multiplier
+
+    seen = set()
+    relation_failures = 0
+    predicted_nonzero_entries = 0
+    orbit_count = 0
+    for start in sorted(grade_support):
+        if start in seen:
+            continue
+        orbit = {start: 1}
+        stack = [(start, 1)]
+        zero = False
+        while stack:
+            current, coefficient = stack.pop()
+            for _, rows in matrices:
+                target, multiplier = act(current, rows)
+                new_coefficient = coefficient * multiplier % p
+                if target == current and multiplier != 1:
+                    zero = True
+                if target not in orbit:
+                    orbit[target] = new_coefficient
+                    stack.append((target, new_coefficient))
+                elif orbit[target] != new_coefficient:
+                    zero = True
+        seen.update(orbit)
+        orbit_count += 1
+        if not zero:
+            predicted_nonzero_entries += len(orbit)
+        for index, coefficient in orbit.items():
+            expected = (
+                int(normalized_moment[index]) * coefficient % p
+            )
+            if int(normalized_moment[start]) != expected:
+                relation_failures += 1
+    assert relation_failures == 0
+    assert predicted_nonzero_entries == 199
+    assert np.count_nonzero(normalized_moment) == 193
+
     result = {
         "task": "s65-p64-final-coefficients",
         "control": "p67-r73-full-plane",
@@ -129,6 +242,17 @@ def main() -> None:
         "actual_nonzero_support": len(nonzero),
         "support_sha256": support_hash,
         "pair_unfolding_ranks_36x36": unfolding_ranks,
+        "stabilizer_orbit_check": {
+            "matrices": len(matrices),
+            "orbits": orbit_count,
+            "predicted_nonzero_entries": predicted_nonzero_entries,
+            "actual_nonzero_entries": int(np.count_nonzero(normalized_moment)),
+            "extra_zero_entries_not_forced_by_linear_characters": (
+                predicted_nonzero_entries
+                - int(np.count_nonzero(normalized_moment))
+            ),
+            "orbit_relation_failures": relation_failures,
+        },
         "scope": (
             "The equal-character scalar symmetry cuts the 1296-entry "
             "quadratic moment tensor to at most 217 coordinates (193 in "

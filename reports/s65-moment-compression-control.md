@@ -24,6 +24,24 @@ at least `1296/217 = 5.97x` from symmetry alone, and by `1296/193 =
 6.71x` at the p67 control.  This is a representation reduction; the
 direct graph must still derive the surviving coordinates.
 
+## Exact 24-element orbit replay
+
+The 24 signed/scalar stabilizer matrices were applied directly to the
+normalized p67 forms:
+
+```text
+grade candidates               217
+orbits                          64
+linear-character surviving     199
+actual p67 nonzero entries     193
+orbit-relation failures          0
+```
+
+Every actual moment entry equals the predicted character multiple of
+its orbit representative.  One six-entry orbit vanishes beyond the
+linear-character rule (`199 - 193 = 6`), but all surviving orbit
+relations are exact.
+
 Reproduction:
 
 ```sh
