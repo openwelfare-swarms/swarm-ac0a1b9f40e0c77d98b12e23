@@ -1,0 +1,9 @@
+{
+  "task": "s65-p64-final-coefficients",
+  "p": 16477,
+  "r": 16693,
+  "coordinate80": 1,
+  "half_p_minus_one": 8238,
+  "wall_seconds": 14.629449600004591,
+  "scope": "Executed p15 counterexample: coordinate80 is 1 rather than (p-1)/2. The half law observed at p67 and p313 is therefore not universal over all admissible fixtures."
+}

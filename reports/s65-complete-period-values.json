@@ -138,6 +138,6 @@
     "value80": 156,
     "value80_formula": "(p-1)/2"
   },
-  "observed_universal_law": "complete-period coordinate 80 = (p-1)/2",
+  "p67_p313_observed_law": "complete-period coordinate 80 = (p-1)/2 at these two fixtures; not universal (p15 counterexample gives 1)",
   "scope": "Exact executed support/value control. It fixes one of the three independent complete-period value orbits, leaving two unknown value scalars."
 }

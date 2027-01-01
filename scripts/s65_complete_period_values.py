@@ -67,7 +67,10 @@ def main() -> None:
         "task": "s65-p64-final-coefficients",
         "p67": p67,
         "p313": p313,
-        "observed_universal_law": "complete-period coordinate 80 = (p-1)/2",
+        "p67_p313_observed_law": (
+            "complete-period coordinate 80 = (p-1)/2 at these two fixtures; "
+            "not universal (p15 counterexample gives 1)"
+        ),
         "scope": (
             "Exact executed support/value control. It fixes one of the "
             "three independent complete-period value orbits, leaving two "
