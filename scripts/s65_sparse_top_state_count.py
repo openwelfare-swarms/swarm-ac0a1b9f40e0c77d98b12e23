@@ -32,14 +32,40 @@ def main() -> None:
         + per_component["corner"]
     )
     assert per_level == 441
-    total_records = per_level * LEVELS
-    assert total_records == 2646
+    support_census = {
+        "short_axis": (2, 4, 0),
+        "full_axis": (3, 4, 0),
+        "corner": (4, 16, 16),
+        "strip": (6, 20, 16),
+        "period": (9, 24, 16),
+    }
+
+    def six_level_records(counts):
+        return sum(
+            count * (support**LEVELS)
+            for support, count in zip((1, 2, 4), counts)
+        )
+
+    combined_records = {
+        component: six_level_records(counts)
+        for component, counts in support_census.items()
+    }
+    assert combined_records["period"] == 67081
+    assert combined_records["strip"] == 66822
+    assert combined_records["corner"] == 66564
+    total_records = (
+        combined_records["period"]
+        + 2 * combined_records["strip"]
+        + combined_records["corner"]
+    )
+    assert total_records == 267289
     top_values = total_records * VALUE_STATE
     print(json.dumps({
         "task": "s65-p64-final-coefficients",
         "frequency_records_by_component": per_component,
         "records_per_support_level": per_level,
         "support_levels": LEVELS,
+        "combined_records_by_component": combined_records,
         "total_character_records": total_records,
         "value_state_entries_per_record": VALUE_STATE,
         "top_value_entries": top_values,

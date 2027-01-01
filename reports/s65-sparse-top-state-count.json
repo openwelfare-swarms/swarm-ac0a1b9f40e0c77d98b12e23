@@ -9,10 +9,17 @@
   },
   "records_per_support_level": 441,
   "support_levels": 6,
-  "total_character_records": 2646,
+  "combined_records_by_component": {
+    "short_axis": 258,
+    "full_axis": 259,
+    "corner": 66564,
+    "strip": 66822,
+    "period": 67081
+  },
+  "total_character_records": 267289,
   "value_state_entries_per_record": 81,
-  "top_value_entries": 214326,
+  "top_value_entries": 21650409,
   "gate": 1138695161,
-  "gate_remaining_after_top_values": 1138480835,
+  "gate_remaining_after_top_values": 1117044752,
   "scope": "Sparse compact-box character records replace dense mask materialization at the radix top interface; transition arithmetic is still to be charged."
 }
