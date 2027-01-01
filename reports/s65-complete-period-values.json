@@ -1,0 +1,143 @@
+{
+  "task": "s65-p64-final-coefficients",
+  "p67": {
+    "p": 67,
+    "r": 73,
+    "nonzero_count": 6,
+    "support_values": [
+      {
+        "components": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "context_index": 0,
+        "value": 27
+      },
+      {
+        "components": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "context_index": 39,
+        "value": 13
+      },
+      {
+        "components": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "context_index": 37,
+        "value": 13
+      },
+      {
+        "components": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "context_index": 31,
+        "value": 13
+      },
+      {
+        "components": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "context_index": 13,
+        "value": 13
+      },
+      {
+        "components": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "context_index": 80,
+        "value": 33
+      }
+    ],
+    "value80": 33,
+    "value80_formula": "(p-1)/2"
+  },
+  "p313": {
+    "p": 313,
+    "r": 349,
+    "nonzero_count": 6,
+    "support_values": [
+      {
+        "components": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "context_index": 0,
+        "value": 309
+      },
+      {
+        "components": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "context_index": 39,
+        "value": 40
+      },
+      {
+        "components": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "context_index": 37,
+        "value": 40
+      },
+      {
+        "components": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "context_index": 31,
+        "value": 40
+      },
+      {
+        "components": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "context_index": 13,
+        "value": 40
+      },
+      {
+        "components": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "context_index": 80,
+        "value": 156
+      }
+    ],
+    "value80": 156,
+    "value80_formula": "(p-1)/2"
+  },
+  "observed_universal_law": "complete-period coordinate 80 = (p-1)/2",
+  "scope": "Exact executed support/value control. It fixes one of the three independent complete-period value orbits, leaving two unknown value scalars."
+}
