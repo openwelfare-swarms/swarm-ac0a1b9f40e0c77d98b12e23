@@ -149,13 +149,6 @@ elements, this also confirms that simply abandoning the symmetry
 condition does not trivialize the row. The actual K/forms-dependent
 projection must still be derived.
 
-Allowing the coordinate projection to vary with the public Eisenstein
-data also fails at the affine level:
-`x=sum_j f_j(L,M,rho)*B_j` with each `f_j` in the span of
-`{1,L,rho}` has no integer solution that survives all three held-out
-primes. Thus the period field alone is not carrying the missing row;
-the K-law transport must enter explicitly.
-
 The quadratic-coordinate cases covered by field powers were checked as
 well: for no common exponent `e in [0,299]` and scalar in
 `{±1,±2,±3,±4}` does a coordinate of `B^e` equal the output on all

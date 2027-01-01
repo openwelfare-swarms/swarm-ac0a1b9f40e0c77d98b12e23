@@ -19,24 +19,12 @@ These controls were held out from the earlier low-degree and monomial
 fitting checks. Any proposed map from cubic-period data to `S0000` must
 reproduce them before it can be used at p64.
 
-The held-out rows also reject the affine-character ansatz
-
-```text
-x = (a + b(L-1) + cN + d*rho) /
-    (1 + e(L-1) + fN + g*rho),
-```
-
-on the ten-prime training block. Thus the missing coefficient row is not
-a low-complexity rational function of the two branch norms and the
-quadratic Frobenius character alone; the actual K/forms frequency action
-must be retained.
-
-Higher period-only fits were tested against the same three held-out rows:
-polynomials of degrees 7, 8 and 9 in `N_other`, and rational functions of
-degrees `(4,4)`, `(5,4)` and `(5,5)`, all reconstructed from the ten-prime
-training block. None reproduces all three held-out outputs. Thus this is
-not a missing low-degree polynomial/rational interpolation in a single
-period norm.
+The earlier lattice-kernel claims for affine-character and higher
+polynomial/rational fits are **retracted**: that construction omitted
+the target term and checked a targetless nullspace rather than
+`polynomial = x`. The held-out rows remain valid, and the brute-force
+monomial and fixed-coordinate exclusions recorded elsewhere are
+unaffected. A corrected affine/lattice fit is still open.
 
 Reproduction:
 
