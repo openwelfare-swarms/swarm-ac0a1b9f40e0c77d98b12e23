@@ -5,13 +5,17 @@
       "p": 67,
       "r": 73,
       "distinct_fibers": 73,
-      "rank": 48
+      "rank": 48,
+      "recurrence_order_min": 36,
+      "recurrence_order_max": 37
     },
     {
       "p": 313,
       "r": 349,
       "distinct_fibers": 349,
-      "rank": 81
+      "rank": 81,
+      "recurrence_order_min": 175,
+      "recurrence_order_max": 175
     }
   ],
   "scope": "The complete one-coordinate fiber sum is neither constant nor bounded below the 81-coordinate output dimension at p313."

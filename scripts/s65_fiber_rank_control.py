@@ -43,6 +43,40 @@ def rank_mod_prime(matrix: np.ndarray, p: int) -> int:
     return rank
 
 
+def berlekamp_massey(sequence, p: int) -> int:
+    connection = [1]
+    previous = [1]
+    length = 0
+    shift = 1
+    last_discrepancy = 1
+    for position in range(len(sequence)):
+        discrepancy = sequence[position]
+        for index in range(1, length + 1):
+            discrepancy = (
+                discrepancy
+                + connection[index] * sequence[position - index]
+            ) % p
+        if discrepancy == 0:
+            shift += 1
+            continue
+        saved = connection[:]
+        factor = discrepancy * pow(last_discrepancy, -1, p) % p
+        if len(connection) < len(previous) + shift:
+            connection += [0] * (len(previous) + shift - len(connection))
+        for index in range(len(previous)):
+            connection[index + shift] = (
+                connection[index + shift] - factor * previous[index]
+            ) % p
+        if 2 * length <= position:
+            length = position + 1 - length
+            previous = saved
+            last_discrepancy = discrepancy
+            shift = 1
+        else:
+            shift += 1
+    return length
+
+
 def fiber_rank(name: str, p: int, r: int) -> dict:
     data = json.loads((TABLE_DIR / name).read_text())
     frames = np.asarray(data["F"], dtype=np.int64) % p
@@ -63,11 +97,19 @@ def fiber_rank(name: str, p: int, r: int) -> dict:
             dtype=np.int64,
         ).reshape(r, 81) % p
         fibers[vertical] = tensor.sum(axis=0) % p
+    recurrence_orders = [
+        berlekamp_massey(
+            [int(value) for value in fibers[:, column]], p
+        )
+        for column in range(81)
+    ]
     return {
         "p": p,
         "r": r,
         "distinct_fibers": len({tuple(row) for row in fibers}),
         "rank": rank_mod_prime(fibers, p),
+        "recurrence_order_min": min(recurrence_orders),
+        "recurrence_order_max": max(recurrence_orders),
     }
 
 
@@ -85,6 +127,10 @@ def main() -> None:
     }
     assert result["controls"][0]["rank"] == 48
     assert result["controls"][1]["rank"] == 81
+    assert result["controls"][0]["recurrence_order_min"] == 36
+    assert result["controls"][0]["recurrence_order_max"] == 37
+    assert result["controls"][1]["recurrence_order_min"] == 175
+    assert result["controls"][1]["recurrence_order_max"] == 175
     print(json.dumps(result, indent=2))
 
 

@@ -18,6 +18,18 @@ entire 81-coordinate value space. A direct p64 graph must retain the
 two-coordinate interaction or an equivalent frequency/K-law
 compression.
 
+The temporal recurrences are also not bounded. Berlekamp–Massey gives:
+
+| p | r | minimum coordinate recurrence order | maximum |
+|---:|---:|---:|---:|
+| 67 | 73 | 36 | 37 |
+| 313 | 349 | 175 | 175 |
+
+The order roughly doubles with the ring size, so advancing interval sums
+by a fixed small matrix recurrence is also excluded. The p64 graph must
+use the radix/K-law recurrence, not a universal low-order recurrence in
+the vertical index.
+
 Reproduction:
 
 ```sh
