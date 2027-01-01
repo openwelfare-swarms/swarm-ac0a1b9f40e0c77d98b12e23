@@ -1,0 +1,14 @@
+{
+  "task": "s65-p64-final-coefficients",
+  "p": 13,
+  "r": 19,
+  "corner_forms_c_d": [
+    1,
+    6
+  ],
+  "corner_side": 5,
+  "direct_corner_S2222": 12,
+  "fourier_corner_S2222": 12,
+  "frequency_quadruple_orbits": 7241,
+  "match": true
+}
