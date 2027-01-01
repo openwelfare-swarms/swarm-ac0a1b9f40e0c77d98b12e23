@@ -1,0 +1,13 @@
+{
+  "task": "s65-p64-final-coefficients",
+  "p": 67,
+  "r": 73,
+  "weighted_strip_interval": [
+    0,
+    10
+  ],
+  "direct_weighted_S2222": 63,
+  "fourier_weighted_S2222": 63,
+  "frequency_triple_orbits": 10807,
+  "match": true
+}
