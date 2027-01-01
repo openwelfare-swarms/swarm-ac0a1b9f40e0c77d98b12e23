@@ -110,6 +110,85 @@ def partial_completion_rank(vector):
     return top_rank + left_rank - value_rank
 
 
+def completed_partial_matrix(vector):
+    matrix = np.zeros((27, 27), dtype=np.int64)
+    block_slots = [(0, 0), (1, 0), (2, 0), (0, 1), (0, 2)]
+    for block_index, (left_block, right_block) in enumerate(block_slots):
+        values = np.asarray(
+            vector[81 * block_index : 81 * (block_index + 1)]
+        ).reshape(9, 9) % P
+        matrix[
+            9 * left_block : 9 * (left_block + 1),
+            9 * right_block : 9 * (right_block + 1),
+        ] = values
+    a = matrix[:9, :9].copy()
+    b = matrix[:9, 9:].copy()
+    c_block = matrix[9:, :9].copy()
+    def pivot_columns(matrix):
+        work = matrix.copy()
+        columns = []
+        row = 0
+        for column in range(matrix.shape[1]):
+            pivot = next(
+                (
+                    index
+                    for index in range(row, matrix.shape[0])
+                    if work[index, column]
+                ),
+                None,
+            )
+            if pivot is None:
+                continue
+            work[[row, pivot]] = work[[pivot, row]]
+            work[row] = (
+                work[row] * pow(int(work[row, column]), -1, P)
+            ) % P
+            for index in range(matrix.shape[0]):
+                if index != row and work[index, column]:
+                    work[index] = (
+                        work[index] - work[index, column] * work[row]
+                    ) % P
+            columns.append(column)
+            row += 1
+            if row == matrix.shape[0]:
+                break
+        return columns
+
+    pivot_columns_a = pivot_columns(a)
+    pivot_rows_a = pivot_columns(a.T)
+    if pivot_rows_a:
+        square = a[np.ix_(pivot_rows_a, pivot_columns_a)].copy()
+        augmented = np.concatenate(
+            [square, np.eye(len(pivot_rows_a), dtype=np.int64)], axis=1
+        ) % P
+        for column in range(len(pivot_rows_a)):
+            pivot = next(
+                index
+                for index in range(column, augmented.shape[0])
+                if augmented[index, column]
+            )
+            augmented[[column, pivot]] = augmented[[pivot, column]]
+            augmented[column] = (
+                augmented[column]
+                * pow(int(augmented[column, column]), -1, P)
+            ) % P
+            for index in range(len(pivot_rows_a)):
+                if index != column and augmented[index, column]:
+                    augmented[index] = (
+                        augmented[index]
+                        - augmented[index, column] * augmented[column]
+                    ) % P
+        square_inverse = augmented[:, len(pivot_rows_a) :]
+        generalized = np.zeros((9, 9), dtype=np.int64)
+        generalized[
+            np.ix_(pivot_columns_a, pivot_rows_a)
+        ] = square_inverse
+    else:
+        generalized = np.zeros((9, 9), dtype=np.int64)
+    matrix[9:, 9:] = c_block @ generalized @ b % P
+    return matrix
+
+
 def main() -> None:
     table = json.loads(TABLE.read_text())
     frames = np.asarray(table["F"], dtype=np.int64) % P
@@ -269,6 +348,32 @@ def main() -> None:
     infinity_completion_rank = partial_completion_rank(
         direction_output_rows[R]
     )
+    completed_high_digit_matrices = []
+    for quotient in range(high_digit_blocks):
+        selected_directions = [
+            direction
+            for direction in range(R)
+            if direction // 64 == quotient
+        ]
+        vector = np.sum(
+            [
+                direction_output_rows[direction]
+                for direction in selected_directions
+            ],
+            axis=0,
+        ) % P
+        completed_high_digit_matrices.append(
+            completed_partial_matrix(vector)
+        )
+    shared_column_rank = rank_mod_prime(
+        np.concatenate(completed_high_digit_matrices, axis=1)
+    )
+    shared_row_rank = rank_mod_prime(
+        np.concatenate(
+            [matrix.T for matrix in completed_high_digit_matrices],
+            axis=1,
+        )
+    )
     print(json.dumps({
         "task": "s65-p64-final-coefficients",
         "p": P,
@@ -289,6 +394,8 @@ def main() -> None:
         "infinity_direction_completion_rank": (
             infinity_completion_rank
         ),
+        "high_digit_completed_column_shared_rank": shared_column_rank,
+        "high_digit_completed_row_shared_rank": shared_row_rank,
         "scope": (
             "Advisor root-free line-profile identity executed on the "
             "actual p67 S133 selector for value and all four variations."

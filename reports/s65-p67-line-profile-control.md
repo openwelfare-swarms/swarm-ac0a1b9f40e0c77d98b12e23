@@ -88,6 +88,26 @@ small completed matrix factors of a high-digit block, not its
 per-direction 405 vectors. The K transition that constructs these
 factorized high-digit blocks for p64 is the next implementation target.
 
+The two high-digit blocks have a stronger compatibility property after
+minimum-rank completion:
+
+```text
+block-0 completed column rank              = 6
+block-1 completed column rank              = 6
+combined [M_0 | M_1] column rank           = 6
+combined stacked transpose row rank        = 11
+```
+
+Thus both high-digit blocks have exactly the same six-dimensional
+column image. One six-component left transport suffices for every child
+block; only the right factors differ. Their row spaces are not common
+(two six-dimensional spaces STACK to rank 11).
+
+This identifies the natural recursion state: a shared six-component
+K/Veronese transport on the left and per-child right factors. The next
+step is to construct that shared transport directly by the K-law
+transition rather than completing an already materialized 405 matrix.
+
 Reproduction:
 
 ```sh
