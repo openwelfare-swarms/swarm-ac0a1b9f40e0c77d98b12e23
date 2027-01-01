@@ -1,0 +1,11 @@
+{
+  "task": "s65-p64-final-coefficients",
+  "p": 313,
+  "r": 349,
+  "cyclotomic_factor_count": 12,
+  "cyclotomic_factor_degree": 29,
+  "recovered_K_rank": 324,
+  "recovered_K_nonzeros": 48,
+  "K_frequency_equation_checks": 9,
+  "K_frequency_equation_mismatches": 0
+}
