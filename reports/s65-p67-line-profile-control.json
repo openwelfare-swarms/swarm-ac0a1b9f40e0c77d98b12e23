@@ -25,5 +25,27 @@
   "infinity_direction_completion_rank": 1,
   "high_digit_completed_column_shared_rank": 6,
   "high_digit_completed_row_shared_rank": 11,
+  "high_digit_value_image_matching_frame_indices": [
+    0
+  ],
+  "high_digit_value_image_rank": 2,
+  "high_digit_origin_veronese_preimages": [
+    [
+      42,
+      0,
+      0,
+      0,
+      0,
+      7
+    ],
+    [
+      33,
+      0,
+      0,
+      0,
+      0,
+      40
+    ]
+  ],
   "scope": "Advisor root-free line-profile identity executed on the actual p67 S133 selector for value and all four variations."
 }

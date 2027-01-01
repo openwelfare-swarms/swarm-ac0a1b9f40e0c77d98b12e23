@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import json
+import itertools
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -190,6 +192,12 @@ def completed_partial_matrix(vector):
 
 
 def main() -> None:
+    sys.path[:0] = [
+        str(ROOT / "scripts"),
+        str(ROOT / "artifacts/prime-field-formal-source"),
+    ]
+    import s11_seed_multiplier_referee as s11
+
     table = json.loads(TABLE.read_text())
     frames = np.asarray(table["F"], dtype=np.int64) % P
     derivatives = np.asarray(table["dF"], dtype=np.int64) % P
@@ -374,6 +382,106 @@ def main() -> None:
             axis=1,
         )
     )
+    first_block_value = completed_high_digit_matrices[0][:9, :]
+    value_pivots = []
+    work = first_block_value.copy()
+    row = 0
+    for column in range(27):
+        pivot = next(
+            (
+                index
+                for index in range(row, 9)
+                if work[index, column]
+            ),
+            None,
+        )
+        if pivot is None:
+            continue
+        work[[row, pivot]] = work[[pivot, row]]
+        work[row] = (
+            work[row] * pow(int(work[row, column]), -1, P)
+        ) % P
+        for index in range(9):
+            if index != row and work[index, column]:
+                work[index] = (
+                    work[index] - work[index, column] * work[row]
+                ) % P
+        value_pivots.append(column)
+        row += 1
+    value_basis = first_block_value[:, value_pivots]
+    value_image_rank = len(value_pivots)
+    k_rows = s11.parse_k()
+    matching_points = []
+    origin_candidate = None
+    for point in range(R):
+        fixed_value = [
+            frames[point, i] * frames[point, j] % P
+            for i, j in ((0, 0), (0, 1), (0, 2), (1, 1), (1, 2), (2, 2))
+        ]
+        candidate = np.zeros((9, 6), dtype=np.int64)
+        for input_index in range(6):
+            for output_index, row_terms in enumerate(k_rows):
+                candidate[output_index, input_index] = sum(
+                    coefficient
+                    * fixed_value[right_index]
+                    for left_index, right_index, coefficient in row_terms
+                    if left_index == input_index
+                ) % P
+        if point == 0:
+            origin_candidate = candidate.copy()
+        if rank_mod_prime(
+            np.concatenate([value_basis, candidate], axis=1)
+        ) == 6:
+            matching_points.append(point)
+    assert matching_points == [0]
+    state_preimages = []
+    for basis_column in range(value_basis.shape[1]):
+        target = value_basis[:, basis_column]
+        solution = None
+        for selected_rows in itertools.combinations(range(9), 6):
+            square = origin_candidate[list(selected_rows), :].copy()
+            augmented = np.concatenate(
+                [
+                    square,
+                    np.eye(6, dtype=np.int64),
+                ],
+                axis=1,
+            ) % P
+            invertible = True
+            for column in range(6):
+                pivot = next(
+                    (
+                        index
+                        for index in range(column, 6)
+                        if augmented[index, column]
+                    ),
+                    None,
+                )
+                if pivot is None:
+                    invertible = False
+                    break
+                augmented[[column, pivot]] = augmented[[pivot, column]]
+                augmented[column] = (
+                    augmented[column]
+                    * pow(int(augmented[column, column]), -1, P)
+                ) % P
+                for index in range(6):
+                    if index != column and augmented[index, column]:
+                        augmented[index] = (
+                            augmented[index]
+                            - augmented[index, column] * augmented[column]
+                        ) % P
+            if not invertible:
+                continue
+            inverse = augmented[:, 6:]
+            candidate_solution = inverse @ target[list(selected_rows)] % P
+            if np.array_equal(
+                origin_candidate @ candidate_solution % P, target
+            ):
+                solution = candidate_solution
+                break
+        assert solution is not None
+        state_preimages.append([int(entry) for entry in solution])
     print(json.dumps({
         "task": "s65-p64-final-coefficients",
         "p": P,
@@ -396,6 +504,11 @@ def main() -> None:
         ),
         "high_digit_completed_column_shared_rank": shared_column_rank,
         "high_digit_completed_row_shared_rank": shared_row_rank,
+        "high_digit_value_image_matching_frame_indices": (
+            matching_points
+        ),
+        "high_digit_value_image_rank": value_image_rank,
+        "high_digit_origin_veronese_preimages": state_preimages,
         "scope": (
             "Advisor root-free line-profile identity executed on the "
             "actual p67 S133 selector for value and all four variations."
