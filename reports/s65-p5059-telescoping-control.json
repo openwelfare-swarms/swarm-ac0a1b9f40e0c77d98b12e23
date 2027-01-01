@@ -1,0 +1,75 @@
+{
+  "task": "s65-p64-final-coefficients",
+  "p": 5059,
+  "r": 5179,
+  "fixed_s": 4096,
+  "cyclic_row_length": 5179,
+  "tested_affine_degree_limits": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    16,
+    20,
+    24
+  ],
+  "rank_rows": {
+    "2": {
+      "basis_columns": 7,
+      "coefficient_rank": 6,
+      "augmented_rank": 7,
+      "consistent": false
+    },
+    "4": {
+      "basis_columns": 16,
+      "coefficient_rank": 12,
+      "augmented_rank": 13,
+      "consistent": false
+    },
+    "6": {
+      "basis_columns": 29,
+      "coefficient_rank": 18,
+      "augmented_rank": 19,
+      "consistent": false
+    },
+    "8": {
+      "basis_columns": 46,
+      "coefficient_rank": 24,
+      "augmented_rank": 25,
+      "consistent": false
+    },
+    "10": {
+      "basis_columns": 67,
+      "coefficient_rank": 30,
+      "augmented_rank": 31,
+      "consistent": false
+    },
+    "12": {
+      "basis_columns": 92,
+      "coefficient_rank": 36,
+      "augmented_rank": 37,
+      "consistent": false
+    },
+    "16": {
+      "basis_columns": 154,
+      "coefficient_rank": 48,
+      "augmented_rank": 49,
+      "consistent": false
+    },
+    "20": {
+      "basis_columns": 232,
+      "coefficient_rank": 60,
+      "augmented_rank": 61,
+      "consistent": false
+    },
+    "24": {
+      "basis_columns": 326,
+      "coefficient_rank": 72,
+      "augmented_rank": 73,
+      "consistent": false
+    }
+  },
+  "scope": "Test E(h)=C+G(h+1)-G(h) for affine polynomials G(u,v) of total degree at most d. Through d=24, the difference space has rank 3d and the augmented E column raises the rank to 3d+1, so no supported rational telescope exists. This is a control, not an unrestricted lower bound."
+}
