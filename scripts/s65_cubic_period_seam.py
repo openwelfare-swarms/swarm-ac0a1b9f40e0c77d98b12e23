@@ -213,15 +213,23 @@ def main() -> None:
         (-1 + sqrt_minus_three) * pow(2, -1, p64)
     ) % p64
     assert (omega64 * omega64 + omega64 + 1) % p64 == 0
-    fourier64 = add(
-        add(
-            periods64[0],
-            scale(periods64[1], omega64, p64),
+    branch_inputs64 = []
+    for choice in (omega64, omega64 * omega64 % p64):
+        fourier = add(
+            add(
+                periods64[0],
+                scale(periods64[1], choice, p64),
+                p64,
+            ),
+            scale(periods64[2], choice * choice % p64, p64),
             p64,
-        ),
-        scale(periods64[2], omega64 * omega64 % p64, p64),
-        p64,
-    )
+        )
+        cube = field_power(fourier, 3, p64, cubic64)
+        assert cube[1] == cube[2] == 0
+        branch_inputs64.append((choice, fourier, cube[0]))
+    assert branch_inputs64[1][2] == L64 - 1
+    omega64 = branch_inputs64[0][0]
+    fourier64 = branch_inputs64[0][1]
     conjugates64 = [
         field_power(fourier64, p64**index, p64, cubic64)
         for index in range(3)
@@ -293,6 +301,15 @@ def main() -> None:
             "frobenius_ratio": ratio64[0],
             "trace": trace64,
             "pair_sum": pair64,
+            "branches": [
+                {
+                    "omega": choice,
+                    "B": fourier,
+                    "norm_B_cubed": norm,
+                }
+                for choice, fourier, norm in branch_inputs64
+            ],
+            "conjugate_branch_norm_is_L_minus_1": L64 - 1,
         },
         "simple_cubic_character_fourier_refutation": {
             "p67_diagonal_autocorrelations": correlations,

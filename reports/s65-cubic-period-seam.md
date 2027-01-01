@@ -77,6 +77,20 @@ observed on the p64 frame:
 cubic-period field to the frame action with no new extension or
 auxiliary prime.
 
+Both cubic Fourier branches were evaluated. The conjugate branch has
+
+```text
+B_conj = (2148314082127370794,
+          6000900914663722609,
+          8779330706136389024)
+B_conj^3 = 5332052358 = L - 1.
+```
+
+The same branch identity occurred on every executed control. Thus the
+two branch norms are the signed Eisenstein residue `L-1` and the second
+period scalar `N_other`; there is no unidentified third branch to carry
+into the final coefficient row.
+
 The period norm is not itself the output scalar. On the three
 irreducible controls, no integer exponent in `[-20,20]` satisfies
 `x = (B^3)^k` simultaneously for
