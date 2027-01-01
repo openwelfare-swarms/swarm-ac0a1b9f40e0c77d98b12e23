@@ -323,7 +323,11 @@ def stage_ledger(collision: dict | None, fresh64: dict | None, p64: dict | None)
             "name": "frame_row_provider",
             "active": bool(p64),
             "provider": "p64 finite-ring K-law frame/tangent Lucas recurrence" if p64 else "collision backend does not use it",
-            "charge": p64.get("frame_provider_charge") if p64 else None,
+            "charge": (
+                p64.get("public_point_405", {}).get("frame_provider_charge")
+                if p64
+                else None
+            ),
         },
         {
             "name": "collision_backend",
@@ -340,7 +344,14 @@ def stage_ledger(collision: dict | None, fresh64: dict | None, p64: dict | None)
             "name": "readout",
             "active": True,
             "collision_scalar": collision.get("t_hat_hex") if collision else None,
-            "finite_ring_405": p64.get("outputs") if p64 else None,
+            "finite_ring_405": (
+                p64.get("public_point_405", {}).get("outputs")
+                if p64
+                else None
+            ),
+            "p64_charged_ledger": (
+                p64.get("p64_ledger") if p64 else None
+            ),
         },
         {
             "name": "independent_verifier",
