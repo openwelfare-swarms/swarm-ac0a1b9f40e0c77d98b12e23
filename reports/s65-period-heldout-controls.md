@@ -31,6 +31,13 @@ a low-complexity rational function of the two branch norms and the
 quadratic Frobenius character alone; the actual K/forms frequency action
 must be retained.
 
+Higher period-only fits were tested against the same three held-out rows:
+polynomials of degrees 7, 8 and 9 in `N_other`, and rational functions of
+degrees `(4,4)`, `(5,4)` and `(5,5)`, all reconstructed from the ten-prime
+training block. None reproduces all three held-out outputs. Thus this is
+not a missing low-degree polynomial/rational interpolation in a single
+period norm.
+
 Reproduction:
 
 ```sh
