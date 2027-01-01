@@ -9,21 +9,22 @@
     40
   ],
   "feature_gates_per_state": 21,
-  "K_calls_per_bit": 6,
-  "K_gates_per_bit": 240,
+  "K_calls_per_bit": 5,
+  "K_gates_per_bit": 200,
+  "doubling_scale_gate": 1,
   "extraction_gates_per_bit": 12,
-  "gates_per_bit": 294,
+  "gates_per_bit": 255,
   "bit_length": 64,
-  "gates_per_frame_value_and_tangent": 18816,
+  "gates_per_frame_value_and_tangent": 16320,
   "remaining_setup_margin": 4423756,
   "shared_inverse_allowance": 1000,
-  "max_frame_points_after_shared_inverse": 235,
+  "max_frame_points_after_shared_inverse": 271,
   "compact_box_wht_route": {
     "wht_charge": 657211200,
     "dense_readout": 19845,
     "five_k_channels": 26954775,
     "remaining_setup_margin": 454509341,
-    "max_frame_points_after_shared_inverse": 24155,
+    "max_frame_points_after_shared_inverse": 27849,
     "frame_need_scenarios": {
       "18": {
         "max_gates_per_frame": 25250463,
@@ -35,8 +36,8 @@
         "current_charge_fits": true,
         "required_speedup": 1.0
       },
-      "235": {
-        "max_gates_per_frame": 1934078,
+      "271": {
+        "max_gates_per_frame": 1677152,
         "current_charge_fits": true,
         "required_speedup": 1.0
       },
@@ -45,17 +46,17 @@
         "current_charge_fits": true,
         "required_speedup": 1.0
       },
-      "24155": {
-        "max_gates_per_frame": 18816,
+      "27849": {
+        "max_gates_per_frame": 16320,
         "current_charge_fits": true,
         "required_speedup": 1.0
       },
       "90113": {
         "max_gates_per_frame": 5043,
         "current_charge_fits": false,
-        "required_speedup": 3.7305502562823154
+        "required_speedup": 3.2356813447346613
       }
     }
   },
-  "scope": "Montgomery-ladder K-law evaluation of one frame value and tangent pair uses six K column slices of at most 40 gates per bit. The count assumes the pivot inverse of F(1) is shared. It closes frame preparation only when the final contraction needs at most 235 distinct frame points."
+  "scope": "Lucas-ladder K-law evaluation of one frame value and tangent pair uses five K column slices of at most 40 gates per bit after the reflection symmetry of the second output factor. The count assumes the pivot inverse of F(1) is shared."
 }

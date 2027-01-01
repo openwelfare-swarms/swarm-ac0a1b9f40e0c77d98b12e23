@@ -1,9 +1,9 @@
 # s65-frame-eval-budget
 
 **Status: one p64 frame value+tangent pair from K and the public seed can
-be evaluated in 18,816 gates by a bit-specialized Lucas ladder. The
-remaining 4,423,756-gate setup margin covers at most 235 distinct frame
-points.**
+be evaluated in 16,320 gates by a bit-specialized Lucas ladder using
+the second-factor reflection symmetry. The remaining 4,423,756-gate
+setup margin covers at most 271 distinct frame points.**
 
 The supplied p64 K has 48 nonzeros.  A fixed output-column slice costs:
 
@@ -18,33 +18,41 @@ uses any nonzero pivot column of `F(1)` (at most 40 gates), then extracts
 the first factor from the rank-one column using the shared inverse of
 the pivot.
 
-Per bit of a bit-specialized Lucas ladder:
+The K tensor obeys
+
+```text
+K(x,y)[i,j] = J_j K(y,x)[i,j],   J=(-1,-1,+1).
+```
+
+Consequently the two derivative contractions for doubling are equal in
+column 2 (`J_2=+1`).  Per bit of a bit-specialized Lucas ladder:
 
 | Stage | Gates |
 |---|---:|
 | `V(F)`, `dV(F,dF)` for two adjacent states | 42 |
-| Six K-column contractions (value + two derivative calls, once for doubling and once for addition) | 240 |
+| Five K-column slices: doubling value+one derivative, adjacent value+two derivatives | 200 |
+| Doubling scale by 2 | 1 |
 | Rank-one extraction with known `F(1),dF(1)` | 12 |
-| **Per bit** | **294** |
+| **Per bit** | **255** |
 
 The index has 64 bits, so one frame value+tangent pair costs
 
 ```text
-64 * 294 = 18,816 gates.
+64 * 255 = 16,320 gates.
 ```
 
 With a 1,000-gate shared-inverse allowance, the remaining 4,423,756-gate
 setup margin covers
 
 ```text
-floor((4,423,756 - 1,000) / 18,816) = 235
+floor((4,423,756 - 1,000) / 16,320) = 271
 ```
 
 distinct frame points.
 
 This closes frame preparation if the final direct contraction addresses
-at most 235 distinct permutation/symmetry representative rows.  It does
-not yet prove that bound; 236 or more distinct rows would require a
+at most 271 distinct permutation/symmetry representative rows.  It does
+not yet prove that bound; 272 or more distinct rows would require a
 cheaper row-evaluation schedule or a larger WHT saving.
 
 The compact-box scalar-WHT route already recorded in the earlier ledger
@@ -57,31 +65,31 @@ provides that larger saving:
 | Five terminal K channels | 26,954,775 |
 | Remaining setup | **454,509,341** |
 
-At 18,816 gates per frame, after the shared inverse this supports
+At 16,320 gates per frame, after the shared inverse this supports
 
 ```text
-floor((454,509,341 - 1,000) / 18,816) = 24,155
+floor((454,509,341 - 1,000) / 16,320) = 27,849
 ```
 
 distinct frame points.  Thus the tight 235-row limit applies only to the
 minimal one-sweep fusion budget; the compact-box route leaves enough
-room for roughly 24k independently evaluated frame rows before further
+room for roughly 28k independently evaluated frame rows before further
 optimisation.
 
 Sensitivity against the norm-slice rank ceiling `90,113`:
 
-| Required frame rows | Allowed gates per row | Current 18,816 fits? | Required speedup |
+| Required frame rows | Allowed gates per row | Current 16,320 fits? | Required speedup |
 |---:|---:|---|---:|
 | 18 | 25,250,463 | yes | 1× |
 | 81 | 5,611,214 | yes | 1× |
 | 235 | 1,934,078 | yes | 1× |
 | 6,561 | 69,274 | yes | 1× |
-| 24,155 | 18,816 | yes | 1× |
-| 90,113 | 5,043 | no | **3.731×** |
+| 27,849 | 16,320 | yes | 1× |
+| 90,113 | 5,043 | no | **3.236×** |
 
-Thus the direct graph is already covered if it needs at most 24,155
+Thus the direct graph is already covered if it needs at most 27,849
 rows.  Hitting the full `90,113` norm-slice bound requires lowering the
-frame charge from 18,816 to at most 5,043 gates per value+tangent pair.
+frame charge from 16,320 to at most 5,043 gates per value+tangent pair.
 
 Reproduction:
 

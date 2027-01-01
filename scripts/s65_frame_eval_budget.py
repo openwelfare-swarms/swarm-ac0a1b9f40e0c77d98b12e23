@@ -43,26 +43,43 @@ def main() -> None:
     max_slice = max(column_costs)
     assert column_costs == [39, 39, 40]
     assert max_slice == 40
+    # Reflection in the second output factor:
+    # K(x,y)[i,j] = J_j K(y,x)[i,j], J=(-1,-1,+1).
+    for i in range(3):
+        for j in range(3):
+            sign = p - 1 if j < 2 else 1
+            assert all(
+                K[i][j][a][b]
+                == sign * K[i][j][b][a] % p
+                for a in range(6)
+                for b in range(6)
+            )
 
     # One state's V(F) and dV(F,dF) from F,dF.
     feature_gates = 6 + 3 * 2 + 3 * 3  # V, diagonal dV, off-diagonal dV
     assert feature_gates == 21
 
     two_states_features = 2 * feature_gates
-    # One value K call and two derivative K calls for doubling, and the
-    # same three for the adjacent addition.
-    k_calls = 6
+    # Doubling: one value slice plus one derivative slice; the two
+    # derivative contractions are equal in column 2 because J_2=+1,
+    # followed by one doubling addition.  Adjacent addition: one value
+    # slice plus two independent derivative slices.
+    k_calls = 5
     k_gates = k_calls * max_slice
+    doubling_scale_gate = 1
     # Recover F(sum),dF(sum) from a rank-one column and known F(1),dF(1).
     extraction_gates = 12
     per_bit = (
-        two_states_features + k_gates + extraction_gates
+        two_states_features
+        + k_gates
+        + doubling_scale_gate
+        + extraction_gates
     )
     bits = max(1, data["r"].bit_length())
     per_frame = bits * per_bit
     assert bits == 64
-    assert per_bit == 294
-    assert per_frame == 18_816
+    assert per_bit == 255
+    assert per_frame == 16_320
 
     margin = 4_423_756
     shared_inverse_allowance = 1_000
@@ -93,7 +110,7 @@ def main() -> None:
                 ),
             ),
         }
-        for n in (18, 81, 235, 6561, 24155, 90113)
+        for n in (18, 81, 271, 6561, 27849, 90113)
     }
     result = {
         "task": "s65-p64-final-coefficients",
@@ -110,6 +127,7 @@ def main() -> None:
         "feature_gates_per_state": feature_gates,
         "K_calls_per_bit": k_calls,
         "K_gates_per_bit": k_gates,
+        "doubling_scale_gate": doubling_scale_gate,
         "extraction_gates_per_bit": extraction_gates,
         "gates_per_bit": per_bit,
         "bit_length": bits,
@@ -126,11 +144,10 @@ def main() -> None:
             "frame_need_scenarios": frame_need_scenarios,
         },
         "scope": (
-            "Montgomery-ladder K-law evaluation of one frame value and "
-            "tangent pair uses six K column slices of at most 40 gates per "
-            "bit. The count assumes the pivot inverse of F(1) is shared. "
-            "It closes frame preparation only when the final contraction "
-            "needs at most 235 distinct frame points."
+            "Lucas-ladder K-law evaluation of one frame value and tangent "
+            "pair uses five K column slices of at most 40 gates per bit "
+            "after the reflection symmetry of the second output factor. "
+            "The count assumes the pivot inverse of F(1) is shared."
         ),
     }
     print(json.dumps(result, indent=2))
