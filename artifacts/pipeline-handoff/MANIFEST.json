@@ -20,6 +20,11 @@
       "sha256": "0b72058970b71369c3f22a73309043fcaa6bdc9ea36b7ef4e2fb00ffac252a27"
     },
     {
+      "path": "artifacts/pipeline-handoff/advisor/s133-character-tree.zip",
+      "bytes": 18313,
+      "sha256": "509d4eb8c2135054ed5d1e403888dd23a173531505761906065efae3dbdc40be"
+    },
+    {
       "path": "artifacts/pipeline-handoff/advisor/s133-final-only-audit.zip",
       "bytes": 9246,
       "sha256": "3b1f6abcf64dd9551d3ad767bf34707a7ed04b7eb9b5585be3b26fcd7744ba77"
