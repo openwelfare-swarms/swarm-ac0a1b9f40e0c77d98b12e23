@@ -1,0 +1,31 @@
+{
+  "task": "s65-p64-final-coefficients",
+  "p": 5059,
+  "r": 5179,
+  "r_base64_low_to_high": [
+    59,
+    16,
+    1
+  ],
+  "root": {
+    "base": 4096,
+    "length": 1024,
+    "leading_digit_count": 16,
+    "lower_digit_length": 64
+  },
+  "h0_shape": [
+    16,
+    16,
+    81
+  ],
+  "cell_points": 4096,
+  "total_points": 1048576,
+  "coordinate_rank_histogram": {
+    "16": 81
+  },
+  "row_unfolding_rank": 16,
+  "coordinate80_walsh_nonzero": 256,
+  "coordinate80_walsh_entries": 256,
+  "coordinate80_walsh_rank": 16,
+  "scope": "Exact signed-K smaller control. The q=1 H0 block is full rank in every output coordinate and its Walsh transform is dense. It rules out rank compression of an exposed H0 block on this control, not unrestricted nonlinear sums."
+}
