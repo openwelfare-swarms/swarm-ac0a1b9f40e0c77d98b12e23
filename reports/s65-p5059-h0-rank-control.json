@@ -34,5 +34,15 @@
   "coordinate80_walsh_nonzero": 256,
   "coordinate80_walsh_entries": 256,
   "coordinate80_walsh_rank": 16,
+  "root_value_ledger": {
+    "k_col2_nonzero_terms": 16,
+    "k_col2_gates": 40,
+    "seed_inverse_gates": 17,
+    "frame_generation_gates": 245935,
+    "point_tensor_gates_per_point": 180,
+    "point_tensor_gates": 188743680,
+    "total_gates": 188989615,
+    "root_total_weighted_hash_mod_2_64": 8117625
+  },
   "scope": "Exact signed-K smaller control. The q=1 H0 block is full rank in every output coordinate and its Walsh transform is dense. All three tensor unfoldings are full rank (16,16,81), so no single-mode linear compression exists on this control; unrestricted nonlinear sums remain open."
 }

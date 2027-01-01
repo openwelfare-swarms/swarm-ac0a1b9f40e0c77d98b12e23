@@ -74,24 +74,51 @@ def main() -> None:
     assert [(R >> (6 * index)) & 63 for index in range(3)] == [59, 16, 1]
 
     frames = [[0, 0, 1], frame(1)]
+    v2_frames = [
+        universal.v2(frames[0], P),
+        universal.v2(frames[1], P),
+    ]
     inverse_seed_2 = pow(frames[1][2], -1, P)
+    column_terms = [
+        len(tensor[row][2]) for row in range(3)
+    ]
+    column_constant_products = sum(
+        1
+        for row in range(3)
+        for _, _, coefficient in tensor[row][2]
+        if coefficient not in (1, -1)
+    )
+    kcol2_gates = (
+        sum(column_terms)
+        + column_constant_products
+        + sum(max(0, count - 1) for count in column_terms)
+    )
+    inverse_gates = (
+        (P - 2).bit_length() - 1 + (P - 2).bit_count() - 1
+    )
+    frame_generation_gates = (
+        12 + inverse_gates + (R - 2) * kcol2_gates
+    )
     for index in range(2, R):
         left, right = index // 2, (index + 1) // 2
         product = universal.act(
-            universal.v2(frames[left], P),
-            universal.v2(frames[right], P),
+            v2_frames[left],
+            v2_frames[right],
             tensor,
             P,
         )
         value = [product[column * 3 + 2] for column in range(3)]
         if index & 1:
             value = [entry * inverse_seed_2 % P for entry in value]
+            frame_generation_gates += 3
         frames.append(value)
+        v2_frames.append(universal.v2(value, P))
+        frame_generation_gates += 6
 
     for left, right in [(1, 2), (3, 5), (R - 1, 7), (123, 456)]:
         actual = universal.act(
-            universal.v2(frames[left], P),
-            universal.v2(frames[right], P),
+            v2_frames[left],
+            v2_frames[right],
             tensor,
             P,
         )
@@ -171,6 +198,16 @@ def main() -> None:
     walsh_rank = rank_mod_p(walsh)
     assert (walsh_nonzero, walsh_rank) == (256, 16)
 
+    root_total = np.sum(h0, axis=(0, 1)) % P
+    point_gates = (
+        (LEADING * LOWER) ** 2 * (99 + 81)
+    )
+    total_gates = frame_generation_gates + point_gates
+    result_hash = sum(
+        int(value) * (index + 1)
+        for index, value in enumerate(root_total)
+    ) & ((1 << 64) - 1)
+
     result = {
         "task": "s65-p64-final-coefficients",
         "p": P,
@@ -197,6 +234,16 @@ def main() -> None:
         "coordinate80_walsh_nonzero": walsh_nonzero,
         "coordinate80_walsh_entries": LEADING * LEADING,
         "coordinate80_walsh_rank": walsh_rank,
+        "root_value_ledger": {
+            "k_col2_nonzero_terms": sum(column_terms),
+            "k_col2_gates": kcol2_gates,
+            "seed_inverse_gates": inverse_gates,
+            "frame_generation_gates": frame_generation_gates,
+            "point_tensor_gates_per_point": 99 + 81,
+            "point_tensor_gates": point_gates,
+            "total_gates": total_gates,
+            "root_total_weighted_hash_mod_2_64": result_hash,
+        },
         "scope": (
             "Exact signed-K smaller control. The q=1 H0 block is full "
             "rank in every output coordinate and its Walsh transform "
