@@ -110,6 +110,23 @@ def shrinking_schedule(box_length: int) -> dict:
     }
 
 
+def mask_popcount_histogram(active_counts: list[int]) -> list[int]:
+    max_active = max(active_counts)
+    histogram = [0] * (max_active + 1)
+    for active in active_counts:
+        for bits in range(active + 1):
+            histogram[bits] += math.comb(active, bits)
+    return histogram
+
+
+def histogram_product(a: list[int], b: list[int]) -> list[int]:
+    out = [0] * (len(a) + len(b) - 1)
+    for i, left in enumerate(a):
+        for j, right in enumerate(b):
+            out[i + j] += left * right
+    return out
+
+
 def main() -> None:
     digits = to_base64(DELTA)
     assert digits == [8, 39, 63, 22, 11, 47]
@@ -141,6 +158,17 @@ def main() -> None:
         box["support_masks_per_level"] for box in full_axis_boxes
     )
     support_levels = 6  # cap 64 -> 32 -> 16 -> 8 -> 4 -> 2 -> 1
+    short_hist = mask_popcount_histogram(
+        [box["active_digits"] for box in compact]
+    )
+    full_hist = mask_popcount_histogram(
+        [box["active_digits"] for box in full_axis_boxes]
+    )
+    corner_hist = histogram_product(short_hist, short_hist)
+    strip_hist = histogram_product(short_hist, full_hist)
+    period_hist = histogram_product(full_hist, full_hist)
+    assert sum(short_hist) == short_mask_weight
+    assert sum(full_hist) == full_mask_weight
 
     # Exact disjointness: the boxes are ordered by the first digit at which
     # a number is smaller than Delta, so their mixed-radix prefix intervals
@@ -192,6 +220,11 @@ def main() -> None:
             "period_mask_level_records": (
                 support_levels * full_mask_weight**2
             ),
+            "short_axis_popcount_histogram": short_hist,
+            "full_axis_popcount_histogram": full_hist,
+            "corner_popcount_histogram": corner_hist,
+            "strip_popcount_histogram": strip_hist,
+            "period_popcount_histogram": period_hist,
         },
         "scope": (
             "Exact disjoint base-64 box cover of the short selector "

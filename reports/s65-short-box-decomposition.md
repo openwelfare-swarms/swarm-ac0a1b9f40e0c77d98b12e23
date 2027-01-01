@@ -81,6 +81,18 @@ These are exact addressing-interface counts, not yet field-gate counts.
 They show that the compact cover removes the previous multi-billion mask
 materialization scale.
 
+The exact mask-popcount distributions per level are:
+
+```text
+short axis : [6,21,35,35,21,7,1]
+full axis  : [7,32,90,200,351,469,463,330,165,55,11,1]
+corner     : [36,252,861,1890,2947,3416,3001,2002,1001,364,91,14,1]
+```
+
+The strip has 18 popcount classes from 0 through 17; the complete period
+has 23 classes from 0 through 22.  The largest individual period class is
+popcount 11 with `742,572` masks per level.
+
 This is a structural reduction, not a sub-ceiling gate claim.  The next
 step is to contract these mixed-radix boxes directly with the K-law.
 
