@@ -1,0 +1,173 @@
+#!/usr/bin/env python3
+"""Execute a full 64x64 H0-cell moment contraction on p67."""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [
+    str(ROOT / "scripts"),
+    str(ROOT / "artifacts/prime-field-formal-source"),
+]
+
+import s5_fourpoint_matrix_circuit as fp  # noqa: E402
+
+
+P = 67
+R = 73
+PAIRS = [(0, 0), (0, 1), (0, 2), (1, 1), (1, 2), (2, 2)]
+
+
+def v2(x: np.ndarray) -> np.ndarray:
+    return np.asarray(
+        [int(x[i]) * int(x[j]) % P for i, j in PAIRS], dtype=np.int64
+    )
+
+
+def main() -> None:
+    table = json.loads(
+        (
+            ROOT.parent
+            / "majorplayer-chair/artifacts"
+            / "finite-ring-tables-67-313-16693/table_67_73.json"
+        ).read_text()
+    )
+    frames = np.asarray(table["F"], dtype=np.int64) % P
+    forms = table["L_normalized"]
+    kernel = np.asarray(fp.load_fixture("p67")["K"], dtype=np.int64) % P
+    kslice = kernel[:, 2, :, :]  # output component x V2 input x V2 input
+
+    half = pow(2, -1, R)
+    center = ((63 * half) % R, (63 * half) % R)
+    center_addresses = [
+        (a * center[0] + b * center[1]) % R for a, b in forms
+    ]
+    center_features = [
+        v2(frames[address]) for address in center_addresses
+    ]
+
+    offset_moment = np.zeros((6, 6, 6, 6), dtype=np.int64)
+    direct = np.zeros((3, 3, 3, 3), dtype=np.int64)
+    for s in range(64):
+        for h in range(64):
+            point = (s, h)
+            reflected = (
+                (2 * center[0] - s) % R,
+                (2 * center[1] - h) % R,
+            )
+            offset = (
+                (s - center[0]) % R,
+                (h - center[1]) % R,
+            )
+            point_addresses = [
+                (a * s + b * h) % R for a, b in forms
+            ]
+            reflected_addresses = [
+                (a * reflected[0] + b * reflected[1]) % R
+                for a, b in forms
+            ]
+            offset_addresses = [
+                (a * offset[0] + b * offset[1]) % R for a, b in forms
+            ]
+
+            point_frames = [frames[address] for address in point_addresses]
+            direct = (
+                direct
+                + np.einsum(
+                    "a,b,c,d->abcd",
+                    point_frames[0],
+                    point_frames[1],
+                    point_frames[2],
+                    point_frames[3],
+                )
+            ) % P
+
+            weight = 1
+            for address in reflected_addresses:
+                weight = weight * int(frames[address, 2]) % P
+            weight = pow(weight, -1, P)
+            offset_features = [
+                v2(frames[address]) for address in offset_addresses
+            ]
+            offset_features[0] = offset_features[0] * weight % P
+            offset_moment = (
+                offset_moment
+                + np.einsum(
+                    "a,b,c,d->abcd",
+                    offset_features[0],
+                    offset_features[1],
+                    offset_features[2],
+                    offset_features[3],
+                )
+            ) % P
+
+    # L_i[j, beta] = sum_alpha K[j,2,alpha,beta] * V2(F(L_i center))[alpha].
+    contracted = [
+        np.einsum("jab,a->jb", kslice, center_features[form])
+        for form in range(4)
+    ]
+    moment = np.einsum(
+        "ia,jb,kc,ld,abcd->ijkl",
+        contracted[0],
+        contracted[1],
+        contracted[2],
+        contracted[3],
+        offset_moment,
+    ) % P
+    mismatches = int(np.count_nonzero(moment != direct))
+
+    # Conservative value-only charges.  Direct cell evaluation uses
+    # 9+9+81 products and 9+9+72+81 additions per point.
+    direct_per_point = (9 + 9 + 81) + (9 + 9 + 72 + 81)
+    direct_gates = 4096 * direct_per_point
+
+    # Moment construction charges each of 4096 offsets: four V2 lifts
+    # (24), weight product/inverse/scale (21 on p67), the balanced
+    # 6x6x6x6 tensor product (1368), and its 1295 additions.
+    moment_per_offset = 24 + 21 + 1368 + 1295
+    moment_formation_gates = 4096 * moment_per_offset
+    # L_i construction: 3 output rows x 6 retained beta x 16 terms.
+    contracted_gates = 4 * 3 * 6 * 16
+    # Final contraction of four (3x6) matrices against the 6^4 moment.
+    final_contraction_gates = 81 * 6**4
+    moment_total = (
+        moment_formation_gates + contracted_gates + final_contraction_gates
+    )
+
+    result = {
+        "task": "s65-p64-final-coefficients",
+        "p": P,
+        "r": R,
+        "cell": [64, 64],
+        "points": 4096,
+        "center": list(center),
+        "moment_entries": 6**4,
+        "value_outputs": 81,
+        "mismatches": mismatches,
+        "direct_value_gates_per_point": direct_per_point,
+        "direct_value_gates": direct_gates,
+        "moment_formation_gates": moment_formation_gates,
+        "center_contraction_gates": contracted_gates,
+        "final_contraction_gates": final_contraction_gates,
+        "moment_total_gates": moment_total,
+        "moment_to_direct_ratio": moment_total / direct_gates,
+        "scope": (
+            "Executed weighted four-form V2 moment contraction for one "
+            "full 64x64 digit cell on p67. It is exact on all 81 value "
+            "outputs, but the unoptimized moment construction is more "
+            "expensive than direct summation; it is an H0 building-block "
+            "control, not a gate improvement."
+        ),
+    }
+    assert mismatches == 0
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,83 @@
+# s65-p67-h0-moment-control
+
+**Status: the weighted four-form \(V_2\) moment contraction reproduces a
+full \(64\times64\) p67 \(H_0\) cell on all 81 value outputs, but the
+charged moment construction is 10.13x more expensive than direct
+summation.**
+
+Take the full p67 digit box \([0,64)^2\), centered at \(c=(63/2,63/2)\),
+and a fixed base center. For each digit point \(z\):
+
+```text
+eta = z - c
+M_i = K_:,2(V2(F(L_i c)), V2(F(L_i eta)))
+    = F(L_i(c+eta)) * F2(L_i(c-eta)).
+```
+
+The reflected-frame weight is
+
+```text
+w(z) = 1 / product_i F2(L_i(c-eta)).
+```
+
+Thus the four-form moment
+
+```text
+O[beta_0,beta_1,beta_2,beta_3]
+  = sum_z w(z) product_i V2(F(L_i eta))_beta_i
+```
+
+contracts with the parent features at \(c\) to give
+
+```text
+sum_z product_i F(L_i z)[j_i].
+```
+
+The execution checked all 4,096 points and all 81 value coordinates:
+
+```text
+cell                         64 x 64
+points                       4,096
+moment entries               6^4 = 1,296
+output coordinates           81
+value mismatches             0
+```
+
+## Charge comparison
+
+The direct value cell uses pair products and a four-way product per
+point:
+
+```text
+per point: 99 products + 171 additions = 270 gates
+cell:      4,096 * 270            = 1,105,920 gates
+```
+
+The moment construction charges, per point, four V2 lifts, the reflected
+weight, the balanced \(6\times6\times6\times6\) tensor product, and its
+accumulation:
+
+```text
+per point: 24 + 21 + 1,368 + 1,295 = 2,708 gates
+formation:  4,096 * 2,708           = 11,091,968 gates
+center contraction + final readout  =   106,128 gates
+total                               = 11,198,096 gates
+ratio                               = 10.1256x direct
+```
+
+So the unoptimized four-form moment is exact but not a gate reduction.
+It is a concrete \(H_0\) building-block control: any successful moment
+route must beat it by sharing the offset moments across centers or by a
+cheaper contraction order.
+
+Reproduction:
+
+```sh
+/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python -B \
+  scripts/s65_p67_h0_moment_control.py
+```
+
+Artifacts:
+
+- `scripts/s65_p67_h0_moment_control.py`
+- `reports/s65-p67-h0-moment-control.json`

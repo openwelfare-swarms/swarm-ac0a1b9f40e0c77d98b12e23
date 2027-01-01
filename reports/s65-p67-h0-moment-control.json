@@ -1,0 +1,25 @@
+{
+  "task": "s65-p64-final-coefficients",
+  "p": 67,
+  "r": 73,
+  "cell": [
+    64,
+    64
+  ],
+  "points": 4096,
+  "center": [
+    68,
+    68
+  ],
+  "moment_entries": 1296,
+  "value_outputs": 81,
+  "mismatches": 0,
+  "direct_value_gates_per_point": 270,
+  "direct_value_gates": 1105920,
+  "moment_formation_gates": 11091968,
+  "center_contraction_gates": 1152,
+  "final_contraction_gates": 104976,
+  "moment_total_gates": 11198096,
+  "moment_to_direct_ratio": 10.125593171296297,
+  "scope": "Executed weighted four-form V2 moment contraction for one full 64x64 digit cell on p67. It is exact on all 81 value outputs, but the unoptimized moment construction is more expensive than direct summation; it is an H0 building-block control, not a gate improvement."
+}
