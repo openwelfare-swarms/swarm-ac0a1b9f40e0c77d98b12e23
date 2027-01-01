@@ -500,29 +500,31 @@ def main() -> None:
     )
     assert profile_mismatches == 0
 
-    # Every parent grid has four forms times four parity points.
-    feature_gates = 16 * 21
-    value_k_calls = 16
-    tangent_k_calls = 32
+    # One point-node edge selects one parity child.  It needs the two
+    # parent points u and u+epsilon for four forms.
+    feature_gates = 8 * 21
+    value_k_calls = 4
+    tangent_k_calls = 8
     k_slice = max(p64_k_column_slice_costs())
     k_gates = (value_k_calls + tangent_k_calls) * k_slice
-    value_extraction = 16 * 3
-    tangent_extraction = 16 * (3 + 3)
+    value_extraction = 4 * 3
+    tangent_extraction = 4 * (3 + 3)
     edge_gates = (
         feature_gates
         + k_gates
         + value_extraction
         + tangent_extraction
     )
-    assert feature_gates == 336
+    assert feature_gates == 168
     assert k_slice == 40
-    assert k_gates == 1920
-    assert edge_gates == 2400
+    assert k_gates == 480
+    assert edge_gates == 684
 
-    # Same edge without tangents: useful because the p67 global value state
-    # recovers all four prescribed variation channels by fixed maps.
-    value_only_edge_gates = 16 * 6 + 16 * 40 + 16 * 3
-    assert value_only_edge_gates == 784
+    # The four-child batch primitive verified above costs 2,400 gates.
+    batch_edge_gates = 16 * 21 + 48 * 40 + 48 + 96
+    assert batch_edge_gates == 2400
+    value_only_edge_gates = 8 * 6 + 4 * 40 + 4 * 3
+    assert value_only_edge_gates == 220
 
     # Exact six-level sparse-tree counts already committed at c639622.
     nodes = 359_839
@@ -535,19 +537,20 @@ def main() -> None:
     leaf_tensor_gates = leaves * leaf_multiplies
     accumulation_gates = (leaves - 1) * output_words
     stages = {
-        "edge_frame_and_tangent_grids": edges * edge_gates,
+        "edge_frame_and_tangent_transitions": edges * edge_gates,
         "leaf_value_and_four_separate_variations": leaf_tensor_gates,
         "tree_accumulation": accumulation_gates,
-        "root_frame_initialization": boxes * 4 * root_frame_gates,
+        "root_frame_initialization": boxes * 16 * root_frame_gates,
         "unrolled_addressing": nodes * 32,
         "final_405_postprocessing": 20_000,
         "shared_constants_and_inverse": 1_000_000,
     }
     total = sum(stages.values())
-    assert stages["edge_frame_and_tangent_grids"] == 863_208_000
+    assert stages["edge_frame_and_tangent_transitions"] == 246_014_280
     assert stages["leaf_value_and_four_separate_variations"] == 122_685_651
     assert stages["tree_accumulation"] == 108_251_640
-    assert total == 1_117_409_611
+    assert stages["root_frame_initialization"] == 42_917_888
+    assert total == 532_404_307
     assert total < GATE
 
     result = {
@@ -579,6 +582,8 @@ def main() -> None:
             "output_mismatches": profile_mismatches,
         },
         "p64_edge_charge": {
+            "parent_points_per_child_edge": 2,
+            "forms_per_parent_point": 4,
             "parent_feature_gates": feature_gates,
             "value_K_calls": value_k_calls,
             "tangent_K_calls": tangent_k_calls,
@@ -587,6 +592,7 @@ def main() -> None:
             "value_extraction_gates": value_extraction,
             "tangent_extraction_gates": tangent_extraction,
             "total": edge_gates,
+            "four_child_batch_total": batch_edge_gates,
             "value_only_total": value_only_edge_gates,
         },
         "p64_conservative_ledger": {
@@ -601,12 +607,11 @@ def main() -> None:
         },
         "scope": (
             "The radix/K transition and depth-two five-channel composition "
-            "are executed on p67 with zero mismatches. The p64 ledger charges "
-            "every edge by the full four-parity, four-form value and tangent "
-            "grid, every leaf by all 405 value plus separate-variation "
-            "products, and every root by a value/tangent frame. It is "
-            "conservative per edge because sibling children share the same "
-            "parent grid."
+            "are executed on p67 with zero mismatches. The p64 ledger uses "
+            "single-child point-node edges, charging the two parent points "
+            "and all four forms afresh on every edge. Every leaf is charged "
+            "all 405 value plus separate-variation products, and every root "
+            "box is charged a complete 2x2 value/tangent grid."
         ),
     }
     print(json.dumps(result, indent=2))

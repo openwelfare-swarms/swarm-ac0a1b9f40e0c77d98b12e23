@@ -2,7 +2,7 @@
 
 **Status: the radix/K edge is executed on p67 for all values and separate
 first variations, and the six-level sparse-tree p64 ledger is below the
-1,138,695,161-gate ceiling by 21,285,550 gates.**
+1,138,695,161-gate ceiling by 606,290,854 gates.**
 
 ## Exact radix/K transition
 
@@ -66,23 +66,25 @@ root-free profile identity.
 
 ## Conservative p64 edge charge
 
-One edge starts with sixteen parent states (four linear forms on a 2x2
-grid). A value/tangent feature costs 21 gates. It makes sixteen value K
-calls and thirty-two tangent K calls. The p64 last column has slice cost
-40. Extraction costs 48 value gates and 96 tangent gates.
+A point-node edge chooses one parity child. It uses the two parent points
+\(u\) and \(u+\epsilon\) for all four forms. A value/tangent feature costs
+21 gates. It makes four value K calls and eight tangent K calls. The p64
+last column has slice cost 40. Extraction costs 12 value gates and 24
+tangent gates.
 
 ```text
-16 parent value/tangent features       336
-48 last-column K slices             1,920
-value extraction                        48
-tangent extraction                      96
-                                      ----
-one full edge                        2,400
+8 parent value/tangent features         168
+12 last-column K slices                 480
+value extraction                         12
+tangent extraction                       24
+                                        ----
+one point-node edge                     684
 ```
 
-The value-only edge costs 784 gates. The full 2,400-gate charge is used
-for every tree edge, even though four sibling edges share the same parent
-grid. It is therefore conservative.
+The executed 2x2-to-2x2 batch primitive, which produces all four parity
+children together, costs 2,400 gates. The point-node ledger uses 684 per
+edge and re-charges the parent features instead of sharing them across
+siblings. The value-only point-node edge costs 220 gates.
 
 ## Charged six-level sparse-tree ledger
 
@@ -93,21 +95,21 @@ the global output.
 
 | Stage | Charged gates |
 |---|---:|
-| 359,670 edges x 2,400 gates | 863,208,000 |
+| 359,670 point-node edges x 684 gates | 246,014,280 |
 | 267,289 leaves x 459 products | 122,685,651 |
 | 267,288 x 405 output additions | 108,251,640 |
-| 169 boxes x 4 forms x 15,872 root-frame gates | 10,729,472 |
+| 169 roots x 16 frames x 15,872 gates | 42,917,888 |
 | 359,839 nodes x 32 addressing gates | 11,514,848 |
 | final 405 postprocessing | 20,000 |
 | shared constants and inversions | 1,000,000 |
-| **Total** | **1,117,409,611** |
+| **Total** | **532,404,307** |
 
 Against the ceiling:
 
 ```text
 ceilings                       1,138,695,161
-charged                       1,117,409,611
-margin                            21,285,550
+charged                         532,404,307
+margin                            606,290,854
 ```
 
 The ledger carries value and all four separate first-variation channels

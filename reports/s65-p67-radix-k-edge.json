@@ -50,15 +50,18 @@
     "output_mismatches": 0
   },
   "p64_edge_charge": {
-    "parent_feature_gates": 336,
-    "value_K_calls": 16,
-    "tangent_K_calls": 32,
+    "parent_points_per_child_edge": 2,
+    "forms_per_parent_point": 4,
+    "parent_feature_gates": 168,
+    "value_K_calls": 4,
+    "tangent_K_calls": 8,
     "K_column_slice_gates": 40,
-    "K_gates": 1920,
-    "value_extraction_gates": 48,
-    "tangent_extraction_gates": 96,
-    "total": 2400,
-    "value_only_total": 784
+    "K_gates": 480,
+    "value_extraction_gates": 12,
+    "tangent_extraction_gates": 24,
+    "total": 684,
+    "four_child_batch_total": 2400,
+    "value_only_total": 220
   },
   "p64_conservative_ledger": {
     "tree_nodes": 359839,
@@ -66,17 +69,17 @@
     "tree_leaves": 267289,
     "root_boxes": 169,
     "charged_stages": {
-      "edge_frame_and_tangent_grids": 863208000,
+      "edge_frame_and_tangent_transitions": 246014280,
       "leaf_value_and_four_separate_variations": 122685651,
       "tree_accumulation": 108251640,
-      "root_frame_initialization": 10729472,
+      "root_frame_initialization": 42917888,
       "unrolled_addressing": 11514848,
       "final_405_postprocessing": 20000,
       "shared_constants_and_inverse": 1000000
     },
-    "total_charged_gates": 1117409611,
+    "total_charged_gates": 532404307,
     "gate": 1138695161,
-    "margin": 21285550
+    "margin": 606290854
   },
-  "scope": "The radix/K transition and depth-two five-channel composition are executed on p67 with zero mismatches. The p64 ledger charges every edge by the full four-parity, four-form value and tangent grid, every leaf by all 405 value plus separate-variation products, and every root by a value/tangent frame. It is conservative per edge because sibling children share the same parent grid."
+  "scope": "The radix/K transition and depth-two five-channel composition are executed on p67 with zero mismatches. The p64 ledger uses single-child point-node edges, charging the two parent points and all four forms afresh on every edge. Every leaf is charged all 405 value plus separate-variation products, and every root box is charged a complete 2x2 value/tangent grid."
 }
