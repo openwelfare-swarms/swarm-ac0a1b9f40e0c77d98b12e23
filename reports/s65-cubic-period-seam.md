@@ -91,6 +91,18 @@ two branch norms are the signed Eisenstein residue `L-1` and the second
 period scalar `N_other`; there is no unidentified third branch to carry
 into the final coefficient row.
 
+The diagonal mixed trace is constant under Frobenius and is small at
+p64:
+
+```text
+Tr(B0^(p^i) * B1^(p^i)) = 15996157074
+for i = 0, 1, 2.
+```
+
+The same constancy holds on the controls. The mixed period-trace
+algebra therefore supplies an ordinary-sized p64 scalar alongside the
+cubic norm, without any field inversion or random extension choice.
+
 The period norm is not itself the output scalar. On the three
 irreducible controls, no integer exponent in `[-20,20]` satisfies
 `x = (B^3)^k` simultaneously for

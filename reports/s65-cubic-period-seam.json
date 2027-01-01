@@ -159,7 +159,12 @@
         "norm_B_cubed": 5332052358
       }
     ],
-    "conjugate_branch_norm_is_L_minus_1": 5332052358
+    "conjugate_branch_norm_is_L_minus_1": 5332052358,
+    "diagonal_mixed_traces": [
+      15996157074,
+      15996157074,
+      15996157074
+    ]
   },
   "simple_cubic_character_fourier_refutation": {
     "p67_diagonal_autocorrelations": {

@@ -283,6 +283,30 @@ def main() -> None:
         field_power(fourier64, p64**3 - 2, p64, cubic64),
     )
     assert ratio64 == [omega64 * omega64 % p64, 0, 0]
+    other_branch64 = branch_inputs64[1][1]
+
+    def trace64_of(value):
+        return add(
+            add(
+                value,
+                field_power(value, p64, p64, cubic64),
+                p64,
+            ),
+            field_power(value, p64**2, p64, cubic64),
+            p64,
+        )[0]
+
+    mixed_traces64 = []
+    for power in (1, p64, p64**2):
+        mixed_traces64.append(
+            trace64_of(
+                multiply64(
+                    field_power(fourier64, power, p64, cubic64),
+                    field_power(other_branch64, power, p64, cubic64),
+                )
+            )
+        )
+    assert len(set(mixed_traces64)) == 1
 
     print(json.dumps({
         "task": "s65-p64-final-coefficients",
@@ -310,6 +334,7 @@ def main() -> None:
                 for choice, fourier, norm in branch_inputs64
             ],
             "conjugate_branch_norm_is_L_minus_1": L64 - 1,
+            "diagonal_mixed_traces": mixed_traces64,
         },
         "simple_cubic_character_fourier_refutation": {
             "p67_diagonal_autocorrelations": correlations,
