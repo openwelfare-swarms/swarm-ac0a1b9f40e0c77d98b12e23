@@ -127,46 +127,67 @@ def main() -> None:
     assert checks == 36
     assert mismatches == 0
 
-    c_value = d_value = direct_value = None
+    c_value = d_value = direct_support = None
+    support_patterns = [
+        (0, 0, 0, 0),
+        (0, 1, 1, 1),
+        (1, 0, 1, 1),
+        (1, 1, 0, 1),
+        (1, 1, 1, 0),
+        (2, 2, 2, 2),
+    ]
     for c in range(1, R):
         d = family.sqrt_mod(-1 - c * c, R)
         if d is None:
             continue
-        direct = 0
+        direct = [0] * len(support_patterns)
         horizontal = np.arange(R, dtype=np.int64)
         for vertical in range(R):
             form2 = (c * vertical + d * horizontal) % R
             form3 = (d * vertical - c * horizontal) % R
-            direct = (
-                direct
-                + int(frames[vertical, 2])
-                * int(
-                    np.sum(
-                        frames[:, 2]
-                        * frames[form2, 2]
-                        % P
-                        * frames[form3, 2]
-                        % P
+            factors = [
+                frames[:, 0],
+                frames[:, 1],
+                frames[:, 2],
+            ]
+            forms = [
+                None,
+                horizontal,
+                form2,
+                form3,
+            ]
+            for pattern_index, pattern in enumerate(support_patterns):
+                first = frames[vertical, pattern[0]]
+                second = factors[pattern[1]]
+                third = frames[form2, pattern[2]]
+                fourth = frames[form3, pattern[3]]
+                direct[pattern_index] = (
+                    direct[pattern_index]
+                    + int(first)
+                    * int(
+                        np.sum(
+                            second * third % P * fourth % P
+                        )
                     )
-                )
-            ) % P
-        if direct == (P - 1) // 2:
-            c_value, d_value, direct_value = c, d, direct
+                ) % P
+        if direct[-1] == (P - 1) // 2:
+            c_value, d_value, direct_support = c, d, direct
             break
-    assert direct_value == (P - 1) // 2
+    assert direct_support is not None
+    assert direct_support[-1] == (P - 1) // 2
 
-    weights = frames[:, 2]
     indices_axis = np.arange(R)
-    all_fourier_coordinate2 = np.zeros(
-        (R, field_degree), dtype=np.int64
+    all_fourier = np.zeros(
+        (R, field_degree, 3), dtype=np.int64
     )
     for coordinate in range(field_degree):
         phase = powers[
             np.outer(indices_axis, indices_axis) % R, coordinate
         ]
-        all_fourier_coordinate2[:, coordinate] = (
-            phase @ weights
-        ) % P
+        for frame_coordinate in range(3):
+            all_fourier[:, coordinate, frame_coordinate] = (
+                phase @ frames[:, frame_coordinate]
+            ) % P
 
     # Newton sums give the traces of 1,t,...,t^(field_degree-1).
     trace_basis = [0] * field_degree
@@ -182,7 +203,7 @@ def main() -> None:
     inverse_field_degree = pow(field_degree, -1, P)
 
     seen = np.zeros((R, R), dtype=bool)
-    total = 0
+    totals = [0] * len(support_patterns)
     orbit_count = 0
     for left_frequency in range(R):
         for right_frequency in range(R):
@@ -204,25 +225,43 @@ def main() -> None:
             form1 = (
                 -d_value * left_frequency + c_value * right_frequency
             ) % R
-            product = multiply(
-                multiply(
-                    all_fourier_coordinate2[form0],
-                    all_fourier_coordinate2[form1],
-                ),
-                multiply(
-                    all_fourier_coordinate2[left_frequency],
-                    all_fourier_coordinate2[right_frequency],
-                ),
-            )
-            trace = int(product @ trace_basis_array % P)
-            total = (
-                total
-                + orbit_size * trace * inverse_field_degree
-            ) % P
+            frequencies = [
+                form0,
+                form1,
+                left_frequency,
+                right_frequency,
+            ]
+            for pattern_index, pattern in enumerate(support_patterns):
+                product = multiply(
+                    multiply(
+                        multiply(
+                            all_fourier[
+                                frequencies[0], :, pattern[0]
+                            ],
+                            all_fourier[
+                                frequencies[1], :, pattern[1]
+                            ],
+                        ),
+                        all_fourier[
+                            frequencies[2], :, pattern[2]
+                        ],
+                    ),
+                    all_fourier[
+                        frequencies[3], :, pattern[3]
+                    ],
+                )
+                trace = int(product @ trace_basis_array % P)
+                totals[pattern_index] = (
+                    totals[pattern_index]
+                    + orbit_size * trace * inverse_field_degree
+                ) % P
             orbit_count += 1
-    fourier_value = total * pow(R * R, -1, P) % P
+    inverse_r_squared = pow(R * R, -1, P)
+    fourier_support = [
+        total * inverse_r_squared % P for total in totals
+    ]
     assert orbit_count == 2649
-    assert fourier_value == direct_value
+    assert fourier_support == direct_support
     print(json.dumps({
         "task": "s65-p64-final-coefficients",
         "p": P,
@@ -233,10 +272,11 @@ def main() -> None:
         "K_frequency_equation_checks": checks,
         "K_frequency_equation_mismatches": mismatches,
         "complete_period_form_pair": [c_value, d_value],
-        "complete_period_direct_S2222": direct_value,
-        "complete_period_fourier_S2222": fourier_value,
+        "complete_period_patterns": support_patterns,
+        "complete_period_direct_values": direct_support,
+        "complete_period_fourier_values": fourier_support,
         "simultaneous_frobenius_pair_orbits": orbit_count,
-        "complete_period_match": fourier_value == direct_value,
+        "complete_period_match": fourier_support == direct_support,
         "scope": (
             "Small-prime control matching the p64 four-orbit Frobenius "
             "frequency type, using the same signed K tensor."

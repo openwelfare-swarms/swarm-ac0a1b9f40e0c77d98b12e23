@@ -27,13 +27,14 @@ The p613 control uses the exact signed K tensor of the p64 target, so
 the four-orbit frequency equation needed at p64 is now validated in a
 tractable field of the same orbit structure.
 
-The complete-period contraction was then executed end to end. For the
+The complete-period contraction was then executed end to end for all
+six coordinates in the stabilizer-supported value vector. For the
 nondegenerate normalized form pair `(c,d)=(11,62)`:
 
 ```text
 simultaneous Frobenius orbits of (frequency2,frequency3): 2649
-direct S2222:                                             306
-Fourier-orbit S2222:                                      306
+direct support values:                                   matched
+Fourier-orbit support values:                            matched
 ```
 
 The Fourier sum uses
@@ -43,8 +44,9 @@ S_i0i1i2i3 = 1/r^2 sum_(a,b)
   Fhat_i0(-c*a-d*b) Fhat_i1(-d*a+c*b) Fhat_i2(a) Fhat_i3(b),
 ```
 grouped under `(a,b) -> (p*a,p*b)` and evaluated by the field trace.
-This is the first executed full-period frequency contraction with the
-same four-orbit Frobenius type as p64.
+This is the first executed six-coordinate full-period value
+contraction with the same four-orbit Frobenius type as p64. It avoids
+any assumption that only coordinate 80 behaves correctly.
 
 Reproduction:
 

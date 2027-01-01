@@ -11,8 +11,60 @@
     11,
     62
   ],
-  "complete_period_direct_S2222": 306,
-  "complete_period_fourier_S2222": 306,
+  "complete_period_patterns": [
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      0,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      0
+    ],
+    [
+      2,
+      2,
+      2,
+      2
+    ]
+  ],
+  "complete_period_direct_values": [
+    315,
+    596,
+    596,
+    596,
+    596,
+    306
+  ],
+  "complete_period_fourier_values": [
+    315,
+    596,
+    596,
+    596,
+    596,
+    306
+  ],
   "simultaneous_frobenius_pair_orbits": 2649,
   "complete_period_match": true,
   "scope": "Small-prime control matching the p64 four-orbit Frobenius frequency type, using the same signed K tensor."
