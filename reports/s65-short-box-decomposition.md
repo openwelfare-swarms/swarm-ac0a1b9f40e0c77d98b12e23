@@ -81,6 +81,19 @@ These are exact addressing-interface counts, not yet field-gate counts.
 They show that the compact cover removes the previous multi-billion mask
 materialization scale.
 
+After expanding the selector decomposition
+`64*period - 8*strip_s - 8*strip_h + corner`, the total is exactly
+
+```text
+per support level:  4,726,276 + 2*273,924 + 15,876 = 5,290,000
+all six levels:     6 * 5,290,000              = 31,740,000
+```
+
+mask-level records.  Against the p64 ceiling, after charging the dense
+405 readout (`19,845` gates), this leaves an average allowance of
+`35,875088...` field gates per mask-level record.  That is the concrete
+per-record budget the direct contraction must meet; it is not yet proved.
+
 The exact mask-popcount distributions per level are:
 
 ```text

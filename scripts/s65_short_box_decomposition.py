@@ -169,6 +169,17 @@ def main() -> None:
     period_hist = histogram_product(full_hist, full_hist)
     assert sum(short_hist) == short_mask_weight
     assert sum(full_hist) == full_mask_weight
+    total_masks_per_level = (
+        full_mask_weight**2
+        + 2 * short_mask_weight * full_mask_weight
+        + short_mask_weight**2
+    )
+    total_mask_level_records = support_levels * total_masks_per_level
+    gate_budget = 1_138_695_161
+    dense_readout = 19_845
+    assert total_masks_per_level == (full_mask_weight + short_mask_weight) ** 2
+    assert total_masks_per_level == 5_290_000
+    assert total_mask_level_records == 31_740_000
 
     # Exact disjointness: the boxes are ordered by the first digit at which
     # a number is smaller than Delta, so their mixed-radix prefix intervals
@@ -225,6 +236,13 @@ def main() -> None:
             "corner_popcount_histogram": corner_hist,
             "strip_popcount_histogram": strip_hist,
             "period_popcount_histogram": period_hist,
+            "all_components_masks_per_level": total_masks_per_level,
+            "all_components_mask_level_records": total_mask_level_records,
+            "gate_budget": gate_budget,
+            "dense_readout_gates": dense_readout,
+            "average_gate_allowance_per_mask_record": (
+                (gate_budget - dense_readout) / total_mask_level_records
+            ),
         },
         "scope": (
             "Exact disjoint base-64 box cover of the short selector "
