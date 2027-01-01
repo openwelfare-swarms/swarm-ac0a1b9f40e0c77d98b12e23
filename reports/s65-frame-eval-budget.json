@@ -79,7 +79,15 @@
         "current_charge_fits": false,
         "required_speedup": 3.2356813447346613
       }
-    }
+    },
+    "norm_slice_90113_block_schedule_totals": {
+      "2": 741277632,
+      "4": 376594368,
+      "8": 194252736,
+      "16": 103081920,
+      "256": 17609280
+    },
+    "norm_slice_90113_b4_margin_after_inverse": 77913973
   },
   "scope": "Lucas-ladder K-law evaluation of one frame value and tangent pair uses five K column slices of at most 40 gates per bit after the reflection symmetry of the second output factor. The count assumes the pivot inverse of F(1) is shared."
 }

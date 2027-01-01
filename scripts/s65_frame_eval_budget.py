@@ -103,6 +103,21 @@ def main() -> None:
     compact_max_frames = (
         compact_margin - shared_inverse_allowance
     ) // per_frame
+    def grouped_cost(rows: int, block_size: int) -> int:
+        full, remainder = divmod(rows, block_size)
+        cost = full * (
+            per_frame + (block_size - 1) * sequential_add_gates
+        )
+        if remainder:
+            cost += per_frame + (remainder - 1) * sequential_add_gates
+        return cost
+    norm_slice = 90_113
+    dense_schedule = {
+        str(block_size): grouped_cost(norm_slice, block_size)
+        for block_size in (2, 4, 8, 16, 256)
+    }
+    assert dense_schedule["4"] == 376_594_368
+    assert compact_margin - 1_000 - dense_schedule["4"] == 77_913_973
     frame_need_scenarios = {
         str(n): {
             "max_gates_per_frame": (
@@ -153,6 +168,10 @@ def main() -> None:
             "remaining_setup_margin": compact_margin,
             "max_frame_points_after_shared_inverse": compact_max_frames,
             "frame_need_scenarios": frame_need_scenarios,
+            "norm_slice_90113_block_schedule_totals": dense_schedule,
+            "norm_slice_90113_b4_margin_after_inverse": (
+                compact_margin - 1_000 - dense_schedule["4"]
+            ),
         },
         "scope": (
             "Lucas-ladder K-law evaluation of one frame value and tangent "

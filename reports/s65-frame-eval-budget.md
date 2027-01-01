@@ -118,6 +118,23 @@ bound is covered whenever the required rows can be partitioned into runs
 of at least four consecutive indices; isolated rows remain at 16,320
 gates each.
 
+Scheduling all `90,113 = 4*22,528 + 1` rows as runs of four plus one
+isolated row gives:
+
+| Block size | Total for 90,113 rows | Fits 454,508,341? |
+|---:|---:|---|
+| 2 | 741,277,632 | no |
+| 4 | **376,594,368** | **yes, 77,913,973 margin** |
+| 8 | 194,252,736 | yes |
+| 16 | 103,081,920 | yes |
+| 256 | 17,609,280 | yes |
+
+Thus even modest four-consecutive-row runs leave 77.9m gates after
+covering the complete norm-slice row ceiling.  The remaining structural
+question is whether the active residue rows supplied by the coefficient
+factorization form such runs (or can be ordered into blocks by a cheap
+symmetry).
+
 Reproduction:
 
 ```sh
