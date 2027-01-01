@@ -2,7 +2,7 @@
 
 **Status: the radix/K edge is executed on p67 for all values and separate
 first variations, and the six-level sparse-tree p64 ledger is below the
-1,138,695,161-gate ceiling by 606,290,854 gates.**
+1,138,695,161-gate ceiling by 498,038,809 gates.**
 
 ## Exact radix/K transition
 
@@ -97,19 +97,20 @@ the global output.
 |---|---:|
 | 359,670 point-node edges x 684 gates | 246,014,280 |
 | 267,289 leaves x 459 products | 122,685,651 |
+| 267,289 leaves x 405 selector-weight products | 108,252,045 |
 | 267,288 x 405 output additions | 108,251,640 |
 | 169 roots x 16 frames x 15,872 gates | 42,917,888 |
 | 359,839 nodes x 32 addressing gates | 11,514,848 |
 | final 405 postprocessing | 20,000 |
 | shared constants and inversions | 1,000,000 |
-| **Total** | **532,404,307** |
+| **Total** | **640,656,352** |
 
 Against the ceiling:
 
 ```text
 ceilings                       1,138,695,161
-charged                         532,404,307
-margin                            606,290,854
+charged                         640,656,352
+margin                            498,038,809
 ```
 
 The ledger carries value and all four separate first-variation channels

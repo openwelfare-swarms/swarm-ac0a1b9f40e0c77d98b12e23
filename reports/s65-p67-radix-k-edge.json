@@ -71,15 +71,16 @@
     "charged_stages": {
       "edge_frame_and_tangent_transitions": 246014280,
       "leaf_value_and_four_separate_variations": 122685651,
+      "leaf_selector_weighting": 108252045,
       "tree_accumulation": 108251640,
       "root_frame_initialization": 42917888,
       "unrolled_addressing": 11514848,
       "final_405_postprocessing": 20000,
       "shared_constants_and_inverse": 1000000
     },
-    "total_charged_gates": 532404307,
+    "total_charged_gates": 640656352,
     "gate": 1138695161,
-    "margin": 606290854
+    "margin": 498038809
   },
   "scope": "The radix/K transition and depth-two five-channel composition are executed on p67 with zero mismatches. The p64 ledger uses single-child point-node edges, charging the two parent points and all four forms afresh on every edge. Every leaf is charged all 405 value plus separate-variation products, and every root box is charged a complete 2x2 value/tangent grid."
 }

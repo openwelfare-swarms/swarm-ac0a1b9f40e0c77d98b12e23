@@ -532,13 +532,16 @@ def main() -> None:
     boxes = 169
     edges = nodes - boxes
     leaf_multiplies = 459
+    leaf_weight_multiplies = 405
     output_words = 405
     root_frame_gates = 15_872
     leaf_tensor_gates = leaves * leaf_multiplies
+    leaf_weight_gates = leaves * leaf_weight_multiplies
     accumulation_gates = (leaves - 1) * output_words
     stages = {
         "edge_frame_and_tangent_transitions": edges * edge_gates,
         "leaf_value_and_four_separate_variations": leaf_tensor_gates,
+        "leaf_selector_weighting": leaf_weight_gates,
         "tree_accumulation": accumulation_gates,
         "root_frame_initialization": boxes * 16 * root_frame_gates,
         "unrolled_addressing": nodes * 32,
@@ -548,9 +551,10 @@ def main() -> None:
     total = sum(stages.values())
     assert stages["edge_frame_and_tangent_transitions"] == 246_014_280
     assert stages["leaf_value_and_four_separate_variations"] == 122_685_651
+    assert stages["leaf_selector_weighting"] == 108_252_045
     assert stages["tree_accumulation"] == 108_251_640
     assert stages["root_frame_initialization"] == 42_917_888
-    assert total == 532_404_307
+    assert total == 640_656_352
     assert total < GATE
 
     result = {
