@@ -164,6 +164,22 @@ def main() -> None:
     full_hist = mask_popcount_histogram(
         [box["active_digits"] for box in full_axis_boxes]
     )
+    short_wht_weight = sum(
+        box["active_digits"] * box["support_masks_per_level"]
+        for box in compact
+    )
+    full_wht_weight = sum(
+        box["active_digits"] * box["support_masks_per_level"]
+        for box in full_axis_boxes
+    )
+    corner_wht = 2 * short_wht_weight * short_mask_weight
+    strip_wht = (
+        short_wht_weight * full_mask_weight
+        + short_mask_weight * full_wht_weight
+    )
+    period_wht = 2 * full_wht_weight * full_mask_weight
+    total_wht_per_level = 2 * strip_wht + corner_wht + period_wht
+    total_wht = support_levels * total_wht_per_level
     corner_hist = histogram_product(short_hist, short_hist)
     strip_hist = histogram_product(short_hist, full_hist)
     period_hist = histogram_product(full_hist, full_hist)
@@ -242,6 +258,20 @@ def main() -> None:
             "dense_readout_gates": dense_readout,
             "average_gate_allowance_per_mask_record": (
                 (gate_budget - dense_readout) / total_mask_level_records
+            ),
+            "wht_scalar_array_charge_per_level": {
+                "corner": corner_wht,
+                "one_strip": strip_wht,
+                "period": period_wht,
+                "total_after_selector_decomposition": total_wht_per_level,
+            },
+            "wht_scalar_array_charge_all_levels": total_wht,
+            "remaining_after_wht_and_readout": (
+                gate_budget - total_wht - dense_readout
+            ),
+            "remaining_per_mask_record": (
+                (gate_budget - total_wht - dense_readout)
+                / total_mask_level_records
             ),
         },
         "scope": (

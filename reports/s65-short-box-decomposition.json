@@ -1722,7 +1722,16 @@
     "all_components_mask_level_records": 31740000,
     "gate_budget": 1138695161,
     "dense_readout_gates": 19845,
-    "average_gate_allowance_per_mask_record": 35.875088720856965
+    "average_gate_allowance_per_mask_record": 35.875088720856965,
+    "wht_scalar_array_charge_per_level": {
+      "corner": 161784,
+      "one_strip": 4315128,
+      "period": 100743160,
+      "total_after_selector_decomposition": 109535200
+    },
+    "wht_scalar_array_charge_all_levels": 657211200,
+    "remaining_after_wht_and_readout": 481464116,
+    "remaining_per_mask_record": 15.169001764335224
   },
   "scope": "Exact disjoint base-64 box cover of the short selector interval. No direct circuit below the gate ceiling is claimed."
 }

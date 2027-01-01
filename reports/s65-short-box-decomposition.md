@@ -94,6 +94,23 @@ mask-level records.  Against the p64 ceiling, after charging the dense
 `35,875088...` field gates per mask-level record.  That is the concrete
 per-record budget the direct contraction must meet; it is not yet proved.
 
+A one-scalar-array Walsh transform over the active mask bits is charged
+exactly by summing `a*2^a` over boxes with `a` active bits.  After the
+selector decomposition (`period + 2 strips + corner`), it costs:
+
+| Component | Walsh gates per level | Six levels |
+|---|---:|---:|
+| Corner | 161,784 | 970,704 |
+| One strip | 4,315,128 | 25,890,768 |
+| Period | 100,743,160 | 604,458,960 |
+| **Total** | **109,535,200** | **657,211,200** |
+
+Charging that transform and the dense readout leaves
+`481,464,116` gates, or `15.169001...` gates per mask-level record, for
+all K-law feature construction, scalar products, selector feeding and
+accumulation.  This assumes a single scalar mask array per support level;
+proving that one array suffices is part of the remaining contraction.
+
 The exact mask-popcount distributions per level are:
 
 ```text
