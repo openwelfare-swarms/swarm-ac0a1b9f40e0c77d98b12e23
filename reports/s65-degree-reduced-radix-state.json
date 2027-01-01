@@ -25,5 +25,14 @@
     9216,
     36864
   ],
+  "four_factor_companion_state_dimensions": [
+    1296,
+    20736,
+    331776,
+    5308416,
+    84934656,
+    1358954496
+  ],
+  "d64_four_factor_gate_excess": 220259335,
   "scope": "Exact degree-reduced homogeneous coordinate state on the cubic frame for six doubling levels; not a gate ledger."
 }

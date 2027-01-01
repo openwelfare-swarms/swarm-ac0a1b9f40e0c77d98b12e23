@@ -34,3 +34,25 @@ frame cubic and does not introduce a new relation or assumption.
 
 This is the finite radix state schedule that the recursive K transition
 must implement. It is not yet a complete gate ledger.
+
+One scalar frame shift requires the K companion pair
+`F(a+b), F(a-b)`, so a single scalar address carries a two-factor state
+of dimension `(3D)^2`. The four-form product therefore has the naive
+companion-state dimensions:
+
+| D | four-factor state |
+|---:|---:|
+| 2 | 1,296 |
+| 4 | 20,736 |
+| 8 | 331,776 |
+| 16 | 5,308,416 |
+| 32 | 84,934,656 |
+| 64 | **1,358,954,496** |
+
+At D=64 the dense companion state alone has 1,358,954,496 field words,
+already exceeding the full **1,138,695,161** gate by **220,259,335**
+even before any transition arithmetic. Therefore an explicit dense
+four-factor costate is impossible. The radix implementation must use
+the 81-entry output-state reduction or the sparse K support at the top
+level; this is the first concrete state-memory obstruction for the
+naive companion recurrence.
