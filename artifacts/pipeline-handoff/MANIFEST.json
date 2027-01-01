@@ -2,7 +2,7 @@
   "worker": "pipeline-heron",
   "task": "s66-pipeline-break-rho",
   "swarm": 8,
-  "frozen_cedar_commit": "41f28cc",
+  "frozen_cedar_commit": "4f79bf0",
   "worktree": "/home/majorplayer/Projects/owf-curve-research-worktrees/pipeline-heron",
   "handoff": {
     "path": "reports/PIPELINE-HANDOFF.md",
@@ -83,6 +83,46 @@
       "path": "artifacts/pipeline-handoff/cedar/draft/s62_puzzle70_orbit_interval.c",
       "bytes": 22144,
       "sha256": "624445c2f9fe0d21c18a41e01bc00750e9be9eddde17312f67ade522151f6e22"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/cedar/latest-4f79bf0/README.md",
+      "bytes": 446,
+      "sha256": "555eb7142c2b4cdefb92fff24a1168d0c83d146766079d84bce3aeffc2a4605f"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/cedar/latest-4f79bf0/reports/s65-degree-radix-k-transition.json",
+      "bytes": 4639,
+      "sha256": "23c07d425e8cf4ff39759a084418065ccb419772ead715b9bdcff59e67b65c9a"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/cedar/latest-4f79bf0/reports/s65-degree-radix-k-transition.md",
+      "bytes": 4669,
+      "sha256": "4f9c8629aee5597dfc87046519af1bdd8b2b14449fb5653aeed8ecb826263988"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/cedar/latest-4f79bf0/reports/s65-p67-radix-k-edge.md",
+      "bytes": 4943,
+      "sha256": "9c82adf7549bbe3bcf3ad403eb8173858b5349cb234246111c9835dc0a0b9458"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/cedar/latest-4f79bf0/reports/s65-sparse-top-state-count.json",
+      "bytes": 757,
+      "sha256": "c089071a1a8aff7d1ff9464176144e459e371d8e146846ed7c297e0f6e1b2773"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/cedar/latest-4f79bf0/reports/s65-sparse-top-state-count.md",
+      "bytes": 1175,
+      "sha256": "71adedec429be38126f262931f66f5affc76abcf1f68347f50966cfc34da9eb4"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/cedar/latest-4f79bf0/scripts/s65_degree_radix_k_transition.py",
+      "bytes": 12751,
+      "sha256": "77cbf6dd68fde333b9a91d10a6e067d3a313f69d58aa1783b8c71d807348cd16"
+    },
+    {
+      "path": "artifacts/pipeline-handoff/cedar/latest-4f79bf0/scripts/s65_sparse_top_state_count.py",
+      "bytes": 1836,
+      "sha256": "5527cf139d5852075c422159a4e9204bb903f3a7932d20e21090ef3f29c6a7f1"
     },
     {
       "path": "artifacts/pipeline-handoff/cedar/s65-p67-radix-k-edge.json",

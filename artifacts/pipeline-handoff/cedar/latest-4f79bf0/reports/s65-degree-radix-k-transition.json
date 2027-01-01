@@ -1,0 +1,181 @@
+{
+  "task": "s65-p64-final-coefficients",
+  "identity": "M=K_{:,2}(V2(F(a)),V2(F(b))) is F2(a-b)*F(a+b); therefore VD(F(a+b))=VD(M)/F2(a-b)^D and dVD(F(a+b))=dVD(M,dM)/(2*F2(a-b)^D).",
+  "p67_verification": {
+    "exhaustive": {
+      "1": {
+        "degree": 1,
+        "checked_transition_states": 85264,
+        "value_and_tangent_mismatches": 0
+      },
+      "2": {
+        "degree": 2,
+        "checked_transition_states": 85264,
+        "value_and_tangent_mismatches": 0
+      },
+      "4": {
+        "degree": 4,
+        "checked_transition_states": 85264,
+        "value_and_tangent_mismatches": 0
+      }
+    },
+    "sampled": {
+      "8": {
+        "degree": 8,
+        "checked_transition_states": 100,
+        "value_and_tangent_mismatches": 0
+      },
+      "16": {
+        "degree": 16,
+        "checked_transition_states": 100,
+        "value_and_tangent_mismatches": 0
+      },
+      "32": {
+        "degree": 32,
+        "checked_transition_states": 100,
+        "value_and_tangent_mismatches": 0
+      },
+      "64": {
+        "degree": 64,
+        "checked_transition_states": 100,
+        "value_and_tangent_mismatches": 0
+      }
+    }
+  },
+  "degree_edge_charges": {
+    "1": {
+      "degree": 1,
+      "monomials": 3,
+      "value_multiplies": 0,
+      "derivative_multiplies": 0,
+      "derivative_adds": 0,
+      "veronese_jet_gates": 0,
+      "scale_gates": 6,
+      "per_form": 171,
+      "four_form_edge": 684
+    },
+    "2": {
+      "degree": 2,
+      "monomials": 6,
+      "value_multiplies": 6,
+      "derivative_multiplies": 12,
+      "derivative_adds": 6,
+      "veronese_jet_gates": 24,
+      "scale_gates": 12,
+      "per_form": 201,
+      "four_form_edge": 804
+    },
+    "4": {
+      "degree": 4,
+      "monomials": 15,
+      "value_multiplies": 24,
+      "derivative_multiplies": 48,
+      "derivative_adds": 24,
+      "veronese_jet_gates": 96,
+      "scale_gates": 30,
+      "per_form": 291,
+      "four_form_edge": 1164
+    },
+    "8": {
+      "degree": 8,
+      "monomials": 45,
+      "value_multiplies": 84,
+      "derivative_multiplies": 168,
+      "derivative_adds": 84,
+      "veronese_jet_gates": 336,
+      "scale_gates": 90,
+      "per_form": 591,
+      "four_form_edge": 2364
+    },
+    "16": {
+      "degree": 16,
+      "monomials": 153,
+      "value_multiplies": 300,
+      "derivative_multiplies": 600,
+      "derivative_adds": 300,
+      "veronese_jet_gates": 1200,
+      "scale_gates": 306,
+      "per_form": 1671,
+      "four_form_edge": 6684
+    },
+    "32": {
+      "degree": 32,
+      "monomials": 561,
+      "value_multiplies": 1116,
+      "derivative_multiplies": 2232,
+      "derivative_adds": 1116,
+      "veronese_jet_gates": 4464,
+      "scale_gates": 1122,
+      "per_form": 5751,
+      "four_form_edge": 23004
+    },
+    "64": {
+      "degree": 64,
+      "monomials": 2145,
+      "value_multiplies": 4284,
+      "derivative_multiplies": 8568,
+      "derivative_adds": 4284,
+      "veronese_jet_gates": 17136,
+      "scale_gates": 4290,
+      "per_form": 21591,
+      "four_form_edge": 86364
+    }
+  },
+  "depth_edge_counts": {
+    "1": 441,
+    "2": 1521,
+    "3": 5776,
+    "4": 23104,
+    "5": 92416,
+    "6": 369664
+  },
+  "ordered_tree_nodes": {
+    "0": 169,
+    "1": 441,
+    "2": 1521,
+    "3": 5776,
+    "4": 23104,
+    "5": 92416,
+    "6": 369664
+  },
+  "degree_schedules": {
+    "nominal": {
+      "degrees": {
+        "1": 32,
+        "2": 16,
+        "3": 8,
+        "4": 4,
+        "5": 2,
+        "6": 1
+      },
+      "edge_gates": 388011288
+    },
+    "upper": {
+      "degrees": {
+        "1": 64,
+        "2": 32,
+        "3": 16,
+        "4": 8,
+        "5": 4,
+        "6": 2
+      },
+      "edge_gates": 571082328
+    }
+  },
+  "p64_upper_ledger": {
+    "charged_stages": {
+      "degree_weighted_edges_upper_schedule": 571082328,
+      "leaf_value_and_four_separate_variations": 169675776,
+      "leaf_selector_weighting": 149713920,
+      "tree_accumulation": 149713515,
+      "root_frame_initialization": 42917888,
+      "unrolled_addressing": 15778912,
+      "final_405_postprocessing": 20000,
+      "shared_constants_and_inverse": 1000000
+    },
+    "total_charged_gates": 1099902339,
+    "gate": 1138695161,
+    "margin": 38792822
+  },
+  "scope": "The degree-D transition is executed on p67 for all 85,264 states at D=1,2,4 and on 100 sampled states at each of D=8,16,32,64. The upper p64 ledger charges the corrected 369,664-leaf ordered Walsh tree, with one extra degree-doubling level at every depth. It is post-H0 transform arithmetic and still fits below the gate. The root H0 cell data-generation circuit is not supplied by this ledger."
+}

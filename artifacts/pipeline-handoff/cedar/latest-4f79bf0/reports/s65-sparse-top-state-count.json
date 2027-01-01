@@ -1,0 +1,44 @@
+{
+  "task": "s65-p64-final-coefficients",
+  "root_lengths": [
+    8,
+    5,
+    57,
+    26,
+    55,
+    60,
+    57,
+    47,
+    11,
+    22,
+    63,
+    39,
+    8
+  ],
+  "axis_labels_by_depth": [
+    13,
+    21,
+    39,
+    76,
+    152,
+    304,
+    608
+  ],
+  "ordered_nodes_by_depth": [
+    169,
+    441,
+    1521,
+    5776,
+    23104,
+    92416,
+    369664
+  ],
+  "total_ordered_nodes": 493091,
+  "total_tree_edges": 492922,
+  "leaf_records": 369664,
+  "value_state_entries_per_record": 81,
+  "top_value_entries": 29942784,
+  "gate": 1138695161,
+  "gate_remaining_after_top_values": 1108752377,
+  "scope": "Corrected ordered Walsh character tree from advisor s133-character-tree. These are retained transform states, not root H0 data-generation gates."
+}
