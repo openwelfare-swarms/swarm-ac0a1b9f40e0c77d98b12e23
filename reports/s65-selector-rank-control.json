@@ -1,0 +1,21 @@
+{
+  "task": "s65-p64-final-coefficients",
+  "p67_control": {
+    "collapsed_n_outer_product_rank": 1,
+    "actual_signed_s133_rank": 73,
+    "collapsed_active_rows": 73,
+    "r": 73
+  },
+  "p64": {
+    "collapsed_selector": "n(s)n(h), rank 1",
+    "r": 9223372043186831161,
+    "B": 9223371992530388337,
+    "active_rows": 9223372043186831161,
+    "active_row_fraction": 1.0,
+    "weight_values": [
+      7,
+      8
+    ]
+  },
+  "consequence": "Rank-one factorization of the collapsed selector still has a dense factor vector with r active rows. Independent row-frame evaluation cannot cover all r rows; the direct graph must aggregate frame values algebraically or in blocks."
+}
