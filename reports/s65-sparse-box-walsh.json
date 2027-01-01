@@ -1,0 +1,43 @@
+{
+  "task": "s65-p64-final-coefficients",
+  "control_bits": 6,
+  "separate_dot": 7517822909181561223,
+  "sparse_dot": 7517822909181561223,
+  "mismatches": 0,
+  "sparse_support_size": 4,
+  "output_sha256": "7b3d967201f764ca2c20ed3463bbbfee80d8648dfb8298f64f468b71f9046c68",
+  "box_support_distribution": {
+    "short_axis": {
+      "1": 2,
+      "2": 4
+    },
+    "full_axis": {
+      "1": 3,
+      "2": 4
+    },
+    "corner": {
+      "1": 4,
+      "2": 16,
+      "4": 16
+    },
+    "strip": {
+      "1": 6,
+      "2": 20,
+      "4": 16
+    },
+    "period": {
+      "1": 9,
+      "2": 24,
+      "4": 16
+    }
+  },
+  "gate_comparison_22bit_scalar": {
+    "full_three_sweep_convolution": 285212672,
+    "sparse_support_1": 8388609,
+    "sparse_support_2": 16777218,
+    "sparse_support_4": 33554436,
+    "saving_support_1": 276824063,
+    "saving_support_4": 251658236
+  },
+  "scope": "Exact scalar convolution control. Polynomial-record and K-law costs must still be charged; the support claim is about the selector-mask functional."
+}
