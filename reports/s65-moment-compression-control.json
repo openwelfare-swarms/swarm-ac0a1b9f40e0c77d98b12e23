@@ -1,0 +1,14 @@
+{
+  "task": "s65-p64-final-coefficients",
+  "control": "p67-r73-full-plane",
+  "moment_entries": 1296,
+  "symmetry_grade_support_upper_bound": 217,
+  "actual_nonzero_support": 193,
+  "support_sha256": "ee0bc68f6334fa603c4dcef97e3bb70c71af89b18aed8a85b7ebd811c7c78e29",
+  "pair_unfolding_ranks_36x36": {
+    "(0, 1, 2, 3)": 25,
+    "(0, 2, 1, 3)": 25,
+    "(0, 3, 1, 2)": 25
+  },
+  "scope": "The equal-character scalar symmetry cuts the 1296-entry quadratic moment tensor to at most 217 coordinates (193 in the p67 control). Pair unfoldings have rank 25. This is a structural compression of the full-period moment, not a field-gate construction."
+}

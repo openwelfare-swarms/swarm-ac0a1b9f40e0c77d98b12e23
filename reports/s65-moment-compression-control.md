@@ -1,0 +1,33 @@
+# s65-moment-compression-control
+
+**Status: p67 exact support/rank control. Equal-character scalar symmetry
+cuts the 1,296-entry degree-two moment tensor to at most 217 candidate
+coordinates (193 nonzero in the p67 control); each pair unfolding has
+rank 25.**
+
+The full-period moment tensor is
+
+```text
+M[a,b,c,d] = sum_(s,h) product_i V2(F3(L_i(s,h)))[component_i].
+```
+
+Each quadratic component has a `Z/2 x Z/3` character grade.  Only
+quadruples with total grade `(0,0)` can survive the scalar symmetry.
+There are **217** such quadruples among 1,296.  In the executed p67
+full-plane control exactly **193** are nonzero.
+
+All three pairings into `6^2 x 6^2 = 36 x 36` unfoldings have rank
+**25**, further below their full matrix rank limit.
+
+Thus the full-period quadratic moment can be compressed structurally by
+at least `1296/217 = 5.97x` from symmetry alone, and by `1296/193 =
+6.71x` at the p67 control.  This is a representation reduction; the
+direct graph must still derive the surviving coordinates.
+
+Reproduction:
+
+```sh
+PYTHONPATH=scripts:artifacts/prime-field-formal-source \
+/home/majorplayer/Projects/owf-curve-setup/.venv/bin/python -B \
+  scripts/s65_moment_compression_control.py
+```
