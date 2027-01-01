@@ -1,0 +1,19 @@
+{
+  "task": "s65-p64-final-coefficients",
+  "control_bits": 6,
+  "separate_dot": 5005146802291079998,
+  "fused_dot": 5005146802291079998,
+  "mismatches": 0,
+  "output_sha256": "13685d650639c3a850a7676414ef9f135a0c19248297b19dae014c8fc5548a83",
+  "bits22_ledger": {
+    "separate_three_sweeps": 289406975,
+    "tensor_walsh_products": 4194303,
+    "fused_two_sweeps_plus_tensor_what": 201326590,
+    "saving": 88080385,
+    "archived_13_sweeps": 1199570944,
+    "route_after_one_fusion": 1111490559,
+    "ceiling": 1138695161,
+    "margin_before_readout": 27204602,
+    "margin_after_19845_readout": 27184757
+  }
+}
