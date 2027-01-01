@@ -22,10 +22,12 @@ so this fixes the singleton orbit `(2,2,2,2)` and leaves only **two**
 unknown complete-period value-orbits.
 
 The six-point support and fourfold stabilizer characters match exactly
-at both primes.  The p15 fixture (`p=16477,r=16693`) is an observed
-counterexample to universality: its coordinate 80 evaluates to `1`, not
-`8238 = (p-1)/2`.  Thus the half law is specific to the p67/p313 fixture
-geometry, not a universal identity over all curves/frames.
+at both primes.  The p15 fixture (`p=16477,r=16693`) has a different
+recovered K tensor and evaluates coordinate 80 to `1`, not
+`8238 = (p-1)/2`.  Thus the half law is not universal over all admissible
+K tensors.  Holding the exact signed p64 K tensor fixed, the four-prime
+control in `s65-universal-K-small-family` recovers the half law in both
+nondegenerate cubic classes.
 
 For the target family it still reduces the complete-period value
 problem to the remaining two scalars:

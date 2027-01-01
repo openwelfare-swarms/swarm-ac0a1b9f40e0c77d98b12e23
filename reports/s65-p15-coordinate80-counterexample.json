@@ -3,7 +3,89 @@
   "p": 16477,
   "r": 16693,
   "coordinate80": 1,
+  "ten_universal_candidate_patterns": [
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      0,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      0
+    ],
+    [
+      0,
+      2,
+      0,
+      2
+    ],
+    [
+      0,
+      2,
+      2,
+      0
+    ],
+    [
+      2,
+      0,
+      0,
+      2
+    ],
+    [
+      2,
+      0,
+      2,
+      0
+    ],
+    [
+      2,
+      2,
+      2,
+      2
+    ]
+  ],
+  "ten_pattern_values": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+  ],
+  "degenerate_value_support": [
+    [
+      2,
+      2,
+      2,
+      2
+    ]
+  ],
   "half_p_minus_one": 8238,
-  "wall_seconds": 14.629449600004591,
-  "scope": "Executed p15 counterexample: coordinate80 is 1 rather than (p-1)/2. The half law observed at p67 and p313 is therefore not universal over all admissible fixtures."
+  "wall_seconds": 42.13599609999801,
+  "scope": "Executed p15 counterexample: among the ten universal support candidates only (2,2,2,2) is nonzero, equal to 1 rather than (p-1)/2. The complete-period value vector is the coordinate-80 basis vector."
 }

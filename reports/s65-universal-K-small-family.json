@@ -1,0 +1,172 @@
+{
+  "task": "s65-p64-final-coefficients",
+  "controls": [
+    {
+      "p": 61,
+      "r": 61,
+      "class_witnesses_c_d": [
+        [
+          2,
+          19
+        ],
+        [
+          8,
+          22
+        ],
+        [
+          14,
+          13
+        ]
+      ],
+      "vector_s0000_s0111_s2222": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          50,
+          22,
+          30
+        ],
+        [
+          11,
+          39,
+          30
+        ]
+      ],
+      "coordinatewise_class_sum_mod_p": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "p": 67,
+      "r": 73,
+      "class_witnesses_c_d": [
+        [
+          1,
+          12
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      "vector_s0000_s0111_s2222": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          27,
+          13,
+          33
+        ],
+        [
+          40,
+          54,
+          33
+        ]
+      ],
+      "coordinatewise_class_sum_mod_p": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "p": 139,
+      "r": 163,
+      "class_witnesses_c_d": [
+        [
+          1,
+          18
+        ],
+        [
+          2,
+          22
+        ],
+        [
+          4,
+          31
+        ]
+      ],
+      "vector_s0000_s0111_s2222": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          56,
+          27,
+          69
+        ],
+        [
+          83,
+          112,
+          69
+        ]
+      ],
+      "coordinatewise_class_sum_mod_p": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "p": 163,
+      "r": 139,
+      "class_witnesses_c_d": [
+        [
+          1,
+          50
+        ],
+        [
+          4,
+          20
+        ],
+        [
+          14,
+          9
+        ]
+      ],
+      "vector_s0000_s0111_s2222": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          43,
+          77,
+          81
+        ],
+        [
+          120,
+          86,
+          81
+        ]
+      ],
+      "coordinatewise_class_sum_mod_p": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "p64_normalized_c_d": [
+    3554029309073493841,
+    8637297809212148540
+  ],
+  "p64_is_nondegenerate_class": true,
+  "p64_predicted_S2222": 4611686018927389401,
+  "scope": "Executed controls use the exact signed p64 K lift, the fixed cubic, and orthogonal normalized forms. They prove three class vectors with zero coordinatewise sum on each control and identify the p64 forms as nondegenerate. S0000 and S0111 remain to be derived."
+}
