@@ -1,0 +1,22 @@
+{
+  "task": "s65-p64-final-coefficients",
+  "p": 9223372037854778803,
+  "r": 9223372043186831161,
+  "K_nonzero": 48,
+  "K_column_slice_costs": [
+    39,
+    39,
+    40
+  ],
+  "feature_gates_per_state": 21,
+  "K_calls_per_bit": 6,
+  "K_gates_per_bit": 240,
+  "extraction_gates_per_bit": 12,
+  "gates_per_bit": 294,
+  "bit_length": 64,
+  "gates_per_frame_value_and_tangent": 18816,
+  "remaining_setup_margin": 4423756,
+  "shared_inverse_allowance": 1000,
+  "max_frame_points_after_shared_inverse": 235,
+  "scope": "Montgomery-ladder K-law evaluation of one frame value and tangent pair uses six K column slices of at most 40 gates per bit. The count assumes the pivot inverse of F(1) is shared. It closes frame preparation only when the final contraction needs at most 235 distinct frame points."
+}
