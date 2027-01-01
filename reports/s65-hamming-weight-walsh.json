@@ -1,0 +1,21 @@
+{
+  "task": "s65-p64-final-coefficients",
+  "control_bits": 6,
+  "control_rows": 7,
+  "control_coefficients": 49,
+  "closed_rows": 23,
+  "closed_coefficients": 529,
+  "nonzero_coefficients": 500,
+  "table_sha256": "4fdbeba27d2382703c6005f5148cb87f326bbd5d879eadd2448a790b062e1e51",
+  "closed_walsh_setup_charge": 529,
+  "bits22_ledger": {
+    "sweep": 92274688,
+    "archived_13_sweeps": 1199570944,
+    "saving_vs_tensor_what": 92274159,
+    "previous_saving": 88080385,
+    "extra_saving": 4193774,
+    "route_total": 1107296785,
+    "margin_before_readout": 31398376,
+    "margin_after_19845_readout": 31378531
+  }
+}
