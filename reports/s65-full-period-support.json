@@ -1,0 +1,36 @@
+{
+  "task": "s65-p64-final-coefficients",
+  "p64": {
+    "matrices": 24,
+    "total_objects": 405,
+    "returning_orbits": 19,
+    "zero_orbits": 89,
+    "value_support_upper_bound": 6,
+    "value_independent_orbits": 3,
+    "derivative_support_upper_bound": 64,
+    "derivative_independent_orbits": 16,
+    "total_support_upper_bound": 70,
+    "total_independent_scalars": 19
+  },
+  "p67_control": {
+    "matrices": 24,
+    "total_objects": 405,
+    "returning_orbits": 19,
+    "zero_orbits": 89,
+    "value_support_upper_bound": 6,
+    "value_independent_orbits": 3,
+    "derivative_support_upper_bound": 64,
+    "derivative_independent_orbits": 16,
+    "total_support_upper_bound": 70,
+    "total_independent_scalars": 19,
+    "direct_channel_supports": [
+      6,
+      16,
+      16,
+      16,
+      16
+    ],
+    "direct_total_support": 70
+  },
+  "scope": "Complete-period only. The 24-element stabilizer leaves at most70 nonzero value+variation coordinates in19 independent orbits for both p64 and the executed p67 control."
+}
