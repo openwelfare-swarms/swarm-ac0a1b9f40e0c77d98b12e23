@@ -111,6 +111,26 @@ has nine components per high-digit block and does not share its column
 space with the other block. The next target is the K transition that
 constructs these nine-state block factors for p64.
 
+Because each block’s 9-by-9 value submatrix has full rank 9, all
+variation entries are fixed linear functions of those value entries.
+For both high-digit blocks the script constructs maps
+
+```text
+L_q : F_p^9  -> F_p^18  (variation rows)
+R_q : F_p^18 -> F_p^9   (variation columns)
+```
+
+and verifies exactly
+
+```text
+completed 27x27 block = [I_9; L_q] * value_9x9 * [I_9, R_q].
+```
+
+The row maps have 161 and 162 nonzero entries; the column maps have
+161 and 158. Hence a child block needs to carry only its **9×9 value
+matrix (81 entries)**, not the full 405-output state. The fixed maps
+recover every derivative channel after aggregation.
+
 Reproduction:
 
 ```sh

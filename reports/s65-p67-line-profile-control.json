@@ -25,6 +25,38 @@
   "infinity_direction_completion_rank": 6,
   "high_digit_completed_column_shared_rank": 18,
   "high_digit_completed_row_shared_rank": 18,
+  "high_digit_derivative_row_maps": [
+    {
+      "shape": [
+        18,
+        9
+      ],
+      "nonzero": 161
+    },
+    {
+      "shape": [
+        18,
+        9
+      ],
+      "nonzero": 162
+    }
+  ],
+  "high_digit_derivative_column_maps": [
+    {
+      "shape": [
+        9,
+        18
+      ],
+      "nonzero": 161
+    },
+    {
+      "shape": [
+        9,
+        18
+      ],
+      "nonzero": 158
+    }
+  ],
   "high_digit_right_factor_ranks": [
     9,
     9

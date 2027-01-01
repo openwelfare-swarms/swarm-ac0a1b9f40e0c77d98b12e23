@@ -465,6 +465,53 @@ def main() -> None:
             axis=1,
         )
     )
+    derivative_row_maps = []
+    derivative_column_maps = []
+    for matrix in completed_high_digit_matrices:
+        value_block = matrix[:9, :9].copy()
+        augmented = np.concatenate(
+            [value_block, np.eye(9, dtype=np.int64)], axis=1
+        ) % P
+        for column in range(9):
+            pivot = next(
+                index
+                for index in range(column, 9)
+                if augmented[index, column]
+            )
+            augmented[[column, pivot]] = augmented[[pivot, column]]
+            augmented[column] = (
+                augmented[column]
+                * pow(int(augmented[column, column]), -1, P)
+            ) % P
+            for index in range(9):
+                if index != column and augmented[index, column]:
+                    augmented[index] = (
+                        augmented[index]
+                        - augmented[index, column] * augmented[column]
+                    ) % P
+        inverse_value = augmented[:, 9:]
+        row_map = matrix[9:, :9] @ inverse_value % P
+        column_map = inverse_value @ matrix[:9, 9:] % P
+        row_expander = np.concatenate(
+            [
+                np.eye(9, dtype=np.int64),
+                row_map,
+            ],
+            axis=0,
+        )
+        column_expander = np.concatenate(
+            [
+                np.eye(9, dtype=np.int64),
+                column_map,
+            ],
+            axis=1,
+        )
+        assert np.array_equal(
+            row_expander @ value_block @ column_expander % P,
+            matrix,
+        )
+        derivative_row_maps.append(row_map)
+        derivative_column_maps.append(column_map)
     left_factors = []
     right_factors = []
     left_inverses = []
@@ -690,6 +737,20 @@ def main() -> None:
         ),
         "high_digit_completed_column_shared_rank": shared_column_rank,
         "high_digit_completed_row_shared_rank": shared_row_rank,
+        "high_digit_derivative_row_maps": [
+            {
+                "shape": list(matrix.shape),
+                "nonzero": int(np.count_nonzero(matrix)),
+            }
+            for matrix in derivative_row_maps
+        ],
+        "high_digit_derivative_column_maps": [
+            {
+                "shape": list(matrix.shape),
+                "nonzero": int(np.count_nonzero(matrix)),
+            }
+            for matrix in derivative_column_maps
+        ],
         "high_digit_right_factor_ranks": [
             rank_mod_prime(matrix) for matrix in right_factors
         ],
