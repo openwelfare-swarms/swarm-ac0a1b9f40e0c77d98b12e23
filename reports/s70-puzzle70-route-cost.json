@@ -1,0 +1,164 @@
+{
+  "probe": {
+    "comparison": {
+      "h0_lower_bound_above_budget": true,
+      "h0_lower_bound_gap_log2": 103.71318079337516,
+      "h0_scaled_above_budget": true,
+      "h0_scaled_gap_log2": 114.14154097316947,
+      "post_h0_interval_below_budget": true,
+      "post_h0_interval_log2": 20.566781529196646
+    },
+    "conclusion": {
+      "reason": "The post-H0 character tree for the exact 70-bit interval selector costs 1553167 field ops (log2 20.567), which is below the measured 2^34.287 budget.  The H0 input sum is over I x I pairs with I=2^69; explicit enumeration costs at least I^2=2^138 (log2 138.0), and the committed p64 reference scales to about 2^148.428.  No sublinear H0 aggregator is supplied by the current formulation or the inspected GLN mechanisms.",
+      "status": "current formulation cannot beat budget without a sublinear H0 aggregator"
+    },
+    "h0_costs": {
+      "explicit_lower_bound_log2": 138.0,
+      "explicit_lower_bound_one_op_per_pair": "348449143727040986586495598010130648530944",
+      "full_period_scaled_reference_log2": 522.4283601797944,
+      "scaled_reference": "40847743992898842816387009771127626633118958527094346343219215210377798073580519424/85070591847040420463292169728720607921",
+      "scaled_reference_log2": 148.4283601797943
+    },
+    "instance": {
+      "budget_log2": 34.286819206624834,
+      "budget_updates": 20958540544,
+      "interval": [
+        "590295810358705651712",
+        "1180591620717411303424"
+      ],
+      "interval_pairs": "348449143727040986586495598010130648530944",
+      "interval_pairs_log2": 138.0,
+      "interval_size": "590295810358705651712",
+      "p": "115792089237316195423570985008687907853269984665640564039457584007908834671663",
+      "r": "115792089237316195423570985008687907852837564279074904382605163141518161494337"
+    },
+    "interval_tree": {
+      "axis_labels_by_depth": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        4,
+        8
+      ],
+      "leaves": 64,
+      "ordered_nodes_by_depth": [
+        1,
+        1,
+        1,
+        1,
+        4,
+        16,
+        64
+      ],
+      "root_boxes": 1,
+      "root_lengths": [
+        8
+      ],
+      "stages": {
+        "addressing": 2816,
+        "degree_weighted_edges_upper_schedule": 195588,
+        "final_postprocessing": 20000,
+        "leaf_selector_weighting": 25920,
+        "leaf_value_and_four_separate_variations": 29376,
+        "root_frame_initialization": 253952,
+        "shared_constants_and_inversions": 1000000,
+        "tree_accumulation": 25515
+      },
+      "total": 1553167,
+      "total_nodes": 88
+    },
+    "p64_control": {
+      "ceiling": 1138695161,
+      "h0_explicit": "117227276141327195962565270095333650830921",
+      "h0_explicit_log2": 136.42836018177522,
+      "h0_per_pair": "117227276141327195962565270095333650830921/85070591847040420463292169728720607921",
+      "h0_per_pair_float": 1378.0000067720875,
+      "post_h0_ledger": 1099902339,
+      "post_h0_ledger_log2": 30.034728285649578,
+      "r": "9223372043186831161",
+      "r_squared": "85070591847040420463292169728720607921",
+      "tree": {
+        "axis_labels_by_depth": [
+          13,
+          21,
+          39,
+          76,
+          152,
+          304,
+          608
+        ],
+        "leaves": 369664,
+        "ordered_nodes_by_depth": [
+          169,
+          441,
+          1521,
+          5776,
+          23104,
+          92416,
+          369664
+        ],
+        "root_boxes": 169,
+        "root_lengths": [
+          8,
+          5,
+          57,
+          26,
+          55,
+          60,
+          57,
+          47,
+          11,
+          22,
+          63,
+          39,
+          8
+        ],
+        "stages": {
+          "addressing": 15778912,
+          "degree_weighted_edges_upper_schedule": 571082328,
+          "final_postprocessing": 20000,
+          "leaf_selector_weighting": 149713920,
+          "leaf_value_and_four_separate_variations": 169675776,
+          "root_frame_initialization": 42917888,
+          "shared_constants_and_inversions": 1000000,
+          "tree_accumulation": 149713515
+        },
+        "total": 1099902339,
+        "total_nodes": 493091
+      }
+    },
+    "selector": {
+      "base": 64,
+      "checks": {
+        "2^69_equals_8_times_64^11": true,
+        "2^70_equals_16_times_64^11": true,
+        "digit_range": [
+          8,
+          16
+        ],
+        "lower_digits_free": 11,
+        "selector_size_equals_interval": true,
+        "weight": 1
+      },
+      "digit_range": [
+        8,
+        16
+      ],
+      "lower_digits_free": 11,
+      "note": "The interval is a single base-64 digit range 8..15 at position 11; the lower 11 digits are free.",
+      "position": 11,
+      "size": "590295810358705651712"
+    }
+  },
+  "receipt": {
+    "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 scripts/s70_puzzle70_route_cost.py",
+    "generated_at_epoch": 1798865658,
+    "peak_rss_kib": 18924,
+    "platform": "Linux-7.3.6-arch1-2-x86_64-with-glibc2.44",
+    "python": "3.14.10 (main, Nov  4 2026, 18:21:50) [GCC 16.2.1 20260810]",
+    "script_sha256": "647699f8617cbdaabafa844644db3ce507869d2b5e3cc003ac9c5140913fa7ed",
+    "wall_seconds": 0.05049709999002516
+  }
+}
