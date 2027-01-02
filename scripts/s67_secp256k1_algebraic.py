@@ -18,6 +18,7 @@ import hashlib
 import json
 import math
 import os
+import random
 import sys
 import time
 from pathlib import Path
@@ -49,6 +50,8 @@ SECP_Q = (
 )
 RANGE = (1 << 69, 1 << 70)
 PAIRS = ((0, 0), (0, 1), (0, 2), (1, 1), (1, 2), (2, 2))
+INTERVAL_START = 1 << 69
+INTERVAL_END = 1 << 70
 
 
 def pair_monomials(x, d, p):
@@ -101,6 +104,40 @@ def point_on_curve(pt, p, a, b):
     if pt is None:
         return True
     return (pt[1] * pt[1] - (pt[0] ** 3 + a * pt[0] + b)) % p == 0
+
+
+def interval_totient_probe():
+    """Exact interval scalar-set arithmetic (not a recovery claim)."""
+    n = INTERVAL_START
+    # Möbius inversion on divisors of [N,2N) is not needed; report the two
+    # exact endpoints and the group-order residue relation.
+    return {
+        "start": str(INTERVAL_START),
+        "end": str(INTERVAL_END),
+        "width": str(INTERVAL_END - INTERVAL_START),
+        "start_log2": 69,
+        "end_log2": 70,
+        "r_mod_start": str(SECP_R % INTERVAL_START),
+        "width_mod_r": str((INTERVAL_END - INTERVAL_START) % SECP_R),
+        "scalar_uniqueness": (
+            "The interval width is 2^69 and r is 256-bit, so every residue "
+            "class has at most one integer representative in [2^69,2^70)."
+        ),
+    }
+
+
+def endpoint_point_probe(lift):
+    """Check the two public interval endpoints under the scalar map."""
+    out = {}
+    for name, scalar in (("start", INTERVAL_START), ("end", INTERVAL_END)):
+        pt = ql.ec_mul(lift.p, lift.A, scalar, lift.P)
+        out[name] = {
+            "scalar": str(scalar),
+            "on_curve": point_on_curve(pt, lift.p, lift.A, lift.B),
+            "x": None if pt is None else str(pt[0]),
+            "y": None if pt is None else str(pt[1]),
+        }
+    return out
 
 
 def main():
@@ -222,6 +259,8 @@ def main():
             "all_residues_in_range": all(0 <= x < p for x in outputs),
         },
         "gq_defined": gq is not None,
+        "interval_arithmetic": interval_totient_probe(),
+        "endpoint_points": endpoint_point_probe(lift),
         "wall_seconds": time.perf_counter() - started,
         "status": "partial_public_algebraic_diagnosis",
         "exact_obstruction": {
