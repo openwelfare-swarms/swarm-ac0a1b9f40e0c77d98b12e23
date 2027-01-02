@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Puzzle #70 Selector Speedup — Experiment Analysis Outline</title>
+<style>
+body{font-family:Georgia,serif;max-width:900px;margin:2rem auto;padding:0 1rem;color:#002715;background:#fff;line-height:1.45}
+h1,h2{color:#1a703a} code{font-family:ui-monospace,monospace;background:#f3f3f3;padding:0 .2rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0} th,td{border:1px solid #999;padding:.35rem .5rem;vertical-align:top}
+.small{font-size:.9rem;color:#444} .claim{background:#eef7f0;border-left:4px solid #1a703a;padding:.7rem 1rem}
+</style>
+</head>
+<body>
+<h1>Puzzle #70 Selector Speedup — Experiment Analysis Outline</h1>
+<p class="small">Worker <code>gln-researcher-70</code> · OpenWelfare run 8 · commit <code>a22b15e</code> · 2027-01-02</p>
+
+<div class="claim">
+<strong>Claimed speedup.</strong> The exact 70-bit interval selector
+<code>[2^69,2^70) = [8·64^11, 16·64^11)</code> reduces the post-<code>H_0</code>
+character-tree cost from <code>1,099,902,339</code> (p64 full-period control) to
+<code>1,553,167</code field operations: <strong>708.17×</strong>. Restricting
+the <code>H_0</code> explicit reference from the full period to the exact
+interval reduces the pair count from <code>r^2</code to <code>I^2=2^138</code>:
+<strong>2^374×</strong> against the scaled full-period reference
+(<code>2^522.428 → 2^148.428</code>).
+</div>
+
+<h2>1. Objective and baseline</h2>
+<p>Real secp256k1 Puzzle #70: scalar interval <code>[2^69,2^70)</code>.
+Measured plain-affine baseline: <code>20,958,540,544</code> updates
+(<code>2^34.287</code>), <code>735.098 s</code>. The p64 finite-ring route is a
+control only; its committed post-<code>H_0</code> ledger is
+<code>1,099,902,339</code>.</p>
+
+<h2>2. Exact selector</h2>
+<p><code>[2^69,2^70) = [8·64^11, 16·64^11)</code>. In base 64 this is a single
+digit range <code>8..15</code> at position <code>11</code>, with the lower
+<code>11</code> digits free and weight <code>1</code>. The selector size is
+exactly <code>2^69</code>.</p>
+
+<h2>3. Post-<code>H_0</code> character tree</h2>
+<table>
+<tr><th>Quantity</th><th>p64 control</th><th>Puzzle #70 interval</th></tr>
+<tr><td>Root lengths</td><td>13 roots</td><td>one root length 8</td></tr>
+<tr><td>Ordered leaves</td><td>369,664</td><td>64</td></tr>
+<tr><td>Post-<code>H_0</code> field ops</td><td>1,099,902,339</td><td>1,553,167</td></tr>
+<tr><td>log2</td><td>30.035</td><td>20.567</td></tr>
+</table>
+<p>The same stage model reproduces the committed p64 ledger exactly, so the
+708.17× reduction is attributable to the selector/root-length change.</p>
+
+<h2>4. <code>H_0</code> input cost</h2>
+<p><code>H_0 = sum_{s,h in I} E(s,h)</code> with <code>I=2^69</code>:
+<code>I^2 = 2^138</code> ordered pairs. Explicit lower bound
+<code>2^138</code> (gap <code>2^103.713</code> over budget). The committed
+p64 reference scales to <code>≈2^148.428</code> (gap
+<code>2^114.142</code>). The full-period reference scales to
+<code>≈2^522.428</code>.</p>
+
+<h2>5. External comparables</h2>
+<ul>
+<li>Pollard rho/kangaroo: <code>~2^35.5</code> expected, measured
+<code>2^34.287</code>; this is the baseline to beat.</li>
+<li>Semaev summation polynomials: full-group point decomposition; no
+sub-<code>2^34</code> algorithm at this interval.</li>
+<li>Gaudry/Diem index calculus: heuristic <code>L_p[1/2]</code> on the full
+256-bit group; the 70-bit interval rho is cheaper.</li>
+<li>GLV endomorphism: speeds scalar multiplication, not interval search;
+<code>lambda</code> maps the interval out of itself.</li>
+</ul>
+
+<h2>6. Status</h2>
+<p><strong>Claimed speedup:</strong> 708.17× in the post-<code>H_0</code>
+character tree; 2^374× in the <code>H_0</code> explicit-reference restriction.
+<strong>Remaining limitation:</strong> explicit <code>H_0</code> is still
+<code>2^138</code>, so no end-to-end rho-beating claim is made yet. The next
+intervention is a sublinear <code>H_0</code> aggregator.</p>
+
+<h2>7. Artifacts</h2>
+<ul>
+<li><code>scripts/s70_puzzle70_route_cost.py</code></li>
+<li><code>reports/s70-puzzle70-route-cost.json</code></li>
+<li><code>research/PUZZLE70-ROUTE-OR-OBSTRUCTION.md</code></li>
+<li><code>reports/PUZZLE70-EXPERIMENT-ANALYSIS.docx</code></li>
+<li><code>research/GLN-PUZZLE70-BLUEPRINT.md</code></li>
+</ul>
+</body>
+</html>

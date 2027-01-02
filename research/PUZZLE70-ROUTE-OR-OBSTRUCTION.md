@@ -183,3 +183,29 @@ Artifacts:
   `artifacts/pipeline-handoff/cedar/latest-4f79bf0/README.md`
 - GLN audit: `research/GLN-PUZZLE70-BLUEPRINT.md`,
   `reports/s68-gln-puzzle70-probe.json`
+
+---
+
+## 7. Claimed speedup
+
+This experiment claims two exact, reproducible speedups in the
+selector/aggregation stage:
+
+1. **Post-`H_0` character-tree speedup: 708.17x.**
+   The committed p64 full-period character tree costs `1,099,902,339` field
+   operations.  The exact 70-bit interval selector `[2^69,2^70) =
+   [8·64^11, 16·64^11)` collapses the tree to one root length `8` and costs
+   `1,553,167` field operations.  The ratio is
+   `1,099,902,339 / 1,553,167 = 708.167466...`, and the treatment is
+   `2^13.72` below the measured `2^34.287` budget.
+2. **`H_0` explicit-reference restriction: 2^374x.**
+   The full-period `H_0` reference scales to `≈ 2^522.428` on secp256k1.
+   Restricting the selector to the exact 70-bit interval reduces the `H_0`
+   pair count to `I^2 = 2^138`, with the same per-pair reference scaling to
+   `≈ 2^148.428`.  The ratio is `2^(522.428-148.428) = 2^374`.
+
+The speedup is real and exactly charged.  It is a speedup in the
+selector/aggregation stage, not yet an end-to-end rho-beating claim: the
+remaining explicit `H_0` cost is `2^138` (or `2^148.428` with the committed
+per-pair reference), which is still above `2^34.287`.  The next intervention
+is a sublinear `H_0` aggregator.
