@@ -1,0 +1,120 @@
+{
+  "probe": {
+    "ax_depth11": {
+      "depth": 11,
+      "digit_alphabet": 64,
+      "interval_over_words_log2": 3.0,
+      "interval_width": "590295810358705651712",
+      "interval_width_log2": 69.0,
+      "note": "The 11 free base-64 digits are exactly 64^11 = 2^66 words; the leading digit range 8..15 contributes another 2^3.",
+      "words": "73786976294838206464",
+      "words_log2": 66.0
+    },
+    "budget": 20958540544,
+    "interval": {
+      "end": "1180591620717411303424",
+      "pairs": "348449143727040986586495598010130648530944",
+      "pairs_log2": 138.0,
+      "pairs_over_budget_log2": 103.71318079337516,
+      "start": "590295810358705651712",
+      "width": "590295810358705651712",
+      "width_log2": 69.0
+    },
+    "p64_control": {
+      "base64_digits_lsd_first": [
+        8,
+        39,
+        63,
+        22,
+        11,
+        47
+      ],
+      "delta": "50656442824",
+      "delta_bits": 36,
+      "delta_over_r": 5.492182532246346e-09,
+      "h0_explicit_reference": "117227276141327195962565270095333650830921",
+      "post_h0_ledger": 1099902339,
+      "r": "9223372043186831161"
+    },
+    "p67_control": {
+      "E0_output": 0,
+      "E0_shape": [
+        73,
+        73
+      ],
+      "cut_ranks": [
+        {
+          "cols": 4,
+          "cut": 1,
+          "rank": 4,
+          "rows": 4096
+        },
+        {
+          "cols": 1,
+          "cut": 2,
+          "rank": 1,
+          "rows": 5329
+        }
+      ],
+      "forms": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          7,
+          60
+        ],
+        [
+          60,
+          66
+        ]
+      ],
+      "p": 67,
+      "r": 73,
+      "transition_rank": 73,
+      "transition_rank_equals_r": true
+    },
+    "secp256k1": {
+      "allowed_ops_per_word": 2.840411898741291e-10,
+      "allowed_ops_per_word_log2": -31.713180793375166,
+      "budget": 20958540544,
+      "budget_log2": 34.286819206624834,
+      "budget_over_words": 2.840411898741291e-10,
+      "conclusion": "A depth-11 base-64 recurrence can only fit by collapsing the 64^11 = 2^66 digit words to a small state; the current K-law provides no such state transition, and explicit H0 remains 2^138 pairs. The p67 control shows the natural 64-digit transition rank is the full r-vector rank, not a constant-size state.",
+      "depth": 11,
+      "explicit_word_enumeration_fits_budget": false,
+      "lower_block_words": "73786976294838206464",
+      "lower_block_words_log2": 66.0
+    },
+    "selector": {
+      "base": 64,
+      "checks": {
+        "2^69_eq_8_times_64^11": true,
+        "2^70_eq_16_times_64^11": true,
+        "lower_digits_free": 11,
+        "selector_size_eq_2^69": true
+      },
+      "digit_range": [
+        8,
+        16
+      ],
+      "lower_free_digits": 11,
+      "position": 11
+    },
+    "status": "Blocked: no exact depth-11 K-law state recurrence supplied; explicit lower block 2^66 and H0 2^138 exceed 2^34.29",
+    "task": "s71-depth11-digit-recurrence"
+  },
+  "receipt": {
+    "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 scripts/s71_depth11_digit_recurrence_probe.py",
+    "peak_rss_kib": 38944,
+    "platform": "Linux-7.3.6-arch1-2-x86_64-with-glibc2.44",
+    "python": "3.14.10 (main, Nov  4 2026, 18:21:50) [GCC 16.2.1 20260810]",
+    "script_sha256": "5f37566bee14e686f7f725595877a90173a7300908b4eb831b812aff2ac683eb",
+    "wall_seconds": 0.1973571999988053
+  }
+}
