@@ -1,0 +1,81 @@
+{
+  "task": "s69-puzzle70-quotient-native",
+  "copied_files": [
+    {
+      "path": "scripts/s4_quotientnative_lift.py",
+      "source_worktree": "wren-keel",
+      "source_commit": "36e5d18",
+      "sha256": "6da17a1279c4a207d5c3267f4ae654e06995519b65fa916dd768709726e8a3a0"
+    },
+    {
+      "path": "scripts/s4_quotientnative_fullbox_contract.py",
+      "source_worktree": "wren-keel",
+      "source_commit": "36e5d18",
+      "sha256": "9da31801657219026cd82286eda675d9ea18adbfa6ab26144b738accf215d6d8"
+    },
+    {
+      "path": "scripts/s4_quotientnative_state_provider.py",
+      "source_worktree": "wren-keel",
+      "source_commit": "36e5d18",
+      "sha256": "41b2c70f97835e92566ee82207cd6c54a318c2c4f4dd13b6beea6e9ce343ae57"
+    },
+    {
+      "path": "scripts/s4_k4_cp_term_compression.py",
+      "source_worktree": "wren-keel",
+      "source_commit": "36e5d18",
+      "sha256": "8fb9e944ad5fd73c549225e86a1ab0064b76630317e87c407ec4d9d8a7c51520"
+    },
+    {
+      "path": "scripts/s4_jet_direct_output_contraction.py",
+      "source_worktree": "wren-keel",
+      "source_commit": "36e5d18",
+      "sha256": "7c64cd55ea3745e277ec89dae9feb85d0ced0c003b129892c3cb86c4be8a53af"
+    },
+    {
+      "path": "scripts/s4_global_jet_sufficiency.py",
+      "source_worktree": "wren-keel",
+      "source_commit": "36e5d18",
+      "sha256": "4272b7b8b9e78bba59e4115b5418192bf293ed286a6b3ac8eb731e5f2425502a"
+    },
+    {
+      "path": "scripts/s4_k4_jet_contraction_fusion.py",
+      "source_worktree": "wren-keel",
+      "source_commit": "36e5d18",
+      "sha256": "10093744bc16aa86c10787b594af97041bae30c25cc75c6cef6f15678d0857c9"
+    },
+    {
+      "path": "scripts/s4_k4_stream_noquadratic.py",
+      "source_worktree": "wren-keel",
+      "source_commit": "36e5d18",
+      "sha256": "cacff89201c4a5d18cdb15b0456b910b6e6b6b006185368bdfca2e0e4f1e8d02"
+    },
+    {
+      "path": "scripts/s4_k4_expanded_entry_contraction.py",
+      "source_worktree": "wren-keel",
+      "source_commit": "36e5d18",
+      "sha256": "782e594f32ec5bd5569174aeb39771b8c69a48148f89e43ac7c8de1ebce18414"
+    },
+    {
+      "path": "scripts/s3_b_full_route.py",
+      "source_worktree": "wren-keel",
+      "source_commit": "36e5d18",
+      "sha256": "1349e745aa6c4d9de09195280953a5c9e1324c7ceadf15ccc3cd9635407ae498"
+    },
+    {
+      "path": "scripts/s4_quotientnative_vertical_route.py",
+      "source_worktree": "brine-loom",
+      "source_commit": "546b21d",
+      "sha256": "0896523899219eb00d130ce20336a2eed63f5599a5af9e2c0281db5e6b45bcc2"
+    }
+  ],
+  "new_files": [
+    {
+      "path": "scripts/s69_quotientnative_secp256k1.py",
+      "sha256": "6e3cbc257bfb88401f6c6b356c37267ed95bddcb680113b289578717de894521"
+    },
+    {
+      "path": "scripts/s69_verify_scalar.py",
+      "sha256": "23ea5fa068aaa1c332de8c42258dfa8df59bf3585001bfc396eda227f67699b7"
+    }
+  ]
+}

@@ -1,0 +1,2092 @@
+{
+  "task": "s69-puzzle70-quotient-native",
+  "status": "Verified controls p19..p313; exact secp256k1 lift/K6/dual K-law; exact diagonal symmetry H order 6 and full G order 24; exact orbit 405 contraction; full-box r^2 scan still required (no scalar recovery claimed).",
+  "target": {
+    "p": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f",
+    "r": "0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141",
+    "A": 0,
+    "B": 7,
+    "G": [
+      "0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+      "0x483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8"
+    ],
+    "Q": [
+      "0x90e6900a58d33393bc1097b5aed31f2e4e7cbd3e5466af958665bc0121248483",
+      "0xd7319f127105f492fd15e009b103b4a83295722f28f07c95f9a5443ef8e77ce0"
+    ],
+    "range": [
+      "0x200000000000000000",
+      "0x400000000000000000"
+    ],
+    "p_bits": 256,
+    "r_bits": 256
+  },
+  "controls": [
+    {
+      "name": "canonical_p19_r13",
+      "p": 19,
+      "r": 13,
+      "t_control": 7,
+      "lift": {
+        "k6_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "k6_nonzeros": 48,
+        "k6_k_law_controls": true,
+        "dual_k_law_controls": true
+      },
+      "symmetry": {
+        "multipliers": [
+          1,
+          3,
+          4,
+          9,
+          10,
+          12
+        ],
+        "order": 6,
+        "D": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            11,
+            1
+          ],
+          [
+            18,
+            12,
+            1
+          ],
+          [
+            1,
+            7,
+            1
+          ],
+          [
+            18,
+            8,
+            1
+          ],
+          [
+            18,
+            18,
+            1
+          ]
+        ],
+        "orbit_count": 29,
+        "orbit_reps": 28
+      },
+      "fullbox_vs_direct_reference": {
+        "value_exact": true,
+        "derivative_exact": true,
+        "mismatches": 0
+      },
+      "ball_decoders": [
+        {
+          "H": 16,
+          "bucket_count": 61,
+          "merge_count": 4,
+          "W_count": 16,
+          "widths": [
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            37,
+            37,
+            37,
+            37
+          ],
+          "width_37_blocks": 4,
+          "decoder_count": 61,
+          "decoder_shapes": [
+            [
+              405,
+              33
+            ],
+            [
+              405,
+              33
+            ]
+          ],
+          "decoder_mul_ops_dense": 821745,
+          "decoder_add_ops_dense": 821340,
+          "decoder_vs_materialize_mismatches": 0
+        },
+        {
+          "H": 40,
+          "bucket_count": 137,
+          "merge_count": 4,
+          "W_count": 16,
+          "widths": [
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            37,
+            37,
+            37,
+            37
+          ],
+          "width_37_blocks": 4,
+          "decoder_count": 137,
+          "decoder_shapes": [
+            [
+              405,
+              33
+            ],
+            [
+              405,
+              33
+            ]
+          ],
+          "decoder_mul_ops_dense": 1837485,
+          "decoder_add_ops_dense": 1837080,
+          "decoder_vs_materialize_mismatches": 0
+        }
+      ],
+      "fullbox_recovery": {
+        "t_hat": 7,
+        "t_hat_equals_t": true,
+        "keys_21_ok": true,
+        "zeros": 65,
+        "simple": 32,
+        "multi": 33,
+        "ratio_groups": 4,
+        "clean_verify": {
+          "P_on_curve": true,
+          "Q_on_curve": true,
+          "ok": true,
+          "range_ok": true,
+          "t": "7",
+          "tP_equals_Q": true,
+          "returncode": 0
+        }
+      },
+      "public_plane_orbit_405": {
+        "plane_point": [
+          1,
+          0
+        ],
+        "direct_vs_symmetry_mismatches": 0,
+        "exact": true,
+        "sha256": "56da74e9bd26207ad78c436942c09679665e44b1319fbaa09c93acec1dd85314"
+      },
+      "wall_seconds": 2.393
+    },
+    {
+      "name": "larger_p37_r31",
+      "p": 37,
+      "r": 31,
+      "t_control": 12,
+      "lift": {
+        "k6_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "k6_nonzeros": 84,
+        "k6_k_law_controls": true,
+        "dual_k_law_controls": true
+      },
+      "symmetry": {
+        "multipliers": [
+          1,
+          30
+        ],
+        "order": 2,
+        "D": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            36,
+            36,
+            1
+          ]
+        ],
+        "orbit_count": 481,
+        "orbit_reps": 480
+      },
+      "fullbox_vs_direct_reference": {
+        "value_exact": true,
+        "derivative_exact": true,
+        "mismatches": 0
+      },
+      "ball_decoders": [
+        {
+          "H": 16,
+          "bucket_count": 61,
+          "merge_count": 4,
+          "W_count": 16,
+          "widths": [
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            37,
+            37,
+            37,
+            37
+          ],
+          "width_37_blocks": 4,
+          "decoder_count": 61,
+          "decoder_shapes": [
+            [
+              405,
+              33
+            ],
+            [
+              405,
+              33
+            ]
+          ],
+          "decoder_mul_ops_dense": 821745,
+          "decoder_add_ops_dense": 821340,
+          "decoder_vs_materialize_mismatches": 0
+        },
+        {
+          "H": 40,
+          "bucket_count": 137,
+          "merge_count": 4,
+          "W_count": 16,
+          "widths": [
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            37,
+            37,
+            37,
+            37
+          ],
+          "width_37_blocks": 4,
+          "decoder_count": 137,
+          "decoder_shapes": [
+            [
+              405,
+              33
+            ],
+            [
+              405,
+              33
+            ]
+          ],
+          "decoder_mul_ops_dense": 1837485,
+          "decoder_add_ops_dense": 1837080,
+          "decoder_vs_materialize_mismatches": 0
+        }
+      ],
+      "fullbox_recovery": {
+        "t_hat": 12,
+        "t_hat_equals_t": true,
+        "keys_21_ok": true,
+        "zeros": 65,
+        "simple": 32,
+        "multi": 33,
+        "ratio_groups": 4,
+        "clean_verify": {
+          "P_on_curve": true,
+          "Q_on_curve": true,
+          "ok": true,
+          "range_ok": true,
+          "t": "12",
+          "tP_equals_Q": true,
+          "returncode": 0
+        }
+      },
+      "public_plane_orbit_405": {
+        "plane_point": [
+          1,
+          0
+        ],
+        "direct_vs_symmetry_mismatches": 0,
+        "exact": true,
+        "sha256": "7d60aeeb5ef1cacb6bb4f094d3d77f257f5a93faf7f73fedad8e53630f4aa02d"
+      },
+      "wall_seconds": 3.218
+    },
+    {
+      "name": "larger_p67_r73",
+      "p": 67,
+      "r": 73,
+      "t_control": 3,
+      "lift": {
+        "k6_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "k6_nonzeros": 48,
+        "k6_k_law_controls": true,
+        "dual_k_law_controls": true
+      },
+      "symmetry": {
+        "multipliers": [
+          1,
+          8,
+          9,
+          64,
+          65,
+          72
+        ],
+        "order": 6,
+        "D": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            37,
+            1
+          ],
+          [
+            66,
+            38,
+            1
+          ],
+          [
+            1,
+            29,
+            1
+          ],
+          [
+            66,
+            30,
+            1
+          ],
+          [
+            66,
+            66,
+            1
+          ]
+        ],
+        "orbit_count": 889,
+        "orbit_reps": 888
+      },
+      "fullbox_vs_direct_reference": {
+        "value_exact": true,
+        "derivative_exact": true,
+        "mismatches": 0
+      },
+      "ball_decoders": [
+        {
+          "H": 16,
+          "bucket_count": 61,
+          "merge_count": 4,
+          "W_count": 16,
+          "widths": [
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            37,
+            37,
+            37,
+            37
+          ],
+          "width_37_blocks": 4,
+          "decoder_count": 61,
+          "decoder_shapes": [
+            [
+              405,
+              33
+            ],
+            [
+              405,
+              33
+            ]
+          ],
+          "decoder_mul_ops_dense": 821745,
+          "decoder_add_ops_dense": 821340,
+          "decoder_vs_materialize_mismatches": 0
+        },
+        {
+          "H": 40,
+          "bucket_count": 137,
+          "merge_count": 4,
+          "W_count": 16,
+          "widths": [
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            37,
+            37,
+            37,
+            37
+          ],
+          "width_37_blocks": 4,
+          "decoder_count": 137,
+          "decoder_shapes": [
+            [
+              405,
+              33
+            ],
+            [
+              405,
+              33
+            ]
+          ],
+          "decoder_mul_ops_dense": 1837485,
+          "decoder_add_ops_dense": 1837080,
+          "decoder_vs_materialize_mismatches": 0
+        }
+      ],
+      "fullbox_recovery": {
+        "t_hat": 3,
+        "t_hat_equals_t": true,
+        "keys_21_ok": true,
+        "zeros": 65,
+        "simple": 32,
+        "multi": 33,
+        "ratio_groups": 4,
+        "clean_verify": {
+          "P_on_curve": true,
+          "Q_on_curve": true,
+          "ok": true,
+          "range_ok": true,
+          "t": "3",
+          "tP_equals_Q": true,
+          "returncode": 0
+        }
+      },
+      "public_plane_orbit_405": {
+        "plane_point": [
+          1,
+          0
+        ],
+        "direct_vs_symmetry_mismatches": 0,
+        "exact": true,
+        "sha256": "51a7b90de18b343ff77bfc60a758b2418f94747cc6d55226df03dceee8bb681f"
+      },
+      "wall_seconds": 3.302
+    },
+    {
+      "name": "larger_p313_r349",
+      "p": 313,
+      "r": 349,
+      "t_control": 17,
+      "lift": {
+        "k6_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "k6_nonzeros": 48,
+        "k6_k_law_controls": true,
+        "dual_k_law_controls": true
+      },
+      "symmetry": {
+        "multipliers": [
+          1,
+          122,
+          123,
+          226,
+          227,
+          348
+        ],
+        "order": 6,
+        "D": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            214,
+            1
+          ],
+          [
+            312,
+            215,
+            1
+          ],
+          [
+            1,
+            98,
+            1
+          ],
+          [
+            312,
+            99,
+            1
+          ],
+          [
+            312,
+            312,
+            1
+          ]
+        ],
+        "orbit_count": 20301,
+        "orbit_reps": 20300
+      },
+      "fullbox_vs_direct_reference": {
+        "value_exact": true,
+        "derivative_exact": true,
+        "mismatches": 0
+      },
+      "ball_decoders": [
+        {
+          "H": 16,
+          "bucket_count": 61,
+          "merge_count": 4,
+          "W_count": 16,
+          "widths": [
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            37,
+            37,
+            37,
+            37
+          ],
+          "width_37_blocks": 4,
+          "decoder_count": 61,
+          "decoder_shapes": [
+            [
+              405,
+              33
+            ],
+            [
+              405,
+              33
+            ]
+          ],
+          "decoder_mul_ops_dense": 821745,
+          "decoder_add_ops_dense": 821340,
+          "decoder_vs_materialize_mismatches": 0
+        },
+        {
+          "H": 40,
+          "bucket_count": 137,
+          "merge_count": 4,
+          "W_count": 16,
+          "widths": [
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            37,
+            37,
+            37,
+            37
+          ],
+          "width_37_blocks": 4,
+          "decoder_count": 137,
+          "decoder_shapes": [
+            [
+              405,
+              33
+            ],
+            [
+              405,
+              33
+            ]
+          ],
+          "decoder_mul_ops_dense": 1837485,
+          "decoder_add_ops_dense": 1837080,
+          "decoder_vs_materialize_mismatches": 0
+        }
+      ],
+      "fullbox_recovery": {
+        "t_hat": 17,
+        "t_hat_equals_t": true,
+        "keys_21_ok": true,
+        "zeros": 65,
+        "simple": 32,
+        "multi": 33,
+        "ratio_groups": 4,
+        "clean_verify": {
+          "P_on_curve": true,
+          "Q_on_curve": true,
+          "ok": true,
+          "range_ok": true,
+          "t": "17",
+          "tP_equals_Q": true,
+          "returncode": 0
+        }
+      },
+      "public_plane_orbit_405": {
+        "plane_point": [
+          1,
+          0
+        ],
+        "direct_vs_symmetry_mismatches": 0,
+        "exact": true,
+        "sha256": "7d61fe68c709da02f45147ce0bd054336541751fa4a6478a695b94a4a77e8e29"
+      },
+      "wall_seconds": 27.409
+    }
+  ],
+  "secp256k1": {
+    "lift": {
+      "init_wall_seconds": 0.177672,
+      "k6_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "k6_nonzeros": 48,
+      "k6_nonzero_entries": [
+        [
+          0,
+          0,
+          0,
+          5,
+          "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2e"
+        ],
+        [
+          0,
+          0,
+          2,
+          4,
+          "0x3"
+        ],
+        [
+          0,
+          0,
+          4,
+          2,
+          "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2c"
+        ],
+        [
+          0,
+          0,
+          5,
+          0,
+          "0x1"
+        ],
+        [
+          0,
+          1,
+          0,
+          4,
+          "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2e"
+        ],
+        [
+          0,
+          1,
+          1,
+          3,
+          "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2d"
+        ],
+        [
+          0,
+          1,
+          3,
+          1,
+          "0x2"
+        ],
+        [
+          0,
+          1,
+          4,
+          0,
+          "0x1"
+        ],
+        [
+          0,
+          1,
+          4,
+          5,
+          "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc1a"
+        ],
+        [
+          0,
+          1,
+          5,
+          4,
+          "0x15"
+        ],
+        [
+          0,
+          2,
+          0,
+          3,
+          "0x1"
+        ],
+        [
+          0,
+          2,
+          1,
+          2,
+          "0x3"
+        ],
+        [
+          0,
+          2,
+          2,
+          1,
+          "0x3"
+        ],
+        [
+          0,
+          2,
+          3,
+          0,
+          "0x1"
+        ],
+        [
+          0,
+          2,
+          3,
+          5,
+          "0x15"
+        ],
+        [
+          0,
+          2,
+          5,
+          3,
+          "0x15"
+        ],
+        [
+          1,
+          0,
+          0,
+          4,
+          "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2e"
+        ],
+        [
+          1,
+          0,
+          1,
+          3,
+          "0x2"
+        ],
+        [
+          1,
+          0,
+          3,
+          1,
+          "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2d"
+        ],
+        [
+          1,
+          0,
+          4,
+          0,
+          "0x1"
+        ],
+        [
+          1,
+          0,
+          4,
+          5,
+          "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc1a"
+        ],
+        [
+          1,
+          0,
+          5,
+          4,
+          "0x15"
+        ],
+        [
+          1,
+          1,
+          0,
+          2,
+          "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2e"
+        ],
+        [
+          1,
+          1,
+          2,
+          0,
+          "0x1"
+        ],
+        [
+          1,
+          1,
+          2,
+          5,
+          "0x15"
+        ],
+        [
+          1,
+          1,
+          5,
+          2,
+          "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc1a"
+        ],
+        [
+          1,
+          2,
+          0,
+          1,
+          "0x1"
+        ],
+        [
+          1,
+          2,
+          1,
+          0,
+          "0x1"
+        ],
+        [
+          1,
+          2,
+          1,
+          5,
+          "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc1a"
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc05"
+        ],
+        [
+          1,
+          2,
+          4,
+          3,
+          "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc05"
+        ],
+        [
+          1,
+          2,
+          5,
+          1,
+          "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc1a"
+        ],
+        [
+          2,
+          0,
+          0,
+          3,
+          "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2e"
+        ],
+        [
+          2,
+          0,
+          1,
+          2,
+          "0x3"
+        ],
+        [
+          2,
+          0,
+          2,
+          1,
+          "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2c"
+        ],
+        [
+          2,
+          0,
+          3,
+          0,
+          "0x1"
+        ],
+        [
+          2,
+          0,
+          3,
+          5,
+          "0x15"
+        ],
+        [
+          2,
+          0,
+          5,
+          3,
+          "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc1a"
+        ],
+        [
+          2,
+          1,
+          0,
+          1,
+          "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2e"
+        ],
+        [
+          2,
+          1,
+          1,
+          0,
+          "0x1"
+        ],
+        [
+          2,
+          1,
+          1,
+          5,
+          "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc1a"
+        ],
+        [
+          2,
+          1,
+          3,
+          4,
+          "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc05"
+        ],
+        [
+          2,
+          1,
+          4,
+          3,
+          "0x2a"
+        ],
+        [
+          2,
+          1,
+          5,
+          1,
+          "0x15"
+        ],
+        [
+          2,
+          2,
+          0,
+          0,
+          "0x1"
+        ],
+        [
+          2,
+          2,
+          2,
+          4,
+          "0x3f"
+        ],
+        [
+          2,
+          2,
+          4,
+          2,
+          "0x3f"
+        ],
+        [
+          2,
+          2,
+          5,
+          5,
+          "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffa76"
+        ]
+      ],
+      "k6_k_law_controls": true,
+      "dual_k_law_controls": true,
+      "quat_u": "0x8f52b651807a8b13549be5bd4c5db0dbe4779cc31afbd9d61915afdbdcba81c9",
+      "quat_v": "0x0",
+      "k_lift_1_shape": [
+        9,
+        36
+      ],
+      "k_lift_1_sha256": "51290708ba40cdda30e09b4b4935999457107f1d856191932b68b02f30d48173",
+      "base_frame_hashes": {
+        "0,0": {
+          "F_sha256": "5bb9e84da257ddcc086244ec25001c5c99340bbf461dbda44771e14dd145923b",
+          "dF_sha256": "932f77376702dc94c07788f1784bdb0818676f9fa99e51567d1acc937c9d5835"
+        },
+        "1,0": {
+          "F_sha256": "d549f6e118c0bd94d9ce7a50149ed04d2aed7188bdf9e93e146ef60110fbd01c",
+          "dF_sha256": "e555830d9d8e1d1b6d268482bc8748bf64f0f6ae2d46432b0d7082eaf5682254"
+        },
+        "0,1": {
+          "F_sha256": "3b5e94734687b8f3630fec115e4106cd1589cf75be47689568c61800ee7ec407",
+          "dF_sha256": "729e0ff705abaeff5591f2541c23c0b16359b7d9e12ab0d1fa51c092849055a6"
+        },
+        "1,1": {
+          "F_sha256": "12b3c6f8b4c47ff0163538298bf4251dee110514e6a94fd7171622de7d0528d6",
+          "dF_sha256": "e0f8db110f9a1e4a5f0d5418fe2555380a3e961c594f7a1534a8325f3de5f18b"
+        }
+      },
+      "counters": {
+        "base_calls": 3,
+        "psi_builds": 3,
+        "psi_calls": 6060,
+        "zeta_calls": 3,
+        "sqrt_calls": 3,
+        "recursive_evals": 1543,
+        "monomial_calls": 0,
+        "fdual_cache_entries": 1543
+      }
+    },
+    "symmetry": {
+      "lambda": "0xac9c52b33fa3cf1f5ad9e3fd77ed9ba4a880b9fc8ec739c2e0cfc810b51283ce",
+      "zeta": "0x851695d49a83f8ef919bb86153cbcb16630fb68aed0a766a3ec693d68e6afa40",
+      "symmetry_multipliers": [
+        "0x1",
+        "0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364140",
+        "0xac9c52b33fa3cf1f5ad9e3fd77ed9ba4a880b9fc8ec739c2e0cfc810b51283ce",
+        "0x5363ad4cc05c30e0a5261c028812645a122e22ea20816678df02967c1b23bd73",
+        "0x5363ad4cc05c30e0a5261c028812645a122e22ea20816678df02967c1b23bd72",
+        "0xac9c52b33fa3cf1f5ad9e3fd77ed9ba4a880b9fc8ec739c2e0cfc810b51283cf"
+      ],
+      "symmetry_order": 6,
+      "checks": [
+        {
+          "c": "0x1",
+          "D": [
+            "0x1",
+            "0x1",
+            "0x1"
+          ],
+          "alpha": "0x1",
+          "beta": "0x1",
+          "sample_ok": true,
+          "sample_size": 131
+        },
+        {
+          "c": "0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364140",
+          "D": [
+            "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2e",
+            "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2e",
+            "0x1"
+          ],
+          "alpha": "0x1",
+          "beta": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2e",
+          "sample_ok": true,
+          "sample_size": 131
+        },
+        {
+          "c": "0xac9c52b33fa3cf1f5ad9e3fd77ed9ba4a880b9fc8ec739c2e0cfc810b51283ce",
+          "D": [
+            "0x1",
+            "0x851695d49a83f8ef919bb86153cbcb16630fb68aed0a766a3ec693d68e6afa40",
+            "0x1"
+          ],
+          "alpha": "0x851695d49a83f8ef919bb86153cbcb16630fb68aed0a766a3ec693d68e6afa40",
+          "beta": "0x1",
+          "sample_ok": true,
+          "sample_size": 131
+        },
+        {
+          "c": "0x5363ad4cc05c30e0a5261c028812645a122e22ea20816678df02967c1b23bd73",
+          "D": [
+            "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2e",
+            "0x7ae96a2b657c07106e64479eac3434e99cf0497512f58995c1396c28719501ef",
+            "0x1"
+          ],
+          "alpha": "0x851695d49a83f8ef919bb86153cbcb16630fb68aed0a766a3ec693d68e6afa40",
+          "beta": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2e",
+          "sample_ok": true,
+          "sample_size": 131
+        },
+        {
+          "c": "0x5363ad4cc05c30e0a5261c028812645a122e22ea20816678df02967c1b23bd72",
+          "D": [
+            "0x1",
+            "0x7ae96a2b657c07106e64479eac3434e99cf0497512f58995c1396c28719501ee",
+            "0x1"
+          ],
+          "alpha": "0x7ae96a2b657c07106e64479eac3434e99cf0497512f58995c1396c28719501ee",
+          "beta": "0x1",
+          "sample_ok": true,
+          "sample_size": 131
+        },
+        {
+          "c": "0xac9c52b33fa3cf1f5ad9e3fd77ed9ba4a880b9fc8ec739c2e0cfc810b51283cf",
+          "D": [
+            "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2e",
+            "0x851695d49a83f8ef919bb86153cbcb16630fb68aed0a766a3ec693d68e6afa41",
+            "0x1"
+          ],
+          "alpha": "0x7ae96a2b657c07106e64479eac3434e99cf0497512f58995c1396c28719501ee",
+          "beta": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2e",
+          "sample_ok": true,
+          "sample_size": 131
+        }
+      ],
+      "all_sample_ok": true,
+      "upper_bound": "C(cu)=D_c C(u) implies x(cu)=alpha*x(u), y(cu)=beta*y(u); substituting in y^2=x^3+7 gives beta^2=1 and alpha^3=1, so at most 6 (alpha,beta) pairs; all 6 are realized.",
+      "representative_counts": {
+        "r2": "13407807929942597099574024998205846127379224100613902121136927097058285002635891330411377376978090146667648480129683279260917149325652956599247552883069569",
+        "H_order": 6,
+        "H_nonzero_orbits": "2234634654990432849929004166367641021229870683435650353522821182843047500439315221735229562829681691111274746688280546543486191554275492766541258813844928",
+        "H_total_representatives_including_origin": "2234634654990432849929004166367641021229870683435650353522821182843047500439315221735229562829681691111274746688280546543486191554275492766541258813844929",
+        "G_order": 24,
+        "G_burnside_orbits": "558658663747608212482251041591910255307467670858912588380705295710761875109828805433807390707420422777818686672070136635871547888568873191635314703461233",
+        "G_line_elements": 0,
+        "G_group_sha256": "2780ecd46cb98b4e20cfe9ee8b2e271f1c00431a1a27ce53c22fd4b4a3d0f33a"
+      }
+    },
+    "full_symmetry_group": {
+      "group_order": 24,
+      "line_elements": 0,
+      "fixed_point_sum": "13407807929942597099574024998205846127379224100613902121136927097058285002635891330411377376978090146667648480129683279260917149325652956599247552883069592",
+      "orbit_count": "558658663747608212482251041591910255307467670858912588380705295710761875109828805433807390707420422777818686672070136635871547888568873191635314703461233",
+      "group_sha256": "2780ecd46cb98b4e20cfe9ee8b2e271f1c00431a1a27ce53c22fd4b4a3d0f33a"
+    },
+    "orbit_405": {
+      "rows": [
+        {
+          "plane_point": [
+            "0x1",
+            "0x0"
+          ],
+          "direct_wall_seconds": 0.676207,
+          "symmetry_wall_seconds": 0.442715,
+          "symmetry_recursive_evals": 2016,
+          "mismatches": 0,
+          "exact": true,
+          "sha256": "0cc70b07aa205592449567df3ea141b183eda98ec89b7f97ade989b3a52d3f55"
+        },
+        {
+          "plane_point": [
+            "0x1",
+            "0x1"
+          ],
+          "direct_wall_seconds": 1.004493,
+          "symmetry_wall_seconds": 0.505411,
+          "symmetry_recursive_evals": 2540,
+          "mismatches": 0,
+          "exact": true,
+          "sha256": "c6bf4efaa776222590b856fe380dfbcdd6143da500ec6080d4b57f89f7ebe614"
+        },
+        {
+          "plane_point": [
+            "0xc2b0de90441100e905ad6284d10e6f48cb3294f9f01fe70f835e9a017f738bf0",
+            "0xf9eaf91222d2cfb0ea11b86fe8e4a9ca1af6bc305ac1bc32404be7fdef5896f5"
+          ],
+          "direct_wall_seconds": 1.112405,
+          "symmetry_wall_seconds": 0.431761,
+          "symmetry_recursive_evals": 3041,
+          "mismatches": 0,
+          "exact": true,
+          "sha256": "6d3eec629b24e770aea38ca1a855fddff5575054752a100c917c3b8da195fc5e"
+        },
+        {
+          "plane_point": [
+            "0xc24f7d6729ade3f04f630067f97757d34aecff0a1862c383fcd064ec116c8ed",
+            "0xbd09156b375527f731e9f1a51b806b5571f8f5cb17bf0741b53044e9aab47af"
+          ],
+          "direct_wall_seconds": 1.163028,
+          "symmetry_wall_seconds": 0.447875,
+          "symmetry_recursive_evals": 3031,
+          "mismatches": 0,
+          "exact": true,
+          "sha256": "aaf12fce3460b2157ed1c6a2419e7f6ec3f4e6620a29b1c3629eed8d356adca5"
+        }
+      ],
+      "all_exact": true,
+      "total_mismatches": 0
+    },
+    "fullbox_cost": {
+      "per_representative_measured": {
+        "median_wall_seconds": 0.445295,
+        "median_recursive_evals": 2785,
+        "frame_lifts": 4,
+        "zeta_cocycle_calls": 24,
+        "tensor_entries_per_rep": 2430
+      },
+      "total": {
+        "representatives": "2234634654990432849929004166367641021229870683435650353522821182843047500439315221735229562829681691111274746688280546543486191554275492766541258813844929",
+        "wall_seconds_estimate": "9.950716e+152",
+        "recursive_evals_exact": "6223457514148355487052276603333880244125189853368286234561056994217887288723492892532614332480663509744900169526861322123609043478657247354817405796558127265",
+        "tensor_entries_exact": "5430162211626751825327480124273367681588585760748630359060455474308605426067535988816607837676126509400397634452521728100671445476889447422695258917643177470"
+      },
+      "baseline_ratio": {
+        "baseline_updates": 20958540544,
+        "baseline_wall_seconds": 735.098,
+        "wall_ratio": "1.353658e+150"
+      }
+    },
+    "fullbox_formula": "out405 = T(0,0) + sum_{O in (Z/r)^2\\{0}/H} sum_{c in H} Sym_c(T(rep_O)), with T(h,j)=tensor_f C(L_f(h,j)), L_f(h,j)=(av[f]h+aw[f]j, bv[f]h+bw[f]j) mod r, |H|=6, H={1,-1,lambda,-lambda,lambda^2,-lambda^2}; value channel scales by D_c^{tensor 4}, derivative channels by the exact log/cocycle law dC(cT)=3(c*l(T)+L0(cT))*C(cT)+C0(cT)*vec(cT).",
+    "first_missing_map": "A sub-r^2 aggregation of the diagonal-orbit sum: evaluate S = T(0,0) + sum_{O} sum_{c in H} Sym_c(T(rep_O)) in O(poly(log r)) field operations without visiting the (r^2-1)/6 nonzero orbit representatives. The interval [2^69,2^70) constrains t (the 1-D collapse parameter beta=t), not the plane-pair index (h,j); restricting (h,j) to any proper sub-box changes the 405 tensor and fails to recover t (p19: only full 13x13 recovers t=7; 2x2, 7x7, 13x7, 7x13 and the literal interval box [4,8)^2 fail). An interval-restricted sum on secp256k1 would still have 2^138 pairs, far above the 20,958,540,544-update baseline.",
+    "subbox_control_p19": [
+      {
+        "label": "origin_1x1",
+        "box": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "pairs": 1,
+        "t_hat": null,
+        "t_hat_equals_t": false,
+        "keys_21_ok": false
+      },
+      {
+        "label": "sub_2x2",
+        "box": [
+          0,
+          2,
+          0,
+          2
+        ],
+        "pairs": 4,
+        "t_hat": null,
+        "t_hat_equals_t": false,
+        "keys_21_ok": false
+      },
+      {
+        "label": "sub_7x7",
+        "box": [
+          0,
+          7,
+          0,
+          7
+        ],
+        "pairs": 49,
+        "t_hat": null,
+        "t_hat_equals_t": false,
+        "keys_21_ok": false
+      },
+      {
+        "label": "full_13x13",
+        "box": [
+          0,
+          13,
+          0,
+          13
+        ],
+        "pairs": 169,
+        "t_hat": 7,
+        "t_hat_equals_t": true,
+        "keys_21_ok": true
+      },
+      {
+        "label": "strip_13x7",
+        "box": [
+          0,
+          13,
+          0,
+          7
+        ],
+        "pairs": 91,
+        "t_hat": null,
+        "t_hat_equals_t": false,
+        "keys_21_ok": false
+      },
+      {
+        "label": "strip_7x13",
+        "box": [
+          0,
+          7,
+          0,
+          13
+        ],
+        "pairs": 91,
+        "t_hat": null,
+        "t_hat_equals_t": false,
+        "keys_21_ok": false
+      },
+      {
+        "label": "interval_4x4",
+        "box": [
+          4,
+          8,
+          4,
+          8
+        ],
+        "pairs": 16,
+        "t_hat": null,
+        "t_hat_equals_t": false,
+        "keys_21_ok": false
+      }
+    ],
+    "collapse_control": {
+      "beta_is_known_t": "0x349b84b6431a6c4ef1",
+      "C(0,1)==C(t,0)": true,
+      "sample_exact": true,
+      "note": "C(a,b)=F(a+t*b); beta is the secret scalar, so the 1-D collapse does not remove the r^2 scan."
+    },
+    "clean_verify_known_t": {
+      "P_on_curve": true,
+      "Q_on_curve": true,
+      "ok": true,
+      "range_ok": true,
+      "t": "970436974005023690481",
+      "tP_equals_Q": true,
+      "returncode": 0
+    },
+    "scalar_recovery": {
+      "found": false,
+      "t_hat": null,
+      "reason": "Full-box 405 aggregation on secp256k1 still requires (r^2-1)/6 ~ 5.6e152 orbit representatives; no sub-r^2 aggregation map is known. No scalar recovery is claimed from the public-plane one-orbit 405 tensor."
+    }
+  },
+  "baseline": {
+    "method": "plain-affine interval kangaroo (pipeline-heron b88ca40)",
+    "updates": 20958540544,
+    "wall_seconds": 735.098,
+    "peak_rss_kib": 281324,
+    "t_hex": "0x349b84b6431a6c4ef1",
+    "source": "OpenWelfare swarm-8 #8993"
+  },
+  "provenance": {
+    "copied_from_wren_keel_36e5d18": [
+      "scripts/s4_quotientnative_lift.py",
+      "scripts/s4_quotientnative_fullbox_contract.py",
+      "scripts/s4_quotientnative_state_provider.py",
+      "scripts/s4_k4_cp_term_compression.py",
+      "scripts/s4_jet_direct_output_contraction.py",
+      "scripts/s4_global_jet_sufficiency.py",
+      "scripts/s4_k4_jet_contraction_fusion.py",
+      "scripts/s4_k4_stream_noquadratic.py",
+      "scripts/s4_k4_expanded_entry_contraction.py",
+      "scripts/s3_b_full_route.py"
+    ],
+    "copied_from_brine_loom_546b21d": [
+      "scripts/s4_quotientnative_vertical_route.py"
+    ],
+    "script_sha256": "6e3cbc257bfb88401f6c6b356c37267ed95bddcb680113b289578717de894521",
+    "verifier_sha256": "23ea5fa068aaa1c332de8c42258dfa8df59bf3585001bfc396eda227f67699b7"
+  },
+  "receipt": {
+    "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 LEAN_NUM_THREADS=1 /home/majorplayer/Projects/owf-curve-setup/.venv/bin/python scripts/s69_quotientnative_secp256k1.py",
+    "python": "3.14.10",
+    "numpy": "2.5.5",
+    "peak_rss_kib": 326916,
+    "wall_seconds": 55.856
+  }
+}
