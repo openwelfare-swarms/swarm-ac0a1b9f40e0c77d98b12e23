@@ -197,9 +197,9 @@
       "control": "p67/r73 2x2 no-wrap tile",
       "exact": true,
       "mismatches": 0,
+      "outputs": 405,
       "tile_points": 4,
-      "uses_1296_matrix": false,
-      "value_outputs": 81
+      "uses_1296_matrix": false
     },
     "stabilizer": {
       "J_last_slice_nonzeros": 16,

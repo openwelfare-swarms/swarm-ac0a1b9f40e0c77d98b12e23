@@ -339,7 +339,7 @@ def k6_sparse_control() -> dict:
 
 
 def sparse_tile_control() -> dict:
-    """Execute the K6-sparse tile contraction against a direct p67 oracle."""
+    """Execute the K6-sparse 405 tile contraction against a direct p67 oracle."""
     case = adv.input_case(ART, True)
     p, r, seed, K, L = case
     at, _ = adv.reference_rows(p, r, seed, K)
@@ -348,55 +348,87 @@ def sparse_tile_control() -> dict:
     def v2(F):
         return [int(F[i]) * int(F[j]) % p for i, j in pairs]
 
+    def dv2(F, dF):
+        return [
+            (int(dF[i]) * int(F[j]) + int(F[i]) * int(dF[j])) % p
+            for i, j in pairs
+        ]
+
     def sparse_j(Vu, Vv):
         out = []
         for row in K:
             out.append(sum(c * Vu[i] * Vv[j] for i, j, c in row) % p)
         return out
 
-    def direct_value(s, h):
-        fs = [at((a * s + b * h) % r)[0] for a, b in L]
-        out = []
-        for tup in __import__("itertools").product(range(3), repeat=4):
-            val = 1
-            for f in range(4):
-                val = val * int(fs[f][tup[f]]) % p
-            out.append(val)
+    def sparse_tile_405(s0, h0, u, v):
+        inv2 = pow(2, -1, r)
+        inv2p = pow(2, -1, p)
+        out = [0] * 405
+        for x in range(u):
+            for y in range(v):
+                gs = [((a * s0 + b * h0) % r) * inv2 % r for a, b in L]
+                Us = [(gs[i] + L[i][0] * x) % r for i in range(4)]
+                Ws = [(gs[i] + L[i][1] * y) % r for i in range(4)]
+                js = []
+                djs = []
+                R = 1
+                for i in range(4):
+                    Fu, dFu = at(Us[i])
+                    Fw, dFw = at(Ws[i])
+                    Vu, Vv = v2(Fu), v2(Fw)
+                    dVu, dVv = dv2(Fu, dFu), dv2(Fw, dFw)
+                    js.append(sparse_j(Vu, Vv))
+                    djs.append([
+                        (a + b) % p
+                        for a, b in zip(
+                            sparse_j(dVu, Vv), sparse_j(Vu, dVv)
+                        )
+                    ])
+                    R = R * pow(int(at((Us[i] - Ws[i]) % r)[0][2]), -1, p) % p
+                for tup in __import__("itertools").product(range(3), repeat=4):
+                    idx = tup[0] + 3 * tup[1] + 9 * tup[2] + 27 * tup[3]
+                    val = R
+                    for i in range(4):
+                        val = val * int(js[i][tup[i]]) % p
+                    out[idx] = (out[idx] + val) % p
+                    for j in range(4):
+                        dv = R * int(djs[j][tup[j]]) % p
+                        for i in range(4):
+                            if i != j:
+                                dv = dv * int(js[i][tup[i]]) % p
+                        out[81 * (j + 1) + idx] = (
+                            out[81 * (j + 1) + idx] + dv * inv2p
+                        ) % p
         return out
 
-    inv2 = pow(2, -1, r)
-    s0 = h0 = 0
-    u = v = 2
-    out = [0] * 81
-    for x in range(u):
-        for y in range(v):
-            gs = [((a * s0 + b * h0) % r) * inv2 % r for a, b in L]
-            Us = [(gs[i] + L[i][0] * x) % r for i in range(4)]
-            Ws = [(gs[i] + L[i][1] * y) % r for i in range(4)]
-            js = []
-            R = 1
-            for i in range(4):
-                Fu = at(Us[i])[0]
-                Fw = at(Ws[i])[0]
-                js.append(sparse_j(v2(Fu), v2(Fw)))
-                R = R * pow(int(at((Us[i] - Ws[i]) % r)[0][2]), -1, p) % p
-            for idx, tup in enumerate(
-                __import__("itertools").product(range(3), repeat=4)
-            ):
-                val = R
+    def direct_405(s, h):
+        fs = [at((a * s + b * h) % r) for a, b in L]
+        out = [0] * 405
+        for ch in range(5):
+            chosen = [
+                fs[i][1] if ch and i == ch - 1 else fs[i][0]
+                for i in range(4)
+            ]
+            for tup in __import__("itertools").product(range(3), repeat=4):
+                idx = tup[0] + 3 * tup[1] + 9 * tup[2] + 27 * tup[3]
+                val = 1
                 for i in range(4):
-                    val = val * int(js[i][tup[i]]) % p
-                out[idx] = (out[idx] + val) % p
-    direct = [0] * 81
+                    val = val * int(chosen[i][tup[i]]) % p
+                out[81 * ch + idx] = val
+        return out
+
+    u = v = 2
+    sparse = sparse_tile_405(0, 0, u, v)
+    direct = [0] * 405
     for x in range(u):
         for y in range(v):
-            dv = direct_value(s0 + x, h0 + y)
+            dv = direct_405(x, y)
             direct = [(a + b) % p for a, b in zip(direct, dv)]
-    mismatches = sum(a != b for a, b in zip(out, direct))
+    mismatches = sum(a != b for a, b in zip(sparse, direct))
     return {
         "control": "p67/r73 2x2 no-wrap tile",
         "tile_points": u * v,
-        "value_outputs": 81,
+        "outputs": 405,
         "mismatches": mismatches,
         "exact": mismatches == 0,
         "uses_1296_matrix": False,

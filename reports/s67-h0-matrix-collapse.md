@@ -51,9 +51,9 @@ above the measured plain-affine baseline.
 - **K6 sparsity:** `K6` has 48 nonzeros; `J=K[:,2]` has 16 nonzeros.
   `J^{⊗4}` has `16^4=65,536` nonzeros. The sparse `J` identity was executed
   on 5 public secp256k1 frame pairs with 0 mismatches. A separate executed
-  p67/r73 2x2 tile control reproduced all 81 value coordinates from the
-  sparse K6 contraction without forming a 1296-dimensional matrix
-  (`0/81` mismatches).
+  p67/r73 2x2 tile control reproduced all 405 value/four-variation
+  coordinates from the sparse K6 contraction without forming a
+  1296-dimensional matrix (`0/405` mismatches).
 - **[405,37] quotient decoder:** H16 has 61 blocks (57 singleton width 33,
   4 merge width 37), total state width 2,029; H40 has 137 blocks (133
   singleton, 4 merge), total state width 4,537. Per-block decoders are
