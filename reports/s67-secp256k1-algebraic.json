@@ -1,5 +1,5 @@
 {
-  "task": "s67-puzzle70-sec256k1-algebraic",
+  "task": "s67-puzzle70-secp256k1-algebraic",
   "public_inputs": {
     "p": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f",
     "A": 0,
@@ -29,7 +29,7 @@
     "gcd_r_pminus1": 1
   },
   "K_law": {
-    "init_wall_seconds": 12.72495119998348,
+    "init_wall_seconds": 13.129638499987777,
     "k6_indices": [
       0,
       1,
@@ -671,7 +671,7 @@
       "y": "52712462544684042050659798408142998446211290189326915216568750458192003482817"
     }
   },
-  "wall_seconds": 12.726840399991488,
+  "wall_seconds": 13.131574300001375,
   "status": "partial_public_algebraic_diagnosis",
   "exact_obstruction": {
     "full_box_grid_points": "13407807929942597099574024998205846127379224100613902121136927097058285002635891330411377376978090146667648480129683279260917149325652956599247552883069569",

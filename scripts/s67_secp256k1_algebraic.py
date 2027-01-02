@@ -493,7 +493,7 @@ def main():
         if ok and len(set(ratios)) == 1:
             small_syms.append([c, str(ratios[0])])
     receipt = {
-        "task": "s67-puzzle70-sec256k1-algebraic",
+        "task": "s67-puzzle70-secp256k1-algebraic",
         "public_inputs": {
             "p": hex(p),
             "A": a,

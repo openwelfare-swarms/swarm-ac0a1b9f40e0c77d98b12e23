@@ -27,6 +27,8 @@ ORBIT_FULL_SOURCE = SCRIPTS / "pipeline_orbit_interval.c"
 PLAIN_AFFINE_SOURCE = SCRIPTS / "pipeline_plain_affine_interval.c"
 S60_WRAPPER = SCRIPTS / "s60_quad_endomorphism_orbit_rho.py"
 P64_BACKEND = SCRIPTS / "p64_finite_ring_backend.py"
+S67_BACKEND = SCRIPTS / "s67_secp256k1_algebraic.py"
+S67_VERIFIER = SCRIPTS / "verify_s67_405.py"
 
 # secp256k1 public data; the scalar is intentionally absent from this module.
 SECP_P = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFC2F
@@ -322,7 +324,58 @@ def run_p64_backend(timeout: float) -> dict:
     return result
 
 
-def stage_ledger(collision: dict | None, fresh64: dict | None, p64: dict | None) -> list:
+def run_s67_backend(timeout: float) -> dict:
+    """Run the public secp256k1 algebraic diagnosis in its own process."""
+    tmp_json = ROOT / ".run" / "s67-secp256k1-algebraic-stage.json"
+    child = run_child(
+        [
+            sys.executable,
+            "-B",
+            str(S67_BACKEND),
+            "--json-out",
+            str(tmp_json),
+        ],
+        timeout=timeout,
+    )
+    if child["returncode"]:
+        raise RuntimeError(child["stderr"] or child["stdout"])
+    result = json.loads(tmp_json.read_text())
+    result["process_wall_seconds"] = child["wall_seconds"]
+    verifier_input = {
+        "public_inputs": result["public_inputs"],
+        "plane_coordinates": result["public_plane_point_405"]["plane_coordinates"],
+        "claimed_outputs": result["public_plane_point_405"]["outputs"],
+    }
+    verifier_input_path = ROOT / ".run" / "s67-public-405-verifier-input.json"
+    verifier_input_path.write_text(
+        json.dumps(verifier_input, sort_keys=True, indent=2) + "\n"
+    )
+    verified = run_child(
+        [
+            sys.executable,
+            "-B",
+            str(S67_VERIFIER),
+            "--input-json",
+            str(verifier_input_path),
+        ],
+        timeout=30,
+    )
+    if verified["returncode"] not in (0, 1) or not verified["stdout"].strip():
+        raise RuntimeError(verified["stderr"])
+    result["public_405_verifier"] = json.loads(verified["stdout"])
+    result["public_405_verifier"]["input_path"] = str(verifier_input_path)
+    result["public_405_verifier"]["input_sha256"] = sha256_file(
+        verifier_input_path
+    )
+    return result
+
+
+def stage_ledger(
+    collision: dict | None,
+    fresh64: dict | None,
+    p64: dict | None,
+    s67: dict | None = None,
+) -> list:
     stages = [
         {
             "name": "public_instance_load",
@@ -355,6 +408,24 @@ def stage_ledger(collision: dict | None, fresh64: dict | None, p64: dict | None)
             "result": p64,
         },
         {
+            "name": "secp256k1_algebraic_backend",
+            "active": s67 is not None,
+            "task": "s67-puzzle70-secp256k1-algebraic",
+            "public_405_verified": (
+                bool(
+                    s67.get("public_405_verifier", {}).get("passed")
+                )
+                if s67
+                else False
+            ),
+            "scalar_recovery_claimed": (
+                bool(s67.get("scalar_recovery", {}).get("found"))
+                if s67
+                else False
+            ),
+            "result": s67,
+        },
+        {
             "name": "readout",
             "active": True,
             "collision_scalar": collision.get("t_hat_hex") if collision else None,
@@ -365,6 +436,11 @@ def stage_ledger(collision: dict | None, fresh64: dict | None, p64: dict | None)
             ),
             "p64_charged_ledger": (
                 p64.get("p64_ledger") if p64 else None
+            ),
+            "secp256k1_algebraic_405_sha256": (
+                s67.get("public_plane_point_405", {}).get("output_sha256")
+                if s67
+                else None
             ),
         },
         {
@@ -401,6 +477,8 @@ def main() -> None:
     parser.add_argument("--fresh64-timeout", type=float, default=90.0)
     parser.add_argument("--run-p64", action="store_true")
     parser.add_argument("--p64-timeout", type=float, default=600.0)
+    parser.add_argument("--run-s67", action="store_true")
+    parser.add_argument("--s67-timeout", type=float, default=120.0)
     parser.add_argument("--json-out", type=Path)
     args = parser.parse_args()
 
@@ -428,6 +506,10 @@ def main() -> None:
     p64 = None
     if args.run_p64:
         p64 = run_p64_backend(args.p64_timeout)
+
+    s67 = None
+    if args.run_s67:
+        s67 = run_s67_backend(args.s67_timeout)
 
     receipt = {
         "task": "s66-pipeline-break-rho",
@@ -461,11 +543,12 @@ def main() -> None:
                 "p64_point": P64_POINT,
             }
         ),
-        "stages": stage_ledger(collision, fresh64, p64),
+        "stages": stage_ledger(collision, fresh64, p64, s67),
         "collision_backend": collision,
         "independent_verifier": verification,
         "fresh64_backend": fresh64,
         "p64_backend": p64,
+        "secp256k1_algebraic_backend": s67,
         "baselines": {
             "plain_rho_64bit": P64_RHO_BASELINE,
             "scaled_puzzle70_budget_estimate": {
@@ -518,6 +601,9 @@ def main() -> None:
             and verification
             and verification.get("passed")
             and (p64 is None or p64.get("success"))
+            and (s67 is None or (
+                s67.get("public_405_verifier", {}).get("passed")
+            ))
         ),
     }
     text = json.dumps(receipt, indent=2) + "\n"

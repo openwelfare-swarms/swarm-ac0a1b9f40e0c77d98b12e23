@@ -1,0 +1,8 @@
+{
+  "task": "s67-public-405-verifier",
+  "output_entries": 405,
+  "mismatches": 0,
+  "passed": true,
+  "reconstructed_sha256": "8cba5d53a3ec437931d0af9cff7ac2392564fcf07e91d899333c692eba8c7122",
+  "scope": "Clean process receives public curve/plane inputs and claimed 405 outputs only; scalar recovery is not asserted by this check."
+}
