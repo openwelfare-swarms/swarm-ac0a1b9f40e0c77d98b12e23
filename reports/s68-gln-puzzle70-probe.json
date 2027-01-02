@@ -206,7 +206,7 @@
       "baseline_wall_seconds": 735.098,
       "gln_fourier_group_min_extension_degree": 19298681539552699237261830834781317975472927379845817397100860523586360249056,
       "gln_fourier_interval_min_extension_degree": 36893488147419103232,
-      "no_gln_mechanism_beats_baseline": true,
+      "no_inspected_gln_mechanism_beats_baseline": true,
       "rho_budget_field_ops": 20958540544
     },
     "verdicts": {
@@ -285,11 +285,11 @@
   },
   "receipt": {
     "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 scripts/s68_gln_puzzle70_probe.py",
-    "generated_at_epoch": 1798864577,
-    "peak_rss_kib": 62148,
+    "generated_at_epoch": 1798864759,
+    "peak_rss_kib": 62016,
     "platform": "Linux-7.3.6-arch1-2-x86_64-with-glibc2.44",
     "python": "3.14.10 (main, Nov  4 2026, 18:21:50) [GCC 16.2.1 20260810]",
-    "script_sha256": "48ec72f073cb9322a247d5f7a31bf94277f0c4e024c519a6666254dba4d0f2c5",
-    "wall_seconds": 0.9666394000232685
+    "script_sha256": "460a6a59e83e60b5165a9cf913c9a3fc72cf16f7c3a36004e0383aac5cc18dc5",
+    "wall_seconds": 0.9446538000192959
   }
 }

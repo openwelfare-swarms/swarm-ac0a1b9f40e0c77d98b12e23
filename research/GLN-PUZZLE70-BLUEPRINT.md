@@ -282,8 +282,8 @@ endomorphism: lambda*t outside interval for 2^69, 2^70, t
 - Stepanov p-curvature: no differential module / `Obeys` witness;
 - secp256k1 normalized forms/alignment/selector and the 169-cell `H_0`
   root-cell aggregator: not yet constructed;
-- no GLN mechanism currently beats the `2^34.29`-update / `735.098 s`
-  baseline.
+- no inspected GLN mechanism currently beats the `2^34.29`-update /
+  `735.098 s` baseline.
 
 **Smallest next decisive test (if the chair wants to pursue the only
 non-refuted GLN candidate):** construct a p-adic lift of the p64 `K6` forms

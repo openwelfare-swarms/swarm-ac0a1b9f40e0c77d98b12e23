@@ -538,7 +538,7 @@ def main() -> int:
         "rho_budget_field_ops": 20958540544,
         "gln_fourier_interval_min_extension_degree": 1 << 65,
         "gln_fourier_group_min_extension_degree": ordv,
-        "no_gln_mechanism_beats_baseline": True,
+        "no_inspected_gln_mechanism_beats_baseline": True,
     }
     return out
 
