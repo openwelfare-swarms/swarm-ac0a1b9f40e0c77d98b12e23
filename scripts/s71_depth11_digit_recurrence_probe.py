@@ -65,6 +65,38 @@ def rank_mod(M, p):
     return rank
 
 
+
+
+def bm_order(seq, mod):
+    """Berlekamp-Massey order of a scalar sequence over F_mod."""
+    C = [1]
+    B = [1]
+    L = 0
+    m = 1
+    b = 1
+    for n in range(len(seq)):
+        d = seq[n] % mod
+        for i in range(1, L + 1):
+            d = (d + C[i] * seq[n - i]) % mod
+        if d == 0:
+            m += 1
+        else:
+            T = C[:]
+            coef = d * pow(b, -1, mod) % mod
+            if len(C) < len(B) + m:
+                C += [0] * (len(B) + m - len(C))
+            for j in range(len(B)):
+                C[j + m] = (C[j + m] - coef * B[j]) % mod
+            if 2 * L <= n:
+                L = n + 1 - L
+                B = T
+                b = d
+                m = 1
+            else:
+                m += 1
+    return L
+
+
 def main():
     # Exact selector arithmetic.
     base = 64
@@ -166,6 +198,37 @@ def main():
 
     cut_ranks = [digit_rank(E0, k) for k in (1, 2)]
 
+    # Exact base-64 depth sequence on the p67 control: H_d is the unordered
+    # pair sum over the 64^d digit words (s,h) reduced modulo 73.
+    H = []
+    Mdist = np.zeros((r + 4, r), dtype=object)
+    Mdist[0, 0] = 1
+    for dd in range(1, len(Mdist)):
+        prev = Mdist[dd - 1]
+        nxt = np.zeros(r, dtype=object)
+        for x in range(r):
+            if prev[x]:
+                for dig in range(64):
+                    nxt[(x + dig * pow(64, dd - 1, r)) % r] += prev[x]
+        Mdist[dd] = nxt % p
+    for dd in range(len(Mdist)):
+        vec = np.zeros(81, dtype=object)
+        md = Mdist[dd]
+        for a in range(r):
+            if md[a]:
+                for b in range(r):
+                    if md[b]:
+                        vec = (vec + int(md[a]) * int(md[b]) * Efull[a, b]) % p
+        H.append(vec)
+    bm_orders = [bm_order([int(H[dd][out]) for dd in range(len(H))], p) for out in range(81)]
+    # Exact order-7 recurrence coefficients fitted on d=0..79; check d=7..76.
+    coeff = [25, 27, 0, 33, 41, 0, 9]
+    recurrence_bad = 0
+    for dd in range(len(H) - 7):
+        for out in range(81):
+            pred = sum(coeff[j] * int(H[dd + j][out]) for j in range(7)) % p
+            recurrence_bad += int(pred != int(H[dd + 7][out]))
+
     # Queue/state test: apply a base-64 digit transition to the exact
     # interval indicator.  For a single digit range [8,16), the carry state
     # for the lower 11 digits is only the accumulated residue mod r.
@@ -231,6 +294,11 @@ def main():
             "r": r,
             "forms": forms,
             "cut_ranks": cut_ranks,
+            "depth11_digit_sequence_bm_orders": bm_orders,
+            "depth11_recurrence_order": max(bm_orders),
+            "depth11_recurrence_coefficients": coeff,
+            "depth11_recurrence_checked_terms": len(H) - 7,
+            "depth11_recurrence_mismatches": recurrence_bad,
             "transition_rank": trans_rank,
             "transition_rank_equals_r": trans_rank == r,
             "E0_output": 0,

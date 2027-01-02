@@ -45,8 +45,13 @@ exact rank `73 = r`: it is the full residue-vector transition, not a small
 constant-size state.  The p67 control also gives the exact tensor
 `E(s,h)`; the output-0 tensor has shape `73 x 73`.  Natural digit-cut
 flattenings at cut 1 and cut 2 have ranks `4` and `1`, respectively, for this
-control, confirming that the current formulation does not supply a compact
-K-law digit state.
+control.  A direct depth sequence over the 64^d digit words was also
+computed: all 81 output coordinates satisfy a common order-7 recurrence
+`H_{d+7}=25H_d+27H_{d+1}+33H_{d+3}+41H_{d+4}+9H_{d+6}` with zero
+mismatches over 76 retained transitions.  This is a p67-only consequence of
+`64^3=1 mod 73`; it is not yet a constant-size recurrence on the real
+secp256k1 period, and it does not by itself produce the initial 7 states
+without explicit H0 work.
 
 ## Exact p64 control
 
