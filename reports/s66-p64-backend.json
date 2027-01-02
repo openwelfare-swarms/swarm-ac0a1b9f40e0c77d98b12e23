@@ -29,39 +29,83 @@
     "full_plane_derivative_mismatches": 0,
     "output_mismatches_405": 0,
     "source": "fresh subprocess replay",
-    "wall_seconds": 7.351649799995357
+    "wall_seconds": 7.02071270000306
+  },
+  "degree_transition_control": {
+    "exhaustive_degrees": [
+      1,
+      2,
+      4
+    ],
+    "sampled_degrees": [
+      8,
+      16,
+      32,
+      64
+    ],
+    "total_value_and_tangent_mismatches": 0,
+    "source": "artifacts/pipeline-handoff/cedar/latest-4f79bf0/reports/s65-degree-radix-k-transition.json"
   },
   "p64_ledger": {
-    "source": "Cedar 41f28cc sparse-tree ledger",
+    "source": "Cedar 4f79bf0 corrected degree-labelled sparse-tree ledger",
     "p64_K_slice_costs": [
       39,
       39,
       40
     ],
-    "tree_nodes": 359839,
-    "tree_edges": 359670,
-    "tree_leaves": 267289,
+    "tree_nodes": 493091,
+    "tree_edges": 492922,
+    "tree_leaves": 369664,
     "root_boxes": 169,
+    "ordered_nodes_by_depth": [
+      169,
+      441,
+      1521,
+      5776,
+      23104,
+      92416,
+      369664
+    ],
+    "axis_labels_by_depth": [
+      13,
+      21,
+      39,
+      76,
+      152,
+      304,
+      608
+    ],
+    "degree_schedule_upper": [
+      64,
+      32,
+      16,
+      8,
+      4,
+      2
+    ],
     "stages": {
-      "point_node_edges_x_684": 246014280,
-      "leaf_value_and_four_variations_x_459": 122685651,
-      "leaf_selector_weight_x_405": 108252045,
-      "leaf_accumulation_x_405": 108251640,
+      "degree_weighted_edges_upper_schedule": 571082328,
+      "leaf_value_and_four_separate_variations": 169675776,
+      "leaf_selector_weighting": 149713920,
+      "tree_accumulation": 149713515,
       "roots_x_16_frames_x_15872": 42917888,
-      "addressing_x_32": 11514848,
+      "unrolled_addressing_x_32": 15778912,
       "final_405_postprocessing": 20000,
       "shared_constants_and_inversions": 1000000
     },
-    "charged_field_operations": 640656352,
+    "charged_field_operations": 1099902339,
     "ceiling": 1138695161,
-    "margin": 498038809,
+    "margin": 38792822,
     "below_ceiling": true,
-    "advisor_correction": {
-      "ordered_corrected_leaves": 369664,
-      "folded_leaves": 185136,
-      "post_bin_field_operations": 1096050423,
-      "remaining_for_H0": 42644738,
-      "status": "Corrected character recurrence closes on p67, but explicit K-driven H0 lower-digit input construction is unresolved and exceeds the remaining budget in the advisor's explicit construction."
+    "superseded_ledger": {
+      "source": "Cedar 41f28cc uncorrected 267,289-leaf estimate",
+      "charged_field_operations": 640656352,
+      "reason_superseded": "Advisor s133-character-tree corrected the retained prefix count to 493,091 nodes / 369,664 leaves."
+    },
+    "advisor_H0_boundary": {
+      "explicit_K_driven_H0_field_operations": "117227276141327195962565270095333650830921",
+      "remaining_for_H0": 38792822,
+      "status": "Corrected character recurrence closes on p67, but the 169 root cells H0[(I,d),(J,e)] are not yet formed below the gate; the ledger is post-H0 transform only."
     }
   },
   "public_point_405": {
@@ -486,12 +530,13 @@
     "p64 K-law tensor and seed",
     "p64 Lucas frame/tangent recurrence",
     "p67 radix/K edge and full-plane 0/405 control",
-    "p64 six-level sparse-tree charged ledger (Cedar 41f28cc)",
+    "p67 degree-labelled D=1..64 transition control",
+    "p64 corrected six-level sparse-tree post-H0 ledger (Cedar 4f79bf0)",
     "p64 public-point 405 value/four-variation tensor"
   ],
   "success": true,
   "limitations": [
-    "The p64 sparse-tree ledger is a charged circuit, not a complete numerical p64 global sweep.",
-    "Advisor's corrected character tree has H0 lower-digit input construction unresolved; the 640,656,352 ledger therefore does not close the full p64 global circuit."
+    "The corrected 1,099,902,339-gate ledger is post-H0 transform arithmetic, not a complete numerical p64 global sweep.",
+    "The 169 root cells H0[(I,d),(J,e)] are not yet formed below the gate; the advisor's explicit K-driven H0 reference costs about 1.172e41 field operations."
   ]
 }

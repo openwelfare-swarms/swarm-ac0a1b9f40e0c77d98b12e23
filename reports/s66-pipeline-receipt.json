@@ -2,7 +2,7 @@
   "task": "s66-pipeline-break-rho",
   "worker": "pipeline-heron",
   "run": 8,
-  "created_unix": 1798844798.8221397,
+  "created_unix": 1798860184.0982387,
   "public_contract": {
     "secp256k1": {
       "p": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f",
@@ -56,7 +56,7 @@
       "active": true,
       "result": {
         "stage": "collision_backend",
-        "method": "interval walk with 24-element endomorphism-orbit canonicalization at distinguished endpoints",
+        "method": "plain affine diagnosed-point interval collision walk matched to orbit-endpoint (256 walks/thread x 8, 1024 jump directions, DPBITS=16)",
         "public_inputs": {
           "p": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f",
           "a": 0,
@@ -74,31 +74,33 @@
             "0x400000000000000000"
           ],
           "dpbits": 16,
-          "backend": "orbit-endpoint",
+          "backend": "plain-affine",
           "known_scalar_passed_to_solver": false
         },
-        "public_input_sha256": "cf59b6fc03907eb8610545df535793607a64d9d670912b0b8d96353df80aa33e",
-        "binary_sha256": "9debaacd6b446bacc5d8192ca446f57ab610582e2038d9512abd8063af2d6438",
-        "source_sha256": "16f851b69d61fc1b8f9adf0ceb3b99040ccb9d16e2b8731cb9324f2e13810207",
-        "backend": "orbit-endpoint",
+        "public_input_sha256": "2e51020b75afdf616d448a9e277989c5675cff40daccfe01b2f8cf7c36cc6425",
+        "binary_sha256": "84e9f8e72cb666a752135868a0c4e555c12a54247bb0057d631693f0d25df9d6",
+        "source_sha256": "2054b7db26e49e82817296c32058b43a16f6f2b745e4d107829dea0886a2f46e",
+        "backend": "plain-affine",
         "dpbits": 16,
         "found": true,
         "t_hat": 970436974005023690481,
         "t_hat_hex": "0x349b84b6431a6c4ef1",
-        "updates": 21145439232,
-        "updates_per_second": 25320261.0,
-        "dps": 322902,
-        "orbit_hits": 1,
+        "updates": 20958540544,
+        "updates_per_second": 28511206.0,
+        "dps": 320015,
+        "cross_type_hits": 1,
+        "binary_orbit_hits_field": 1,
+        "orbit_hits": 0,
         "rejected_hits": 0,
-        "extra_orbit_group_adds_at_dp": 968706,
-        "group_add_charge": 21146407938,
-        "wall_seconds": 835.119,
-        "process_wall_seconds": 835.119,
-        "stdout": "found=1 t_hex=00000000000000349b84b6431a6c4ef1 updates=21145439232 dps=322902 orbit_hits=1 rejected=0 updates_per_second=25320261 wall=835.119",
-        "stderr": "final progress updates=21097938944 wall=830.107 updates_per_second=25415931 dps=322158 table_used=322158; progress logged every 5 s during run",
+        "extra_orbit_group_adds_at_dp": 0,
+        "group_add_charge": 20958540544,
+        "wall_seconds": 735.098,
+        "process_wall_seconds": 735.098,
+        "peak_rss_kib": 281324,
+        "stdout": "found=1 t_hex=00000000000000349b84b6431a6c4ef1 updates=20958540544 dps=320015 orbit_hits=1 rejected=0 updates_per_second=28511206 wall=735.098",
+        "stderr": "final progress updates=20944519168 wall=730.098 updates_per_second=28687265 dps=319820 table_used=319820; progress logged every 5 s; peak VmHWM 281324 KiB",
         "returncode": 0,
-        "success_probability_note": "parallel collision search on width 2^69; exact first-hit event observed at 21.145b updates; no miss in this run",
-        "scope": "24-orbit endpoint canonicalization measured against matched plain-affine and plain-s24 backends; interval is not lambda/mu invariant.",
+        "scope": "Full matched plain-affine recovery on the identical Puzzle #70 public target/range and DP bits. The binary field named orbit_hits is the cross-type collision counter; no orbit canonicalization is performed.",
         "verified": true
       }
     },
@@ -109,7 +111,8 @@
         "p64 K-law tensor and seed",
         "p64 Lucas frame/tangent recurrence",
         "p67 radix/K edge and full-plane 0/405 control",
-        "p64 six-level sparse-tree charged ledger (Cedar 41f28cc)",
+        "p67 degree-labelled D=1..64 transition control",
+        "p64 corrected six-level sparse-tree post-H0 ledger (Cedar 4f79bf0)",
         "p64 public-point 405 value/four-variation tensor"
       ],
       "result": {
@@ -143,39 +146,83 @@
           "full_plane_derivative_mismatches": 0,
           "output_mismatches_405": 0,
           "source": "fresh subprocess replay",
-          "wall_seconds": 8.956313800008502
+          "wall_seconds": 6.620609499979764
+        },
+        "degree_transition_control": {
+          "exhaustive_degrees": [
+            1,
+            2,
+            4
+          ],
+          "sampled_degrees": [
+            8,
+            16,
+            32,
+            64
+          ],
+          "total_value_and_tangent_mismatches": 0,
+          "source": "artifacts/pipeline-handoff/cedar/latest-4f79bf0/reports/s65-degree-radix-k-transition.json"
         },
         "p64_ledger": {
-          "source": "Cedar 41f28cc sparse-tree ledger",
+          "source": "Cedar 4f79bf0 corrected degree-labelled sparse-tree ledger",
           "p64_K_slice_costs": [
             39,
             39,
             40
           ],
-          "tree_nodes": 359839,
-          "tree_edges": 359670,
-          "tree_leaves": 267289,
+          "tree_nodes": 493091,
+          "tree_edges": 492922,
+          "tree_leaves": 369664,
           "root_boxes": 169,
+          "ordered_nodes_by_depth": [
+            169,
+            441,
+            1521,
+            5776,
+            23104,
+            92416,
+            369664
+          ],
+          "axis_labels_by_depth": [
+            13,
+            21,
+            39,
+            76,
+            152,
+            304,
+            608
+          ],
+          "degree_schedule_upper": [
+            64,
+            32,
+            16,
+            8,
+            4,
+            2
+          ],
           "stages": {
-            "point_node_edges_x_684": 246014280,
-            "leaf_value_and_four_variations_x_459": 122685651,
-            "leaf_selector_weight_x_405": 108252045,
-            "leaf_accumulation_x_405": 108251640,
+            "degree_weighted_edges_upper_schedule": 571082328,
+            "leaf_value_and_four_separate_variations": 169675776,
+            "leaf_selector_weighting": 149713920,
+            "tree_accumulation": 149713515,
             "roots_x_16_frames_x_15872": 42917888,
-            "addressing_x_32": 11514848,
+            "unrolled_addressing_x_32": 15778912,
             "final_405_postprocessing": 20000,
             "shared_constants_and_inversions": 1000000
           },
-          "charged_field_operations": 640656352,
+          "charged_field_operations": 1099902339,
           "ceiling": 1138695161,
-          "margin": 498038809,
+          "margin": 38792822,
           "below_ceiling": true,
-          "advisor_correction": {
-            "ordered_corrected_leaves": 369664,
-            "folded_leaves": 185136,
-            "post_bin_field_operations": 1096050423,
-            "remaining_for_H0": 42644738,
-            "status": "Corrected character recurrence closes on p67, but explicit K-driven H0 lower-digit input construction is unresolved and exceeds the remaining budget in the advisor's explicit construction."
+          "superseded_ledger": {
+            "source": "Cedar 41f28cc uncorrected 267,289-leaf estimate",
+            "charged_field_operations": 640656352,
+            "reason_superseded": "Advisor s133-character-tree corrected the retained prefix count to 493,091 nodes / 369,664 leaves."
+          },
+          "advisor_H0_boundary": {
+            "explicit_K_driven_H0_field_operations": "117227276141327195962565270095333650830921",
+            "remaining_for_H0": 38792822,
+            "status": "Corrected character recurrence closes on p67, but the 169 root cells H0[(I,d),(J,e)] are not yet formed below the gate; the ledger is post-H0 transform only."
           }
         },
         "public_point_405": {
@@ -600,15 +647,16 @@
           "p64 K-law tensor and seed",
           "p64 Lucas frame/tangent recurrence",
           "p67 radix/K edge and full-plane 0/405 control",
-          "p64 six-level sparse-tree charged ledger (Cedar 41f28cc)",
+          "p67 degree-labelled D=1..64 transition control",
+          "p64 corrected six-level sparse-tree post-H0 ledger (Cedar 4f79bf0)",
           "p64 public-point 405 value/four-variation tensor"
         ],
         "success": true,
         "limitations": [
-          "The p64 sparse-tree ledger is a charged circuit, not a complete numerical p64 global sweep.",
-          "Advisor's corrected character tree has H0 lower-digit input construction unresolved; the 640,656,352 ledger therefore does not close the full p64 global circuit."
+          "The corrected 1,099,902,339-gate ledger is post-H0 transform arithmetic, not a complete numerical p64 global sweep.",
+          "The 169 root cells H0[(I,d),(J,e)] are not yet formed below the gate; the advisor's explicit K-driven H0 reference costs about 1.172e41 field operations."
         ],
-        "process_wall_seconds": 9.020864000020083
+        "process_wall_seconds": 6.668525199987926
       }
     },
     {
@@ -1023,36 +1071,65 @@
         1315533836330763620
       ],
       "p64_charged_ledger": {
-        "source": "Cedar 41f28cc sparse-tree ledger",
+        "source": "Cedar 4f79bf0 corrected degree-labelled sparse-tree ledger",
         "p64_K_slice_costs": [
           39,
           39,
           40
         ],
-        "tree_nodes": 359839,
-        "tree_edges": 359670,
-        "tree_leaves": 267289,
+        "tree_nodes": 493091,
+        "tree_edges": 492922,
+        "tree_leaves": 369664,
         "root_boxes": 169,
+        "ordered_nodes_by_depth": [
+          169,
+          441,
+          1521,
+          5776,
+          23104,
+          92416,
+          369664
+        ],
+        "axis_labels_by_depth": [
+          13,
+          21,
+          39,
+          76,
+          152,
+          304,
+          608
+        ],
+        "degree_schedule_upper": [
+          64,
+          32,
+          16,
+          8,
+          4,
+          2
+        ],
         "stages": {
-          "point_node_edges_x_684": 246014280,
-          "leaf_value_and_four_variations_x_459": 122685651,
-          "leaf_selector_weight_x_405": 108252045,
-          "leaf_accumulation_x_405": 108251640,
+          "degree_weighted_edges_upper_schedule": 571082328,
+          "leaf_value_and_four_separate_variations": 169675776,
+          "leaf_selector_weighting": 149713920,
+          "tree_accumulation": 149713515,
           "roots_x_16_frames_x_15872": 42917888,
-          "addressing_x_32": 11514848,
+          "unrolled_addressing_x_32": 15778912,
           "final_405_postprocessing": 20000,
           "shared_constants_and_inversions": 1000000
         },
-        "charged_field_operations": 640656352,
+        "charged_field_operations": 1099902339,
         "ceiling": 1138695161,
-        "margin": 498038809,
+        "margin": 38792822,
         "below_ceiling": true,
-        "advisor_correction": {
-          "ordered_corrected_leaves": 369664,
-          "folded_leaves": 185136,
-          "post_bin_field_operations": 1096050423,
-          "remaining_for_H0": 42644738,
-          "status": "Corrected character recurrence closes on p67, but explicit K-driven H0 lower-digit input construction is unresolved and exceeds the remaining budget in the advisor's explicit construction."
+        "superseded_ledger": {
+          "source": "Cedar 41f28cc uncorrected 267,289-leaf estimate",
+          "charged_field_operations": 640656352,
+          "reason_superseded": "Advisor s133-character-tree corrected the retained prefix count to 493,091 nodes / 369,664 leaves."
+        },
+        "advisor_H0_boundary": {
+          "explicit_K_driven_H0_field_operations": "117227276141327195962565270095333650830921",
+          "remaining_for_H0": 38792822,
+          "status": "Corrected character recurrence closes on p67, but the 169 root cells H0[(I,d),(J,e)] are not yet formed below the gate; the ledger is post-H0 transform only."
         }
       }
     },
@@ -1079,10 +1156,10 @@
         "found": true,
         "t_hat": 1164115433906158533,
         "eq_ok": true,
-        "solver_stdout": "found=1 t=1164115433906158533 found_iter=187104 total_updates=371356672 dp=5746 hits=1 rejected=0 wall=23.156242",
-        "wall_seconds": 23.19052120001288,
-        "peak_rss_kib": 65412,
-        "updates": 371356672,
+        "solver_stdout": "found=1 t=1164115433906158533 found_iter=187104 total_updates=389974272 dp=6021 hits=1 rejected=0 wall=22.068698",
+        "wall_seconds": 22.101663700013887,
+        "peak_rss_kib": 65548,
+        "updates": 389974272,
         "sympy_version": "1.14.0",
         "rho_budget": {
           "steps": 1138695161,
@@ -1097,7 +1174,7 @@
           "mu_on_Q_ok": true
         },
         "scope": "Fresh public-input 64-bit scalar recovery using the curve's unit orbit plus four powers of the norm-3 endomorphism mu=1-lambda. Collision comparator, not the below-ceiling K-law circuit.",
-        "process_wall_seconds": 23.45947120001074,
+        "process_wall_seconds": 22.34541629999876,
         "independent_verifier": {
           "task": "verify-public-scalar",
           "input_sha256": "91de7ce2f1e9563976ed5b9ac179368552fc8cb7b284db22d695a04f6e739900",
@@ -1122,7 +1199,7 @@
   ],
   "collision_backend": {
     "stage": "collision_backend",
-    "method": "interval walk with 24-element endomorphism-orbit canonicalization at distinguished endpoints",
+    "method": "plain affine diagnosed-point interval collision walk matched to orbit-endpoint (256 walks/thread x 8, 1024 jump directions, DPBITS=16)",
     "public_inputs": {
       "p": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f",
       "a": 0,
@@ -1140,31 +1217,33 @@
         "0x400000000000000000"
       ],
       "dpbits": 16,
-      "backend": "orbit-endpoint",
+      "backend": "plain-affine",
       "known_scalar_passed_to_solver": false
     },
-    "public_input_sha256": "cf59b6fc03907eb8610545df535793607a64d9d670912b0b8d96353df80aa33e",
-    "binary_sha256": "9debaacd6b446bacc5d8192ca446f57ab610582e2038d9512abd8063af2d6438",
-    "source_sha256": "16f851b69d61fc1b8f9adf0ceb3b99040ccb9d16e2b8731cb9324f2e13810207",
-    "backend": "orbit-endpoint",
+    "public_input_sha256": "2e51020b75afdf616d448a9e277989c5675cff40daccfe01b2f8cf7c36cc6425",
+    "binary_sha256": "84e9f8e72cb666a752135868a0c4e555c12a54247bb0057d631693f0d25df9d6",
+    "source_sha256": "2054b7db26e49e82817296c32058b43a16f6f2b745e4d107829dea0886a2f46e",
+    "backend": "plain-affine",
     "dpbits": 16,
     "found": true,
     "t_hat": 970436974005023690481,
     "t_hat_hex": "0x349b84b6431a6c4ef1",
-    "updates": 21145439232,
-    "updates_per_second": 25320261.0,
-    "dps": 322902,
-    "orbit_hits": 1,
+    "updates": 20958540544,
+    "updates_per_second": 28511206.0,
+    "dps": 320015,
+    "cross_type_hits": 1,
+    "binary_orbit_hits_field": 1,
+    "orbit_hits": 0,
     "rejected_hits": 0,
-    "extra_orbit_group_adds_at_dp": 968706,
-    "group_add_charge": 21146407938,
-    "wall_seconds": 835.119,
-    "process_wall_seconds": 835.119,
-    "stdout": "found=1 t_hex=00000000000000349b84b6431a6c4ef1 updates=21145439232 dps=322902 orbit_hits=1 rejected=0 updates_per_second=25320261 wall=835.119",
-    "stderr": "final progress updates=21097938944 wall=830.107 updates_per_second=25415931 dps=322158 table_used=322158; progress logged every 5 s during run",
+    "extra_orbit_group_adds_at_dp": 0,
+    "group_add_charge": 20958540544,
+    "wall_seconds": 735.098,
+    "process_wall_seconds": 735.098,
+    "peak_rss_kib": 281324,
+    "stdout": "found=1 t_hex=00000000000000349b84b6431a6c4ef1 updates=20958540544 dps=320015 orbit_hits=1 rejected=0 updates_per_second=28511206 wall=735.098",
+    "stderr": "final progress updates=20944519168 wall=730.098 updates_per_second=28687265 dps=319820 table_used=319820; progress logged every 5 s; peak VmHWM 281324 KiB",
     "returncode": 0,
-    "success_probability_note": "parallel collision search on width 2^69; exact first-hit event observed at 21.145b updates; no miss in this run",
-    "scope": "24-orbit endpoint canonicalization measured against matched plain-affine and plain-s24 backends; interval is not lambda/mu invariant.",
+    "scope": "Full matched plain-affine recovery on the identical Puzzle #70 public target/range and DP bits. The binary field named orbit_hits is the cross-type collision counter; no orbit canonicalization is performed.",
     "verified": true
   },
   "independent_verifier": {
@@ -1179,7 +1258,7 @@
     "negative_corrupt_Q_off_curve": true,
     "passed": true,
     "scope": "Clean verifier input contains only public curve parameters, public interval, public target and the candidate scalar.",
-    "process_wall_seconds": 0.058373000007122755,
+    "process_wall_seconds": 0.03826220001792535,
     "public_json_path": "/home/majorplayer/Projects/owf-curve-research-worktrees/pipeline-heron/.run/puzzle70_public.json",
     "public_json_sha256": "c71ffd85f50a146d4db828ab808075e870e77aecc46277b45cca05cec72c8110"
   },
@@ -1203,10 +1282,10 @@
     "found": true,
     "t_hat": 1164115433906158533,
     "eq_ok": true,
-    "solver_stdout": "found=1 t=1164115433906158533 found_iter=187104 total_updates=371356672 dp=5746 hits=1 rejected=0 wall=23.156242",
-    "wall_seconds": 23.19052120001288,
-    "peak_rss_kib": 65412,
-    "updates": 371356672,
+    "solver_stdout": "found=1 t=1164115433906158533 found_iter=187104 total_updates=389974272 dp=6021 hits=1 rejected=0 wall=22.068698",
+    "wall_seconds": 22.101663700013887,
+    "peak_rss_kib": 65548,
+    "updates": 389974272,
     "sympy_version": "1.14.0",
     "rho_budget": {
       "steps": 1138695161,
@@ -1221,7 +1300,7 @@
       "mu_on_Q_ok": true
     },
     "scope": "Fresh public-input 64-bit scalar recovery using the curve's unit orbit plus four powers of the norm-3 endomorphism mu=1-lambda. Collision comparator, not the below-ceiling K-law circuit.",
-    "process_wall_seconds": 23.45947120001074,
+    "process_wall_seconds": 22.34541629999876,
     "independent_verifier": {
       "task": "verify-public-scalar",
       "input_sha256": "91de7ce2f1e9563976ed5b9ac179368552fc8cb7b284db22d695a04f6e739900",
@@ -1269,39 +1348,83 @@
       "full_plane_derivative_mismatches": 0,
       "output_mismatches_405": 0,
       "source": "fresh subprocess replay",
-      "wall_seconds": 8.956313800008502
+      "wall_seconds": 6.620609499979764
+    },
+    "degree_transition_control": {
+      "exhaustive_degrees": [
+        1,
+        2,
+        4
+      ],
+      "sampled_degrees": [
+        8,
+        16,
+        32,
+        64
+      ],
+      "total_value_and_tangent_mismatches": 0,
+      "source": "artifacts/pipeline-handoff/cedar/latest-4f79bf0/reports/s65-degree-radix-k-transition.json"
     },
     "p64_ledger": {
-      "source": "Cedar 41f28cc sparse-tree ledger",
+      "source": "Cedar 4f79bf0 corrected degree-labelled sparse-tree ledger",
       "p64_K_slice_costs": [
         39,
         39,
         40
       ],
-      "tree_nodes": 359839,
-      "tree_edges": 359670,
-      "tree_leaves": 267289,
+      "tree_nodes": 493091,
+      "tree_edges": 492922,
+      "tree_leaves": 369664,
       "root_boxes": 169,
+      "ordered_nodes_by_depth": [
+        169,
+        441,
+        1521,
+        5776,
+        23104,
+        92416,
+        369664
+      ],
+      "axis_labels_by_depth": [
+        13,
+        21,
+        39,
+        76,
+        152,
+        304,
+        608
+      ],
+      "degree_schedule_upper": [
+        64,
+        32,
+        16,
+        8,
+        4,
+        2
+      ],
       "stages": {
-        "point_node_edges_x_684": 246014280,
-        "leaf_value_and_four_variations_x_459": 122685651,
-        "leaf_selector_weight_x_405": 108252045,
-        "leaf_accumulation_x_405": 108251640,
+        "degree_weighted_edges_upper_schedule": 571082328,
+        "leaf_value_and_four_separate_variations": 169675776,
+        "leaf_selector_weighting": 149713920,
+        "tree_accumulation": 149713515,
         "roots_x_16_frames_x_15872": 42917888,
-        "addressing_x_32": 11514848,
+        "unrolled_addressing_x_32": 15778912,
         "final_405_postprocessing": 20000,
         "shared_constants_and_inversions": 1000000
       },
-      "charged_field_operations": 640656352,
+      "charged_field_operations": 1099902339,
       "ceiling": 1138695161,
-      "margin": 498038809,
+      "margin": 38792822,
       "below_ceiling": true,
-      "advisor_correction": {
-        "ordered_corrected_leaves": 369664,
-        "folded_leaves": 185136,
-        "post_bin_field_operations": 1096050423,
-        "remaining_for_H0": 42644738,
-        "status": "Corrected character recurrence closes on p67, but explicit K-driven H0 lower-digit input construction is unresolved and exceeds the remaining budget in the advisor's explicit construction."
+      "superseded_ledger": {
+        "source": "Cedar 41f28cc uncorrected 267,289-leaf estimate",
+        "charged_field_operations": 640656352,
+        "reason_superseded": "Advisor s133-character-tree corrected the retained prefix count to 493,091 nodes / 369,664 leaves."
+      },
+      "advisor_H0_boundary": {
+        "explicit_K_driven_H0_field_operations": "117227276141327195962565270095333650830921",
+        "remaining_for_H0": 38792822,
+        "status": "Corrected character recurrence closes on p67, but the 169 root cells H0[(I,d),(J,e)] are not yet formed below the gate; the ledger is post-H0 transform only."
       }
     },
     "public_point_405": {
@@ -1726,15 +1849,16 @@
       "p64 K-law tensor and seed",
       "p64 Lucas frame/tangent recurrence",
       "p67 radix/K edge and full-plane 0/405 control",
-      "p64 six-level sparse-tree charged ledger (Cedar 41f28cc)",
+      "p67 degree-labelled D=1..64 transition control",
+      "p64 corrected six-level sparse-tree post-H0 ledger (Cedar 4f79bf0)",
       "p64 public-point 405 value/four-variation tensor"
     ],
     "success": true,
     "limitations": [
-      "The p64 sparse-tree ledger is a charged circuit, not a complete numerical p64 global sweep.",
-      "Advisor's corrected character tree has H0 lower-digit input construction unresolved; the 640,656,352 ledger therefore does not close the full p64 global circuit."
+      "The corrected 1,099,902,339-gate ledger is post-H0 transform arithmetic, not a complete numerical p64 global sweep.",
+      "The 169 root cells H0[(I,d),(J,e)] are not yet formed below the gate; the advisor's explicit K-driven H0 reference costs about 1.172e41 field operations."
     ],
-    "process_wall_seconds": 9.020864000020083
+    "process_wall_seconds": 6.668525199987926
   },
   "baselines": {
     "plain_rho_64bit": {
@@ -1753,6 +1877,32 @@
       "best_wall_seconds": 21.78,
       "hits_below_old_cap": "4/14",
       "source": "reports/s60-quad-endomorphism-orbit-rho.json"
+    },
+    "matched_interval_plain_affine": {
+      "method": "plain-affine DP16, 256 walks/thread x 8, 1024 dirs",
+      "updates": 20958540544,
+      "wall_seconds": 735.098,
+      "peak_rss_kib": 281324,
+      "hits": "1/1",
+      "source": "reports/s66-plain-affine-recovery.json"
+    },
+    "matched_interval_orbit_endpoint": {
+      "method": "24-orbit canonicalization at DPs, same walk parameters",
+      "updates": 21145439232,
+      "wall_seconds": 835.119,
+      "dps": 322902,
+      "extra_orbit_group_adds": 968706,
+      "hits": "1/1",
+      "source": "reports/s66-puzzle70-collision.json"
+    },
+    "matched_comparison": {
+      "winner": "plain-affine",
+      "plain_affine_updates_advantage": 186898688,
+      "plain_affine_wall_advantage_seconds": 100.021,
+      "plain_affine_rate_advantage": 0.0168939888299702,
+      "interval_lambda_mu_invariant": false,
+      "scaled_8x_rho_wall_seconds": 1549.671892,
+      "scope": "The 8x scaled old 64-bit rho number is only a historical reference, not a matched mean. The matched interval baseline is plain-affine DP16; the orbit backend does not beat it."
     }
   },
   "success": true

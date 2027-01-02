@@ -32,6 +32,11 @@ P67_EDGE_CONTROL = ROOT / "scripts/s65_p67_radix_k_edge.py"
 P67_EDGE_REPORT = (
     ROOT / "artifacts/pipeline-handoff/cedar/s65-p67-radix-k-edge.json"
 )
+DEGREE_REPORT = (
+    ROOT
+    / "artifacts/pipeline-handoff/cedar/latest-4f79bf0/reports"
+    / "s65-degree-radix-k-transition.json"
+)
 
 P = 9223372037854778803
 R = 9223372043186831161
@@ -170,48 +175,65 @@ def k_slice_costs(kernel: list) -> list[int]:
 
 def sparse_tree_ledger(kernel: list) -> dict:
     slice_costs = k_slice_costs(kernel)
-    nodes, leaves, boxes = 359_839, 267_289, 169
-    edges = nodes - boxes
+    nodes, edges, leaves, boxes = 493_091, 492_922, 369_664, 169
     stages = {
-        "point_node_edges_x_684": edges * 684,
-        "leaf_value_and_four_variations_x_459": leaves * 459,
-        "leaf_selector_weight_x_405": leaves * 405,
-        "leaf_accumulation_x_405": (leaves - 1) * 405,
+        "degree_weighted_edges_upper_schedule": 571_082_328,
+        "leaf_value_and_four_separate_variations": leaves * 459,
+        "leaf_selector_weighting": leaves * 405,
+        "tree_accumulation": (leaves - 1) * 405,
         "roots_x_16_frames_x_15872": boxes * 16 * 15_872,
-        "addressing_x_32": nodes * 32,
+        "unrolled_addressing_x_32": nodes * 32,
         "final_405_postprocessing": 20_000,
         "shared_constants_and_inversions": 1_000_000,
     }
     total = sum(stages.values())
-    assert stages["point_node_edges_x_684"] == 246_014_280
-    assert stages["leaf_value_and_four_variations_x_459"] == 122_685_651
-    assert stages["leaf_selector_weight_x_405"] == 108_252_045
-    assert stages["leaf_accumulation_x_405"] == 108_251_640
+    assert stages["degree_weighted_edges_upper_schedule"] == 571_082_328
+    assert stages["leaf_value_and_four_separate_variations"] == 169_675_776
+    assert stages["leaf_selector_weighting"] == 149_713_920
+    assert stages["tree_accumulation"] == 149_713_515
     assert stages["roots_x_16_frames_x_15872"] == 42_917_888
-    assert stages["addressing_x_32"] == 11_514_848
-    assert total == 640_656_352
+    assert stages["unrolled_addressing_x_32"] == 15_778_912
+    assert total == 1_099_902_339
     return {
-        "source": "Cedar 41f28cc sparse-tree ledger",
+        "source": "Cedar 4f79bf0 corrected degree-labelled sparse-tree ledger",
         "p64_K_slice_costs": slice_costs,
         "tree_nodes": nodes,
         "tree_edges": edges,
         "tree_leaves": leaves,
         "root_boxes": boxes,
+        "ordered_nodes_by_depth": [
+            169,
+            441,
+            1_521,
+            5_776,
+            23_104,
+            92_416,
+            369_664,
+        ],
+        "axis_labels_by_depth": [13, 21, 39, 76, 152, 304, 608],
+        "degree_schedule_upper": [64, 32, 16, 8, 4, 2],
         "stages": stages,
         "charged_field_operations": total,
         "ceiling": CEILING,
         "margin": CEILING - total,
         "below_ceiling": total < CEILING,
-        "advisor_correction": {
-            "ordered_corrected_leaves": 369_664,
-            "folded_leaves": 185_136,
-            "post_bin_field_operations": 1_096_050_423,
-            "remaining_for_H0": 42_644_738,
+        "superseded_ledger": {
+            "source": "Cedar 41f28cc uncorrected 267,289-leaf estimate",
+            "charged_field_operations": 640_656_352,
+            "reason_superseded": (
+                "Advisor s133-character-tree corrected the retained "
+                "prefix count to 493,091 nodes / 369,664 leaves."
+            ),
+        },
+        "advisor_H0_boundary": {
+            "explicit_K_driven_H0_field_operations": (
+                "117227276141327195962565270095333650830921"
+            ),
+            "remaining_for_H0": 38_792_822,
             "status": (
                 "Corrected character recurrence closes on p67, but "
-                "explicit K-driven H0 lower-digit input construction is "
-                "unresolved and exceeds the remaining budget in the "
-                "advisor's explicit construction."
+                "the 169 root cells H0[(I,d),(J,e)] are not yet formed "
+                "below the gate; the ledger is post-H0 transform only."
             ),
         },
     }
@@ -292,6 +314,18 @@ def main() -> None:
         control = run_p67_control()
     else:
         control = p67_control_from_report()
+    degree_report = json.loads(DEGREE_REPORT.read_text())
+    degree_checks = degree_report["p67_verification"]
+    degree_mismatches = sum(
+        row["value_and_tangent_mismatches"]
+        for group in degree_checks.values()
+        for row in group.values()
+    )
+    assert (
+        degree_report["p64_upper_ledger"]["total_charged_gates"]
+        == ledger["charged_field_operations"]
+    )
+    assert degree_mismatches == 0
 
     point = (
         1234567890123456789 % R,
@@ -321,6 +355,16 @@ def main() -> None:
         ),
         "normalized_forms": forms,
         "p67_control": control,
+        "degree_transition_control": {
+            "exhaustive_degrees": sorted(
+                int(value) for value in degree_checks["exhaustive"]
+            ),
+            "sampled_degrees": sorted(
+                int(value) for value in degree_checks["sampled"]
+            ),
+            "total_value_and_tangent_mismatches": degree_mismatches,
+            "source": str(DEGREE_REPORT.relative_to(ROOT)),
+        },
         "p64_ledger": ledger,
         "public_point_405": {
             "plane_point": list(point),
@@ -340,7 +384,8 @@ def main() -> None:
             "p64 K-law tensor and seed",
             "p64 Lucas frame/tangent recurrence",
             "p67 radix/K edge and full-plane 0/405 control",
-            "p64 six-level sparse-tree charged ledger (Cedar 41f28cc)",
+            "p67 degree-labelled D=1..64 transition control",
+            "p64 corrected six-level sparse-tree post-H0 ledger (Cedar 4f79bf0)",
             "p64 public-point 405 value/four-variation tensor",
         ],
         "success": bool(
@@ -348,11 +393,11 @@ def main() -> None:
             and (control is None or control["output_mismatches_405"] == 0)
         ),
         "limitations": [
-            "The p64 sparse-tree ledger is a charged circuit, not a complete "
-            "numerical p64 global sweep.",
-            "Advisor's corrected character tree has H0 lower-digit input "
-            "construction unresolved; the 640,656,352 ledger therefore "
-            "does not close the full p64 global circuit.",
+            "The corrected 1,099,902,339-gate ledger is post-H0 transform "
+            "arithmetic, not a complete numerical p64 global sweep.",
+            "The 169 root cells H0[(I,d),(J,e)] are not yet formed below "
+            "the gate; the advisor's explicit K-driven H0 reference costs "
+            "about 1.172e41 field operations.",
         ],
     }
     text = json.dumps(result, indent=2) + "\n"

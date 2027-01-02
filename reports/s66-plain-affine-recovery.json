@@ -1,0 +1,48 @@
+{
+  "stage": "collision_backend",
+  "method": "plain affine diagnosed-point interval collision walk matched to orbit-endpoint (256 walks/thread x 8, 1024 jump directions, DPBITS=16)",
+  "public_inputs": {
+    "p": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f",
+    "a": 0,
+    "b": 7,
+    "G": [
+      "0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+      "0x483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8"
+    ],
+    "Q": [
+      "0x90e6900a58d33393bc1097b5aed31f2e4e7cbd3e5466af958665bc0121248483",
+      "0xd7319f127105f492fd15e009b103b4a83295722f28f07c95f9a5443ef8e77ce0"
+    ],
+    "range": [
+      "0x200000000000000000",
+      "0x400000000000000000"
+    ],
+    "dpbits": 16,
+    "backend": "plain-affine",
+    "known_scalar_passed_to_solver": false
+  },
+  "public_input_sha256": "2e51020b75afdf616d448a9e277989c5675cff40daccfe01b2f8cf7c36cc6425",
+  "binary_sha256": "84e9f8e72cb666a752135868a0c4e555c12a54247bb0057d631693f0d25df9d6",
+  "source_sha256": "2054b7db26e49e82817296c32058b43a16f6f2b745e4d107829dea0886a2f46e",
+  "backend": "plain-affine",
+  "dpbits": 16,
+  "found": true,
+  "t_hat": 970436974005023690481,
+  "t_hat_hex": "0x349b84b6431a6c4ef1",
+  "updates": 20958540544,
+  "updates_per_second": 28511206.0,
+  "dps": 320015,
+  "cross_type_hits": 1,
+  "binary_orbit_hits_field": 1,
+  "orbit_hits": 0,
+  "rejected_hits": 0,
+  "extra_orbit_group_adds_at_dp": 0,
+  "group_add_charge": 20958540544,
+  "wall_seconds": 735.098,
+  "process_wall_seconds": 735.098,
+  "peak_rss_kib": 281324,
+  "stdout": "found=1 t_hex=00000000000000349b84b6431a6c4ef1 updates=20958540544 dps=320015 orbit_hits=1 rejected=0 updates_per_second=28511206 wall=735.098",
+  "stderr": "final progress updates=20944519168 wall=730.098 updates_per_second=28687265 dps=319820 table_used=319820; progress logged every 5 s; peak VmHWM 281324 KiB",
+  "returncode": 0,
+  "scope": "Full matched plain-affine recovery on the identical Puzzle #70 public target/range and DP bits. The binary field named orbit_hits is the cross-type collision counter; no orbit canonicalization is performed."
+}

@@ -1,0 +1,13 @@
+{
+  "task": "verify-public-scalar",
+  "input_sha256": "3046d2baee5768400aaee3920d6719eebb07f3c66651596b138a3f577a48702a",
+  "g_on_curve": true,
+  "q_on_curve": true,
+  "range_ok": true,
+  "equation_[t]G=Q": true,
+  "negative_[t+1]G!=Q": true,
+  "order_[r]G=O": true,
+  "negative_corrupt_Q_off_curve": true,
+  "passed": true,
+  "scope": "Clean verifier input contains only public curve parameters, public interval, public target and the candidate scalar."
+}

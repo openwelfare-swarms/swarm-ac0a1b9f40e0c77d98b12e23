@@ -392,7 +392,7 @@ def main() -> None:
             "plain-affine",
             "plain-s24",
         ),
-        default="orbit-endpoint",
+        default="plain-affine",
     )
     parser.add_argument("--skip-collision", action="store_true")
     parser.add_argument("--collision-json", type=Path)
@@ -479,6 +479,37 @@ def main() -> None:
                 "best_wall_seconds": 21.78,
                 "hits_below_old_cap": "4/14",
                 "source": "reports/s60-quad-endomorphism-orbit-rho.json",
+            },
+            "matched_interval_plain_affine": {
+                "method": "plain-affine DP16, 256 walks/thread x 8, 1024 dirs",
+                "updates": 20_958_540_544,
+                "wall_seconds": 735.098,
+                "peak_rss_kib": 281_324,
+                "hits": "1/1",
+                "source": "reports/s66-plain-affine-recovery.json",
+            },
+            "matched_interval_orbit_endpoint": {
+                "method": "24-orbit canonicalization at DPs, same walk parameters",
+                "updates": 21_145_439_232,
+                "wall_seconds": 835.119,
+                "dps": 322_902,
+                "extra_orbit_group_adds": 968_706,
+                "hits": "1/1",
+                "source": "reports/s66-puzzle70-collision.json",
+            },
+            "matched_comparison": {
+                "winner": "plain-affine",
+                "plain_affine_updates_advantage": 186_898_688,
+                "plain_affine_wall_advantage_seconds": 100.021,
+                "plain_affine_rate_advantage": 0.0168939888299702,
+                "interval_lambda_mu_invariant": False,
+                "scaled_8x_rho_wall_seconds": 1_549.671892,
+                "scope": (
+                    "The 8x scaled old 64-bit rho number is only a "
+                    "historical reference, not a matched mean. The matched "
+                    "interval baseline is plain-affine DP16; the orbit "
+                    "backend does not beat it."
+                ),
             },
         },
         "success": bool(

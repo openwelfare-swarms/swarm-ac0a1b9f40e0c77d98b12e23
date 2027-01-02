@@ -489,9 +489,13 @@ static uint64_t hash_point(Fp x, Fp y) {
     return h;
 }
 
+#ifndef NW
 #define NW 256
+#endif
 #define NTHREAD 8
+#ifndef NDIR
 #define NDIR 1024
+#endif
 #define DPBITS 16
 #define TABBITS 21
 #define TSIZE (1ULL << TABBITS)
@@ -636,11 +640,6 @@ static void *worker(void *vp) {
             ra[i] += jumps[dir];
             steps++;
             if ((steps & 65535) == 0) live_steps[arg->id] = steps;
-            if (steps > 3000000000ULL) {
-                Jac X;
-                init_walk(&X, &ra[i], &ty[i], arg->id);
-                P[i] = jaff(X);
-            }
         }
         pref[0] = fone();
         batch_aff_add(P, qjump, Pand, NW, pref, invden);
