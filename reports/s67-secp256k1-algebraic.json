@@ -29,7 +29,7 @@
     "gcd_r_pminus1": 1
   },
   "K_law": {
-    "init_wall_seconds": 0.25688020000234246,
+    "init_wall_seconds": 12.72495119998348,
     "k6_indices": [
       0,
       1,
@@ -47,6 +47,92 @@
       "1": 16,
       "2": 16
     }
+  },
+  "diagonal_orbit": {
+    "lambda": "0xac9c52b33fa3cf1f5ad9e3fd77ed9ba4a880b9fc8ec739c2e0cfc810b51283ce",
+    "symmetry_multipliers": [
+      "0x1",
+      "0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364140",
+      "0xac9c52b33fa3cf1f5ad9e3fd77ed9ba4a880b9fc8ec739c2e0cfc810b51283ce",
+      "0x5363ad4cc05c30e0a5261c028812645a122e22ea20816678df02967c1b23bd73",
+      "0x5363ad4cc05c30e0a5261c028812645a122e22ea20816678df02967c1b23bd72",
+      "0xac9c52b33fa3cf1f5ad9e3fd77ed9ba4a880b9fc8ec739c2e0cfc810b51283cf"
+    ],
+    "symmetry_order": 6,
+    "direct_member_mismatches": 0,
+    "direct_member_exact": true,
+    "direct_405_sha256": "8cbf2f03f54dcb4b34b2438ee19597d3b9dcae86385bb7eea515e59a0a81edb7",
+    "symmetry_405_sha256": "8cbf2f03f54dcb4b34b2438ee19597d3b9dcae86385bb7eea515e59a0a81edb7",
+    "orbit_member_count": 6,
+    "direct_mismatch_mask_nonzero": 0
+  },
+  "full_symmetry_group": {
+    "group_order": 24,
+    "line_elements": 0,
+    "burnside_orbit_count": 558658663747608212482251041591910255307467670858912588380705295710761875109828805433807390707420422777818686672070136635871547888568873191635314703461233,
+    "burnside_identity": "(r^2 + |G|-1)/|G| when line_elements=0"
+  },
+  "selector_route": {
+    "selector": "[2^69,2^70)=[8*64^11,16*64^11) single base-64 digit range",
+    "root_lengths": [
+      8
+    ],
+    "post_h0_character_tree": {
+      "root_lengths": [
+        8
+      ],
+      "axis_labels": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        4,
+        8
+      ],
+      "ordered_nodes": [
+        1,
+        1,
+        1,
+        1,
+        4,
+        16,
+        64
+      ],
+      "leaves": 64,
+      "stages": {
+        "degree_weighted_edges": 195588,
+        "leaf_405_tensor": 29376,
+        "leaf_selector_weight": 25920,
+        "leaf_accumulation": 25515,
+        "root_frames": 253952,
+        "addressing": 2816,
+        "final_postprocessing": 20000,
+        "shared_constants": 1000000
+      },
+      "total": 1553167
+    },
+    "post_h0_below_plain_baseline": true,
+    "h0_input_sum": {
+      "interval_width": "590295810358705651712",
+      "ordered_pairs": "348449143727040986586495598010130648530944",
+      "ordered_pairs_log2": 138.0,
+      "baseline_updates": 20958540544,
+      "baseline_updates_log2": 34.286819206624834,
+      "explicit_lower_bound_gap_log2": 103.71318079337516
+    },
+    "selector_identity_checks": {
+      "2^69_eq_8_times_64^11": true,
+      "2^70_eq_16_times_64^11": true,
+      "interval_pairs_eq_2^138": true
+    }
+  },
+  "baseline": {
+    "updates": 20958540544,
+    "wall_seconds": 735.098,
+    "peak_rss_kib": 281324,
+    "backend": "plain-affine DP16 interval walk",
+    "source": "reports/s66-plain-affine-recovery.json"
   },
   "structural_probes": {
     "quaternion_u": "64826877121840101682523629462674967702937679580369334126295633893540044112329",
@@ -585,12 +671,19 @@
       "y": "52712462544684042050659798408142998446211290189326915216568750458192003482817"
     }
   },
-  "wall_seconds": 0.25852939998731017,
+  "wall_seconds": 12.726840399991488,
   "status": "partial_public_algebraic_diagnosis",
   "exact_obstruction": {
     "full_box_grid_points": "13407807929942597099574024998205846127379224100613902121136927097058285002635891330411377376978090146667648480129683279260917149325652956599247552883069569",
     "full_box_log2": 512,
     "naive_full_box_plane_work": "Theta(r^2); no sub-r^2 full-box aggregation is implemented",
+    "h0_pairs_required": "348449143727040986586495598010130648530944",
+    "h0_pairs_log2": 138.0,
+    "baseline_updates": 20958540544,
+    "baseline_updates_log2": 34.286819206624834,
+    "h0_explicit_gap_log2": 103.71318079337516,
+    "post_h0_tree_total": 1553167,
+    "post_h0_tree_log2": 20.566781529196646,
     "small_scalar_symmetry_group": [
       1
     ],

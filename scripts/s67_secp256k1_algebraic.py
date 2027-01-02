@@ -52,6 +52,13 @@ RANGE = (1 << 69, 1 << 70)
 PAIRS = ((0, 0), (0, 1), (0, 2), (1, 1), (1, 2), (2, 2))
 INTERVAL_START = 1 << 69
 INTERVAL_END = 1 << 70
+PLAIN_AFFINE_BASELINE = {
+    "updates": 20_958_540_544,
+    "wall_seconds": 735.098,
+    "peak_rss_kib": 281_324,
+    "backend": "plain-affine DP16 interval walk",
+    "source": "reports/s66-plain-affine-recovery.json",
+}
 
 
 def pair_monomials(x, d, p):
@@ -98,6 +105,281 @@ def tensor405(values, derivs, p):
                             % p
                         )
     return out
+
+
+def tensor405_from_frames(values, derivs, p):
+    return tensor405(values, derivs, p)
+
+
+def primitive_cube_root(r):
+    exponent = (r - 1) // 3
+    g = 2
+    while True:
+        lam = pow(g, exponent, r)
+        if pow(lam, 3, r) == 1 and lam != 1:
+            return lam
+        g += 1
+
+
+def diagonal_symmetries(lift, sample_size=64):
+    """Exact order-6 diagonal scaling group H on the public plane."""
+    p, r = lift.p, lift.r
+    lam = primitive_cube_root(r)
+    base = [int(x) % p for x in lift._fdual(1, 0)[0]]
+    candidates = [
+        1,
+        r - 1,
+        lam,
+        (r - lam) % r,
+        (lam * lam) % r,
+        (r - lam * lam) % r,
+    ]
+    rng = random.Random(0x569)
+    samples = list(range(1, sample_size + 1))
+    samples += [rng.randrange(1, r) for _ in range(sample_size)]
+    samples += [r - 1, r - 2, r - 3]
+    syms = []
+    for c in candidates:
+        transformed = [int(x) % p for x in lift._fdual(c % r, 0)[0]]
+        if any(x == 0 for x in base):
+            raise ValueError("unexpected zero base frame coordinate")
+        D = [
+            transformed[i] * pow(base[i], -1, p) % p
+            for i in range(3)
+        ]
+        for u in samples:
+            Fu = lift._fdual(u, 0)[0]
+            Fc = lift._fdual((c * u) % r, 0)[0]
+            if any(
+                int(Fc[i]) % p != D[i] * int(Fu[i]) % p
+                for i in range(3)
+            ):
+                raise AssertionError("diagonal symmetry sample failed")
+        syms.append((c, tuple(D)))
+    assert len(syms) == 6 and len({c for c, _ in syms}) == 6
+    return lam, syms
+
+
+def direct_orbit_405(lift, syms, u1, u2, p):
+    r = lift.r
+    out = [0] * 405
+    for c, _ in syms:
+        pairs = lift.plane_idx((c * u1) % r, (c * u2) % r)
+        vals, ders = [], []
+        for address in pairs:
+            F, dF = lift._fdual(*address)
+            vals.append([int(x) % p for x in F])
+            ders.append([int(x) % p for x in dF])
+        term = tensor405(vals, ders, p)
+        out = [(x + y) % p for x, y in zip(out, term)]
+    return out
+
+
+def symmetry_orbit_405(lift, syms, u1, u2, p):
+    """One representative plus the exact cocycle/log transform."""
+    r, a_coeff, P, Q = lift.r, lift.A, lift.P, lift.Q
+    pairs = lift.plane_idx(u1 % r, u2 % r)
+    frames, tangents, logs, points = [], [], [], []
+    for address in pairs:
+        F, dF = lift._fdual(*address)
+        F = [int(x) % p for x in F]
+        dF = [int(x) % p for x in dF]
+        frames.append(F)
+        tangents.append(dF)
+        T = ql.ec_add(
+            p,
+            a_coeff,
+            ql.ec_mul(p, a_coeff, int(address[0]), P),
+            ql.ec_mul(p, a_coeff, int(address[1]), Q),
+        )
+        points.append(T)
+        if T is None:
+            logs.append(None)
+        else:
+            c0 = F[0]
+            logs.append(dF[0] * pow((3 * c0) % p, -1, p) % p)
+    out = [0] * 405
+    for c, D in syms:
+        rotated_frames, rotated_tangents = [], []
+        for f in range(4):
+            if points[f] is None:
+                rotated_frames.append([0, 0, 1])
+                rotated_tangents.append([0, 1, 0])
+                continue
+            _, L0 = ql.zeta_cocycle_mul(p, a_coeff, points[f], c)
+            log_c = (c * logs[f] + L0) % p
+            Cc = [D[i] * frames[f][i] % p for i in range(3)]
+            c0 = Cc[0]
+            x = Cc[1] * pow(c0, -1, p) % p
+            y = Cc[2] * pow(c0, -1, p) % p
+            vec = [0, (-2 * y) % p, (-3 * x * x - a_coeff) % p]
+            dCc = [
+                (3 * log_c * Cc[i] + c0 * vec[i]) % p
+                for i in range(3)
+            ]
+            rotated_frames.append(Cc)
+            rotated_tangents.append(dCc)
+        term = tensor405(rotated_frames, rotated_tangents, p)
+        out = [(x + y) % p for x, y in zip(out, term)]
+    return out
+
+
+def sha_canonical_int_list(values, p):
+    width = (int(p).bit_length() + 7) // 8
+    h = hashlib.sha256()
+    for value in values:
+        h.update(int(value % p).to_bytes(width, "little"))
+    return h.hexdigest()
+
+
+def full_symmetry_group_order(lift, syms):
+    """Compute |G| for the four public forms and check the Burnside count."""
+    r = lift.r
+    _, av, bv, aw, bw = lift.quat
+    forms = [
+        [[int(av[f]) % r, int(aw[f]) % r],
+         [int(bv[f]) % r, int(bw[f]) % r]]
+        for f in range(4)
+    ]
+    H = [int(c) for c, _ in syms]
+
+    def det(m):
+        return (m[0][0] * m[1][1] - m[0][1] * m[1][0]) % r
+
+    def inverse(m):
+        d = det(m)
+        di = pow(d, -1, r)
+        return [
+            [m[1][1] * di % r, (-m[0][1]) * di % r],
+            [(-m[1][0]) * di % r, m[0][0] * di % r],
+        ]
+
+    def mul(A, B):
+        return [
+            [
+                (A[i][0] * B[0][j] + A[i][1] * B[1][j]) % r
+                for j in range(2)
+            ]
+            for i in range(2)
+        ]
+
+    def scale(A, c):
+        return [[A[i][j] * c % r for j in range(2)] for i in range(2)]
+
+    pivot = next(f for f in range(4) if det(forms[f]) % r)
+    inv_pivot = inverse(forms[pivot])
+    group = {}
+    for q in range(4):
+        for c in H:
+            g = mul(inv_pivot, scale(forms[q], c))
+            action = []
+            for f in range(4):
+                image = mul(forms[f], g)
+                found = None
+                for qq in range(4):
+                    for cc in H:
+                        if image == scale(forms[qq], cc):
+                            found = (qq, cc)
+                            break
+                    if found is not None:
+                        break
+                if found is None:
+                    break
+                action.append(found)
+            if len(action) == 4:
+                key = (g[0][0], g[0][1], g[1][0], g[1][1])
+                group[key] = action
+    fixed = 0
+    lines = 0
+    for a, b, c, d in group:
+        if (a, b, c, d) == (1, 0, 0, 1):
+            fixed += r * r
+        elif ((a - 1) * (d - 1) - b * c) % r == 0:
+            fixed += r
+            lines += 1
+        else:
+            fixed += 1
+    assert fixed % len(group) == 0
+    return {
+        "group_order": len(group),
+        "line_elements": lines,
+        "burnside_orbit_count": fixed // len(group),
+        "burnside_identity": "(r^2 + |G|-1)/|G| when line_elements=0",
+    }
+
+
+def monomial_exponents(degree):
+    return [
+        (a, b, degree - a - b)
+        for a in range(degree + 1)
+        for b in range(degree - a + 1)
+    ]
+
+
+def degree_edge_charge(degree):
+    m = (degree + 2) * (degree + 1) // 2
+    exponents = monomial_exponents(degree)
+    value_mul = 3 * max(0, degree - 1)
+    derivative_mul = 6 * max(0, degree - 1)
+    derivative_add = 3 * max(0, degree - 1)
+    for exponent in exponents:
+        nonzero = sum(x > 0 for x in exponent)
+        if nonzero == 2:
+            value_mul += 1
+            derivative_mul += 2
+            derivative_add += 1
+        elif nonzero == 3:
+            value_mul += 2
+            derivative_mul += 4
+            derivative_add += 2
+    veronese = value_mul + derivative_mul + derivative_add
+    scale_gates = 2 * m
+    per_form = 42 + 3 * 40 + 3 + veronese + scale_gates
+    return 4 * per_form
+
+
+def post_h0_character_cost(root_lengths):
+    charges = {
+        degree: degree_edge_charge(degree)
+        for degree in (1, 2, 4, 8, 16, 32, 64)
+    }
+    axis = []
+    for depth in range(7):
+        count = 0
+        for length in root_lengths:
+            valuation = 0
+            value = length
+            while value % 2 == 0:
+                value //= 2
+                valuation += 1
+            count += 2 ** max(0, depth - valuation)
+        axis.append(count)
+    nodes = [count * count for count in axis]
+    upper_degrees = {depth: 2 ** (7 - depth) for depth in range(1, 7)}
+    edges = sum(
+        nodes[depth] * charges[upper_degrees[depth]]
+        for depth in range(1, 7)
+    )
+    leaves = nodes[-1]
+    boxes = nodes[0]
+    stages = {
+        "degree_weighted_edges": edges,
+        "leaf_405_tensor": leaves * 459,
+        "leaf_selector_weight": leaves * 405,
+        "leaf_accumulation": (leaves - 1) * 405,
+        "root_frames": boxes * 16 * 15_872,
+        "addressing": sum(nodes) * 32,
+        "final_postprocessing": 20_000,
+        "shared_constants": 1_000_000,
+    }
+    return {
+        "root_lengths": root_lengths,
+        "axis_labels": axis,
+        "ordered_nodes": nodes,
+        "leaves": leaves,
+        "stages": stages,
+        "total": sum(stages.values()),
+    }
 
 
 def point_on_curve(pt, p, a, b):
@@ -165,6 +447,15 @@ def main():
     output_sha = hashlib.sha256(
         json.dumps(outputs, separators=(",", ":")).encode()
     ).hexdigest()
+    lam, syms = diagonal_symmetries(lift)
+    orbit_direct = direct_orbit_405(lift, syms, u1, u2, p)
+    orbit_sym = symmetry_orbit_405(lift, syms, u1, u2, p)
+    orbit_mismatches = sum(x != y for x, y in zip(orbit_direct, orbit_sym))
+    orbit_differences = [int(x) != int(y) for x, y in zip(orbit_direct, orbit_sym)]
+    group = full_symmetry_group_order(lift, syms)
+    tree = post_h0_character_cost([8])
+    h0_pairs = (INTERVAL_END - INTERVAL_START) ** 2
+    budget = PLAIN_AFFINE_BASELINE["updates"]
     # Exact structural probes of the full-box route.
     F0 = [0, 0, 1]
     F1 = [int(x) % p for x in lift._fdual(1, 0)[0]]
@@ -177,7 +468,7 @@ def main():
         ):
             collapse_beta = cand
             break
-    syms = []
+    small_syms = []
     for c in range(1, 9):
         ok = True
         ratios = []
@@ -200,7 +491,7 @@ def main():
                 break
             ratios.append(rr[0])
         if ok and len(set(ratios)) == 1:
-            syms.append([c, str(ratios[0])])
+            small_syms.append([c, str(ratios[0])])
     receipt = {
         "task": "s67-puzzle70-sec256k1-algebraic",
         "public_inputs": {
@@ -231,6 +522,40 @@ def main():
                 for col in range(3)
             },
         },
+        "diagonal_orbit": {
+            "lambda": hex(lam),
+            "symmetry_multipliers": [hex(c) for c, _ in syms],
+            "symmetry_order": len(syms),
+            "direct_member_mismatches": orbit_mismatches,
+            "direct_member_exact": bool(orbit_mismatches == 0),
+            "direct_405_sha256": sha_canonical_int_list(orbit_direct, p),
+            "symmetry_405_sha256": sha_canonical_int_list(orbit_sym, p),
+            "orbit_member_count": len(syms),
+            "direct_mismatch_mask_nonzero": sum(orbit_differences),
+        },
+        "full_symmetry_group": group,
+        "selector_route": {
+            "selector": "[2^69,2^70)=[8*64^11,16*64^11) single base-64 digit range",
+            "root_lengths": [8],
+            "post_h0_character_tree": tree,
+            "post_h0_below_plain_baseline": tree["total"] < budget,
+            "h0_input_sum": {
+                "interval_width": str(INTERVAL_END - INTERVAL_START),
+                "ordered_pairs": str(h0_pairs),
+                "ordered_pairs_log2": math.log2(h0_pairs),
+                "baseline_updates": budget,
+                "baseline_updates_log2": math.log2(budget),
+                "explicit_lower_bound_gap_log2": (
+                    math.log2(h0_pairs) - math.log2(budget)
+                ),
+            },
+            "selector_identity_checks": {
+                "2^69_eq_8_times_64^11": (1 << 69) == 8 * (64 ** 11),
+                "2^70_eq_16_times_64^11": (1 << 70) == 16 * (64 ** 11),
+                "interval_pairs_eq_2^138": h0_pairs == 1 << 138,
+            },
+        },
+        "baseline": PLAIN_AFFINE_BASELINE,
         "structural_probes": {
             "quaternion_u": str(lift.quat[0][0]),
             "quaternion_v": str(lift.quat[0][1]),
@@ -243,7 +568,7 @@ def main():
             "F1_minus_Fminus1": [
                 str((F1[i] - Fn1[i]) % p) for i in range(3)
             ],
-            "small_scalar_symmetries_c_le_8": syms,
+            "small_scalar_symmetries_c_le_8": small_syms,
             "r_mod_4": r % 4,
             "p_mod_4": p % 4,
             "full_box_grid_points": str(r * r),
@@ -267,7 +592,14 @@ def main():
             "full_box_grid_points": str(r * r),
             "full_box_log2": (r * r).bit_length(),
             "naive_full_box_plane_work": "Theta(r^2); no sub-r^2 full-box aggregation is implemented",
-            "small_scalar_symmetry_group": [c for c, _ in syms],
+            "h0_pairs_required": str(h0_pairs),
+            "h0_pairs_log2": math.log2(h0_pairs),
+            "baseline_updates": budget,
+            "baseline_updates_log2": math.log2(budget),
+            "h0_explicit_gap_log2": math.log2(h0_pairs) - math.log2(budget),
+            "post_h0_tree_total": tree["total"],
+            "post_h0_tree_log2": math.log2(tree["total"]),
+            "small_scalar_symmetry_group": [x[0] for x in small_syms],
             "note": (
                 "The 256-bit K-law lift/K6/dual controls and a public-plane "
                 "405 value+four-variation tensor execute exactly. The full "
